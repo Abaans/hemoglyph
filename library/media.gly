@@ -46,7 +46,7 @@ icon stop in=media tags=end,halt,playback
 icon record in=media tags=rec,capture,start
   motion 1600
   circle 12 12 9.25
-  circle 12 12 4 full
+  circle 12 12 5.25 full
   play pulse
 
 icon skip-next in=media tags=track,forward,song
@@ -84,7 +84,7 @@ icon shuffle in=media tags=random,mix,playlist
   line 18 4 21 7 18 10
   line 18 14 21 17 18 20
 
-icon repeat in=media tags=loop,cycle,again
+icon repeat in=media tags=loop,cycle,again,retweet,reshare,boost,repost,share
   path M3.75 11.5V9.25a3 3 0 0 1 3-3H20
   line 17 3.25 20 6.25 17 9.25
   path M20.25 12.5v2.25a3 3 0 0 1-3 3H4
@@ -131,15 +131,12 @@ icon speaker in=media tags=sound,audio,hifi
   play beat
   dot 12 7
 
-icon soundbar in=media tags=speaker,home,theater
-  line 6 10 6 7.75
-  line 9 10 9 4.5
-  line 12 10 12 6.75
-  line 15 10 15 5
-  line 18 10 18 8
-  rect 2.75 13.5 18.5 6 2.5
-  dot 6.75 16.5 .9
-  line 10.5 16.5 17.25 16.5
+icon soundbar in=media tags=speaker,home,theater,tv fit=auto
+  rect 2.75 15 18.5 5 2.25
+  line 6.75 17.5 9.5 17.5
+  dot 17 17.5 .9
+  circle 10.25 9.25 2.25
+  path M12.5 9.25V2.75c.25 1.5 3 1.75 3 4.5 line
 
 icon amplifier in=media tags=guitar,amp,loud
   path M8 5.75V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v.75 line
@@ -191,9 +188,9 @@ icon earbuds in=devices tags=wireless,earphones,listen
 
 icon music-note in=media tags=song,sound,tune
   motion 1400
+  key y 0:0 .4:1.25 .7:-.25 1:0
   circle 8.75 17 3.5
   path M12.25 17V3.25c.5 3.25 6 3.5 6 8.25
-  play bounce
 
 icon music-notes in=media tags=song,melody,tune
   path M8.5 17V6.5L20.5 4v10.5
@@ -238,8 +235,10 @@ icon trumpet in=media tags=brass,horn,instrument
   line 13 6.75 13 10.5
 
 icon saxophone in=media tags=brass,jazz,instrument
-  path M8.5 5.5L7.5 15.25a5.75 5.75 0 0 0 11.4 1.25L20.75 9.5H13.75l.75 5.75a1.3 1.3 0 0 1-2.6.25L11.75 5.5z
-  path M10 5.5V5a2 2 0 0 0-2-2H4
+  path M9 5.75L8.25 15a6 6 0 0 0 12 .75c0-2.25.25-3.75 1-5.75H14.25c.5 1.75.5 3.25.5 5a1.25 1.25 0 0 1-2.5 0L12 5.75z
+  path M10.5 5.75V5a2.25 2.25 0 0 0-2.25-2.25H4 line
+  line 4.75 9.5 6 9.5
+  line 4.5 13 5.75 13
 
 icon harp in=media tags=strings,classical,instrument
   path M5.5 20.75a.75.75 0 0 1-.75-.75V4c3.25 4 6.25 3.75 8.5 2s4.25-2.5 6-1c1.25 1.1 1 2.5.25 3.75L8 20.75z
@@ -262,23 +261,23 @@ icon metronome in=media tags=tempo,beat,rhythm
   line 12 16.5 12 7
   key turn 0:-14 .5:14 1:-14 about=12,16.5
 
-icon violin in=media tags=fiddle,strings,classical fit=auto
-  path M8.25 9.5C5.5 9.5 4.5 11 5 12.75c.3 1.1 1 1.4 1 2.1s-1.75 1.1-1.75 3.15a4.75 3.5 0 0 0 9.5 0c0-2.05-1.75-2.45-1.75-3.15s.7-1 1-2.1c.5-1.75-.5-3.25-3.25-3.25z
-  line 9 3 9 14 invert
-  line 7.25 17.5 10.75 17.5
-  line 7.5 4.25 10.5 4.25
-  line 19.5 2.75 19.5 21.25
-  rect 17.75 15.25 1.75 3 .5 full
+icon violin in=media tags=fiddle,strings,classical,bow fit=auto
+  path M9.5 8.5C12.25 8.5 14 9.5 14 11.25C14 12.25 13.75 12.75 13.25 13.25L12.5 14.5L13.75 15.5C14.5 16 14.75 17 14.75 18C14.75 20.25 12.5 21.25 9.5 21.25S4.25 20.25 4.25 18C4.25 17 4.5 16 5.25 15.5L6.5 14.5L5.75 13.25C5.25 12.75 5 12.25 5 11.25C5 9.5 6.75 8.5 9.5 8.5z
+  line 9.5 2.75 9.5 13 invert
+  line 7.5 4.5 11.5 4.5 line
+  line 8 17.5 11 17.5
+  line 19 2.75 19 21.25
+  rect 17.25 15 1.75 3.75 .5 full
 
 icon maracas in=media tags=shaker,latin,percussion
   motion 700
+  play shake
   line 8.75 11.5 14.5 20.75
   line 15.25 11.5 9.5 20.75
   ellipse 6.5 7.5 3.5 4.5 turn=-32 about=6.5,7.5
   ellipse 17.5 7.5 3.5 4.5 turn=32 about=17.5,7.5
   line 3.5 9.4 9.5 5.6
   line 20.5 9.4 14.5 5.6
-  play shake
 
 icon tuning-fork in=media tags=pitch,tone,tune
   path M8.5 2.75v7.5a3.5 3.5 0 0 0 7 0v-7.5
@@ -305,19 +304,26 @@ icon audio-mixer in=media tags=faders,console,audio
 icon waveform in=media tags=audio,voice,sound
   motion 1200
   line 3 10.5 3 13.5
+  key scale 0:1 .02:1 .14:.5 .3:1 1:1
   line 6 7.5 6 16.5
+  key scale 0:1 .13:1 .25:.5 .41:1 1:1
   line 9 3.5 9 20.5
+  key scale 0:1 .24:1 .36:.5 .52:1 1:1
   line 12 8.5 12 15.5
+  key scale 0:1 .35:1 .47:.5 .63:1 1:1
   line 15 5.5 15 18.5
+  key scale 0:1 .46:1 .58:.5 .74:1 1:1
   line 18 9 18 15
+  key scale 0:1 .57:1 .69:.5 .85:1 1:1
   line 21 11 21 13
-  play pulse
+  key scale 0:1 .68:1 .8:.5 .96:1 1:1
 
 icon vinyl in=media tags=record,lp,album
   motion 2400
   circle 12 12 9.25
   circle 12 12 2.75
   arc 12 12 6 190 260
+  play spin about=12,12
   arc 12 12 6 10 80
   play spin about=12,12
 
@@ -352,13 +358,6 @@ icon podcast in=media tags=show,broadcast,episode
   arc 12 11.5 5 140 400
   dot 12 11.25 2
   rect 10.25 15.25 3.5 6 1.75
-
-icon live-broadcast in=media tags=stream,onair,signal
-  motion 1600
-  dot 12 12 2.25
-  arc 12 12 5.5 -45 45 mirror=12
-  arc 12 12 9.25 -45 45 mirror=12
-  play blink
 
 icon music-album in=media tags=cover,record,sleeve
   path M15.75 5.75a6.5 6.5 0 0 1 0 12.5 line
@@ -436,15 +435,11 @@ icon tripod in=media tags=camera,stand,stabilize
   line 12 12.5 5.5 21.25
   line 12 12.5 18.5 21.25
 
-icon camera-flash in=media tags=strobe,speedlight,light
-  motion 1200
-  line 12 2.75 12 4.25
-  line 6 3.25 6.75 4.5
-  line 18 3.25 17.25 4.5
-  rect 4 7.25 16 5.75 1.75
-  path M7.5 13v3.75a1.75 1.75 0 0 0 1.75 1.75h5.5a1.75 1.75 0 0 0 1.75-1.75V13 body
-  line 8.25 13 15.75 13 cut only=filled
-  line 9 21.25 15 21.25
+icon camera-flash in=media tags=strobe,photo,light,bolt
+  motion 1400
+  path M2.75 9.25a2.5 2.5 0 0 1 2.5-2.5h1.4a1.5 1.5 0 0 0 1.25-.65l.95-1.45A1.5 1.5 0 0 1 10.1 4h3.8a1.5 1.5 0 0 1 1.25.65l.95 1.45a1.5 1.5 0 0 0 1.25.65h1.4a2.5 2.5 0 0 1 2.5 2.5V17.5a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5z
+  poly 13 8 8.75 13.75 11.5 13.75 11 17.25 15.25 11.5 12.5 11.5 full r=.25 w=.5
+  play blink
 
 icon image in=media tags=picture,photo,landscape
   rect 2.75 4 18.5 16 2.5
@@ -659,12 +654,6 @@ icon sim-card in=devices tags=cellular,carrier,mobile
   rect 7.75 10.5 8.5 7.25 1.5
   line 12 10.5 12 17.75
 
-icon power-plug in=devices tags=electric,outlet,charger
-  line 9 2.75 9 7.75
-  line 15 2.75 15 7.75
-  path M5.25 7.75h13.5V11a6.75 6.75 0 0 1-13.5 0z
-  line 12 17.75 12 21.25
-
 icon battery-empty in=devices tags=power,dead,charge
   use media-battery
 
@@ -753,7 +742,7 @@ icon router in=devices tags=modem,internet,network
   arc 12 11 5.25 225 315
   play blink
 
-icon antenna in=devices tags=tower,broadcast,signal
+icon antenna in=devices tags=tower,broadcast,signal,transmitter,mast,radio
   motion 1600
   line 10.9 9.25 6.75 21.25
   line 13.1 9.25 17.25 21.25
@@ -816,13 +805,10 @@ icon joystick in=devices tags=arcade,gaming,lever
   line 15.5 17.9 17 17.9
 
 icon arcade-cabinet in=devices tags=gaming,retro,machine
-  path M5 12.75V4.75a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8 body
-  path M5.75 17.5v3.75h12.5V17.5 body
-  rect 2.75 12.75 18.5 4.75 1.5 body
-  line 6 12.75 18 12.75 cut only=filled
-  rect 8.25 5.75 7.5 4 .75
-  dot 7.25 15.1 .9
-  line 13 15.1 16.75 15.1
+  path M5.5 2.75H14.5A1 1 0 0 1 15.5 3.75V6L11.5 7.75L10.5 13.5H19A1 1 0 0 1 20 14.5V16L17 18V21.25H4V4.25A1.5 1.5 0 0 1 5.5 2.75z
+  line 16 13.5 16 10.5 line
+  dot 16 9.5 1.6
+  line 7.25 17.5 13 17.5
 
 icon game-cartridge in=devices tags=retro,rom,gaming
   path M5.5 2.75h13a1.75 1.75 0 0 1 1.75 1.75v12.25a1 1 0 0 1-1 1h-1.5v2a1.5 1.5 0 0 1-1.5 1.5h-8.5a1.5 1.5 0 0 1-1.5-1.5v-2h-1.5a1 1 0 0 1-1-1V4.5A1.75 1.75 0 0 1 5.5 2.75z

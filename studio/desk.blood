@@ -7,11 +7,14 @@ priv fn grant(mut sh: ui.Window, mut a: App, mut k: Loop, wish: Wish) needs { ui
     try {
         match wish {
             .Open => {
-                if !safe_to_leave(mut a, mut k) { return }
+                if !may_leave(mut a, mut k, .Do { wish: .Open }) { return }
                 let got = ui.desktop.open_files(ui.desktop.OpenFileOptions { title: .Some("Open a library"), can_choose_directories: true, allowed_extensions: [RECIPE] })?
                 if got is .Some(paths) { if !paths.is_empty() { swap(mut a, mut k, paths[0], false)? } }
             }
-            .OpenPath { path } => swap(mut a, mut k, path, false)?
+            .OpenPath { path } => {
+                if !may_leave(mut a, mut k, .Do { wish: .OpenPath { path: path.clone() } }) { return }
+                swap(mut a, mut k, path, false)?
+            }
             .Browse => {
                 let .Some(path) = bundled() else {
                     a.say("The Glyphemia set is not next to this app.", true)
@@ -20,6 +23,7 @@ priv fn grant(mut sh: ui.Window, mut a: App, mut k: Loop, wish: Wish) needs { ui
                 swap(mut a, mut k, path, true)?
             }
             .Fresh => {
+                if !may_leave(mut a, mut k, .Do { wish: .Fresh }) { return }
                 let got = ui.desktop.save_file(ui.desktop.SaveFileOptions { title: .Some("Start a library"), default_name: .Some("icons.gly"), allowed_extensions: [RECIPE] })?
                 let .Some(path) = got else { return }
                 glyphemia.store.write_whole(path, "library ${name_of(path)}\n\nicon first\n  circle 12 12 8\n")?
@@ -61,12 +65,46 @@ priv fn grant(mut sh: ui.Window, mut a: App, mut k: Loop, wish: Wish) needs { ui
 
 priv fn told(mut a: App, ok: bool, good: str) { if ok { a.say(good, false) } else { a.say("The clipboard would not take it.", true) } }
 
-/// The first ask to leave unsaved work is refused with a reason; asking again goes ahead.
-priv fn safe_to_leave(mut a: App, mut k: Loop) -> bool {
+/// What to go on with once the question about unsaved work is answered.
+pub enum Leaving {
+    Stay
+    Close
+    Do { wish: Wish }
+}
+
+/// Whether unsaved work may be left now. When there is some, a panel asks first and the loop
+/// carries on with `then` once it is answered.
+pub fn may_leave(mut a: App, mut k: Loop, then: Leaving) -> bool {
     if !a.is_dirty() || k.told { return true }
-    k.told = true
-    a.say("Unsaved changes. Save first, or open again to drop them.", true)
+    a.playing = false
+    a.exporting = false
+    a.asking = true
+    k.leaving = then.clone()
     false
+}
+
+/// Goes on with what was held back, saving first if asked to. True when that is closing.
+pub fn answered(mut sh: ui.Window, mut a: App, mut k: Loop, how: Answer) -> bool needs { ui.WindowHost, ui.desktop.Host, std.sys.Env, std.sys.Fs, std.tasks.Tasks } {
+    let then = k.leaving.clone()
+    k.leaving = .Stay
+    match how {
+        .Keep => return false
+        .Save => {
+            grant(mut sh, mut a, mut k, .Save)
+            // A failed or cancelled save must not lose the work.
+            if a.is_dirty() { return false }
+        }
+        .Drop => k.told = true
+    }
+    match then {
+        .Stay => false
+        .Close => true
+        .Do { wish } => {
+            grant(mut sh, mut a, mut k, wish)
+            k.told = false
+            false
+        }
+    }
 }
 
 priv fn swap(mut a: App, mut k: Loop, path: str, borrowed: bool) needs { std.sys.Fs } fails { glyphemia.store.Refused } {
@@ -93,7 +131,7 @@ priv fn bundled() -> Option<str> needs { std.sys.Env, std.sys.Fs } {
     .None
 }
 
-priv fn last_part(path: str) -> str {
+pub fn last_part(path: str) -> str {
     let at = (try path.rfind("/")).ok()
     if at is .Some(i) { path[i + 1..].clone() } else { path.clone() }
 }
@@ -205,7 +243,7 @@ priv fn export(mut a: App, folder: str) needs { ui.desktop.Host, std.sys.Fs, std
         a.say("${b.failed.len()} files could not be written: ${b.failed[0]}", true)
         return
     }
-    a.say("Wrote ${b.files} files for ${b.icons} ${if b.icons == 1 { "icon" } else { "icons" }} in ${glyphemia.short(b.ms / 1000.0, 2)} s.", false)
+    a.say("Wrote ${b.files} files for ${b.icons} ${if b.icons == 1 { "icon" } else { "icons" }} in ${spelled(b.ms / 1000.0)} s.", false)
     ui.desktop.reveal_file(plan.out)?
 }
 

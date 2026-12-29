@@ -4,7 +4,7 @@ icon apple in=food tags=fruit,healthy,snack fit=auto
   path M12 7.75c0-2.25.9-4 2.75-5 line
   path M6.5 12.25c0-1.5.75-2.5 2-2.75 cut
 
-icon pear in=food tags=fruit,healthy fit=auto
+icon pear in=food tags=fruit,healthy,juicy fit=auto
   path M12 6.25c-2.3 0-3.6 1.5-3.75 3.5-.2 2.75-3.25 3.85-3.25 7.1 0 2.8 2.6 4.4 7 4.4s7-1.6 7-4.4c0-3.25-3.05-4.35-3.25-7.1-.15-2-1.45-3.5-3.75-3.5z
   path M12 6.25c0-1.6.6-2.75 2-3.5 line
   path M8 16.5c0-1.35.8-2.1 1.75-2.9 cut
@@ -59,17 +59,17 @@ icon watermelon in=food tags=fruit,summer,slice fit=auto
   dot 9.75 11.1 1
   dot 14.25 11.1 1
 
-icon pineapple in=food tags=fruit,tropical fit=tall
-  path M12 8.5c3.75 0 6 2.75 6 6.25s-2.25 6.5-6 6.5-6-3-6-6.5 2.25-6.25 6-6.25z
-  path M12 8.5V2.75M12 8.5C9.75 7.75 8.25 6 8 3.75M12 8.5c2.25-.75 3.75-2.5 4-4.75 line
-  line 8.5 10.75 15.75 18.25
-  line 15.5 10.75 8.25 18.25
+icon pineapple in=food tags=fruit,tropical,summer fit=tall
+  poly 8.75 8.5 6.75 4 10 5 12 1.75 14 5 17.25 4 15.25 8.5 r=.4
+  ellipse 12 15 5.75 6.25 over
+  line 8.5 11.25 15.5 18.75
+  line 15.5 11.25 8.5 18.75
 
 icon avocado in=food tags=fruit,guacamole,healthy fit=auto
   path M12 2.75c-2.5 0-3.8 1.9-4.25 4.25-.5 2.6-3 4.1-3 7.4 0 4 3.1 6.85 7.25 6.85s7.25-2.85 7.25-6.85c0-3.3-2.5-4.8-3-7.4-.45-2.35-1.75-4.25-4.25-4.25z turn=20
   circle 12 14.25 3.25 turn=20
 
-icon peach in=food tags=fruit,summer fit=auto
+icon peach in=food tags=fruit,summer,juicy fit=auto
   path M12 7c-1.1-.65-2.3-1-3.6-1C5.2 6 3 8.75 3 12.25c0 4.75 4.4 7.75 9 9 4.6-1.25 9-4.25 9-9C21 8.75 18.8 6 15.6 6c-1.3 0-2.5.35-3.6 1z
   path M12 7c2 2.5 2.25 5.75.25 8.75
   path M12 7c.25-2.75 2.5-4.4 5.5-4.25
@@ -84,7 +84,7 @@ icon broccoli in=food tags=vegetable,green,healthy fit=auto
   path M6.75 14.5a3.85 3.85 0 0 1-1.25-7.5 4 4 0 0 1 4.25-3 4 4 0 0 1 6 1 4 4 0 0 1 3.5 4.25 3.6 3.6 0 0 1-2 5.25c-1.75.75-2.75 2-2.75 3.75v1.25a1.75 1.75 0 0 1-1.75 1.75h-1.5a1.75 1.75 0 0 1-1.75-1.75V18.25c0-1.75-1-3-2.75-3.75z
   path M8.75 11.25 12 14.25l3.25-3M12 14.25V17.5
 
-icon mushroom in=food tags=fungus,vegetable,forest fit=auto
+icon mushroom in=food tags=fungus,vegetable,forest,cap,toadstool,amanita fit=auto
   path M9 13.5l-.6 5.1a2.35 2.35 0 0 0 2.35 2.65h2.5a2.35 2.35 0 0 0 2.35-2.65L15 13.5 body
   path M12 3.25c5.25 0 9.25 3.6 9.25 8.1 0 1.35-1 2.15-2.25 2.15H5c-1.25 0-2.25-.8-2.25-2.15 0-4.5 4-8.1 9.25-8.1z over
   dot 8 9.5 1.25
@@ -174,7 +174,7 @@ icon cake in=food tags=birthday,party,dessert,celebration fit=auto
   line 2.75 20.25 21.25 20.25 line
   line 12 11.25 12 7.75 line
   path M12 2.75c1 1 1.5 1.6 1.5 2.35a1.5 1.5 0 0 1-3 0c0-.75.5-1.35 1.5-2.35z full w=.6
-  key scale 0:1 .3:.85 .6:1.1 1:1 about=12,6.6
+  key scale 0:1 .3:.7 .6:1.1 1:1 about=12,6.6
 
 icon cake-slice in=food tags=dessert,pastry,sweet,piece fit=auto
   path M2.75 11.5 14.5 4.25a6.75 6.75 0 0 1 6.75 6.75v7a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2z
@@ -186,13 +186,6 @@ icon cupcake in=food tags=muffin,dessert,sweet,bakery fit=auto
   path M5.75 13.75c-1.75 0-3-1.25-3-3s1.25-3 3-3c.5-3 3-5 6.25-5s5.75 2 6.25 5c1.75 0 3 1.25 3 3s-1.25 3-3 3z over
   line 10 17.25 10.25 18.75
   line 14 17.25 13.75 18.75
-
-icon biscuit in=food tags=cookie,chocolate,snack,sweet fit=auto
-  path M12.5 2.75a9.25 9.25 0 1 0 8.75 9.5 3.5 3.5 0 0 1-4.25-3.25A3.5 3.5 0 0 1 12.75 5a3 3 0 0 1-.25-2.25z
-  dot 8.25 9 1.25
-  dot 8.75 15 1.25
-  dot 14.75 15.5 1.25
-  dot 12.5 11.5 1
 
 icon pie in=food tags=dessert,bakery,apple,thanksgiving fit=auto
   path M4.5 13.25l1.6 4.6a2 2 0 0 0 1.9 1.4h8a2 2 0 0 0 1.9-1.4l1.6-4.6z
@@ -237,11 +230,10 @@ icon fries in=food tags=chips,potato,fast,snack fit=auto
   path M4.5 10.5c2.25 0 3 2.5 7.5 2.5s5.25-2.5 7.5-2.5l-1.35 8.85a2.25 2.25 0 0 1-2.2 1.9h-7.9a2.25 2.25 0 0 1-2.2-1.9z
 
 icon sushi in=food tags=nigiri,japanese,salmon,rice fit=auto
-  path M4.75 13.5v3.25a3.25 3.25 0 0 0 3.25 3.25h8a3.25 3.25 0 0 0 3.25-3.25V13.5 body
-  path M2.75 12.75C2.75 7.5 6.25 4 12 4c5 0 9.25 2.75 9.25 6.25 0 2.25-1.75 3.75-4 3.75H4c-.75 0-1.25-.5-1.25-1.25z over
-  line 9 7 7.25 10.75 cut
-  line 13.25 6.75 11.5 10.75 cut
-  line 17.25 8 15.75 10.75 cut
+  path M5.5 12V17a2.5 2.5 0 0 0 2.5 2.5h8a2.5 2.5 0 0 0 2.5-2.5V12 body
+  path M2.75 12.75C2.75 8.5 6.5 5.75 12 5.75S21.25 8.5 21.25 12.75c0 1.6-2.4 1.9-3.25.6C16.75 11.75 14.75 11 12 11s-4.75.75-6 2.35c-.85 1.3-3.25 1-3.25-.6z over
+  line 10 6.25 8.5 11 cut
+  line 14.75 6.25 13.25 11 cut
 
 icon sushi-roll in=food tags=maki,japanese,rice,seaweed fit=auto
   path M2.75 8.25v7.5c0 2.5 4 4.5 9.25 4.5s9.25-2 9.25-4.5v-7.5 body
@@ -294,8 +286,9 @@ icon bacon in=food tags=meat,breakfast,strip fit=auto
 
 icon steak in=food tags=meat,beef,grill fit=auto
   path M8 4.25c4.5-1.5 13.25 1.25 13.25 7.75 0 4.75-4.5 8.25-9.5 8.25-2.5 0-3.5-1.75-5.75-2.75s-3.25-2.5-3.25-5.5c0-3.75 2.25-6.75 5.25-7.75z
-  circle 9.25 10.25 2.5
-  path M9 16c4 1.5 8-.25 8.75-3.75
+  circle 8.25 12.5 2.25
+  line 12.75 8 16.75 10.5
+  line 13.75 12.25 15.75 13.5
 
 icon drumstick in=food tags=chicken,leg,meat,poultry fit=auto
   path M10.25 13.75c-2-2.25-1.25-6 1-8.35 2.75-2.8 6.65-3.4 8.7-1.35s1.45 5.95-1.35 8.7c-2.35 2.25-6.1 3-8.35 1z
@@ -334,7 +327,7 @@ icon candy in=food tags=sweet,wrapped,treat,sugar
 
 icon lollipop in=food tags=candy,sweet,sugar,treat fit=auto
   motion 900 once
-  key turn 0:0 .4:-12 .7:6 1:0 about=21,21
+  key turn 0:0 .4:-6 .7:3 1:0 about=21,21
   circle 10 10 7.25
   path M10 10.5a1 1 0 0 1 1-1.5 2 2 0 0 1 1.5 2c0 1.5-1.1 2.5-2.6 2.5a3.5 3.5 0 0 1-3.4-3.6A3.9 3.9 0 0 1 10 6.25
   line 15.25 15.25 21.25 21.25 line
@@ -349,7 +342,7 @@ icon popcorn in=food tags=cinema,snack,movie fit=auto
   motion 1200
   path M4.25 9l1.6 10.4a2.2 2.2 0 0 0 2.15 1.85h8a2.2 2.2 0 0 0 2.15-1.85L19.75 9z
   path M4.5 9a2.75 2.75 0 0 1 2.25-4.25 3 3 0 0 1 5.25-1 3 3 0 0 1 5.25 1A2.75 2.75 0 0 1 19.5 9 line
-  play bounce
+  key scale 0:1 .25:.86 .5:1 .7:.93 .85:1 1:1 about=12,9
   line 9.25 9 10 21.25
   line 14.75 9 14 21.25
 
@@ -377,8 +370,10 @@ icon coffee-bean in=food tags=roast,espresso,caffeine fit=auto
   path M12 2.5c-3 4 3.5 5.5 1.75 9.5S9 17.5 12 21.5 turn=40
 
 icon coffee-maker in=food tags=machine,espresso,brew,kitchen fit=auto
-  path M5.5 2.75h13A1.75 1.75 0 0 1 20.25 4.5v3H8.5v10.5h10a1.75 1.75 0 0 1 1.75 1.75v1.5H3.75V4.5A1.75 1.75 0 0 1 5.5 2.75z
-  path M11.5 11h7.5v1.25a2.75 2.75 0 0 1-2.75 2.75h-2a2.75 2.75 0 0 1-2.75-2.75z
+  path M5.5 2.75h13A1.75 1.75 0 0 1 20.25 4.5v3H8v10.5h10.5a1.75 1.75 0 0 1 1.75 1.75v1.5H3.75V4.5A1.75 1.75 0 0 1 5.5 2.75z
+  line 13.75 7.5 13.75 9.25 line w=1.35
+  path M10.75 11.75h6v1.25a2.75 2.75 0 0 1-2.75 2.75h-.5a2.75 2.75 0 0 1-2.75-2.75z
+  path M16.75 12h.75a1.25 1.25 0 0 1 0 2.5h-1 line
 
 icon tea in=food tags=cup,teabag,drink,hot fit=auto
   path M2.75 5.5h14.5v6a6 6 0 0 1-6 6h-2.5a6 6 0 0 1-6-6z
@@ -443,9 +438,11 @@ icon bubble-tea in=food tags=boba,milk,drink,straw fit=auto
 icon juice in=food tags=glass,straw,drink,orange fit=auto
   path M4 7.5h13l-1.3 11.85a2.1 2.1 0 0 1-2.1 1.9H7.4a2.1 2.1 0 0 1-2.1-1.9z
   path M9 7.5L8 2.75H5.25 line
-  line 4.75 13.25 16.25 13.25
-  circle 16.75 7.25 4.25 over
-  path M14.75 7.25a2 2 0 0 1 2-2
+  line 4.75 13.75 16.25 13.75
+  circle 16.75 7.25 4.5 over
+  line 16.75 4.75 16.75 9.75
+  line 14.5 8.5 19 6
+  line 14.5 6 19 8.5
 
 icon water-glass in=food tags=drink,cup,hydrate fit=auto
   path M4.75 2.75h14.5l-1.6 16.55a2.15 2.15 0 0 1-2.15 1.95h-7a2.15 2.15 0 0 1-2.15-1.95z
@@ -514,7 +511,7 @@ icon toaster in=home tags=bread,breakfast,kitchen,appliance fit=auto
   motion 1600
   rect 2.75 9.75 18.5 9 2.75
   path M7 9.75V6.5a2 2 0 0 1 .75-3.75h8.5A2 2 0 0 1 17 6.5v3.25 line
-  play nudge-up
+  key scale 0:1 .3:.7 .55:1.02 .7:1 1:1 about=12,9.75
   line 6 18.75 6 21 line
   line 18 18.75 18 21 line
   line 17.25 13 17.25 15.5
@@ -529,9 +526,12 @@ icon blender in=home tags=smoothie,mix,kitchen,appliance fit=auto
   line 10.25 8 10.5 10
 
 icon mixer in=home tags=stand,baking,kitchen,appliance fit=auto
-  path M6.25 3.25h11.5a3 3 0 0 1 0 6.25H9.5v8.75h9.75a1.5 1.5 0 0 1 1.5 1.5v1H3.25V6.25a3 3 0 0 1 3-3z
-  line 15.25 9.5 15.25 11.5 line
-  path M11.75 11.75h7v.25a3.5 3.5 0 0 1-7 0z full
+  rect 3.25 3.25 17.5 6.25 3
+  rect 4 9.5 3.75 11.25 .5
+  line 3.25 20.75 20.75 20.75
+  line 15 9.5 15 12.5 line
+  path M10.5 12.75h9c0 3-1.75 5-4.5 5s-4.5-2-4.5-5z
+  line 3 9.75 9 9.75 cut only=filled
 
 icon oven in=home tags=stove,bake,kitchen,appliance fit=auto
   rect 3.75 2.75 16.5 18.5 2.5
@@ -590,11 +590,12 @@ icon ladle in=home tags=soup,serve,utensil,cooking fit=auto
 
 icon rolling-pin in=home tags=baking,dough,utensil fit=auto
   motion 1400
+  key x 0:0 .25:-1 .75:1 1:0
+  key y 0:0 .25:-1 .75:1 1:0
   rect 5.75 7.75 12.5 8.5 2.5 turn=-45
   line 5.75 12 1.5 12 line w=1.5 turn=-45
   line 18.25 12 22.5 12 line w=1.5 turn=-45
   line 9 10.75 12.5 10.75 turn=-45
-  key fade 0:1 .5:.2 1:1
 
 icon cutting-board in=home tags=chop,kitchen,wood,prep fit=auto
   path M9.75 7V4.75a2.25 2.25 0 0 1 4.5 0V7h2.5A2.25 2.25 0 0 1 19 9.25V19a2.25 2.25 0 0 1-2.25 2.25h-9.5A2.25 2.25 0 0 1 5 19V9.25A2.25 2.25 0 0 1 7.25 7z
@@ -748,7 +749,7 @@ icon floor-lamp in=home tags=light,arc,living fit=auto
 
 icon ceiling-lamp in=home tags=pendant,light,hanging,kitchen fit=auto
   motion 3000
-  play ring about=12,2.75
+  key turn 0:0 .2:7 .45:-5 .7:2.5 1:0 about=12,2.75
   line 12 2.75 12 7.5 line
   path M3.25 16.25a8.75 8.75 0 0 1 17.5 0z r=.75
   path M9.25 16.25a2.75 2.75 0 0 0 5.5 0 line
@@ -827,13 +828,6 @@ icon soap-dispenser in=home tags=soap,dispenser,pump,wash,hygiene fit=auto
   line 9.25 7 14.75 7 line
   path M12 13c1.1 1.3 1.75 2.2 1.75 3.1a1.75 1.75 0 0 1-3.5 0c0-.9.65-1.8 1.75-3.1z full w=.5
 
-icon rubber-duck in=home tags=toy,bath,kids fit=auto
-  motion 2400
-  key turn 0:0 .25:-6 .75:6 1:0 about=12,20
-  path M10.5 10.75A4.5 4.5 0 1 1 18.4 8l2.1.25c.9.1 1 1.25.25 1.65L18 11.25c1.5 1 2.25 2.4 2.25 4 0 3.25-2.75 5.25-6.75 5.25H9.75c-4 0-7-2.75-7-7.25 0-1 .9-1.45 1.75-.85 1.75 1.25 4 .85 6-1.65z
-  dot 15 7 .9
-  path M8.5 15.75c1.75 1.5 4 1.25 5.25-.5
-
 # Cleaning
 icon washing-machine in=home tags=laundry,clean,clothes,appliance fit=auto
   motion 2000
@@ -888,7 +882,7 @@ icon trash in=home tags=bin,garbage,delete,waste fit=auto
   line 10 11 10.25 17
   line 14 11 13.75 17
   path M3.5 7h17M8.75 7V4.5A1.75 1.75 0 0 1 10.5 2.75h3a1.75 1.75 0 0 1 1.75 1.75V7 line
-  key turn 0:0 .3:-10 .6:0 1:0 about=20.5,7
+  key turn 0:0 .3:7 .6:0 1:0 about=20.5,7
 
 # House
 icon plant-pot in=home tags=houseplant,leaf,garden,decor fit=auto
@@ -930,7 +924,7 @@ icon fireplace in=home tags=fire,chimney,warm,cozy fit=auto
   path M8 20.5V11a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v9.5z hole
   line 2.75 20.5 21.25 20.5 line
   path M12 12.5c1.25 1.4 1.9 2.25 1.9 3.25a1.9 1.9 0 0 1-3.8 0c0-1 .65-1.85 1.9-3.25z body full w=.4
-  key scale 0:1 .3:.85 .6:1.1 1:1 about=12,17.5
+  key scale 0:1 .3:.72 .6:1.1 1:1 about=12,17.5
 
 icon fan in=home tags=cooling,air,summer,breeze fit=auto
   motion 1500
@@ -962,13 +956,14 @@ icon socket in=home tags=outlet,power,electricity,wall fit=auto
   dot 10 12 1.05
   dot 14 12 1.05
 
-icon plug in=home tags=power,electricity,connect,cord fit=auto
+icon plug in=home tags=power,electricity,connect,cord,electric,outlet,charger,socket fit=auto
   motion 1400
   path M6.25 8.5h11.5v3a5.75 5.75 0 0 1-11.5 0z r=.5
   line 9.25 8.5 9.25 3.5 line
   line 14.75 8.5 14.75 3.5 line
   line 12 17.25 12 21.25 line
   play draw
+  key fade 0:1 .88:1 1:0
 
 icon light-switch in=home tags=toggle,wall,electricity fit=auto
   rect 5 2.75 14 18.5 2.75
@@ -1042,12 +1037,11 @@ icon jacket in=clothing tags=coat,outerwear,zip,wear fit=auto
 
 icon hoodie in=clothing tags=sweatshirt,casual,streetwear fit=auto
   path M8 6.25 5.1 7.4A3.25 3.25 0 0 0 3 10.4V18.5h3.5v2.75h11V18.5H21v-8.1a3.25 3.25 0 0 0-2.1-3L16 6.25 body r=.75
-  path M7 9C7 5.25 9 2.75 12 2.75S17 5.25 17 9c-1.5 1.5-3 2.25-5 2.25S8.5 10.5 7 9z over
-  path M9.5 8.1c0-1.85 1-2.85 2.5-2.85s2.5 1 2.5 2.85c-.75.6-1.5.9-2.5.9s-1.75-.3-2.5-.9z full w=0
-  line 6.5 13 6.5 18.5
-  line 17.5 13 17.5 18.5
-  line 10.25 14 10.25 16
-  line 13.75 14 13.75 16
+  path M7.25 6.75C7.25 4.25 9 2.75 12 2.75S16.75 4.25 16.75 6.75C16 9.5 14.5 11.5 12 12.75C9.5 11.5 8 9.5 7.25 6.75z over
+  path M9.75 7C10 5.75 10.75 5.5 12 5.5S14 5.75 14.25 7C13.75 8.25 13 9.25 12 10C11 9.25 10.25 8.25 9.75 7z
+  line 6.5 12.5 6.5 18.5
+  line 17.5 12.5 17.5 18.5
+  line 9.75 18 10.75 15.75 13.25 15.75 14.25 18 cut
 
 icon apron in=clothing tags=cooking,chef,kitchen,uniform fit=auto
   path M8.25 7.5V6a3.75 3.75 0 0 1 7.5 0v1.5 line
@@ -1085,9 +1079,9 @@ icon sock in=clothing tags=footwear,wear,warm fit=auto
   path M7 12.5c2 .75 3.75 2.75 4 6 only=outline
 
 icon hat in=clothing tags=fedora,fashion,headwear fit=auto
-  path M6 15.5l1.4-8.25c.4-2.25 1.85-3.15 3.35-2.5.85.35 1.65.35 2.5 0 1.5-.65 2.95.25 3.35 2.5L18 15.5 body
-  line 6.5 12.25 17.5 12.25
-  path M2.75 14.5c2.5 1.75 5.75 2.25 9.25 2.25s6.75-.5 9.25-2.25c-.25 3.25-4 5.5-9.25 5.5s-9-2.25-9.25-5.5z over
+  path M6 15.5l1.4-8.25c.4-2.25 1.85-3.15 3.35-2.5.85.35 1.65.35 2.5 0 1.5-.65 2.95.25 3.35 2.5L18 15.5z
+  line 6.5 11.75 17.5 11.75
+  rect 2.75 15.75 18.5 3.5 1.75 over
 
 icon cap in=clothing tags=baseball,headwear,sport
   path M2.75 17v-3a7.25 7.25 0 0 1 14.5 0v3z only=filled r=.75 at=0,1
@@ -1113,9 +1107,10 @@ icon glove in=clothing tags=hand,winter,warm,wear fit=auto
   rect 7.25 16.5 12.5 4.75 1.25 over
 
 icon scarf in=clothing tags=winter,warm,knit,wear fit=auto
-  rect 5.5 7 4.5 10 1
-  rect 13.75 7 4.5 14.25 1
-  line 13.75 17.25 18.25 17.25
+  path M5.75 7v7h4.5V7 body
+  path M5.75 14v2.5M10.25 14v2.5 line
+  path M13.25 7v11h5V7 body
+  path M13.25 18v3M15.75 18v3M18.25 18v3 line
   rect 3.75 2.75 16.5 6.5 3.25 over
   path M7.75 5.5c1.25.75 2.65 1 4.25 1s3-.25 4.25-1
 

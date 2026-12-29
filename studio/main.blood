@@ -23,6 +23,7 @@ priv struct Loop {
     toast_until: u64 = 0
     title: str = ""
     told: bool = false
+    leaving: Leaving = .Stay
 }
 
 pub fn main() -> u8 {
@@ -66,7 +67,7 @@ priv fn start() -> u8 needs { ui.WindowHost, ui.desktop.Host, std.sys.Env, std.s
     if ask.path is .Some(p) {
         try { app = opened(p, app.dark)? } catch { glyphemia.store.Refused { why } => app.say(why, true) }
     }
-    let sh = ui.Window.open(ask.w, ask.h, "Glyphemia", theme(app.dark), ui.SurfaceMode.Standard { min_w_pt: 1060.0, min_h_pt: 660.0, start_hidden: ask.shot is .Some(_) })
+    let sh = ui.Window.open(ask.w, ask.h, "Glyphemia", theme(app.dark), ui.SurfaceMode.Standard { min_w_pt: 1060.0, min_h_pt: 660.0, unified_toolbar: false, start_hidden: ask.shot is .Some(_) })
     if !sh.is_open() { return 2 }
     let k = Loop {}
     if sh.window_display() is .Some(m) { k.scale = std.f64.max(m.scale.to_f64(), 1.0) }
@@ -84,15 +85,29 @@ priv fn start() -> u8 needs { ui.WindowHost, ui.desktop.Host, std.sys.Env, std.s
     while open {
         keep_fresh(mut sh, mut w, mut d, mut k)
         let kind = w.step_host_with(d, mut sh, draw)
-        if !(kind is ui.engine.FrameKind.Idle) { let _ = sh.present(mut w, kind, w.wants_frame()) }
-        let wait: u64 = if d.app.playing || w.wants_frame() || !d.app.wishes.is_empty() { 4 } else { 60 }
-        open = {
+        // A frame the screen was not ready for stays pending and must be sent again.
+        if !(kind is ui.engine.FrameKind.Idle) || sh.has_pending_submit() { let _ = sh.present(mut w, kind, w.wants_frame()) }
+        let wait: u64 = if d.app.playing || sh.has_pending_submit() || w.wants_frame() || !d.app.wishes.is_empty() { 4 } else { 60 }
+        let alive = {
             let into: [ui.engine.HostEvent] = std.buf.slice_mut<ui.engine.HostEvent>(mut ev, 0u64, 16u64)
             sh.poll_inputs_with(wait, mut into, mut w, mut d, text, draw, hear)
         }
+        // Closing is our decision while the window is up, so unsaved work can be asked about.
+        if !alive {
+            if may_leave(mut d.app, mut k, .Close) { open = false }
+            w.invalidate()
+        }
+        if d.app.answer is .Some(yes) {
+            d.app.answer = .None
+            if answered(mut sh, mut d.app, mut k, yes) { open = false }
+            w.invalidate()
+        }
         while !d.app.wishes.is_empty() {
             let next = (try d.app.wishes.remove(0)).ok()
-            if next is .Some(wish) { grant(mut sh, mut d.app, mut k, wish) }
+            if next is .Some(wish) {
+                grant(mut sh, mut d.app, mut k, wish)
+                w.invalidate()
+            }
         }
         look_at_disk(mut d.app, mut k)
     }
@@ -103,13 +118,17 @@ priv fn start() -> u8 needs { ui.WindowHost, ui.desktop.Host, std.sys.Env, std.s
 priv fn theme(dark: bool) -> ui.tokens.Theme { if dark { .Dark } else { .Light } }
 
 priv fn hear(mut d: Desk, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
+    // Pressing the drawing or choosing an icon hands the keyboard back to the tools.
+    let letting_go = msg is .Down | .Pick | .ToolTo | .ExportPanel | .TabTo | .NewIcon | .Escape
     d.app.on(move msg)
+    if letting_go { cmds.focus(ui.Id.none()) }
     cmds
 }
 
 priv fn opened(path: str, dark: bool) -> App needs { std.sys.Fs } fails { glyphemia.store.Refused } {
+    if !((try std.sys.Fs.exists(path)).ok() ?? true) { fail glyphemia.store.Refused { why: "There is nothing called ${last_part(path)} there any more." } }
     let p = glyphemia.store.open(path)?
-    if p.library.icons.is_empty() { fail glyphemia.store.Refused { why: "`$path` holds no icons" } }
+    if p.library.icons.is_empty() { fail glyphemia.store.Refused { why: "${last_part(path)} holds no icons." } }
     let broken: Option<str> = .None
     for f in p.findings { if broken is .None && f.level is .Error { broken = .Some("Line ${f.line}: ${f.message}") } }
     let a = App.of(move p)
@@ -282,11 +301,19 @@ priv fn fill_shelf(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: 
             w.invalidate()
         }
     }
-    while k.held.len() > KEEP {
-        let old = (try k.held.remove(0)).ok() ?? 0
-        sh.release_image(d.shelf.thumbs[old])
-        d.shelf.thumbs[old] = ui.ImageId.none()
+    if k.held.len() <= KEEP { return }
+    let seen: Set<u64> = Set.new()
+    for r in first..last { if d.app.rows[r] is .Icons { from: a, to: b } { for j in a..b { seen.insert(d.app.hits[j]) } } }
+    let spare = k.held.len() - KEEP
+    let kept: Vec<u64> = []
+    for i in k.held {
+        if spare > 0 && !seen.contains(i) {
+            sh.release_image(d.shelf.thumbs[i])
+            d.shelf.thumbs[i] = ui.ImageId.none()
+            spare -= 1
+        } else { kept.push(i) }
     }
+    k.held = move kept
 }
 
 priv fn thumb(a: App, i: u64, scale: f64) -> glyphemia.Canvas {

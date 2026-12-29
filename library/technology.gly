@@ -98,7 +98,9 @@ icon git-compare in=development tags=diff,branches,changes
 
 icon repository in=development tags=repo,project,book,git
   path M17.75 2.75H7a2.5 2.5 0 0 0-2.5 2.5v13.5a2.5 2.5 0 0 0 2.5 2.5h12.25V4.25a1.5 1.5 0 0 0-1.5-1.5z
-  path M4.5 18.75a2.5 2.5 0 0 1 2.5-2.5h12.25
+  path M4.5 18.75a2.5 2.5 0 0 1 2.5-2.5h12.25 only=outline
+  path M4.5 18.75a2.5 2.5 0 0 1 2.5-2.5h12.25 only=duo
+  path M3 17.75C4.25 16.5 5.5 16.25 7 16.25H20.75 cut only=filled
   line 10.5 7 8.25 9.5 10.5 12
   line 13.5 7 15.75 9.5 13.5 12
 
@@ -131,9 +133,6 @@ icon webhook in=development tags=callback,event,trigger fit=auto
   path M16.5 7.75v7.75a5.5 5.5 0 0 1-11 0V11
   line 2.75 13.75 5.5 11 8.25 13.75
 
-icon plugin in=development tags=extension,addon,puzzle,module
-  path M5.75 7h2.75a2.4 2.4 0 1 1 3.8 0H15a2 2 0 0 1 2 2v2.7a2.4 2.4 0 1 1 0 3.8v2.75a2 2 0 0 1-2 2h-2.7a2.4 2.4 0 1 0-3.8 0H5.75a2 2 0 0 1-2-2V15.5a2.4 2.4 0 1 0 0-3.8V9a2 2 0 0 1 2-2z
-
 icon variable in=development tags=value,parameter,math
   path M7 3.75c-5.5 4.75-5.5 11.75 0 16.5 mirror=12
   path M8.75 8.75l6.5 6.5M15.25 8.75l-6.5 6.5
@@ -156,20 +155,14 @@ icon array in=development tags=list,brackets,items
 icon database in=development tags=storage,sql,data
   use technology-database
 
-icon database-add in=development tags=new,create,storage
+icon database-plus in=development tags=new,create,storage
   use technology-database at=-1,0
   path M17.75 14v7M14.25 17.5h7 over
 
 icon database-search in=development tags=query,find,lookup
   use technology-database at=-1,0
-  circle 16 15.75 3.25 hole only=filled
-  path M19.25 15.75a3.25 3.25 0 1 1-6.5 0a3.25 3.25 0 1 1 6.5 0zM18.35 18.1l2.9 3.15 line over
-
-icon data-table in=development tags=grid,rows,columns,records
-  rect 2.75 4.25 18.5 15.5 2.25
-  line 2.75 9.25 21.25 9.25
-  line 2.75 14.5 21.25 14.5
-  line 9 9.25 9 19.75
+  circle 16.5 15.75 3 line over
+  line 18.75 18 21.25 20.5
 
 icon relation in=development tags=schema,entity,foreign,erd
   rect 2.75 6 5 12 1.5
@@ -209,7 +202,7 @@ icon cloud-download in=development tags=fetch,save,storage
   motion 1400
   use technology-cloud at=0,-2
   path M12 12v9M8.5 17.75l3.5 3.5 3.5-3.5 over
-  play nudge-down
+  key y 0:0 .4:-1.5 .75:0 1:0
 
 icon database-export in=development tags=dump,backup,migrate
   use technology-database at=-1,0
@@ -221,6 +214,7 @@ icon cloud-sync in=development tags=refresh,update,storage
 
 icon cloud-lock in=development tags=secure,private,encrypted
   use technology-cloud at=0,-1.5
+  path M15.25 15.25v-1.5a2.25 2.25 0 0 1 4.5 0v1.5z hole only=filled w=2
   path M15.25 15.25v-1.5a2.25 2.25 0 0 1 4.5 0v1.5 line over
   rect 13.75 15.25 7.5 5.5 1.25 over
 
@@ -242,20 +236,20 @@ icon cube in=development tags=block,object,3d,box
   line 12 11.75 12 21
 
 icon microservices in=development tags=modules,hexagon,architecture fit=auto
-  ngon 12 6.9 4.15 6 r=1
-  ngon 7.1 15.4 4.15 6 r=1
-  ngon 16.9 15.4 4.15 6 r=1
+  ngon 12 12 3.75 6 r=.75
+  line 12 8.25 12 5.5 line about=12,12 repeat=3
+  ngon 12 3.5 2.25 6 r=.5 about=12,12 repeat=3
 
 icon queue in=development tags=message,buffer,fifo,line
-  motion 1400
+  motion 1800
   line 2.75 5.5 21.25 5.5
   line 2.75 18.5 21.25 18.5
   rect 2.75 9.5 4.75 5 1
-  play nudge-right
+  key scale 0:1 .5:1 .7:.75 .9:1 1:1
   rect 9.62 9.5 4.75 5 1
-  play nudge-right
+  key scale 0:1 .3:1 .5:.75 .7:1 1:1
   rect 16.5 9.5 4.75 5 1
-  play nudge-right
+  key scale 0:1 .1:1 .3:.75 .5:1 1:1
 
 icon cache in=development tags=fast,memory,storage,speed
   path M2.75 15.5a2 2 0 0 1 2-2h14.5a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2z
@@ -309,7 +303,7 @@ icon page-error in=development tags=404,broken,crash,browser
   dot 6 6.4 .9
   path M9.5 11.75l5 5M14.5 11.75l-5 5
 
-icon cookie in=development tags=consent,privacy,biscuit
+icon cookie in=development tags=consent,privacy,biscuit,chocolate,snack,sweet
   path M12 2.75a9.25 9.25 0 1 0 9.25 9.25c-2.25.75-4.25-.5-4.25-3-3 .25-5.25-2.25-5-6.25z
   dot 8 9 1.25
   dot 7.75 14.5 1.25
@@ -325,12 +319,6 @@ icon robot in=development tags=bot,automation,android,ai
   dot 9.25 13 1.25 mirror=12
   play blink
   line 9.5 16.75 14.5 16.75
-
-icon ai-spark in=development tags=magic,generate,artificial,intelligence
-  motion 1800
-  path M10 5c.9 5.5 2.5 7.1 8 8-5.5.9-7.1 2.5-8 8-.9-5.5-2.5-7.1-8-8 5.5-.9 7.1-2.5 8-8z at=.75,.25
-  path M18.75 2.75v5M16.25 5.25h5
-  play pulse
 
 icon neural-network in=development tags=ai,deep,learning,model
   circle 4.75 7.25 2
@@ -353,10 +341,10 @@ icon ai-prompt in=development tags=input,ask,generate,command
   line 12 16.5 16.5 16.5
   path M16.9 3c.5 3 1.5 4 4.5 4.5-3 .5-4 1.5-4.5 4.5-.5-3-1.5-4-4.5-4.5 3-.5 4-1.5 4.5-4.5z full over w=.75
 
-icon ai-agent in=development tags=assistant,android,autonomous
-  path M3.5 20.5a8.5 5.25 0 0 1 17 0z
-  circle 12 8.5 5.75 over
-  rect 8.5 7 7 3 1.5 hole
+icon ai-agent in=development tags=assistant,autonomous,bot,copilot
+  circle 9.5 8 4
+  path M2.75 19.75c0-3.4 2.7-5.5 6.75-5.5s6.75 2.1 6.75 5.5a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z
+  path M18 2.75c.6 2.6 1.4 3.4 4 4-2.6.6-3.4 1.4-4 4-.6-2.6-1.4-3.4-4-4 2.6-.6 3.4-1.4 4-4z full w=.5 at=-.25,0
 
 icon chatbot in=development tags=assistant,support,conversation
   path M5.25 6.5h13.5a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H12L7.5 21.25V18.5H5.25a2.5 2.5 0 0 1-2.5-2.5V9a2.5 2.5 0 0 1 2.5-2.5z
@@ -379,8 +367,9 @@ icon workflow in=development tags=process,automation,steps,flow
 icon pipeline in=development tags=stages,ci,process,sequence
   motion 1600
   poly 2.75 6 7.75 6 11.25 12 7.75 18 2.75 18 6.25 12 r=.75
+  key fade 0:1 .25:.25 .5:1 1:1
   poly 12.5 6 17.75 6 21.25 12 17.75 18 12.5 18 16 12 r=.75
-  play nudge-right
+  key fade 0:1 .4:1 .65:.25 .9:1 1:1
 
 icon deploy in=development tags=release,ship,launch,publish
   motion 1400
@@ -388,14 +377,16 @@ icon deploy in=development tags=release,ship,launch,publish
   dot 6.75 17.75
   line 13 17.75 17 17.75
   path M12 11.5V3M8.25 6.75 12 3l3.75 3.75
-  play nudge-up
+  key y 0:0 .4:1 .75:0 1:0
 
 icon rollback in=development tags=revert,undo,restore,version
   motion 2400
   path M4.25 7.5A9 9 0 1 1 3 12.5
-  key turn 0:0 1:-360 about=12,12
+  key turn 0:0 1:-360 ease=linear about=12,12
+  key scale 0:1 .15:.82 .85:.82 1:1 about=12,12
   path M3.5 3v4.75h4.75
-  key turn 0:0 1:-360 about=12,12
+  key turn 0:0 1:-360 ease=linear about=12,12
+  key scale 0:1 .15:.82 .85:.82 1:1 about=12,12
   ngon 12 12 4 6 r=1
 
 icon log in=development tags=history,events,trace,output
@@ -407,18 +398,10 @@ icon log in=development tags=history,events,trace,output
   line 11.5 12 16 12
   line 11.5 16.5 14.5 16.5
 
-icon monitor-pulse in=development tags=uptime,health,status,observability
-  motion 1800
-  rect 2.75 3.5 18.5 13 2.5
-  line 12 16.5 12 20.5
-  line 8 20.5 16 20.5
-  line 6 10.25 8.75 10.25 10.75 6.75 13.5 13.25 15.25 10.25 18 10.25
-  play draw
-
-icon blueprint in=development tags=plan,architecture,design,layout
+icon blueprint in=development tags=plan,architecture,design,house
   rect 2.75 4.5 18.5 15 2
   line 6.75 4.5 6.75 19.5
-  path M10.25 8h7.5v8H14v-3.75h-3.75z cut
+  path M10.25 16v-4.75l3.75-3.25 3.75 3.25V16z cut
 
 icon binary in=development tags=bits,digital,data,zero
   rect 4.5 2.75 5.5 7.5 2.75 line
@@ -427,8 +410,8 @@ icon binary in=development tags=bits,digital,data,zero
   rect 14 13.75 5.5 7.5 2.75 line
 
 icon devops in=development tags=infinity,continuous,loop,lifecycle fit=auto
-  path M12 12C10 9 8.25 7.25 6.75 7.25a3.75 4.75 0 0 0 0 9.5C8.25 16.75 10 15 12 12s3.75-4.75 5.25-4.75a3.75 4.75 0 0 1 0 9.5C15.75 16.75 14 15 12 12z line
-  line 14.75 4.5 17.5 7.25 14.75 10
+  path M13.25 13.75C10.75 10 8.75 7.25 6.75 7.25a3.75 4.75 0 0 0 0 9.5C8.25 16.75 10 15 12 12s3.75-4.75 5.25-4.75a3.75 4.75 0 0 1 0 9.5H15.75 line
+  line 17.75 14.5 15.5 16.75 17.75 19
 
 icon condition in=development tags=if,else,branch,decision fit=auto
   poly 12 2.75 17.25 8 12 13.25 6.75 8 r=1
@@ -459,13 +442,6 @@ icon feature-flag in=development tags=toggle,release,rollout,experiment
   path M4 4.5h12.75a4 4 0 0 1 0 8H4z
   dot 16.5 8.5 1.75
   key x 0:0 .4:-6 .6:-6 1:0
-
-icon performance in=development tags=speed,gauge,benchmark,fast fit=auto
-  motion 1600
-  arc 12 13.75 9.25 155 385
-  line 12 13.75 16 9
-  key turn 0:0 .5:-70 1:0 about=12,13.75
-  circle 12 13.75 1.75 full
 
 icon cron-job in=development tags=schedule,timer,recurring,task
   path M20.25 8A9.25 9.25 0 0 0 4 7.4M3.75 16a9.25 9.25 0 0 0 16.25.6
@@ -587,14 +563,11 @@ icon password in=security tags=secret,pin,credential,login
   play blink
 
 icon keypad in=security tags=pin,code,entry,access
-  rect 4.75 2.75 14.5 18.5 2.5
-  rect 8 5.75 8 3 .75
-  dot 8.75 12.5 1.1
-  dot 12 12.5 1.1
-  dot 15.25 12.5 1.1
-  dot 8.75 16.75 1.1
-  dot 12 16.75 1.1
-  dot 15.25 16.75 1.1
+  rect 4 2.75 16 18.5 2.5
+  dot 8 6.5 1.2 repeat=3 step=4,0
+  dot 8 10.25 1.2 repeat=3 step=4,0
+  dot 8 14 1.2 repeat=3 step=4,0
+  line 10.75 17.75 13.25 17.75
 
 icon two-factor in=security tags=2fa,authentication,verification,mfa
   rect 3.25 2.75 11.5 18.5 2.25
@@ -608,7 +581,7 @@ icon certificate in=security tags=ssl,award,license,verified
   path M15 15v6.25l2-1.5 2 1.5V15z over
   circle 17 13 3.25 over
 
-icon incognito in=security tags=private,anonymous,hidden,browsing
+icon incognito in=security tags=private,anonymous,hidden,browsing,spy,investigator,detective,disguise
   path M6 10.5l1.6-5.6a2 2 0 0 1 2.8-1.25l1.6.85 1.6-.85a2 2 0 0 1 2.8 1.25L18 10.5z
   line 2.75 10.5 21.25 10.5
   circle 7 17.25 3.25
@@ -622,9 +595,12 @@ icon spy in=security tags=detective,agent,espionage,investigator
   path M3.5 21.25c0-3.5 2-5.5 5-6.25l3.5 3.5 3.5-3.5c3 .75 5 2.75 5 6.25z
 
 icon burglar in=security tags=thief,robber,intruder,mask
-  circle 12 12 9.25
-  path M3 10h18M3.6 15.5h16.8
-  dot 8.5 12.75 1.1 mirror=12
+  path M7 7.25a5 4.5 0 0 1 10 0z body
+  use people-jaw at=0,.25
+  line 9 10.75 15 10.75 w=1.35
+  line 6 8 18 8 cut only=filled
+  use people-shoulders
+  line 8 19 16 19 cut
 
 icon firewall in=security tags=network,protection,barrier,block
   motion 900
@@ -634,7 +610,7 @@ icon firewall in=security tags=network,protection,barrier,block
   line 9 3.75 9 9.25
   line 15.5 3.75 15.5 9.25
   line 6 9.25 6 14.75
-  line 9 14.75 9 20.25
+  line 7.5 14.75 7.5 20.25
   path M16.5 10c.5 2.5 4.5 4 4.5 7.25a4.5 4 0 0 1-9 0c0-1.75 1-2.75 2-3.75.25 1 .75 1.5 1.25 1.75 0-2 .25-3.75 1.25-5.25z over
   play pulse about=16.5,21
 
@@ -681,12 +657,15 @@ icon bomb in=security tags=explosive,danger,boom
   play blink
 
 icon dynamite in=security tags=explosive,tnt,blast
-  rect 3.75 9 16.5 12.25 1.75
-  line 9.25 9 9.25 12.75
-  line 14.75 9 14.75 12.75
-  line 3.75 12.75 20.25 12.75
+  rect 3.75 9.25 5.5 12 1.25
+  rect 9.25 9.25 5.5 12 1.25
+  rect 14.75 9.25 5.5 12 1.25
+  line 9.25 8 9.25 22 cut only=filled
+  line 14.75 8 14.75 22 cut only=filled
+  line 3.75 13.25 20.25 13.25
   line 3.75 17.25 20.25 17.25
-  path M12 9V6.25a3 3 0 0 1 3-3h2.5
+  path M12 9.25V6.5a2.75 2.75 0 0 1 2.75-2.75h1.25 line
+  dot 18.75 3.75 1.4
 
 icon handcuffs in=security tags=arrest,police,crime,restrain fit=auto
   circle 6.75 16.5 4 line w=1.2
@@ -752,9 +731,10 @@ icon screwdriver in=tools tags=fix,repair,flathead fit=auto
   line 12 19.5 12 24 w=2 turn=45
 
 icon saw in=tools tags=cut,wood,carpentry,handsaw
-  rect 2.75 6.5 7 10.5 2.5
-  rect 5.75 10 1 3.75 .5 hole
-  poly 9.75 7 21.25 7 21.25 11.5 19.75 15 18 12 16.5 15.5 14.75 12.5 13.25 16 11.5 13 9.75 16
+  rect 2.75 6.25 7 10.5 2.5
+  rect 5.75 9.75 1 3.5 .5 hole
+  poly 9.75 6.75 21.25 8.5 21.25 12 19.75 14 18.25 12.25 16.5 14.75 14.75 12.75 13 15.5 11.25 13.25 9.75 15.75 r=.25
+  line 11 5 11 18 cut only=filled
 
 icon drill in=tools tags=power,bore,cordless,hole
   motion 500
@@ -767,11 +747,15 @@ icon drill in=tools tags=power,bore,cordless,hole
   line 6.5 8 9 8
 
 icon pliers in=tools tags=grip,pinch,wire fit=auto
-  use technology-pliers turn=45
+  path M11.25 .75C8.75 1.75 7.75 4.5 8.5 7.75H15.5C16.25 4.5 15.25 1.75 12.75 .75z turn=45
+  line 12 1 12 5 turn=45
+  path M9.75 11C7 13.5 6.25 17 7.25 20.75 line w=1.5 turn=45
+  path M14.25 11C17 13.5 17.75 17 16.75 20.75 line w=1.5 turn=45
+  circle 12 9.5 2.75 over turn=45
 
 icon axe in=tools tags=chop,wood,hatchet,lumber fit=auto
-  path M10.25 3.75C8.75 3.75 7.25 3 6 1.5c-2 3.5-2 8 0 11.5 1.25-1.5 2.75-2.25 4.25-2.25z turn=45
-  rect 10.25 1.5 3.5 19.25 1.5 turn=45
+  line 12 1.5 12 19.75 w=1.6 turn=45
+  path M12 2.5C9.25 2.5 7 1.75 5.25 .5C3.25 4 3.25 8.25 5.25 11.75C7 10.5 9.25 9.75 12 9.75z turn=45
 
 icon shovel in=tools tags=dig,spade,garden,construction fit=auto
   path M7.5 13h9v4.75c0 2.5-2 4.25-4.5 5.5-2.5-1.25-4.5-3-4.5-5.5z turn=45
@@ -884,7 +868,7 @@ icon blowtorch in=tools tags=welding,flame,solder,gas
   path M6.75 11V8a2.5 2.5 0 0 1 2.5-2.5h3
   poly 12.25 3.75 14.5 3.75 14.5 7.25 12.25 7.25 r=.5
   path M17 7.25V3.75c2 0 3.5.6 4.25 1.75-.75 1.15-2.25 1.75-4.25 1.75z
-  play pulse about=17,5.5
+  key scale 0:1 .3:.7 .6:1 .8:.85 1:1 about=17,5.5
   line 2.75 15.25 10.75 15.25
 
 icon welding-mask in=tools tags=safety,shield,helmet,protection
@@ -986,17 +970,18 @@ icon trowel in=tools tags=masonry,cement,plaster,garden fit=auto
   poly 6.25 12 17.75 12 12 24.5 r=1.75 turn=45
 
 icon chisel in=tools tags=carve,wood,sculpt fit=auto
-  rect 8.75 0 6.5 9 1.75 turn=45
-  line 8.75 3.5 15.25 3.5 turn=45
-  path M10 9h4v6.5l1.25 5.75h-6.5L10 15.5z turn=45
-  line 8 9 16 9 cut only=filled turn=45
+  rect 8.75 -.5 6.5 8.75 2.5 turn=45
+  path M9.5 8.25h5V21.75h-5z body turn=45
+  line 9.5 18.75 14.5 18.75 turn=45
+  line 8 8.25 16 8.25 cut only=filled turn=45
 
-icon caliper in=tools tags=measure,precision,vernier,gauge
-  path M2.75 5.5h18.5V10H7v8.5L2.75 14z
-  path M10.5 10H16v4l-5.5 4.5z
-  line 13 5.5 13 7.25
-  line 17 5.5 17 7.25
-  line 9 5.5 9 7.25
+icon caliper in=tools tags=measure,precision,vernier,gauge fit=auto
+  path M2.75 4h18.5v4.5H6.75V19L2.75 15.25z
+  path M14 8.5h5.5v4.75L14 19z body
+  dot 10.4 13.5 2.25
+  line 10 4 10 5.75
+  line 13.75 4 13.75 5.75
+  line 17.5 4 17.5 5.75
 
 icon utility-knife in=tools tags=cutter,blade,box,craft fit=auto
   path M9 8.5h6v12.75a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z turn=45
@@ -1034,17 +1019,11 @@ icon plumb-bob in=tools tags=vertical,weight,masonry,align
   line 12 2.75 12 6.5
   rect 9.5 6.5 5 3.75 .75
   path M6.5 10.25h11v3.5L12 21.25l-5.5-7.5z
-  line 6 10.25 18 10.25 cut only=filled
+  line 6 8.75 18 8.75 cut only=filled
 
 icon safety-goggles in=tools tags=eyewear,protection,lab,glasses
   path M6 7.25h12a3.25 3.25 0 0 1 3.25 3.25v3A3.25 3.25 0 0 1 18 16.75h-1.5c-1.75 0-2-2.5-4.5-2.5s-2.75 2.5-4.5 2.5H6a3.25 3.25 0 0 1-3.25-3.25v-3A3.25 3.25 0 0 1 6 7.25z
   path M6.25 12.5v-1a1 1 0 0 1 1-1h2.5
-
-icon coil-spring in=tools tags=bounce,suspension,elastic,tension
-  motion 1200
-  line 5.5 2.75 18.5 2.75
-  line 5.5 21.25 18.5 21.25
-  path M12 2.75v2l5 1.5-10 3.5 10 3.5-10 3.5 5 2.5v2
 
 icon hand-plane in=tools tags=wood,smooth,carpentry,shave fit=auto
   path M2.75 15h18.5v3a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z

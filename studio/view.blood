@@ -22,7 +22,9 @@ pub struct Desk {
     pub grid_h: f32 = 600.0
 }
 
-pub const TOP: f32 = 54.0
+/// The strip beside the window buttons. macOS keeps clicks there for moving the window, so it holds no controls.
+pub const STRIP: f32 = 34.0
+pub const TOP: f32 = STRIP + 48.0
 pub const LEFT: f32 = 276.0
 pub const RIGHT: f32 = 304.0
 pub const FOOT: f32 = 188.0
@@ -111,11 +113,12 @@ pub fn draw(d: Desk, mut v: ui.View<Msg>) {
                 }
             }
             if d.app.exporting { export_panel(d, mut v) }
+            if d.app.asking { leave_panel(d, mut v) }
         }
         if !d.app.toast.is_empty() {
-            v.col("toast-at", ui.Box { w: .Fill, h: .Fill, align: .Center, justify: .End, pad: ui.Insets { bottom: FOOT + 20.0 } }) { mut v =>
+            v.col("toast-at", ui.Box { w: .Fill, h: .Fill, align: .Center, justify: .End, pad: ui.Insets { bottom: 22.0 } }) { mut v =>
                 let st = v.style(ui.Style { radius: 10.0, pad: ui.Insets.xy(14.0, 9.0), bg: solid(k.raised), border_w: 1.0, border: solid(if d.app.toast_bad { k.blood } else { k.edge }), shadow_blur: 24.0, shadow_dy: 8.0, shadow_alpha: 0.35, animate: true, fade_exit: true })
-                v.row("toast", ui.Box { style: st, w: .Hug, h: .Hug, gap: 8.0, align: .Center }) { mut v =>
+                v.row("toast", ui.Box { style: st, w: .Hug, h: .Hug, max_w: 560.0, gap: 8.0, align: .Center }) { mut v =>
                     v.describe_live_polite()
                     v.image("i", ui.Size { w: 16.0, h: 16.0 }, picture(d, if d.app.toast_bad { "warn" } else { "check" }, if d.app.toast_bad { 2 } else { 1 }))
                     say(mut v, "t", d.app.toast, 12.5, ui.FACE_MEDIUM, k.ink)
@@ -181,11 +184,18 @@ priv fn welcome(d: Desk, mut v: ui.View<Msg>) {
 priv fn top(d: Desk, mut v: ui.View<Msg>) {
     let k = skin(d.app.dark)
     let a = d.app
-    v.row("top", ui.Box { w: .Fill, h: px(TOP), gap: 4.0, align: .Center, pad: ui.Insets.xy(14.0, 0.0), style: v.style(ui.Style { bg: solid(k.panel) }) }) { mut v =>
-        v.image("mark", ui.Size { w: 26.0, h: 26.0 }, d.shelf.mark)
-        v.row("title", ui.Box { w: px(LEFT - 54.0), h: .Hug, gap: 7.0, align: .Center, pad: ui.Insets { left: 6.0 } }) { mut v =>
-            say(mut v, "lib", a.project.library.family.name, 13.5, ui.FACE_SEMIBOLD, k.ink)
-            if a.is_dirty() { v.rect("unsaved", ui.Box { w: px(6.0), h: px(6.0), style: v.style(ui.Style { radius: 3.0, bg: solid(k.blood) }) }) }
+    v.row("strip", ui.Box { w: .Fill, h: px(STRIP), gap: 7.0, align: .Center, pad: ui.Insets { left: 84.0, right: 14.0 }, style: v.style(ui.Style { bg: solid(k.panel) }) }) { mut v =>
+        v.image("mark", ui.Size { w: 18.0, h: 18.0 }, d.shelf.mark)
+        say(mut v, "lib", a.project.library.family.name, 13.0, ui.FACE_SEMIBOLD, k.ink)
+        if a.is_dirty() { v.rect("unsaved", ui.Box { w: px(6.0), h: px(6.0), style: v.style(ui.Style { radius: 3.0, bg: solid(k.blood) }) }) }
+    }
+    v.row("top", ui.Box { w: .Fill, h: px(TOP - STRIP), gap: 4.0, align: .Center, pad: ui.Insets { right: 14.0 }, style: v.style(ui.Style { bg: solid(k.panel) }) }) { mut v =>
+        v.row("find", ui.Box { w: px(LEFT), h: .Hug, gap: 6.0, align: .Center, pad: ui.Insets { left: 12.0, right: 8.0 } }) { mut v =>
+            let field = v.scope_id().child("query")
+            let st = v.style(ui.Style { radius: 8.0, pad: ui.Insets.xy(10.0, 7.0), bg: solid(k.ground), border_w: 1.0, border: solid(k.edge), color: solid(if a.query.value.is_empty() { k.faint } else { k.ink }), focus_for: field, font: face(12.5, ui.FACE_REGULAR) })
+            v.text_field("query", if a.project.library.icons.len() == 1 { "Search 1 icon" } else { "Search ${grouped(a.project.library.icons.len())} icons" }, a.query, ui.FieldSpec { h: px(32.0), style: st }, |move c| Msg.Query { change: move c })
+            if !a.query.value.is_empty() { knob(mut v, d, "close", "Clear the search", false, true, .ClearQuery) }
+            knob(mut v, d, "plus", "New icon", false, true, .NewIcon)
         }
         knob(mut v, d, "select", "Select (V)", a.tool == .Select, true, .ToolTo { tool: .Select })
         knob(mut v, d, "pen", "Pen (P)", a.tool == .Pen, true, .ToolTo { tool: .Pen })
@@ -210,13 +220,6 @@ priv fn library(d: Desk, mut v: ui.View<Msg>, height: f32) {
     let k = skin(d.app.dark)
     let a = d.app
     v.col("library", ui.Box { w: px(LEFT), h: .Fill, style: v.style(ui.Style { bg: solid(k.panel) }) }) { mut v =>
-        v.row("find", ui.Box { w: .Fill, h: .Hug, gap: 6.0, align: .Center, pad: ui.Insets { left: 12.0, top: 12.0, right: 8.0, bottom: 8.0 } }) { mut v =>
-            let field = v.scope_id().child("query")
-            let st = v.style(ui.Style { radius: 8.0, pad: ui.Insets.xy(10.0, 7.0), bg: solid(k.ground), border_w: 1.0, border: solid(k.edge), color: solid(k.ink), focus_for: field, font: face(12.5, ui.FACE_REGULAR) })
-            v.text_field("query", "Search ${a.project.library.icons.len()} icons", a.query, ui.FieldSpec { h: px(32.0), style: st }, |move c| Msg.Query { change: move c })
-            if !a.query.value.is_empty() { knob(mut v, d, "close", "Clear the search", false, true, .ClearQuery) }
-            knob(mut v, d, "plus", "New icon", false, true, .NewIcon)
-        }
         v.scroll("grid", ui.Box { w: .Fill, h: .Fill }) { mut v =>
             v.col("rows", ui.Box { w: .Fill, h: .Hug, pad: ui.Insets { left: 14.0, right: 14.0, bottom: 24.0 } }) { mut v =>
                 let above: f32 = 0.0
@@ -309,6 +312,13 @@ priv fn middle(d: Desk, mut v: ui.View<Msg>, side: f32) {
             }
         }
     }
+}
+
+/// A count with a comma for the thousands.
+pub fn grouped(n: u64) -> str {
+    if n < 1000 { return "$n" }
+    let low = n % 1000
+    "${grouped(n / 1000)},${if low < 100 { "0" } else { "" }}${if low < 10 { "0" } else { "" }}$low"
 }
 
 priv fn title(s: str) -> str {
@@ -452,8 +462,8 @@ priv fn entry(mut v: ui.View<Msg>, d: Desk, slot: Slot, label: str, w: ui.Sizing
     let name = "slot-$slot"
     v.col("box-$name", ui.Box { w, h: .Hug, gap: 4.0 }) { mut v =>
         hush(mut v, "l", label, k)
-        let st = v.style(ui.Style { radius: 7.0, pad: ui.Insets.xy(9.0, 6.0), bg: solid(k.ground), border_w: 1.0, border: solid(k.edge), color: solid(k.ink), focus_for: v.scope_id().child(name), font: face(12.5, if slot == .Name || slot == .Tags || slot == .Group { ui.FACE_REGULAR } else { ui.FACE_TABULAR_MONO }) })
-        v.field(name, label, d.app.read(slot), ui.FieldSpec { h: px(30.0), style: st }, |move s| Msg.Typed { slot, text: move s })
+        let st = v.style(ui.Style { radius: 7.0, pad: ui.Insets.xy(9.0, 6.0), bg: solid(k.ground), border_w: 1.0, border: solid(k.edge), color: solid(if d.app.read(slot).is_empty() { k.faint } else { k.ink }), focus_for: v.scope_id().child(name), font: face(12.5, if slot == .Name || slot == .Tags || slot == .Group { ui.FACE_REGULAR } else { ui.FACE_TABULAR_MONO }) })
+        v.field(name, if slot == .Tags { "Words to find it by" } else { label }, d.app.read(slot), ui.FieldSpec { h: px(30.0), style: st }, |move s| Msg.Typed { slot, text: move s })
         if !(slot == .Name || slot == .Tags || slot == .Group) {
             let by = match slot { .Turn => 15.0, .Millis => 100.0, .Copies => 1.0, .Width => 0.25, .Round => 0.5, _ => 0.25 }
             v.on_key(.Up, ui.Mods {}, .Bump { slot, by })
@@ -626,7 +636,7 @@ priv fn check(d: Desk, mut v: ui.View<Msg>) {
         let f = d.app.findings[i]
         v.col_ix(i, ui.Box { w: .Fill, h: .Hug, gap: 4.0, style: v.style(ui.Style { radius: 9.0, pad: ui.Insets.all(12.0), bg: solid(k.ground) }) }) { mut v =>
             say(mut v, "c", f.code, 11.5, ui.FACE_MONO, if f.level is .Error { k.blood } else { k.warn })
-            say(mut v, "m", f.message, 12.5, ui.FACE_REGULAR, k.ink)
+            say(mut v, "m", if f.line > 0 && f.level is .Error { "Line ${f.line}: ${f.message}" } else { f.message.clone() }, 12.5, ui.FACE_REGULAR, k.ink)
             if !f.fix.is_empty() { say(mut v, "f", f.fix, 12.0, ui.FACE_REGULAR, k.soft) }
         }
     }
@@ -636,6 +646,9 @@ priv fn export_panel(d: Desk, mut v: ui.View<Msg>) {
     let k = skin(d.app.dark)
     let a = d.app
     v.col("veil", ui.Box { w: .Fill, h: .Fill, align: .Center, justify: .Center, style: v.style(ui.Style { overlay: true, bg: .Some(ui.Color.srgb(0u8, 0u8, 0u8, 0.45)) }) }) { mut v =>
+        // Keys outside an open panel are shut off, so the panel brings its own.
+        v.key(.Escape, ui.Mods {}, .ExportPanel { open: false })
+        v.key(letter('e'), ui.Mods { cmd: true }, .ExportPanel { open: false })
         let st = v.style(ui.Style { overlay: true, radius: 16.0, pad: ui.Insets.all(22.0), bg: solid(k.panel), border_w: 1.0, border: solid(k.edge), shadow_blur: 48.0, shadow_dy: 16.0, shadow_alpha: 0.5 })
         v.col("card", ui.Box { style: st, w: px(420.0), h: .Hug, gap: 12.0 }) { mut v =>
             v.row("head", ui.Box { w: .Fill, h: .Hug, align: .Center }) { mut v =>
@@ -645,7 +658,7 @@ priv fn export_panel(d: Desk, mut v: ui.View<Msg>) {
             }
             hush(mut v, "h1", "Icons", k)
             v.row("scope", ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
-                pick(mut v, d, "all", "All ${a.project.library.icons.len()}", a.export_all, .ScopeTo { all: true })
+                pick(mut v, d, "all", "All ${grouped(a.project.library.icons.len())}", a.export_all, .ScopeTo { all: true })
                 pick(mut v, d, "one", "Only ${a.icon.name}", !a.export_all, .ScopeTo { all: false })
             }
             hush(mut v, "h2", "Files", k)
@@ -665,6 +678,26 @@ priv fn export_panel(d: Desk, mut v: ui.View<Msg>) {
             }
             v.spacer("gap", .Fill, px(4.0))
             push(mut v, d, "go", "Choose a folder", true, .Fill, .Ask { wish: .Export })
+        }
+    }
+}
+
+/// Asks before unsaved work is left behind.
+priv fn leave_panel(d: Desk, mut v: ui.View<Msg>) {
+    let k = skin(d.app.dark)
+    v.col("ask-veil", ui.Box { w: .Fill, h: .Fill, align: .Center, justify: .Center, style: v.style(ui.Style { overlay: true, bg: .Some(ui.Color.srgb(0u8, 0u8, 0u8, 0.45)) }) }) { mut v =>
+        v.key(.Escape, ui.Mods {}, .AnswerTo { how: .Keep })
+        v.key(.Enter, ui.Mods {}, .AnswerTo { how: .Save })
+        let st = v.style(ui.Style { overlay: true, radius: 16.0, pad: ui.Insets.all(22.0), bg: solid(k.panel), border_w: 1.0, border: solid(k.edge), shadow_blur: 48.0, shadow_dy: 16.0, shadow_alpha: 0.5 })
+        v.col("card", ui.Box { style: st, w: px(420.0), h: .Hug, gap: 8.0 }) { mut v =>
+            say(mut v, "t", "Save your changes first?", 17.0, ui.FACE_SEMIBOLD, k.ink)
+            say(mut v, "m", "Changes to ${d.app.project.library.family.name} are not on disk yet.", 13.0, ui.FACE_REGULAR, k.soft)
+            v.spacer("gap", .Fill, px(6.0))
+            v.row("answers", ui.Box { w: .Fill, h: .Hug, gap: 6.0 }) { mut v =>
+                push(mut v, d, "drop", "Discard", false, .Fill, .AnswerTo { how: .Drop })
+                push(mut v, d, "keep", "Keep editing", false, .Fill, .AnswerTo { how: .Keep })
+                push(mut v, d, "save", "Save", true, .Fill, .AnswerTo { how: .Save })
+            }
         }
     }
 }
