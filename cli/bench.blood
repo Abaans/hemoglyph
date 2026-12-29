@@ -1,0 +1,127 @@
+/// Times the engine a stage at a time, and says exactly what each number covers.
+namespace glyphemia.cli
+
+@derive(std.Json)
+pub struct BenchOut {
+    /// Icons a person or an agent wrote.
+    pub authored: u64
+    pub statements: u64
+    pub recipe_bytes: u64
+    pub groups: u64
+    /// Icons whose outline no other icon draws.
+    pub distinct: u64
+    pub exact_copies: u64
+    pub near_copies: u64
+    /// Icons whose filled look differs from the outline.
+    pub filled_differs: u64
+    pub moving: u64
+    /// Looks times weights, per icon.
+    pub variants: u64
+    pub threads: u64
+    pub runs: u64
+    pub parse_ms: f64
+    pub svg_ms: f64
+    pub svg_files: u64
+    pub svg_bytes: u64
+    pub raster_ms: f64
+    pub check_ms: f64
+    pub compare_ms: f64
+    pub write_ms: f64
+    pub written: u64
+}
+
+priv fn median(v: Vec<f64>) -> f64 {
+    let s = v.clone()
+    s.sort_by_key(|x: f64| (x * 1000.0).to_u64())
+    if s.is_empty() { 0.0 } else { s[s.len() / 2] }
+}
+
+priv fn brief(v: f64) -> str { glyphemia.short(v, 2) }
+
+priv fn since(t: u64) -> f64 { (std.perf.now_ns() - t).to_f64() / 1000000.0 }
+
+priv fn bench(o: BenchOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    let l = p.library
+    let texts: Vec<str> = []
+    for s in p.sources { texts.push((try std.sys.Fs.read_text(s.path)).ok() ?? "") }
+    let all = [i for i in 0..l.icons.len()]
+    let looks: Vec<glyphemia.Look> = [.Outline, .Filled, .Duo]
+    let widths = [w.width for w in l.family.weights]
+    let variants = looks.len() * widths.len()
+    let r = BenchOut { authored: all.len(), statements: 0, recipe_bytes: 0, groups: 0, distinct: 0, exact_copies: 0, near_copies: 0, filled_differs: 0, moving: 0, variants, threads: std.tasks.Tasks.width(), runs: o.runs, parse_ms: 0.0, svg_ms: 0.0, svg_files: all.len() * variants, svg_bytes: 0, raster_ms: 0.0, check_ms: 0.0, compare_ms: 0.0, write_ms: 0.0, written: 0 }
+    let groups: Set<str> = Set.new()
+    for i in l.icons {
+        r.statements += i.layers.len()
+        groups.insert(i.group.clone())
+        if i.moves() { r.moving += 1 }
+    }
+    r.groups = groups.len()
+    for t in texts { r.recipe_bytes += t.len() }
+    let parse: Vec<f64> = []
+    let svg: Vec<f64> = []
+    let raster: Vec<f64> = []
+    let check: Vec<f64> = []
+    let compare: Vec<f64> = []
+    let write: Vec<f64> = []
+    for _ in 0..std.num.max(o.runs, 1) {
+        let t = std.perf.now_ns()
+        let n: u64 = 0
+        for x in texts { n += glyphemia.parse(x).library.icons.len() }
+        parse.push(since(t))
+        if n != all.len() { fail glyphemia.store.Refused { why: "parsing gave $n icons, not ${all.len()}" } }
+
+        t = std.perf.now_ns()
+        let sizes = std.tasks.par_map_dynamic(all.view_of(), 4, |i: u64| -> u64 {
+            let b: u64 = 0
+            for k in looks { for w in widths { b += l.draw(l.icons[i], l.family.style(k, w)).svg(l.icons[i], k, glyphemia.SvgOptions { expand: true, digits: l.family.digits }).len() } }
+            b
+        })
+        svg.push(since(t))
+        r.svg_bytes = 0
+        for b in sizes { r.svg_bytes += b }
+
+        t = std.perf.now_ns()
+        let _ = std.tasks.par_map_dynamic(all.view_of(), 4, |i: u64| -> u64 { l.draw(l.icons[i], l.family.style(.Outline, l.family.drawn())).cover(96, .None).px.len() })
+        raster.push(since(t))
+
+        t = std.perf.now_ns()
+        let reports = glyphemia.store.inspect(l, all)
+        check.push(since(t))
+        t = std.perf.now_ns()
+        let twins = glyphemia.copies(reports)
+        compare.push(since(t))
+        r.exact_copies = 0
+        r.near_copies = 0
+        for f in twins { if f.code == "duplicate.exact" { r.exact_copies += 1 } else { r.near_copies += 1 } }
+        r.filled_differs = 0
+        for x in reports { if x.fills { r.filled_differs += 1 } }
+        if o.out is .Some(dir) {
+            let b = glyphemia.store.build(l, all, glyphemia.store.Plan { out: dir.clone(), weights: [w.name.clone() for w in l.family.weights], expand: true })?
+            write.push(b.ms)
+            r.written = b.files
+        }
+    }
+    r.distinct = r.authored - r.exact_copies
+    r.parse_ms = median(parse)
+    r.svg_ms = median(svg)
+    r.raster_ms = median(raster)
+    r.check_ms = median(check)
+    r.compare_ms = median(compare)
+    r.write_ms = median(write)
+    if o.json {
+        say_json(r)
+        return 0
+    }
+    say("authored    ${r.authored} icons, ${r.statements} drawing statements, ${r.recipe_bytes} bytes, ${r.groups} groups\n")
+    say("distinct    ${r.distinct} by outline path; ${r.exact_copies} exact copies, ${r.near_copies} near copies\n")
+    say("looks       ${r.filled_differs} have a filled look unlike their outline; ${r.moving} move\n")
+    say("threads     ${r.threads}, median of ${r.runs} runs\n")
+    say("parse       ${brief(r.parse_ms)} ms, one thread\n")
+    say("svg         ${brief(r.svg_ms)} ms for ${r.svg_files} folded files (${variants} per icon), ${r.svg_bytes} bytes, in memory\n")
+    say("raster      ${brief(r.raster_ms)} ms for ${r.authored} previews at 96 px\n")
+    say("check       ${brief(r.check_ms)} ms, every measurement in three looks\n")
+    say("compare     ${brief(r.compare_ms)} ms, every icon against every other, one thread\n")
+    if r.written > 0 { say("build       ${brief(r.write_ms)} ms for ${r.written} files on disk\n") }
+    0
+}

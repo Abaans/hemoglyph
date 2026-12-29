@@ -1,0 +1,97 @@
+/// Motion: presets, easing, and where a track is at a moment.
+namespace glyphemia
+
+pub const PRESETS: str = "draw spin ring pulse beat bounce shake float blink pop nudge-up nudge-down nudge-left nudge-right"
+
+priv fn track(prop: Prop, keys: Vec<Key>, ease: Ease, about: Option<Pt>) -> Track { Track { prop, keys: keys.clone(), ease, about } }
+@inline priv fn k(t: f64, v: f64) -> Key { Key { t, v } }
+
+/// The tracks a preset stands for. An unknown name gives none.
+pub fn preset(name: str, about: Option<Pt>) -> Vec<Track> {
+    match name {
+        "draw" => [track(.Draw, [k(0.0, 0.0), k(0.7, 1.0), k(1.0, 1.0)], .InOut, about)]
+        "spin" => [track(.Turn, [k(0.0, 0.0), k(1.0, 360.0)], .Linear, about)]
+        "ring" => [track(.Turn, [k(0.0, 0.0), k(0.12, 14.0), k(0.28, -12.0), k(0.44, 9.0), k(0.6, -6.0), k(0.76, 3.0), k(1.0, 0.0)], .InOut, about)]
+        "pulse" => [track(.Scale, [k(0.0, 1.0), k(0.5, 0.88), k(1.0, 1.0)], .InOut, about)]
+        "beat" => [track(.Scale, [k(0.0, 1.0), k(0.14, 0.86), k(0.28, 1.0), k(0.42, 0.9), k(0.7, 1.0), k(1.0, 1.0)], .Out, about)]
+        "bounce" => [track(.Y, [k(0.0, 0.0), k(0.3, -2.0), k(0.55, 0.0), k(0.7, -0.75), k(0.85, 0.0), k(1.0, 0.0)], .InOut, about)]
+        "shake" => [track(.X, [k(0.0, 0.0), k(0.15, -1.5), k(0.35, 1.5), k(0.55, -1.0), k(0.75, 0.6), k(1.0, 0.0)], .InOut, about)]
+        "float" => [track(.Y, [k(0.0, 0.0), k(0.5, -1.25), k(1.0, 0.0)], .InOut, about)]
+        "blink" => [track(.Fade, [k(0.0, 1.0), k(0.45, 0.15), k(0.9, 1.0), k(1.0, 1.0)], .InOut, about)]
+        "pop" => [track(.Scale, [k(0.0, 0.4), k(0.6, 1.0), k(1.0, 1.0)], .Back, about), track(.Fade, [k(0.0, 0.0), k(0.25, 1.0), k(1.0, 1.0)], .Out, about)]
+        "nudge-up" => [track(.Y, [k(0.0, 0.0), k(0.35, -2.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut, about)]
+        "nudge-down" => [track(.Y, [k(0.0, 0.0), k(0.35, 2.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut, about)]
+        "nudge-left" => [track(.X, [k(0.0, 0.0), k(0.35, -2.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut, about)]
+        "nudge-right" => [track(.X, [k(0.0, 0.0), k(0.35, 2.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut, about)]
+        _ => []
+    }
+}
+
+/// The CSS `cubic-bezier` handles of an ease.
+pub fn Ease.handles(e: Ease) -> (f64, f64, f64, f64) {
+    match e {
+        .Linear => (0.0, 0.0, 1.0, 1.0)
+        .In => (0.55, 0.0, 1.0, 0.45)
+        .Out => (0.0, 0.55, 0.45, 1.0)
+        .InOut => (0.45, 0.0, 0.55, 1.0)
+        .Back => (0.34, 1.4, 0.64, 1.0)
+    }
+}
+
+pub fn Ease.at(e: Ease, x: f64) -> f64 {
+    if e is .Linear || x <= 0.0 || x >= 1.0 { return x }
+    let (x1, y1, x2, y2) = e.handles()
+    let lo: f64 = 0.0
+    let hi: f64 = 1.0
+    for _ in 0..30u64 {
+        let t = (lo + hi) * 0.5
+        let u = 1.0 - t
+        if 3.0 * u * u * t * x1 + 3.0 * u * t * t * x2 + t * t * t < x { lo = t } else { hi = t }
+    }
+    let t = (lo + hi) * 0.5
+    let u = 1.0 - t
+    3.0 * u * u * t * y1 + 3.0 * u * t * t * y2 + t * t * t
+}
+
+/// The value of a track at `t` from 0 to 1.
+pub fn Track.at(tr: Track, t: f64) -> f64 {
+    let n = tr.keys.len()
+    if t <= tr.keys[0].t { return tr.keys[0].v }
+    for i in 1..n {
+        let a = tr.keys[i - 1]
+        let b = tr.keys[i]
+        if t <= b.t { return a.v + (b.v - a.v) * tr.ease.at((t - a.t) / (b.t - a.t)) }
+    }
+    tr.keys[n - 1].v
+}
+
+/// Where a set of tracks puts a drawing at one moment.
+@derive(Copy)
+pub struct Pose {
+    pub place: Affine = Affine {}
+    pub fade: f64 = 1.0
+    pub draw: f64 = 1.0
+}
+
+pub fn pose_at(tracks: Vec<Track>, t: f64, center: Pt) -> Pose {
+    let p = Pose {}
+    for tr in tracks {
+        let v = tr.at(t)
+        let c = tr.about ?? center
+        match tr.prop {
+            .Turn => p.place = p.place.after(Affine.turn_at(v, c))
+            .X => p.place = p.place.after(Affine.move_by(v, 0.0))
+            .Y => p.place = p.place.after(Affine.move_by(0.0, v))
+            .Scale => p.place = p.place.after(Affine.scale_at(v, v, c))
+            .Fade => p.fade *= std.f64.clamp(v, 0.0, 1.0)
+            .Draw => p.draw = std.f64.min(p.draw, std.f64.clamp(v, 0.0, 1.0))
+        }
+    }
+    p
+}
+
+pub fn Icon.moves(i: Icon) -> bool {
+    if !i.tracks.is_empty() { return true }
+    for l in i.layers { if !l.tracks.is_empty() { return true } }
+    false
+}

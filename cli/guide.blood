@@ -1,0 +1,4 @@
+/// The guide that `glyphemia guide` prints.
+namespace glyphemia.cli
+
+pub const GUIDE: str = "guide pending\n"

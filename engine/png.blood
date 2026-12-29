@@ -1,0 +1,180 @@
+/// PNG stills, animated PNGs and labelled contact sheets.
+namespace glyphemia
+
+pub struct Ink { pub r: u8 = 0, pub g: u8 = 0, pub b: u8 = 0 }
+
+/// Eight-bit RGBA pixels.
+pub struct Canvas {
+    pub w: u64
+    pub h: u64
+    pub px: Vec<u8>
+}
+
+pub fn Canvas.filled(w: u64, h: u64, c: Ink) -> Canvas {
+    let px = Vec.with_capacity<u8>(w * h * 4)
+    for _ in 0..w * h {
+        px.push(c.r)
+        px.push(c.g)
+        px.push(c.b)
+        px.push(255)
+    }
+    Canvas { w, h, px }
+}
+
+/// Coverage as ink on nothing.
+pub fn Cover.canvas(c: Cover, ink: Ink) -> Canvas {
+    let px = Vec.with_capacity<u8>(c.px.len() * 4)
+    for a in c.px {
+        px.push(ink.r)
+        px.push(ink.g)
+        px.push(ink.b)
+        px.push((a * 255.0 + 0.5).to_u8())
+    }
+    Canvas { w: c.w, h: c.h, px }
+}
+
+/// Lays coverage over what is there.
+pub fn Canvas.paint(mut to: Canvas, c: Cover, x: u64, y: u64, ink: Ink) {
+    for j in 0..c.h {
+        for i in 0..c.w {
+            let a = c.px[j * c.w + i]
+            if a <= 0.0 || x + i >= to.w || y + j >= to.h { continue }
+            let at = ((y + j) * to.w + x + i) * 4
+            to.px[at] = blend(to.px[at], ink.r, a)
+            to.px[at + 1] = blend(to.px[at + 1], ink.g, a)
+            to.px[at + 2] = blend(to.px[at + 2], ink.b, a)
+            to.px[at + 3] = blend(to.px[at + 3], 255, a)
+        }
+    }
+}
+
+@inline priv fn blend(under: u8, over: u8, a: f32) -> u8 { (under.to_f32() * (1.0 - a) + over.to_f32() * a + 0.5).to_u8() }
+
+priv fn big32(mut out: Vec<u8>, v: u32) {
+    out.push((v >> 24).to_u8())
+    out.push((v >> 16).to_u8())
+    out.push((v >> 8).to_u8())
+    out.push(v.to_u8())
+}
+
+priv fn big16(mut out: Vec<u8>, v: u32) {
+    out.push((v >> 8).to_u8())
+    out.push(v.to_u8())
+}
+
+priv fn chunk(mut out: Vec<u8>, kind: str, body: Vec<u8>) {
+    big32(mut out, body.len().to_u32())
+    let from = out.len()
+    for b in std.bytes.of_str(kind) { out.push(b) }
+    for b in body { out.push(b) }
+    let crc = std.hash.crc32(out.view_of()[from..])
+    big32(mut out, crc)
+}
+
+priv fn packed(c: Canvas) -> Vec<u8> {
+    let raw = Vec.with_capacity<u8>((c.w * 4 + 1) * c.h)
+    for y in 0..c.h {
+        raw.push(0)
+        for i in 0..c.w * 4 { raw.push(c.px[y * c.w * 4 + i]) }
+    }
+    std.compress.deflate.deflate_zlib(raw)
+}
+
+priv fn png_head(c: Canvas) -> Vec<u8> {
+    let out: Vec<u8> = [137, 80, 78, 71, 13, 10, 26, 10]
+    let h: Vec<u8> = []
+    big32(mut h, c.w.to_u32())
+    big32(mut h, c.h.to_u32())
+    h.push(8)
+    h.push(6)
+    h.push(0)
+    h.push(0)
+    h.push(0)
+    chunk(mut out, "IHDR", h)
+    out
+}
+
+pub fn Canvas.png(c: Canvas) -> Vec<u8> {
+    let out = png_head(c)
+    chunk(mut out, "IDAT", packed(c))
+    chunk(mut out, "IEND", [])
+    out
+}
+
+/// An animated PNG. Frames share one size; `ms` is the length of each.
+pub fn apng(frames: Vec<Canvas>, ms: u32, once: bool) -> Vec<u8> {
+    let out = png_head(frames[0])
+    let actl: Vec<u8> = []
+    big32(mut actl, frames.len().to_u32())
+    big32(mut actl, if once { 1 } else { 0 })
+    chunk(mut out, "acTL", actl)
+    let seq: u32 = 0
+    for i in 0..frames.len() {
+        let f: Vec<u8> = []
+        big32(mut f, seq)
+        seq += 1
+        big32(mut f, frames[i].w.to_u32())
+        big32(mut f, frames[i].h.to_u32())
+        big32(mut f, 0)
+        big32(mut f, 0)
+        big16(mut f, ms)
+        big16(mut f, 1000)
+        f.push(0)
+        f.push(0)
+        chunk(mut out, "fcTL", f)
+        let data = packed(frames[i])
+        if i == 0 {
+            chunk(mut out, "IDAT", data)
+        } else {
+            let body: Vec<u8> = []
+            big32(mut body, seq)
+            seq += 1
+            for b in data { body.push(b) }
+            chunk(mut out, "fdAT", body)
+        }
+    }
+    chunk(mut out, "IEND", [])
+    out
+}
+
+/// A drawing's motion as an animated PNG at `fps`.
+pub fn Drawing.apng(d: Drawing, icon: Icon, size: u64, fps: u64, ink: Ink) -> Vec<u8> {
+    let n = std.num.max(icon.motion_ms.to_u64() * fps / 1000, 2)
+    let frames: Vec<Canvas> = []
+    for i in 0..n {
+        // A loop leaves out the last moment, which is the first again.
+        let t = i.to_f64() / (if icon.once { n - 1 } else { n }).to_f64()
+        frames.push(d.cover(size, .Some(t)).canvas(ink))
+    }
+    apng(frames, (icon.motion_ms.to_u64() / n).to_u32(), icon.once)
+}
+
+// Three by five letters for sheet labels, a to z, 0 to 9 and a dash: one row per three bits from the top.
+const BITS: [u16; 37] = [11245, 27566, 14627, 27502, 31143, 31140, 14699, 23533, 29847, 4714, 23469, 18727, 24557, 27501, 11114, 27556, 11123, 27565, 14478, 29842, 23407, 23402, 23549, 23213, 23186, 29351, 31599, 11415, 29671, 29647, 23497, 31183, 31215, 29330, 31727, 31695, 448]
+
+/// Writes a small label, clipped at `max` pixels.
+pub fn Canvas.label(mut to: Canvas, s: str, x: u64, y: u64, scale: u64, max: u64, ink: Ink) {
+    let at = x
+    let b: [u8] = s
+    for ch in b {
+        if at + 3 * scale > x + max { return }
+        let i: u64 = if ch >= 'a' && ch <= 'z' { (ch - 'a').to_u64() } else if ch >= '0' && ch <= '9' { (ch - '0').to_u64() + 26 } else { 36 }
+        for r in 0..5u64 {
+            for c in 0..3u64 {
+                if (BITS[i].to_u64() >> (14 - r * 3 - c)) & 1 == 1 {
+                    for dy in 0..scale { for dx in 0..scale { to.dot_at(at + c * scale + dx, y + r * scale + dy, ink) } }
+                }
+            }
+        }
+        at += 4 * scale
+    }
+}
+
+priv fn Canvas.dot_at(mut to: Canvas, x: u64, y: u64, ink: Ink) {
+    if x >= to.w || y >= to.h { return }
+    let at = (y * to.w + x) * 4
+    to.px[at] = ink.r
+    to.px[at + 1] = ink.g
+    to.px[at + 2] = ink.b
+    to.px[at + 3] = 255
+}

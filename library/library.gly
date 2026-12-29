@@ -1,0 +1,9 @@
+library glyphemia author=Glyphemia license=MIT
+  grid 24
+  live 20
+  weights light=1.25 regular=1.5 bold=2
+  corners round
+  cut 1
+  gap 1.5
+  dot 0.8
+  digits 2

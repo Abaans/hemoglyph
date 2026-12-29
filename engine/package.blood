@@ -1,0 +1,11 @@
+/// The Glyphemia engine: recipes, geometry, styles, motion, exports and checks.
+/// It never touches the host. The CLI and the studio both call this package.
+Package {
+    name: "glyphemia"
+    version: "0.1.0"
+    caps: []
+    deps: [
+        Dep { name: "image", source: .Blood, caps: [] }
+        Dep { name: "xml", source: .Blood, caps: [] }
+    ]
+}

@@ -1,0 +1,127 @@
+/// Writes a library back as recipe text. One library has one spelling.
+namespace glyphemia
+
+priv fn n(v: f64) -> str { short(v, 4) }
+priv fn at(p: Pt) -> str { "${n(p.x)},${n(p.y)}" }
+priv fn xy(p: Pt) -> str { "${n(p.x)} ${n(p.y)}" }
+
+priv fn list(pts: Vec<Pt>) -> str { std.text.join([xy(p) for p in pts], " ") }
+
+pub fn Role.word(r: Role) -> str {
+    match r { .Auto => "auto", .Body => "body", .Hole => "hole", .Cut => "cut", .Line => "line", .Invert => "invert" }
+}
+
+pub fn Shape.text(s: Shape) -> str {
+    match s {
+        .Line(pts) => "line ${list(pts)}"
+        .Poly(pts) => "poly ${list(pts)}"
+        .Rect { x, y, w, h, r } => if r == 0.0 { "rect ${n(x)} ${n(y)} ${n(w)} ${n(h)}" } else { "rect ${n(x)} ${n(y)} ${n(w)} ${n(h)} ${n(r)}" }
+        .Circle { c, r } => "circle ${xy(c)} ${n(r)}"
+        .Ellipse { c, rx, ry } => "ellipse ${xy(c)} ${n(rx)} ${n(ry)}"
+        .Arc { c, r, from, to } => "arc ${xy(c)} ${n(r)} ${n(from)} ${n(to)}"
+        .Dot { c, r } => if r == 0.0 { "dot ${xy(c)}" } else { "dot ${xy(c)} ${n(r)}" }
+        .Star { c, outer, inner, n: k } => "star ${xy(c)} ${n(outer)} ${n(inner)} $k"
+        .Ngon { c, r, n: k } => "ngon ${xy(c)} ${n(r)} $k"
+        .Gear { c, outer, inner, n: k } => "gear ${xy(c)} ${n(outer)} ${n(inner)} $k"
+        .Path { data, .. } => "path $data"
+        .Use(part) => "use $part"
+    }
+}
+
+/// One layer as its statement, without the motion.
+pub fn Layer.text(l: Layer) -> str {
+    let out = l.shape.text()
+    if !(l.role is .Auto) { out = "$out ${l.role.word()}" }
+    if l.full { out = "$out full" }
+    if l.over { out = "$out over" }
+    if l.only is .Some(k) { out = "$out only=${k.name()}" }
+    if l.round != 0.0 { out = "$out r=${n(l.round)}" }
+    if l.width != 1.0 { out = "$out w=${n(l.width)}" }
+    if !(l.at == Pt {}) { out = "$out at=${at(l.at)}" }
+    if l.scale.x != 1.0 || l.scale.y != 1.0 { out = if l.scale.x == l.scale.y { "$out scale=${n(l.scale.x)}" } else { "$out scale=${at(l.scale)}" } }
+    if l.turn != 0.0 { out = "$out turn=${n(l.turn)}" }
+    if l.about is .Some(p) { out = "$out about=${at(p)}" }
+    if l.copies != 1 { out = "$out repeat=${l.copies}" }
+    if l.step is .Some(p) { out = "$out step=${at(p)}" }
+    if l.mirror is .Some(x) { out = "$out mirror=${n(x)}" }
+    out
+}
+
+pub fn Track.text(t: Track) -> str {
+    let out = "key ${t.prop.name()}"
+    for k in t.keys { out = "$out ${n(k.t)}:${n(k.v)}" }
+    if !(t.ease is .InOut) { out = "$out ease=${t.ease.name()}" }
+    if t.about is .Some(p) { out = "$out about=${at(p)}" }
+    out
+}
+
+/// Motion lines, using a preset's name where the tracks are exactly that preset.
+priv fn motion_lines(tracks: Vec<Track>, mut out: str) {
+    let i: u64 = 0
+    while i < tracks.len() {
+        let took: u64 = 0
+        for name in PRESETS.split(" ") {
+            let p = preset(name, tracks[i].about)
+            if i + p.len() > tracks.len() { continue }
+            let same = true
+            for j in 0..p.len() { if p[j].text() != tracks[i + j].text() { same = false } }
+            if same {
+                let pivot = if tracks[i].about is .Some(q) { " about=${at(q)}" } else { "" }
+                out = "$out  play $name$pivot\n"
+                took = p.len()
+                break
+            }
+        }
+        if took == 0 {
+            out = "$out  ${tracks[i].text()}\n"
+            took = 1
+        }
+        i += took
+    }
+}
+
+priv fn notes_into(notes: Vec<str>, pad: str, mut out: str) { for x in notes { out = if x.is_empty() { "$out$pad#\n" } else { "$out$pad# $x\n" } } }
+
+priv fn block(i: Icon, word: str) -> str {
+    let out = ""
+    notes_into(i.notes, "", mut out)
+    out = "$out$word ${i.name}"
+    if !i.group.is_empty() { out = "$out in=${i.group}" }
+    if !i.tags.is_empty() { out = "$out tags=${std.text.join(i.tags, ",")}" }
+    match i.fit { .None => {}, .Auto => out = "$out fit=auto", .Circle => out = "$out fit=circle", .Square => out = "$out fit=square", .Wide => out = "$out fit=wide", .Tall => out = "$out fit=tall" }
+    out = "$out\n"
+    if i.motion_ms != 1000 || i.once { out = "$out  motion ${i.motion_ms}${if i.once { " once" } else { "" }}\n" }
+    motion_lines(i.tracks, mut out)
+    for l in i.layers {
+        notes_into(l.notes, "  ", mut out)
+        out = "$out  ${l.text()}\n"
+        motion_lines(l.tracks, mut out)
+    }
+    out
+}
+
+/// One icon as recipe text.
+pub fn Icon.text(i: Icon) -> str { block(i, "icon") }
+
+pub fn Family.text(f: Family) -> str {
+    let out = ""
+    notes_into(f.notes, "", mut out)
+    out = "${out}library ${f.name}"
+    if !f.author.is_empty() { out = "$out author=${f.author}" }
+    if !f.license.is_empty() { out = "$out license=${f.license}" }
+    let weights = std.text.join(["${w.name}=${n(w.width)}" for w in f.weights], " ")
+    let corners = match f.corners { .Round => "round", .Sharp => "sharp" }
+    "$out\n  grid ${n(f.grid)}\n  live ${n(f.live)}\n  weights $weights\n  corners $corners\n  cut ${n(f.cut)}\n  gap ${n(f.gap)}\n  dot ${n(f.dot)}\n  digits ${f.digits}\n"
+}
+
+/// The whole library as recipe text.
+pub fn Library.text(l: Library, with_family: bool) -> str {
+    let out: Vec<str> = []
+    if with_family { out.push(l.family.text()) }
+    for p in l.parts { out.push(block(p, "part")) }
+    for i in l.icons { out.push(block(i, "icon")) }
+    let tail = ""
+    notes_into(l.notes, "", mut tail)
+    if !tail.is_empty() { out.push(tail) }
+    std.text.join(out, "\n")
+}

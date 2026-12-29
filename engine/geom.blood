@@ -1,0 +1,380 @@
+/// Points, transforms, cubic segments and paths.
+namespace glyphemia
+
+/// A point or vector in icon units. `y` grows downward, as in SVG.
+@derive(Copy, Eq)
+pub struct Pt {
+    pub x: f64 = 0.0
+    pub y: f64 = 0.0
+}
+
+@inline pub fn pt(x: f64, y: f64) -> Pt { Pt { x, y } }
+@inline pub fn Pt.add(a: Pt, b: Pt) -> Pt { Pt { x: a.x + b.x, y: a.y + b.y } }
+@inline pub fn Pt.sub(a: Pt, b: Pt) -> Pt { Pt { x: a.x - b.x, y: a.y - b.y } }
+@inline pub fn Pt.mul(a: Pt, k: f64) -> Pt { Pt { x: a.x * k, y: a.y * k } }
+@inline pub fn Pt.mix(a: Pt, b: Pt, t: f64) -> Pt { Pt { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t } }
+@inline pub fn Pt.dot(a: Pt, b: Pt) -> f64 { a.x * b.x + a.y * b.y }
+@inline pub fn Pt.cross(a: Pt, b: Pt) -> f64 { a.x * b.y - a.y * b.x }
+@inline pub fn Pt.len(a: Pt) -> f64 { (a.x * a.x + a.y * a.y).sqrt() }
+@inline pub fn Pt.dist(a: Pt, b: Pt) -> f64 { a.sub(b).len() }
+
+/// The unit vector along `a`, or zero when `a` has no length.
+pub fn Pt.unit(a: Pt) -> Pt {
+    let n = a.len()
+    if n < 0.000000001 { Pt {} } else { a.mul(1.0 / n) }
+}
+
+/// A quarter turn: the left-hand normal on a y-down canvas is `(y, -x)`.
+@inline pub fn Pt.normal(a: Pt) -> Pt { Pt { x: a.y, y: 0.0 - a.x } }
+
+/// `[a c e; b d f]`, the SVG matrix order.
+@derive(Copy, Eq)
+pub struct Affine {
+    pub a: f64 = 1.0
+    pub b: f64 = 0.0
+    pub c: f64 = 0.0
+    pub d: f64 = 1.0
+    pub e: f64 = 0.0
+    pub f: f64 = 0.0
+}
+
+@inline pub fn Affine.apply(m: Affine, p: Pt) -> Pt {
+    Pt { x: m.a * p.x + m.c * p.y + m.e, y: m.b * p.x + m.d * p.y + m.f }
+}
+
+/// `m` after `n`: the point goes through `n` first.
+pub fn Affine.after(m: Affine, n: Affine) -> Affine {
+    Affine {
+        a: m.a * n.a + m.c * n.b
+        b: m.b * n.a + m.d * n.b
+        c: m.a * n.c + m.c * n.d
+        d: m.b * n.c + m.d * n.d
+        e: m.a * n.e + m.c * n.f + m.e
+        f: m.b * n.e + m.d * n.f + m.f
+    }
+}
+
+pub fn Affine.is_identity(m: Affine) -> bool { m == Affine {} }
+pub fn Affine.move_by(x: f64, y: f64) -> Affine { Affine { e: x, f: y } }
+
+/// Scales about `p`.
+pub fn Affine.scale_at(sx: f64, sy: f64, p: Pt) -> Affine {
+    Affine { a: sx, d: sy, e: p.x - sx * p.x, f: p.y - sy * p.y }
+}
+
+/// Turns clockwise by `deg` about `p`, as SVG's `rotate` does. Quarter turns are exact.
+pub fn Affine.turn_at(deg: f64, p: Pt) -> Affine {
+    let q = deg.rem_euclid(360.0)
+    let (s, c) = if q == 0.0 { (0.0f64, 1.0f64) } else if q == 90.0 { (1.0f64, 0.0f64) } else if q == 180.0 { (0.0f64, -1.0f64) } else if q == 270.0 { (-1.0f64, 0.0f64) } else { (deg * std.f64.PI / 180.0).sin_cos() }
+    Affine { a: c, b: s, c: 0.0 - s, d: c, e: p.x - c * p.x + s * p.y, f: p.y - s * p.x - c * p.y }
+}
+
+/// One cubic. A straight segment keeps `line` set so it exports as one.
+@derive(Copy, Eq)
+pub struct Seg {
+    pub a: Pt
+    pub b: Pt
+    pub c: Pt
+    pub d: Pt
+    pub line: bool = false
+}
+
+@inline pub fn Seg.straight(a: Pt, d: Pt) -> Seg {
+    Seg { a, b: a.mix(d, 0.3333333333333333), c: a.mix(d, 0.6666666666666666), d, line: true }
+}
+
+@inline pub fn Seg.at(s: Seg, t: f64) -> Pt {
+    if s.line { return s.a.mix(s.d, t) }
+    let u = 1.0 - t
+    let k0 = u * u * u
+    let k1 = 3.0 * u * u * t
+    let k2 = 3.0 * u * t * t
+    let k3 = t * t * t
+    Pt {
+        x: k0 * s.a.x + k1 * s.b.x + k2 * s.c.x + k3 * s.d.x
+        y: k0 * s.a.y + k1 * s.b.y + k2 * s.c.y + k3 * s.d.y
+    }
+}
+
+/// The first derivative at `t`.
+pub fn Seg.speed(s: Seg, t: f64) -> Pt {
+    if s.line { return s.d.sub(s.a) }
+    let u = 1.0 - t
+    s.b.sub(s.a).mul(3.0 * u * u).add(s.c.sub(s.b).mul(6.0 * u * t)).add(s.d.sub(s.c).mul(3.0 * t * t))
+}
+
+/// The second derivative at `t`.
+pub fn Seg.bend(s: Seg, t: f64) -> Pt {
+    if s.line { return Pt {} }
+    let p = s.c.sub(s.b.mul(2.0)).add(s.a).mul(6.0 * (1.0 - t))
+    p.add(s.d.sub(s.c.mul(2.0)).add(s.b).mul(6.0 * t))
+}
+
+/// The unit direction at an end, looking past control points that sit on it.
+pub fn Seg.heading(s: Seg, at_end: bool) -> Pt {
+    if s.line { return s.d.sub(s.a).unit() }
+    if at_end {
+        let v = s.d.sub(s.c)
+        if v.len() > 0.000001 { return v.unit() }
+        let w = s.d.sub(s.b)
+        if w.len() > 0.000001 { return w.unit() }
+    } else {
+        let v = s.b.sub(s.a)
+        if v.len() > 0.000001 { return v.unit() }
+        let w = s.c.sub(s.a)
+        if w.len() > 0.000001 { return w.unit() }
+    }
+    s.d.sub(s.a).unit()
+}
+
+/// The part of `s` between `t0` and `t1`.
+pub fn Seg.part(s: Seg, t0: f64, t1: f64) -> Seg {
+    if s.line { return Seg.straight(s.at(t0), s.at(t1)) }
+    if t0 == 0.0 && t1 == 1.0 { return s }
+    let p = s.at(t0)
+    let q = s.at(t1)
+    let k = (t1 - t0) / 3.0
+    Seg { a: p, b: p.add(s.speed(t0).mul(k)), c: q.sub(s.speed(t1).mul(k)), d: q }
+}
+
+pub fn Seg.flip(s: Seg) -> Seg { Seg { a: s.d, b: s.c, c: s.b, d: s.a, line: s.line } }
+
+pub fn Seg.map(s: Seg, m: Affine) -> Seg {
+    Seg { a: m.apply(s.a), b: m.apply(s.b), c: m.apply(s.c), d: m.apply(s.d), line: s.line }
+}
+
+/// How many straight pieces keep `s` within `tol` of itself.
+pub fn Seg.pieces(s: Seg, tol: f64) -> u64 {
+    if s.line { return 1 }
+    let u = s.a.sub(s.b.mul(2.0)).add(s.c).len()
+    let v = s.b.sub(s.c.mul(2.0)).add(s.d).len()
+    let n = (0.75 * std.f64.max(u, v) / tol).sqrt().ceil()
+    if n < 1.0 { 1 } else if n > 256.0 { 256 } else { n.to_u64() }
+}
+
+/// Approximate arc length.
+pub fn Seg.len(s: Seg) -> f64 {
+    if s.line { return s.a.dist(s.d) }
+    let n = s.pieces(0.01) + 1
+    let last = s.a
+    let sum: f64 = 0.0
+    for i in 1..=n {
+        let p = s.at(i.to_f64() / n.to_f64())
+        sum += last.dist(p)
+        last = p
+    }
+    sum
+}
+
+pub struct Contour {
+    pub segs: Vec<Seg> = []
+    pub closed: bool = false
+}
+
+pub fn Contour.len(c: Contour) -> f64 {
+    let n: f64 = 0.0
+    for s in c.segs { n += s.len() }
+    n
+}
+
+pub fn Contour.flip(c: Contour) -> Contour {
+    let out = Vec.with_capacity<Seg>(c.segs.len())
+    let i = c.segs.len()
+    while i > 0 {
+        i -= 1
+        out.push(c.segs[i].flip())
+    }
+    Contour { segs: out, closed: c.closed }
+}
+
+/// The part of `c` between two fractions of its length, as an open contour.
+pub fn Contour.trim(c: Contour, from: f64, to: f64) -> Contour {
+    let total = c.len()
+    let lo = from * total
+    let hi = to * total
+    let out: Vec<Seg> = []
+    let at: f64 = 0.0
+    for s in c.segs {
+        let n = s.len()
+        let t0 = (lo - at) / n
+        let t1 = (hi - at) / n
+        if n > 0.0 && t1 > 0.0 && t0 < 1.0 {
+            let lo_t = std.f64.max(t0, 0.0)
+            let hi_t = std.f64.min(t1, 1.0)
+            if hi_t - lo_t > 0.0001 { out.push(s.part(lo_t, hi_t)) }
+        }
+        at += n
+    }
+    Contour { segs: out, closed: c.closed && from <= 0.0 && to >= 1.0 }
+}
+
+pub struct Path {
+    pub contours: Vec<Contour> = []
+}
+
+pub fn Path.map(p: Path, m: Affine) -> Path {
+    let out = Vec.with_capacity<Contour>(p.contours.len())
+    for c in p.contours {
+        out.push(Contour { segs: [s.map(m) for s in c.segs], closed: c.closed })
+    }
+    Path { contours: out }
+}
+
+pub fn Path.is_empty(p: Path) -> bool { p.contours.is_empty() }
+
+pub fn Path.seg_count(p: Path) -> u64 {
+    let n: u64 = 0
+    for c in p.contours { n += c.segs.len() }
+    n
+}
+
+@derive(Copy, Eq)
+pub struct Box2 {
+    pub x0: f64 = 1000000.0
+    pub y0: f64 = 1000000.0
+    pub x1: f64 = -1000000.0
+    pub y1: f64 = -1000000.0
+}
+
+pub fn Box2.is_empty(b: Box2) -> bool { b.x1 < b.x0 }
+pub fn Box2.w(b: Box2) -> f64 { if b.is_empty() { 0.0 } else { b.x1 - b.x0 } }
+pub fn Box2.h(b: Box2) -> f64 { if b.is_empty() { 0.0 } else { b.y1 - b.y0 } }
+pub fn Box2.center(b: Box2) -> Pt { Pt { x: (b.x0 + b.x1) * 0.5, y: (b.y0 + b.y1) * 0.5 } }
+pub fn Box2.grow(b: Box2, by: f64) -> Box2 { Box2 { x0: b.x0 - by, y0: b.y0 - by, x1: b.x1 + by, y1: b.y1 + by } }
+
+pub fn Box2.add(mut b: Box2, p: Pt) {
+    if p.x < b.x0 { b.x0 = p.x }
+    if p.x > b.x1 { b.x1 = p.x }
+    if p.y < b.y0 { b.y0 = p.y }
+    if p.y > b.y1 { b.y1 = p.y }
+}
+
+pub fn Path.bounds(p: Path) -> Box2 {
+    let b = Box2 {}
+    for c in p.contours {
+        for s in c.segs {
+            let n = s.pieces(0.002)
+            b.add(s.a)
+            for i in 1..=n { b.add(s.at(i.to_f64() / n.to_f64())) }
+        }
+    }
+    b
+}
+
+/// Signed area: positive when the contour runs clockwise on a y-down canvas.
+pub fn Contour.area(c: Contour) -> f64 {
+    let sum: f64 = 0.0
+    for s in c.segs {
+        if s.line {
+            sum += s.a.cross(s.d)
+        } else {
+            let n = s.pieces(0.002)
+            let last = s.a
+            for i in 1..=n {
+                let p = s.at(i.to_f64() / n.to_f64())
+                sum += last.cross(p)
+                last = p
+            }
+        }
+    }
+    sum * 0.5
+}
+
+/// Builds a path command by command.
+pub struct Pen {
+    pub path: Path = Path {}
+    segs: Vec<Seg> = []
+    start: Pt = Pt {}
+    pub at: Pt = Pt {}
+}
+
+pub fn Pen.flush(mut p: Pen, closed: bool) {
+    if !p.segs.is_empty() {
+        let segs = std.mem.take(mut p.segs)
+        p.path.contours.push(Contour { segs, closed })
+    }
+}
+
+pub fn Pen.move_to(mut p: Pen, to: Pt) {
+    p.flush(false)
+    p.start = to
+    p.at = to
+}
+
+pub fn Pen.line_to(mut p: Pen, to: Pt) {
+    if p.at.dist(to) > 0.0000001 { p.segs.push(Seg.straight(p.at, to)) }
+    p.at = to
+}
+
+pub fn Pen.cubic_to(mut p: Pen, b: Pt, c: Pt, d: Pt) {
+    if p.at.dist(b) + b.dist(c) + c.dist(d) > 0.0000001 { p.segs.push(Seg { a: p.at, b, c, d }) }
+    p.at = d
+}
+
+pub fn Pen.quad_to(mut p: Pen, q: Pt, d: Pt) {
+    p.cubic_to(p.at.mix(q, 0.6666666666666666), d.mix(q, 0.6666666666666666), d)
+}
+
+pub fn Pen.close(mut p: Pen) {
+    if p.at.dist(p.start) > 0.0000001 { p.segs.push(Seg.straight(p.at, p.start)) }
+    p.at = p.start
+    p.flush(true)
+}
+
+/// Appends an elliptical arc by center, sweeping `sweep` radians from `a0`.
+pub fn Pen.arc(mut p: Pen, center: Pt, rx: f64, ry: f64, tilt: f64, a0: f64, sweep: f64) {
+    let n = std.f64.max((sweep.abs() / 1.5707963267948966 - 0.000001).ceil(), 1.0).to_u64()
+    let step = sweep / n.to_f64()
+    let k = 1.3333333333333333 * (step * 0.25).tan()
+    let (st, ct) = tilt.sin_cos()
+    let place = Affine { a: rx * ct, b: rx * st, c: 0.0 - ry * st, d: ry * ct, e: center.x, f: center.y }
+    for i in 0..n {
+        let (s0, c0) = (a0 + step * i.to_f64()).sin_cos()
+        let (s1, c1) = (a0 + step * (i + 1).to_f64()).sin_cos()
+        p.cubic_to(place.apply(pt(c0 - k * s0, s0 + k * c0)), place.apply(pt(c1 + k * s1, s1 - k * c1)), place.apply(pt(c1, s1)))
+    }
+}
+
+/// SVG's endpoint arc.
+pub fn Pen.arc_to(mut p: Pen, rx_in: f64, ry_in: f64, tilt_deg: f64, large: bool, clockwise: bool, to: Pt) {
+    let from = p.at
+    if from.dist(to) < 0.0000001 { return }
+    let rx = rx_in.abs()
+    let ry = ry_in.abs()
+    if rx < 0.000001 || ry < 0.000001 {
+        p.line_to(to)
+        return
+    }
+    let tilt = tilt_deg * std.f64.PI / 180.0
+    let (st, ct) = tilt.sin_cos()
+    let half = from.sub(to).mul(0.5)
+    let x = ct * half.x + st * half.y
+    let y = ct * half.y - st * half.x
+    let grow = (x * x) / (rx * rx) + (y * y) / (ry * ry)
+    if grow > 1.0 {
+        let k = grow.sqrt()
+        rx *= k
+        ry *= k
+    }
+    let den = rx * rx * y * y + ry * ry * x * x
+    let q = std.f64.max((rx * rx * ry * ry - den) / den, 0.0).sqrt()
+    if large == clockwise { q = 0.0 - q }
+    let cx = q * rx * y / ry
+    let cy = 0.0 - q * ry * x / rx
+    let mid = from.mix(to, 0.5)
+    let center = Pt { x: ct * cx - st * cy + mid.x, y: st * cx + ct * cy + mid.y }
+    let a0 = ((y - cy) / ry).atan2((x - cx) / rx)
+    let a1 = ((0.0 - y - cy) / ry).atan2((0.0 - x - cx) / rx)
+    let sweep = a1 - a0
+    if clockwise && sweep < 0.0 { sweep += std.f64.TAU }
+    if !clockwise && sweep > 0.0 { sweep -= std.f64.TAU }
+    p.arc(center, rx, ry, tilt, a0, sweep)
+    // The caller's end point is exact; the arc's own is only nearly so.
+    if !p.segs.is_empty() { p.segs[p.segs.len() - 1].d = to }
+    p.at = to
+}
+
+pub fn Pen.into_path(move p: Pen) -> Path {
+    p.flush(false)
+    p.path
+}

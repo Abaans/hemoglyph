@@ -1,0 +1,111 @@
+/// Exact-area coverage, for previews, checks and PNGs.
+namespace glyphemia
+
+/// Coverage from 0 to 1 on a `w` by `h` pixel grid.
+pub struct Cover {
+    pub w: u64
+    pub h: u64
+    pub px: Vec<f32>
+}
+
+pub fn Cover.new(w: u64, h: u64) -> Cover { Cover { w, h, px: Vec.filled<f32>(w * h, 0.0) } }
+
+/// Adds one downward or upward edge to the running-difference buffer.
+priv fn edge_into(mut acc: [f32], w: u64, h: u64, a_in: Pt, b_in: Pt) {
+    if a_in.y == b_in.y { return }
+    let (a, b, dir) = if a_in.y < b_in.y { (a_in, b_in, 1.0f64) } else { (b_in, a_in, -1.0f64) }
+    let hf = h.to_f64()
+    if b.y <= 0.0 || a.y >= hf { return }
+    let slope = (b.x - a.x) / (b.y - a.y)
+    let y0 = std.f64.max(a.y, 0.0)
+    let y1 = std.f64.min(b.y, hf)
+    let x = a.x + (y0 - a.y) * slope
+    let wf = w.to_f64()
+    let stride = w + 2
+    let row = y0.to_u64()
+    let y = y0
+    while y < y1 && row < h {
+        let ny = std.f64.min((row + 1).to_f64(), y1)
+        let dy = ny - y
+        let nx = x + slope * dy
+        let d = dir * dy
+        let l = std.f64.clamp(std.f64.min(x, nx), 0.0, wf)
+        let r = std.f64.clamp(std.f64.max(x, nx), 0.0, wf)
+        let base = row * stride
+        let li = l.floor()
+        let i = li.to_u64()
+        if r <= li + 1.0 {
+            let mid = 1.0 - ((l + r) * 0.5 - li)
+            acc[base + i] += (d * mid).to_f32()
+            acc[base + i + 1] += (d * (1.0 - mid)).to_f32()
+        } else {
+            // The edge crosses several pixels: share its height by the area each one keeps.
+            let inv = 1.0 / (r - l)
+            let first = 1.0 - (l - li)
+            let area0 = 0.5 * inv * first * first
+            acc[base + i] += (d * area0).to_f32()
+            let ri = r.ceil()
+            let last = ri.to_u64()
+            let tail = r - ri + 1.0
+            let am = 0.5 * inv * tail * tail
+            if last == i + 2 {
+                acc[base + i + 1] += (d * (1.0 - area0 - am)).to_f32()
+            } else {
+                let a1 = inv * (1.5 - (l - li))
+                acc[base + i + 1] += (d * (a1 - area0)).to_f32()
+                for k in (i + 2)..(last - 1) { acc[base + k] += (d * inv).to_f32() }
+                let a2 = a1 + (last - i - 3).to_f64() * inv
+                acc[base + last - 1] += (d * (1.0 - a2 - am)).to_f32()
+            }
+            acc[base + last] += (d * am).to_f32()
+        }
+        x = nx
+        y = ny
+        row += 1
+    }
+}
+
+/// Coverage of `p` after `m`, whose output is in pixels.
+pub fn Path.cover(p: Path, m: Affine, w: u64, h: u64) -> Cover {
+    let acc = Vec.filled<f32>((w + 2) * h, 0.0)
+    for c in p.contours {
+        for s0 in c.segs {
+            let s = s0.map(m)
+            let n = s.pieces(0.05)
+            let last = s.a
+            for i in 1..=n {
+                let q = if i == n { s.d } else { s.at(i.to_f64() / n.to_f64()) }
+                edge_into(mut acc.items.slice_mut(0, acc.len()), w, h, last, q)
+                last = q
+            }
+        }
+    }
+    let out = Cover.new(w, h)
+    for y in 0..h {
+        let sum: f32 = 0.0
+        for x in 0..w {
+            sum += acc[y * (w + 2) + x]
+            out.px[y * w + x] = std.f32.min(sum.abs(), 1.0)
+        }
+    }
+    out
+}
+
+/// The same answer as `fold`, reached a pixel at a time. Checks compare the two.
+pub fn stack_cover(plies: [Ply], m: Affine, w: u64, h: u64) -> Cover {
+    let out = Cover.new(w, h)
+    for p in plies {
+        let c = p.shape.cover(m, w, h)
+        let alpha = p.alpha.to_f32()
+        for i in 0..out.px.len() {
+            let a = c.px[i] * alpha
+            let was = out.px[i]
+            out.px[i] = match p.mode {
+                .Add => std.f32.max(was, a)
+                .Cut => std.f32.min(was, 1.0 - a)
+                .Invert => was + a - 2.0 * was * a
+            }
+        }
+    }
+    out
+}

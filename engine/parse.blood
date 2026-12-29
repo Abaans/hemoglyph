@@ -1,0 +1,667 @@
+/// Reads recipe text. A bad statement is reported and skipped; the rest still loads.
+namespace glyphemia
+
+@derive(Copy)
+priv struct Tok { from: u64, to: u64 }
+
+priv struct Reader {
+    out: Library = Library {}
+    findings: Vec<Finding> = []
+    notes: Vec<str> = []
+    line: u32 = 0
+    /// What indented statements belong to.
+    home: Home = .None
+}
+
+@derive(Copy, Eq)
+priv enum Home { None, Family, Part, Icon }
+
+pub struct Parsed {
+    pub library: Library
+    pub findings: Vec<Finding>
+}
+
+/// Decimal text to a number, without a locale and the same on every machine.
+pub fn read_number(b: [u8], mut at: u64) -> Option<f64> {
+    let i = at
+    let neg = false
+    if i < b.len() && (b[i] == '-' || b[i] == '+') {
+        neg = b[i] == '-'
+        i += 1
+    }
+    let whole: u64 = 0
+    let scale: u64 = 1
+    let digits: u64 = 0
+    while i < b.len() && b[i] >= '0' && b[i] <= '9' {
+        if whole < 100000000000000 { whole = whole * 10 + (b[i] - '0').to_u64() }
+        digits += 1
+        i += 1
+    }
+    if i < b.len() && b[i] == '.' {
+        i += 1
+        while i < b.len() && b[i] >= '0' && b[i] <= '9' {
+            if whole < 100000000000000 && scale < 1000000000 {
+                whole = whole * 10 + (b[i] - '0').to_u64()
+                scale *= 10
+            }
+            digits += 1
+            i += 1
+        }
+    }
+    if digits == 0 { return .None }
+    let v = whole.to_f64() / scale.to_f64()
+    if i + 1 < b.len() && (b[i] == 'e' || b[i] == 'E') {
+        let k = i + 1
+        let down = b[k] == '-'
+        if b[k] == '-' || b[k] == '+' { k += 1 }
+        let e: u64 = 0
+        let any = false
+        while k < b.len() && b[k] >= '0' && b[k] <= '9' && e < 100 {
+            e = e * 10 + (b[k] - '0').to_u64()
+            any = true
+            k += 1
+        }
+        if any {
+            for _ in 0..e { if down { v /= 10.0 } else { v *= 10.0 } }
+            i = k
+        }
+    }
+    at = i
+    .Some(if neg { 0.0 - v } else { v })
+}
+
+priv fn number(s: str) -> Option<f64> {
+    let b: [u8] = s
+    let at: u64 = 0
+    let .Some(v) = read_number(b, mut at) else { return .None }
+    if at == b.len() { .Some(v) } else { .None }
+}
+
+/// Reads SVG path data. `.None` marks text that is not path data.
+pub fn read_path(d: str) -> Option<Path> {
+    let b: [u8] = d
+    let p = Pen {}
+    let at: u64 = 0
+    let cmd: u8 = 0
+    let last: u8 = 0
+    let ctrl = Pt {}
+    let n: [f64; 7] = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    while true {
+        while at < b.len() && (b[at] == ' ' || b[at] == ',' || b[at] == '\t' || b[at] == '\n' || b[at] == '\r') { at += 1 }
+        if at >= b.len() { break }
+        let c = b[at]
+        let fresh = (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')
+        if fresh {
+            cmd = c
+            at += 1
+        } else if cmd == 0 || cmd == 'z' || cmd == 'Z' {
+            return .None
+        }
+        if last == 0 && cmd != 'M' && cmd != 'm' { return .None }
+        let up = if cmd >= 'a' { cmd - 32 } else { cmd }
+        let want: u64 = match up { 'M' | 'L' | 'T' => 2, 'H' | 'V' => 1, 'C' => 6, 'S' | 'Q' => 4, 'A' => 7, 'Z' => 0, _ => 99 }
+        if want == 99 { return .None }
+        for i in 0..want {
+            while at < b.len() && (b[at] == ' ' || b[at] == ',' || b[at] == '\t' || b[at] == '\n' || b[at] == '\r') { at += 1 }
+            if up == 'A' && (i == 3 || i == 4) {
+                // Arc flags may run into the next number.
+                if at >= b.len() || (b[at] != '0' && b[at] != '1') { return .None }
+                n[i] = (b[at] - '0').to_f64()
+                at += 1
+            } else {
+                let .Some(v) = read_number(b, mut at) else { return .None }
+                n[i] = v
+            }
+        }
+        let o = if cmd >= 'a' { p.at } else { Pt {} }
+        match up {
+            'M' => {
+                p.move_to(pt(o.x + n[0], o.y + n[1]))
+                cmd = if cmd == 'm' { 'l' } else { 'L' }
+            }
+            'L' => p.line_to(pt(o.x + n[0], o.y + n[1]))
+            'H' => p.line_to(pt(o.x + n[0], p.at.y))
+            'V' => p.line_to(pt(p.at.x, o.y + n[0]))
+            'C' => {
+                ctrl = pt(o.x + n[2], o.y + n[3])
+                p.cubic_to(pt(o.x + n[0], o.y + n[1]), ctrl, pt(o.x + n[4], o.y + n[5]))
+            }
+            'S' => {
+                let first = if last == 'C' || last == 'S' { p.at.mul(2.0).sub(ctrl) } else { p.at }
+                ctrl = pt(o.x + n[0], o.y + n[1])
+                p.cubic_to(first, ctrl, pt(o.x + n[2], o.y + n[3]))
+            }
+            'Q' => {
+                ctrl = pt(o.x + n[0], o.y + n[1])
+                p.quad_to(ctrl, pt(o.x + n[2], o.y + n[3]))
+            }
+            'T' => {
+                ctrl = if last == 'Q' || last == 'T' { p.at.mul(2.0).sub(ctrl) } else { p.at }
+                p.quad_to(ctrl, pt(o.x + n[0], o.y + n[1]))
+            }
+            'A' => p.arc_to(n[0], n[1], n[2], n[3] == 1.0, n[4] == 1.0, pt(o.x + n[5], o.y + n[6]))
+            _ => p.close()
+        }
+        last = up
+    }
+    let path = Pen.into_path(move p)
+    if path.is_empty() { .None } else { .Some(move path) }
+}
+
+priv fn Reader.say(mut r: Reader, level: Level, code: str, col: u64, move message: str, move fix: str) {
+    let icon = match r.home {
+        .Icon => if r.out.icons.is_empty() { "" } else { r.out.icons[r.out.icons.len() - 1].name.clone() }
+        .Part => if r.out.parts.is_empty() { "" } else { r.out.parts[r.out.parts.len() - 1].name.clone() }
+        _ => ""
+    }
+    r.findings.push(Finding { level, code: code.clone(), icon, line: r.line, col: (col + 1).to_u32(), message, fix })
+}
+
+const SHAPES: str = "line poly rect circle ellipse arc dot star ngon gear path use"
+const STATEMENTS: str = "line poly rect circle ellipse arc dot star ngon gear path use motion key play"
+const WORDS: str = "auto body hole cut line invert full over at= scale= turn= about= repeat= step= mirror= w= r= only="
+
+/// The word in `list` closest to `s`, when one is close enough to suggest.
+pub fn nearest(s: str, list: Vec<str>) -> Option<str> {
+    let best: u64 = 3
+    let pick: Option<str> = .None
+    for w in list {
+        let d = edit_distance(s, w)
+        if d < best && d < w.len() {
+            best = d
+            pick = .Some(w.clone())
+        }
+    }
+    pick
+}
+
+priv fn edit_distance(a: str, b: str) -> u64 {
+    let row: Vec<u64> = []
+    for j in 0..=b.len() { row.push(j) }
+    for i in 0..a.len() {
+        let diag = row[0]
+        row[0] = i + 1
+        for j in 0..b.len() {
+            let up = row[j + 1]
+            let sub = if a.byte(i) == b.byte(j) { diag } else { diag + 1 }
+            row[j + 1] = std.num.min(std.num.min(up + 1, row[j] + 1), sub)
+            diag = up
+        }
+    }
+    row[b.len()]
+}
+
+priv fn did_you_mean(s: str, list: str) -> str {
+    match nearest(s, list.split(" ")) {
+        .Some(w) => "did you mean `$w`?"
+        .None => "expected one of: $list"
+    }
+}
+
+/// Splits a statement at spaces.
+priv fn tokens(b: [u8], from: u64, to: u64) -> Vec<Tok> {
+    let out: Vec<Tok> = []
+    let i = from
+    while i < to {
+        while i < to && (b[i] == ' ' || b[i] == '\t' || b[i] == '\r') { i += 1 }
+        let start = i
+        while i < to && b[i] != ' ' && b[i] != '\t' && b[i] != '\r' { i += 1 }
+        if i > start { out.push(Tok { from: start, to: i }) }
+    }
+    out
+}
+
+/// Whether `s` can name an icon: lowercase letters, digits and inner dashes.
+pub fn good_name(s: str) -> bool {
+    let b: [u8] = s
+    if b.is_empty() || b.len() > 64 || b[0] == '-' || b[b.len() - 1] == '-' { return false }
+    for c in b { if !((c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-') { return false } }
+    true
+}
+
+/// `key=value`, split; the value is empty when there is no `=`.
+priv fn pair(s: str) -> (str, str) {
+    let i = s.find("=") ?? s.len()
+    if i == s.len() { (s.clone(), "") } else { (s[0..i].clone(), s[i + 1..].clone()) }
+}
+
+priv fn point(s: str) -> Option<Pt> {
+    let i = s.find(",") ?? s.len()
+    if i == s.len() { return .None }
+    let .Some(x) = number(s[0..i]) else { return .None }
+    let .Some(y) = number(s[i + 1..]) else { return .None }
+    .Some(pt(x, y))
+}
+
+/// Reads recipe text into a library.
+pub fn parse(text: str) -> Parsed {
+    let r = Reader {}
+    parse_into(text, mut r)
+    r.out.notes = std.mem.take(mut r.notes)
+    Parsed { library: r.out, findings: r.findings }
+}
+
+priv fn parse_into(text: str, mut r: Reader) {
+    let b: [u8] = text
+    let at: u64 = 0
+    while at < b.len() {
+        r.line += 1
+        let end = at
+        while end < b.len() && b[end] != '\n' { end += 1 }
+        let stop = at
+        while stop < end && b[stop] != '#' { stop += 1 }
+        if stop < end { r.notes.push(text[stop + 1..end].trim()) }
+        let indented = at < end && (b[at] == ' ' || b[at] == '\t')
+        let from = at
+        while from < stop {
+            let semi = from
+            while semi < stop && b[semi] != ';' { semi += 1 }
+            let toks = tokens(b, from, semi)
+            if !toks.is_empty() { statement(text, at, toks, indented || from > at, mut r) }
+            from = semi + 1
+        }
+        at = end + 1
+    }
+}
+
+priv fn statement(text: str, base: u64, toks: Vec<Tok>, inner: bool, mut r: Reader) {
+    let words = Vec.with_capacity<str>(toks.len())
+    for t in toks { words.push(text[t.from..t.to].clone()) }
+    let col = toks[0].from - base
+    if !inner {
+        match words[0] {
+            "library" => {
+                r.home = .Family
+                r.out.family.notes = std.mem.take(mut r.notes)
+                if words.len() > 1 { r.out.family.name = words[1].clone() }
+                for i in 2..words.len() {
+                    let (k, v) = pair(words[i])
+                    match k {
+                        "author" => r.out.family.author = v
+                        "license" => r.out.family.license = v
+                        _ => r.say(.Error, "syntax.attribute", toks[i].from - base, "`$k` is not a library attribute", "use author= or license=")
+                    }
+                }
+            }
+            "icon" => header(words, toks, base, .Icon, mut r)
+            "part" => header(words, toks, base, .Part, mut r)
+            w => {
+                let known = STATEMENTS.split(" ").contains(w)
+                r.say(.Error, "syntax.header", col, "`$w` does not start a library, part or icon", if known { "indent it under an icon" } else { did_you_mean(w, "library icon part") })
+            }
+        }
+        return
+    }
+    match r.home {
+        .None => r.say(.Error, "syntax.orphan", col, "`${words[0]}` belongs to no icon", "start one with `icon <name>`")
+        .Family => family_rule(words, col, mut r)
+        _ => icon_statement(text, base, words, toks, mut r)
+    }
+}
+
+priv fn header(words: Vec<str>, toks: Vec<Tok>, base: u64, home: Home, mut r: Reader) {
+    r.home = home
+    let name = if words.len() > 1 { words[1].clone() } else { "" }
+    let icon = Icon { name: name.clone(), notes: std.mem.take(mut r.notes), line: r.line }
+    let bad: Vec<(u64, str)> = []
+    for i in 2..words.len() {
+        let (k, v) = pair(words[i])
+        match k {
+            "in" => icon.group = v
+            "tags" => icon.tags = [t.clone() for t in v.split(",") if !t.is_empty()]
+            "fit" => {
+                icon.fit = match v { "auto" => .Auto, "circle" => .Circle, "square" => .Square, "wide" => .Wide, "tall" => .Tall, _ => .None }
+                if icon.fit is .None && v != "none" { bad.push((toks[i].from - base, words[i].clone())) }
+            }
+            _ => bad.push((toks[i].from - base, words[i].clone()))
+        }
+    }
+    let twin = if home is .Icon { r.out.find(name) is .Some(_) } else { r.out.part(name) is .Some(_) }
+    if home is .Icon { r.out.icons.push(move icon) } else { r.out.parts.push(move icon) }
+    if !good_name(name) { r.say(.Error, "name.format", toks[0].from - base, "`$name` is not a name", "use lowercase letters, digits and dashes, as in `arrow-up`") }
+    if twin { r.say(.Error, "name.duplicate", toks[0].from - base, "`$name` is defined twice", "rename or remove one") }
+    for w in bad { r.say(.Error, "syntax.attribute", w.0, "cannot read `${w.1}`", "use in=, tags=a,b or fit=auto|circle|square|wide|tall") }
+}
+
+priv fn family_rule(words: Vec<str>, col: u64, mut r: Reader) {
+    let v: Option<f64> = if words.len() > 1 { number(words[1]) } else { .None }
+    match words[0] {
+        "weights" => {
+            let out: Vec<Weight> = []
+            for i in 1..words.len() {
+                let (k, n) = pair(words[i])
+                if number(n) is .Some(width) && width > 0.0 && width < 8.0 { out.push(Weight { name: k, width }) } else { r.say(.Error, "family.weight", col, "cannot read `${words[i]}`", "write name=width, as in regular=1.5") }
+            }
+            if !out.is_empty() { r.out.family.weights = move out }
+            return
+        }
+        "corners" => {
+            let w = if words.len() > 1 { words[1].clone() } else { "" }
+            match w {
+                "round" => r.out.family.corners = .Round
+                "sharp" => r.out.family.corners = .Sharp
+                _ => r.say(.Error, "family.corners", col, "cannot read `$w`", "write `corners round` or `corners sharp`")
+            }
+            return
+        }
+        _ => {}
+    }
+    let .Some(n) = v else {
+        r.say(.Error, "family.rule", col, "`${words[0]}` needs a number", did_you_mean(words[0], "grid live weights cut gap dot corners digits"))
+        return
+    }
+    match words[0] {
+        "grid" if n >= 8.0 && n <= 1024.0 => r.out.family.grid = n
+        "live" if n > 0.0 => r.out.family.live = n
+        "cut" if n > 0.0 && n < 8.0 => r.out.family.cut = n
+        "gap" if n >= 0.0 && n < 8.0 => r.out.family.gap = n
+        "dot" if n > 0.0 && n < 8.0 => r.out.family.dot = n
+        "digits" if n >= 0.0 && n <= 4.0 => r.out.family.digits = n.to_u64()
+        w => r.say(.Error, "family.rule", col, "`$w ${words[1]}` is not a family rule", did_you_mean(w, "grid live weights cut gap dot corners digits"))
+    }
+}
+
+priv fn push_track(mut r: Reader, move t: Track) {
+    let n = if r.home is .Icon { r.out.icons.len() } else { r.out.parts.len() }
+    if r.home is .Icon { put_track(mut r.out.icons[n - 1], move t) } else { put_track(mut r.out.parts[n - 1], move t) }
+}
+
+priv fn put_track(mut i: Icon, move t: Track) {
+    let n = i.layers.len()
+    if n == 0 { i.tracks.push(move t) } else { i.layers[n - 1].tracks.push(move t) }
+}
+
+pub fn Prop.name(p: Prop) -> str {
+    match p { .Turn => "turn", .X => "x", .Y => "y", .Scale => "scale", .Fade => "fade", .Draw => "draw" }
+}
+
+pub fn Ease.name(e: Ease) -> str {
+    match e { .Linear => "linear", .In => "in", .Out => "out", .InOut => "inout", .Back => "back" }
+}
+
+priv fn read_ease(s: str) -> Option<Ease> {
+    match s { "linear" => .Some(.Linear), "in" => .Some(.In), "out" => .Some(.Out), "inout" => .Some(.InOut), "back" => .Some(.Back), _ => .None }
+}
+
+priv fn read_prop(s: str) -> Option<Prop> {
+    match s { "turn" => .Some(.Turn), "x" => .Some(.X), "y" => .Some(.Y), "scale" => .Some(.Scale), "fade" => .Some(.Fade), "draw" => .Some(.Draw), _ => .None }
+}
+
+priv fn icon_statement(text: str, base: u64, words: Vec<str>, toks: Vec<Tok>, mut r: Reader) {
+    let col = toks[0].from - base
+    match words[0] {
+        "motion" => {
+            let ms = if words.len() > 1 { number(words[1]) ?? -1.0 } else { -1.0 }
+            let mode = if words.len() > 2 { words[2].clone() } else { "loop" }
+            if ms < 50.0 || ms > 60000.0 || (mode != "loop" && mode != "once") {
+                r.say(.Error, "motion.length", col, "cannot read this motion", "write `motion 1200` or `motion 600 once`, in milliseconds")
+                return
+            }
+            let n = if r.home is .Icon { r.out.icons.len() } else { r.out.parts.len() }
+            if r.home is .Icon {
+                r.out.icons[n - 1].motion_ms = ms.to_u32()
+                r.out.icons[n - 1].once = mode == "once"
+            } else {
+                r.out.parts[n - 1].motion_ms = ms.to_u32()
+                r.out.parts[n - 1].once = mode == "once"
+            }
+        }
+        "key" => {
+            let p: Option<Prop> = if words.len() > 1 { read_prop(words[1]) } else { .None }
+            let .Some(prop) = p else {
+                r.say(.Error, "motion.property", col, "`key` needs a property", "use one of: turn x y scale fade draw")
+                return
+            }
+            let t = Track { prop, keys: [] }
+            for i in 2..words.len() {
+                let (k, v) = pair(words[i])
+                let c = toks[i].from - base
+                if k == "ease" {
+                    let .Some(e) = read_ease(v) else { r.say(.Error, "motion.ease", c, "`$v` is not an ease", "use one of: linear in out inout back"); return }
+                    t.ease = e
+                    continue
+                }
+                if k == "about" {
+                    t.about = point(v)
+                    if t.about is .None { r.say(.Error, "motion.about", c, "cannot read `${words[i]}`", "write about=12,3") }
+                    continue
+                }
+                let colon = words[i].find(":") ?? words[i].len()
+                let a = number(words[i][0..colon])
+                let z: Option<f64> = if colon < words[i].len() { number(words[i][colon + 1..]) } else { .None }
+                if a is .Some(at) && z is .Some(value) && at >= 0.0 && at <= 1.0 && (t.keys.is_empty() || at > t.keys[t.keys.len() - 1].t) {
+                    t.keys.push(Key { t: at, v: value })
+                } else {
+                    r.say(.Error, "motion.key", c, "cannot read `${words[i]}`", "write time:value with rising times from 0 to 1, as in 0:0 0.5:12 1:0")
+                    return
+                }
+            }
+            if t.keys.len() < 2 {
+                r.say(.Error, "motion.key", col, "a track needs at least two keys", "as in `key turn 0:0 1:360`")
+                return
+            }
+            push_track(mut r, move t)
+        }
+        "play" => {
+            let name = if words.len() > 1 { words[1].clone() } else { "" }
+            let about: Option<Pt> = .None
+            for i in 2..words.len() {
+                let (k, v) = pair(words[i])
+                if k == "about" && point(v) is .Some(p) { about = .Some(p) } else { r.say(.Error, "motion.play", toks[i].from - base, "cannot read `${words[i]}`", "`play` takes about=x,y") }
+            }
+            let tracks = preset(name, about)
+            if tracks.is_empty() {
+                r.say(.Error, "motion.preset", col, "`$name` is not a preset", did_you_mean(name, PRESETS))
+                return
+            }
+            while (try tracks.remove(0)).ok() is .Some(t) { push_track(mut r, move t) }
+        }
+        _ => layer_statement(text, base, words, toks, mut r)
+    }
+}
+
+priv fn layer_statement(text: str, base: u64, words: Vec<str>, toks: Vec<Tok>, mut r: Reader) {
+    let col = toks[0].from - base
+    let kind = words[0].clone()
+    if !SHAPES.split(" ").contains(kind) {
+        r.say(.Error, "syntax.statement", col, "`$kind` is not a shape", did_you_mean(kind, STATEMENTS))
+        return
+    }
+    let n: Vec<f64> = []
+    let i: u64 = 1
+    let path: Option<Path> = .None
+    let part = ""
+    let data = ""
+    if kind == "path" {
+        // Path data runs until the first modifier.
+        while i < words.len() && !is_modifier(words[i]) { i += 1 }
+        if i > 1 {
+            data = text[toks[1].from..toks[i - 1].to].clone()
+            path = read_path(data)
+        }
+        if path is .None {
+            r.say(.Error, "shape.path", col, "this is not SVG path data", "start with M, as in `path M4 4L20 20`")
+            return
+        }
+    } else if kind == "use" {
+        if words.len() < 2 || !good_name(words[1]) {
+            r.say(.Error, "shape.use", col, "`use` needs the name of a part or icon", "as in `use bell at=2,0`")
+            return
+        }
+        part = words[1].clone()
+        i = 2
+    } else {
+        while i < words.len() {
+            let .Some(v) = number(words[i]) else { break }
+            n.push(v)
+            i += 1
+        }
+    }
+    let len = n.len()
+    let shape: Option<Shape> = match kind {
+        "line" if len >= 4 && len % 2 == 0 => .Some(.Line(points(n)))
+        "poly" if len >= 6 && len % 2 == 0 => .Some(.Poly(points(n)))
+        "rect" if (len == 4 || len == 5) && n[2] > 0.0 && n[3] > 0.0 => .Some(.Rect { x: n[0], y: n[1], w: n[2], h: n[3], r: if len == 5 { n[4] } else { 0.0 } })
+        "circle" if len == 3 && n[2] > 0.0 => .Some(.Circle { c: pt(n[0], n[1]), r: n[2] })
+        "ellipse" if len == 4 && n[2] > 0.0 && n[3] > 0.0 => .Some(.Ellipse { c: pt(n[0], n[1]), rx: n[2], ry: n[3] })
+        "arc" if len == 5 && n[2] > 0.0 && n[3] != n[4] => .Some(.Arc { c: pt(n[0], n[1]), r: n[2], from: n[3], to: n[4] })
+        "dot" if len == 2 || (len == 3 && n[2] > 0.0) => .Some(.Dot { c: pt(n[0], n[1]), r: if len == 3 { n[2] } else { 0.0 } })
+        "star" if len == 5 && n[2] > 0.0 && n[3] > 0.0 && n[4] >= 3.0 && n[4] <= 64.0 => .Some(.Star { c: pt(n[0], n[1]), outer: n[2], inner: n[3], n: n[4].to_u64() })
+        "ngon" if len == 4 && n[2] > 0.0 && n[3] >= 3.0 && n[3] <= 64.0 => .Some(.Ngon { c: pt(n[0], n[1]), r: n[2], n: n[3].to_u64() })
+        "gear" if len == 5 && n[2] > n[3] && n[3] > 0.0 && n[4] >= 3.0 && n[4] <= 64.0 => .Some(.Gear { c: pt(n[0], n[1]), outer: n[2], inner: n[3], n: n[4].to_u64() })
+        "path" => match move path { 
+            .Some(p) => .Some(.Path { path: p, data })
+            .None => .None }
+        "use" => .Some(.Use(part))
+        _ => .None
+    }
+    let .Some(good) = shape else {
+        r.say(.Error, "shape.numbers", col, "`$kind` cannot use these $len numbers", usage(kind))
+        return
+    }
+    let l = Layer { shape: good, line: r.line }
+    while i < words.len() {
+        if !modifier(mut l, words[i]) {
+            let (k, _) = pair(words[i])
+            r.say(.Error, "syntax.modifier", toks[i].from - base, "cannot read `${words[i]}`", if WORDS.contains("$k=") { "check its value" } else { did_you_mean(words[i], WORDS) })
+            return
+        }
+        i += 1
+    }
+    l.notes = std.mem.take(mut r.notes)
+    if r.home is .Icon {
+        let k = r.out.icons.len()
+        r.out.icons[k - 1].layers.push(move l)
+    } else {
+        let k = r.out.parts.len()
+        r.out.parts[k - 1].layers.push(move l)
+    }
+}
+
+priv fn points(n: Vec<f64>) -> Vec<Pt> {
+    let out = Vec.with_capacity<Pt>(n.len() / 2)
+    for i in 0..n.len() / 2 { out.push(pt(n[i * 2], n[i * 2 + 1])) }
+    out
+}
+
+/// How a shape is written.
+pub fn usage(kind: str) -> str {
+    match kind {
+        "line" => "line x y x y ..."
+        "poly" => "poly x y x y x y ..."
+        "rect" => "rect x y width height [radius]"
+        "circle" => "circle x y radius"
+        "ellipse" => "ellipse x y rx ry"
+        "arc" => "arc x y radius from to, in degrees clockwise from 3 o'clock"
+        "dot" => "dot x y [radius]"
+        "star" => "star x y outer inner points"
+        "ngon" => "ngon x y radius sides"
+        "gear" => "gear x y outer inner teeth, with outer above inner"
+        "path" => "path M4 4L20 20"
+        _ => "use part-name"
+    }
+}
+
+priv fn is_modifier(w: str) -> bool {
+    w.contains("=") || w is "auto" | "body" | "hole" | "cut" | "line" | "invert" | "full" | "over"
+}
+
+priv fn modifier(mut l: Layer, w: str) -> bool {
+    let (k, v) = pair(w)
+    let n = number(v)
+    match k {
+        "auto" => l.role = .Auto
+        "body" => l.role = .Body
+        "hole" => l.role = .Hole
+        "cut" => l.role = .Cut
+        "line" => l.role = .Line
+        "invert" => l.role = .Invert
+        "full" => l.full = true
+        "over" => l.over = true
+        "at" => {
+            let .Some(p) = point(v) else { return false }
+            l.at = p
+        }
+        "scale" => {
+            if point(v) is .Some(p) {
+                l.scale = p
+            } else {
+                let .Some(s) = n else { return false }
+                l.scale = pt(s, s)
+            }
+            if l.scale.x == 0.0 || l.scale.y == 0.0 { return false }
+        }
+        "turn" => {
+            let .Some(a) = n else { return false }
+            l.turn = a
+        }
+        "about" => {
+            let .Some(p) = point(v) else { return false }
+            l.about = .Some(p)
+        }
+        "repeat" => {
+            let .Some(c) = n else { return false }
+            if c < 1.0 || c > 64.0 || c != c.floor() { return false }
+            l.copies = c.to_u64()
+        }
+        "step" => {
+            let .Some(p) = point(v) else { return false }
+            l.step = .Some(p)
+        }
+        "mirror" => {
+            let .Some(x) = n else { return false }
+            l.mirror = .Some(x)
+        }
+        "w" => {
+            let .Some(x) = n else { return false }
+            if x < 0.0 || x > 8.0 { return false }
+            l.width = x
+        }
+        "r" => {
+            let .Some(x) = n else { return false }
+            if x < 0.0 { return false }
+            l.round = x
+        }
+        "only" => {
+            let .Some(look) = Look.parse(v) else { return false }
+            l.only = .Some(look)
+        }
+        _ => return false
+    }
+    true
+}
+
+/// Names that `use` cannot resolve, and parts that use themselves.
+pub fn Library.check_uses(l: Library, mut out: Vec<Finding>) {
+    for i in l.icons { check_uses_of(l, i, mut out) }
+    for p in l.parts { check_uses_of(l, p, mut out) }
+}
+
+priv fn check_uses_of(l: Library, i: Icon, mut out: Vec<Finding>) {
+    for y in i.layers {
+        if y.shape is .Use(part) {
+            if l.drawing(part) is .None {
+                let names = [p.name.clone() for p in l.parts]
+                for x in l.icons { names.push(x.name.clone()) }
+                let fix = match nearest(part, names) { .Some(w) => "did you mean `$w`?", .None => "define `part $part`" }
+                out.push(Finding { level: .Error, code: "use.missing", icon: i.name.clone(), line: y.line, message: "nothing is named `$part`", fix })
+            } else if reaches(l, part, i.name, 0) {
+                out.push(Finding { level: .Error, code: "use.cycle", icon: i.name.clone(), line: y.line, message: "`$part` ends up using `${i.name}`", fix: "break the loop" })
+            }
+        }
+    }
+}
+
+priv fn reaches(l: Library, from: str, goal: str, depth: u64) -> bool {
+    if from == goal || depth > 8 { return true }
+    let .Some(i) = l.drawing(from) else { return false }
+    for y in i.layers { if y.shape is .Use(part) && reaches(l, part, goal, depth + 1) { return true } }
+    false
+}
+
+/// The part or icon that `use name` draws. Parts win.
+pub fn Library.drawing(l: Library, name: str) -> Option<view Icon> {
+    if l.part(name) is .Some(i) { return .Some(l.parts[i]) }
+    if l.find(name) is .Some(i) { return .Some(l.icons[i]) }
+    .None
+}

@@ -1,0 +1,127 @@
+namespace glyphemia
+
+/// The distance from `p` to the nearest point of `path`.
+priv fn distance(path: Path, p: Pt) -> f64 {
+    let best: f64 = 1000000.0
+    for c in path.contours {
+        for s in c.segs {
+            let n = s.pieces(0.0005)
+            let last = s.a
+            for i in 1..=n {
+                let q = s.at(i.to_f64() / n.to_f64())
+                let v = q.sub(last)
+                let t = std.f64.clamp(p.sub(last).dot(v) / std.f64.max(v.dot(v), 0.0000000001), 0.0, 1.0)
+                best = std.f64.min(best, last.mix(q, t).dist(p))
+                last = q
+            }
+        }
+    }
+    best
+}
+
+/// Asserts that the inked outline holds exactly the points within half a width of the path.
+priv fn check_ink(path: Path, width: f64) {
+    let plies = [Ply { shape: path.ink(Nib { width }) }]
+    let got = fold(plies, mut Bench.new())
+    assert got.loose == 0
+    let n: u64 = 24 * 16
+    let k: f64 = 16.0
+    let cover = got.path.cover(Affine { a: k, d: k }, n, n)
+    let wrong: u64 = 0
+    for y in 0..n {
+        for x in 0..n {
+            let d = distance(path, pt((x.to_f64() + 0.5) / k, (y.to_f64() + 0.5) / k)) - width * 0.5
+            // A pixel is judged when its center is clearly in or out.
+            if d < -0.06 && cover.px[y * n + x] < 0.99 { wrong += 1 }
+            if d > 0.06 && cover.px[y * n + x] > 0.01 { wrong += 1 }
+        }
+    }
+    assert wrong == 0
+}
+
+priv fn ring(x: f64, y: f64, r: f64) -> Path {
+    let p = Pen {}
+    p.move_to(pt(x + r, y))
+    p.arc(pt(x, y), r, r, 0.0, 0.0, std.f64.TAU)
+    p.close()
+    Pen.into_path(move p)
+}
+
+priv fn trail(points: Vec<Pt>, closed: bool) -> Path {
+    let p = Pen {}
+    p.move_to(points[0])
+    for i in 1..points.len() { p.line_to(points[i]) }
+    if closed { p.close() }
+    Pen.into_path(move p)
+}
+
+test "a stroked corner covers every point within half its width" {
+    check_ink(trail([pt(4.0, 18.0), pt(12.0, 5.0), pt(20.0, 18.0)], false), 1.5)
+    check_ink(trail([pt(4.0, 18.0), pt(12.0, 5.0), pt(20.0, 18.0)], true), 2.25)
+}
+
+test "a stroked curve covers every point within half its width" {
+    let p = Pen {}
+    p.move_to(pt(3.0, 12.0))
+    p.cubic_to(pt(6.0, 2.0), pt(10.0, 2.0), pt(12.0, 12.0))
+    p.cubic_to(pt(14.0, 22.0), pt(18.0, 22.0), pt(21.0, 12.0))
+    check_ink(Pen.into_path(move p), 1.5)
+}
+
+test "a stroke wider than its corner radius stays solid" {
+    let p = Pen {}
+    p.move_to(pt(5.0, 5.0))
+    p.line_to(pt(17.0, 5.0))
+    p.arc_to(1.0, 1.0, 0.0, false, true, pt(18.0, 6.0))
+    p.line_to(pt(18.0, 18.0))
+    p.line_to(pt(5.0, 18.0))
+    p.close()
+    check_ink(Pen.into_path(move p), 2.6)
+}
+
+test "a circle folds to a ring made of eight curves" {
+    let got = fold([Ply { shape: ring(12.0, 12.0, 9.0).ink(Nib { width: 1.5 }) }], mut Bench.new())
+    assert got.loose == 0
+    assert got.path.contours.len() == 2
+    assert got.path.seg_count() == 8
+    let area = got.path.contours[0].area() + got.path.contours[1].area()
+    assert (area - std.f64.PI * (9.75 * 9.75 - 8.25 * 8.25)).abs() < 0.05
+}
+
+test "a cut through a disc leaves two halves" {
+    let bar = trail([pt(2.0, 12.0), pt(22.0, 12.0)], false).ink(Nib { width: 2.0 })
+    let got = fold([Ply { shape: ring(12.0, 12.0, 8.0) }, Ply { mode: .Cut, shape: bar }], mut Bench.new())
+    assert got.loose == 0
+    assert got.path.contours.len() == 2
+}
+
+test "shapes that share edges fold without loose ends" {
+    let left = trail([pt(4.0, 4.0), pt(12.0, 4.0), pt(12.0, 20.0), pt(4.0, 20.0)], true)
+    let right = trail([pt(12.0, 4.0), pt(20.0, 4.0), pt(20.0, 20.0), pt(12.0, 20.0)], true)
+    let got = fold([Ply { shape: left.clone() }, Ply { shape: right }], mut Bench.new())
+    assert got.loose == 0
+    assert got.path.contours.len() == 1
+    assert got.path.seg_count() == 4
+    let none = fold([Ply { shape: left.clone() }, Ply { mode: .Cut, shape: left }], mut Bench.new())
+    assert none.path.is_empty() && none.loose == 0
+}
+
+test "the fold agrees with the pixel stack" {
+    let bench = Bench.new()
+    for i in 0..40u64 {
+        let t = i.to_f64()
+        let a = ring(9.0 + t * 0.07, 11.0, 6.0)
+        let b = trail([pt(3.0 + t * 0.31, 3.0), pt(21.0, 9.0 + t * 0.2), pt(6.0, 20.0)], true)
+        let c = trail([pt(2.0, 4.0 + t * 0.4), pt(22.0, 15.0)], false).ink(Nib { width: 1.7 })
+        let plies = [Ply { shape: a }, Ply { mode: .Invert, shape: b }, Ply { mode: .Cut, shape: c }, Ply { shape: ring(12.0, 12.0, 10.0).ink(Nib { width: 1.5 }) }]
+        let got = fold(plies, mut bench)
+        assert got.loose == 0
+        let m = Affine { a: 8.0, d: 8.0 }
+        let one = got.path.cover(m, 192, 192)
+        let two = stack_cover(plies, m, 192, 192)
+        // Pixels that several edges share round differently; everything else matches.
+        let off: u64 = 0
+        for k in 0..one.px.len() { if (one.px[k] - two.px[k]).abs() > 0.3 { off += 1 } }
+        assert off < 12
+    }
+}

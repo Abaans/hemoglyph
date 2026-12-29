@@ -1,0 +1,6 @@
+/dist/
+/build/
+*.app
+*.part
+.DS_Store
+.blood/

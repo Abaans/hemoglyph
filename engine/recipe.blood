@@ -1,0 +1,188 @@
+/// The recipe: what an icon is, before any style is applied to it.
+namespace glyphemia
+
+/// What a layer does in the filled style. The outline style draws every layer as a line.
+@derive(Copy, Eq, Show)
+pub enum Role {
+    /// Decide from the layers beneath: ink on empty space, cut out of ink.
+    Auto
+    /// A closed shape whose inside is inked.
+    Body
+    /// A closed shape whose inside is cut out of the ink beneath.
+    Hole
+    /// A line cut out of the ink beneath.
+    Cut
+    /// A line that stays a line.
+    Line
+    /// A line that is ink outside the ink beneath, and a cut inside it.
+    Invert
+}
+
+pub enum Shape {
+    Line { pts: Vec<Pt> }
+    Poly { pts: Vec<Pt> }
+    Rect { x: f64, y: f64, w: f64, h: f64, r: f64 }
+    Circle { c: Pt, r: f64 }
+    Ellipse { c: Pt, rx: f64, ry: f64 }
+    /// Degrees, clockwise from three o'clock.
+    Arc { c: Pt, r: f64, from: f64, to: f64 }
+    /// `r` of zero follows the line weight.
+    Dot { c: Pt, r: f64 }
+    Star { c: Pt, outer: f64, inner: f64, n: u64 }
+    Ngon { c: Pt, r: f64, n: u64 }
+    Gear { c: Pt, outer: f64, inner: f64, n: u64 }
+    /// `data` is the text it came from, kept so arcs and spacing survive a rewrite.
+    Path { path: Path, data: str }
+    Use { part: str }
+}
+
+@derive(Copy, Eq, Show)
+pub enum Prop { Turn, X, Y, Scale, Fade, Draw }
+
+@derive(Copy, Eq, Show)
+pub enum Ease { Linear, In, Out, InOut, Back }
+
+@derive(Copy, Eq)
+pub struct Key { pub t: f64, pub v: f64 }
+
+/// One property over the motion's length, with key times from 0 to 1.
+pub struct Track {
+    pub prop: Prop
+    pub keys: Vec<Key>
+    pub ease: Ease = .InOut
+    pub about: Option<Pt> = .None
+}
+
+pub struct Layer {
+    pub shape: Shape
+    pub role: Role = .Auto
+    /// Inked inside in every style.
+    pub full: bool = false
+    /// Clears a gap around itself, so it reads as being in front.
+    pub over: bool = false
+    /// Shown in one look only.
+    pub only: Option<Look> = .None
+    /// Rounds the corners of `line`, `poly`, `star`, `ngon` and `gear`.
+    pub round: f64 = 0.0
+    pub at: Pt = Pt {}
+    pub scale: Pt = Pt { x: 1.0, y: 1.0 }
+    pub turn: f64 = 0.0
+    pub about: Option<Pt> = .None
+    pub copies: u64 = 1
+    /// Copies step by this much. Without a step they turn about `about`.
+    pub step: Option<Pt> = .None
+    /// Adds a reflected copy across the vertical line at this x.
+    pub mirror: Option<f64> = .None
+    /// Line width as a multiple of the style's. Zero leaves only the surface.
+    pub width: f64 = 1.0
+    pub tracks: Vec<Track> = []
+    pub notes: Vec<str> = []
+    pub line: u32 = 0
+}
+
+@derive(Copy, Eq, Show)
+pub enum Fit { None, Auto, Circle, Square, Wide, Tall }
+
+pub struct Icon {
+    pub name: str
+    pub group: str = ""
+    pub tags: Vec<str> = []
+    pub fit: Fit = .None
+    pub layers: Vec<Layer> = []
+    /// Motion of the whole icon.
+    pub tracks: Vec<Track> = []
+    pub motion_ms: u32 = 1000
+    pub once: bool = false
+    pub notes: Vec<str> = []
+    pub line: u32 = 0
+}
+
+@derive(Copy, Eq, Hash, Show)
+pub enum Look { Outline, Filled, Duo }
+
+pub fn Look.name(l: Look) -> str {
+    match l { .Outline => "outline", .Filled => "filled", .Duo => "duo" }
+}
+
+pub fn Look.parse(s: str) -> Option<Look> {
+    match s { "outline" => .Some(.Outline), "filled" => .Some(.Filled), "duo" => .Some(.Duo), _ => .None }
+}
+
+pub struct Weight { pub name: str, pub width: f64 }
+
+/// The rules every icon in a library shares.
+pub struct Family {
+    pub name: str = "untitled"
+    pub author: str = ""
+    pub license: str = ""
+    /// The canvas is `grid` by `grid` units.
+    pub grid: f64 = 24.0
+    /// Ink stays within a centered square this wide.
+    pub live: f64 = 20.0
+    pub weights: Vec<Weight> = [Weight { name: "light", width: 1.25 }, Weight { name: "regular", width: 1.5 }, Weight { name: "bold", width: 2.0 }]
+    /// Cutout width as a multiple of the line width.
+    pub cut: f64 = 1.0
+    /// Clearance around `over` layers, in units.
+    pub gap: f64 = 1.5
+    /// Dot radius as a multiple of the line width.
+    pub dot: f64 = 0.8
+    pub corners: Corners = .Round
+    /// Decimal places in exports.
+    pub digits: u64 = 2
+    pub notes: Vec<str> = []
+}
+
+/// The width icons are drawn at: `regular`, or the middle weight.
+pub fn Family.drawn(f: Family) -> f64 {
+    for w in f.weights { if w.name == "regular" { return w.width } }
+    if f.weights.is_empty() { 1.5 } else { f.weights[f.weights.len() / 2].width }
+}
+
+pub fn Family.weight(f: Family, name: str) -> Option<f64> {
+    for w in f.weights { if w.name == name { return .Some(w.width) } }
+    .None
+}
+
+pub fn Family.center(f: Family) -> Pt { pt(f.grid * 0.5, f.grid * 0.5) }
+
+pub struct Library {
+    pub family: Family = Family {}
+    /// Reusable drawings that `use` names.
+    pub parts: Vec<Icon> = []
+    pub icons: Vec<Icon> = []
+    pub notes: Vec<str> = []
+}
+
+pub fn Library.find(l: Library, name: str) -> Option<u64> {
+    for i in 0..l.icons.len() { if l.icons[i].name == name { return .Some(i) } }
+    .None
+}
+
+pub fn Library.part(l: Library, name: str) -> Option<u64> {
+    for i in 0..l.parts.len() { if l.parts[i].name == name { return .Some(i) } }
+    .None
+}
+
+@derive(Copy, Eq, Show)
+pub enum Level { Error, Warning, Note }
+
+pub fn Level.name(l: Level) -> str {
+    match l { .Error => "error", .Warning => "warning", .Note => "note" }
+}
+
+@derive(std.Json)
+pub struct FindingRow { pub level: str, pub code: str, pub icon: str, pub file: str, pub line: u32, pub col: u32, pub message: str, pub fix: str }
+
+/// One finding, about the source or about a drawn icon.
+pub struct Finding {
+    pub level: Level
+    /// A stable dotted code, such as `optical.center`.
+    pub code: str
+    pub icon: str = ""
+    /// The recipe file, when the library came from disk.
+    pub file: str = ""
+    pub line: u32 = 0
+    pub col: u32 = 0
+    pub message: str
+    pub fix: str = ""
+}

@@ -1,0 +1,199 @@
+/// SVG in: basic shapes, paths, groups and transforms become editable layers.
+namespace glyphemia
+
+priv struct Brush {
+    m: Affine = Affine {}
+    fill: str = "black"
+    stroke: str = "none"
+    width: f64 = 1.0
+    even: bool = false
+    hidden: bool = false
+}
+
+priv fn numbers(s: str) -> Vec<f64> {
+    let b: [u8] = s
+    let out: Vec<f64> = []
+    let i: u64 = 0
+    while i < b.len() {
+        if (b[i] >= '0' && b[i] <= '9') || b[i] == '-' || b[i] == '.' || b[i] == '+' {
+            let from = i
+            if read_number(b, mut i) is .Some(v) { out.push(v) }
+            if i == from { i += 1 }
+        } else {
+            i += 1
+        }
+    }
+    out
+}
+
+/// A `transform` attribute, outermost function first.
+priv fn read_transform(s: str) -> Affine {
+    let m = Affine {}
+    for part in s.split(")") {
+        let open = part.find("(") ?? part.len()
+        if open < part.len() { m = m.after(one_transform(part[0..open], numbers(part[open + 1..]))) }
+    }
+    m
+}
+
+/// `head` may still carry the comma or space that separated it from the one before.
+priv fn one_transform(head: str, v: Vec<f64>) -> Affine {
+    let k = v.len()
+    if head.ends_with("translate") && k >= 1 { return Affine.move_by(v[0], if k > 1 { v[1] } else { 0.0 }) }
+    if head.ends_with("scale") && k >= 1 { return Affine.scale_at(v[0], if k > 1 { v[1] } else { v[0] }, Pt {}) }
+    if head.ends_with("rotate") && k >= 1 { return Affine.turn_at(v[0], if k > 2 { pt(v[1], v[2]) } else { Pt {} }) }
+    if head.ends_with("matrix") && k == 6 { return Affine { a: v[0], b: v[1], c: v[2], d: v[3], e: v[4], f: v[5] } }
+    if head.ends_with("skewX") && k == 1 { return Affine { c: (v[0] * std.f64.PI / 180.0).tan() } }
+    if head.ends_with("skewY") && k == 1 { return Affine { b: (v[0] * std.f64.PI / 180.0).tan() } }
+    Affine {}
+}
+
+priv fn Brush.set(mut b: Brush, key: str, value: str) {
+    match key {
+        "fill" => b.fill = value.trim()
+        "stroke" => b.stroke = value.trim()
+        "stroke-width" => {
+            let v = numbers(value)
+            if !v.is_empty() { b.width = v[0] }
+        }
+        "fill-rule" => b.even = value.trim() == "evenodd"
+        "display" => b.hidden = value.trim() == "none"
+        "style" => for rule in value.split(";") {
+            let i = rule.find(":") ?? rule.len()
+            if i < rule.len() { b.set(rule[0..i].trim(), rule[i + 1..]) }
+        }
+        _ => {}
+    }
+}
+
+pub struct Imported {
+    pub icon: Icon
+    pub findings: Vec<Finding> = []
+}
+
+/// Reads an SVG document into an icon fitted to the library's canvas.
+pub fn Library.import_svg(l: Library, name: str, svg: str) -> Imported {
+    let out = Imported { icon: Icon { name: name.clone() } }
+    let s = xml.Scanner.new()
+    s.push(std.bytes.of_str(svg))
+    s.finish()
+    let stack: Vec<Brush> = [Brush {}]
+    let aside: u64 = 0
+    let root = false
+    while true {
+        let step = try { s.next()? } catch {
+            _ => {
+                out.findings.push(Finding { level: .Error, code: "import.xml", icon: name.clone(), message: "this is not well-formed XML", fix: "check the file" })
+                return out
+            }
+        }
+        let .Token { token } = step else { break }
+        let buf = s.buffer()
+        if token.kind is .EndTag {
+            if aside > 0 { aside -= 1 }
+            if stack.len() > 1 { let _ = (try stack.pop()).ok() }
+            continue
+        }
+        if !(token.kind is .StartTag | .EmptyTag) { continue }
+        let opens = token.kind is .StartTag
+        let tag = std.text.from_utf8_lossy(token.local(buf))
+        let b = stack[stack.len() - 1].clone()
+        let attrs = token.attrs(buf)
+        let num: Map<str, f64> = Map.new()
+        let d = ""
+        while attrs.next(buf) is .Some(a) {
+            let key = std.text.from_utf8_lossy(a.local(buf))
+            let value = a.value(buf)
+            match key {
+                "transform" => b.m = b.m.after(read_transform(value))
+                "d" | "points" => d = value
+                "viewBox" => {
+                    let v = numbers(value)
+                    if tag == "svg" && v.len() == 4 && v[2] > 0.0 && v[3] > 0.0 {
+                        let k = l.family.grid / std.f64.max(v[2], v[3])
+                        b.m = Affine.move_by((l.family.grid - v[2] * k) * 0.5, (l.family.grid - v[3] * k) * 0.5).after(Affine.scale_at(k, k, Pt {})).after(Affine.move_by(0.0 - v[0], 0.0 - v[1]))
+                        root = true
+                    }
+                }
+                "x" | "y" | "width" | "height" | "rx" | "ry" | "cx" | "cy" | "r" | "x1" | "y1" | "x2" | "y2" => {
+                    let v = numbers(value)
+                    if !v.is_empty() { num.insert(key.clone(), v[0]) }
+                }
+                _ => b.set(key, value)
+            }
+        }
+        if tag == "svg" && !root {
+            let w = num.lookup("width") ?? l.family.grid
+            let k = l.family.grid / std.f64.max(std.f64.max(w, num.lookup("height") ?? w), 0.001)
+            b.m = Affine.scale_at(k, k, Pt {})
+            root = true
+        }
+        if aside > 0 || tag is "defs" | "clipPath" | "mask" | "symbol" | "pattern" | "title" | "desc" | "metadata" | "style" {
+            if opens {
+                aside += 1
+                stack.push(move b)
+            }
+            continue
+        }
+        let get = [num.lookup(k) ?? 0.0 for k in "x,y,width,height,cx,cy,r,rx,ry,x1,y1,x2,y2".split(",")]
+        let shape: Option<Shape> = match tag {
+            "path" => match read_path(d) {
+                .Some(p) => .Some(.Path { path: p, data: "" })
+                .None => .None
+            }
+            "rect" if get[2] > 0.0 && get[3] > 0.0 => .Some(.Rect { x: get[0], y: get[1], w: get[2], h: get[3], r: std.f64.max(get[7], get[8]) })
+            "circle" if get[6] > 0.0 => .Some(.Circle { c: pt(get[4], get[5]), r: get[6] })
+            "ellipse" if get[7] > 0.0 && get[8] > 0.0 => .Some(.Ellipse { c: pt(get[4], get[5]), rx: get[7], ry: get[8] })
+            "line" => .Some(.Line([pt(get[9], get[10]), pt(get[11], get[12])]))
+            "polyline" | "polygon" => {
+                let v = numbers(d)
+                let pts = [pt(v[i * 2], v[i * 2 + 1]) for i in 0..v.len() / 2]
+                if pts.len() < 2 { .None } else if tag == "polygon" && pts.len() > 2 { .Some(.Poly(pts)) } else { .Some(.Line(pts)) }
+            }
+            _ => .None
+        }
+        if shape is .Some(sh) {
+            if !b.hidden { layer_from(l, sh, b, mut out) }
+        } else if tag is "text" | "image" | "use" | "foreignObject" | "linearGradient" | "radialGradient" | "filter" | "path" {
+            out.findings.push(Finding { level: .Warning, code: "import.skipped", icon: name.clone(), message: "skipped a <$tag> element", fix: "convert it to paths first" })
+        }
+        if opens { stack.push(move b) }
+    }
+    if out.icon.layers.is_empty() { out.findings.push(Finding { level: .Error, code: "import.empty", icon: name.clone(), message: "found nothing to draw", fix: "the file needs paths or basic shapes" }) }
+    out
+}
+
+/// Keeps a primitive when the placement allows it, otherwise falls back to a path.
+priv fn placed(s: Shape, m: Affine) -> Shape {
+    let plain = m.b.abs() < 0.000001 && m.c.abs() < 0.000001 && m.a > 0.0 && (m.a - m.d).abs() < 0.000001
+    let k = m.a
+    match s {
+        .Rect { x, y, w, h, r } if plain => {
+            let p = m.apply(pt(x, y))
+            return .Rect { x: p.x, y: p.y, w: w * k, h: h * k, r: r * k }
+        }
+        .Circle { c, r } if plain => return .Circle { c: m.apply(c), r: r * k }
+        .Ellipse { c, rx, ry } if plain => return .Ellipse { c: m.apply(c), rx: rx * k, ry: ry * k }
+        .Line(pts) => return .Line([m.apply(p) for p in pts])
+        .Poly(pts) => return .Poly([m.apply(p) for p in pts])
+        _ => {}
+    }
+    let path = shape_path(s, 0.0).map(m)
+    let data = path.svg(3)
+    .Path { path, data }
+}
+
+priv fn layer_from(l: Library, s: Shape, b: Brush, mut out: Imported) {
+    let filled = b.fill != "none" && b.fill != "transparent"
+    let lined = b.stroke != "none" && b.stroke != "transparent" && b.width > 0.0
+    if !filled && !lined { return }
+    let shape = placed(s, b.m)
+    if filled && b.even {
+        // Even-odd is one inversion per contour; folding them gives a path any rule can fill.
+        let f = fold_all([Ply { mode: .Invert, shape: Path { contours: [c.shut()] } } for c in shape_path(shape, 0.0).contours])
+        shape = .Path { data: f.path.svg(3), path: f.path }
+    }
+    let scale = (b.m.a * b.m.d - b.m.b * b.m.c).abs().sqrt()
+    let width = if lined { (b.width * scale / l.family.drawn() * 100.0).round() / 100.0 } else { 0.0 }
+    out.icon.layers.push(Layer { shape, full: filled, width })
+}

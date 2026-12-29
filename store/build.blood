@@ -1,0 +1,150 @@
+/// Renders a whole library to files, one icon per worker.
+namespace glyphemia.store
+
+pub struct Plan {
+    pub out: str
+    pub looks: Vec<glyphemia.Look> = [.Outline, .Filled, .Duo]
+    /// Weight names. Empty means the drawn weight only.
+    pub weights: Vec<str> = []
+    /// Any of svg, png, motion, lottie, apng, sprite.
+    pub formats: Vec<str> = ["svg"]
+    pub sizes: Vec<u64> = [96]
+    pub expand: bool = false
+    pub fps: u64 = 30
+}
+
+priv fn Plan.has(p: Plan, f: str) -> bool { p.formats.contains(f) }
+
+pub struct Built {
+    pub icons: u64 = 0
+    pub files: u64 = 0
+    pub bytes: u64 = 0
+    pub failed: Vec<str> = []
+    pub ms: f64 = 0.0
+}
+
+priv struct Done { files: u64 = 0, bytes: u64 = 0, failed: Vec<str> = [], symbols: Vec<str> = [] }
+
+priv fn put(mut d: Done, path: str, move body: Vec<u8>) needs { std.sys.Fs } {
+    let n = body.len()
+    try {
+        std.sys.Fs.write(path, body)?
+        d.files += 1
+        d.bytes += n
+    } catch { std.sys.IoError { kind, .. } => d.failed.push("$path: $kind") }
+}
+
+@derive(std.Json)
+pub struct ManifestIcon { pub name: str, pub group: str, pub tags: Vec<str>, pub motion_ms: u32, pub looks: Vec<str> }
+@derive(std.Json)
+pub struct Manifest { pub library: str, pub author: str, pub license: str, pub grid: f64, pub count: u64, pub variants: Vec<str>, pub icons: Vec<ManifestIcon> }
+
+/// The look and weight pairs a plan asks for, with their folder names.
+priv fn variants(l: glyphemia.Library, p: Plan) -> Vec<(glyphemia.Look, f64, str)> {
+    let out: Vec<(glyphemia.Look, f64, str)> = []
+    for look in p.looks {
+        if p.weights.is_empty() {
+            out.push((look, l.family.drawn(), look.name()))
+        } else {
+            for w in p.weights { if l.family.weight(w) is .Some(v) { out.push((look, v, "${look.name()}-$w")) } }
+        }
+    }
+    out
+}
+
+/// Builds every icon the plan covers. Files that could not be written are listed, not fatal.
+pub fn build(l: glyphemia.Library, only: Vec<u64>, p: Plan) -> Built needs { std.sys.Fs, std.tasks.Tasks } fails { Refused } {
+    let start = std.perf.now_ns()
+    let kinds = variants(l, p)
+    if kinds.is_empty() { fail Refused { why: "no such weight; the library has ${std.text.join([w.name.clone() for w in l.family.weights], ", ")}" } }
+    let dirs: Vec<str> = [p.out.clone()]
+    for k in kinds {
+        if p.has("svg") { dirs.push("${p.out}/svg/${k.2}") }
+        if p.has("motion") { dirs.push("${p.out}/motion/${k.2}") }
+        if p.has("lottie") { dirs.push("${p.out}/lottie/${k.2}") }
+        if p.has("apng") { dirs.push("${p.out}/apng/${k.2}") }
+        if p.has("png") { for s in p.sizes { dirs.push("${p.out}/png/${k.2}-$s") } }
+        if p.has("sprite") { dirs.push("${p.out}/sprite") }
+    }
+    for d in dirs { try { std.sys.Fs.make_dir_all(d)? } catch { std.sys.IoError { kind, .. } => fail Refused { why: "cannot create `$d`: $kind" } } }
+
+    let done = std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> Done { one(l, l.icons[i], kinds, p) })
+    let b = Built { icons: only.len() }
+    for d in done {
+        b.files += d.files
+        b.bytes += d.bytes
+        for f in d.failed { b.failed.push(f.clone()) }
+    }
+    let last = Done {}
+    if p.has("sprite") {
+        for k in 0..kinds.len() {
+            let body: Vec<str> = ["<svg xmlns=\"http://www.w3.org/2000/svg\">\n"]
+            for d in done { body.push(d.symbols[k].clone()) }
+            body.push("</svg>\n")
+            put(mut last, "${p.out}/sprite/${kinds[k].2}.svg", std.bytes.of_str(std.text.join(body, "")))
+        }
+    }
+    let m = Manifest { library: l.family.name.clone(), author: l.family.author.clone(), license: l.family.license.clone(), grid: l.family.grid, count: only.len(), variants: [k.2.clone() for k in kinds], icons: [] }
+    for i in only {
+        let x = l.icons[i]
+        m.icons.push(ManifestIcon { name: x.name.clone(), group: x.group.clone(), tags: x.tags.clone(), motion_ms: if x.moves() { x.motion_ms } else { 0 }, looks: [k.name() for k in p.looks] })
+    }
+    put(mut last, "${p.out}/manifest.json", std.bytes.of_str(std.json.encode(m)))
+    b.files += last.files
+    b.bytes += last.bytes
+    for f in last.failed { b.failed.push(f.clone()) }
+    b.ms = (std.perf.now_ns() - start).to_f64() / 1000000.0
+    b
+}
+
+priv fn one(l: glyphemia.Library, icon: glyphemia.Icon, kinds: Vec<(glyphemia.Look, f64, str)>, p: Plan) -> Done needs { std.sys.Fs } {
+    let d = Done {}
+    let ink = glyphemia.Ink {}
+    for k in kinds {
+        let (look, width, dir) = k
+        let drawing = l.draw(icon, l.family.style(look, width))
+        for f in p.formats {
+            match f {
+                "svg" => put(mut d, "${p.out}/svg/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, glyphemia.SvgOptions { expand: p.expand, digits: l.family.digits })))
+                "png" => for s in p.sizes { put(mut d, "${p.out}/png/$dir-$s/${icon.name}.png", drawing.cover(s, .None).canvas(ink).png()) }
+                "motion" if icon.moves() => put(mut d, "${p.out}/motion/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, glyphemia.SvgOptions { motion: true, digits: l.family.digits })))
+                "lottie" if icon.moves() => put(mut d, "${p.out}/lottie/$dir/${icon.name}.json", std.bytes.of_str(drawing.lottie(icon, 240)))
+                "apng" if icon.moves() => for s in p.sizes { put(mut d, "${p.out}/apng/$dir/${icon.name}.png", drawing.apng(icon, s, p.fps, ink)) }
+                "sprite" => {
+                    let s = drawing.svg(icon, look, glyphemia.SvgOptions { expand: p.expand, digits: l.family.digits })
+                    let from = s.find("viewBox") ?? 0
+                    let to = s.find("</svg>") ?? s.len()
+                    d.symbols.push("<symbol id=\"${icon.name}\" ${s[from..to]}</symbol>\n")
+                }
+                _ => {}
+            }
+        }
+    }
+    d
+}
+
+/// Inspects icons in parallel, then compares them with each other.
+pub fn inspect(l: glyphemia.Library, only: Vec<u64>) -> Vec<glyphemia.Report> needs { std.tasks.Tasks } {
+    std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> glyphemia.Report { l.inspect(l.icons[i]) })
+}
+
+/// A labelled grid of icons, for looking at many at once.
+pub fn sheet(l: glyphemia.Library, only: Vec<u64>, looks: Vec<glyphemia.Look>, width: f64, size: u64, columns: u64, dark: bool) -> glyphemia.Canvas needs { std.tasks.Tasks } {
+    let paper = if dark { glyphemia.Ink { r: 17, g: 14, b: 15 } } else { glyphemia.Ink { r: 255, g: 255, b: 255 } }
+    let ink = if dark { glyphemia.Ink { r: 245, g: 240, b: 238 } } else { glyphemia.Ink { r: 20, g: 16, b: 17 } }
+    let faint = if dark { glyphemia.Ink { r: 150, g: 138, b: 138 } } else { glyphemia.Ink { r: 120, g: 110, b: 112 } }
+    let n = looks.len()
+    let cell_w = size * n + 12 * (n - 1) + 28
+    let cell_h = size + 34
+    let cols = std.num.max(std.num.min(columns, only.len()), 1)
+    let rows = (only.len() + cols - 1) / cols
+    let c = glyphemia.Canvas.filled(cell_w * cols, cell_h * rows, paper)
+    let covers = std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> Vec<glyphemia.Cover> { [l.draw(l.icons[i], l.family.style(k, width)).cover(size, .None) for k in looks] })
+    for i in 0..only.len() {
+        let x = (i % cols) * cell_w + 14
+        let y = (i / cols) * cell_h + 10
+        for k in 0..n { c.paint(covers[i][k], x + k * (size + 12), y, ink) }
+        c.label(l.icons[only[i]].name, x, y + size + 6, 2, cell_w - 16, faint)
+    }
+    c
+}

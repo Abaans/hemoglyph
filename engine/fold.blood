@@ -1,0 +1,452 @@
+/// Folds a stack of inked shapes into one clean path.
+///
+/// Every shape adds, cuts or inverts what lies beneath it, in order. The fold flattens all edges,
+/// splits them where they meet, asks of each run whether ink lies on exactly one side, and stitches
+/// the runs that pass. Runs remember which cubic they came from, so the result is made of the
+/// original curves rather than of the flattened pieces.
+namespace glyphemia
+
+@derive(Copy, Eq, Show)
+pub enum Mode { Add, Cut, Invert }
+
+/// One inked shape in the stack, filled with the nonzero rule.
+pub struct Ply {
+    pub mode: Mode = .Add
+    pub shape: Path
+    /// How strongly the ply acts, for fades. A fold is all or nothing and treats any strength as 1.
+    pub alpha: f64 = 1.0
+}
+
+/// A folded path and what went wrong while folding it.
+pub struct Folded {
+    pub path: Path = Path {}
+    /// Runs that found no partner. A sound fold has none.
+    pub loose: u64 = 0
+}
+
+const FLAT_TOL: f64 = 0.0015
+const NODE_TOL: f64 = 0.00002
+const SIDE: f64 = 0.0001
+const CELL: f64 = 0.001
+
+@derive(Copy)
+priv struct Edge {
+    a: Pt
+    b: Pt
+    t0: f64
+    t1: f64
+    seg: u32
+    ply: u32
+}
+
+@derive(Copy)
+priv struct Run {
+    a: u32
+    b: u32
+    first: u32
+    count: u32
+    keep: bool = false
+    flipped: bool = false
+    used: bool = false
+}
+
+@derive(Copy)
+priv struct Cross { edge: u32, t: f64 }
+
+/// Reusable storage for one worker.
+pub struct Bench {
+    segs: Vec<Seg> = []
+    edges: Vec<Edge> = []
+    cuts: Vec<Cross> = []
+    parts: Vec<Edge> = []
+    ends: Vec<(u32, u32)> = []
+    nodes: Vec<Pt> = []
+    grid: Map<u64, u32> = Map.new()
+    degree: Vec<u32> = []
+    runs: Vec<Run> = []
+    links: Vec<u32> = []
+    wind: Vec<i64> = []
+}
+
+pub fn Bench.new() -> Bench { Bench {} }
+
+priv fn cell_key(x: i64, y: i64) -> u64 { ((x + 1073741824).to_u64() << 32) | (y + 1073741824).to_u64() }
+
+/// The node at `p`, reusing one within `NODE_TOL`.
+priv fn node_at(mut w: Bench, p: Pt) -> u32 {
+    let gx = (p.x / CELL).floor().to_i64()
+    let gy = (p.y / CELL).floor().to_i64()
+    let fx = p.x / CELL - gx.to_f64()
+    let fy = p.y / CELL - gy.to_f64()
+    let edge = NODE_TOL / CELL
+    let x0 = if fx < edge { gx - 1 } else { gx }
+    let x1 = if fx > 1.0 - edge { gx + 1 } else { gx }
+    let y0 = if fy < edge { gy - 1 } else { gy }
+    let y1 = if fy > 1.0 - edge { gy + 1 } else { gy }
+    let y = y0
+    while y <= y1 {
+        let x = x0
+        while x <= x1 {
+            if w.grid.lookup(cell_key(x, y)) is .Some(head) {
+                let id = head
+                while id != std.u32.MAX {
+                    if w.nodes[id.to_u64()].dist(p) <= NODE_TOL { return id }
+                    id = w.links[id.to_u64()]
+                }
+            }
+            x += 1
+        }
+        y += 1
+    }
+    let id = w.nodes.len().to_u32()
+    w.nodes.push(p)
+    let key = cell_key(gx, gy)
+    w.links.push(w.grid.lookup(key) ?? std.u32.MAX)
+    w.grid.insert(key, id)
+    id
+}
+
+/// Flattens every ply into `w.edges`.
+priv fn lay_edges(mut w: Bench, plies: [Ply]) {
+    for pi in 0..plies.len() {
+        for c in plies[pi].shape.contours {
+            for s in c.segs {
+                let id = w.segs.len().to_u32()
+                w.segs.push(s)
+                let n = s.pieces(FLAT_TOL)
+                let last = s.a
+                for i in 0..n {
+                    let t1 = (i + 1).to_f64() / n.to_f64()
+                    let p = if i + 1 == n { s.d } else { s.at(t1) }
+                    if last.dist(p) > 0.0000001 {
+                        w.edges.push(Edge { a: last, b: p, t0: i.to_f64() / n.to_f64(), t1, seg: id, ply: pi.to_u32() })
+                        last = p
+                    }
+                }
+            }
+        }
+    }
+}
+
+priv fn touch(mut w: Bench, ei: u32, e: Edge, p: Pt) {
+    let v = e.b.sub(e.a)
+    let n2 = v.dot(v)
+    let t = p.sub(e.a).dot(v) / n2
+    let slack = NODE_TOL * 0.5 / n2.sqrt()
+    if t > slack && t < 1.0 - slack && e.a.mix(e.b, t).dist(p) < NODE_TOL * 0.5 {
+        w.cuts.push(Cross { edge: ei, t })
+    }
+}
+
+/// Records where two edges meet.
+priv fn meet(mut w: Bench, i: u32, j: u32) {
+    let e = w.edges[i.to_u64()]
+    let f = w.edges[j.to_u64()]
+    let u = e.b.sub(e.a)
+    let v = f.b.sub(f.a)
+    let den = u.cross(v)
+    if den.abs() > 0.00001 * u.len() * v.len() {
+        let g = f.a.sub(e.a)
+        let t = g.cross(v) / den
+        let s = g.cross(u) / den
+        if t > 0.0 && t < 1.0 && s > 0.0 && s < 1.0 {
+            w.cuts.push(Cross { edge: i, t })
+            w.cuts.push(Cross { edge: j, t: s })
+            return
+        }
+    }
+    // Shared points and overlapping edges meet at end points instead.
+    touch(mut w, i, e, f.a)
+    touch(mut w, i, e, f.b)
+    touch(mut w, j, f, e.a)
+    touch(mut w, j, f, e.b)
+}
+
+/// Finds every crossing by sweeping along x.
+priv fn cross_edges(mut w: Bench) {
+    let n = w.edges.len()
+    let keyed = Vec.with_capacity<(f64, u32)>(n)
+    for i in 0..n { keyed.push((std.f64.min(w.edges[i].a.x, w.edges[i].b.x), i.to_u32())) }
+    keyed.sort_by { a, b => if a.0 < b.0 { .Less } else if a.0 > b.0 { .Greater } else { a.1.cmp(b.1) } }
+    let live: Vec<u32> = []
+    for k in 0..n {
+        let (x, i) = keyed[k]
+        let e = w.edges[i.to_u64()]
+        let lo = std.f64.min(e.a.y, e.b.y) - NODE_TOL
+        let hi = std.f64.max(e.a.y, e.b.y) + NODE_TOL
+        let kept: u64 = 0
+        for m in 0..live.len() {
+            let j = live[m]
+            let f = w.edges[j.to_u64()]
+            if std.f64.max(f.a.x, f.b.x) + NODE_TOL >= x {
+                live[kept] = j
+                kept += 1
+                if std.f64.min(f.a.y, f.b.y) <= hi && std.f64.max(f.a.y, f.b.y) >= lo { meet(mut w, j, i) }
+            }
+        }
+        live.truncate(kept)
+        live.push(i)
+    }
+}
+
+/// Splits edges at their crossings into `w.parts`, with node ids in `w.ends`.
+priv fn split_edges(mut w: Bench) {
+    w.cuts.sort_by { a, b => if a.edge != b.edge { a.edge.cmp(b.edge) } else if a.t < b.t { .Less } else if a.t > b.t { .Greater } else { .Equal } }
+    let at: u64 = 0
+    for i in 0..w.edges.len() {
+        let e = w.edges[i]
+        let from = node_at(mut w, e.a)
+        let t0: f64 = 0.0
+        while at < w.cuts.len() && w.cuts[at].edge.to_u64() == i {
+            let t = w.cuts[at].t
+            let to = node_at(mut w, e.a.mix(e.b, t))
+            if to != from {
+                add_part(mut w, e, from, to, t0, t)
+                from = to
+                t0 = t
+            }
+            at += 1
+        }
+        let to = node_at(mut w, e.b)
+        if to != from { add_part(mut w, e, from, to, t0, 1.0) }
+    }
+}
+
+priv fn add_part(mut w: Bench, e: Edge, from: u32, to: u32, t0: f64, t1: f64) {
+    let span = e.t1 - e.t0
+    w.parts.push(Edge { a: w.nodes[from.to_u64()], b: w.nodes[to.to_u64()], t0: e.t0 + span * t0, t1: e.t0 + span * t1, seg: e.seg, ply: e.ply })
+    w.ends.push((from, to))
+}
+
+/// Chains parts between nodes where the arrangement branches.
+priv fn chain_runs(mut w: Bench) {
+    for _ in 0..w.nodes.len() { w.degree.push(0) }
+    for e in w.ends {
+        w.degree[e.0.to_u64()] += 1
+        w.degree[e.1.to_u64()] += 1
+    }
+    let i: u64 = 0
+    while i < w.parts.len() {
+        let first = i
+        let node = w.ends[i].1
+        while i + 1 < w.parts.len() && w.ends[i + 1].0 == node && w.degree[node.to_u64()] == 2 && w.parts[i + 1].ply == w.parts[first].ply {
+            i += 1
+            node = w.ends[i].1
+        }
+        w.runs.push(Run { a: w.ends[first].0, b: node, first: first.to_u32(), count: (i + 1 - first).to_u32() })
+        i += 1
+    }
+}
+
+/// Whether the stack leaves ink at `p`.
+priv fn inked(mut w: Bench, plies: [Ply], p: Pt) -> bool {
+    for i in 0..plies.len() { w.wind[i] = 0 }
+    for e in w.edges {
+        if (e.a.y <= p.y) != (e.b.y <= p.y) {
+            let side = (e.b.x - e.a.x) * (p.y - e.a.y) - (p.x - e.a.x) * (e.b.y - e.a.y)
+            let down = e.b.y > e.a.y
+            if down == (side > 0.0) { w.wind[e.ply.to_u64()] += if down { 1 } else { -1 } }
+        }
+    }
+    let on = false
+    for i in 0..plies.len() {
+        if w.wind[i] != 0 {
+            on = match plies[i].mode {
+                .Add => true
+                .Cut => false
+                .Invert => !on
+            }
+        }
+    }
+    on
+}
+
+/// Keeps the runs with ink on one side, turned so the ink is on the right.
+priv fn judge_runs(mut w: Bench, plies: [Ply]) {
+    let seen: Map<(u32, u32), Vec<u32>> = Map.new()
+    for r in 0..w.runs.len() {
+        let run = w.runs[r]
+        // Judge at the longest part, away from the nodes.
+        let best = run.first.to_u64()
+        let size: f64 = -1.0
+        for k in run.first.to_u64()..(run.first + run.count).to_u64() {
+            let n = w.parts[k].a.dist(w.parts[k].b)
+            if n > size {
+                size = n
+                best = k
+            }
+        }
+        let e = w.parts[best]
+        let mid = e.a.mix(e.b, 0.5)
+        let n = e.b.sub(e.a).unit().normal().mul(SIDE)
+        let left = inked(mut w, plies, mid.add(n))
+        let right = inked(mut w, plies, mid.sub(n))
+        if left == right { continue }
+        // Two shapes may share an edge; keep one copy of it.
+        let key = if run.a < run.b { (run.a, run.b) } else { (run.b, run.a) }
+        let twin = false
+        if seen.get_view(key) is .Some(others) {
+            for o in others {
+                let other = w.runs[o.to_u64()]
+                for k in other.first.to_u64()..(other.first + other.count).to_u64() {
+                    if near_edge(w.parts[k], mid) { twin = true }
+                }
+            }
+        }
+        if twin { continue }
+        w.runs[r].keep = true
+        w.runs[r].flipped = left
+        seen.push_entry(key, r.to_u32())
+    }
+}
+
+priv fn near_edge(e: Edge, p: Pt) -> bool {
+    let v = e.b.sub(e.a)
+    let t = std.f64.clamp(p.sub(e.a).dot(v) / v.dot(v), 0.0, 1.0)
+    e.a.mix(e.b, t).dist(p) < SIDE
+}
+
+priv fn run_from(r: Run) -> u32 { if r.flipped { r.b } else { r.a } }
+priv fn run_to(r: Run) -> u32 { if r.flipped { r.a } else { r.b } }
+
+/// The direction a run leaves its start, or arrives at its end.
+priv fn run_dir(w: Bench, r: Run, at_end: bool) -> Pt {
+    let last = (r.first + r.count - 1).to_u64()
+    let k = if at_end == r.flipped { r.first.to_u64() } else { last }
+    let e = w.parts[k]
+    let v = e.b.sub(e.a).unit()
+    if r.flipped { v.mul(-1.0) } else { v }
+}
+
+/// Emits a run as pieces of its source cubics, merging neighbours that continue one.
+priv fn emit_run(w: Bench, r: Run, mut out: Vec<(u32, f64, f64)>) {
+    let n = r.count.to_u64()
+    for i in 0..n {
+        let k = if r.flipped { r.first.to_u64() + n - 1 - i } else { r.first.to_u64() + i }
+        let e = w.parts[k]
+        let (t0, t1) = if r.flipped { (e.t1, e.t0) } else { (e.t0, e.t1) }
+        let len = out.len()
+        if len > 0 && out[len - 1].0 == e.seg && (out[len - 1].2 - t0).abs() < 0.000001 && ((out[len - 1].2 > out[len - 1].1) == (t1 > t0)) {
+            out[len - 1].2 = t1
+        } else {
+            out.push((e.seg, t0, t1))
+        }
+    }
+}
+
+priv fn close_loop(w: Bench, move bits: Vec<(u32, f64, f64)>, mut out: Path) {
+    // The loop may start in the middle of a cubic.
+    if bits.len() > 1 {
+        let z = bits[bits.len() - 1]
+        let a = bits[0]
+        if z.0 == a.0 && (z.2 - a.1).abs() < 0.000001 && ((z.2 > z.1) == (a.2 > a.1)) {
+            bits[0].1 = z.1
+            bits.truncate(bits.len() - 1)
+        }
+    }
+    let segs = Vec.with_capacity<Seg>(bits.len())
+    for b in bits {
+        let s = w.segs[b.0.to_u64()].part(b.1, b.2)
+        if s.a.dist(s.d) < 0.0004 && (s.line || s.b.dist(s.c) < 0.0004) { continue }
+        let n = segs.len()
+        if n > 0 {
+            s.a = segs[n - 1].d
+            if s.line && segs[n - 1].line && straight_on(segs[n - 1], s) {
+                segs[n - 1] = Seg.straight(segs[n - 1].a, s.d)
+                continue
+            }
+        }
+        segs.push(if s.line { Seg.straight(s.a, s.d) } else { s })
+    }
+    if segs.len() > 1 {
+        let n = segs.len()
+        segs[n - 1].d = segs[0].a
+        if segs[n - 1].line && segs[0].line && straight_on(segs[n - 1], segs[0]) {
+            segs[0] = Seg.straight(segs[n - 1].a, segs[0].d)
+            segs.truncate(n - 1)
+        }
+    }
+    let c = Contour { segs, closed: true }
+    if c.area().abs() > 0.00005 { out.contours.push(c) }
+}
+
+priv fn straight_on(a: Seg, b: Seg) -> bool {
+    let u = a.d.sub(a.a).unit()
+    let v = b.d.sub(b.a).unit()
+    u.cross(v).abs() < 0.0002 && u.dot(v) > 0.0
+}
+
+/// Folds `plies`, bottom first, into one path that fills the same under either fill rule.
+pub fn fold(plies: [Ply], mut w: Bench) -> Folded {
+    w.segs.clear()
+    w.edges.clear()
+    w.cuts.clear()
+    w.parts.clear()
+    w.ends.clear()
+    w.nodes.clear()
+    w.grid.clear()
+    w.degree.clear()
+    w.runs.clear()
+    w.links.clear()
+    w.wind.clear()
+    for _ in 0..plies.len() { w.wind.push(0) }
+    lay_edges(mut w, plies)
+    cross_edges(mut w)
+    split_edges(mut w)
+    chain_runs(mut w)
+    judge_runs(mut w, plies)
+
+    // Kept runs by start node.
+    let next = Vec.filled<u32>(w.runs.len(), std.u32.MAX)
+    let head = Vec.filled<u32>(w.nodes.len(), std.u32.MAX)
+    let i = w.runs.len()
+    while i > 0 {
+        i -= 1
+        if w.runs[i].keep {
+            let from = run_from(w.runs[i]).to_u64()
+            next[i] = head[from]
+            head[from] = i.to_u32()
+        }
+    }
+    let out = Folded {}
+    for r in 0..w.runs.len() {
+        if !w.runs[r].keep || w.runs[r].used { continue }
+        let bits: Vec<(u32, f64, f64)> = []
+        let start = run_from(w.runs[r])
+        let cur = r
+        let closed = false
+        while true {
+            w.runs[cur].used = true
+            emit_run(w, w.runs[cur], mut bits)
+            let node = run_to(w.runs[cur])
+            if node == start {
+                closed = true
+                break
+            }
+            let u = run_dir(w, w.runs[cur], true)
+            let pick = std.u32.MAX
+            let turn: f64 = 0.0
+            let k = head[node.to_u64()]
+            while k != std.u32.MAX {
+                if !w.runs[k.to_u64()].used {
+                    let v = run_dir(w, w.runs[k.to_u64()], false)
+                    let a = u.cross(v).atan2(u.dot(v))
+                    // Ink is on the right, so the sharpest right turn keeps loops simple.
+                    if pick == std.u32.MAX || a > turn {
+                        pick = k
+                        turn = a
+                    }
+                }
+                k = next[k.to_u64()]
+            }
+            if pick == std.u32.MAX { break }
+            cur = pick.to_u64()
+        }
+        if closed {
+            close_loop(w, move bits, mut out.path)
+        } else {
+            out.loose += 1
+        }
+    }
+    out
+}

@@ -1,0 +1,606 @@
+/// The `glyphemia` command. Every verb runs without questions, prints JSON with `--json`,
+/// and exits 0 when it did the work, 1 when checks found errors, 2 when it could not run.
+namespace glyphemia.cli
+
+pub const VERSION: str = "0.1.0"
+
+/// Make, check and export icon libraries.
+@derive(cli.Command)
+@cli.Command(name: "glyphemia", about: "Native icon maker for people and agents", after_help: "Start with `glyphemia guide`. Add --json to any verb for one JSON object on stdout.")
+pub enum Verb {
+    @cli.Command(help: "Print the recipe language and workflow, written for agents")
+    Guide,
+    @cli.Command(help: "Start a library file")
+    New { opts: NewOpts },
+    @cli.Command(help: "Check recipes and measure every icon")
+    Check { opts: CheckOpts },
+    @cli.Command(help: "List or search icons")
+    List { opts: ListOpts },
+    @cli.Command(help: "Print the recipe of one icon")
+    Show { opts: OneOpts },
+    @cli.Command(help: "Add or replace icons from recipe text on stdin")
+    Apply { opts: ApplyOpts },
+    @cli.Command(help: "Remove icons")
+    Remove { opts: RemoveOpts },
+    @cli.Command(help: "Rename an icon")
+    Rename { opts: RenameOpts },
+    @cli.Command(help: "Write one icon as svg, motion, png, apng, lottie or path data")
+    Render { opts: RenderOpts },
+    @cli.Command(help: "Export the whole library to a folder")
+    Build { opts: BuildOpts },
+    @cli.Command(help: "Draw many icons on one labelled PNG")
+    Sheet { opts: SheetOpts },
+    @cli.Command(help: "Turn SVG files into recipes")
+    Import { opts: ImportOpts },
+    @cli.Command(help: "Rewrite recipe files in their one canonical form")
+    Fmt { opts: FmtOpts },
+    @cli.Command(help: "Time each stage over a library")
+    Bench { opts: BenchOpts },
+}
+
+@derive(cli.Command)
+pub struct NewOpts {
+    @cli.Command(positional: true, value_name: "FILE", help: "Where to create it, such as icons.gly")
+    file: str,
+    @cli.Command(value_name: "NAME", help: "Library name")
+    name: Option<str>,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct CheckOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY", help: "A .gly file or a folder of them")
+    library: str,
+    @cli.Command(value_name: "WORDS", help: "Only icons that match")
+    only: Option<str>,
+    @cli.Command(help: "Exit 1 on warnings too")
+    strict: bool = false,
+    @cli.Command(help: "Read the recipes without measuring the drawings")
+    fast: bool = false,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct ListOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(positional: true, value_name: "WORDS", help: "Words to match in names, tags and groups")
+    words: Vec<str>,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct OneOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(positional: true, value_name: "ICON")
+    icon: str,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct ApplyOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(value_name: "FILE", help: "Put new icons in this file of the library")
+    into: Option<str>,
+    @cli.Command(help: "Save even when the checks find errors")
+    force: bool = false,
+    @cli.Command(help: "Check and report without saving")
+    dry_run: bool = false,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct RemoveOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(positional: true, value_name: "ICON")
+    icons: Vec<str>,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct RenameOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(positional: true, value_name: "FROM")
+    from: str,
+    @cli.Command(positional: true, value_name: "TO")
+    to: str,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct RenderOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(positional: true, value_name: "ICON")
+    icon: str,
+    @cli.Command(short: "o", value_name: "FILE", help: "Write here instead of stdout")
+    out: Option<str>,
+    @cli.Command(value_name: "KIND", help: "svg, motion, png, apng, lottie or path")
+    format: str = "svg",
+    @cli.Command(value_name: "LOOK", help: "outline, filled or duo")
+    look: str = "outline",
+    @cli.Command(value_name: "NAME", help: "A weight of the library, or a number of units")
+    weight: Option<str>,
+    @cli.Command(value_name: "PX")
+    size: Option<u64>,
+    @cli.Command(value_name: "RRGGBB", help: "Ink color for png and apng")
+    color: str = "000000",
+    @cli.Command(value_name: "N", help: "Frames per second for apng")
+    fps: u64 = 30,
+    @cli.Command(help: "Fold live strokes into filled outlines")
+    expand: bool = false,
+}
+
+@derive(cli.Command)
+pub struct BuildOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(short: "o", value_name: "DIR", help: "Output folder")
+    out: str = "dist",
+    @cli.Command(value_name: "LIST", help: "Any of svg,motion,png,apng,lottie,sprite")
+    formats: str = "svg,motion,sprite",
+    @cli.Command(value_name: "LIST")
+    looks: str = "outline,filled,duo",
+    @cli.Command(value_name: "LIST", help: "Weight names, or all; without it only the drawn weight")
+    weights: Option<str>,
+    @cli.Command(value_name: "LIST", help: "Pixel sizes for png and apng")
+    sizes: str = "96",
+    @cli.Command(value_name: "WORDS")
+    only: Option<str>,
+    @cli.Command(value_name: "N")
+    fps: u64 = 30,
+    expand: bool = false,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct SheetOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(short: "o", value_name: "FILE")
+    out: str = "sheet.png",
+    @cli.Command(value_name: "WORDS")
+    only: Option<str>,
+    @cli.Command(value_name: "LIST")
+    looks: str = "outline,filled",
+    @cli.Command(value_name: "NAME")
+    weight: Option<str>,
+    @cli.Command(value_name: "PX")
+    size: u64 = 96,
+    @cli.Command(value_name: "N")
+    columns: u64 = 8,
+    @cli.Command(value_name: "N", help: "Skip this many icons")
+    skip: u64 = 0,
+    @cli.Command(value_name: "N", help: "Draw at most this many")
+    limit: u64 = 100000,
+    dark: bool = false,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct ImportOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(positional: true, value_name: "SVG")
+    files: Vec<str>,
+    @cli.Command(value_name: "FILE")
+    into: Option<str>,
+    @cli.Command(value_name: "GROUP")
+    group: Option<str>,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct FmtOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(help: "Only report; exit 1 if a file would change")
+    check: bool = false,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct BenchOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(value_name: "N", help: "Runs; the median is reported")
+    runs: u64 = 5,
+    @cli.Command(value_name: "DIR", help: "Also time writing every file here")
+    out: Option<str>,
+    json: bool = false,
+}
+
+/// Failures every verb shares: said once on stderr, exit 2.
+pub fn main() -> u8 {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.sys.SystemStdio, std.tasks.PoolTasks } {
+        cli.run_as<Verb>("glyphemia", VERSION, |v: Verb| -> u8 {
+            try { run(v)? } catch {
+                glyphemia.store.Refused { why } => {
+                    std.sys.Stdio.eprintln("glyphemia: $why")
+                    2
+                }
+            }
+        })
+    }
+}
+
+priv fn say(s: str) needs { std.sys.Stdio } { let _ = try std.sys.Stdio.write_out(std.bytes.of_str(s)) }
+
+priv fn say_json<T: std.Json>(v: T) needs { std.sys.Stdio } { say("${std.json.encode(v)}\n") }
+
+priv fn row(f: glyphemia.Finding) -> glyphemia.FindingRow {
+    glyphemia.FindingRow { level: f.level.name(), code: f.code.clone(), icon: f.icon.clone(), file: f.file.clone(), line: f.line, col: f.col, message: f.message.clone(), fix: f.fix.clone() }
+}
+
+priv fn line_of(f: glyphemia.Finding) -> str {
+    let place = if f.file.is_empty() { if f.line > 0 { "line ${f.line}" } else { "" } } else if f.col > 0 { "${f.file}:${f.line}:${f.col}" } else if f.line > 0 { "${f.file}:${f.line}" } else { f.file.clone() }
+    let who = if f.icon.is_empty() { "" } else { " ${f.icon}:" }
+    let fix = if f.fix.is_empty() { "" } else { "\n    fix: ${f.fix}" }
+    let gap = if place.is_empty() { "" } else { "$place " }
+    "$gap${f.level.name()}[${f.code}]$who ${f.message}$fix\n"
+}
+
+priv fn count(fs: Vec<glyphemia.Finding>, level: glyphemia.Level) -> u64 {
+    let n: u64 = 0
+    for f in fs { if f.level == level { n += 1 } }
+    n
+}
+
+priv fn looks_of(list: str) -> Vec<glyphemia.Look> fails { glyphemia.store.Refused } {
+    let out: Vec<glyphemia.Look> = []
+    for w in list.split(",") {
+        let .Some(k) = glyphemia.Look.parse(w) else { fail glyphemia.store.Refused { why: "`$w` is not a look; use outline, filled or duo" } }
+        out.push(k)
+    }
+    out
+}
+
+priv fn width_of(l: glyphemia.Library, name: Option<str>) -> f64 fails { glyphemia.store.Refused } {
+    let .Some(w) = name else { return l.family.drawn() }
+    if l.family.weight(w) is .Some(v) { return v }
+    let v = (try std.num.parse_f64(w)).ok() ?? 0.0
+    if v <= 0.0 || v > l.family.grid * 0.25 { fail glyphemia.store.Refused { why: "`$w` is not a weight; the library has ${std.text.join([x.name.clone() for x in l.family.weights], ", ")}" } }
+    v
+}
+
+priv fn need(l: glyphemia.Library, name: str) -> u64 fails { glyphemia.store.Refused } {
+    if l.find(name) is .Some(i) { return i }
+    let close = glyphemia.nearest(name, [i.name.clone() for i in l.icons])
+    fail glyphemia.store.Refused { why: if close is .Some(c) { "no icon is named `$name`; did you mean `$c`?" } else { "no icon is named `$name`" } }
+}
+
+priv fn picked(l: glyphemia.Library, only: Option<str>) -> Vec<u64> {
+    match only { .Some(q) => glyphemia.store.search(l, q), .None => [i for i in 0..l.icons.len()] }
+}
+
+/// Bytes to a file, or to stdout when no file is named.
+priv fn deliver(out: Option<str>, move body: Vec<u8>) needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
+    if out is .Some(path) {
+        try { std.sys.Fs.write(path, body)? } catch { std.sys.IoError { kind, .. } => fail glyphemia.store.Refused { why: "cannot write `$path`: $kind" } }
+    } else {
+        let _ = try std.sys.Stdio.write_out(body)
+    }
+}
+
+@derive(std.Json)
+pub struct CheckOut { pub ok: bool, pub icons: u64, pub errors: u64, pub warnings: u64, pub notes: u64, pub ms: f64, pub findings: Vec<glyphemia.FindingRow> }
+@derive(std.Json)
+pub struct ChangeOut { pub ok: bool, pub saved: bool, pub added: Vec<str>, pub replaced: Vec<str>, pub removed: Vec<str>, pub findings: Vec<glyphemia.FindingRow> }
+@derive(std.Json)
+pub struct IconOut { pub name: str, pub group: str, pub tags: Vec<str>, pub layers: u64, pub motion_ms: u32 }
+@derive(std.Json)
+pub struct ListOut { pub ok: bool, pub library: str, pub count: u64, pub icons: Vec<IconOut> }
+@derive(std.Json)
+pub struct ShowOut { pub ok: bool, pub icon: IconOut, pub recipe: str, pub svg: str }
+@derive(std.Json)
+pub struct BuildOut { pub ok: bool, pub out: str, pub icons: u64, pub files: u64, pub bytes: u64, pub ms: f64, pub failed: Vec<str> }
+@derive(std.Json)
+pub struct SheetOut { pub ok: bool, pub out: str, pub width: u64, pub height: u64, pub icons: Vec<str> }
+@derive(std.Json)
+pub struct FmtOut { pub ok: bool, pub changed: Vec<str> }
+
+priv fn icon_out(i: glyphemia.Icon) -> IconOut { IconOut { name: i.name.clone(), group: i.group.clone(), tags: i.tags.clone(), layers: i.layers.len(), motion_ms: if i.moves() { i.motion_ms } else { 0 } } }
+
+priv fn run(v: Verb) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { glyphemia.store.Refused } {
+    match v {
+        .Guide => {
+            say(GUIDE)
+            0
+        }
+        .New { opts } => start(opts)?
+        .Check { opts } => check(opts)?
+        .List { opts } => list(opts)?
+        .Show { opts } => show(opts)?
+        .Apply { opts } => apply(opts)?
+        .Remove { opts } => remove(opts)?
+        .Rename { opts } => rename(opts)?
+        .Render { opts } => render(opts)?
+        .Build { opts } => build(opts)?
+        .Sheet { opts } => sheet(opts)?
+        .Import { opts } => import(opts)?
+        .Fmt { opts } => tidy(opts)?
+        .Bench { opts } => bench(opts)?
+    }
+}
+
+priv fn start(o: NewOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
+    if (try std.sys.Fs.exists(o.file)).ok() ?? false { fail glyphemia.store.Refused { why: "`${o.file}` already exists" } }
+    if !o.file.ends_with(".gly") { fail glyphemia.store.Refused { why: "a library file ends in .gly" } }
+    let l = glyphemia.Library { family: glyphemia.Family { name: (o.name ?? "icons").clone() } }
+    glyphemia.store.write_whole(o.file, l.text(true))?
+    if o.json { say_json(ChangeOut { ok: true, saved: true, added: [], replaced: [], removed: [], findings: [] }) } else { say("created ${o.file}\n") }
+    0
+}
+
+/// Files and lines for findings that only know their icon.
+priv fn place(p: glyphemia.store.Project, mut fs: Vec<glyphemia.Finding>) {
+    for i in 0..fs.len() {
+        if !fs[i].file.is_empty() || fs[i].icon.is_empty() { continue }
+        if p.locate(fs[i].icon) is .Some(spot) {
+            fs[i].file = p.sources[spot.0].path.clone()
+            if fs[i].line == 0 { fs[i].line = p.sources[spot.0].library.icons[spot.1].line }
+        }
+    }
+}
+
+priv fn check(o: CheckOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { glyphemia.store.Refused } {
+    let start = std.perf.now_ns()
+    let p = glyphemia.store.open(o.library)?
+    let found = p.findings.clone()
+    let only = picked(p.library, o.only)
+    if !o.fast {
+        let reports = glyphemia.store.inspect(p.library, only)
+        for r in reports { for f in r.findings { found.push(f.clone()) } }
+        for f in glyphemia.copies(reports) { found.push(f.clone()) }
+    }
+    place(p, mut found)
+    let errors = count(found, .Error)
+    let warnings = count(found, .Warning)
+    let ok = errors == 0 && (!o.strict || warnings == 0)
+    let ms = (std.perf.now_ns() - start).to_f64() / 1000000.0
+    if o.json {
+        say_json(CheckOut { ok, icons: only.len(), errors, warnings, notes: count(found, .Note), ms, findings: [row(f) for f in found] })
+    } else {
+        for f in found { if !(f.level is .Note) { say(line_of(f)) } }
+        say("${only.len()} icons, $errors errors, $warnings warnings, ${count(found, .Note)} notes in ${glyphemia.short(ms, 0)} ms\n")
+    }
+    if ok { 0 } else { 1 }
+}
+
+priv fn list(o: ListOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    let hits = glyphemia.store.search(p.library, std.text.join(o.words, " "))
+    if o.json {
+        say_json(ListOut { ok: true, library: p.library.family.name.clone(), count: hits.len(), icons: [icon_out(p.library.icons[i]) for i in hits] })
+    } else {
+        for i in hits { say("${p.library.icons[i].name}\t${p.library.icons[i].group}\t${std.text.join(p.library.icons[i].tags, ",")}\n") }
+    }
+    if hits.is_empty() && !o.words.is_empty() { 1 } else { 0 }
+}
+
+priv fn show(o: OneOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    let i = need(p.library, o.icon)?
+    let icon = p.library.icons[i]
+    if o.json {
+        let d = p.library.draw(icon, p.library.family.style(.Outline, p.library.family.drawn()))
+        say_json(ShowOut { ok: true, icon: icon_out(icon), recipe: icon.text(), svg: d.svg(icon, .Outline, glyphemia.SvgOptions { digits: p.library.family.digits }) })
+    } else {
+        say(icon.text())
+    }
+    0
+}
+
+priv fn finish(p: glyphemia.store.Project, c: glyphemia.store.Change, removed: Vec<str>, found: Vec<glyphemia.Finding>, save: bool, json: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
+    if save { for s in c.touched { p.save(s)? } }
+    let ok = count(found, .Error) == 0
+    if json {
+        say_json(ChangeOut { ok, saved: save, added: c.added.clone(), replaced: c.replaced.clone(), removed: removed.clone(), findings: [row(f) for f in found] })
+    } else {
+        for f in found { say(line_of(f)) }
+        say("${c.added.len()} added, ${c.replaced.len()} replaced, ${removed.len()} removed${if save { "" } else { ", nothing saved" }}\n")
+    }
+    if ok { 0 } else { 1 }
+}
+
+priv fn apply(o: ApplyOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    let text = try { std.sys.Stdio.read_all_bytes(64000000)?.to_str()? } catch { _ => fail glyphemia.store.Refused { why: "stdin is not readable text" } }
+    let read = glyphemia.parse(text)
+    let found = read.findings
+    if read.library.icons.is_empty() && read.library.parts.is_empty() && found.is_empty() { fail glyphemia.store.Refused { why: "stdin held no icons; pipe recipe text in" } }
+    let names = [i.name.clone() for i in read.library.icons]
+    let c = p.upsert(read.library, o.into)?
+    for f in p.findings { if names.contains(f.icon) { found.push(f.clone()) } }
+    let only: Vec<u64> = []
+    for n in names { if p.library.find(n) is .Some(i) { only.push(i) } }
+    for r in glyphemia.store.inspect(p.library, only) { for f in r.findings { found.push(f.clone()) } }
+    let bad = count(found, .Error) > 0
+    finish(p, c, [], found, !o.dry_run && (!bad || o.force), o.json)?
+}
+
+priv fn remove(o: RemoveOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    if o.icons.is_empty() { fail glyphemia.store.Refused { why: "name at least one icon to remove" } }
+    let c = glyphemia.store.Change {}
+    for n in o.icons {
+        let _ = need(p.library, n)?
+        for i in p.library.icons { for y in i.layers { if y.shape is .Use(part) && part == n && !o.icons.contains(i.name) { fail glyphemia.store.Refused { why: "`${i.name}` uses `$n`; remove or change it first" } } } }
+    }
+    for n in o.icons {
+        if p.locate(n) is .Some(spot) {
+            let _ = (try p.sources[spot.0].library.icons.remove(spot.1)).ok()
+            if !c.touched.contains(spot.0) { c.touched.push(spot.0) }
+        }
+    }
+    finish(p, c, o.icons, [], true, o.json)?
+}
+
+priv fn rename(o: RenameOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    let _ = need(p.library, o.from)?
+    if !glyphemia.good_name(o.to) { fail glyphemia.store.Refused { why: "`${o.to}` is not a name; use lowercase letters, digits and dashes" } }
+    if p.library.find(o.to) is .Some(_) { fail glyphemia.store.Refused { why: "`${o.to}` already exists" } }
+    let c = glyphemia.store.Change { replaced: [o.to.clone()] }
+    for s in 0..p.sources.len() {
+        let hit = false
+        for i in 0..p.sources[s].library.icons.len() {
+            if p.sources[s].library.icons[i].name == o.from {
+                p.sources[s].library.icons[i].name = o.to.clone()
+                hit = true
+            }
+            for y in 0..p.sources[s].library.icons[i].layers.len() {
+                if p.sources[s].library.icons[i].layers[y].shape is .Use(part) && part == o.from {
+                    p.sources[s].library.icons[i].layers[y].shape = .Use(o.to.clone())
+                    hit = true
+                }
+            }
+        }
+        if hit { c.touched.push(s) }
+    }
+    finish(p, c, [o.from.clone()], [], true, o.json)?
+}
+
+priv fn hex(s: str) -> glyphemia.Ink fails { glyphemia.store.Refused } {
+    let b: [u8] = s
+    let v: Vec<u8> = []
+    for c in b {
+        if c >= '0' && c <= '9' { v.push(c - '0') } else if c >= 'a' && c <= 'f' { v.push(c - 'a' + 10) } else if c >= 'A' && c <= 'F' { v.push(c - 'A' + 10) }
+    }
+    if v.len() != 6 { fail glyphemia.store.Refused { why: "`$s` is not a color; write six hex digits" } }
+    glyphemia.Ink { r: v[0] * 16 + v[1], g: v[2] * 16 + v[3], b: v[4] * 16 + v[5] }
+}
+
+priv fn render(o: RenderOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    let l = p.library
+    let icon = l.icons[need(l, o.icon)?]
+    let look = looks_of(o.look)?[0]
+    let d = l.draw(icon, l.family.style(look, width_of(l, o.weight)?))
+    let size = o.size ?? 96
+    if size == 0 || size > 4096 { fail glyphemia.store.Refused { why: "size must be from 1 to 4096 pixels" } }
+    if o.fps == 0 || o.fps > 120 { fail glyphemia.store.Refused { why: "fps must be from 1 to 120" } }
+    if o.format is "motion" | "apng" | "lottie" && !icon.moves() { fail glyphemia.store.Refused { why: "`${icon.name}` has no motion; add `play pulse` or a `key` line" } }
+    let digits = l.family.digits
+    let body = match o.format {
+        "svg" => std.bytes.of_str(d.svg(icon, look, glyphemia.SvgOptions { expand: o.expand, size: o.size, digits }))
+        "motion" => std.bytes.of_str(d.svg(icon, look, glyphemia.SvgOptions { motion: true, size: o.size, digits }))
+        "path" => std.bytes.of_str("${glyphemia.fold_all(d.ink_plies(.None)).path.svg(digits)}\n")
+        "png" => d.cover(size, .None).canvas(hex(o.color)?).png()
+        "apng" => d.apng(icon, size, o.fps, hex(o.color)?)
+        "lottie" => std.bytes.of_str(d.lottie(icon, o.size ?? 240))
+        f => fail glyphemia.store.Refused { why: "`$f` is not a format; use svg, motion, png, apng, lottie or path" }
+    }
+    deliver(o.out, move body)?
+    0
+}
+
+priv fn numbers_of(list: str) -> Vec<u64> fails { glyphemia.store.Refused } {
+    let out: Vec<u64> = []
+    for w in list.split(",") {
+        let v = (try std.num.parse_u64(w)).ok() ?? 0
+        if v == 0 || v > 4096 { fail glyphemia.store.Refused { why: "`$w` is not a size from 1 to 4096" } }
+        out.push(v)
+    }
+    out
+}
+
+priv fn build(o: BuildOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    let l = p.library
+    if count(p.findings, .Error) > 0 {
+        for f in p.findings { std.sys.Stdio.eprintln(line_of(f)) }
+        fail glyphemia.store.Refused { why: "fix the recipe errors above first" }
+    }
+    let formats = [f.clone() for f in o.formats.split(",")]
+    for f in formats { if !(f is "svg" | "motion" | "png" | "apng" | "lottie" | "sprite") { fail glyphemia.store.Refused { why: "`$f` is not a format; use svg, motion, png, apng, lottie or sprite" } } }
+    if o.fps == 0 || o.fps > 120 { fail glyphemia.store.Refused { why: "fps must be from 1 to 120" } }
+    let weights: Vec<str> = []
+    if o.weights is .Some(w) {
+        if w == "all" { weights = [x.name.clone() for x in l.family.weights] } else {
+            for x in w.split(",") {
+                let _ = width_of(l, .Some(x.clone()))?
+                weights.push(x.clone())
+            }
+        }
+    }
+    let plan = glyphemia.store.Plan { out: o.out.clone(), looks: looks_of(o.looks)?, weights, formats, sizes: numbers_of(o.sizes)?, expand: o.expand, fps: o.fps }
+    let b = glyphemia.store.build(l, picked(l, o.only), plan)?
+    let ok = b.failed.is_empty()
+    if o.json {
+        say_json(BuildOut { ok, out: o.out.clone(), icons: b.icons, files: b.files, bytes: b.bytes, ms: b.ms, failed: b.failed.clone() })
+    } else {
+        for f in b.failed { std.sys.Stdio.eprintln("not written: $f") }
+        say("${b.icons} icons, ${b.files} files, ${b.bytes} bytes in ${glyphemia.short(b.ms, 1)} ms: ${o.out}\n")
+    }
+    if ok { 0 } else { 2 }
+}
+
+priv fn sheet(o: SheetOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    let all = picked(p.library, o.only)
+    let only: Vec<u64> = []
+    for i in 0..all.len() { if i >= o.skip && only.len() < o.limit { only.push(all[i]) } }
+    if only.is_empty() { fail glyphemia.store.Refused { why: "no icons to draw" } }
+    if o.size < 16 || o.size > 1024 || o.columns == 0 { fail glyphemia.store.Refused { why: "size must be from 16 to 1024 and columns at least 1" } }
+    let c = glyphemia.store.sheet(p.library, only, looks_of(o.looks)?, width_of(p.library, o.weight)?, o.size, o.columns, o.dark)
+    deliver(.Some(o.out.clone()), c.png())?
+    if o.json {
+        say_json(SheetOut { ok: true, out: o.out.clone(), width: c.w, height: c.h, icons: [p.library.icons[i].name.clone() for i in only] })
+    } else {
+        say("${only.len()} icons on ${c.w}x${c.h}: ${o.out}\n")
+    }
+    0
+}
+
+/// `Some/Path/Arrow Up.svg` to `arrow-up`.
+priv fn name_from(path: str) -> str {
+    let b: [u8] = path
+    let out: Vec<u8> = []
+    for c in b {
+        if c == '/' { out = [] } else if c >= 'A' && c <= 'Z' { out.push(c + 32) } else if (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') { out.push(c) } else if !out.is_empty() && out[out.len() - 1] != '-' { out.push('-') }
+    }
+    let s = std.text.from_utf8_lossy(out)
+    if s.ends_with("-svg") { s[0..s.len() - 4].clone() } else { s }
+}
+
+priv fn import(o: ImportOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    if o.files.is_empty() { fail glyphemia.store.Refused { why: "name at least one SVG file" } }
+    let extra = glyphemia.Library {}
+    let found: Vec<glyphemia.Finding> = []
+    for f in o.files {
+        let text = try { std.sys.Fs.read_text(f)? } catch { _ => fail glyphemia.store.Refused { why: "cannot read `$f`" } }
+        let got = p.library.import_svg(name_from(f), text)
+        for x in got.findings { found.push(x.clone()) }
+        if got.icon.layers.is_empty() { continue }
+        let icon = got.icon.clone()
+        if o.group is .Some(g) { icon.group = g.clone() }
+        extra.icons.push(icon)
+    }
+    let c = p.upsert(extra, o.into)?
+    finish(p, c, [], found, !extra.icons.is_empty(), o.json)?
+}
+
+priv fn tidy(o: FmtOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    if count(p.findings, .Error) > 0 {
+        for f in p.findings { std.sys.Stdio.eprintln(line_of(f)) }
+        fail glyphemia.store.Refused { why: "fix the recipe errors above first; rewriting would drop those lines" }
+    }
+    let changed: Vec<str> = []
+    for i in 0..p.sources.len() {
+        let now = (try std.sys.Fs.read_text(p.sources[i].path)).ok() ?? ""
+        if now == p.sources[i].library.text(p.sources[i].leads) { continue }
+        changed.push(p.sources[i].path.clone())
+        if !o.check { p.save(i)? }
+    }
+    if o.json { say_json(FmtOut { ok: !o.check || changed.is_empty(), changed: changed.clone() }) } else {
+        for c in changed { say("$c\n") }
+    }
+    if o.check && !changed.is_empty() { 1 } else { 0 }
+}

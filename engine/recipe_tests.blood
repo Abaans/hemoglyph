@@ -1,0 +1,147 @@
+/// What recipes mean: reading, writing, roles, looks, motion, exports, import and checks.
+namespace glyphemia
+
+priv const SAMPLE: str = "# Shared rules.\nlibrary test author=me license=MIT\n  grid 24\n  live 20\n  weights light=1.25 regular=1.5 bold=2\n  corners round\n  cut 1\n  gap 1.5\n  dot .8\n  digits 2\n\npart plus\n  line 12 9 12 15\n  line 9 12 15 12\n\n# A note.\nicon camera in=media tags=photo,picture\n  motion 1200 once\n  play pulse\n  path M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\n  circle 12 13 3.75\n  key turn 0:0 1:90 ease=out about=12,13\n  dot 18 9.5\n  line 2 22 22 2 invert w=.75\n  use plus at=2,-1 scale=.5 turn=45 mirror=12\n  star 12 12 9 4 5 full over only=filled r=1 repeat=3 step=1,0\n"
+
+priv fn one(body: str) -> Library { parse("icon a in=g tags=t\n$body").library }
+
+priv fn role_in_fill(body: str, at: u64) -> Role {
+    let l = one(body)
+    l.draw(l.icons[0], l.family.style(.Filled, 1.5)).marks[at].role
+}
+
+priv fn codes(fs: Vec<Finding>) -> Vec<str> { [f.code.clone() for f in fs] }
+
+test "reading and writing a library gives back the same text" {
+    let p = parse(SAMPLE)
+    assert p.findings.is_empty()
+    assert p.library.text(true) == SAMPLE
+}
+
+test "mistakes are reported where they are and the rest still loads" {
+    let p = parse("icon Bad\nicon ok\n  crcle 12 12 4\n  circle 12 12\n  line 1 1 2 2 rol=3\n  rect 4 4 8 8\n  play spni\n")
+    let c = codes(p.findings)
+    assert c == ["name.format", "syntax.statement", "shape.numbers", "syntax.modifier", "motion.preset"]
+    assert p.findings[1].line == 3 && p.findings[1].col == 3 && p.findings[1].fix.contains("circle")
+    assert p.findings[4].fix.contains("spin")
+    assert p.library.icons[1].layers.len() == 1
+}
+
+test "a use must name something and may not end up using itself" {
+    let p = parse("icon a\n  use b\nicon b\n  use a\nicon c\n  use nothing\n")
+    let out: Vec<Finding> = []
+    p.library.check_uses(mut out)
+    let c = codes(out)
+    assert c.contains("use.cycle") && c.contains("use.missing")
+}
+
+test "the filled look reads each layer from what is under it" {
+    assert role_in_fill("  rect 4 4 16 16\n", 0) is .Body
+    assert role_in_fill("  rect 4 4 16 16\n  circle 12 12 3\n", 1) is .Hole
+    assert role_in_fill("  rect 4 4 16 16\n  circle 12 12 5\n  dot 12 12\n", 2) is .Body
+    assert role_in_fill("  rect 4 4 16 16\n  line 8 12 16 12\n", 1) is .Cut
+    assert role_in_fill("  rect 4 4 16 16\n  line 4 9 20 9\n", 1) is .Cut
+    assert role_in_fill("  rect 4 8 16 12\n  line 12 2 12 5\n", 1) is .Line
+    assert role_in_fill("  rect 6 6 12 12\n  line 2 22 22 2\n", 1) is .Invert
+}
+
+test "heavier lines grow inward" {
+    let l = one("  circle 12 12 9.25\n")
+    for w in [1.0f64, 1.5, 2.25] {
+        let b = fold_all(l.draw(l.icons[0], l.family.style(.Outline, w)).ink_plies(.None)).path.bounds()
+        assert (b.x0 - 2.0).abs() < 0.01 && (b.x1 - 22.0).abs() < 0.01
+    }
+}
+
+test "fit scales the drawing to its keyline and leaves the line width alone" {
+    let l = parse("icon a fit=circle\n  circle 3 3 2\n").library
+    let b = fold_all(l.draw(l.icons[0], l.family.style(.Outline, 1.5)).ink_plies(.None)).path.bounds()
+    assert (b.w() - 20.0).abs() < 0.01 && b.center().dist(pt(12.0, 12.0)) < 0.01
+}
+
+test "outlines export live strokes, and folded paths on request" {
+    let l = one("  circle 12 12 9\n  dot 12 12 1\n")
+    let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+    let s = d.svg(l.icons[0], .Outline, SvgOptions {})
+    assert s.contains("stroke-width=\"1.5\"") && s.contains("M12 3")
+    let f = d.svg(l.icons[0], .Outline, SvgOptions { expand: true })
+    assert !f.contains("stroke") && f.contains("<path d=\"M")
+}
+
+test "path data is short and reads back as the same shape" {
+    let p = read_path("M4 4.5h8.25v.5c1 0 2 1 2 2s1 2 2 2l-.5.5z") ?? Path {}
+    let s = p.svg(2)
+    let q = read_path(s) ?? Path {}
+    assert q.svg(2) == s
+    assert s.len() <= 45
+    assert read_path("4 4L5 5") is .None && read_path("M4") is .None
+}
+
+test "motion passes through its keys and rests where the recipe drew it" {
+    let l = one("  line 4 12 20 12\n  key turn 0:0 0.5:90 1:0 ease=linear about=12,12\n")
+    let i = l.icons[0]
+    let d = l.draw(i, l.family.style(.Outline, 1.5))
+    let still = fold_all(d.ink_plies(.None)).path.bounds()
+    let half = fold_all(d.ink_plies(.Some(0.5))).path.bounds()
+    assert still.w() > 17.0 && still.h() < 1.6
+    assert half.h() > 17.0 && half.w() < 1.6
+    let s = d.svg(i, .Outline, SvgOptions { motion: true })
+    assert s.contains("rotate(90deg)") && s.contains("transform-origin:12px 12px") && s.contains("prefers-reduced-motion")
+}
+
+test "moving cutouts stay holes" {
+    let l = one("  rect 4 4 16 16 2\n  circle 12 12 3\n  play pulse\n")
+    let i = l.icons[0]
+    let d = l.draw(i, l.family.style(.Filled, 1.5))
+    let s = d.svg(i, .Filled, SvgOptions { motion: true })
+    assert s.contains("<mask") && s.contains("fill=\"#000\"")
+    assert d.cover(24, .Some(0.5)).px[12 * 24 + 12] < 0.01
+    let j = d.lottie(i, 240)
+    assert j.contains("\"tt\":2") && j.contains("\"td\":1")
+}
+
+test "a drawn line grows from nothing to whole" {
+    let l = one("  line 4 12 20 12\n  play draw\n")
+    let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+    assert d.ink_plies(.Some(0.0)).is_empty()
+    assert fold_all(d.ink_plies(.Some(1.0))).path.bounds().w() > 17.0
+}
+
+test "svg files come in as editable layers" {
+    let l = Library {}
+    let got = l.import_svg("x", "<svg viewBox='0 0 48 48' fill='none' stroke='#000' stroke-width='3'><g transform='translate(4 4)'><rect x='4' y='4' width='32' height='32' rx='4'/><path d='M12 20h16'/></g><circle cx='24' cy='24' r='2' fill='red' stroke='none'/><text>hi</text></svg>")
+    assert got.icon.layers.len() == 3
+    assert got.icon.layers[0].text() == "rect 4 4 16 16 2"
+    assert got.icon.layers[2].text() == "circle 12 12 1 full w=0"
+    assert codes(got.findings) == ["import.skipped"]
+    assert codes(l.import_svg("y", "<svg><path").findings) == ["import.xml"]
+}
+
+test "an even-odd ring keeps its hole" {
+    let l = Library {}
+    let got = l.import_svg("x", "<svg viewBox='0 0 24 24'><path fill-rule='evenodd' d='M2 2h20v20H2zM8 8h8v8H8z'/></svg>")
+    let lib = Library { icons: [got.icon.clone()] }
+    let c = lib.draw(lib.icons[0], lib.family.style(.Outline, 1.5)).cover(24, .None)
+    assert c.px[12 * 24 + 12] < 0.01 && c.px[4 * 24 + 4] > 0.99
+}
+
+test "checks catch clipping, crowding, copies and drawings off the middle" {
+    let l = parse("icon a in=g tags=t\n  circle 12 12 9\nicon b in=g tags=t\n  circle 12 12 9\nicon c in=g tags=t\n  circle 18 12 9\nicon d in=g tags=t\n  rect 4 4 16 16\n  line 7 11.2 17 11.2\n  line 7 13 17 13\nicon e in=g tags=t\n  circle 12 12 9.05\nicon f\n  rect 11 11 2 2\n").library
+    let rs = [l.inspect(i) for i in l.icons]
+    assert codes(rs[0].findings).is_empty()
+    assert codes(rs[2].findings).contains("bounds.clip") && codes(rs[2].findings).contains("optical.center")
+    assert codes(rs[3].findings).contains("detail.tight")
+    let small = codes(rs[5].findings)
+    assert small.contains("optical.small") && small.contains("meta.tags") && small.contains("meta.group")
+    let twins = codes(copies(rs))
+    assert twins.contains("duplicate.exact") && twins.contains("duplicate.near")
+}
+
+test "png files carry their header, pixels and a checksum" {
+    let l = one("  circle 12 12 9\n  play spin\n")
+    let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+    let p = d.cover(48, .None).canvas(Ink {}).png()
+    assert p[1] == 'P' && p[19] == 48 && p.len() < 4000
+    let a = d.apng(l.icons[0], 24, 10, Ink {})
+    assert std.text.from_utf8_lossy(a).contains("acTL")
+}

@@ -1,0 +1,168 @@
+/// Turns a stroked path into the outline of its ink.
+namespace glyphemia
+
+@derive(Copy, Eq, Show)
+pub enum Corners { Round, Sharp }
+
+/// How a line is inked.
+@derive(Copy)
+pub struct Nib {
+    pub width: f64
+    pub corners: Corners = .Round
+}
+
+const OFFSET_TOL: f64 = 0.0025
+const MITER_LIMIT: f64 = 4.0
+
+/// The cubic that runs beside `s` at distance `d`, matching direction and speed at both ends.
+priv fn beside(s: Seg, d: f64) -> Seg {
+    let n0 = s.heading(false).normal()
+    let n1 = s.heading(true).normal()
+    let a = s.a.add(n0.mul(d))
+    let z = s.d.add(n1.mul(d))
+    if s.line { return Seg.straight(a, z) }
+    let u = offset_speed(s, 0.0, d).mul(0.3333333333333333)
+    let v = offset_speed(s, 1.0, d).mul(0.3333333333333333)
+    // Scale both handles so the middle lands where the true offset does.
+    let mid = s.at(0.5).add(s.speed(0.5).unit().normal().mul(d))
+    let arm = u.sub(v).mul(0.375)
+    let k = mid.sub(a.mix(z, 0.5)).dot(arm) / std.f64.max(arm.dot(arm), 0.000000000001)
+    if !(k > 0.7 && k < 1.4) { k = 1.0 }
+    Seg { a, b: a.add(u.mul(k)), c: z.sub(v.mul(k)), d: z }
+}
+
+priv fn offset_speed(s: Seg, t: f64, d: f64) -> Pt {
+    let v = s.speed(t)
+    let n = v.len()
+    if n < 0.000001 { return Pt {} }
+    // The left normal turns against the curvature, hence the minus.
+    let k = v.cross(s.bend(t)) / (n * n * n)
+    v.mul(1.0 + d * k)
+}
+
+priv fn offset_into(s: Seg, d: f64, depth: u64, mut out: Vec<Seg>) {
+    let o = beside(s, d)
+    if s.line || depth == 0 {
+        out.push(o)
+        return
+    }
+    let ok = true
+    for i in 1..4u64 {
+        let t = i.to_f64() * 0.25
+        let want = s.at(t).add(s.speed(t).unit().normal().mul(d))
+        if o.at(t).dist(want) > OFFSET_TOL { ok = false }
+    }
+    if ok {
+        out.push(o)
+    } else {
+        offset_into(s.part(0.0, 0.5), d, depth - 1, mut out)
+        offset_into(s.part(0.5, 1.0), d, depth - 1, mut out)
+    }
+}
+
+priv fn link(mut out: Vec<Seg>, a: Pt, b: Pt) {
+    if a.dist(b) > 0.0000001 { out.push(Seg.straight(a, b)) }
+}
+
+/// A circular run from `a` to `b` around `center`, turning by `sweep`.
+priv fn round_into(mut out: Vec<Seg>, center: Pt, a: Pt, b: Pt, sweep: f64) {
+    let n = std.f64.max((sweep.abs() / 1.5707963267948966 - 0.000001).ceil(), 1.0).to_u64()
+    let step = sweep / n.to_f64()
+    let k = 1.3333333333333333 * (step * 0.25).tan()
+    let v = a.sub(center)
+    for i in 0..n {
+        let (s, c) = step.sin_cos()
+        let w = if i + 1 == n { b.sub(center) } else { pt(v.x * c - v.y * s, v.x * s + v.y * c) }
+        out.push(Seg {
+            a: center.add(v)
+            b: center.add(pt(v.x - k * v.y, v.y + k * v.x))
+            c: center.add(pt(w.x + k * w.y, w.y - k * w.x))
+            d: center.add(w)
+        })
+        v = w
+    }
+}
+
+/// Joins two offset runs on the side at signed distance `d` of corner `p`.
+priv fn join_into(mut out: Vec<Seg>, p: Pt, u: Pt, v: Pt, d: f64, corners: Corners) {
+    let a = p.add(u.normal().mul(d))
+    let b = p.add(v.normal().mul(d))
+    if a.dist(b) < 0.0001 {
+        link(mut out, a, b)
+        return
+    }
+    let turn = u.cross(v).atan2(u.dot(v))
+    // The left side (positive `d`) opens up when the path turns right.
+    let outer = turn * d > 0.0
+    if !outer {
+        link(mut out, a, p)
+        link(mut out, p, b)
+        return
+    }
+    match corners {
+        .Round => round_into(mut out, p, a, b, turn)
+        .Sharp => {
+            let half = (turn * 0.5).cos()
+            if half * MITER_LIMIT > 1.0 {
+                let tip = p.add(u.normal().add(v.normal()).unit().mul(d / half))
+                link(mut out, a, tip)
+                link(mut out, tip, b)
+            } else {
+                link(mut out, a, b)
+            }
+        }
+    }
+}
+
+priv fn cap_into(mut out: Vec<Seg>, p: Pt, dir: Pt, r: f64, nib: Nib) {
+    let a = p.add(dir.normal().mul(r))
+    let b = p.sub(dir.normal().mul(r))
+    match nib.corners {
+        .Round => round_into(mut out, p, a, b, std.f64.PI)
+        .Sharp => link(mut out, a, b)
+    }
+}
+
+/// One side of a contour, offset by `d`.
+priv fn side_into(mut out: Vec<Seg>, c: Contour, d: f64, corners: Corners) {
+    let n = c.segs.len()
+    for i in 0..n {
+        offset_into(c.segs[i], d, 5, mut out)
+        if i + 1 < n || c.closed {
+            let next = c.segs[(i + 1) % n]
+            join_into(mut out, next.a, c.segs[i].heading(true), next.heading(false), d, corners)
+        }
+    }
+}
+
+/// The ink of `c` under `nib`, as contours to be filled with the nonzero rule.
+pub fn Contour.ink(c: Contour, nib: Nib) -> Path {
+    let r = nib.width * 0.5
+    let segs = [s for s in c.segs if s.a.dist(s.d) > 0.000001 || !s.line]
+    if segs.is_empty() { return Path {} }
+    let src = Contour { segs, closed: c.closed }
+    let back = src.flip()
+    let left: Vec<Seg> = []
+    side_into(mut left, src, r, nib.corners)
+    if src.closed {
+        let right: Vec<Seg> = []
+        side_into(mut right, back, r, nib.corners)
+        return Path { contours: [Contour { segs: left, closed: true }, Contour { segs: right, closed: true }] }
+    }
+    let last = src.segs[src.segs.len() - 1]
+    cap_into(mut left, last.d, last.heading(true), r, nib)
+    side_into(mut left, back, r, nib.corners)
+    let first = back.segs[back.segs.len() - 1]
+    cap_into(mut left, first.d, first.heading(true), r, nib)
+    Path { contours: [Contour { segs: left, closed: true }] }
+}
+
+/// The ink of every contour in `p`.
+pub fn Path.ink(p: Path, nib: Nib) -> Path {
+    let out = Path {}
+    for c in p.contours {
+        let ink = c.ink(nib)
+        out.contours.append_move(move ink.contours)
+    }
+    out
+}
