@@ -91,19 +91,47 @@ pub fn Path.cover(p: Path, m: Affine, w: u64, h: u64) -> Cover {
     out
 }
 
+/// The pixels a shape can touch after `m`: left, top, width and height.
+pub fn Path.reach(p: Path, m: Affine, w: u64, h: u64) -> (u64, u64, u64, u64) {
+    let b = Box2 {}
+    for c in p.contours {
+        for s in c.segs {
+            // Control points bound the curve, which is close enough and cheap.
+            b.add(m.apply(s.a))
+            b.add(m.apply(s.d))
+            if !s.line {
+                b.add(m.apply(s.b))
+                b.add(m.apply(s.c))
+            }
+        }
+    }
+    if b.is_empty() { return (0u64, 0u64, 0u64, 0u64) }
+    let x0 = std.f64.clamp(b.x0.floor(), 0.0, w.to_f64()).to_u64()
+    let y0 = std.f64.clamp(b.y0.floor(), 0.0, h.to_f64()).to_u64()
+    let x1 = std.f64.clamp(b.x1.ceil(), 0.0, w.to_f64()).to_u64()
+    let y1 = std.f64.clamp(b.y1.ceil(), 0.0, h.to_f64()).to_u64()
+    (x0, y0, x1 - x0, y1 - y0)
+}
+
 /// The same answer as `fold`, reached a pixel at a time. Checks compare the two.
 pub fn stack_cover(plies: [Ply], m: Affine, w: u64, h: u64) -> Cover {
     let out = Cover.new(w, h)
     for p in plies {
-        let c = p.shape.cover(m, w, h)
+        let (x0, y0, bw, bh) = p.shape.reach(m, w, h)
+        if bw == 0 || bh == 0 { continue }
+        let c = p.shape.cover(Affine.move_by(0.0 - x0.to_f64(), 0.0 - y0.to_f64()).after(m), bw, bh)
         let alpha = p.alpha.to_f32()
-        for i in 0..out.px.len() {
-            let a = c.px[i] * alpha
-            let was = out.px[i]
-            out.px[i] = match p.mode {
-                .Add => std.f32.max(was, a)
-                .Cut => std.f32.min(was, 1.0 - a)
-                .Invert => was + a - 2.0 * was * a
+        for y in 0..bh {
+            let row = (y0 + y) * w + x0
+            for x in 0..bw {
+                let a = c.px[y * bw + x] * alpha
+                if a == 0.0 { continue }
+                let was = out.px[row + x]
+                out.px[row + x] = match p.mode {
+                    .Add => std.f32.max(was, a)
+                    .Cut => std.f32.min(was, 1.0 - a)
+                    .Invert => was + a - 2.0 * was * a
+                }
             }
         }
     }

@@ -1,0 +1,959 @@
+# People and communication. Original drawings.
+part people-bubble
+  path M5.25 3.5h13.5a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1-2.5 2.5h-6.25l-4.5 3.25v-3.25h-2.75a2.5 2.5 0 0 1-2.5-2.5v-9a2.5 2.5 0 0 1 2.5-2.5z
+
+part people-handset
+  path M8.6 3.9l1.6 3.6a2 2 0 0 1-.5 2.3l-1.5 1.3a12 12 0 0 0 4.7 4.7l1.3-1.5a2 2 0 0 1 2.3-.5l3.6 1.6a2 2 0 0 1 1.1 2.1c-.3 2.1-1.9 3.75-4 3.75-7.6 0-14.45-6.85-14.45-14.45 0-2.1 1.65-3.7 3.75-4a2 2 0 0 1 2.1 1.1z
+
+part people-bell
+  path M5.75 9.25a6.25 6.25 0 0 1 12.5 0c0 3.9 1 5.4 1.9 6.6a1 1 0 0 1-.8 1.65H4.65a1 1 0 0 1-.8-1.65c.9-1.2 1.9-2.7 1.9-6.6z
+
+part people-heart
+  path M12 16.25c-3.5-2.2-4.75-4-4.75-5.85a2.5 2.5 0 0 1 4.75-1.1 2.5 2.5 0 0 1 4.75 1.1c0 1.85-1.25 3.65-4.75 5.85z
+
+part people-envelope
+  path M5.25 5h13.5a2.5 2.5 0 0 1 2.5 2.5v9a2.5 2.5 0 0 1-2.5 2.5h-13.5a2.5 2.5 0 0 1-2.5-2.5v-9a2.5 2.5 0 0 1 2.5-2.5z
+
+part people-shoulders
+  path M3.75 21.25c.35-3.1 3.1-4.75 8.25-4.75s7.9 1.65 8.25 4.75z
+
+part people-jaw
+  path M8 8.5v1.25a4 4 0 0 0 8 0V8.5 body
+
+part people-person
+  circle 9.5 7 4
+  path M2.75 19.5c0-3.4 2.7-5.5 6.75-5.5s6.75 2.1 6.75 5.5a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z
+
+part people-face
+  circle 12 12 9.25
+
+part people-palm
+  path M6.75 13.75V6a1.5 1.5 0 0 1 3 0V4.25a1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0V8a1.5 1.5 0 0 1 3 0v7.25a6 6 0 0 1-6 6h-1.25c-2.1 0-3.75-.9-4.9-2.6l-3.1-4.6a1.55 1.55 0 0 1 2.4-1.95z
+
+part people-flute
+  path M9.25 2.75h5.5l-.5 6.5a2.25 2.25 0 0 1-4.5 0z
+  line 12 11.5 12 18 line
+  line 9.75 18 14.25 18
+
+icon chat in=communication tags=message,bubble,comment,speech
+  path M12 3c5.1 0 9.25 3.7 9.25 8.5s-4.15 8.5-9.25 8.5c-1.4 0-2.75-.3-3.95-.8L3.5 20.75l1.2-4.3a8.1 8.1 0 0 1-1.95-4.95c0-4.8 4.15-8.5 9.25-8.5z
+
+icon chat-text in=communication tags=message,comment,conversation
+  use people-bubble
+  line 7 8.5 17 8.5
+  line 7 12.5 13 12.5
+
+icon chat-typing in=communication tags=typing,waiting,message,reply
+  motion 1200
+  use people-bubble
+  dot 7.75 10.5 1.15
+  key y 0:0 .15:-1.5 .35:0 1:0
+  dot 12 10.5 1.15
+  key y 0:0 .15:0 .3:-1.5 .5:0 1:0
+  dot 16.25 10.5 1.15
+  key y 0:0 .3:0 .45:-1.5 .65:0 1:0
+
+icon chats in=communication tags=conversation,discussion,messages,dialog
+  path M5 3.25h9a2.25 2.25 0 0 1 2.25 2.25v5.5a2.25 2.25 0 0 1-2.25 2.25H8.5l-3.25 2.75v-2.75H5a2.25 2.25 0 0 1-2.25-2.25V5.5A2.25 2.25 0 0 1 5 3.25z
+  path M12 9.25h7a2.25 2.25 0 0 1 2.25 2.25v4.5a2.25 2.25 0 0 1-2.25 2.25h-.25v2.75l-3.25-2.75H12a2.25 2.25 0 0 1-2.25-2.25v-4.5A2.25 2.25 0 0 1 12 9.25z over
+
+icon chat-question in=communication tags=help,ask,faq,support
+  use people-bubble
+  path M9.5 8.75a2.5 2.5 0 1 1 3.6 2.2c-.7.35-1.1.8-1.1 1.4
+  dot 12 14.6 .95
+
+icon chat-heart in=communication tags=love,feedback,kind,like
+  motion 1100
+  use people-bubble
+  use people-heart at=0,-1.6 scale=.9
+  play beat
+
+icon chat-quote in=communication tags=quote,testimonial,review,citation
+  use people-bubble
+  path M10.5 7.5c-1.9.3-3 1.6-3 3.75h3v2.5h-3v-2.5
+  path M16.5 7.5c-1.9.3-3 1.6-3 3.75h3v2.5h-3v-2.5
+
+icon chat-off in=communication tags=mute,disabled,message,silence
+  path M12 3c5.1 0 9.25 3.7 9.25 8.5s-4.15 8.5-9.25 8.5c-1.4 0-2.75-.3-3.95-.8L3.5 20.75l1.2-4.3a8.1 8.1 0 0 1-1.95-4.95c0-4.8 4.15-8.5 9.25-8.5z
+  line 3.5 2.75 20.5 21.25 invert
+
+icon thought-bubble in=communication tags=thinking,idea,dream,wonder
+  path M8 15.75a4.2 4.2 0 0 1-1.6-8.05A4.4 4.4 0 0 1 12 4.1a4.4 4.4 0 0 1 6.1 2.6A4.5 4.5 0 0 1 17 15.5a4.6 4.6 0 0 1-4.6.9A4.6 4.6 0 0 1 8 15.75z
+  circle 6.25 18.5 1.25 full
+  dot 3.5 21 .8
+
+icon shout-bubble in=communication tags=yell,loud,exclaim,comic
+  poly 12 2.75 14.25 6.25 18.75 4.25 18 8.5 21.75 11 18.25 13.25 19.5 17.75 15 16.5 13 19.5 10.25 16.75 5 21 6.25 15.25 2.25 13 5.75 10.25 4 5.5 9 6.5 r=.6
+  line 9.5 10 14.5 10
+  line 9.5 13 12.5 13
+
+icon mail in=communication tags=email,envelope,letter,message
+  use people-envelope
+  path M3.5 7.25l7.1 5.4a2.3 2.3 0 0 0 2.8 0l7.1-5.4
+
+icon mail-open in=communication tags=read,letter,envelope,email
+  path M2.75 10.25l8.1 4.7a2.3 2.3 0 0 0 2.3 0l8.1-4.7v8.5a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5z
+  path M6.25 12.25V5a2.25 2.25 0 0 1 2.25-2.25h7A2.25 2.25 0 0 1 17.75 5v7.25
+  line 9.75 6.5 14.25 6.5
+  line 9.75 9.75 14.25 9.75
+
+icon love-letter in=communication tags=valentine,envelope,romance,mail
+  use people-envelope
+  path M3.5 6.5l3.25 2.6
+  path M20.5 6.5l-3.25 2.6
+  use people-heart full at=0,1.25 scale=.72
+
+icon mail-fast in=communication tags=express,priority,delivery,speed
+  motion 900
+  path M9.5 5.5h9.25a2.5 2.5 0 0 1 2.5 2.5v8a2.5 2.5 0 0 1-2.5 2.5H9.5A2.5 2.5 0 0 1 7 16V8a2.5 2.5 0 0 1 2.5-2.5z
+  path M8.5 8.5l4.4 3.35a2 2 0 0 0 2.45 0L19.75 8.5
+  line 2.75 9 4.25 9
+  play nudge-left
+  line 2.75 12.5 4.25 12.5
+  line 2.75 16 4.25 16
+  play nudge-left
+
+icon mailbox in=communication tags=post,letter,delivery,flag
+  path M7 6.5h9.75a4.5 4.5 0 0 1 4.5 4.5v5.5a1 1 0 0 1-1 1H3.75a1 1 0 0 1-1-1v-5.75A4.25 4.25 0 0 1 7 6.5z
+  path M7 6.5a4.25 4.25 0 0 1 4.25 4.25v6.75 cut
+  line 5.5 12 8.5 12
+  path M15.75 11.5V2.75h3.5v2.5h-3.5 invert
+  line 14.5 17.5 14.5 21.25 line
+
+icon post-box in=communication tags=mail,pillar,letter,royal
+  path M7 8.5v12.75h10V8.5z
+  path M5.5 7.5a6.5 4.75 0 0 1 13 0 1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z
+  line 7 8.5 17 8.5 cut only=filled
+  line 10 12 14 12
+  line 10 15.5 14 15.5
+  line 5.25 21.25 18.75 21.25 line
+
+icon inbox in=communication tags=tray,received,mail,messages
+  path M2.75 13.25l2.7-7a2.5 2.5 0 0 1 2.35-1.6h8.4a2.5 2.5 0 0 1 2.35 1.6l2.7 7V17a2.5 2.5 0 0 1-2.5 2.5H5.25A2.5 2.5 0 0 1 2.75 17z
+  path M2.75 13.25h4.75l1.5 2.5h6l1.5-2.5h4.75
+
+icon outbox in=communication tags=tray,sent,upload,mail
+  motion 1200
+  path M2.75 13.5h5l1.25 2.5h6l1.25-2.5h5v5.25a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5z
+  path M12 12.5V2.75M8 6.75l4-4 4 4
+  play nudge-up
+
+icon send in=communication tags=paper-plane,submit,message,share
+  motion 1400
+  play float
+  poly 21.25 2.75 14.25 21.25 10.5 13.5 2.75 9.75 r=1.25
+  line 10.5 13.5 15.25 8.75
+
+icon at-sign in=communication tags=mention,email,address,username
+  circle 12 12 4 line
+  path M16 8v5.4a2.6 2.6 0 0 0 5.25 0V12a9.25 9.25 0 1 0-3.75 7.4
+
+icon hashtag in=communication tags=tag,topic,trend,pound
+  line 9.75 3.5 7.25 20.5
+  line 16.75 3.5 14.25 20.5
+  line 4.25 8.75 20.5 8.75
+  line 3.5 15.25 19.75 15.25
+
+icon share in=communication tags=social,nodes,network,link
+  circle 6 12 2.75
+  circle 17.5 5.5 2.75
+  circle 17.5 18.5 2.75
+  line 8.5 10.6 15 6.9
+  line 8.5 13.4 15 17.1
+
+icon repost in=communication tags=retweet,reshare,loop,boost
+  path M4 12.5V9a3 3 0 0 1 3-3h13.25
+  path M17 2.75L20.25 6 17 9.25
+  path M20 11.5V15a3 3 0 0 1-3 3H3.75
+  path M7 14.75L3.75 18 7 21.25
+
+icon reply in=communication tags=respond,answer,back,email
+  path M9.5 4.75L3 11l6.5 6.25V13.5c4.75-.25 8.5 1.5 11.25 5.25-.25-6.25-4.5-10-11.25-10.25z
+
+icon reply-all in=communication tags=respond,group,email,answer
+  path M12.25 5.75L6.75 11l5.5 5.25V13c4-.15 7 1.4 9 4.75-.2-5.4-3.5-8.6-9-8.75z
+  path M7.25 5.75L2.75 11l4.5 5.25
+
+icon phone in=communication tags=call,telephone,handset,contact
+  use people-handset
+
+icon phone-ring in=communication tags=call,ringing,active,telephone
+  use people-handset
+  play ring
+  path M14 6.75A4.5 4.5 0 0 1 17.25 10
+  path M14 2.75A8.4 8.4 0 0 1 21.25 10
+
+icon phone-incoming in=communication tags=call,receive,answer
+  use people-handset
+  path M21 3l-6.5 6.5M14.5 4.5v5h5
+
+icon phone-outgoing in=communication tags=call,dial,made
+  use people-handset
+  path M14.5 9.5L21 3M16 3h5v5
+
+icon phone-hangup in=communication tags=end,decline,call,disconnect fit=auto
+  use people-handset scale=.84 turn=135
+
+icon phone-missed in=communication tags=call,unanswered,lost
+  use people-handset
+  path M15 3.25l5.75 5.75M20.75 3.25L15 9
+
+icon telephone in=communication tags=landline,rotary,retro,call
+  path M9.25 10.5h5.5l4.45 6.6a2.5 2.5 0 0 1 .4 1.4 2.25 2.25 0 0 1-2.25 2.25H6.65a2.25 2.25 0 0 1-2.25-2.25c0-.5.15-1 .4-1.4z
+  circle 12 16 2.25
+  path M2.75 9V7.75C4 4.75 8 3.5 12 3.5s8 1.25 9.25 4.25V9a1.25 1.25 0 0 1-1.25 1.25h-2.25A1.25 1.25 0 0 1 16.5 9V7.75c-2.8-.65-6.2-.65-9 0V9a1.25 1.25 0 0 1-1.25 1.25H4A1.25 1.25 0 0 1 2.75 9z
+
+icon phone-booth in=communication tags=telephone,box,london,call
+  path M6.75 6a5.25 3.25 0 0 1 10.5 0v13.75H6.75z
+  line 6.75 7 17.25 7
+  line 12 7 12 19.5
+  line 6.75 11.25 17.25 11.25
+  line 6.75 15.5 17.25 15.5
+  line 5 21 19 21
+
+icon voicemail in=communication tags=message,recording,tape,call
+  circle 6.75 12 4 line
+  circle 17.25 12 4 line
+  line 6.75 16 17.25 16
+
+icon bell in=communication tags=notification,alert,ring,reminder
+  motion 1200
+  use people-bell
+  play ring about=12,3
+  path M9.75 20.25a3 3 0 0 0 4.5 0
+
+icon bell-ring in=communication tags=notification,alarm,sound,alert
+  motion 900
+  use people-bell at=0,-.2 scale=.85
+  play ring about=12,4
+  path M9.75 20a3 3 0 0 0 4.5 0
+  path M2.75 9.5A8.5 8.5 0 0 1 5.25 4
+  path M21.25 9.5A8.5 8.5 0 0 0 18.75 4
+
+icon bell-off in=communication tags=mute,silent,disturb,notification
+  use people-bell
+  path M9.75 20.25a3 3 0 0 0 4.5 0
+  line 3.5 20.5 20.5 3 invert
+
+icon bell-snooze in=communication tags=sleep,later,pause,alarm
+  use people-bell
+  path M9.75 20.25a3 3 0 0 0 4.5 0
+  path M9.75 7.75h4.5l-4.5 5.25h4.5
+
+icon reception-bell in=communication tags=service,desk,concierge,call
+  path M4 16.5a8 8 0 0 1 16 0z
+  line 2.75 20 21.25 20
+  path M12 8.5V5.5M9.75 5h4.5
+  key y 0:0 .1:1 .25:0 1:0 ease=out
+  path M7.5 15a4.75 4.75 0 0 1 3.25-3.75
+
+icon megaphone in=communication tags=announce,marketing,promote,loud
+  path M5.5 14.5l1.2 5.1a1.6 1.6 0 0 0 3.1-.8L8.75 14.5z
+  path M6.25 7.5h3.5c3.25 0 5.75-1.4 8-3.75v14.5c-2.25-2.35-4.75-3.75-8-3.75h-3.5a3.5 3.5 0 0 1 0-7z body
+  line 11 8 11 14
+  path M20.5 8.75a4.2 4.2 0 0 1 0 4.5
+
+icon broadcast in=communication tags=live,signal,radio,stream
+  motion 1500
+  circle 12 12 1.75 full
+  path M8.5 15.75a5.2 5.2 0 0 1 0-7.5 mirror=12
+  play pulse about=12,12
+  path M5.5 18.6a9.25 9.25 0 0 1 0-13.2 mirror=12
+
+icon radio-tower in=communication tags=antenna,transmitter,signal,mast
+  circle 12 8 1.75
+  path M11.25 9.75L7 21.25M12.75 9.75L17 21.25
+  line 9 16.25 15 16.25
+  path M7.75 11.25a5.3 5.3 0 0 1 0-6.5 mirror=12
+  path M4.75 13.25a9.5 9.5 0 0 1 0-10.5 mirror=12
+
+icon translate in=communication tags=language,convert,interpret,foreign
+  line 2.75 5.75 13.25 5.75
+  line 8 3 8 5.75
+  path M11 5.75c-.8 3.9-3.6 7.1-7.75 8.75
+  path M5.25 9c1.1 2.2 2.8 4 5.25 5.25
+  path M11.75 21.25l4.75-10.5 4.75 10.5
+  line 13.4 17.75 19.6 17.75
+
+icon language in=communication tags=globe,international,speech,locale
+  path M12 3a8.75 8.75 0 1 1-4.1 16.5L3.5 20.75l1.2-4.3A8.75 8.75 0 0 1 12 3z
+  path M12 3.25c-4.75 4.75-4.75 12.25 0 17 4.75-4.75 4.75-12.25 0-17z cut
+  line 3.5 11.75 20.5 11.75 cut
+
+icon postage-stamp in=communication tags=post,mail,letter,collect
+  path M4 4h2.5a1 1 0 0 0 2 0H11a1 1 0 0 0 2 0h2.5a1 1 0 0 0 2 0H20v2.5a1 1 0 0 0 0 2V11a1 1 0 0 0 0 2v2.5a1 1 0 0 0 0 2V20h-2.5a1 1 0 0 0-2 0H13a1 1 0 0 0-2 0H8.5a1 1 0 0 0-2 0H4v-2.5a1 1 0 0 0 0-2V13a1 1 0 0 0 0-2V8.5a1 1 0 0 0 0-2z
+  use people-heart
+
+icon postcard in=communication tags=travel,greeting,mail,letter
+  use people-envelope
+  line 12 8.5 12 15.5
+  line 6 9.5 9 9.5
+  line 6 12.75 9 12.75
+  rect 15 8.25 3.25 3.5 .5
+  line 15 15.5 18.25 15.5
+
+icon message-bottle in=communication tags=letter,castaway,sea,hope fit=auto
+  path M10 5.5v2.25c0 1.75-3.25 2.5-3.25 5.75v5.25a2.5 2.5 0 0 0 2.5 2.5h5.5a2.5 2.5 0 0 0 2.5-2.5V13.5c0-3.25-3.25-4-3.25-5.75V5.5z scale=.96 turn=35
+  rect 9.75 2.25 4.5 3.25 .75 scale=.96 turn=35
+  rect 10.25 12.5 3.5 5.5 .75 scale=.96 turn=35
+
+icon speaking in=communication tags=talk,voice,speech,person fit=auto
+  motion 1300
+  path M4.5 20.75v-3.5A7.6 7.6 0 0 1 8.5 3.75c3.4 0 5.6 2.2 5.9 5.4l1.35 2.6a.85.85 0 0 1-.75 1.25h-.6v2.1a2.5 2.5 0 0 1-2.5 2.5h-1.15v3.15z
+  path M17.5 11.25a4.5 4.5 0 0 1 0 4.5
+  play blink
+  path M19.5 9.25a11 11 0 0 1 0 8.5
+  play blink
+
+icon video-call in=communication tags=meeting,conference,webcam,remote
+  rect 2.75 3.75 18.5 13.5 2.5
+  circle 12 8.5 2.1
+  path M7.75 14.75c.4-2.1 1.9-3.25 4.25-3.25s3.85 1.15 4.25 3.25
+  line 8 20.75 16 20.75
+
+icon user in=people tags=person,account,profile,member
+  circle 12 7 4.25
+  path M4.25 19c0-3.1 3.2-4.75 7.75-4.75s7.75 1.65 7.75 4.75a2.25 2.25 0 0 1-2.25 2.25h-11A2.25 2.25 0 0 1 4.25 19z
+
+icon users in=people tags=team,group,pair,members
+  circle 16 8 3
+  path M9 20c0-3.6 2.6-6 6.6-6 3.4 0 5.65 1.9 5.65 4.75A1.25 1.25 0 0 1 20 20z
+  circle 8.5 7.25 3.5 over
+  path M2.75 19c0-3.2 2.2-5.25 5.75-5.25s5.75 2.05 5.75 5.25a1.25 1.25 0 0 1-1.25 1.25H4A1.25 1.25 0 0 1 2.75 19z over
+
+icon team in=people tags=group,community,crowd,staff
+  circle 5.75 8.75 2.25
+  circle 18.25 8.75 2.25
+  path M2.75 17.5c0-2.5 1-4 3-4 1.5 0 2.5.75 3 2v2z
+  path M21.25 17.5c0-2.5-1-4-3-4-1.5 0-2.5.75-3 2v2z
+  circle 12 6.75 3 over
+  path M6.75 19c0-3.5 2-5.75 5.25-5.75s5.25 2.25 5.25 5.75a1 1 0 0 1-1 1h-8.5a1 1 0 0 1-1-1z over
+
+icon user-circle in=people tags=avatar,profile,account,me
+  use people-face
+  circle 12 9.5 3.25
+  path M5.9 18.5c1-2.5 3.1-3.75 6.1-3.75s5.1 1.25 6.1 3.75
+
+icon user-plus in=people tags=add,invite,follow,new
+  use people-person
+  path M19 4.5v5.5M16.25 7.25h5.5 at=-.5,0
+
+icon user-check in=people tags=verified,approved,follow,attendance
+  use people-person
+  path M16.25 8l1.75 1.75 3.25-3.75
+
+icon user-x in=people tags=block,ban,reject,delete
+  use people-person
+  path M16.75 5.25l4.25 4.25M21 5.25l-4.25 4.25
+
+icon user-search in=people tags=find,recruit,hire,lookup
+  circle 9.5 7 4
+  path M2.75 19.75c0-3.4 2.7-5.5 6.75-5.5 4 0 6 2 6 5.5a1.25 1.25 0 0 1-1.25 1.25H4a1.25 1.25 0 0 1-1.25-1.25z
+  circle 17 15 3 line over
+  line 19.2 17.2 21.25 19.25
+
+icon address-book in=people tags=contacts,directory,phonebook,people
+  rect 5.25 2.75 15 18.5 2.5
+  circle 12.75 9 2.25
+  path M8.75 16.5c.3-2.1 1.7-3.25 4-3.25s3.7 1.15 4 3.25
+  line 3.5 7.5 7 7.5 invert
+  line 3.5 12 7 12 invert
+  line 3.5 16.5 7 16.5 invert
+
+icon id-card in=people tags=identity,license,badge,membership
+  rect 2.75 4.5 18.5 15 2.5
+  circle 8.25 9.75 1.9
+  path M5.25 15.75c.25-1.8 1.25-2.6 3-2.6s2.75.8 3 2.6
+  line 14.5 9 18 9
+  line 14.5 12.25 18 12.25
+  line 14.5 15.5 16.25 15.5
+
+icon id-badge in=people tags=lanyard,staff,pass,event
+  path M10 7V2.75M14 7V2.75 line
+  rect 5 7 14 14.25 2.25
+  line 10.25 10 13.75 10
+  circle 12 13.75 1.5 full
+  path M8.5 18.25c.35-1.25 1.5-1.75 3.5-1.75s3.15.5 3.5 1.75
+
+icon family in=people tags=parents,child,household,relatives
+  circle 7 6 2.75
+  circle 17 6 2.75
+  path M2.75 19.25V15.5A4.25 4.25 0 0 1 7 11.25c1.9 0 3 .75 4 2h2c1-1.25 2.1-2 4-2a4.25 4.25 0 0 1 4.25 4.25v3.75a1 1 0 0 1-1 1H3.75a1 1 0 0 1-1-1z
+  circle 12 13 2 over
+  path M8.75 21c0-2.4 1.1-3.75 3.25-3.75S15.25 18.6 15.25 21z over
+
+icon parent-child in=people tags=mother,father,kid,care
+  circle 7.75 5 2.25
+  path M6 10h3.5a1.75 1.75 0 0 1 1.75 1.75v4H10v5.5H5.5v-5.5H4.25v-4A1.75 1.75 0 0 1 6 10z
+  circle 17.5 11 1.75
+  path M16.5 15.5h2a1.25 1.25 0 0 1 1.25 1.25v4.5h-4.5v-4.5A1.25 1.25 0 0 1 16.5 15.5z
+  line 11.25 13.5 15.25 16.75
+
+icon baby in=people tags=infant,newborn,child,face
+  path M4.75 10.5a2.4 2.4 0 1 0 .25 4.8A7.5 7.5 0 0 0 19 15.3a2.4 2.4 0 1 0 .25-4.8A7.75 7.75 0 0 0 4.75 10.5z scale=.95
+  path M10.75 5.5c2.75-1 4.75.5 4.25 2.25-.4 1.4-2.4 1.4-2.75.1
+  dot 9 12 1.05
+  dot 15 12 1.05
+  path M9.5 15.5c1.4 1.3 3.6 1.3 5 0
+
+icon stroller in=people tags=baby,pram,buggy,parent
+  path M3 11.5a8.25 8.25 0 0 1 8.25-8.25V11.5z
+  path M3 11.5h15a7 6 0 0 1-7 6H10a7 6 0 0 1-7-6z
+  line 2.75 11.5 18 11.5 cut only=filled
+  path M18 11.5l1.1-4a1.5 1.5 0 0 1 1.45-1.1h.7 line
+  circle 7 20 1.25 full
+  circle 14 20 1.25 full
+
+icon pacifier in=people tags=dummy,baby,soother,infant
+  path M9.75 9.5V6.75c0-.75-.75-1-.75-2a3 2.25 0 0 1 6 0c0 1-.75 1.25-.75 2V9.5z
+  path M12 9.5c4.5 0 8.25-1.25 8.25 1.25S17 14.75 12 14.75s-8.25-1.5-8.25-4S7.5 9.5 12 9.5z
+  circle 12 17.75 3.25 line
+
+icon baby-bottle in=people tags=milk,formula,feeding,infant fit=auto
+  path M10.25 6V4.25a1.75 1.5 0 0 1 3.5 0V6z
+  rect 7.5 6 9 3.25 1
+  path M8 9.25h8a2 2 0 0 1 1 1.75v7.75a2.5 2.5 0 0 1-2.5 2.5h-5a2.5 2.5 0 0 1-2.5-2.5V11a2 2 0 0 1 1-1.75z
+  line 7 9.25 17 9.25 cut only=filled
+  line 13.75 12.75 17 12.75
+  line 13.75 16.25 17 16.25
+
+icon baby-rattle in=people tags=toy,infant,shake,newborn
+  motion 800
+  play ring about=6,18
+  circle 14.5 9 6.25
+  line 11.4 3.7 19.8 12.1
+  line 9.2 5.9 17.6 14.3
+  line 10 13.5 6.75 16.75 line
+  circle 5.25 18.5 2.25 line
+
+icon elder in=people tags=senior,grandparent,old,cane
+  circle 12 4.75 2 full
+  path M10.5 9c-3 .75-4.25 3-4 6.25l3.5 2v4M6.5 15.25L5 21.25
+  path M10.5 9l1.25 4h4
+  path M15.75 21.25V12.5a1.75 1.75 0 0 1 3.5 0v.25
+
+icon restroom in=people tags=toilet,bathroom,wc,gender
+  circle 6 4.75 2
+  path M4.5 9.75h3A1.75 1.75 0 0 1 9.25 11.5v3.75H8v6H4v-6H2.75V11.5A1.75 1.75 0 0 1 4.5 9.75z
+  line 12 3 12 21
+  circle 18 4.75 2
+  path M17.5 9.75h1c.6 0 1 .35 1.15.9l1.6 6.1H19.5v4.5h-3v-4.5h-1.75l1.6-6.1c.15-.55.55-.9 1.15-.9z
+
+icon wheelchair in=people tags=accessible,disability,mobility,access
+  circle 10 4.25 1.5 full
+  path M10 9v5.5h5.75l2 4.5 2.25-.75
+  line 10 11.25 14.75 11.25
+  path M7 12.25a4.75 4.75 0 1 0 7.25 5.5
+
+icon accessibility in=people tags=a11y,inclusive,person,access
+  use people-face
+  dot 12 7 1.4
+  path M7 10.25l5 1 5-1
+  path M12 11.25v2.5L9.25 17.75M12 13.75l2.75 4
+
+icon braille in=people tags=blind,tactile,reading,accessibility
+  circle 8 5 2.25 full
+  circle 16 5 2.25 line
+  circle 8 12 2.25 full
+  circle 16 12 2.25 full
+  circle 8 19 2.25 line
+  circle 16 19 2.25 full
+
+icon walking in=people tags=person,pedestrian,stroll,walk
+  circle 13 4.25 1.5 full
+  path M9 21l2.25-5.5M8 12.75l1.5-3.25 3.25-.75 1.75 3.25 3 1M12.5 9.25l-1.25 5 3.25 2.5 1.25 4.25 at=-.5,.2
+
+icon raise-hand in=people tags=volunteer,question,person,attendance
+  circle 9.75 8.25 3.5
+  path M2.75 21.25c.25-3.9 2.75-6.25 7-6.25h3.5c2 0 3.25-1.25 3.25-3.25V4.5a1.6 1.6 0 0 1 3.25 0v8c0 2.75-1.25 4.5-3.25 5.5v3.25z
+
+icon meditation in=people tags=yoga,calm,lotus,mindful
+  motion 3000
+  play float
+  circle 12 5 2.25
+  path M12 10c-2 0-3 1-3.4 2.6L7.5 16c-2.5.5-4.75 1.5-4.75 3.25 0 1.25 1 2 2.5 2h13.5c1.5 0 2.5-.75 2.5-2 0-1.75-2.25-2.75-4.75-3.25l-1.1-3.4C15 11 14 10 12 10z
+  path M8 18.5c2 .75 6 .75 8 0
+
+icon chef in=people tags=cook,kitchen,restaurant,job
+  use people-jaw
+  path M8 9.25V8a2 2 0 0 1 .25-3.75 5.25 5.25 0 0 1 7.5 0A2 2 0 0 1 16 8v1.25z
+  line 7 9.25 17 9.25 cut only=filled
+  use people-shoulders
+  path M8.75 17l3.25 3 3.25-3
+
+icon builder in=people tags=construction,engineer,worker,hard-hat
+  use people-jaw at=0,.25
+  path M7 8.25a5 5.5 0 0 1 10 0z
+  line 5.25 8.25 18.75 8.25 line
+  line 7 9.75 17 9.75 cut only=filled
+  line 12 2.75 12 5.25
+  use people-shoulders
+  path M8.75 17v4.25M15.25 17v4.25
+
+icon police-officer in=people tags=cop,security,guard,job
+  use people-jaw
+  path M8 8.5L6.25 5.25 12 2.75l5.75 2.5L16 8.5z
+  line 7 8.5 17 8.5 cut only=filled
+  dot 12 5.75 .9
+  use people-shoulders
+  line 12 17 12 21
+
+icon detective in=people tags=spy,private,investigator,incognito
+  path M7 10L8.4 4.5a1.75 1.75 0 0 1 2.4-1.1l1.2.6 1.2-.6a1.75 1.75 0 0 1 2.4 1.1L17 10z
+  line 2.75 10.25 21.25 10.25
+  circle 7 17 3.25
+  circle 17 17 3.25
+  path M10.25 16.75c.75-.75 2.75-.75 3.5 0
+
+icon astronaut in=people tags=space,cosmonaut,helmet,explorer
+  circle 12 9 6.25
+  rect 8.25 6.25 7.5 5.5 2.5
+  path M4 21.25c0-2.6 1.2-4.25 3.4-5.1h9.2c2.2.85 3.4 2.5 3.4 5.1z over
+  line 10 18.75 14 18.75
+
+icon farmer in=people tags=agriculture,straw-hat,rancher,job
+  use people-jaw at=0,.25
+  path M8 8c0-3.5 1.25-5.25 4-5.25s4 1.75 4 5.25z
+  path M3.75 6.75C5.75 8 8.75 8.5 12 8.5s6.25-.5 8.25-1.75 line
+  path M6.5 9.75c3 .5 8 .5 11 0 cut only=filled
+  use people-shoulders
+  path M9 17v4M15 17v4
+
+icon king in=people tags=royal,monarch,ruler,crown
+  use people-jaw
+  poly 8 8.5 7 3 10 5.25 12 2.75 14 5.25 17 3 16 8.5 r=.4
+  line 7 8.5 17 8.5 cut only=filled
+  use people-shoulders
+  path M8.5 17l3.5 3.25L15.5 17
+
+icon ninja in=people tags=shinobi,stealth,warrior,mask fit=auto
+  circle 11 12 8.25
+  path M5.75 9h10.5a1.25 1.25 0 0 1 1.25 1.25v2a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5v-2A1.25 1.25 0 0 1 5.75 9z
+  dot 8.5 11.9 .95
+  dot 13.5 11.9 .95
+  path M18.5 8L21 5.5M19 9.75l2.5.5
+
+icon business-person in=people tags=manager,executive,suit,tie
+  circle 12 6.75 4
+  path M3.75 21.25c0-4.25 3-7 8.25-7s8.25 2.75 8.25 7z
+  path M8.25 15l3.75 3.25L15.75 15M12 18.25v3
+
+icon smile in=people tags=face,happy,emoji,emotion
+  use people-face
+  dot 8.75 9.75 1.15
+  dot 15.25 9.75 1.15
+  path M7.75 14c1 1.75 2.4 2.6 4.25 2.6s3.25-.85 4.25-2.6
+
+icon laugh in=people tags=face,joy,funny,emoji
+  motion 700
+  play shake
+  use people-face
+  path M7 9.75c.6-1.2 2.4-1.2 3 0M14 9.75c.6-1.2 2.4-1.2 3 0
+  path M7.25 13h9.5a4.75 4.75 0 0 1-9.5 0z
+
+icon sad in=people tags=face,unhappy,emoji,frown
+  use people-face
+  line 6.75 8.75 9.75 7.25
+  line 17.25 8.75 14.25 7.25
+  dot 8.75 11.25 1.1
+  dot 15.25 11.25 1.1
+  path M8.5 17c.7-1.35 1.9-2 3.5-2s2.8.65 3.5 2
+
+icon neutral in=people tags=face,meh,emoji,indifferent
+  use people-face
+  line 7 9.75 9.75 9.75
+  line 14.25 9.75 17 9.75
+  line 8.5 15 15.5 15
+
+icon wink in=people tags=face,flirt,emoji,playful
+  motion 1800
+  use people-face
+  dot 8.75 9.5 1.15
+  path M16.75 7.75L13.75 9.5l3 1.75
+  play blink
+  path M8 13.75h7.5a3.75 3.75 0 0 1-7.5 0z
+
+icon angry in=people tags=face,mad,emoji,rage
+  use people-face
+  line 6.75 7.5 10 9
+  line 17.25 7.5 14 9
+  dot 9 11.25 1.1
+  dot 15 11.25 1.1
+  path M8.5 16.75c.8-1.2 2-1.75 3.5-1.75s2.7.55 3.5 1.75
+
+icon crying in=people tags=face,tears,sad,emoji
+  motion 1600
+  use people-face
+  path M7 9.5c.6 1 2.4 1 3 0M14 9.5c.6 1 2.4 1 3 0
+  path M9.5 16.75c.6-.9 1.4-1.25 2.5-1.25s1.9.35 2.5 1.25
+  line 7.75 12.75 7.75 15
+  key y 0:0 1:1 ease=in
+  line 16.25 12.75 16.25 15
+  key y 0:0 1:1 ease=in
+
+icon surprised in=people tags=face,shock,wow,emoji
+  use people-face
+  dot 8.75 10.25 1.15
+  dot 15.25 10.25 1.15
+  path M7 6.9c.7-.7 1.5-1 2.4-1M17 6.9c-.7-.7-1.5-1-2.4-1
+  ellipse 12 15.5 1.9 2.25
+
+icon heart-eyes in=people tags=face,love,adore,emoji
+  use people-face
+  use people-heart full at=-4,-2 scale=.52
+  use people-heart full at=4,-2 scale=.52
+  path M7.75 14.5c1 1.6 2.4 2.4 4.25 2.4s3.25-.8 4.25-2.4
+
+icon sleeping in=people tags=face,tired,asleep,emoji
+  circle 10.75 13.25 8
+  path M6 12.25c.6 1 2.2 1 2.8 0M12.2 12.25c.6 1 2.2 1 2.8 0
+  circle 10.5 16.5 1 full
+  path M17 2.75h4.25L17 7.75h4.25 over
+
+icon dizzy in=people tags=face,dazed,knocked-out,emoji
+  use people-face
+  path M7.25 8.25l3 3M10.25 8.25l-3 3M13.75 8.25l3 3M16.75 8.25l-3 3
+  path M7.75 16c.7-1.1 1.7-1.1 2.4-.2.7 1 1.8 1 2.5 0 .7-.9 1.8-1 2.6-.1l1 .8
+
+icon cool in=people tags=face,sunglasses,emoji,confident
+  use people-face
+  path M5.5 8h13l-.6 2.4a2.6 2.6 0 0 1-5 .2l-.4-1.1h-1l-.4 1.1a2.6 2.6 0 0 1-5-.2z full
+  path M8.5 15c.9 1.2 2.1 1.75 3.5 1.75s2.6-.55 3.5-1.75
+
+icon tongue-out in=people tags=face,silly,cheeky,emoji
+  use people-face
+  dot 8.75 9.25 1.15
+  dot 15.25 9.25 1.15
+  line 7.75 13 16.25 13
+  path M10 13v2.5a2 2 0 0 0 4 0V13z hole full
+
+icon confused in=people tags=face,unsure,puzzled,emoji
+  use people-face
+  dot 8.75 10.25 1.15
+  dot 15.25 10.25 1.15
+  path M13.5 7.25c1.1-1 2.5-1 3.5-.1
+  path M7.5 16.25c1.1-1.6 2.3-1.7 3.4-.7 1.2 1.1 2.9 1 5.35-1.3
+
+icon grimace in=people tags=face,awkward,teeth,emoji
+  use people-face
+  dot 8.75 8.75 1.15
+  dot 15.25 8.75 1.15
+  rect 6.75 12.5 10.5 4.5 2.25
+  line 12 12.5 12 17 line
+
+icon kissing in=people tags=face,kiss,emoji,love
+  use people-face
+  path M7 9.75c.6-1 2.2-1 2.8 0M13.6 9.75c.6-1 2.2-1 2.8 0
+  path M11 13c2 0 2 2 .25 2 1.75 0 1.75 2-.25 2
+
+icon devil in=people tags=face,evil,mischief,emoji
+  path M5 9.1C3.2 7.4 2.7 5 3.75 2.75c.8 1.9 2.4 3 4.55 3.1a8.1 8.1 0 0 1 7.4 0c2.15-.1 3.75-1.2 4.55-3.1C21.3 5 20.8 7.4 19 9.1a8 8 0 1 1-14 0z
+  line 7.5 10.25 10 11.5
+  line 16.5 10.25 14 11.5
+  path M8.25 15.25c.95 1.3 2.2 1.9 3.75 1.9s2.8-.6 3.75-1.9
+
+icon alien in=people tags=face,ufo,extraterrestrial,space
+  path M12 2.75c4.9 0 8.25 3.25 8.25 7.75 0 5-4.5 10.75-8.25 10.75S3.75 15.5 3.75 10.5C3.75 6 7.1 2.75 12 2.75z
+  path M6.75 9.75c2.25-.2 3.9 1 4 3.75-2.5.1-4-1.2-4-3.75z full
+  path M17.25 9.75c-2.25-.2-3.9 1-4 3.75 2.5.1 4-1.2 4-3.75z full
+  line 10.75 17.25 13.25 17.25
+
+icon clown in=people tags=face,circus,joker,funny
+  path M7 5.5a7.75 7.75 0 0 1 10 0 3 3 0 0 1 3.4 4.75 3 3 0 0 1-.9 4.5 8 8 0 0 1-15 0 3 3 0 0 1-.9-4.5A3 3 0 0 1 7 5.5z
+  dot 9 9.25 1.1
+  dot 15 9.25 1.1
+  circle 12 12.25 1.5 full
+  path M7.75 15c1 1.9 2.4 2.75 4.25 2.75s3.25-.85 4.25-2.75
+
+icon broken-heart in=people tags=heartbreak,breakup,sad,love
+  path M12 20.75C5.75 16.5 2.75 13 2.75 9.1a5 5 0 0 1 9.25-2.6 5 5 0 0 1 9.25 2.6c0 3.9-3 7.4-9.25 11.65z
+  path M12 6.5l-2.25 3.75 4.25 2-2.25 3.75
+
+icon thumb-up in=people tags=like,approve,yes,good
+  path M4.75 10.75h2.5L10.6 4.4a2 2 0 0 1 1.8-1.15 2.35 2.35 0 0 1 2.3 2.85L13.9 9.75h4.9a2.45 2.45 0 0 1 2.4 3l-1.35 5.7a2.4 2.4 0 0 1-2.35 1.8H4.75a2 2 0 0 1-2-2v-5.5a2 2 0 0 1 2-2z
+  line 7.25 10.75 7.25 20.25
+
+icon thumb-down in=people tags=dislike,reject,no,bad
+  use thumb-up scale=1,-1
+
+icon hand-palm in=people tags=stop,high-five,five,halt fit=auto
+  path M6.75 13.75V6a1.5 1.5 0 0 1 3 0V4.25a1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0V8a1.5 1.5 0 0 1 3 0v7.25a6 6 0 0 1-6 6h-1.25c-2.1 0-3.75-.9-4.9-2.6l-3.1-4.6a1.55 1.55 0 0 1 2.4-1.95z
+  path M9.75 6v5.5M12.75 5.25v6.25M15.75 8v3.75
+
+icon hand-wave in=people tags=wave,hello,goodbye,hi,greeting
+  motion 1200
+  use people-palm scale=.82 turn=-20
+  play ring about=14,20
+  path M9.75 6v5.5M12.75 5.25v6.25M15.75 8v3.75 scale=.82 turn=-20
+  play ring about=14,20
+  path M17 3.25a6 6 0 0 1 4 4
+  path M3.25 17a6 6 0 0 0 4 4
+
+icon point-up in=people tags=finger,index,one,attention fit=auto
+  path M8.5 14V4.25a1.5 1.5 0 0 1 3 0V10a1.5 1.5 0 0 1 3 0v.5a1.5 1.5 0 0 1 3 0v.75a1.5 1.5 0 0 1 3 0v4a6 6 0 0 1-6 6h-1.75c-2 0-3.6-.85-4.75-2.5L4.5 14.4a1.6 1.6 0 0 1 2.5-2z
+  path M11.5 10v2.75M14.5 10.5v2.25M17.5 11.25v1.75
+
+icon peace-hand in=people tags=victory,two,fingers,v-sign fit=auto
+  path M5.79 4.76a1.5 1.5 0 0 1 2.82-1.02L11 10.4h2l2.39-6.66a1.5 1.5 0 0 1 2.82 1.02L16 11c1.6-.2 3 .8 3 2.4v1.85a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6V13.5c0-1.5 1.25-2.6 3-2.5z
+  path M5.5 13.25h6.25a1.75 1.75 0 0 1 0 3.5H10
+
+icon ok-hand in=people tags=perfect,fine,agree,gesture fit=auto
+  path M11 10.5V4.25a1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0V7.75a1.5 1.5 0 0 1 3 0V15.25a6 6 0 0 1-6 6h-1.75c-2.6 0-4.75-1.75-6.25-4.25A4.4 4.4 0 1 1 11 10.5z
+  circle 7.25 12.75 1.75 hole
+  path M14 5.5V11.5M17 8V12
+
+icon fist in=people tags=power,strength,solidarity,protest fit=auto
+  path M5.5 6.6a1.63 1.63 0 0 1 3.25 0V5.5a1.63 1.63 0 0 1 3.25 0 1.63 1.63 0 0 1 3.25 0v1.1a1.63 1.63 0 0 1 3.25 0V13c0 2.2-.8 3.6-2 4.75v3.5H8v-3.5c-1.6-1.2-2.5-2.9-2.5-5.25z
+  path M8.75 6.6v3.4M12 5.5V10M15.25 6.6v4.4
+  path M5.5 10.25h6a1.88 1.88 0 0 1 0 3.75H9.75
+
+icon rock-hand in=people tags=horns,metal,concert,gesture fit=auto
+  path M5.75 4.25a1.5 1.5 0 0 1 3 0V9.5a1.5 1.5 0 0 1 3 0 1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0v10a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z
+  path M14.75 9.5v2.25M11.75 9.5v1.25M8.75 9.5v1.25
+  path M5.75 13.5h5.5a1.75 1.75 0 0 1 0 3.5H9.75
+
+icon shaka in=people tags=call-me,hang-loose,surf,gesture fit=auto
+  path M5 6.1L8 9.5a1.5 1.5 0 0 1 3 0 1.5 1.5 0 0 1 3 0 1.5 1.5 0 0 1 3 0l1.35-4.2a1.5 1.5 0 0 1 2.9.85L19.6 13c-1 4.5-3.5 7.25-7.25 7.25-3.6 0-5.3-2-6.4-5L2.7 8.1A1.5 1.5 0 0 1 5 6.1z
+  path M11 9.5v3M14 9.5v3M17 9.5v2.5
+
+icon pray in=people tags=please,thanks,namaste,hope
+  path M12 7V4.5a1.5 1.5 0 0 0-3 0V10l-3.6 4.4a3 3 0 0 0-.65 1.9v4.95h5C9.75 19 12 18.75 12 16z
+  path M12 7V4.5a1.5 1.5 0 0 1 3 0V10l3.6 4.4a3 3 0 0 1 .65 1.9v4.95h-5C14.25 19 12 18.75 12 16z
+  line 12 5 12 16 cut only=filled
+
+icon clap in=people tags=applause,bravo,praise,cheer fit=auto
+  motion 800
+  path M6.6 18.65L3.5 14.05a1.55 1.55 0 0 1 2.4-1.95L6.75 13.75V6a1.5 1.5 0 0 1 3 0V4.25a1.5 1.5 0 0 1 3 0V5a1.5 1.5 0 0 1 2.4-.9 body at=-3,-.2 scale=.75 turn=6
+  use people-palm cut only=filled w=3 at=2.6,3 scale=.75 turn=28
+  use people-palm body at=2.6,3 scale=.75 turn=28
+  path M9.75 6v5.5M12.75 5.25v6.25M15.75 8v3.75 at=2.6,3 scale=.75 turn=28
+  path M16 3.4l-.3 1.1M19.5 4.4l-.75 1
+  play blink
+
+icon handshake in=people tags=deal,agreement,partner,meet fit=auto
+  rect 2.75 5.5 3.25 10 .75
+  rect 18 5.5 3.25 10 .75
+  path M6 7h3.5l1.75-.75h3.25L18 7v7.5l-4.6 4.1a2.1 2.1 0 0 1-2.8 0L6 14.5z
+  path M14 8.5l-2.25.25-2.6 2.35a1.5 1.5 0 0 0 2 2.2l1.85-1.4 2.75 2.35
+  line 6 7 6 14.5 cut only=filled
+  line 18 7 18 14.5 cut only=filled
+
+icon hand-heart in=people tags=charity,care,donate,volunteer fit=auto
+  motion 1300
+  path M2.75 14h3.5v7.25h-3.5
+  path M6.25 14.75h3c1.2 0 2.1.5 3 1.25h2.25a1.6 1.6 0 0 1 1.5 2.2l3.1-1.9a1.5 1.5 0 0 1 1.7 2.5l-4 2.45H6.25z
+  path M11 18.4h3.5
+  use people-heart at=2.5,-3.75 scale=1.1
+  play beat
+
+icon ear in=people tags=listen,hear,hearing,body
+  path M5.75 9a6.25 6.25 0 0 1 12.5 0c0 3-1.4 4.4-2.75 5.8-.95 1-1.3 1.9-1.5 3.2a3.9 3.9 0 0 1-7.7-.4C5.9 15 5.75 12 5.75 9z
+  path M9.25 9.5a2.75 2.75 0 0 1 5.5-.25c0 1.9-1.9 2.25-2.25 4-.2 1-.9 1.5-2 1.5
+
+icon ear-off in=people tags=deaf,hard-of-hearing,silent,accessibility fit=auto
+  path M5.75 9a6.25 6.25 0 0 1 12.5 0c0 3-1.4 4.4-2.75 5.8-.95 1-1.3 1.9-1.5 3.2a3.9 3.9 0 0 1-7.7-.4C5.9 15 5.75 12 5.75 9z
+  path M9.25 9.5a2.75 2.75 0 0 1 5.5-.25c0 1.9-1.9 2.25-2.25 4-.2 1-.9 1.5-2 1.5
+  path M18.25 16.5l4 4M22.25 16.5l-4 4
+
+icon nose in=people tags=smell,sniff,scent,body
+  path M9.5 2.75v5.5c0 2.5-4.75 4.5-4.75 8.25a2.85 2.85 0 0 0 4.75 2.1c.6 1.8 1.5 2.65 2.5 2.65s1.9-.85 2.5-2.65a2.85 2.85 0 0 0 4.75-2.1c0-3.75-4.75-5.75-4.75-8.25v-5.5
+
+icon lips in=people tags=kiss,mouth,lipstick,body
+  path M2.75 11.75C5 9.75 7 6 9.25 6c1.2 0 1.8 1 2.75 1s1.55-1 2.75-1c2.25 0 4.25 3.75 6.5 5.75-2.25 3.75-5 6.25-9.25 6.25s-7-2.5-9.25-6.25z
+  path M3.5 11.75c3 .25 4.25-1 5.75-1 1.1 0 1.65.75 2.75.75s1.65-.75 2.75-.75c1.5 0 2.75 1.25 5.75 1
+
+icon footprints in=people tags=steps,walk,track,body
+  path M7.25 7.25c2 0 3.25 1.75 3.25 4 0 1.5-.5 2.4-.6 3.75H5.5c-.2-1.6-1.5-2.75-1.5-4.75 0-1.75 1.25-3 3.25-3z
+  path M5.9 18h4v1.4a1.9 1.9 0 0 1-3.8.1z
+  path M16.75 2.75c-2 0-3.25 1.75-3.25 4 0 1.5.5 2.4.6 3.75h4.4c.2-1.6 1.5-2.75 1.5-4.75 0-1.75-1.25-3-3.25-3z
+  path M18.1 13.5h-4v1.4a1.9 1.9 0 0 0 3.8.1z
+
+icon party-popper in=people tags=celebrate,confetti,congratulations,tada
+  motion 1400
+  path M8 8.25L2.9 19.9a.95.95 0 0 0 1.25 1.25L15.75 16c-1.1.75-3.6-.2-5.65-2.2S7.1 9.3 8 8.25z
+  path M6.5 14.75l2.75 2.75 cut
+  path M12.75 7.75c1.75-.75 2-2.75 1-5
+  play pop
+  path M16.25 11.25c.75-1.75 2.75-2 5-1
+  play pop
+  dot 19 4.75 1.1
+  play pop
+  dot 8.75 3.5 .9
+  play pop
+  dot 20.5 15.25 .9
+  play pop
+
+icon balloon in=people tags=party,birthday,float,celebrate
+  motion 2600
+  play float
+  path M12 2.75c3.75 0 6.5 2.75 6.5 6.4 0 3.85-3.25 7.1-6.5 7.1s-6.5-3.25-6.5-7.1c0-3.65 2.75-6.4 6.5-6.4z
+  path M12 16.25c-1.75 1.75 1.75 3 0 5 line
+  path M12 5.75a3.25 3.25 0 0 1 3.25 3.25
+
+icon balloons in=people tags=party,birthday,bunch,celebrate
+  path M16 2.75c2.75 0 4.75 2 4.75 4.75 0 2.9-2.25 5.5-4.75 5.5s-4.75-2.6-4.75-5.5c0-2.75 2-4.75 4.75-4.75z
+  path M8 5.25c2.75 0 4.75 2 4.75 4.75 0 2.9-2.25 5.5-4.75 5.5S3.25 12.9 3.25 10c0-2.75 2-4.75 4.75-4.75z over
+  path M8 15.5l4 5.75 4-8.25 line
+
+icon party-hat in=people tags=birthday,cone,celebrate,costume
+  circle 12 4.25 1.5
+  path M11 6.75L4.75 18.5c1.75 1.75 4.25 2.5 7.25 2.5s5.5-.75 7.25-2.5L13 6.75z
+  path M9 10.75l7.75 3
+  path M6.75 15l7.25 5.75
+
+icon fireworks in=people tags=celebration,new-year,explosion,sparkle
+  motion 1600
+  line 12 9 12 5.5 about=12,12 repeat=8
+  play pulse about=12,12
+  dot 12 2.9 .9 about=12,12 repeat=8
+  play pulse about=12,12
+
+icon bunting in=people tags=flags,garland,party,festival fit=auto
+  path M2.75 5c3 2.25 6 3.25 9.25 3.25S18.25 7.25 21.25 5
+  path M3.75 6l1.5 8.5 4.25-6.5z
+  path M9.5 8.25l2.5 8.5 2.5-8.5z
+  path M20.25 6l-1.5 8.5-4.25-6.5z
+
+icon champagne-toast in=people tags=cheers,drink,celebrate,clink fit=auto
+  use people-flute at=-6,1.75 scale=.9 turn=15
+  use people-flute at=6,1.75 scale=.9 turn=-15
+  line 12 3.25 12 4.75
+  path M8.25 3.25l.75 1.25 mirror=12
+
+icon jester-hat in=people tags=fool,joker,carnival,comedy
+  path M6 16.5c0-3.5-.5-5.25-1.75-7.25C6.75 7 9.5 8 10.25 11c0-3.25.5-5.5 1.75-7.25 1.25 1.75 1.75 4 1.75 7.25.75-3 3.5-4 6-1.75C18.5 11.25 18 13 18 16.5z
+  rect 5.25 16.5 13.5 4 1.25
+  line 6 16.5 18 16.5 cut only=filled
+  dot 3.5 10.75 1.1
+  dot 20.5 10.75 1.1
+  dot 12 3 1
+
+icon top-hat in=people tags=magician,gentleman,formal,costume
+  path M6.75 16.5L5.75 4.5c4 1 8.5 1 12.5 0l-1 12z
+  path M2.75 15.5c.75 3 4 4.25 9.25 4.25s8.5-1.25 9.25-4.25c-2 1-5 1.5-9.25 1.5s-7.25-.5-9.25-1.5z
+  path M6.5 12.25c3.5.9 7.5.9 11 0
+
+icon cowboy-hat in=people tags=western,rancher,rodeo,sheriff
+  path M6.75 13.75c.25-3.75 1-8 2.75-8 1.1 0 1.5.75 2.5.75s1.4-.75 2.5-.75c1.75 0 2.5 4.25 2.75 8z
+  path M2.75 11.5c-.25 4.5 3.75 7 9.25 7s9.5-2.5 9.25-7c-1.5 2.25-4.75 3.25-9.25 3.25s-7.75-1-9.25-3.25z
+  path M4 13c2 1.25 4.75 1.75 8 1.75s6-.5 8-1.75 cut only=filled
+
+icon wizard-hat in=people tags=magic,witch,spell,costume
+  path M6 16L10.25 6c.6-1.4 1.6-2.4 3-2.7l3.5-.55-2 3.5L18 16z
+  path M2.75 15.75c.75 3.25 4 4.5 9.25 4.5s8.5-1.25 9.25-4.5c-2 1-5 1.5-9.25 1.5s-7.25-.5-9.25-1.5z
+  path M7.5 12.5c3 .75 6 .75 9 0
+
+icon viking-helmet in=people tags=horns,norse,warrior,costume
+  path M6.25 15.5V13a5.75 5.75 0 0 1 11.5 0v2.5z
+  path M6.5 11.75C3.75 11.25 2.5 8.75 3.25 4.5c1 2.5 2.75 3.75 5.25 4
+  path M17.5 11.75c2.75-.5 4-3 3.25-7.25-1 2.5-2.75 3.75-5.25 4
+  rect 5 15.5 14 4 1
+  line 5.5 15.5 18.5 15.5 cut only=filled
+  line 12 7.25 12 15.5
+
+icon knight-helmet in=people tags=medieval,armor,crusader,warrior
+  path M5 10.5a7 7.25 0 0 1 14 0V17l-7 4.25L5 17z
+  path M5 11h5.25L12 12.75 13.75 11H19
+  line 12 12.75 12 21
+  line 8.5 14.5 8.5 16.5
+  line 15.5 14.5 15.5 16.5
+
+icon santa-hat in=people tags=christmas,holiday,winter,costume
+  path M5 16.25c0-7 3.5-12 8.25-12 3.75 0 6 2.5 6.25 6.75-1-.7-2.25-1-3.5-.85.8 1.8 1.25 3.6 1.25 6.1z
+  rect 3 16.25 16 4 2
+  line 5 16.25 17.25 16.25 cut only=filled
+  circle 19.5 11.5 1.25 full
+
+icon carnival-mask in=people tags=masquerade,venetian,theatre,disguise
+  path M12 8.5c2-1.75 5-2.5 9.25-2.5.25 6.75-1.75 11.25-5.75 11.25-1.75 0-2.5-1.75-3.5-1.75s-1.75 1.75-3.5 1.75C4.5 17.25 2.5 12.75 2.75 6 7 6 10 6.75 12 8.5z
+  path M5.75 10.75c2-.5 3.75.25 4.25 2-2 .75-3.75 0-4.25-2z full
+  path M18.25 10.75c-2-.5-3.75.25-4.25 2 2 .75 3.75 0 4.25-2z full
+
+icon wedding-rings in=people tags=marriage,bride,engaged,couple
+  circle 8.75 14.75 6 line
+  circle 15.25 9.25 6 line
+
+icon paper-lantern in=people tags=festival,chinese,lunar-new-year,light
+  motion 2800
+  play ring about=12,2.75
+  line 12 2.75 12 5
+  path M8.75 5h6.5c3 1 5 3 5 5.5s-2 4.5-5 5.5h-6.5c-3-1-5-3-5-5.5s2-4.5 5-5.5z
+  path M10.5 5c-2.5 3.5-2.5 7.5 0 11M13.5 5c2.5 3.5 2.5 7.5 0 11
+  path M10 16v5.25M14 16v5.25 line
+
+icon menorah in=people tags=hanukkah,jewish,candles,holiday
+  line 12 5.5 12 20.5
+  path M8.75 5.5V8a3.25 3.25 0 0 0 6.5 0V5.5
+  path M5.75 5.5v2.75a6.25 6.25 0 0 0 12.5 0V5.5
+  path M2.75 5.5v3a9.25 9.25 0 0 0 18.5 0v-3
+  line 7.5 21 16.5 21
+  dot 12 3 .9
+  dot 8.75 3 .9 mirror=12
+  dot 5.75 3 .9 mirror=12
+  dot 2.95 3 .9 mirror=12
+
+icon diya in=people tags=diwali,oil-lamp,hindu,festival
+  motion 1500
+  path M12 2.75c2 2 3 3.4 3 5a3 3 0 0 1-6 0c0-1.6 1-3 3-5z
+  play pulse about=12,10.75
+  path M2.75 13.25c2.5 1 5.75 1.5 9.25 1.5s6.75-.5 9.25-1.5c-.25 5-3.75 8-9.25 8s-9-3-9.25-8z
+  line 10 18 14 18
+
+icon prayer-beads in=people tags=rosary,tasbih,mala,ritual
+  dot 12 3.5 1.5 about=12,9.25 repeat=9
+  path M10 21.25l2-5 2 5z
+
+icon tombstone in=people tags=grave,death,cemetery,memorial
+  path M5.75 21.25V9a6.25 6.25 0 0 1 12.5 0v12.25z
+  line 12 7.25 12 14
+  line 9.5 9.5 14.5 9.5
+  line 2.75 21.25 21.25 21.25 line
+
+icon coffin in=people tags=funeral,burial,death,casket
+  poly 9 2.75 15 2.75 18.75 8.25 15.5 21.25 8.5 21.25 5.25 8.25 r=.75
+  line 12 6.75 12 14
+  line 9.5 9.25 14.5 9.25
+
+icon ghost in=people tags=halloween,spooky,haunted,spirit
+  motion 2400
+  play float
+  path M4.25 10.5a7.75 7.75 0 0 1 15.5 0v9.25c0 1.25-1.25 1.75-2.1.9l-1.4-1.4-1.6 1.5a1 1 0 0 1-1.35 0L12 19.4l-1.3 1.35a1 1 0 0 1-1.35 0l-1.6-1.5-1.4 1.4c-.85.85-2.1.35-2.1-.9z
+  dot 9 10 1.25
+  dot 15 10 1.25
+  ellipse 12 14 1.25 1.5 full
+
+icon jack-o-lantern in=people tags=halloween,pumpkin,spooky,carving
+  path M12 6.5c1.25-.9 2.75-1.25 4.25-1 3 .4 5 3.4 5 7.5 0 4.25-2.25 7.75-5.5 7.75-1.5 0-2.4-.5-3.75-.5s-2.25.5-3.75.5c-3.25 0-5.5-3.5-5.5-7.75 0-4.1 2-7.1 5-7.5 1.5-.2 3 .1 4.25 1z
+  path M12 6.5c0-1.75.5-2.9 2-3.75 line
+  path M6.75 11.5l1.75-2.25 1.75 2.25z full
+  path M13.75 11.5l1.75-2.25 1.75 2.25z full
+  path M6.75 14.75l2.25.75 1.5-.75 1.5 1 1.5-1 1.5.75 2.25-.75c-.75 2.1-2.75 3-5.25 3s-4.5-.9-5.25-3z full
+
+icon christmas-ornament in=people tags=bauble,tree,holiday,decoration
+  motion 2200
+  play ring about=12,3
+  line 12 2.75 12 4.5
+  rect 9.25 4.5 5.5 2.75 .5
+  circle 12 14.25 7
+  path M5.5 13l3.15 2L12 12.5l3.35 2.5 3.15-2
+
+icon stocking in=people tags=christmas,sock,holiday,gift fit=auto
+  path M8 7v6.25l-4.1 3.1a2.9 2.9 0 0 0 3.6 4.55l6.75-5.15A4.5 4.5 0 0 0 16 12.25V7z
+  rect 6.5 2.75 11 4.25 1.25
+  line 8 7 16 7 cut only=filled
+  path M16 11.25a3.6 3.6 0 0 0-3.4 4.25
+  path M7.5 14a4 4 0 0 1 1.75 5.25
+
+icon easter-egg in=people tags=painted,holiday,spring,hunt
+  path M12 2.75c4 0 7.25 6 7.25 10.75a7.25 7.75 0 0 1-14.5 0C4.75 8.75 8 2.75 12 2.75z
+  path M5.75 9l2.5 2L12 8.75 15.75 11l2.5-2
+  path M5 15h14
+
+icon dreamcatcher in=people tags=native,feather,sleep,web
+  circle 12 9 6.25
+  circle 12 9 1.75
+  line 12 7.25 12 2.75 about=12,9 repeat=5
+  line 12 15.25 12 17
+  path M12 17c1.25 1.25 1.25 3 0 4.25-1.25-1.25-1.25-3 0-4.25z full
+  path M6 14v1.5 mirror=12
+  path M6 15.5c1.1 1.1 1.1 2.75 0 3.75-1.1-1-1.1-2.65 0-3.75z full mirror=12

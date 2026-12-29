@@ -1,0 +1,82 @@
+namespace glyphemia
+
+/// Recipes that once folded wrongly, each found while drawing the library.
+priv const HARD: str = "part people-palm
+  path M6.75 13.75V6a1.5 1.5 0 0 1 3 0V4.25a1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0V8a1.5 1.5 0 0 1 3 0v7.25a6 6 0 0 1-6 6h-1.25c-2.1 0-3.75-.9-4.9-2.6l-3.1-4.6a1.55 1.55 0 0 1 2.4-1.95z
+icon shaft-on-tip
+  rect 12.5 3.75 7.5 16.5 2
+  path M3.25 12H14.75M11 8.25L14.75 12L11 15.75 over
+icon narrow-valleys
+  path M6.75 12V7.25a1.6 1.6 0 0 1 3.2 0a1.6 3 0 0 1 3.2 0a1.6 3 0 0 1 3.2 0a1.6 1.6 0 0 1 3.2 0V19.75H6.75z
+icon play-in-ring
+  circle 12 12 9.25
+  poly 9.75 8 16.25 12 9.75 16 r=0.75
+icon play-in-box
+  rect 2.75 3.75 18.5 16.5 2.5
+  poly 10 7 15 9.9 10 12.8 r=0.75
+icon chevron-shaft
+  path M8.25 8.75L4 12L8 15.25M4 12H20
+icon loose-tangents
+  path M20.6 3.4A1.7 1.7 0 0 0 18.2 3.4L8.25 13.25L10.75 15.75L20.6 5.8A1.7 1.7 0 0 0 20.6 3.4z
+icon basket
+  path M3.75 9.75h16.5a1 1 0 0 1 .97 1.25l-1.9 7.4a2.5 2.5 0 0 1-2.42 1.85H7.1a2.5 2.5 0 0 1-2.42-1.85L2.78 11a1 1 0 0 1 .97-1.25z
+icon gable
+  path M2.75 9.6a2 2 0 0 1 1.15-1.8l7.25-3.4a2 2 0 0 1 1.7 0l7.25 3.4a2 2 0 0 1 1.15 1.8v9.15a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z
+icon flat-ends
+  path M2.75 16.75c4.75 0 5-13 9.25-13s4.5 13 9.25 13 body
+icon plain-blob
+  path M7.5 9.75C4.5 10 2.75 12.25 3 15c.4 3.75 4.5 6.25 9.25 6.25 5.25 0 9-3.25 9-7.25 0-3-2-4.75-4.75-4.5-3 .25-5.5 0-9 .25z
+icon palm-over-ring fit=auto
+  circle 9 10 6
+  use people-palm scale=0.7 turn=28 at=3,3 over
+icon palms fit=auto
+  use people-palm at=-2,0
+  use people-palm at=2,1 over
+icon arc-corner fit=auto
+  path M11 10.25V4.25a1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0V7.75a1.5 1.5 0 0 1 3 0V15.25a6 6 0 0 1-6 6h-1.75c-2.6 0-4.6-1.6-6.25-4.2A4.5 4.5 0 1 1 11 10.25z
+  path M14 5.25V11.5
+icon shield
+  path M11.2 3.1a1.5 1.5 0 0 1 1.6 0c1.75 1.1 3.75 1.75 5.6 1.9A1.25 1.25 0 0 1 19.5 6.25v5.25c0 4.6-2.9 8-7 9.65a1.25 1.25 0 0 1-1 0c-4.1-1.65-7-5.05-7-9.65V6.25A1.25 1.25 0 0 1 5.6 5c1.85-.15 3.85-.8 5.6-1.9z
+icon seal
+  path M15 15.5v5.75l2-1.5 2 1.5V15.5 line
+  rect 2.75 3.75 18.5 13 2.25 only=outline
+  rect 2.75 3.75 18.5 13 2.25 body only=filled
+  line 6.5 7.75 14 7.75
+  line 6.5 11.5 10 11.5
+  circle 17 13.25 3 over
+icon hollow-over
+  path M6 20H18V12A6 6 0 0 1 6 12z over
+icon cloud-over
+  path M6.5 20.5h8a3.75 3.75 0 0 0 .6-7.45A5 5 0 0 0 5.6 13.6 3.5 3.5 0 0 0 6.5 20.5z over
+icon near-smooth
+  path M11 3C14.5 2.25 21 6 21 12S16 21 12 21 3 17 3 12 8.25 3.6 11 3z
+icon kissing
+  rect 7.5 2.75 9 8.5 1.5
+  rect 2.75 12.75 8.25 8.25 1.5
+icon dome-seam fit=auto
+  path M12 2.75A7.5 7.5 0 0 1 19.5 10V15H4.5V10A7.5 7.5 0 0 1 12 2.75z
+  path M9.75 15C8.5 11 8.75 6 12 2.75
+icon thick-on-edge fit=auto
+  path M7 8a5.25 5.25 0 0 1 9.75-2.7l.6 1a5 5 0 0 1 .3 4.6l-3.55 8.1A3.7 3.7 0 0 1 7 17.5z line
+  line 7 9.5 7 14 line w=2.2
+"
+
+test "shapes that touch, share edges or nearly coincide fold cleanly in every look and weight" {
+    let l = parse(HARD).library
+    assert l.icons.len() == 21
+    for icon in l.icons {
+        for look in [Look.Outline, Look.Filled, Look.Duo] {
+            for w in l.family.weights {
+                let plies = l.draw(icon, l.family.style(look, w.width)).ink_plies(.None)
+                let got = fold_all(plies)
+                assert got.loose == 0
+                let m = Affine { a: 10.0, d: 10.0 }
+                let want = stack_cover(plies, m, 240, 240)
+                let have = got.path.cover(m, 240, 240)
+                let odd: u64 = 0
+                for i in 0..want.px.len() { if (want.px[i] - have.px[i]).abs() > 0.35 { odd += 1 } }
+                if odd > 24 { assert "${icon.name} ${look.name()} ${w.name}: $odd" == "" }
+            }
+        }
+    }
+}

@@ -1,0 +1,61 @@
+namespace glyphemia
+
+priv fn shape_of(line: str) -> Shape {
+    let l = parse("icon x in=g tags=t\n  $line\n").library
+    l.icons[0].layers[0].shape.clone()
+}
+
+test "every handle pulled to where it is leaves the shape alone" {
+    for line in ["line 3 4 9 10 12 4", "poly 3 4 9 10 12 4", "rect 4 5 10 8 2", "circle 12 12 6", "ellipse 12 12 6 4", "arc 12 12 6 -30 200", "dot 12 12 2", "star 12 12 9 4 5", "ngon 12 12 8 6", "gear 12 12 9 7 8", "path M4 4C6 2 9 2 11 4L14 9z"] {
+        let s = shape_of(line)
+        let hs = s.handles()
+        assert !hs.is_empty()
+        for i in 0..hs.len() {
+            let t = s.pull(i, hs[i].at)
+            let after = t.handles()
+            assert after.len() == hs.len()
+            for k in 0..hs.len() { assert after[k].at.dist(hs[k].at) < 0.13 }
+        }
+    }
+}
+
+test "a pulled node moves and its neighbours stay" {
+    let s = shape_of("path M4 4L10 4L10 10z")
+    let hs = s.handles()
+    assert hs.len() == 3
+    let t = s.pull(1, pt(12.0, 3.0)).handles()
+    assert t[1].at == pt(12.0, 3.0) && t[0].at == hs[0].at && t[2].at == hs[2].at
+    assert s.pull(0, pt(3.0, 3.0)).text() == "path M3 3l7 1v6z"
+}
+
+test "nodes are added and taken away" {
+    let s = shape_of("line 4 4 10 4")
+    let more = s.split(pt(7.0, 4.5))
+    assert more.text() == "line 4 4 7 4.5 10 4"
+    assert (more.without(1) ?? shape_of("dot 1 1")).text() == s.text()
+    assert s.without(0) is .None
+    let curve = shape_of("circle 12 12 6").split(pt(12.0, 6.0))
+    assert curve.handles().len() > 8
+    let square = shape_of("path M4 4h8v8H4z")
+    assert (square.without(0) ?? shape_of("dot 1 1")).path(0.0).seg_count() == 3
+}
+
+test "undo takes an affine back" {
+    let m = Affine.move_by(3.0, -2.0).after(Affine.turn_at(30.0, pt(4.0, 5.0))).after(Affine.scale_at(2.0, 0.5, pt(1.0, 1.0)))
+    let p = pt(7.0, 9.0)
+    assert m.undo().apply(m.apply(p)).dist(p) < 0.000001
+}
+
+test "clicks find the line first, then the inside, topmost first" {
+    let l = parse("icon x in=g tags=t\n  rect 3 3 18 18\n  circle 12 12 4\n").library
+    assert l.layer_under(l.icons[0], 1.5, pt(3.1, 12.0), 0.8) == .Some(0)
+    assert l.layer_under(l.icons[0], 1.5, pt(12.0, 12.0), 0.8) == .Some(1)
+    assert l.layer_under(l.icons[0], 1.5, pt(5.5, 5.5), 0.8) == .Some(0)
+    assert l.layer_under(l.icons[0], 1.5, pt(1.0, 1.0), 0.8) is .None
+}
+
+test "a slid layer keeps its own numbers when it can" {
+    let l = parse("icon x in=g tags=t\n  circle 12 12 4\n  circle 12 12 4 turn=20 about=3,3\n").library
+    assert l.icons[0].layers[0].slide(pt(1.0, 2.0)).text() == "circle 13 14 4"
+    assert l.icons[0].layers[1].slide(pt(1.0, 2.0)).text().contains("at=1,2")
+}

@@ -289,7 +289,7 @@ pub fn Contour.shut(c: Contour) -> Contour {
 
 pub fn Path.shut(p: Path) -> Path { Path { contours: [c.shut() for c in p.contours] } }
 
-priv fn Path.is_closed(p: Path) -> bool {
+pub fn Path.is_closed(p: Path) -> bool {
     for c in p.contours { if !c.closed { return false } }
     true
 }

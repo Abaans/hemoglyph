@@ -5,5 +5,5 @@ library glyphemia author=Glyphemia license=MIT
   corners round
   cut 1
   gap 1.5
-  dot 0.8
+  dot .8
   digits 2

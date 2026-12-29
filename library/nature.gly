@@ -1,0 +1,1007 @@
+part nature-cloud
+  path M6.75 19h9.75a4.5 4.5 0 0 0 .75-8.94A5.85 5.85 0 0 0 5.6 11.2 4 4 0 0 0 6.75 19z
+
+part nature-cloud-high
+  path M6.75 14.5h10a4 4 0 0 0 .6-7.95A5.8 5.8 0 0 0 6.4 7.1 3.75 3.75 0 0 0 6.75 14.5z
+
+part nature-cloud-low
+  path M6.5 20.5h8.5a3.75 3.75 0 0 0 0-7.5A5 5 0 0 0 5.6 13.6 3.5 3.5 0 0 0 6.5 20.5z
+
+part nature-drop
+  path M12 2.75c4 4.5 7 7.9 7 11.5a7 7 0 0 1-14 0c0-3.6 3-7 7-11.5z
+
+part nature-thermometer
+  path M9 13.25V5.75a3 3 0 0 1 6 0v7.5a4.5 4.5 0 1 1-6 0z
+  line 12 8.5 12 15
+  circle 12 16.6 1.4 full
+
+icon sun in=weather tags=day,sunny,light,clear
+  motion 8000
+  circle 12 12 4.5
+  line 12 2.75 12 4.75 repeat=8
+  play spin about=12,12
+
+icon sunrise in=weather tags=dawn,morning,daybreak
+  motion 1600
+  path M7 16.5a5 5 0 0 1 10 0 body
+  line 2.75 16.5 21.25 16.5
+  line 7 20 17 20
+  line 4.25 9.75 5.5 11
+  line 19.75 9.75 18.5 11
+  line 12 3.75 12 8
+  play nudge-up
+  line 9.5 5.75 12 3.25 14.5 5.75
+  play nudge-up
+
+icon sunset in=weather tags=dusk,evening,golden-hour
+  path M6 14a6 6 0 0 1 12 0z
+  line 12 2.75 12 4.75
+  line 3.75 6.25 5.25 7.5
+  line 20.25 6.25 18.75 7.5
+  path M2.75 17.5c1.5-1 3-1 4.6 0s3.1 1 4.65 0 3.1-1 4.65 0 3.1 1 4.6 0
+  path M7.4 20.75c1.5-1 3-1 4.6 0s3.1 1 4.6 0
+
+icon moon in=weather tags=night,crescent,dark,lunar
+  path M20.25 14.75A8.75 8.75 0 1 1 9.25 3.75a7 7 0 0 0 11 11z
+
+icon moon-stars in=weather tags=night,sleep,clear-night
+  motion 2400
+  path M18.5 15.5A7.75 7.75 0 1 1 8.5 5.5a6.25 6.25 0 0 0 10 10z
+  star 17 6.5 3.5 1.25 4 full r=.5 w=.5
+  play blink
+
+icon full-moon in=weather tags=moon,phase,lunar,craters
+  circle 12 12 9.25
+  circle 9 9 2.5
+  circle 15.25 14.25 2
+  circle 9 16 1 full
+  circle 15.75 8 1 full
+
+icon half-moon in=weather tags=moon,phase,quarter,first-quarter
+  circle 12 12 9.25 line
+  path M12 2.75a9.25 9.25 0 0 1 0 18.5z full
+
+icon gibbous-moon in=weather tags=moon,phase,waxing,lunar
+  circle 12 12 9.25 line
+  path M12 2.75a9.25 9.25 0 0 1 0 18.5c-6-3.5-6-15 0-18.5z full
+
+icon solar-eclipse in=weather tags=eclipse,sun,moon,astronomy
+  circle 14 10 5
+  circle 9 15 6.25 over
+  dot 14 2.75 .75
+  dot 19.1 4.9 .75
+  dot 21.25 10 .75
+  dot 19.1 15.1 .75
+  dot 8.9 4.9 .75
+
+icon cloud in=weather tags=overcast,sky,weather
+  use nature-cloud
+
+icon cloudy in=weather tags=clouds,overcast,grey
+  path M9.25 7.25a4.7 4.7 0 0 1 8.7-1.3 3.9 3.9 0 0 1 1.55 7.3 line
+  use nature-cloud-low over
+
+icon cloud-sun in=weather tags=partly-cloudy,sunny-spells,fair
+  circle 14.5 10 3.75
+  line 14.5 2.75 14.5 3.75
+  line 19.6 4.9 19 5.5
+  line 21.25 10 20.75 10
+  line 9.4 4.9 10 5.5
+  use nature-cloud-low over
+
+icon cloud-moon in=weather tags=partly-cloudy,night,evening
+  path M15.5 3a5 5 0 0 0 5.75 7A6 6 0 1 1 15.5 3z
+  use nature-cloud-low over
+
+icon rain in=weather tags=cloud,shower,wet,forecast
+  motion 1200
+  use nature-cloud-high
+  line 8.5 17.25 7 20.75
+  play nudge-down
+  line 12.75 17.25 11.25 20.75
+  play nudge-down
+  line 17 17.25 15.5 20.75
+  play nudge-down
+
+icon drizzle in=weather tags=light-rain,cloud,mist
+  use nature-cloud-high
+  line 8 17.25 8 17.75
+  line 12 17.25 12 17.75
+  line 16 17.25 16 17.75
+  line 10 20.5 10 21
+  line 14 20.5 14 21
+
+icon thunderstorm in=weather tags=storm,lightning,cloud,thunder
+  motion 1800
+  use nature-cloud-high at=0,.25
+  poly 13.5 10.75 9 16.75 12 16.75 11 21.75 15.25 15.25 12.25 15.25 full over r=.5 w=.5
+  play blink
+
+icon snow in=weather tags=cloud,snowfall,winter,flurry
+  use nature-cloud-high
+  line 7.75 17.75 7.75 21 about=7.75,19.375 repeat=3
+  line 16.25 17.75 16.25 21 about=16.25,19.375 repeat=3
+
+icon hail in=weather tags=cloud,ice,storm
+  use nature-cloud-high
+  dot 7 18.5 1.25
+  dot 17 18.5 1.25
+  dot 12 20.25 1.25
+
+icon sleet in=weather tags=cloud,ice,rain,freezing
+  use nature-cloud-high
+  line 7.5 17.75 6 21
+  line 18.25 17.75 16.75 21
+  line 12.25 17.75 12.25 21 about=12.25,19.375 repeat=3
+
+icon fog in=weather tags=mist,haze,cloud,visibility
+  path M5.75 13.25a3.6 3.6 0 0 1 .75-6.4A5.8 5.8 0 0 1 17.35 6.6a3.9 3.9 0 0 1 1.1 6.65z
+  line 2.75 17 13 17
+  line 16.5 17 21.25 17
+  line 5.5 20.5 8 20.5
+  line 11.5 20.5 18.5 20.5
+
+icon wind in=weather tags=breeze,gust,air,blow
+  motion 1800
+  path M2.75 8.5h8.5a2.5 2.5 0 1 0-2.4-3.2
+  play draw
+  path M2.75 12.25h15.5a3 3 0 1 0-2.9-3.75
+  play draw
+  path M5.5 16h8.5a2.5 2.5 0 1 1-2.4 3.2
+  play draw
+
+icon tornado in=weather tags=twister,cyclone,storm,funnel
+  motion 1400
+  ellipse 12 5.25 8.75 2.5
+  path M5 10.25c3 1.6 10 1.6 13.25 0
+  path M7.75 13.75c2.25 1.2 6.25 1.2 8.75 0
+  path M10.25 17.1c1.25.7 3 .7 4.5 0
+  line 12.75 20.5 13 20.5
+  play shake
+
+icon hurricane in=weather tags=cyclone,typhoon,storm,warning
+  motion 3000
+  path M18.5 3.25C10 3 5.75 7 5.75 12c0 3 2 5.6 4.9 6.2-1.15 1.3-3.15 2.3-5.15 2.55C14 21 18.25 17 18.25 12c0-3-2-5.6-4.9-6.2 1.15-1.3 3.15-2.3 5.15-2.55z
+  circle 12 12 2.5
+  key turn 0:0 1:-360 ease=linear about=12,12
+
+icon lightning in=weather tags=bolt,thunder,strike,storm
+  motion 1500
+  play blink
+  poly 14 2.75 4.25 13.75 11 13.75 10 21.25 19.75 10 13 10 r=.5
+
+icon rainbow in=weather tags=arc,color,cloud,after-rain
+  path M2.75 17.5V14.25a9.25 9.25 0 0 1 18.5 0
+  path M6 17.5V14.25a6 6 0 0 1 12 0
+  path M9.25 17.5V14.25a2.75 2.75 0 0 1 5.5 0
+  path M13.75 20h5a2.5 2.5 0 0 0 .4-5 3.6 3.6 0 0 0-6.4.9 2.1 2.1 0 0 0 1 4.1z over
+
+icon thermometer in=weather tags=temperature,degrees,heat
+  use nature-thermometer at=-2.5,0
+  line 16.5 5.5 19.5 5.5
+  line 16.5 9 18.25 9
+  line 16.5 12.5 19.5 12.5
+
+icon heat in=weather tags=hot,temperature,heatwave,summer fit=auto
+  use nature-thermometer at=-5,0
+  circle 16.75 8 2
+  dot 16.75 3.5 .75 about=16.75,8 repeat=8
+
+icon cold in=weather tags=freezing,temperature,frost,winter
+  use nature-thermometer at=-5,0
+  line 16.75 3.5 16.75 12 about=16.75,7.75 repeat=3
+
+icon umbrella in=weather tags=rain,cover,protection
+  path M2.75 12.75a9.25 9 0 0 1 18.5 0 4 4 0 0 0-6.17 0 4 4 0 0 0-6.16 0 4 4 0 0 0-6.17 0z
+  path M12 12.75v6a2.5 2.5 0 0 1-5 0 line
+  line 12 2.75 12 3.75
+
+icon humidity in=weather tags=moisture,percent,damp,drop
+  use nature-drop
+  line 14.25 11.5 9.75 17
+  circle 9.5 12.25 .75 full w=.75
+  circle 14.5 16.25 .75 full w=.75
+
+icon raindrops in=weather tags=water,rain,drops,precipitation
+  path M9 3c2.9 3.3 5.25 6 5.25 8.75a5.25 5.25 0 0 1-10.5 0C3.75 9 6.1 6.3 9 3z
+  path M17.25 12.75c1.8 2 3 3.4 3 5.1a3 3 0 0 1-6 0c0-1.7 1.2-3.1 3-5.1z
+
+icon snowflake in=weather tags=winter,cold,frozen,ice
+  motion 8000
+  play spin
+  line 12 12 12 2.75 repeat=6
+  line 9.5 4 12 6.5 14.5 4 repeat=6
+
+icon icicles in=weather tags=ice,frozen,winter,frost
+  path M4.5 7.75L6.75 15.5 9 9.5 12.75 20.75 16 9.5 17.75 14 19.5 7.75z
+  rect 2.75 3.25 18.5 4.5 1.25
+
+icon windsock in=weather tags=wind-direction,airfield,breeze
+  motion 1600
+  line 4.5 3 4.5 21
+  path M4.5 4.5l16 2.75v5L4.5 15z
+  line 9.75 5.5 9.75 14
+  line 15 6.4 15 13.1
+
+icon snowman in=weather tags=winter,christmas,snow
+  circle 12 15.75 5.5
+  circle 12 8.5 3.5 over
+  path M9.5 5.25V2.75h5v2.5z full
+  line 7.75 5.25 16.25 5.25
+  dot 12 14.5
+  dot 12 17.75
+  line 6.5 14 2.75 11.5
+  line 17.5 14 21.25 11.5
+
+icon flood in=weather tags=water,disaster,house,rising
+  path M5.25 13.25V9L12 3.25 18.75 9v4.25 body
+  line 12 9 12 13.25
+  path M2.75 17c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
+  path M2.75 20.5c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
+
+icon drought in=weather tags=dry,cracked,arid,climate
+  line 7.5 12 7.5 3
+  line 3.75 5 7.5 8.5 11 6
+  circle 17 5.75 2.75
+  path M2.75 12h18.5v7.25a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2z
+  line 9.5 12 11 15.75 7.5 18 8.25 21.25
+  line 11 15.75 15 17 17.5 12
+  line 15 17 16 21.25
+
+icon planet in=nature tags=saturn,rings,space,astronomy
+  circle 12 12 5.75
+  path M19 9.71A10 3.2 0 1 1 5 9.71 turn=-20
+
+icon orbit in=nature tags=satellite,space,revolve,path
+  motion 5000
+  circle 12 12 3.75
+  arc 12 12 9.25 -16 286
+  play spin about=12,12
+  circle 18.25 5.75 1.75
+  play spin about=12,12
+
+icon solar-system in=nature tags=sun,planets,orbits,space
+  path M2.75 14.75a6.5 6.5 0 0 1 6.5 6.5H2.75z
+  arc 2.75 21.25 11.5 270 360
+  arc 2.75 21.25 18.5 270 360
+  circle 10.88 13.12 1.75 over
+  circle 13.5 6.2 2.25 over
+
+icon galaxy in=nature tags=spiral,space,universe,milky-way
+  motion 9000
+  play spin
+  circle 12 12 1.75 full
+  path M12 7.75A4.25 4.25 0 0 1 16.25 12c0 4.25-3.5 6.75-7.5 6.75-2.25 0-4.25-.5-6-1.75
+  path M12 16.25A4.25 4.25 0 0 1 7.75 12c0-4.25 3.5-6.75 7.5-6.75 2.25 0 4.25.5 6 1.75
+  dot 5.25 7 1
+  dot 18.75 17 1
+
+icon comet in=nature tags=space,tail,asteroid,sky
+  circle 7.75 16.25 5
+  line 9.5 7.75 14.5 2.75
+  line 14 10 21.25 2.75
+  line 16.25 14.5 21.25 9.5
+
+icon meteor in=nature tags=fireball,impact,space,burning
+  path M20.75 3.25C14.5 3.5 8.23 6.23 4.73 9.73A6.75 6.75 0 1 0 14.27 19.27C17.77 15.77 20.5 9.5 20.75 3.25z
+  circle 9.5 14.5 3
+
+icon asteroid in=nature tags=space,rock,crater
+  poly 8 3 14.5 4.25 19.5 3.75 21.25 11.5 18.5 17.5 13 21 6.5 19.5 5.5 15.25 2.75 11 r=1.75
+  circle 9 9.5 2.25
+  circle 14.5 15.25 2
+  dot 15.75 8.5 1
+  dot 9 15.75 .8
+
+icon constellation in=nature tags=stars,astrology,big-dipper,sky
+  line 4 4.5 9 6 12 10.5 10.75 17.5 18.75 19.5 20 11.5 12 10.5
+  dot 4 4.5 1.75
+  dot 9 6 1.5
+  dot 12 10.5 1.5
+  dot 10.75 17.5 1.5
+  dot 18.75 19.5 1.75
+  dot 20 11.5 1.5
+
+icon stars in=nature tags=night-sky,space,sparkle
+  star 9.75 13.75 7.75 3.6 5 r=.75
+  star 18.25 5.5 3.5 1.6 5 full r=.5 w=.5
+
+icon shooting-star in=nature tags=wish,falling-star,night,meteor
+  star 8.75 14.75 7 3.3 5 r=.75
+  line 11.5 5.75 14.5 2.75
+  line 16 7.75 21 2.75
+  line 18 12.5 21.25 9.25
+
+icon tree in=nature tags=oak,deciduous,park,plant
+  path M8.25 16.5a5 5 0 0 1-2.6-8.9 6.5 6.5 0 0 1 12.7 0 5 5 0 0 1-2.6 8.9z
+  line 12 9 12 21.25
+  line 12 14.25 15 11.25
+
+icon pine-tree in=nature tags=conifer,evergreen,christmas,fir
+  path M12 2.75L17 8.5h-2L18.75 13h-2L20.5 18h-17L7.25 13h-2L9 8.5H7z
+  line 12 18 12 21.25
+
+icon palm-tree in=nature tags=tropical,beach,coconut,summer fit=auto
+  motion 3000
+  path M12.5 8.75C10 4 5.5 3.75 2.75 8.25 6 7.25 9 7.25 12.5 8.75z
+  play float
+  path M12.5 8.75C15 4 19 4.25 21.25 9 18.25 7.75 15.75 7.5 12.5 8.75z
+  play float
+  path M12.5 8.75C8.5 8.5 5.75 10.75 5.75 14.75
+  path M12.5 8.75C16.25 9 18.5 11.25 18.25 15.25
+  path M12.5 8.75C13.25 12.75 12.75 17 10.75 21.25
+  line 7 21.25 15.5 21.25
+
+icon forest in=nature tags=woods,trees,pine,park
+  path M15.5 2.75L20 9.25h-2.25L21.25 17H9.75L13.25 9.25H11z
+  line 15.75 17 15.75 21.25
+  path M7.75 8L11.5 13.25H9.75L12.75 18.5h-10L5.75 13.25H4z over
+  line 7.75 18.5 7.75 21.25
+
+icon leaf in=nature tags=plant,eco,organic,green
+  path M20.75 3.25C10.5 3.25 4.5 7 4.5 13.25c0 3.75 2.5 6.25 6.25 6.25 6.25 0 10-6 10-16.25z
+  line 3 21 14 10
+
+icon maple-leaf in=nature tags=autumn,fall,canada,plant
+  poly 12 2.75 14 6.5 16.25 5.25 15.75 10.5 18.25 8 19 9.75 21.25 9.5 20.25 12.5 21.25 13.5 16.5 17 17 18.5 12 17.75 7 18.5 7.5 17 2.75 13.5 3.75 12.5 2.75 9.5 5 9.75 5.75 8 8.25 10.5 7.75 5.25 10 6.5 r=.5
+  line 12 12.5 12 21.25
+
+icon fern in=nature tags=frond,plant,forest,foliage
+  path M12 21.25V3
+  path M12 19c-3.5 0-6.5-1.5-8.25-4.75 mirror=12
+  path M12 14.75c-3 0-5.25-1.25-6.75-4 mirror=12
+  path M12 10.5c-2.25 0-4-1-5-3 mirror=12
+  path M12 6.75c-1.25 0-2.25-.5-3-1.75 mirror=12
+
+icon clover in=nature tags=luck,four-leaf,shamrock,irish
+  path M12 11c-1.6-2.3-3.75-3.7-3.75-6a2 2 0 0 1 3.75-1 2 2 0 0 1 3.75 1c0 2.3-2.15 3.7-3.75 6z turn=45 about=12,11 repeat=4
+  path M12 11c0 4 1 7.75 3.25 10.25
+
+icon flower in=nature tags=blossom,petals,bloom,garden
+  path M17.5 12A3 3 0 1 1 14.75 16.76 3 3 0 1 1 9.25 16.76 3 3 0 1 1 6.5 12 3 3 0 1 1 9.25 7.24 3 3 0 1 1 14.75 7.24 3 3 0 1 1 17.5 12z
+  circle 12 12 2.75
+
+icon daisy in=nature tags=flower,stem,spring,garden
+  motion 2400
+  ellipse 12 5.25 1.9 2.75 about=12,9.75 repeat=6
+  play spin about=12,9.75
+  circle 12 9.75 1.5 full over
+  line 12 17.5 12 21.25
+  path M12 21.25c0-3 1.75-4.75 5.75-4.75 0 3-2 4.75-5.75 4.75z
+
+icon tulip in=nature tags=flower,spring,garden,bulb
+  path M7 3.5l2.75 2.25L12 2.75l2.25 3L17 3.5v5a5 5 0 0 1-10 0z
+  line 12 13.5 12 21.25
+  path M12 21c-4.5 0-7-2.5-7-7 4.5 0 7 2.5 7 7z
+  path M12 21c4.5 0 7-2.5 7-7-4.5 0-7 2.5-7 7z
+
+icon rose in=nature tags=flower,romance,valentine,thorn
+  path M7.75 6.5C7.75 4 9.5 2.75 12 2.75S16.25 4 16.25 6.5V9h-8.5z
+  path M5.25 6C8 6.25 10.25 7 12 9c1.75-2 4-2.75 6.75-3 .5 5.75-2.25 9-6.75 9S4.75 11.75 5.25 6z over
+  line 12 15 12 21.25
+  path M12 21c0-2.75 2-4.25 5.75-4.25 0 2.75-2 4.25-5.75 4.25z
+
+icon sunflower in=nature tags=flower,summer,seeds,yellow
+  circle 12 9.25 2.75
+  path M12 6.5C10.6 5 10.6 3.75 12 2.25 13.4 3.75 13.4 5 12 6.5z full w=.5 about=12,9.25 repeat=8
+  line 12 16.5 12 21.25
+  path M12 21.25c-3.75 0-6-1.5-7-4.25 4-.5 6.5 1 7 4.25z mirror=12
+
+icon lotus in=nature tags=flower,meditation,yoga,water-lily fit=auto
+  path M12 19.5C6.5 19.75 3 17.75 2.75 13c.75-.2 1.35-.25 2-.2 body
+  path M12 19.5C17.5 19.75 21 17.75 21.25 13c-.75-.2-1.35-.25-2-.2 body
+  path M12 19.5C7 18.75 4.25 14.5 4.75 8.5c4.25.75 7.25 4.5 7.25 11z
+  path M12 19.5c5-.75 7.75-5 7.25-11-4.25.75-7.25 4.5-7.25 11z
+  poly 12 4 13.5 7 14.5 10.5 14.5 13.5 13.5 16.75 12 19.75 10.5 16.75 9.5 13.5 9.5 10.5 10.5 7 over r=1
+
+icon cherry-blossom in=nature tags=sakura,flower,spring,japan
+  path M12 10.25C9.2 8.6 8.2 6.7 8.9 4.6 9.3 3.5 10.2 3.25 11 3.25l1 1.5 1-1.5c.8 0 1.7.25 2.1 1.35.7 2.1-.3 4-3.1 5.65z about=12,12.5 repeat=5
+  dot 12 12.5 1
+
+icon dandelion in=nature tags=seeds,wish,blow,fluff
+  motion 2600
+  line 12 9 12 4.75 line about=12,9 repeat=7
+  dot 12 2.9 .9 about=12,9 repeat=7
+  play pulse about=12,9
+  path M12 9c.6 4.5.35 8.5-1 12.25 line
+
+icon cactus in=nature tags=desert,succulent,saguaro,plant
+  path M9 20.75V16.5H7.25a4 4 0 0 1-4-4V10.25a1.75 1.75 0 0 1 3.5 0v2a.75.75 0 0 0 .75.75H9V5.75a3 3 0 0 1 6 0v4.75h1.5a.75.75 0 0 0 .75-.75v-2a1.75 1.75 0 0 1 3.5 0V10a4 4 0 0 1-4 4H15v6.75z
+  line 12 7 12 9
+  line 12 12.5 12 14.5
+  line 5.5 20.75 18.5 20.75
+
+icon toadstool in=nature tags=mushroom,fungus,forest,cap
+  path M2.75 12.25C2.75 6.75 7 3 12 3s9.25 3.75 9.25 9.25c0 1-.75 1.75-1.75 1.75h-15c-1 0-1.75-.75-1.75-1.75z
+  path M9 14c.25 2 0 3.5-.75 5-.5 1 .25 2 1.25 2h5c1 0 1.75-1 1.25-2-.75-1.5-1-3-.75-5
+  circle 8 9.25 1.75
+  circle 14.25 8 1.75
+  dot 17.5 11 .75
+
+icon sprout in=nature tags=seedling,grow,plant,new
+  motion 2000
+  line 12 21.25 12 11.5
+  path M12 14.5C7 14.5 3.5 11.5 3.25 6 8.75 6 12 9.25 12 14.5z
+  path M12 11.25C12 6.5 15.25 3.25 20.75 3.25c0 5-3.5 8-8.75 8z
+  play float
+
+icon seeds in=nature tags=plant,sow,grain,garden
+  path M6.75 3.25c2.25 1.75 3.25 3.75 3.25 5.75a3.25 3.25 0 0 1-6.5 0c0-2 1-4 3.25-5.75z turn=-20 about=6.75,8
+  path M17.25 4.75c2.25 1.75 3.25 3.75 3.25 5.75a3.25 3.25 0 0 1-6.5 0c0-2 1-4 3.25-5.75z turn=25 about=17.25,9
+  path M11.5 12c2.25 1.75 3.25 3.75 3.25 5.75a3.25 3.25 0 0 1-6.5 0c0-2 1-4 3.25-5.75z turn=80 about=11.5,17
+  line 6.75 7.5 6.75 9.25 turn=-20 about=6.75,8
+  line 17.25 9 17.25 10.75 turn=25 about=17.25,9
+  line 11.5 16.25 11.5 18 turn=80 about=11.5,17
+
+icon acorn in=nature tags=oak,nut,autumn,squirrel
+  path M5.5 11c0 5.25 2.75 8.25 6.5 10.25 3.75-2 6.5-5 6.5-10.25
+  path M3.5 9.5C3.5 6.75 6.75 5 12 5s8.5 1.75 8.5 4.5c0 1-.6 1.5-1.5 1.5H5c-.9 0-1.5-.5-1.5-1.5z
+  path M12 5c0-1 .5-1.75 1.5-2.25
+
+icon pine-cone in=nature tags=conifer,forest,autumn,seed
+  path M12 4.75c4.25 0 7.25 3 7.25 7.25 0 4.5-4 7.75-7.25 9.25-3.25-1.5-7.25-4.75-7.25-9.25C4.75 7.75 7.75 4.75 12 4.75z
+  path M5.75 8.5c1.25 2.25 5 2.25 6.25 0 1.25 2.25 5 2.25 6.25 0
+  path M4.75 12c1 2.5 3.75 2.75 4.75.5 1 2 4 2 5 0 1 2.25 3.75 2 4.75-.5
+  path M7.5 17.75c1.75.25 3.75-.25 4.5-1.75.75 1.5 2.75 2 4.5 1.75
+  line 12 2.75 12 4.75
+
+icon wheat in=nature tags=grain,cereal,harvest,farm
+  line 12 21.25 12 8
+  path M12 8C10 6.25 10 4.5 12 2.75 14 4.5 14 6.25 12 8z
+  path M12 13.5C8.75 13.5 6.5 12 6.25 9 9.75 9 11.75 10.5 12 13.5z mirror=12
+  path M12 18.75C8.75 18.75 6.5 17.25 6.25 14.25 9.75 14.25 11.75 15.75 12 18.75z mirror=12
+  line 12 9 12 17 line only=filled w=1.75
+
+icon bamboo in=nature tags=panda,cane,asia,plant fit=auto
+  rect 5 2.75 4.5 18.5 1
+  line 5 8.5 9.5 8.5
+  line 5 15 9.5 15
+  line 14.5 21.25 14.5 6
+  path M14.5 8.25c0-3.25 2-5.25 6.5-5.25 0 3.25-2 5.25-6.5 5.25z
+  path M14.5 16.25c0-3.25 2-5.25 6.5-5.25 0 3.25-2 5.25-6.5 5.25z
+
+icon grass in=nature tags=lawn,meadow,field,turf
+  path M3 20.5C5.5 17 5.5 12 3.25 8c4.25 2.5 6 7 5.75 12.5z
+  path M21 20.5C18.5 17 18.5 12 20.75 8 16.5 10.5 14.75 15 15 20.5z
+  path M9 20.5C8.5 14 9.5 8 12.5 3.5c1.75 5.5 2.5 11 2.5 17z over
+
+icon tree-stump in=nature tags=log,wood,rings,cut
+  path M5 7.5V15.5c0 2-.75 3.5-2.25 5.25h18.5C19.75 19 19 17.5 19 15.5V7.5 body
+  ellipse 12 7.25 7 4 over
+  ellipse 12 7.25 2.25 .5 full
+  line 9 15.5 9 18
+  line 14.5 14.5 14.5 17
+
+icon wood-log in=nature tags=log,wood,timber,firewood,lumber
+  path M6.25 6.5h11.5a3.5 5.5 0 0 1 0 11H6.25 body
+  ellipse 6.25 12 3.5 5.5 over
+  ellipse 6.25 12 .5 2 full
+  line 14 10 17 10
+  line 12.5 14 15.5 14
+
+icon mountains in=nature tags=peak,snow,hiking,landscape
+  poly 2.75 19.75 9.5 3.75 14 13.25 16.25 9.5 21.25 19.75 r=.5
+  line 6.75 10.25 8.5 12 9.75 10.5 11 12 12.5 10.25
+
+icon volcano in=nature tags=eruption,lava,mountain,magma
+  motion 1600
+  path M2.75 20.75L8.5 10h7l5.75 10.75z
+  line 8.5 10 10.25 14 12 12.25 13.75 15.25 15.5 10
+  line 12 7 12 2.75
+  play float
+  line 8.25 7 6.5 3.75
+  play float
+  line 15.75 7 17.5 3.75
+  play float
+
+icon wave in=nature tags=ocean,surf,sea,water
+  path M2.75 17C4.5 9 8.75 4.25 14.25 4.25c4 0 6.75 2.25 7 5.75-1.75-1.75-4.25-2-5.75-.75-2.25 2-.75 6.25 4.25 7.75z
+  line 2.75 20.5 21.25 20.5
+
+icon tide in=nature tags=sea-level,high-tide,low-tide,water
+  motion 2400
+  line 12 3.25 12 12.5
+  line 9 5.75 12 2.75 15 5.75
+  line 9 10 12 13 15 10
+  path M2.75 17c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
+  play float
+  path M2.75 20.5c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
+  play float
+
+icon island in=nature tags=beach,tropical,palm,vacation
+  path M4.5 17.25c1.25-3 4-4.5 7.5-4.5s6.25 1.5 7.5 4.5z
+  path M12.5 12.75c.25-2.25 0-4-.75-5.75
+  path M11.75 7C10 4.25 7.5 4 5.5 6.75
+  path M11.75 7C12.75 3.75 15.5 3 17.75 5
+  path M11.75 7c2.5-1 4.75 0 5.25 2.75
+  path M11.75 7C9 7 7.75 8.25 7.5 10
+  path M2.75 20.5c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
+
+icon desert in=nature tags=dunes,sand,arid,sahara
+  circle 16.75 6 2.75
+  line 6.5 14 6.5 3.75
+  path M2.75 6.5V7.5a2 2 0 0 0 2 2h1.75
+  path M10.25 5.5V7a2 2 0 0 1-2 2H6.5
+  path M2.75 15.25C6 12.75 9 13 12 15.5s6 2.75 9.25.5V20.25H2.75z
+
+icon waterfall in=nature tags=cascade,river,cliff,water
+  motion 1500
+  path M2.75 3h9.5a7 7 0 0 1 7 7v3.5
+  play draw
+  path M2.75 6.5h9a4 4 0 0 1 4 4v3
+  play draw
+  path M2.75 10h7a2.25 2.25 0 0 1 2.25 2.25v2.25H2.75z
+  path M2.75 17.75c1.5-1 3-1 4.6 0s3.1 1 4.65 0 3.1-1 4.65 0 3.1 1 4.6 0
+  path M7.4 20.5c1.5-1 3-1 4.6 0s3.1 1 4.6 0
+
+icon campfire in=nature tags=bonfire,camping,fire,outdoors
+  motion 1200
+  path M12.25 2.75c.5 2.75 4.75 4.25 4.75 8.25a5 5 0 0 1-10 0c0-2 .9-3.4 2-4.25.2 1.25.75 1.9 1.5 2.1-.25-2.35.4-4.5 1.75-6.1z
+  play pulse about=12,16
+  line 4 17.25 20 21.25
+  line 20 17.25 4 21.25
+
+icon flame in=nature tags=fire,burn,hot,streak
+  motion 1200
+  path M12.75 2.75c.5 4 6.5 6 6.5 11.5a7.25 7 0 0 1-14.5 0c0-3 1.4-5.1 3-6.25.25 1.75 1 2.75 2.25 3-.4-3.5.75-6.5 2.75-8.25z
+  play pulse about=12,21
+  path M12 13c1.75 1.25 2.5 2.1 2.5 3.4a2.5 2.5 0 0 1-5 0c0-1.3.75-2.15 2.5-3.4z
+
+icon rock in=nature tags=stone,boulder,geology,mineral
+  poly 2.75 19.5 4.75 10 10.5 4.75 17.5 7 20 13.5 21 19.5 r=1
+  line 4.75 10 10.25 11 10.5 4.75
+  line 10.25 11 13.5 15.5 20 13.5
+
+icon crystal in=nature tags=gem,quartz,mineral,magic
+  poly 3 11.5 6 10 9 13 9 20.75 5.5 20.75 r=.5
+  poly 21 11.5 18 10 15 13 15 20.75 18.5 20.75 r=.5
+  poly 12 2.75 15.75 7 15.75 20.75 8.25 20.75 8.25 7 over r=.5
+  line 8.25 7 12 9 15.75 7
+  line 12 9 12 20.75
+
+icon iceberg in=nature tags=ice,arctic,glacier,hidden
+  poly 5.75 9.5 8.75 5 11.25 6.75 14.75 2.75 18.25 9.5 r=.75
+  path M2.75 12.25c1.5-1 3-1 4.6 0s3.1 1 4.65 0 3.1-1 4.65 0 3.1 1 4.6 0
+  line 5.5 15.5 7.5 18.75 12.5 21.25 17 18.5 18.5 15.5 body r=.75
+
+icon shell in=nature tags=seashell,scallop,beach,clam
+  path M9 17.75L3.75 12.75A3.2 3.2 0 0 1 5 7.25 3.2 3.2 0 0 1 9.5 3.75a3.2 3.2 0 0 1 5 0A3.2 3.2 0 0 1 19 7.25a3.2 3.2 0 0 1 1.25 5.5L15 17.75l1.25 3h-8.5z
+  line 10.5 14.25 8.25 9
+  line 12 14.25 12 7.75
+  line 13.5 14.25 15.75 9
+
+icon nautilus in=nature tags=shell,spiral,fossil,ammonite
+  path M21.25 13A9.25 9.25 0 0 0 2.75 13a6.25 6.25 0 0 0 12.5 0z
+  path M15.25 13a3.75 3.75 0 0 0-7.5 0 1.75 1.75 0 0 0 3.5 0
+  line 3.75 8.75 8 10.75
+  line 10 4 10.75 9.25
+  line 17.5 5.75 14.25 10
+
+icon feather in=nature tags=quill,light,bird,write
+  path M6 18C5.5 9.5 11 3.25 20.75 3.25c0 4-1 6.5-2.5 8.75H15.25l1 2.25c-2.25 2.5-5.25 3.75-10.25 3.75z
+  line 3 21 15.5 8.5
+  line 11 13 11 9
+
+icon nest in=nature tags=eggs,bird,spring,home
+  ellipse 6.75 10 2.5 3.5
+  ellipse 17.25 10 2.5 3.5
+  ellipse 12 7.75 2.75 4 over
+  path M2.75 13h18.5c-.5 5-4.25 7.75-9.25 7.75S3.25 18 2.75 13z over
+  line 6.75 15.75 11 17
+  line 12.75 15 17.25 16
+
+icon spider-web in=nature tags=cobweb,halloween,trap,net
+  line 12 12 12 2.75 repeat=6
+  path M12 3.5Q15 6.8 19.36 7.75 repeat=6
+  path M12 7Q14 8.6 16.33 9.5 repeat=6
+
+icon paw in=nature tags=pet,animal,footprint,track
+  ellipse 8.75 6 2.1 3
+  ellipse 15.25 6 2.1 3
+  ellipse 4.75 11.5 1.9 2.6 turn=-15 about=4.75,11.5
+  ellipse 19.25 11.5 1.9 2.6 turn=15 about=19.25,11.5
+  path M12 12c2.75 0 5.75 3.5 5.75 6.1 0 2-1.5 2.9-3.15 2.9-1 0-1.6-.5-2.6-.5s-1.6.5-2.6.5c-1.65 0-3.15-.9-3.15-2.9 0-2.6 3-6.1 5.75-6.1z
+
+icon river in=nature tags=stream,water,winding,valley
+  path M13.5 3C9 4.75 5.75 6.5 5.75 9c0 3 4.75 3.25 4.75 5.5 0 2.25-3.25 4-7.75 6.5H16.5c3-2 4.75-4.25 4.75-7 0-4.25-9.5-4-9.5-6.75 0-1.5 1.5-2.5 4.25-4.25z
+
+icon cave in=nature tags=cavern,grotto,mountain,explore
+  poly 2.75 20.25 4.25 11 8.5 5 14 3.5 18.5 8 21.25 20.25 r=1.5
+  path M7.5 20.25V15.5c0-2 1-3 2.25-3l1 2 1.5-3.5L14 14l1-1c1 .5 1.5 1.5 1.5 3v4.25z
+
+icon honeycomb in=nature tags=hexagon,bee,honey,cells
+  ngon 12 6.75 4 6
+  ngon 7 16.25 4 6
+  ngon 17 16.25 4 6
+
+icon beehive in=nature tags=honey,bee,hive,skep
+  path M12 2.75c2.5 0 3.75 1.5 4.25 3.25 2 .75 3 2.5 3 4.5 1.25 1 2 2.25 2 4.25v2c0 2.25-1.5 4-3.75 4h-11c-2.25 0-3.75-1.75-3.75-4v-2c0-2 .75-3.25 2-4.25 0-2 1-3.75 3-4.5.5-1.75 1.75-3.25 4.25-3.25z
+  line 7.75 6 16.25 6
+  line 4.75 10.5 19.25 10.5
+  path M9.5 20.75v-2.25a2.5 2.5 0 0 1 5 0v2.25
+
+icon water-drop in=nature tags=liquid,aqua,hydration,rain
+  use nature-drop
+  path M8.75 14.25a3.25 3.25 0 0 0 3.25 3.25
+
+icon ripple in=nature tags=puddle,drop,splash,water
+  motion 1800
+  path M12 2.75c2 2.4 3 3.75 3 5.25a3 3 0 0 1-6 0c0-1.5 1-2.85 3-5.25z
+  play nudge-down
+  path M8 13.75c-1.5.5-2.25 1.1-2.25 1.75 0 1.4 2.8 2.25 6.25 2.25s6.25-.85 6.25-2.25c0-.65-.75-1.25-2.25-1.75
+  path M4 14.25c-.75.75-1.25 1.5-1.25 2.25 0 2.75 4.1 4.75 9.25 4.75s9.25-2 9.25-4.75c0-.75-.5-1.5-1.25-2.25
+
+icon recycle in=nature tags=reuse,eco,waste,sustainable
+  motion 5000
+  play spin about=12,13
+  line 9.35 7.4 12 2.8 15.55 8.9 r=1.5 about=12,13 repeat=3
+  line 12.9 8.2 15.55 8.9 16.25 6.25 about=12,13 repeat=3
+
+icon eco-energy in=nature tags=green-power,renewable,leaf,electricity
+  path M20.75 3.25C9.5 3.25 3.75 7 3.75 13.5c0 4 2.75 6.75 6.75 6.75 6.5 0 10.25-6 10.25-17z
+  poly 13.75 7 8.25 13 11.5 13 10 17.25 15.75 11 12.25 11 hole full w=.25
+
+icon cat in=animals tags=kitten,pet,feline,face
+  path M4 3.5l4.75 3c1-.35 2.1-.5 3.25-.5s2.25.15 3.25.5L20 3.5V13c0 4.5-3.5 7.5-8 7.5S4 17.5 4 13z
+  dot 8.75 11.75
+  dot 15.25 11.75
+  path M9.5 16c.75 1 2 1 2.5 0 .5 1 1.75 1 2.5 0
+  line 12 14.5 12 16
+
+icon dog in=animals tags=puppy,pet,canine,face
+  path M12 3.75c3.75 0 6.25 2.25 6.25 6v3.5c0 4.25-2.5 7-6.25 7s-6.25-2.75-6.25-7v-3.5c0-3.75 2.5-6 6.25-6z
+  path M8.25 4C5 3 2.75 5.25 2.75 8.75c0 3 .75 5.25 2.25 5.25 2.25 0 2.5-5 3.25-10z over
+  path M15.75 4C19 3 21.25 5.25 21.25 8.75c0 3-.75 5.25-2.25 5.25-2.25 0-2.5-5-3.25-10z over
+  dot 10 11
+  dot 14 11
+  ellipse 12 14.5 1.25 .75 full
+  line 12 15 12 17
+
+icon rabbit in=animals tags=bunny,hare,easter,pet
+  path M8.5 10.75C6.5 7.5 5.75 2.75 8 2.75c2 0 3 3.5 3 6.75h2c0-3.25 1-6.75 3-6.75 2.25 0 1.5 4.75-.5 8 2.25 1 3.5 2.75 3.5 5 0 3.25-3 5.5-7 5.5s-7-2.25-7-5.5c0-2.25 1.25-4 3.5-5z
+  dot 9 14.75
+  dot 15 14.75
+  path M10.75 17c.35.5.9.5 1.25 0 .35.5.9.5 1.25 0
+
+icon bear in=animals tags=grizzly,teddy,wild,face
+  circle 5.75 6.25 2.75
+  circle 18.25 6.25 2.75
+  ellipse 12 12.75 8.25 7.75 over
+  dot 8.5 11
+  dot 15.5 11
+  ellipse 12 15.5 3 2.25
+  dot 12 15 .8
+
+icon panda in=animals tags=bear,bamboo,china,face
+  circle 5.5 6.25 2.5 full
+  circle 18.5 6.25 2.5 full
+  ellipse 12 12.75 8.75 7.75 line over
+  ellipse 8.25 11.75 1.25 1.9 full turn=30 about=8.25,11.75
+  ellipse 15.75 11.75 1.25 1.9 full turn=-30 about=15.75,11.75
+  ellipse 12 15.25 .9 .4 full
+  path M10.25 17.5c1 .75 2.5.75 3.5 0
+
+icon koala in=animals tags=australia,marsupial,eucalyptus,face
+  circle 6 8.5 3.25
+  circle 18 8.5 3.25
+  path M12 4.5c3.5 0 5.75 2.75 5.75 7.25s-2.25 8.5-5.75 8.5-5.75-4-5.75-8.5 2.25-7.25 5.75-7.25z over
+  dot 9.25 11
+  dot 14.75 11
+  ellipse 12 14 .8 1.75 full
+
+icon mouse-animal in=animals tags=mouse,rodent,rat,pet,ears
+  circle 6.5 7.5 3.75
+  circle 17.5 7.5 3.75
+  path M12 7.25c4 0 6.25 2.25 6.25 5.25 0 3.5-3 6.25-6.25 8.25-3.25-2-6.25-4.75-6.25-8.25 0-3 2.25-5.25 6.25-5.25z over
+  dot 9.5 12.75
+  dot 14.5 12.75
+  dot 12 17.25 1.25
+
+icon monkey in=animals tags=ape,chimp,jungle,face
+  circle 4.75 11.75 1.75 full
+  circle 19.25 11.75 1.75 full
+  circle 12 12 7.75
+  path M12 9.5c1-1.25 4.25-1.25 4.25 1.5 0 1-.5 1.75-1 2.25.5 2.25-.75 4-3.25 4s-3.75-1.75-3.25-4c-.5-.5-1-1.25-1-2.25 0-2.75 3.25-2.75 4.25-1.5z
+  dot 10 11.5 .8
+  dot 14 11.5 .8
+  line 11 14.5 13 14.5
+
+icon fox in=animals tags=wild,forest,sly,face
+  path M3 3.25L8.75 7h6.5L21 3.25V11.5c0 2-3.5 6-9 9.25-5.5-3.25-9-7.25-9-9.25z
+  path M3.25 12.5c3.75 0 6.75 1.5 7.75 5.5
+  path M20.75 12.5c-3.75 0-6.75 1.5-7.75 5.5
+  dot 9 10.5
+  dot 15 10.5
+
+icon pig in=animals tags=piglet,pork,farm,snout
+  path M4 3.75c2.25-.25 4.25.25 5.5 1.5 1.6-.45 3.4-.45 5 0 1.25-1.25 3.25-1.75 5.5-1.5-.1 1.75-.5 3.25-1.25 4.5 1 1.4 1.5 3 1.5 4.75 0 4.5-3.5 7.5-8.25 7.5S3.75 17.5 3.75 13c0-1.75.5-3.35 1.5-4.75C4.5 7 4.1 5.5 4 3.75z
+  dot 8.25 10
+  dot 15.75 10
+  ellipse 12 14.5 3.75 2.75
+  dot 10.75 14.5 .75
+  dot 13.25 14.5 .75
+
+icon cow in=animals tags=cattle,milk,farm,dairy
+  path M7 8.5C4.75 8 4.5 5.5 5.5 3.25 6.25 5 7.5 5.5 9.5 5.5h5c2 0 3.25-.5 4-2.25 1 2.25.75 4.75-1.5 5.25l-.25 5.25c1 .75 1.5 1.75 1.5 2.75 0 2.5-2.5 4.25-6.25 4.25S5.75 19 5.75 16.5c0-1 .5-2 1.5-2.75z
+  path M7 11.5c-2 .5-3.5 0-4.25-1.5
+  path M17 11.5c2 .5 3.5 0 4.25-1.5
+  dot 10 10.25
+  dot 14 10.25
+  path M7.25 13.75c3 -1 6.5-1 9.5 0
+  dot 10.25 17
+  dot 13.75 17
+
+icon horse in=animals tags=pony,equestrian,mane,ride
+  path M13.25 2.75l-1.5 3C8.25 6.75 6.5 9.25 4 12.75c-.75 1-.6 2 .1 2.75l1.1 1.1c.75.7 1.75.7 2.6.15l2.7-1.75c.75.1 1.25 0 2-.25-.25 2.75-3.5 4-4 6.5H20c1-8.25-.25-14-5.5-16.25z
+  dot 10.75 9.75
+  path M15 9.25c1.75 2.5 2 6 1.5 9
+
+icon sheep in=animals tags=lamb,wool,farm,flock fit=auto
+  line 10.5 17 10.5 21
+  line 17 17 17 21
+  path M10.03 14.99A2.4 2.4 0 0 1 7.83 11.45 2.4 2.4 0 0 1 8.88 7.42 2.4 2.4 0 0 1 12.73 5.4 2.4 2.4 0 0 1 17.26 6.23 2.4 2.4 0 0 1 20 9.6 2.4 2.4 0 0 1 19.4 13.66 2.4 2.4 0 0 1 15.72 15.97 2.4 2.4 0 0 1 10.03 14.99z
+  ellipse 5.5 9.75 2.75 3.5 over turn=15 about=5.5,9.75
+  dot 5.25 9.25 .8
+
+icon elephant in=animals tags=trunk,safari,africa,big
+  path M7.5 5.5C4.5 4.5 2.75 6.75 2.75 10s1.75 6 4.75 5
+  path M16.5 5.5c3-1 4.75 1.25 4.75 4.5s-1.75 6-4.75 5
+  path M6.75 9a5.25 5.25 0 0 1 10.5 0c0 2.5-1.5 4-2.75 5.5v2.25c0 .75.5 1.25 1.25 1.25h1v2.75h-2c-2.75 0-4.25-1.5-4.25-4V14.5C8.25 13 6.75 11.5 6.75 9z over
+  dot 10 9.25
+  dot 14 9.25
+
+icon lion in=animals tags=mane,king,safari,wild
+  path M19.15 10.08A2.05 2.05 0 0 1 19.15 13.92A2.05 2.05 0 0 1 17.23 17.23A2.05 2.05 0 0 1 13.92 19.15A2.05 2.05 0 0 1 10.08 19.15A2.05 2.05 0 0 1 6.77 17.23A2.05 2.05 0 0 1 4.85 13.92A2.05 2.05 0 0 1 4.85 10.08A2.05 2.05 0 0 1 6.77 6.77A2.05 2.05 0 0 1 10.08 4.85A2.05 2.05 0 0 1 13.92 4.85A2.05 2.05 0 0 1 17.23 6.77A2.05 2.05 0 0 1 19.15 10.08z
+  circle 12 12 5.25
+  dot 10 11.25
+  dot 14 11.25
+  path M10.5 14.25c.5.6 1 .6 1.5 0 .5.6 1 .6 1.5 0
+
+icon tiger in=animals tags=stripes,wild,jungle,cat
+  circle 5.75 6 2.5
+  circle 18.25 6 2.5
+  path M12 4.25c5 0 8.5 3 8.5 8 0 4.75-3.75 8.25-8.5 8.25S3.5 17 3.5 12.25c0-5 3.5-8 8.5-8z over
+  dot 8.75 11.5
+  dot 15.25 11.5
+  line 12 4.5 12 7.5
+  line 3.75 13.25 6 13.75
+  line 20.25 13.25 18 13.75
+  line 4.75 16.75 6.75 16.25
+  line 19.25 16.75 17.25 16.25
+  path M10 16.5c.75.75 1.5.75 2 0 .5.75 1.25.75 2 0
+  line 12 14.5 12 16.5
+
+icon frog in=animals tags=toad,amphibian,pond,green
+  path M4.75 9.25a3.4 3.4 0 1 1 6.15-2.4c.7-.1 1.5-.1 2.2 0a3.4 3.4 0 1 1 6.15 2.4c1.25 1.35 2 3.1 2 5 0 4-4 6-9.25 6s-9.25-2-9.25-6c0-1.9.75-3.65 2-5z
+  dot 7.5 7.25 1.1
+  dot 16.5 7.25 1.1
+  path M6.5 13.5c1.5 1.75 3.25 2.5 5.5 2.5s4-.75 5.5-2.5
+
+icon owl in=animals tags=night,wisdom,bird,learn
+  path M5 3c2 1.5 4.5 2 7 2s5-.5 7-2c.5 2 .5 4.5.25 7v3.5c0 4.5-3 7.75-7.25 7.75S4.75 18 4.75 13.5V10C4.5 7.5 4.5 5 5 3z
+  circle 8.75 10 2
+  circle 15.25 10 2
+  path M11 13h2l-1 1.75z full w=.5
+  path M8 17.5c1.25 1 2.75 1 4 0 1.25 1 2.75 1 4 0
+
+icon deer in=animals tags=reindeer,antlers,wild,stag
+  path M8.25 10.5c1-1 2.25-1.5 3.75-1.5s2.75.5 3.75 1.5c.5 4-1 10.75-3.75 10.75S7.75 14.5 8.25 10.5z
+  path M10.25 9C6.5 8.5 4.75 6.5 4.75 2.75
+  path M13.75 9c3.75-.5 5.5-2.5 5.5-6.25
+  line 5.75 6.25 2.75 5.75
+  line 18.25 6.25 21.25 5.75
+  line 8.25 8.25 9 4.5
+  line 15.75 8.25 15 4.5
+  path M8.25 11.75c-2 .5-3.5 0-4.25-1.25
+  path M15.75 11.75c2 .5 3.5 0 4.25-1.25
+  dot 10.6 13.25 .75
+  dot 13.4 13.25 .75
+  dot 12 18 .9
+
+icon bird in=animals tags=sparrow,songbird,tweet,wings
+  path M21.25 8.25l-2.4-1.5A5 5 0 0 0 9 8c0 3.25-1.75 5.5-6.25 8 2 1.75 5 2.75 7.75 2.75 5.25 0 8.5-3.5 8.5-9z
+  dot 14.25 8
+  path M9 14.5c3 .5 5.25-.75 6-3.5
+  line 10 18.75 9.25 21.25
+  line 13.5 18.25 13.25 21.25
+
+icon duck in=animals tags=duckling,rubber-duck,pond,bath
+  path M5.25 6L2.75 8.25l2.5 1c.35.7.85 1.25 1.5 1.7-2 1-3 2.5-3 4.3 0 3 2.5 5 6 5h4.5c4.5 0 7-3 7-9.25-1.5 1.75-3 2.5-5 2.5-2.75 0-3.5-1.25-3.5-3.25.4-.7.75-1.75.75-2.75a4.25 4.25 0 0 0-8.25-1.5z
+  dot 8.5 7
+  path M9.5 14.75c1 2 4 2.5 6.5 1.25
+
+icon swan in=animals tags=bird,lake,elegant,graceful
+  path M2.75 9l2.5-2.5C5.75 4.25 7.25 2.75 9.25 2.75c2.25 0 4 1.75 4 4 0 3-2.5 4.25-2.5 6.25 0 1 .5 1.5 1.25 1.5 2 0 3-4.5 9.25-5 0 6.5-3 11-8.75 11-5 0-7.75-2.5-7.75-6 0-3.75 4.5-4.75 4.5-7.5 0-.75-.4-1.25-1-1.25-.75 0-1 .75-1.25 1.5z
+  path M12.25 17.25c2 .25 3.75-.5 5-2.5
+
+icon flamingo in=animals tags=pink,tropical,bird,wading
+  path M3.25 9.25c0-1.5.75-2.25 2-2.75V6a2.75 2.75 0 0 1 5.5 0c0 3-3.25 3.75-3.25 6.75
+  path M7.5 12.75c.25-2.25 3-3.25 5.75-2.75 2.75.5 5 .25 7.5-.75-.75 4.75-3.5 7.25-7.5 7.25-3.5 0-6-1.25-5.75-3.75z
+  line 13 16.5 13 21.25 15.5 21.25
+
+icon chicken in=animals tags=hen,rooster,farm,poultry
+  path M6.75 6.5c-1-1.5.25-3 1.75-2.25.5-1.75 2.75-1.75 3 0 1.5-.5 2.5.75 1.5 2.25z full
+  path M5.25 9.5L2.75 10.75l2.5 1.25C5.25 16.25 7.5 18.75 12.25 18.75c5 0 8.5-3.25 9-10.75-3 0-4.5 1-5.75 3.25-1.75 0-2.5-.75-2.75-2.25a3.75 3.75 0 0 0-7.5.5z
+  dot 9 9.5
+  path M11 14.25c1.25 1.5 4 1.5 5.5-.25
+  line 10.5 18.75 10.5 21.25
+  line 14.5 18.75 14.5 21.25
+
+icon penguin in=animals tags=antarctic,bird,cold,flightless
+  path M12 2.75c3.75 0 5.75 2.5 5.75 6.25V15c0 3.5-2 5.5-5.75 5.5S6.25 18.5 6.25 15V9c0-3.75 2-6.25 5.75-6.25z
+  path M12 10.25c2.25 0 2.75 1.75 2.75 4 0 2.25-1 3.5-2.75 3.5s-2.75-1.25-2.75-3.5c0-2.25.5-4 2.75-4z
+  dot 9.9 6.75 .8
+  dot 14.1 6.75 .8
+  path M6.25 10.5c-1.75 1-2.75 2.75-3 5.25
+  path M17.75 10.5c1.75 1 2.75 2.75 3 5.25
+  line 8 21.25 9.75 21.25
+  line 14.25 21.25 16 21.25
+
+icon fish in=animals tags=sea,seafood,fishing,aquarium
+  motion 1800
+  play float
+  path M2.75 12C5.25 7.75 8.5 5.75 12 5.75c2.75 0 4.75 1.5 6 3.5l3.25-2.5c-.75 3.5-.75 7 0 10.5L18 14.75c-1.25 2-3.25 3.5-6 3.5-3.5 0-6.75-2-9.25-6.25z
+  dot 7.5 11
+  path M12 9c1.25 2 1.25 4 0 6
+
+icon shark in=animals tags=fin,predator,ocean,jaws
+  path M2.75 12.5c2.5-2.75 5-4 7.75-4.25L13 3.75c1.5 1.25 2.25 3 2.5 5.25 1 .5 2 1 2.75 1.75l3-3.75c.25 3.5-.25 6.5 0 10l-3.25-3c-1 1-2.5 1.75-4.25 2.25l-.25 4c-1.75-.75-3-2-3.5-3.75-2.75-.25-5.25-1.5-7.25-4z
+  dot 7 11.75
+  line 10.25 11.25 10.25 13.5
+  line 13 11 13 13.5
+
+icon whale in=animals tags=ocean,mammal,spout,sea
+  path M2.75 13c0-3.25 2-5.25 5-5.25 4.5 0 5 5.5 8.5 5.5 1.5 0 2-1 2-3-2.25-.25-3-1.75-3-3.75 1.5 0 2.75.5 3.25 1.5.5-1 1.5-1.5 2.75-1.5 0 2-.25 3.25-1.5 3.75v3c0 4.25-3 7-8 7-5.5 0-9-2.75-9-7.25z
+  dot 7 12.5
+  path M3.5 16c3 1.25 6 1.25 9.5.25
+  path M7.75 5c0-1.25-.75-2-2-2
+  path M7.75 5c0-1.25.75-2 2-2
+
+icon dolphin in=animals tags=ocean,mammal,jump,sea
+  path M2.75 12.5l3-1.25C6.5 7.5 9 5.25 12.25 5l3.5-2.25c.25 1.25.25 2.25 0 3.25 3 1.75 4.25 5 3.75 9l1.75 3.25c-1.5 0-2.5 0-3.5-.25-1 .75-1.75 1.5-3 2.25-.25-1.5 0-3 1.25-4.25-.25-2.5-2-4-4.25-4.25l-1 3c-1.25-.5-2-1.5-2-2.75-1.75.25-3.75.75-6 .5z
+  dot 9.75 9
+
+icon octopus in=animals tags=tentacles,ocean,squid,sea
+  path M12 2.75c4 0 6.5 2.5 6.5 6.25 0 2.25-1.25 3.25-1.25 4.5 0 1.5 1.25 2 2.25 2 .75 0 1.25-.25 1.75-.75 0 2.25-1.5 3.75-3.5 3.75-1 0-1.75-.25-2.25-.75 0 1.75-1.5 3.5-3.5 3.5S8.5 19.5 8.5 17.75c-.5.5-1.25.75-2.25.75-2 0-3.5-1.5-3.5-3.75.5.5 1 .75 1.75.75 1 0 2.25-.5 2.25-2 0-1.25-1.25-2.25-1.25-4.5 0-3.75 2.5-6.25 6.5-6.25z
+  dot 9.5 9.75
+  dot 14.5 9.75
+  line 12 16 12 21
+
+icon jellyfish in=animals tags=ocean,medusa,sting,sea
+  motion 2400
+  play float
+  path M3.75 12c0-5.5 3.5-9.25 8.25-9.25s8.25 3.75 8.25 9.25c0 .75-.5 1.25-1.25 1.25H5c-.75 0-1.25-.5-1.25-1.25z
+  path M8 9.25c.25-1.5 1-2.5 2.25-3
+  path M7 13.25c1.25 2.5-1.25 4 0 7
+  path M12 13.25c1.25 2.75-1.25 5 0 8
+  path M17 13.25c1.25 2.5-1.25 4 0 7
+
+icon crab in=animals tags=claws,beach,seafood,crustacean
+  path M12 11c4 0 6.5 1.75 6.5 4.5S16 20 12 20s-6.5-1.75-6.5-4.5S8 11 12 11z
+  path M6.75 3a3.25 3.25 0 1 0 2 4.25L6 6.5z
+  path M17.25 3a3.25 3.25 0 1 1-2 4.25L18 6.5z
+  line 5.5 9.5 7 12
+  line 18.5 9.5 17 12
+  line 5.75 16.25 2.75 15.5
+  line 18.25 16.25 21.25 15.5
+  line 6.75 18.5 4 20.75
+  line 17.25 18.5 20 20.75
+  dot 10 14.75
+  dot 14 14.75
+
+icon turtle in=animals tags=tortoise,slow,shell,reptile fit=auto
+  path M14.9 11.5C15.5 9 16.75 7.5 18.5 7.5c1.75 0 2.75 1.25 2.75 3.25 0 3.25-2 5.25-5.75 5.25 body
+  path M4.75 16v3.25h3V16 body
+  path M10.75 16v3.25h3V16 body
+  path M2.75 16a6.4 9 0 0 1 12.8 0z
+  path M6.5 12.75l2.65-2 2.65 2
+  line 9.15 7 9.15 10.75
+  dot 18.75 10.75 .7
+
+icon snail in=animals tags=slow,shell,garden,slug
+  path M2.75 20.25h13.5c3 0 4.25-1.75 4.25-4.5V11.5h-3v4.25H5.5c-1 2-1.75 3.25-2.75 4.5z
+  circle 9.75 10.5 6 over
+  path M9.75 7.25a3.25 3.25 0 1 1-3 3.25c0-.75.5-1.25 1.25-1.25s1.5.5 1.75 1.25
+  line 17.5 11.5 16.75 8.25
+  line 20.5 11.5 21.25 8.25
+
+icon snake in=animals tags=serpent,reptile,python,danger
+  path M16 3.5H8.5a5 5 0 0 0 0 10h7a2 2 0 0 1 0 4H6c-1.5 0-2.5.5-3.25 1.5.75 1 1.75 1.5 3.25 1.5h9.5a5 5 0 0 0 0-10h-7a2 2 0 0 1 0-4H16c1 .75 2 1 3 1 1.5 0 2.25-1 2.25-2.5S20.5 2.5 19 2.5c-1 0-2 .25-3 1z
+  dot 18.75 4.75 .75
+
+icon bee in=animals tags=honey,insect,pollinate,buzz
+  motion 700
+  ellipse 6.5 9.5 3.9 2.5 turn=25 about=6.5,9.5
+  play shake about=9.5,11
+  ellipse 17.5 9.5 3.9 2.5 turn=-25 about=17.5,9.5
+  play shake about=14.5,11
+  path M12 7c2.75 0 4.25 2.25 4.25 6 0 3.5-1.75 6.5-4.25 8.25-2.5-1.75-4.25-4.75-4.25-8.25 0-3.75 1.5-6 4.25-6z over
+  line 7.75 12 16.25 12
+  line 8.25 16 15.75 16
+  path M10.25 6.75c0-1.75-.75-3-2-3.75
+  path M13.75 6.75c0-1.75.75-3 2-3.75
+
+icon butterfly in=animals tags=insect,wings,spring,transform
+  motion 1600
+  play float
+  path M12 10.5C10.25 7.5 7 5.25 4.25 5.25 2.75 5.25 2.5 6.5 2.75 8.25c.4 2.75 2 4.5 4.5 4.75-2 .5-2.75 1.75-2.5 3.5.3 2 1.6 3 3.25 3 2.25 0 3.5-1.25 4-3.5 body mirror=12
+  line 12 10.5 12 16
+  path M12 10.5c0-3-.75-5.25-2.25-7 mirror=12
+
+icon ladybug in=animals tags=ladybird,beetle,insect,garden
+  path M7.75 9C7.75 5.75 9.25 4.25 12 4.25s4.25 1.5 4.25 4.75z full
+  circle 12 14.25 7 over
+  line 12 7.25 12 21.25
+  dot 8.75 12 1.1
+  dot 15.25 12 1.1
+  dot 9 16.5 1.1
+  dot 15 16.5 1.1
+  line 9.25 5 7.75 2.75
+  line 14.75 5 16.25 2.75
+
+icon ant in=animals tags=insect,colony,worker,bug
+  line 12 11.5 7.5 9.5 5.25 5.75 mirror=12
+  line 12 11.5 7 12.5 3.75 11.25 mirror=12
+  line 12 11.5 7.75 15.5 5.25 20.25 mirror=12
+  ellipse 12 17.5 2.75 3.75
+  circle 12 11.25 1.5 full
+  circle 12 6.25 2.25
+  line 11 4.25 9.5 2.75 mirror=12
+
+icon spider in=animals tags=arachnid,halloween,web,bug
+  line 10.25 9.25 7 9 5.75 4.25 mirror=12
+  line 8.9 12.75 5.75 12 2.75 9 mirror=12
+  line 8.4 15.25 5.75 15.25 2.75 18 mirror=12
+  line 9.25 17.75 7.25 18.5 6.25 21.25 mirror=12
+  ellipse 12 14.75 3.75 4.5
+  circle 12 8 2.1
+
+icon bat in=animals tags=halloween,vampire,night,wings
+  motion 1200
+  play float
+  path M9.5 6l1.5 1.75h2L14.5 6l.75 3.5C16.5 9 17.25 7.75 17.5 6c2.25 1.75 3.75 5 3.75 9-1.25-1-2.75-1-4 .5-1.25-.75-2.75-.25-3.5 1L12 18.75l-1.75-2.25c-.75-1.25-2.25-1.75-3.5-1-1.25-1.5-2.75-1.5-4-.5 0-4 1.5-7.25 3.75-9 .25 1.75 1 3 2.25 3.5z
+  dot 10.75 11 .75
+  dot 13.25 11 .75
+
+icon hedgehog in=animals tags=spiky,forest,cute,quills
+  path M14.5 11.5c2.75 0 4 1.75 4.5 3.5l2.25 1.25c0 2-1.25 3.25-3.5 3.25H7 body
+  path M7 19.5L3 18l1.75-2.25-2-2.5L5.25 12 4.5 8.75l3-.25.5-3L10.75 7l2-2.75L14.25 7l3-.75-.25 3.25c-2 1-3 3-2.75 5.5.25 2.25-.75 4.5-2.5 4.5z over
+  dot 17 15 .8
+
+icon dinosaur in=animals tags=dino,sauropod,jurassic,extinct
+  path M16.25 9.75c0-4 .75-6.75 2.9-6.75 1.3 0 2.1.75 2.1 2 0 1.1-.75 1.9-1.75 1.9 0 0-.25 1.1-.25 3.35V14c0 1.75-.5 2.75-1.25 3.5v3.25h-3V18.5h-4v2.25h-3V17c-3-.75-4.75-3-5.25-6.5 1.5 1.75 3 2.25 4.5 1.75 1.25-2 2.75-3 5-3 1.75 0 3 .25 4 .5z
+  path M9.75 14.75c1.5.75 3.5.5 5-.75
+
+icon starfish in=animals tags=sea-star,beach,ocean,tropical
+  star 12 12.9 12 5.5 5 r=2.25
+  dot 12 7 .8 about=12,12.9 repeat=5
+  dot 12 12.9 1
+
+icon caterpillar in=animals tags=larva,worm,garden,insect
+  motion 1600
+  circle 5 16.5 2.25
+  circle 8.75 14.75 2.75 over
+  play bounce
+  circle 12.5 16 2.75 over
+  circle 17.5 11.75 3.75 over
+  dot 16.75 11.5
+  line 16 8.25 14.75 5.5
+  line 19 8.25 20 5.5
+
+icon dragonfly in=animals tags=insect,pond,wings,summer
+  ellipse 6.5 8 3.75 1.9 turn=12 about=6.5,8 mirror=12
+  ellipse 6.9 13.25 3.4 1.8 turn=-15 about=6.9,13.25 mirror=12
+  circle 12 5 1.75 full
+  line 12 5 12 21.25 line
+
+icon fish-bone in=animals tags=skeleton,bones,leftovers,fossil
+  path M2.75 12C4 8.75 6 7.25 9 7.25v9.5c-3 0-5-1.5-6.25-4.75z
+  dot 6.5 11
+  line 9 12 18.5 12
+  line 12.25 8.75 12.25 15.25
+  line 15.5 9.75 15.5 14.25
+  path M21.25 8c-1.75.75-2.75 2.25-2.75 4s1 3.25 2.75 4
+
+icon hatching in=animals tags=egg,chick,birth,crack
+  path M4 13.5l3 2.25 2.5-2.5 2.5 2.5 2.5-2.5 2.5 2.5 3-2.25c0 4.5-3.25 7.75-8 7.75s-8-3.25-8-7.75z
+  path M6.5 11.75C6.75 6.5 9 2.75 12 2.75s5.25 3.75 5.5 9 body over

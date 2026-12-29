@@ -1,0 +1,357 @@
+/// Changing a recipe by hand: handles, hit tests, moves and node edits, all in recipe units.
+namespace glyphemia
+
+/// Something to pull on a shape.
+@derive(Copy, Eq)
+pub struct Handle {
+    pub at: Pt
+    /// Bends a curve instead of moving a point; `from` is the point it belongs to.
+    pub bends: bool = false
+    pub from: Pt = Pt {}
+}
+
+/// The matrix that takes `m` back.
+pub fn Affine.undo(m: Affine) -> Affine {
+    let det = m.a * m.d - m.b * m.c
+    if det.abs() < 0.000000000001 { return Affine {} }
+    let a = m.d / det
+    let b = 0.0 - m.b / det
+    let c = 0.0 - m.c / det
+    let d = m.a / det
+    Affine { a, b, c, d, e: 0.0 - (a * m.e + c * m.f), f: 0.0 - (b * m.e + d * m.f) }
+}
+
+/// Where the recipe's coordinates land on the canvas at one line width.
+pub fn Library.root(lib: Library, icon: Icon, width: f64) -> Affine {
+    let fam = lib.family
+    let k = (fam.live - width) / (fam.live - fam.drawn())
+    Affine.scale_at(k, k, fam.center()).after(seat(lib, icon))
+}
+
+/// Which node of a path a handle stands for: a contour, a segment and a point on it.
+priv struct Spot { contour: u64, seg: u64, part: u8, from: Pt }
+
+priv fn spots(p: Path) -> Vec<Spot> {
+    let out: Vec<Spot> = []
+    for i in 0..p.contours.len() {
+        let c = p.contours[i]
+        let n = c.segs.len()
+        if n == 0 { continue }
+        out.push(Spot { contour: i, seg: 0, part: 0, from: c.segs[0].a })
+        for j in 0..n {
+            let s = c.segs[j]
+            if !s.line {
+                out.push(Spot { contour: i, seg: j, part: 1, from: s.a })
+                out.push(Spot { contour: i, seg: j, part: 2, from: s.d })
+            }
+            if !(c.closed && j + 1 == n && s.d.dist(c.segs[0].a) < 0.0001) { out.push(Spot { contour: i, seg: j, part: 3, from: s.d }) }
+        }
+    }
+    out
+}
+
+/// Every handle of a shape. `pull` takes the same order.
+pub fn Shape.handles(s: Shape) -> Vec<Handle> {
+    match s {
+        .Line(pts) => [Handle { at: p } for p in pts]
+        .Poly(pts) => [Handle { at: p } for p in pts]
+        .Rect { x, y, w, h, r } => {
+            let k = std.f64.max(r, std.f64.min(1.0, std.f64.min(w, h) * 0.5))
+            [Handle { at: pt(x, y) }, Handle { at: pt(x + w, y) }, Handle { at: pt(x + w, y + h) }, Handle { at: pt(x, y + h) }, Handle { at: pt(x + w - k, y + k), bends: true, from: pt(x + w, y) }]
+        }
+        .Circle { c, r } => [Handle { at: pt(c.x + r, c.y) }]
+        .Ellipse { c, rx, ry } => [Handle { at: pt(c.x + rx, c.y) }, Handle { at: pt(c.x, c.y + ry) }]
+        .Arc { c, r, from, to } => [Handle { at: around(c, r, from) }, Handle { at: around(c, r, to) }, Handle { at: around(c, r, (from + to) * 0.5), bends: true, from: c }]
+        .Dot { c, r } => if r == 0.0 { [] } else { [Handle { at: pt(c.x + r, c.y) }] }
+        .Star { c, outer, inner, n } => [Handle { at: around(c, outer, -90.0) }, Handle { at: around(c, inner, 180.0 / n.to_f64() - 90.0) }]
+        .Ngon { c, r, .. } => [Handle { at: around(c, r, -90.0) }]
+        .Gear { c, outer, inner, n } => [Handle { at: around(c, outer, -90.0) }, Handle { at: around(c, inner, 180.0 / n.to_f64() - 90.0) }]
+        .Path { path, .. } => [Handle { at: spot_at(path, k), bends: k.part == 1 || k.part == 2, from: k.from } for k in spots(path)]
+        .Use(_) => []
+    }
+}
+
+priv fn spot_at(p: Path, k: Spot) -> Pt {
+    let s = p.contours[k.contour].segs[k.seg]
+    match k.part { 0 => s.a, 1 => s.b, 2 => s.c, _ => s.d }
+}
+
+priv fn degrees(c: Pt, p: Pt) -> f64 { std.f64.atan2(p.y - c.y, p.x - c.x) * 180.0 / std.f64.PI }
+
+/// `want` turned by whole circles until it is nearest to `was`.
+priv fn near_turn(want: f64, was: f64) -> f64 { want + ((was - want) / 360.0).round() * 360.0 }
+
+/// Line ends move with their point, so straight stays straight.
+priv fn Seg.with_ends(s: Seg, a: Pt, d: Pt) -> Seg {
+    if s.line { return Seg.straight(a, d) }
+    Seg { a, b: s.b.add(a.sub(s.a)), c: s.c.add(d.sub(s.d)), d, line: false }
+}
+
+priv fn pull_node(p: Path, k: Spot, to: Pt) -> Path {
+    let out = p.clone()
+    let c = p.contours[k.contour].clone()
+    let n = c.segs.len()
+    let s = c.segs[k.seg]
+    match k.part {
+        1 => c.segs[k.seg] = Seg { a: s.a, b: to, c: s.c, d: s.d, line: false }
+        2 => c.segs[k.seg] = Seg { a: s.a, b: s.b, c: to, d: s.d, line: false }
+        0 => {
+            c.segs[0] = s.with_ends(to, s.d)
+            let last = c.segs[n - 1]
+            if c.closed && last.d.dist(s.a) < 0.0001 { c.segs[n - 1] = last.with_ends(if n == 1 { to } else { last.a }, to) }
+        }
+        _ => {
+            c.segs[k.seg] = s.with_ends(s.a, to)
+            if k.seg + 1 < n {
+                let next = c.segs[k.seg + 1]
+                c.segs[k.seg + 1] = next.with_ends(to, next.d)
+            }
+        }
+    }
+    out.contours[k.contour] = move c
+    out
+}
+
+/// A path shape that writes itself with `digits` decimal places.
+pub fn Shape.of_path(path: Path, digits: u64) -> Shape {
+    let data = path.svg(digits)
+    Shape.Path { path: path.clone(), data }
+}
+
+/// The shape with one handle moved to `to`.
+pub fn Shape.pull(s: Shape, handle: u64, to: Pt) -> Shape {
+    match s {
+        .Line(pts) => Shape.Line { pts: swapped(pts, handle, to) }
+        .Poly(pts) => Shape.Poly { pts: swapped(pts, handle, to) }
+        .Rect { x, y, w, h, r } => {
+            if handle == 4 { return Shape.Rect { x, y, w, h, r: std.f64.clamp(std.f64.min(x + w - to.x, to.y - y), 0.0, std.f64.min(w, h) * 0.5) } }
+            let left = handle == 0 || handle == 3
+            let top = handle < 2
+            let ox = if left { x + w } else { x }
+            let oy = if top { y + h } else { y }
+            Shape.Rect { x: std.f64.min(ox, to.x), y: std.f64.min(oy, to.y), w: std.f64.max((to.x - ox).abs(), 0.25), h: std.f64.max((to.y - oy).abs(), 0.25), r }
+        }
+        .Circle { c, .. } => Shape.Circle { c, r: far(c, to) }
+        .Ellipse { c, rx, ry } => if handle == 0 { Shape.Ellipse { c, rx: std.f64.max((to.x - c.x).abs(), 0.25), ry } } else { Shape.Ellipse { c, rx, ry: std.f64.max((to.y - c.y).abs(), 0.25) } }
+        .Arc { c, r, from, to: end } => match handle {
+            0 => Shape.Arc { c, r, from: near_turn(degrees(c, to).round(), from), to: end }
+            1 => Shape.Arc { c, r, from, to: near_turn(degrees(c, to).round(), end) }
+            _ => Shape.Arc { c, r: far(c, to), from, to: end }
+        }
+        .Dot { c, .. } => Shape.Dot { c, r: far(c, to) }
+        .Star { c, outer, inner, n } => if handle == 0 { Shape.Star { c, outer: far(c, to), inner, n } } else { Shape.Star { c, outer, inner: far(c, to), n } }
+        .Ngon { c, n, .. } => Shape.Ngon { c, r: far(c, to), n }
+        .Gear { c, outer, inner, n } => if handle == 0 { Shape.Gear { c, outer: far(c, to), inner, n } } else { Shape.Gear { c, outer, inner: far(c, to), n } }
+        .Path { path, .. } => {
+            let all = spots(path)
+            if handle >= all.len() { s.clone() } else { Shape.of_path(pull_node(path, all[handle], to), 3) }
+        }
+        .Use(_) => s.clone()
+    }
+}
+
+priv fn far(c: Pt, p: Pt) -> f64 { std.f64.max((c.dist(p) * 4.0).round() / 4.0, 0.25) }
+
+priv fn swapped(pts: Vec<Pt>, i: u64, to: Pt) -> Vec<Pt> {
+    let out = pts.clone()
+    if i < out.len() { out[i] = to }
+    out
+}
+
+/// The shape moved by `by`.
+pub fn Shape.slide(s: Shape, by: Pt) -> Shape {
+    match s {
+        .Line(pts) => Shape.Line { pts: [p.add(by) for p in pts] }
+        .Poly(pts) => Shape.Poly { pts: [p.add(by) for p in pts] }
+        .Rect { x, y, w, h, r } => Shape.Rect { x: x + by.x, y: y + by.y, w, h, r }
+        .Circle { c, r } => Shape.Circle { c: c.add(by), r }
+        .Ellipse { c, rx, ry } => Shape.Ellipse { c: c.add(by), rx, ry }
+        .Arc { c, r, from, to } => Shape.Arc { c: c.add(by), r, from, to }
+        .Dot { c, r } => Shape.Dot { c: c.add(by), r }
+        .Star { c, outer, inner, n } => Shape.Star { c: c.add(by), outer, inner, n }
+        .Ngon { c, r, n } => Shape.Ngon { c: c.add(by), r, n }
+        .Gear { c, outer, inner, n } => Shape.Gear { c: c.add(by), outer, inner, n }
+        .Path { path, .. } => Shape.of_path(path.map(Affine.move_by(by.x, by.y)), 3)
+        .Use(_) => s.clone()
+    }
+}
+
+/// The layer moved by `by`: through its own numbers when it stands alone, through `at` otherwise.
+pub fn Layer.slide(l: Layer, by: Pt) -> Layer {
+    let out = l.clone()
+    let plain = l.turn == 0.0 && l.scale == pt(1.0, 1.0) && l.copies == 1 && l.mirror is .None
+    if plain && !(l.shape is .Path | .Use) { out.shape = l.shape.slide(by) } else { out.at = l.at.add(by) }
+    out
+}
+
+/// The nearest place on a path: contour, segment, and how far along.
+priv fn nearest_on(p: Path, to: Pt) -> Option<(u64, u64, f64)> {
+    let best: f64 = 1000000.0
+    let out: Option<(u64, u64, f64)> = .None
+    for i in 0..p.contours.len() {
+        for j in 0..p.contours[i].segs.len() {
+            let s = p.contours[i].segs[j]
+            for k in 1..40u64 {
+                let t = k.to_f64() / 40.0
+                let d = s.at(t).dist(to)
+                if d < best {
+                    best = d
+                    out = .Some((i, j, t))
+                }
+            }
+        }
+    }
+    out
+}
+
+/// Adds a node where the outline passes nearest to `at`. Shapes without nodes become paths.
+pub fn Shape.split(s: Shape, at: Pt) -> Shape {
+    if s is .Use | .Dot { return s.clone() }
+    let p = s.path(0.0)
+    let .Some(spot) = nearest_on(p, at) else { return s.clone() }
+    match s {
+        .Line(pts) => Shape.Line { pts: with_point(pts, spot.1 + 1, at) }
+        .Poly(pts) => {
+            // `path` may have turned the winding around; look the edge up again in the points' own order.
+            let edge: u64 = 0
+            let best: f64 = 1000000.0
+            for i in 0..pts.len() {
+                let seg = Seg.straight(pts[i], pts[(i + 1) % pts.len()])
+                for k in 1..40u64 {
+                    let d = seg.at(k.to_f64() / 40.0).dist(at)
+                    if d < best {
+                        best = d
+                        edge = i
+                    }
+                }
+            }
+            Shape.Poly { pts: with_point(pts, edge + 1, at) }
+        }
+        _ => {
+            let out = Path {}
+            for i in 0..p.contours.len() {
+                let c = Contour { closed: p.contours[i].closed }
+                for j in 0..p.contours[i].segs.len() {
+                    let seg = p.contours[i].segs[j]
+                    if i == spot.0 && j == spot.1 {
+                        c.segs.push(seg.part(0.0, spot.2))
+                        c.segs.push(seg.part(spot.2, 1.0))
+                    } else {
+                        c.segs.push(seg)
+                    }
+                }
+                out.contours.push(move c)
+            }
+            Shape.of_path(out, 3)
+        }
+    }
+}
+
+priv fn with_point(pts: Vec<Pt>, i: u64, p: Pt) -> Vec<Pt> {
+    let out: Vec<Pt> = []
+    for k in 0..pts.len() {
+        if k == i { out.push(p) }
+        out.push(pts[k])
+    }
+    if i >= pts.len() { out.push(p) }
+    out
+}
+
+/// Takes one node away. `None` when too little would be left.
+pub fn Shape.without(s: Shape, handle: u64) -> Option<Shape> {
+    match s {
+        .Line(pts) => if pts.len() <= 2 || handle >= pts.len() { .None } else { .Some(Shape.Line { pts: less(pts, handle) }) }
+        .Poly(pts) => if pts.len() <= 3 || handle >= pts.len() { .None } else { .Some(Shape.Poly { pts: less(pts, handle) }) }
+        .Path { path, .. } => {
+            let all = spots(path)
+            if handle >= all.len() { return .None }
+            let k = all[handle]
+            let c = path.contours[k.contour]
+            let n = c.segs.len()
+            if n < 2 { return .None }
+            let kept = Contour { closed: c.closed }
+            if k.part == 1 || k.part == 2 {
+                // Without its bend, a curve is a line.
+                for j in 0..n { kept.segs.push(if j == k.seg { Seg.straight(c.segs[j].a, c.segs[j].d) } else { c.segs[j] }) }
+            } else if k.part == 0 {
+                let from = c.segs[0]
+                for j in 1..n { kept.segs.push(c.segs[j]) }
+                if c.closed {
+                    let last = kept.segs[kept.segs.len() - 1]
+                    kept.segs[kept.segs.len() - 1] = last.with_ends(last.a, from.d)
+                }
+            } else {
+                for j in 0..n {
+                    if j == k.seg + 1 { continue }
+                    if j == k.seg && j + 1 < n {
+                        let a = c.segs[j]
+                        let b = c.segs[j + 1]
+                        kept.segs.push(if a.line && b.line { Seg.straight(a.a, b.d) } else { Seg { a: a.a, b: a.b, c: b.c, d: b.d, line: false } })
+                    } else if j < k.seg || j > k.seg {
+                        kept.segs.push(c.segs[j])
+                    }
+                }
+            }
+            let out = path.clone()
+            out.contours[k.contour] = move kept
+            .Some(Shape.of_path(out, 3))
+        }
+        _ => .None
+    }
+}
+
+priv fn less(pts: Vec<Pt>, i: u64) -> Vec<Pt> { [pts[k] for k in 0..pts.len() if k != i] }
+
+/// Every mark at the drawn weight, with the layer each came from.
+pub fn Library.marks(lib: Library, icon: Icon, width: f64) -> Vec<Mark> {
+    let out: Vec<Mark> = []
+    marks_into(lib, icon, Frame { m: lib.root(icon, width) }, width, mut out)
+    out
+}
+
+/// The topmost layer under a canvas point: by its line within `slack`, else by its inside.
+pub fn Library.layer_under(lib: Library, icon: Icon, width: f64, at: Pt, slack: f64) -> Option<u64> {
+    let marks = lib.marks(icon, width)
+    let best = slack
+    let hit: Option<u64> = .None
+    for m in marks {
+        if m.halo { continue }
+        let shape = outline_points(if m.dot { m.path.shut() } else { m.path })
+        if !m.path.is_closed() {
+            for i in 0..shape.len() { if m.path.contours[i].segs.len() > 0 { shape[i].push(m.path.contours[i].segs[m.path.contours[i].segs.len() - 1].d) } }
+        }
+        let d = line_distance(shape, at, m.path.is_closed())
+        if d <= best {
+            best = d
+            hit = .Some(m.layer)
+        }
+    }
+    if hit is .Some(_) { return hit }
+    for m in marks { if !m.halo && m.path.is_closed() && winding(outline_points(m.path), at) != 0 { hit = .Some(m.layer) } }
+    hit
+}
+
+priv fn line_distance(shape: Vec<Vec<Pt>>, p: Pt, closed: bool) -> f64 {
+    if closed { return edge_distance(shape, p) }
+    let best: f64 = 1000000.0
+    for pts in shape {
+        for i in 1..pts.len() {
+            let ab = pts[i].sub(pts[i - 1])
+            let t = std.f64.clamp(p.sub(pts[i - 1]).dot(ab) / std.f64.max(ab.dot(ab), 0.000000000001), 0.0, 1.0)
+            best = std.f64.min(best, p.dist(pts[i - 1].add(ab.mul(t))))
+        }
+    }
+    best
+}
+
+/// What a layer covers on the canvas, line width included.
+pub fn Library.layer_box(lib: Library, icon: Icon, layer: u64, width: f64) -> Box2 {
+    let b = Box2 {}
+    for m in lib.marks(icon, width) {
+        if m.halo || m.layer != layer { continue }
+        let k = m.path.bounds().grow(if m.dot { 0.0 } else { width * m.width * 0.5 })
+        b.add(pt(k.x0, k.y0))
+        b.add(pt(k.x1, k.y1))
+    }
+    b
+}
