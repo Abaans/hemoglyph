@@ -1,0 +1,873 @@
+/// Everything the studio knows, and what each action does to it. No window and no disk here.
+namespace glyphemia.studio
+
+@derive(Copy, Eq, Show)
+pub enum Tool { Select, Pen, Line, Rect, Circle, Dot }
+
+@derive(Copy, Eq, Show)
+pub enum Tab { Design, Motion, Recipe, Check }
+
+/// A number in the inspector that can be typed over.
+@derive(Copy, Eq, Show)
+pub enum Slot { X, Y, W, H, Round, Width, Turn, Copies, Millis, Name, Tags, Group }
+
+@derive(Copy, Eq, Show)
+pub enum Edge { Left, Center, Right, Top, Middle, Bottom }
+
+@derive(Copy, Eq, Show)
+pub enum Format { Svg, Motion, Png, Apng, Lottie, Sprite }
+
+/// What only the window or the disk can do. The loop carries these out.
+@derive(Eq, Show)
+pub enum Wish {
+    Open
+    OpenPath { path: str }
+    Fresh
+    Browse
+    Save
+    SaveAs
+    Import
+    Export
+    CopySvg
+    CopyRecipe
+    PasteRecipe
+    Reveal { path: str }
+}
+
+pub enum Msg {
+    Pick { icon: u64 }
+    Query { change: ui.FieldChange }
+    ClearQuery
+    LookTo { look: glyphemia.Look }
+    WeightTo { index: u64 }
+    Variant { look: glyphemia.Look, index: u64 }
+    Theme
+    Guides
+    ToolTo { tool: Tool }
+    TabTo { tab: Tab }
+    Down { x: f64, y: f64, clicks: u32, free: bool }
+    Move { x: f64, y: f64, free: bool }
+    Up
+    Leave
+    LayerPick { layer: u64 }
+    LayerShift { up: bool }
+    LayerCopy
+    Erase
+    RoleTo { role: glyphemia.Role }
+    Over
+    Full
+    Mirror
+    Nudge { x: f64, y: f64 }
+    Typed { slot: Slot, text: str }
+    Bump { slot: Slot, by: f64 }
+    AlignTo { edge: Edge }
+    Play
+    Scrub { t: f64 }
+    ScrubDone
+    KeyDown { owner: Option<u64>, track: u64, key: u64 }
+    Motion { name: str }
+    MotionOff
+    Whole { on: bool }
+    Once
+    KeyTo { owner: Option<u64>, track: u64, key: u64, t: f64 }
+    KeyDone
+    NewIcon
+    CopyIcon
+    EraseIcon
+    Undo
+    Redo
+    Enter
+    Escape
+    ExportPanel { open: bool }
+    FormatFlip { format: Format }
+    ScopeTo { all: bool }
+    LooksFlip
+    WeightsFlip
+    Ask { wish: Wish }
+}
+
+/// One undoable change to one icon. A missing side means the icon was added or removed.
+pub struct Step {
+    pub source: u64
+    pub at: u64
+    pub before: Option<glyphemia.Icon>
+    pub after: Option<glyphemia.Icon>
+    pub tag: str
+}
+
+pub enum Grab {
+    Idle
+    /// Moving a layer. `root` and `base` are as they were when the button went down.
+    Layer { layer: u64, from: glyphemia.Pt, root: glyphemia.Affine, base: glyphemia.Icon }
+    Handle { layer: u64, handle: u64, back: glyphemia.Affine, base: glyphemia.Icon }
+    /// Drawing a new shape out of `from`.
+    Shape { tool: Tool, from: glyphemia.Pt, base: glyphemia.Icon }
+    /// Pulling a curve out of the pen's newest point.
+    Bend
+}
+
+@derive(Copy, Eq)
+pub struct Nib { pub at: glyphemia.Pt, pub out: glyphemia.Pt }
+
+/// One line of the library list: a group's name, or a run of its icons.
+pub enum Row { Head { name: str, count: u64 }, Icons { from: u64, to: u64 } }
+
+pub const ACROSS: u64 = 5
+pub const HEAD: f32 = 34.0
+pub const CELL: f32 = 48.0
+
+pub struct App {
+    pub project: glyphemia.store.Project
+    /// The library that ships with the app: a save asks where to put a copy.
+    pub borrowed: bool = false
+    pub welcome: bool = false
+    pub dirty: Vec<bool> = []
+    /// Index of the open icon in the merged library.
+    pub picked: u64 = 0
+    /// The open icon as it is being edited.
+    pub icon: glyphemia.Icon = glyphemia.Icon { name: "" }
+    pub layer: Option<u64> = .None
+    pub handle: Option<u64> = .None
+    pub hover: Option<u64> = .None
+    pub tool: Tool = .Select
+    pub tab: Tab = .Design
+    pub grab: Grab = .Idle
+    pub nibs: Vec<Nib> = []
+    /// The icon the pen started from.
+    pub pen_base: Option<glyphemia.Icon> = .None
+    pub look: glyphemia.Look = .Outline
+    pub weight: u64 = 1
+    pub dark: bool = true
+    pub guides: bool = true
+    pub query: ui.TextField = ui.TextField {}
+    pub hits: Vec<u64> = []
+    pub rows: Vec<Row> = []
+    pub typing: Option<(Slot, str)> = .None
+    pub undo: Vec<Step> = []
+    pub redo: Vec<Step> = []
+    pub playing: bool = false
+    pub t: f64 = 0.0
+    /// The pointer is held down on the ruler.
+    pub scrubbing: bool = false
+    /// The key being dragged: owner, track and position in it.
+    pub key_held: Option<(Option<u64>, u64, u64)> = .None
+    /// Presets go to the whole icon rather than the chosen layer.
+    pub whole: bool = false
+    pub exporting: bool = false
+    pub formats: Vec<Format> = [.Svg]
+    pub export_all: bool = true
+    pub export_looks: bool = true
+    pub export_weights: bool = false
+    pub findings: Vec<glyphemia.Finding> = []
+    pub toast: str = ""
+    pub toast_bad: bool = false
+    pub toast_rev: u64 = 0
+    pub wishes: Vec<Wish> = []
+    /// Goes up whenever the open icon looks different.
+    pub rev: u64 = 0
+    /// Goes up whenever any library picture may be stale.
+    pub shelf_rev: u64 = 0
+    /// Library icons changed since their picture was drawn.
+    pub stale: Vec<u64> = []
+}
+
+pub fn App.of(move project: glyphemia.store.Project) -> App {
+    let n = project.sources.len()
+    let a = App { project: move project, dirty: Vec.filled<bool>(n, false) }
+    a.weight = std.num.min(1, a.project.library.family.weights.len().saturating_sub(1))
+    a.search()
+    if !a.hits.is_empty() { a.pick(a.hits[0]) }
+    a
+}
+
+pub fn App.width(a: App) -> f64 {
+    let ws = a.project.library.family.weights
+    if a.weight < ws.len() { ws[a.weight].width } else { a.project.library.family.drawn() }
+}
+
+pub fn App.say(mut a: App, text: str, bad: bool) {
+    a.toast = text.clone()
+    a.toast_bad = bad
+    a.toast_rev += 1
+}
+
+pub fn App.is_dirty(a: App) -> bool {
+    for d in a.dirty { if d { return true } }
+    false
+}
+
+pub fn App.search(mut a: App) {
+    a.hits = glyphemia.store.search(a.project.library, a.query.value)
+    a.rows = []
+    let from: u64 = 0
+    if !a.query.value.is_empty() {
+        if !a.hits.is_empty() { a.rows.push(Row.Head { name: "results", count: a.hits.len() }) }
+        while from < a.hits.len() {
+            let to = std.num.min(from + ACROSS, a.hits.len())
+            a.rows.push(Row.Icons { from, to })
+            from = to
+        }
+        return
+    }
+    // Groups keep the order they first appear in, each gathered in one place.
+    let names: Vec<str> = []
+    let seats: Map<str, u64> = Map.new()
+    let members: Vec<Vec<u64>> = []
+    for i in a.hits {
+        let g: str = a.project.library.icons[i].group.clone()
+        if seats.lookup(g) is .Some(s) {
+            members[s].push(i)
+        } else {
+            seats.insert(g.clone(), names.len())
+            names.push(g)
+            members.push([i])
+        }
+    }
+    a.hits = []
+    for k in 0..names.len() {
+        let start = a.hits.len()
+        for i in members[k] { a.hits.push(i) }
+        a.rows.push(Row.Head { name: if names[k].is_empty() { "ungrouped" } else { names[k].clone() }, count: members[k].len() })
+        let at = start
+        while at < a.hits.len() {
+            let to = std.num.min(at + ACROSS, a.hits.len())
+            a.rows.push(Row.Icons { from: at, to })
+            at = to
+        }
+    }
+}
+
+pub fn App.pick(mut a: App, icon: u64) {
+    if icon >= a.project.library.icons.len() { return }
+    a.picked = icon
+    a.icon = a.project.library.icons[icon].clone()
+    a.layer = .None
+    a.handle = .None
+    a.hover = .None
+    a.grab = .Idle
+    a.nibs = []
+    a.pen_base = .None
+    a.typing = .None
+    a.t = 0.0
+    if !a.icon.moves() { a.playing = false }
+    a.changed()
+}
+
+/// The open icon looks different now.
+pub fn App.changed(mut a: App) { a.rev += 1 }
+
+pub fn App.recheck(mut a: App) {
+    let r = a.project.library.inspect(a.icon)
+    a.findings = move r.findings
+}
+
+/// Keeps the edit in `icon` as one undoable step. Steps with the same tag join.
+pub fn App.commit(mut a: App, tag: str) {
+    let was: str = a.project.library.icons[a.picked].name.clone()
+    let .Some(spot) = a.project.locate(was) else { return }
+    let before = a.project.library.icons[a.picked].clone()
+    if before.text() == a.icon.text() { return }
+    a.redo = []
+    let n = a.undo.len()
+    if n > 0 && !tag.is_empty() && a.undo[n - 1].tag == tag {
+        a.undo[n - 1].after = .Some(a.icon.clone())
+    } else {
+        a.undo.push(Step { source: spot.0, at: spot.1, before: .Some(before), after: .Some(a.icon.clone()), tag: tag.clone() })
+        if a.undo.len() > 400 { let _ = (try a.undo.remove(0)).ok() }
+    }
+    a.put(spot.0, spot.1, a.icon.clone())
+    a.changed()
+    a.recheck()
+}
+
+/// Writes an icon over the one at a source position, in the source and the merged library.
+priv fn App.put(mut a: App, source: u64, at: u64, icon: glyphemia.Icon) {
+    let was: str = a.project.sources[source].library.icons[at].name.clone()
+    a.project.sources[source].library.icons[at] = icon.clone()
+    a.dirty[source] = true
+    if a.project.library.find(was) is .Some(i) {
+        a.project.library.icons[i] = icon.clone()
+        a.stale.push(i)
+    }
+}
+
+/// Goes from one side of a step to the other.
+priv fn App.apply(mut a: App, s: Step, back: bool) {
+    let from = if back { s.after.clone() } else { s.before.clone() }
+    let to = if back { s.before.clone() } else { s.after.clone() }
+    a.dirty[s.source] = true
+    if from is .Some(_) && to is .Some(icon) {
+        a.put(s.source, s.at, icon)
+        a.open_named(icon.name)
+        return
+    }
+    let list = a.project.sources[s.source].library.icons.clone()
+    let next: Vec<glyphemia.Icon> = []
+    for i in 0..=list.len() {
+        if to is .Some(icon) && i == s.at { next.push(icon.clone()) }
+        if i < list.len() && !(to is .None && i == s.at) { next.push(list[i].clone()) }
+    }
+    a.project.sources[s.source].library.icons = move next
+    a.project.refresh()
+    a.shelf_rev += 1
+    a.search()
+    if to is .Some(icon) { a.open_named(icon.name) } else { a.pick(std.num.min(a.picked, a.project.library.icons.len().saturating_sub(1))) }
+}
+
+pub fn App.open_named(mut a: App, name: str) { if a.project.library.find(name) is .Some(i) { a.pick(i) } }
+
+/// Puts new icons in the open icon's file and opens the last of them.
+pub fn App.take_in(mut a: App, icons: Vec<glyphemia.Icon>) {
+    for icon in icons {
+        let spot = a.project.locate(a.icon.name) ?? (0u64, 0u64)
+        let fresh = icon.clone()
+        fresh.name = a.free_name(icon.name)
+        let at = if a.project.sources[spot.0].library.icons.is_empty() { 0 } else { spot.1 + 1 }
+        let s = Step { source: spot.0, at, before: .None, after: .Some(fresh), tag: "" }
+        a.apply(s, false)
+        a.undo.push(move s)
+        a.redo = []
+    }
+}
+
+pub fn App.free_name(a: App, want: str) -> str {
+    if a.project.library.find(want) is .None { return want.clone() }
+    let n: u64 = 2
+    while a.project.library.find("$want-$n") is .Some(_) { n += 1 }
+    "$want-$n"
+}
+
+/// The chosen layer's own coordinates to canvas units.
+pub fn App.layer_map(a: App, layer: u64) -> glyphemia.Affine {
+    let lib = a.project.library
+    let own = a.icon.layers[layer].placements(lib.family.center())
+    lib.root(a.icon, a.width()).after(own[0])
+}
+
+priv fn snap(p: glyphemia.Pt, free: bool) -> glyphemia.Pt {
+    let k = if free { 20.0 } else { 4.0 }
+    glyphemia.pt((p.x * k).round() / k, (p.y * k).round() / k)
+}
+
+priv fn drawn_shape(tool: Tool, a: glyphemia.Pt, b: glyphemia.Pt) -> glyphemia.Shape {
+    match tool {
+        .Line => glyphemia.Shape.Line { pts: [a, b] }
+        .Rect => glyphemia.Shape.Rect { x: std.f64.min(a.x, b.x), y: std.f64.min(a.y, b.y), w: std.f64.max((a.x - b.x).abs(), 0.5), h: std.f64.max((a.y - b.y).abs(), 0.5), r: 2.0 }
+        .Dot => glyphemia.Shape.Dot { c: b, r: 0.0 }
+        _ => glyphemia.Shape.Circle { c: a, r: std.f64.max((a.dist(b) * 4.0).round() / 4.0, 0.5) }
+    }
+}
+
+/// The pen's points as a path.
+priv fn inked(nibs: Vec<Nib>, closed: bool) -> glyphemia.Shape {
+    let p = glyphemia.Pen {}
+    p.move_to(nibs[0].at)
+    let n = nibs.len()
+    let ends = if closed { n + 1 } else { n }
+    for i in 1..ends {
+        let a = nibs[i - 1]
+        let b = nibs[i % n]
+        if a.out == a.at && b.out == b.at { p.line_to(b.at) } else { p.cubic_to(a.out, b.at.mul(2.0).sub(b.out), b.at) }
+    }
+    if closed { p.close() }
+    glyphemia.Shape.of_path(glyphemia.Pen.into_path(move p), 3)
+}
+
+priv fn App.with_layer(mut a: App, base: glyphemia.Icon, shape: glyphemia.Shape) {
+    a.icon = base.clone()
+    a.icon.layers.push(glyphemia.Layer { shape: shape.clone() })
+    a.layer = .Some(a.icon.layers.len() - 1)
+    a.changed()
+}
+
+priv fn App.pen_shows(mut a: App) {
+    let base = (a.pen_base ?? a.icon).clone()
+    if a.nibs.len() < 2 {
+        a.icon = base
+        a.layer = .None
+        a.changed()
+        return
+    }
+    let s = inked(a.nibs, false)
+    a.with_layer(base, s)
+}
+
+priv fn App.pen_ends(mut a: App, closed: bool) {
+    if a.nibs.len() >= 2 {
+        let base = (a.pen_base ?? a.icon).clone()
+        let s = inked(a.nibs, closed)
+        a.with_layer(base, s)
+        a.commit("")
+    } else if a.pen_base is .Some(base) {
+        a.icon = base.clone()
+        a.changed()
+    }
+    a.nibs = []
+    a.pen_base = .None
+    a.grab = .Idle
+    a.tool = .Select
+}
+
+priv fn App.press(mut a: App, at: glyphemia.Pt, clicks: u32, free: bool) {
+    a.playing = false
+    a.t = 0.0
+    a.typing = .None
+    let lib = a.project.library
+    let root = lib.root(a.icon, a.width())
+    let local = snap(root.undo().apply(at), free)
+    if a.tool == .Pen {
+        if a.nibs.is_empty() { a.pen_base = .Some(a.icon.clone()) }
+        if a.nibs.len() >= 2 && a.nibs[0].at.dist(local) < 0.6 {
+            a.pen_ends(true)
+            return
+        }
+        if clicks >= 2 && a.nibs.len() >= 2 {
+            a.pen_ends(false)
+            return
+        }
+        a.nibs.push(Nib { at: local, out: local })
+        a.grab = .Bend
+        a.pen_shows()
+        return
+    }
+    if a.tool != .Select {
+        a.grab = Grab.Shape { tool: a.tool, from: local, base: a.icon.clone() }
+        if a.tool == .Dot { a.with_layer(a.icon.clone(), drawn_shape(.Dot, local, local)) }
+        return
+    }
+    if a.layer is .Some(l) && l < a.icon.layers.len() {
+        let map = a.layer_map(l)
+        let hs = a.icon.layers[l].shape.handles()
+        let best: f64 = 0.42
+        let hit: Option<u64> = .None
+        for i in 0..hs.len() {
+            let d = map.apply(hs[i].at).dist(at)
+            if d < best {
+                best = d
+                hit = .Some(i)
+            }
+        }
+        if hit is .Some(h) {
+            a.handle = hit
+            a.grab = Grab.Handle { layer: l, handle: h, back: map.undo(), base: a.icon.clone() }
+            return
+        }
+        if clicks == 2 {
+            let more = a.icon.layers[l].shape.split(snap(map.undo().apply(at), free))
+            a.icon.layers[l].shape = more
+            a.changed()
+            a.commit("")
+            return
+        }
+    }
+    a.handle = .None
+    a.layer = lib.layer_under(a.icon, a.width(), at, 0.8)
+    if a.layer is .Some(l) { a.grab = Grab.Layer { layer: l, from: at, root, base: a.icon.clone() } }
+    a.changed()
+}
+
+priv fn App.drag(mut a: App, at: glyphemia.Pt, free: bool) {
+    let held = std.mem.replace(mut a.grab, Grab.Idle)
+    match held {
+        .Idle => {
+            if a.tool != .Select { return }
+            let over = a.project.library.layer_under(a.icon, a.width(), at, 0.8)
+            if over != a.hover {
+                a.hover = over
+                a.changed()
+            }
+            return
+        }
+        .Layer { layer, from, root, base } => {
+            let back = root.undo()
+            let by = snap(back.apply(at).sub(back.apply(from)), free)
+            a.icon = base.clone()
+            a.icon.layers[layer] = base.layers[layer].slide(by)
+        }
+        .Handle { layer, handle, back, base } => {
+            a.icon = base.clone()
+            a.icon.layers[layer].shape = base.layers[layer].shape.pull(handle, snap(back.apply(at), free))
+        }
+        .Shape { tool, from, base } => {
+            let to = snap(a.project.library.root(base, a.width()).undo().apply(at), free)
+            a.with_layer(base.clone(), drawn_shape(tool, from, to))
+        }
+        .Bend => {
+            let base = (a.pen_base ?? a.icon).clone()
+            let to = snap(a.project.library.root(base, a.width()).undo().apply(at), free)
+            let n = a.nibs.len()
+            if n > 0 { a.nibs[n - 1].out = to }
+            a.pen_shows()
+        }
+    }
+    a.grab = move held
+    a.changed()
+}
+
+priv fn App.release(mut a: App) {
+    let held = std.mem.replace(mut a.grab, Grab.Idle)
+    match held {
+        .Idle | .Bend => {}
+        .Shape { base, .. } => {
+            if a.icon.layers.len() > base.layers.len() {
+                a.commit("")
+                a.tool = .Select
+            }
+        }
+        _ => a.commit("")
+    }
+}
+
+priv fn App.erase(mut a: App) {
+    let .Some(l) = a.layer else { return }
+    if a.handle is .Some(h) {
+        a.handle = .None
+        if a.icon.layers[l].shape.without(h) is .Some(less) {
+            a.icon.layers[l].shape = less
+            a.changed()
+            a.commit("")
+            return
+        }
+    }
+    if a.icon.layers.len() == 1 {
+        a.say("An icon keeps at least one layer.", true)
+        return
+    }
+    let _ = (try a.icon.layers.remove(l)).ok()
+    a.layer = .None
+    a.changed()
+    a.commit("")
+}
+
+priv fn App.edit_layer(mut a: App, tag: str, change: |mut glyphemia.Layer| -> ()) {
+    let .Some(l) = a.layer else { return }
+    if l >= a.icon.layers.len() { return }
+    change(mut a.icon.layers[l])
+    a.changed()
+    a.commit(tag)
+}
+
+/// The inspector's reading of a slot.
+pub fn App.read(a: App, slot: Slot) -> str {
+    if a.typing is .Some(now) && now.0 == slot { return now.1.clone() }
+    match slot {
+        .Name => return a.icon.name.clone()
+        .Tags => return std.text.join(a.icon.tags, ", ")
+        .Group => return a.icon.group.clone()
+        .Millis => return "${a.icon.motion_ms}"
+        _ => {}
+    }
+    glyphemia.short(a.measure(slot), 2)
+}
+
+pub fn App.measure(a: App, slot: Slot) -> f64 {
+    let .Some(l) = a.layer else { return 0.0 }
+    if l >= a.icon.layers.len() { return 0.0 }
+    let layer = a.icon.layers[l]
+    match slot {
+        .X | .Y | .W | .H => {
+            let b = a.project.library.layer_box(a.icon, l, a.width())
+            match slot { .X => b.x0, .Y => b.y0, .W => b.w(), _ => b.h() }
+        }
+        .Round => if layer.shape is .Rect { r, .. } { r } else { layer.round }
+        .Width => layer.width
+        .Turn => layer.turn
+        .Copies => layer.copies.to_f64()
+        _ => 0.0
+    }
+}
+
+/// Sets a slot from a number.
+priv fn App.set_number(mut a: App, slot: Slot, v: f64, tag: str) {
+    if slot == .Millis {
+        a.icon.motion_ms = std.f64.clamp(v, 50.0, 20000.0).to_u32()
+        a.commit(tag)
+        return
+    }
+    let now = a.measure(slot)
+    a.edit_layer(tag) { mut l =>
+        match slot {
+            .X => l = l.slide(glyphemia.pt(v - now, 0.0))
+            .Y => l = l.slide(glyphemia.pt(0.0, v - now))
+            .W => if now > 0.0 && v > 0.1 { l.scale = glyphemia.pt(l.scale.x * v / now, l.scale.y) }
+            .H => if now > 0.0 && v > 0.1 { l.scale = glyphemia.pt(l.scale.x, l.scale.y * v / now) }
+            .Round => {
+                let r = std.f64.clamp(v, 0.0, 12.0)
+                if l.shape is .Rect { x, y, w, h, .. } { l.shape = glyphemia.Shape.Rect { x, y, w, h, r: std.f64.min(r, std.f64.min(w, h) * 0.5) } } else { l.round = r }
+            }
+            .Width => l.width = std.f64.clamp(v, 0.0, 6.0)
+            .Turn => l.turn = v
+            .Copies => l.copies = std.f64.clamp(v, 1.0, 64.0).to_u64()
+            _ => {}
+        }
+    }
+}
+
+priv fn App.typed(mut a: App, slot: Slot, text: str) {
+    a.typing = .Some((slot, text.clone()))
+    let tag = "type-$slot"
+    match slot {
+        .Name => {
+            if !glyphemia.good_name(text) || (text != a.project.library.icons[a.picked].name && a.project.library.find(text) is .Some(_)) { return }
+            a.icon.name = text.clone()
+            a.commit(tag)
+        }
+        .Group => {
+            if !text.is_empty() && !glyphemia.good_name(text) { return }
+            a.icon.group = text.clone()
+            a.commit(tag)
+        }
+        .Tags => {
+            let out: Vec<str> = []
+            for w in text.split(",") {
+                let word: str = w.trim().lower()
+                if glyphemia.good_name(word) && !out.contains(word) { out.push(word) }
+            }
+            a.icon.tags = move out
+            a.commit(tag)
+        }
+        _ => {
+            let v = (try std.num.parse_f64(text.trim())).ok()
+            if v is .Some(x) { if std.f64.is_finite(x) { a.set_number(slot, x, tag) } }
+        }
+    }
+}
+
+priv fn App.align(mut a: App, edge: Edge) {
+    let .Some(l) = a.layer else { return }
+    let fam = a.project.library.family
+    let b = a.project.library.layer_box(a.icon, l, a.width())
+    let lo = (fam.grid - fam.live) * 0.5
+    let hi = fam.grid - lo
+    let mid = fam.grid * 0.5
+    let by = match edge {
+        .Left => glyphemia.pt(lo - b.x0, 0.0)
+        .Center => glyphemia.pt(mid - b.center().x, 0.0)
+        .Right => glyphemia.pt(hi - b.x1, 0.0)
+        .Top => glyphemia.pt(0.0, lo - b.y0)
+        .Middle => glyphemia.pt(0.0, mid - b.center().y)
+        .Bottom => glyphemia.pt(0.0, hi - b.y1)
+    }
+    a.edit_layer("") { mut x => x = x.slide(by) }
+}
+
+/// The tracks a preset or a timeline row belongs to.
+pub fn App.tracks(a: App, owner: Option<u64>) -> Vec<glyphemia.Track> {
+    match owner { .Some(l) => a.icon.layers[l].tracks.clone(), .None => a.icon.tracks.clone() }
+}
+
+pub fn App.owner(a: App) -> Option<u64> { if a.whole { .None } else { a.layer } }
+
+priv fn App.set_tracks(mut a: App, owner: Option<u64>, tracks: Vec<glyphemia.Track>) {
+    match owner { .Some(l) => a.icon.layers[l].tracks = tracks.clone(), .None => a.icon.tracks = tracks.clone() }
+    a.changed()
+}
+
+pub fn App.on(mut a: App, move msg: Msg) {
+    // Leaving a text slot ends its run of joined steps.
+    if !(msg is .Typed | .Query | .Move) { a.typing = .None }
+    match msg {
+        .Pick { icon } => {
+            if !a.nibs.is_empty() { a.pen_ends(false) }
+            a.pick(icon)
+            a.recheck()
+        }
+        .Query { change } => {
+            let was: str = a.query.value.clone()
+            let _ = a.query.apply_change(change)
+            if a.query.value != was { a.search() }
+        }
+        .ClearQuery => {
+            a.query = ui.TextField {}
+            a.search()
+        }
+        .LookTo { look } => {
+            a.look = look
+            a.shelf_rev += 1
+            a.changed()
+        }
+        .WeightTo { index } => {
+            a.weight = index
+            a.shelf_rev += 1
+            a.changed()
+        }
+        .Variant { look, index } => {
+            a.look = look
+            a.weight = index
+            a.shelf_rev += 1
+            a.changed()
+        }
+        .Theme => {
+            a.dark = !a.dark
+            a.shelf_rev += 1
+            a.changed()
+        }
+        .Guides => {
+            a.guides = !a.guides
+            a.changed()
+        }
+        .ToolTo { tool } => {
+            if !a.nibs.is_empty() { a.pen_ends(false) }
+            a.tool = tool
+            a.hover = .None
+            a.changed()
+        }
+        .TabTo { tab } => a.tab = tab
+        .Down { x, y, clicks, free } => a.press(glyphemia.pt(x, y), clicks, free)
+        .Move { x, y, free } => a.drag(glyphemia.pt(x, y), free)
+        .Up => a.release()
+        .Leave => if a.hover is .Some(_) {
+            a.hover = .None
+            a.changed()
+        }
+        .LayerPick { layer } => {
+            a.layer = .Some(layer)
+            a.handle = .None
+            a.whole = false
+            a.changed()
+        }
+        .LayerShift { up } => {
+            let .Some(l) = a.layer else { return }
+            let to = if up { l + 1 } else { l.saturating_sub(1) }
+            if to == l || to >= a.icon.layers.len() { return }
+            let moved = a.icon.layers[l].clone()
+            a.icon.layers[l] = a.icon.layers[to].clone()
+            a.icon.layers[to] = move moved
+            a.layer = .Some(to)
+            a.changed()
+            a.commit("")
+        }
+        .LayerCopy => {
+            let .Some(l) = a.layer else { return }
+            a.icon.layers.push(a.icon.layers[l].slide(glyphemia.pt(1.0, 1.0)))
+            a.layer = .Some(a.icon.layers.len() - 1)
+            a.changed()
+            a.commit("")
+        }
+        .Erase => a.erase()
+        .RoleTo { role } => a.edit_layer("") { mut l => l.role = role }
+        .Over => a.edit_layer("") { mut l => l.over = !l.over }
+        .Full => a.edit_layer("") { mut l => l.full = !l.full }
+        .Mirror => {
+            let mid = a.project.library.family.grid * 0.5
+            a.edit_layer("") { mut l => l.mirror = if l.mirror is .Some(_) { .None } else { .Some(mid) } }
+        }
+        .Nudge { x, y } => a.edit_layer("nudge") { mut l => l = l.slide(glyphemia.pt(x, y)) }
+        .Typed { slot, text } => a.typed(slot, text)
+        .Bump { slot, by } => a.set_number(slot, (if slot == .Millis { a.icon.motion_ms.to_f64() } else { a.measure(slot) }) + by, "bump-$slot")
+        .AlignTo { edge } => a.align(edge)
+        .Play => {
+            if !a.icon.moves() {
+                a.tab = .Motion
+                a.say("Pick a motion first.", false)
+                return
+            }
+            a.playing = !a.playing
+            if a.playing && a.t >= 1.0 { a.t = 0.0 }
+            a.changed()
+        }
+        .Scrub { t } => {
+            a.playing = false
+            a.scrubbing = true
+            a.t = std.f64.clamp(t, 0.0, 1.0)
+            a.changed()
+        }
+        .ScrubDone => a.scrubbing = false
+        .KeyDown { owner, track, key } => a.key_held = .Some((owner, track, key))
+        .Motion { name } => {
+            let owner = a.owner()
+            a.set_tracks(owner, glyphemia.preset(name, .None))
+            a.commit("")
+            a.t = 0.0
+            a.playing = true
+        }
+        .MotionOff => {
+            a.set_tracks(a.owner(), [])
+            a.playing = a.playing && a.icon.moves()
+            a.t = 0.0
+            a.commit("")
+        }
+        .Whole { on } => a.whole = on
+        .Once => {
+            a.icon.once = !a.icon.once
+            a.commit("")
+        }
+        .KeyTo { owner, track, key, t } => {
+            let list = a.tracks(owner)
+            if track >= list.len() || key >= list[track].keys.len() { return }
+            // Keys stay in order and the ends stay at the ends.
+            let last = list[track].keys.len() - 1
+            if key == 0 || key == last { return }
+            let lo = list[track].keys[key - 1].t + 0.01
+            let hi = list[track].keys[key + 1].t - 0.01
+            list[track].keys[key].t = (std.f64.clamp(t, lo, hi) * 100.0).round() / 100.0
+            a.set_tracks(owner, list)
+        }
+        .KeyDone => {
+            a.key_held = .None
+            a.scrubbing = false
+            a.commit("")
+        }
+        .NewIcon => {
+            let fresh = glyphemia.Icon { name: "untitled", group: a.icon.group.clone(), tags: [], layers: [glyphemia.Layer { shape: glyphemia.Shape.Circle { c: a.project.library.family.center(), r: 8.0 } }] }
+            a.take_in([fresh])
+            a.layer = .Some(0)
+        }
+        .CopyIcon => a.take_in([a.icon.clone()])
+        .EraseIcon => {
+            if a.project.library.icons.len() <= 1 {
+                a.say("A library keeps at least one icon.", true)
+                return
+            }
+            let .Some(spot) = a.project.locate(a.icon.name) else { return }
+            let gone: str = a.icon.name.clone()
+            let s = Step { source: spot.0, at: spot.1, before: .Some(a.project.library.icons[a.picked].clone()), after: .None, tag: "" }
+            a.apply(s, false)
+            a.undo.push(move s)
+            a.redo = []
+            a.say("Removed $gone. Undo brings it back.", false)
+        }
+        .Undo => {
+            if !a.nibs.is_empty() {
+                let _ = (try a.nibs.pop()).ok()
+                a.pen_shows()
+                return
+            }
+            if (try a.undo.pop()).ok() is .Some(s) {
+                a.apply(s, true)
+                a.redo.push(move s)
+                a.recheck()
+            }
+        }
+        .Redo => {
+            if (try a.redo.pop()).ok() is .Some(s) {
+                a.apply(s, false)
+                a.undo.push(move s)
+                a.recheck()
+            }
+        }
+        .Enter => if !a.nibs.is_empty() { a.pen_ends(false) }
+        .Escape => {
+            if a.exporting {
+                a.exporting = false
+            } else if !a.nibs.is_empty() {
+                a.nibs = []
+                a.pen_ends(false)
+            } else if a.tool != .Select {
+                a.tool = .Select
+            } else {
+                a.layer = .None
+                a.handle = .None
+                a.changed()
+            }
+        }
+        .ExportPanel { open } => a.exporting = open
+        .FormatFlip { format } => {
+            if a.formats.contains(format) { a.formats = [f for f in a.formats if f != format] } else { a.formats.push(format) }
+        }
+        .ScopeTo { all } => a.export_all = all
+        .LooksFlip => a.export_looks = !a.export_looks
+        .WeightsFlip => a.export_weights = !a.export_weights
+        .Ask { wish } => a.wishes.push(move wish)
+    }
+}

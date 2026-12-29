@@ -1,0 +1,256 @@
+/// What only the disk, the clipboard and the system dialogs can do for the app.
+namespace glyphemia.studio
+
+priv const RECIPE: str = "gly"
+
+priv fn grant(mut sh: ui.Window, mut a: App, mut k: Loop, wish: Wish) needs { ui.WindowHost, ui.desktop.Host, std.sys.Env, std.sys.Fs, std.tasks.Tasks } {
+    try {
+        match wish {
+            .Open => {
+                if !safe_to_leave(mut a, mut k) { return }
+                let got = ui.desktop.open_files(ui.desktop.OpenFileOptions { title: .Some("Open a library"), can_choose_directories: true, allowed_extensions: [RECIPE] })?
+                if got is .Some(paths) { if !paths.is_empty() { swap(mut a, mut k, paths[0], false)? } }
+            }
+            .OpenPath { path } => swap(mut a, mut k, path, false)?
+            .Browse => {
+                let .Some(path) = bundled() else {
+                    a.say("The Glyphemia set is not next to this app.", true)
+                    return
+                }
+                swap(mut a, mut k, path, true)?
+            }
+            .Fresh => {
+                let got = ui.desktop.save_file(ui.desktop.SaveFileOptions { title: .Some("Start a library"), default_name: .Some("icons.gly"), allowed_extensions: [RECIPE] })?
+                let .Some(path) = got else { return }
+                glyphemia.store.write_whole(path, "library ${name_of(path)}\n\nicon first\n  circle 12 12 8\n")?
+                swap(mut a, mut k, path, false)?
+            }
+            .Save => if a.borrowed { save_as(mut a, mut k)? } else { save(mut a, mut k)? }
+            .SaveAs => save_as(mut a, mut k)?
+            .Import => {
+                let got = ui.desktop.open_files(ui.desktop.OpenFileOptions { title: .Some("Import SVG icons"), allows_multiple: true, allowed_extensions: ["svg"] })?
+                if got is .Some(paths) { import(mut a, paths)? }
+            }
+            .Export => {
+                if a.formats.is_empty() {
+                    a.say("Choose at least one format.", true)
+                    return
+                }
+                let got = ui.desktop.open_files(ui.desktop.OpenFileOptions { title: .Some("Choose where the export goes"), prompt: .Some("Export here"), can_choose_files: false, can_choose_directories: true })?
+                if got is .Some(paths) { if !paths.is_empty() { export(mut a, paths[0])? } }
+            }
+            .CopySvg => {
+                let lib = a.project.library
+                let svg = lib.draw(a.icon, lib.family.style(a.look, a.width())).svg(a.icon, a.look, glyphemia.SvgOptions {})
+                told(mut a, sh.clipboard_write(svg), "Copied the SVG.")
+            }
+            .CopyRecipe => told(mut a, sh.clipboard_write(a.icon.text()), "Copied the recipe.")
+            .PasteRecipe => {
+                let text = sh.clipboard_read() ?? ""
+                paste(mut a, text)
+            }
+            .Reveal { path } => ui.desktop.reveal_file(path)?
+        }
+    } catch {
+        glyphemia.store.Refused { why } => a.say(why, true)
+        ui.desktop.Error.Failed { message } => a.say(message, true)
+        ui.desktop.Error.InvalidInput { message } => a.say(message, true)
+        _ => a.say("This system cannot do that.", true)
+    }
+}
+
+priv fn told(mut a: App, ok: bool, good: str) { if ok { a.say(good, false) } else { a.say("The clipboard would not take it.", true) } }
+
+/// The first ask to leave unsaved work is refused with a reason; asking again goes ahead.
+priv fn safe_to_leave(mut a: App, mut k: Loop) -> bool {
+    if !a.is_dirty() || k.told { return true }
+    k.told = true
+    a.say("Unsaved changes. Save first, or open again to drop them.", true)
+    false
+}
+
+priv fn swap(mut a: App, mut k: Loop, path: str, borrowed: bool) needs { std.sys.Fs } fails { glyphemia.store.Refused } {
+    let next = opened(path, a.dark)?
+    // Revisions only ever go up, so the loop sees the new library as a change.
+    next.rev = a.rev + 1
+    next.shelf_rev = a.shelf_rev + 1
+    next.toast_rev += a.toast_rev
+    next.borrowed = borrowed
+    next.guides = a.guides
+    a = move next
+    k.stamps = stamps(a.project)
+    k.told = false
+}
+
+/// The library shipped inside the app, or the one in a checkout the studio is run from.
+priv fn bundled() -> Option<str> needs { std.sys.Env, std.sys.Fs } {
+    let me = if std.sys.Env.arg0_bytes() is .Some(b) { std.text.from_utf8_lossy(b) } else { "" }
+    let cut = (try me.rfind("/MacOS/")).ok()
+    let tries: Vec<str> = []
+    if cut is .Some(i) { tries.push("${me[0..i]}/Resources/library") }
+    tries.push("library")
+    for t in tries { if (try std.sys.Fs.exists(t)).ok() ?? false { return .Some(t.clone()) } }
+    .None
+}
+
+priv fn last_part(path: str) -> str {
+    let at = (try path.rfind("/")).ok()
+    if at is .Some(i) { path[i + 1..].clone() } else { path.clone() }
+}
+
+/// A file's name as an icon or library name: lower case, hyphens, no extension.
+priv fn name_of(path: str) -> str {
+    let base: str = last_part(path)
+    if (try base.rfind(".")).ok() is .Some(i) { base = base[0..i].clone() }
+    let out: Vec<u8> = []
+    for c in std.bytes.of_str(base.lower()) {
+        let fine = (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9')
+        if fine { out.push(c) } else if !out.is_empty() && out[out.len() - 1] != '-' { out.push('-') }
+    }
+    while !out.is_empty() && out[out.len() - 1] == '-' { let _ = (try out.pop()).ok() }
+    if out.is_empty() { return "icon" }
+    std.text.from_utf8_lossy(out)
+}
+
+priv fn save(mut a: App, mut k: Loop) needs { std.sys.Fs } fails { glyphemia.store.Refused } {
+    let n: u64 = 0
+    for i in 0..a.dirty.len() {
+        if !a.dirty[i] { continue }
+        a.project.save(i)?
+        a.dirty[i] = false
+        n += 1
+    }
+    k.stamps = stamps(a.project)
+    k.told = false
+    a.say(if n == 0 { "Nothing to save." } else if n == 1 { "Saved." } else { "Saved $n files." }, false)
+}
+
+/// Writes the whole library somewhere new and carries on from there.
+priv fn save_as(mut a: App, mut k: Loop) needs { ui.desktop.Host, std.sys.Fs } fails { glyphemia.store.Refused, ui.desktop.Error } {
+    let one = a.project.sources.len() == 1
+    let name: str = a.project.library.family.name.clone()
+    let got = ui.desktop.save_file(ui.desktop.SaveFileOptions { title: .Some(if one { "Save the library" } else { "Save the library as a folder" }), default_name: .Some(if one { "$name.gly" } else { name.clone() }) })?
+    let .Some(path) = got else { return }
+    if one {
+        a.project.sources[0].path = path.clone()
+    } else {
+        try { std.sys.Fs.make_dir_all(path)? } catch { std.sys.IoError { kind, .. } => fail glyphemia.store.Refused { why: "cannot make `$path`: $kind" } }
+        for i in 0..a.project.sources.len() { a.project.sources[i].path = "$path/${last_part(a.project.sources[i].path)}" }
+    }
+    a.project.root = path.clone()
+    a.borrowed = false
+    for i in 0..a.dirty.len() { a.dirty[i] = true }
+    save(mut a, mut k)?
+}
+
+priv fn import(mut a: App, paths: Vec<str>) needs { std.sys.Fs } fails { glyphemia.store.Refused } {
+    let icons: Vec<glyphemia.Icon> = []
+    let trouble: str = ""
+    for p in paths {
+        let text = try { std.sys.Fs.read_text(p)? } catch { _ => fail glyphemia.store.Refused { why: "cannot read `$p` as text" } }
+        let got = a.project.library.import_svg(name_of(p), text)
+        if got.icon.layers.is_empty() {
+            trouble = if got.findings.is_empty() { "${last_part(p)} has nothing to draw." } else { "${last_part(p)}: ${got.findings[0].message}" }
+            continue
+        }
+        let icon = got.icon.clone()
+        icon.group = a.icon.group.clone()
+        icons.push(icon)
+    }
+    let n = icons.len()
+    if n > 0 { a.take_in(icons) }
+    a.recheck()
+    if !trouble.is_empty() { a.say(trouble, true) } else { a.say(if n == 1 { "Imported 1 icon." } else { "Imported $n icons." }, false) }
+}
+
+/// Takes recipe text in. A name that exists is replaced when it is the open icon, else added.
+priv fn paste(mut a: App, text: str) {
+    let read = glyphemia.parse(text)
+    for f in read.findings {
+        if f.level is .Error {
+            a.say("Line ${f.line}: ${f.message}", true)
+            return
+        }
+    }
+    if read.library.icons.is_empty() {
+        a.say("The clipboard holds no icon recipe.", true)
+        return
+    }
+    if read.library.icons.len() == 1 && read.library.icons[0].name == a.icon.name {
+        a.icon = read.library.icons[0].clone()
+        a.layer = .None
+        a.commit("")
+        a.say("Replaced ${a.icon.name}.", false)
+        return
+    }
+    let n = read.library.icons.len()
+    a.take_in(read.library.icons)
+    a.recheck()
+    a.say(if n == 1 { "Added ${a.icon.name}." } else { "Added $n icons." }, false)
+}
+
+priv fn export(mut a: App, folder: str) needs { ui.desktop.Host, std.sys.Fs, std.tasks.Tasks } fails { glyphemia.store.Refused, ui.desktop.Error } {
+    let fam = a.project.library.family
+    let plan = glyphemia.store.Plan { out: "$folder/${fam.name}-export" }
+    plan.looks = if a.export_looks { [.Outline, .Filled, .Duo] } else { [a.look] }
+    if a.export_weights { plan.weights = [w.name.clone() for w in fam.weights] } else if a.weight < fam.weights.len() { plan.weights = [fam.weights[a.weight].name.clone()] }
+    plan.formats = []
+    for f in a.formats {
+        plan.formats.push(match f { .Svg => "svg", .Motion => "motion", .Png => "png", .Apng => "apng", .Lottie => "lottie", .Sprite => "sprite" })
+    }
+    let only: Vec<u64> = if a.export_all { [i for i in 0..a.project.library.icons.len()] } else { [a.picked] }
+    let b = glyphemia.store.build(a.project.library, only, plan)?
+    a.exporting = false
+    if !b.failed.is_empty() {
+        a.say("${b.failed.len()} files could not be written: ${b.failed[0]}", true)
+        return
+    }
+    a.say("Wrote ${b.files} files for ${b.icons} ${if b.icons == 1 { "icon" } else { "icons" }} in ${glyphemia.short(b.ms / 1000.0, 2)} s.", false)
+    ui.desktop.reveal_file(plan.out)?
+}
+
+priv fn stamps(p: glyphemia.store.Project) -> Vec<str> needs { std.sys.Fs } {
+    let out: Vec<str> = []
+    out.push(stamp(p.root))
+    for s in p.sources { out.push(stamp(s.path)) }
+    out
+}
+
+priv fn stamp(path: str) -> str needs { std.sys.Fs } {
+    let s = (try std.sys.Fs.stat(path)).ok()
+    if s is .Some(x) { "${x.len} ${x.modified}" } else { "gone" }
+}
+
+/// Picks up files changed by someone else, such as an agent, unless there is unsaved work here.
+priv fn look_at_disk(mut a: App, mut k: Loop) needs { std.sys.Fs } {
+    let now = std.perf.now_ns()
+    if a.welcome || now - k.looked_ns < 500000000 { return }
+    k.looked_ns = now
+    if k.stamps.is_empty() {
+        k.stamps = stamps(a.project)
+        return
+    }
+    if !(a.grab is .Idle) || !a.nibs.is_empty() { return }
+    let seen = stamps(a.project)
+    if seen == k.stamps { return }
+    k.stamps = move seen
+    if a.is_dirty() {
+        a.say("The files changed on disk. Saving here will replace that.", true)
+        return
+    }
+    let next = (try opened(a.project.root, a.dark)).ok()
+    let .Some(fresh) = next else { return }
+    let name: str = a.icon.name.clone()
+    let added = [i.name.clone() for i in fresh.project.library.icons if a.project.library.find(i.name) is .None]
+    a.project = fresh.project.clone()
+    a.dirty = fresh.dirty.clone()
+    a.undo = []
+    a.redo = []
+    a.search()
+    a.shelf_rev += 1
+    // One new icon is most likely the one just asked for, so open it.
+    let next_up: str = if added.len() == 1 { added[0].clone() } else { name }
+    if a.project.library.find(next_up) is .Some(_) { a.open_named(next_up) } else { a.pick(0) }
+    a.recheck()
+    a.say(if added.len() == 1 { "${added[0]} arrived from disk." } else { "Updated from disk: ${a.project.library.icons.len()} icons." }, false)
+}

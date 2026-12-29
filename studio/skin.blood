@@ -1,0 +1,127 @@
+/// The studio's colours: bone, oxblood and one arterial red.
+namespace glyphemia.studio
+
+pub struct Skin {
+    pub dark: bool
+    pub ground: glyphemia.Ink
+    pub panel: glyphemia.Ink
+    pub raised: glyphemia.Ink
+    pub edge: glyphemia.Ink
+    pub ink: glyphemia.Ink
+    pub soft: glyphemia.Ink
+    pub faint: glyphemia.Ink
+    pub blood: glyphemia.Ink
+    pub warn: glyphemia.Ink
+    pub stage: glyphemia.Ink
+    pub rule: glyphemia.Ink
+}
+
+priv fn hex(v: u32) -> glyphemia.Ink { glyphemia.Ink { r: ((v >> 16) & 255).to_u8(), g: ((v >> 8) & 255).to_u8(), b: (v & 255).to_u8() } }
+
+pub fn skin(dark: bool) -> Skin {
+    if dark {
+        return Skin { dark, ground: hex(0x120C0D), panel: hex(0x1A1213), raised: hex(0x281C1D), edge: hex(0x332627), ink: hex(0xF6EEE6), soft: hex(0xB09E99), faint: hex(0x7A6865), blood: hex(0xFF4238), warn: hex(0xF2B25C), stage: hex(0x0D0809), rule: hex(0x2A1D1F) }
+    }
+    Skin { dark, ground: hex(0xEFE8DE), panel: hex(0xF8F3EB), raised: hex(0xE9DFD2), edge: hex(0xDCCFC0), ink: hex(0x2A0D10), soft: hex(0x6F5752), faint: hex(0x967F78), blood: hex(0xC9202A), warn: hex(0x9A5B00), stage: hex(0xFFFDF9), rule: hex(0xEDE2D5) }
+}
+
+pub fn shade(i: glyphemia.Ink, a: f32) -> ui.Color { ui.Color.srgb(i.r, i.g, i.b, a) }
+pub fn solid(i: glyphemia.Ink) -> Option<ui.Color> { .Some(shade(i, 1.0)) }
+
+/// The studio's own icons, drawn by the engine it edits with.
+pub const CHROME: str = "library chrome
+icon select
+  path M5.5 3.75L19 10.5L13 12.75L10.5 18.75z r=1.2
+icon pen
+  path M4.5 19.5L6 13.5L13.5 6L18 10.5L10.5 18z r=0.8
+  line 4.5 19.5 10 14
+  line 12 7.5 16.5 12
+icon line
+  line 5.5 18.5 18.5 5.5
+icon rect
+  rect 4 5.5 16 13 2.5
+icon circle
+  circle 12 12 8
+icon dot
+  circle 12 12 3 full
+icon undo
+  path M8 5L4 9L8 13
+  path M4.5 9H14A5 5 0 0 1 14 19H9
+icon redo
+  path M16 5L20 9L16 13
+  path M19.5 9H10A5 5 0 0 0 10 19H15
+icon play
+  poly 8 5 19 12 8 19 full r=1.5
+icon pause
+  line 8.5 6 8.5 18 w=2
+  line 15.5 6 15.5 18 w=2
+icon sun
+  circle 12 12 3.75
+  line 12 3 12 5 repeat=8 about=12,12
+icon moon
+  path M19.5 14A8 8 0 1 1 10 4.5A6.5 6.5 0 0 0 19.5 14z r=0.6
+icon plus
+  line 12 5 12 19
+  line 5 12 19 12
+icon trash
+  path M6 7L7 19.5H17L18 7
+  line 4 7 20 7
+  path M9 6.5V4H15V6.5
+icon copy
+  rect 9 9 11 11 2
+  path M15 5.5V4.5H4.5V15H5.5 r=1.5
+icon up
+  line 6 14.5 12 8.5 18 14.5
+icon down
+  line 6 9.5 12 15.5 18 9.5
+icon export
+  path M12 15V4M8 7.5L12 3.5L16 7.5
+  path M4.5 13V19.5H19.5V13 r=2
+icon import
+  path M12 3.5V14.5M8 11L12 15L16 11
+  path M4.5 13V19.5H19.5V13 r=2
+icon open
+  path M3.5 18.5V5.5H9.5L12 8H20.5V18.5z r=1.5
+icon save
+  path M4.5 4.5H16L19.5 8V19.5H4.5z r=1.5
+  path M8 19V13.5H16V19
+icon search
+  circle 10.5 10.5 6
+  line 15 15 20 20
+icon grid
+  rect 4 4 16 16 1.5
+  line 12 4 12 20
+  line 4 12 20 12
+icon close
+  line 6 6 18 18
+  line 18 6 6 18
+icon check
+  line 5 12.5 10 17.5 19 7
+icon warn
+  poly 12 4 21 19.5 3 19.5 r=2
+  line 12 10 12 14
+  dot 12 16.8
+icon left
+  line 4 4 4 20
+  rect 7.5 8.5 12 7 1.5
+icon center
+  line 12 3.5 12 20.5
+  rect 5.5 8.5 13 7 1.5 over
+icon right
+  line 20 4 20 20
+  rect 4.5 8.5 12 7 1.5
+icon top
+  line 4 4 20 4
+  rect 8.5 7.5 7 12 1.5
+icon middle
+  line 3.5 12 20.5 12
+  rect 8.5 5.5 7 13 1.5 over
+icon bottom
+  line 4 20 20 20
+  rect 8.5 4.5 7 12 1.5
+icon sheet
+  rect 4 4 6 6 1.5
+  rect 14 4 6 6 1.5
+  rect 4 14 6 6 1.5
+  rect 14 14 6 6 1.5
+"

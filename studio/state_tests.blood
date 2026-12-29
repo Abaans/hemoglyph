@@ -1,0 +1,119 @@
+namespace glyphemia.studio
+
+priv fn desk() -> App {
+    let text = "library demo\nicon box in=a tags=x\n  rect 4 4 16 16 2\n  circle 12 12 4\nicon ring in=b tags=y\n  circle 12 12 8\n"
+    let read = glyphemia.parse(text)
+    let p = glyphemia.store.Project { root: "demo.gly", sources: [glyphemia.store.Source { path: "demo.gly", library: read.library, leads: true }] }
+    p.refresh()
+    App.of(move p)
+}
+
+priv fn tap(mut a: App, x: f64, y: f64) {
+    a.on(.Down { x, y, clicks: 1, free: false })
+    a.on(.Up)
+}
+
+priv fn pull(mut a: App, x: f64, y: f64, x2: f64, y2: f64) {
+    a.on(.Down { x, y, clicks: 1, free: false })
+    a.on(.Move { x: x2, y: y2, free: false })
+    a.on(.Up)
+}
+
+test "a layer is picked, dragged, undone and redone" {
+    let a = desk()
+    tap(mut a, 12.0, 8.0)
+    assert a.layer == .Some(1)
+    pull(mut a, 12.0, 8.0, 14.0, 9.0)
+    assert a.icon.layers[1].text() == "circle 14 13 4"
+    assert a.is_dirty() && a.project.sources[0].library.icons[0].layers[1].text() == "circle 14 13 4"
+    a.on(.Undo)
+    assert a.icon.layers[1].text() == "circle 12 12 4"
+    a.on(.Redo)
+    assert a.icon.layers[1].text() == "circle 14 13 4"
+}
+
+test "a handle resizes its shape" {
+    let a = desk()
+    tap(mut a, 12.0, 8.0)
+    pull(mut a, 16.0, 12.0, 18.0, 12.0)
+    assert a.icon.layers[1].text() == "circle 12 12 6"
+}
+
+test "tools draw new layers and hand back to select" {
+    let a = desk()
+    a.on(.ToolTo { tool: .Rect })
+    pull(mut a, 6.0, 6.0, 10.0, 11.0)
+    assert a.icon.layers.len() == 3 && a.icon.layers[2].text() == "rect 6 6 4 5 2" && a.tool == .Select
+    a.on(.ToolTo { tool: .Dot })
+    tap(mut a, 9.0, 9.0)
+    assert a.icon.layers[3].text() == "dot 9 9"
+}
+
+test "the pen draws straight and curved runs, and closes on its first point" {
+    let a = desk()
+    a.on(.ToolTo { tool: .Pen })
+    tap(mut a, 4.0, 4.0)
+    tap(mut a, 10.0, 4.0)
+    pull(mut a, 10.0, 10.0, 8.0, 12.0)
+    tap(mut a, 4.0, 4.0)
+    assert a.icon.layers.len() == 3
+    assert a.icon.layers[2].shape.path(0.0).contours[0].closed
+    assert a.tool == .Select && a.undo.len() == 1
+    a.on(.ToolTo { tool: .Pen })
+    tap(mut a, 4.0, 20.0)
+    a.on(.Escape)
+    assert a.icon.layers.len() == 3 && a.nibs.is_empty()
+}
+
+test "icons are added, renamed, removed and brought back" {
+    let a = desk()
+    a.on(.NewIcon)
+    assert a.icon.name == "untitled" && a.project.library.icons.len() == 3
+    a.on(.Typed { slot: .Name, text: "sun-spot" })
+    assert a.project.library.find("sun-spot") is .Some(_)
+    a.on(.Typed { slot: .Name, text: "ring" })
+    assert a.project.library.icons[a.picked].name == "sun-spot"
+    a.on(.EraseIcon)
+    assert a.project.library.find("sun-spot") is .None && a.project.library.icons.len() == 2
+    a.on(.Undo)
+    assert a.icon.name == "sun-spot"
+    a.on(.Undo)
+    assert a.icon.name == "untitled"
+    a.on(.Undo)
+    assert a.project.library.icons.len() == 2
+}
+
+test "numbers typed in the inspector join into one step" {
+    let a = desk()
+    a.on(.LayerPick { layer: 1 })
+    a.on(.Typed { slot: .Turn, text: "4" })
+    a.on(.Typed { slot: .Turn, text: "45" })
+    assert a.icon.layers[1].turn == 45.0 && a.undo.len() == 1
+    a.on(.Typed { slot: .X, text: "" })
+    assert a.read(.X).is_empty() && a.undo.len() == 1
+    a.on(.AlignTo { edge: .Left })
+    assert (a.measure(.X) - 2.0).abs() < 0.01
+}
+
+test "motion is applied, retimed and taken off" {
+    let a = desk()
+    a.on(.LayerPick { layer: 1 })
+    a.on(.Motion { name: "spin" })
+    assert a.icon.moves() && a.playing
+    a.on(.Motion { name: "pulse" })
+    let t = a.tracks(.Some(1))
+    assert t[0].keys.len() >= 3
+    a.on(.KeyTo { owner: .Some(1), track: 0, key: 1, t: 0.7 })
+    a.on(.KeyDone)
+    assert a.tracks(.Some(1))[0].keys[1].t == 0.7
+    a.on(.MotionOff)
+    assert !a.icon.moves()
+}
+
+test "searching narrows the shelf" {
+    let a = desk()
+    assert a.rows.len() == 4
+    a.query.set("ring")
+    a.search()
+    assert a.hits.len() == 1 && a.rows.len() == 2
+}

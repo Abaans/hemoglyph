@@ -1,0 +1,322 @@
+/// The window: runs the event loop, keeps pictures fresh, and does what the app asks of the disk.
+namespace glyphemia.studio
+
+const WIDE: f32 = 1280.0
+const HIGH: f32 = 820.0
+/// Library pictures kept on the GPU at once. The host holds 1024 images in all.
+const KEEP: u64 = 520
+
+/// What the loop remembers between turns.
+priv struct Loop {
+    scale: f64 = 2.0
+    rev: u64 = 0
+    shelf_rev: u64 = 0
+    side: u64 = 0
+    dark: Option<bool> = .None
+    /// Library icons whose picture is loaded, oldest first.
+    held: Vec<u64> = []
+    count: u64 = 0
+    stamps: Vec<str> = []
+    looked_ns: u64 = 0
+    ticked_ns: u64 = 0
+    toast_rev: u64 = 0
+    toast_until: u64 = 0
+    title: str = ""
+    told: bool = false
+}
+
+pub fn main() -> u8 {
+    provide { ui.WindowHost, ui.desktop.DesktopSys, std.sys.SystemEnv, std.sys.SystemFs, std.tasks.PoolTasks } {
+        provide { ui.desktop.Host.Live } { start() }
+    }
+}
+
+/// Everything a run was asked for. The options after the path make one picture and quit.
+priv struct Ask { path: Option<str> = .None, shot: Option<str> = .None, icon: Option<str> = .None, tab: str = "", light: bool = false, panel: bool = false, layer: Option<u64> = .None, at: f64 = 0.0, find: str = "", w: f32 = WIDE, h: f32 = HIGH }
+
+priv fn asked() -> Ask needs { std.sys.Env } {
+    let a = Ask {}
+    let i: u64 = 0
+    while std.sys.Env.arg(i) is .Some(word) {
+        let next: str = std.sys.Env.arg(i + 1) ?? ""
+        i += 1
+        if word == "--light" { a.light = true } else if word == "--panel" { a.panel = true } else if word.starts_with("--") {
+            i += 1
+            match word {
+                "--shot" => a.shot = .Some(next.clone())
+                "--icon" => a.icon = .Some(next.clone())
+                "--tab" => a.tab = next.clone()
+                "--find" => a.find = next.clone()
+                "--layer" => a.layer = (try std.num.parse_u64(next)).ok()
+                "--at" => a.at = (try std.num.parse_f64(next)).ok() ?? 0.0
+                "--wide" => a.w = ((try std.num.parse_f64(next)).ok() ?? 1280.0).to_f32()
+                "--high" => a.h = ((try std.num.parse_f64(next)).ok() ?? 820.0).to_f32()
+                _ => {}
+            }
+        } else { a.path = .Some(word.clone()) }
+    }
+    a
+}
+
+priv fn start() -> u8 needs { ui.WindowHost, ui.desktop.Host, std.sys.Env, std.sys.Fs, std.tasks.Tasks } {
+    let ask = asked()
+    let app = App.of(glyphemia.store.Project { root: "" })
+    app.welcome = true
+    app.dark = !ask.light
+    if ask.path is .Some(p) {
+        try { app = opened(p, app.dark)? } catch { glyphemia.store.Refused { why } => app.say(why, true) }
+    }
+    let sh = ui.Window.open(ask.w, ask.h, "Glyphemia", theme(app.dark), ui.SurfaceMode.Standard { min_w_pt: 1060.0, min_h_pt: 660.0, start_hidden: ask.shot is .Some(_) })
+    if !sh.is_open() { return 2 }
+    let k = Loop {}
+    if sh.window_display() is .Some(m) { k.scale = std.f64.max(m.scale.to_f64(), 1.0) }
+    let d = Desk { app, shelf: Shelf { stage: ui.ImageId.none(), chrome: Map.new(), mark: ui.ImageId.none() } }
+    let w = ui.Scene.open<Msg>(1024, ask.w, ask.h)
+    let text = ui.OutlineText { advance: 8.5 }
+    if ask.shot is .Some(out) {
+        pose(mut d.app, ask)
+        let ok = shoot(mut sh, mut w, mut d, mut k, text, out)
+        sh.close()
+        return if ok { 0 } else { 1 }
+    }
+    let ev: buf<ui.engine.HostEvent> = std.buf.filled<ui.engine.HostEvent>(16, ui.engine.HostEvent { kind: 0u32, mods: 0u32, a: 0, b: 0, t_ns: 0u64 })
+    let open = true
+    while open {
+        keep_fresh(mut sh, mut w, mut d, mut k)
+        let kind = w.step_host_with(d, mut sh, draw)
+        if !(kind is ui.engine.FrameKind.Idle) { let _ = sh.present(mut w, kind, w.wants_frame()) }
+        let wait: u64 = if d.app.playing || w.wants_frame() || !d.app.wishes.is_empty() { 4 } else { 60 }
+        open = {
+            let into: [ui.engine.HostEvent] = std.buf.slice_mut<ui.engine.HostEvent>(mut ev, 0u64, 16u64)
+            sh.poll_inputs_with(wait, mut into, mut w, mut d, text, draw, hear)
+        }
+        while !d.app.wishes.is_empty() {
+            let next = (try d.app.wishes.remove(0)).ok()
+            if next is .Some(wish) { grant(mut sh, mut d.app, mut k, wish) }
+        }
+        look_at_disk(mut d.app, mut k)
+    }
+    sh.close()
+    0
+}
+
+priv fn theme(dark: bool) -> ui.tokens.Theme { if dark { .Dark } else { .Light } }
+
+priv fn hear(mut d: Desk, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg> {
+    d.app.on(move msg)
+    cmds
+}
+
+priv fn opened(path: str, dark: bool) -> App needs { std.sys.Fs } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(path)?
+    if p.library.icons.is_empty() { fail glyphemia.store.Refused { why: "`$path` holds no icons" } }
+    let broken: Option<str> = .None
+    for f in p.findings { if broken is .None && f.level is .Error { broken = .Some("Line ${f.line}: ${f.message}") } }
+    let a = App.of(move p)
+    a.dark = dark
+    a.recheck()
+    if broken is .Some(why) { a.say(why, true) }
+    a
+}
+
+priv fn pose(mut a: App, ask: Ask) {
+    if ask.icon is .Some(name) { a.open_named(name) }
+    if !ask.find.is_empty() {
+        a.query = ui.TextField { value: ask.find.clone() }
+        a.search()
+    }
+    a.layer = ask.layer
+    a.recheck()
+    a.t = ask.at
+    a.exporting = ask.panel
+    match ask.tab {
+        "motion" => a.tab = .Motion
+        "recipe" => a.tab = .Recipe
+        "check" => a.tab = .Check
+        _ => {}
+    }
+}
+
+/// Brings every picture and the title up to date with the app.
+priv fn keep_fresh(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: Loop) needs { ui.WindowHost } {
+    let now = std.perf.now_ns()
+    let gap = (now - k.ticked_ns).to_f64() / 1000000.0
+    k.ticked_ns = now
+    if d.app.playing {
+        // A long pause, such as a dialog, must not skip the motion ahead.
+        d.app.t += std.f64.min(gap, 50.0) / std.f64.max(d.app.icon.motion_ms.to_f64(), 1.0)
+        if d.app.t >= 1.0 {
+            if d.app.icon.once {
+                d.app.t = 1.0
+                d.app.playing = false
+            } else { d.app.t = d.app.t - d.app.t.floor() }
+        }
+        d.app.changed()
+    }
+    if k.dark != .Some(d.app.dark) {
+        if k.dark is .Some(_) { let _ = sh.set_theme(theme(d.app.dark)) }
+        k.dark = .Some(d.app.dark)
+        dress(mut sh, mut d, k.scale)
+        w.invalidate()
+    }
+    if d.app.toast_rev != k.toast_rev {
+        k.toast_rev = d.app.toast_rev
+        k.toast_until = now + 3600000000
+        w.invalidate()
+    } else if !d.app.toast.is_empty() && now > k.toast_until {
+        d.app.toast = ""
+        w.invalidate()
+    }
+    if d.app.welcome { return }
+    let vp = w.vp()
+    let side = (stage_side(vp.w, vp.h).to_f64() * k.scale).to_u64()
+    if d.app.rev != k.rev || side != k.side {
+        let still = !d.app.playing
+        k.rev = d.app.rev
+        k.side = side
+        let c = d.app.stage(side, k.scale)
+        d.shelf.stage = sh.replace_image(d.shelf.stage, c.px.view_of(), c.w, c.h)
+        small(mut sh, mut d, k.scale, still)
+        w.invalidate()
+    }
+    fill_shelf(mut sh, mut w, mut d, mut k)
+    let title = "${d.app.project.library.family.name}${if d.app.is_dirty() { " (edited)" } else { "" }}"
+    if title != k.title {
+        let _ = sh.set_title(title)
+        k.title = title
+    }
+}
+
+/// The studio's own icons and mark, in the colours of the theme.
+priv fn dress(mut sh: ui.Window, mut d: Desk, scale: f64) needs { ui.WindowHost } {
+    let s = skin(d.app.dark)
+    let lib = glyphemia.parse(CHROME).library
+    let side = (20.0 * scale).to_u64()
+    for icon in lib.icons {
+        let set = d.shelf.chrome.lookup(icon.name) ?? [ui.ImageId.none(), ui.ImageId.none(), ui.ImageId.none()]
+        let inks = [s.soft.clone(), s.ink.clone(), s.blood.clone()]
+        for i in 0..3 {
+            let c = plain(lib, icon, .Outline, 1.6, side, .None, inks[i])
+            set[i] = sh.replace_image(set[i], c.px.view_of(), c.w, c.h)
+        }
+        d.shelf.chrome.insert(icon.name.clone(), set)
+    }
+    let c = mark((104.0 * scale).to_u64(), skin(d.app.dark))
+    d.shelf.mark = sh.replace_image(d.shelf.mark, c.px.view_of(), c.w, c.h)
+}
+
+/// The app mark on nothing: a drop that is also a pen nib.
+pub fn mark(side: u64, s: Skin) -> glyphemia.Canvas {
+    let lib = glyphemia.parse(MARK).library
+    let style = lib.family.style(.Filled, 1.5)
+    lib.draw(lib.icons[0], style).cover(side, .None).canvas(s.blood)
+}
+
+/// The true-size row and, when nothing is playing, every look at every weight.
+priv fn small(mut sh: ui.Window, mut d: Desk, scale: f64, all: bool) needs { ui.WindowHost } {
+    let s = skin(d.app.dark)
+    let lib = d.app.project.library
+    let t: Option<f64> = if d.app.playing || d.app.t > 0.0 { .Some(d.app.t) } else { .None }
+    for i in 0..SIZES.len {
+        let c = plain(lib, d.app.icon, d.app.look, d.app.width(), (SIZES[i].to_f64() * scale).to_u64(), t, s.ink)
+        if i >= d.shelf.sizes.len() { d.shelf.sizes.push(ui.ImageId.none()) }
+        d.shelf.sizes[i] = sh.replace_image(d.shelf.sizes[i], c.px.view_of(), c.w, c.h)
+    }
+    if !all { return }
+    let at: u64 = 0
+    for look in [glyphemia.Look.Outline, glyphemia.Look.Filled, glyphemia.Look.Duo] {
+        for weight in lib.family.weights {
+            let c = plain(lib, d.app.icon, look, weight.width, (32.0 * scale).to_u64(), .None, s.ink)
+            if at >= d.shelf.variants.len() { d.shelf.variants.push(ui.ImageId.none()) }
+            d.shelf.variants[at] = sh.replace_image(d.shelf.variants[at], c.px.view_of(), c.w, c.h)
+            at += 1
+        }
+    }
+}
+
+/// Works out which library rows are on screen and draws the pictures they are missing.
+priv fn fill_shelf(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: Loop) needs { ui.WindowHost } {
+    let n = d.app.project.library.icons.len()
+    if k.shelf_rev != d.app.shelf_rev || k.count != n {
+        k.shelf_rev = d.app.shelf_rev
+        k.count = n
+        for i in k.held { if i < d.shelf.thumbs.len() { sh.release_image(d.shelf.thumbs[i]) } }
+        k.held = []
+        d.shelf.thumbs = Vec.filled<ui.ImageId>(n, ui.ImageId.none())
+        w.invalidate()
+    }
+    for i in d.app.stale {
+        if i < n && !d.shelf.thumbs[i].is_none() {
+            let c = thumb(d.app, i, k.scale)
+            d.shelf.thumbs[i] = sh.replace_image(d.shelf.thumbs[i], c.px.view_of(), c.w, c.h)
+            w.invalidate()
+        }
+    }
+    d.app.stale = []
+
+    let vp = w.vp()
+    let from = w.scroll_of(ui.key("root").child("page").child("body").child("library").child("grid"))
+    let top: f32 = 0.0
+    let first = d.app.rows.len()
+    let last: u64 = 0
+    for i in 0..d.app.rows.len() {
+        let h = row_height(d.app.rows[i])
+        // One screen of slack each way, so a flick never shows an empty row.
+        if top + h > from - vp.h && first > i { first = i }
+        if top < from + vp.h * 2.0 { last = i + 1 }
+        top += h
+    }
+    if first != d.first || last != d.last {
+        d.first = first
+        d.last = last
+        w.invalidate()
+    }
+    for r in first..last {
+        let .Icons { from: a, to: b } = d.app.rows[r] else { continue }
+        for j in a..b {
+            let i = d.app.hits[j]
+            if !d.shelf.thumbs[i].is_none() { continue }
+            let c = thumb(d.app, i, k.scale)
+            d.shelf.thumbs[i] = sh.upload_image(c.px.view_of(), c.w, c.h)
+            k.held.push(i)
+            w.invalidate()
+        }
+    }
+    while k.held.len() > KEEP {
+        let old = (try k.held.remove(0)).ok() ?? 0
+        sh.release_image(d.shelf.thumbs[old])
+        d.shelf.thumbs[old] = ui.ImageId.none()
+    }
+}
+
+priv fn thumb(a: App, i: u64, scale: f64) -> glyphemia.Canvas {
+    let lib = a.project.library
+    plain(lib, lib.icons[i], a.look, a.width(), (28.0 * scale).to_u64(), .None, skin(a.dark).ink)
+}
+
+/// Draws one frame off screen and writes it as a PNG. Used for pictures of the app and for tests.
+priv fn shoot(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: Loop, text: ui.OutlineText, out: str) -> bool needs { ui.WindowHost, std.sys.Fs } {
+    for i in 0u64..4 {
+        w.input_with(mut d, .Tick { now_ns: 500000000 * (i + 1) }, draw, hear)
+        keep_fresh(mut sh, mut w, mut d, mut k)
+        let kind = w.step_host_with(d, mut sh, draw)
+        if !(kind is ui.engine.FrameKind.Idle) { let _ = sh.present_offscreen(mut w, kind, false) }
+    }
+    let size = sh.pixel_size()
+    if size.is_empty() { return false }
+    let total = size.byte_len()
+    let bgra: buf<u8> = std.buf.filled<u8>(total, 0u8)
+    let got = {
+        let dst: [u8] = std.buf.slice_u8_mut(mut bgra, 0u64, total)
+        sh.read_pixels(mut dst)
+    }
+    if got != total { return false }
+    let c = glyphemia.Canvas { w: size.w.to_u64(), h: size.h.to_u64(), px: Vec.with_capacity<u8>(total) }
+    for i in 0..total / 4 {
+        c.px.push(bgra.get(i * 4 + 2))
+        c.px.push(bgra.get(i * 4 + 1))
+        c.px.push(bgra.get(i * 4))
+        c.px.push(255)
+    }
+    (try std.sys.Fs.write(out, c.png())).is_ok()
+}

@@ -1,0 +1,670 @@
+/// The window's layout. Reads the app, never changes it.
+namespace glyphemia.studio
+
+/// Where the pictures live on the GPU.
+pub struct Shelf {
+    pub stage: ui.ImageId
+    /// Quiet, plain and red versions of each of the studio's icons.
+    pub chrome: Map<str, [ui.ImageId; 3]>
+    pub thumbs: Vec<ui.ImageId> = []
+    /// Three looks by up to four weights.
+    pub variants: Vec<ui.ImageId> = []
+    pub sizes: Vec<ui.ImageId> = []
+    pub mark: ui.ImageId
+}
+
+/// What the view is drawn from: the app, its pictures, and where the library is scrolled to.
+pub struct Desk {
+    pub app: App
+    pub shelf: Shelf
+    pub first: u64 = 0
+    pub last: u64 = 24
+    pub grid_h: f32 = 600.0
+}
+
+pub const TOP: f32 = 54.0
+pub const LEFT: f32 = 276.0
+pub const RIGHT: f32 = 304.0
+pub const FOOT: f32 = 188.0
+pub const SIZES: [u64; 5] = [16, 20, 24, 32, 48]
+
+
+
+pub fn stage_side(w: f32, h: f32) -> f32 {
+    std.f32.max(std.f32.min(w - LEFT - RIGHT - 72.0, h - TOP - FOOT - 104.0), 240.0).floor()
+}
+
+priv fn face(size: f32, f: u8) -> ui.Font { ui.Font { size_pt: size, face: f } }
+priv fn px(v: f32) -> ui.Sizing { ui.Sizing.Fixed { pt: v } }
+
+priv fn say(mut v: ui.View<Msg>, key: str, s: str, size: f32, f: u8, ink: glyphemia.Ink) {
+    v.text(key, s, v.style(ui.Style { font: face(size, f), color: solid(ink) }))
+}
+
+priv fn hush(mut v: ui.View<Msg>, key: str, s: str, k: Skin) { say(mut v, key, s, 11.0, ui.FACE_MEDIUM, k.faint) }
+
+priv fn picture(d: Desk, name: str, tone: u64) -> ui.ImageId {
+    if d.shelf.chrome.lookup(name) is .Some(set) { set[tone] } else { ui.ImageId.none() }
+}
+
+/// A square icon button. Red when it is the current choice.
+priv fn knob(mut v: ui.View<Msg>, d: Desk, name: str, label: str, on: bool, able: bool, move msg: Msg) {
+    let k = skin(d.app.dark)
+    let st = v.style(ui.Style { radius: 8.0, bg: if on { solid(k.raised) } else { .None }, hover_bg: if able { solid(k.raised) } else { .None }, pressed_bg: solid(k.edge), opacity: if able { 1.0 } else { 0.35 } })
+    v.row(label, ui.Box { style: st, w: px(32.0), h: px(32.0), align: .Center, justify: .Center }) { mut v =>
+        v.describe_click_label(label)
+        v.image("i", ui.Size { w: 20.0, h: 20.0 }, picture(d, name, if on { 2 } else { 0 }))
+    }
+    if able { v.on_click(msg) }
+}
+
+/// A text button. `loud` is the one red button a panel may have.
+priv fn push(mut v: ui.View<Msg>, d: Desk, key: str, label: str, loud: bool, w: ui.Sizing, move msg: Msg) {
+    let k = skin(d.app.dark)
+    let st = if loud {
+        ui.Style { radius: 8.0, pad: ui.Insets.xy(14.0, 8.0), bg: solid(k.blood), hover_bg: .Some(shade(k.blood, 0.86)), color: .Some(ui.Color.srgb(255u8, 255u8, 255u8, 1.0)), font: ui.Font { size_pt: 12.5, face: ui.FACE_SEMIBOLD, align: .Center } }
+    } else {
+        ui.Style { radius: 8.0, pad: ui.Insets.xy(12.0, 8.0), bg: solid(k.raised), hover_bg: solid(k.edge), color: solid(k.ink), font: ui.Font { size_pt: 12.5, face: ui.FACE_MEDIUM, align: .Center } }
+    }
+    let s = v.style(st)
+    v.button_box(key, label, w, px(32.0), s, msg)
+}
+
+/// One of a row of choices.
+priv fn chip(mut v: ui.View<Msg>, d: Desk, key: str, label: str, on: bool, w: ui.Sizing, move msg: Msg) {
+    let k = skin(d.app.dark)
+    let s = v.style(ui.Style { radius: 6.0, pad: ui.Insets.xy(10.0, 0.0), bg: if on { solid(k.raised) } else { .Some(ui.Color.clear()) }, hover_bg: solid(k.raised), color: solid(if on { k.ink } else { k.soft }), font: ui.Font { size_pt: 12.0, face: if on { ui.FACE_SEMIBOLD } else { ui.FACE_MEDIUM }, align: .Center } })
+    v.button_box(key, label, w, px(26.0), s, msg)
+}
+
+/// A choice inside a panel, on a surface of its own so it reads as something to press.
+priv fn pick(mut v: ui.View<Msg>, d: Desk, key: str, label: str, on: bool, move msg: Msg) {
+    let k = skin(d.app.dark)
+    let s = v.style(ui.Style { radius: 7.0, pad: ui.Insets.xy(8.0, 6.0), bg: solid(if on { k.raised } else { k.ground }), hover_bg: solid(k.raised), border_w: if on { 1.5 } else { 0.0 }, border: solid(k.blood), color: solid(if on { k.ink } else { k.soft }), font: ui.Font { size_pt: 12.0, face: if on { ui.FACE_SEMIBOLD } else { ui.FACE_MEDIUM }, align: .Center } })
+    v.button_box(key, label, .Fill, px(29.0), s, msg)
+}
+
+/// A thin line across a panel.
+priv fn seam(mut v: ui.View<Msg>, key: str, k: Skin) { v.rect(key, ui.Box { h: px(1.0), style: v.style(ui.Style { bg: solid(k.edge) }) }) }
+
+pub fn draw(d: Desk, mut v: ui.View<Msg>) {
+    let k = skin(d.app.dark)
+    let size = v.vp()
+    keys(d, mut v)
+    v.stack("root", ui.Box { w: .Fill, h: .Fill, style: v.style(ui.Style { bg: solid(k.ground) }) }) { mut v =>
+        if d.app.welcome {
+            welcome(d, mut v)
+        } else {
+            v.col("page", ui.Box { w: .Fill, h: .Fill }) { mut v =>
+                top(d, mut v)
+                seam(mut v, "s0", k)
+                v.row("body", ui.Box { w: .Fill, h: .Fill }) { mut v =>
+                    library(d, mut v, size.h)
+                    v.rect("s1", ui.Box { w: px(1.0), h: .Fill, style: v.style(ui.Style { bg: solid(k.edge) }) })
+                    v.col("mid", ui.Box { w: .Fill, h: .Fill }) { mut v =>
+                        middle(d, mut v, stage_side(size.w, size.h))
+                        seam(mut v, "s2", k)
+                        foot(d, mut v, size.w - LEFT - RIGHT - 2.0)
+                    }
+                    v.rect("s3", ui.Box { w: px(1.0), h: .Fill, style: v.style(ui.Style { bg: solid(k.edge) }) })
+                    inspector(d, mut v)
+                }
+            }
+            if d.app.exporting { export_panel(d, mut v) }
+        }
+        if !d.app.toast.is_empty() {
+            v.col("toast-at", ui.Box { w: .Fill, h: .Fill, align: .Center, justify: .End, pad: ui.Insets { bottom: FOOT + 20.0 } }) { mut v =>
+                let st = v.style(ui.Style { radius: 10.0, pad: ui.Insets.xy(14.0, 9.0), bg: solid(k.raised), border_w: 1.0, border: solid(if d.app.toast_bad { k.blood } else { k.edge }), shadow_blur: 24.0, shadow_dy: 8.0, shadow_alpha: 0.35, animate: true, fade_exit: true })
+                v.row("toast", ui.Box { style: st, w: .Hug, h: .Hug, gap: 8.0, align: .Center }) { mut v =>
+                    v.describe_live_polite()
+                    v.image("i", ui.Size { w: 16.0, h: 16.0 }, picture(d, if d.app.toast_bad { "warn" } else { "check" }, if d.app.toast_bad { 2 } else { 1 }))
+                    say(mut v, "t", d.app.toast, 12.5, ui.FACE_MEDIUM, k.ink)
+                }
+            }
+        }
+    }
+}
+
+priv fn letter(c: u8) -> ui.KeyIn { ui.KeyIn.Char { ch: c.to_u32() } }
+
+priv fn keys(d: Desk, mut v: ui.View<Msg>) {
+    let cmd = ui.Mods { cmd: true }
+    v.key(letter('z'), cmd, .Undo)
+    v.key(letter('z'), ui.Mods { cmd: true, shift: true }, .Redo)
+    v.key(letter('s'), cmd, .Ask { wish: .Save })
+    v.key(letter('s'), ui.Mods { cmd: true, shift: true }, .Ask { wish: .SaveAs })
+    v.key(letter('o'), cmd, .Ask { wish: .Open })
+    v.key(letter('n'), cmd, .NewIcon)
+    v.key(letter('i'), cmd, .Ask { wish: .Import })
+    v.key(letter('e'), cmd, .ExportPanel { open: !d.app.exporting })
+    v.key(letter('c'), ui.Mods { cmd: true, shift: true }, .Ask { wish: .CopySvg })
+    v.key(letter('d'), cmd, if d.app.layer is .Some(_) { .LayerCopy } else { .CopyIcon })
+    v.key(.Escape, ui.Mods {}, .Escape)
+    v.key(.Enter, ui.Mods {}, .Enter)
+    if d.app.welcome { return }
+    let plain = ui.Mods {}
+    v.key(letter('v'), plain, .ToolTo { tool: .Select })
+    v.key(letter('p'), plain, .ToolTo { tool: .Pen })
+    v.key(letter('l'), plain, .ToolTo { tool: .Line })
+    v.key(letter('r'), plain, .ToolTo { tool: .Rect })
+    v.key(letter('o'), plain, .ToolTo { tool: .Circle })
+    v.key(letter('d'), plain, .ToolTo { tool: .Dot })
+    v.key(letter('g'), plain, .Guides)
+    v.key(.Space, plain, .Play)
+    v.key(.Backspace, plain, .Erase)
+    v.key(.Delete, plain, .Erase)
+    v.key(.Left, plain, .Nudge { x: -0.25, y: 0.0 })
+    v.key(.Right, plain, .Nudge { x: 0.25, y: 0.0 })
+    v.key(.Up, plain, .Nudge { x: 0.0, y: -0.25 })
+    v.key(.Down, plain, .Nudge { x: 0.0, y: 0.25 })
+    let far = ui.Mods { shift: true }
+    v.key(.Left, far, .Nudge { x: -1.0, y: 0.0 })
+    v.key(.Right, far, .Nudge { x: 1.0, y: 0.0 })
+    v.key(.Up, far, .Nudge { x: 0.0, y: -1.0 })
+    v.key(.Down, far, .Nudge { x: 0.0, y: 1.0 })
+}
+
+priv fn welcome(d: Desk, mut v: ui.View<Msg>) {
+    let k = skin(d.app.dark)
+    v.col("hello", ui.Box { w: .Fill, h: .Fill, align: .Center, justify: .Center, gap: 14.0 }) { mut v =>
+        v.image("mark", ui.Size { w: 104.0, h: 104.0 }, d.shelf.mark)
+        say(mut v, "name", "Glyphemia", 34.0, ui.FACE_SEMIBOLD, k.ink)
+        say(mut v, "line", "Icons drawn from one set of rules, by hand or by an agent.", 14.0, ui.FACE_REGULAR, k.soft)
+        v.row("go", ui.Box { w: .Hug, h: .Hug, gap: 10.0, pad: ui.Insets { top: 14.0 } }) { mut v =>
+            push(mut v, d, "browse", "Browse the Glyphemia set", true, .Hug, .Ask { wish: .Browse })
+            push(mut v, d, "open", "Open a library", false, .Hug, .Ask { wish: .Open })
+            push(mut v, d, "new", "Start a new one", false, .Hug, .Ask { wish: .Fresh })
+        }
+    }
+}
+
+priv fn top(d: Desk, mut v: ui.View<Msg>) {
+    let k = skin(d.app.dark)
+    let a = d.app
+    v.row("top", ui.Box { w: .Fill, h: px(TOP), gap: 4.0, align: .Center, pad: ui.Insets.xy(14.0, 0.0), style: v.style(ui.Style { bg: solid(k.panel) }) }) { mut v =>
+        v.image("mark", ui.Size { w: 26.0, h: 26.0 }, d.shelf.mark)
+        v.row("title", ui.Box { w: px(LEFT - 54.0), h: .Hug, gap: 7.0, align: .Center, pad: ui.Insets { left: 6.0 } }) { mut v =>
+            say(mut v, "lib", a.project.library.family.name, 13.5, ui.FACE_SEMIBOLD, k.ink)
+            if a.is_dirty() { v.rect("unsaved", ui.Box { w: px(6.0), h: px(6.0), style: v.style(ui.Style { radius: 3.0, bg: solid(k.blood) }) }) }
+        }
+        knob(mut v, d, "select", "Select (V)", a.tool == .Select, true, .ToolTo { tool: .Select })
+        knob(mut v, d, "pen", "Pen (P)", a.tool == .Pen, true, .ToolTo { tool: .Pen })
+        knob(mut v, d, "line", "Line (L)", a.tool == .Line, true, .ToolTo { tool: .Line })
+        knob(mut v, d, "rect", "Rectangle (R)", a.tool == .Rect, true, .ToolTo { tool: .Rect })
+        knob(mut v, d, "circle", "Circle (O)", a.tool == .Circle, true, .ToolTo { tool: .Circle })
+        knob(mut v, d, "dot", "Dot (D)", a.tool == .Dot, true, .ToolTo { tool: .Dot })
+        v.rect("bar", ui.Box { w: px(1.0), h: px(20.0), style: v.style(ui.Style { bg: solid(k.edge) }) })
+        knob(mut v, d, "undo", "Undo", false, !a.undo.is_empty(), .Undo)
+        knob(mut v, d, "redo", "Redo", false, !a.redo.is_empty(), .Redo)
+        knob(mut v, d, "grid", "Guides (G)", a.guides, true, .Guides)
+        v.space()
+        knob(mut v, d, if a.dark { "sun" } else { "moon" }, "Light or dark", false, true, .Theme)
+        knob(mut v, d, "open", "Open a library", false, true, .Ask { wish: .Open })
+        knob(mut v, d, "import", "Import an SVG", false, true, .Ask { wish: .Import })
+        knob(mut v, d, "save", "Save", false, a.is_dirty() || a.borrowed, .Ask { wish: .Save })
+        push(mut v, d, "export", "Export", true, .Hug, .ExportPanel { open: true })
+    }
+}
+
+priv fn library(d: Desk, mut v: ui.View<Msg>, height: f32) {
+    let k = skin(d.app.dark)
+    let a = d.app
+    v.col("library", ui.Box { w: px(LEFT), h: .Fill, style: v.style(ui.Style { bg: solid(k.panel) }) }) { mut v =>
+        v.row("find", ui.Box { w: .Fill, h: .Hug, gap: 6.0, align: .Center, pad: ui.Insets { left: 12.0, top: 12.0, right: 8.0, bottom: 8.0 } }) { mut v =>
+            let field = v.scope_id().child("query")
+            let st = v.style(ui.Style { radius: 8.0, pad: ui.Insets.xy(10.0, 7.0), bg: solid(k.ground), border_w: 1.0, border: solid(k.edge), color: solid(k.ink), focus_for: field, font: face(12.5, ui.FACE_REGULAR) })
+            v.text_field("query", "Search ${a.project.library.icons.len()} icons", a.query, ui.FieldSpec { h: px(32.0), style: st }, |move c| Msg.Query { change: move c })
+            if !a.query.value.is_empty() { knob(mut v, d, "close", "Clear the search", false, true, .ClearQuery) }
+            knob(mut v, d, "plus", "New icon", false, true, .NewIcon)
+        }
+        v.scroll("grid", ui.Box { w: .Fill, h: .Fill }) { mut v =>
+            v.col("rows", ui.Box { w: .Fill, h: .Hug, pad: ui.Insets { left: 14.0, right: 14.0, bottom: 24.0 } }) { mut v =>
+                let above: f32 = 0.0
+                let below: f32 = 0.0
+                for i in 0..a.rows.len() {
+                    let h = row_height(a.rows[i])
+                    if i < d.first { above += h } else if i >= d.last { below += h }
+                }
+                v.spacer("above", .Fill, px(above))
+                for i in d.first..std.num.min(d.last, a.rows.len()) { shelf_row(d, mut v, i) }
+                v.spacer("below", .Fill, px(below))
+                if a.rows.is_empty() {
+                    v.col("none", ui.Box { w: .Fill, h: .Hug, gap: 4.0, pad: ui.Insets { top: 24.0 } }) { mut v =>
+                        say(mut v, "a", "Nothing matches.", 13.0, ui.FACE_MEDIUM, k.ink)
+                        say(mut v, "b", "Search reads names, tags and groups.", 12.0, ui.FACE_REGULAR, k.soft)
+                    }
+                }
+            }
+        }
+    }
+}
+
+pub fn row_height(r: Row) -> f32 { if r is .Head { HEAD } else { CELL + 2.0 } }
+
+priv fn shelf_row(d: Desk, mut v: ui.View<Msg>, i: u64) {
+    let k = skin(d.app.dark)
+    let a = d.app
+    match a.rows[i] {
+        .Head { name, count } => v.row_at("head", i, ui.Box { w: .Fill, h: px(HEAD), align: .End, justify: .SpaceBetween, pad: ui.Insets { bottom: 6.0 } }) { mut v =>
+            say(mut v, "n", name, 11.5, ui.FACE_SEMIBOLD, k.soft)
+            say(mut v, "c", "$count", 11.0, ui.FACE_TABULAR_MONO, k.faint)
+        }
+        .Icons { from, to } => v.row_at("run", i, ui.Box { w: .Fill, h: px(CELL + 2.0) }) { mut v =>
+            for j in from..to {
+                let icon = a.hits[j]
+                let on = icon == a.picked
+                let st = v.style(ui.Style { radius: 10.0, bg: if on { solid(k.raised) } else { .None }, hover_bg: solid(k.raised), border_w: if on { 1.5 } else { 0.0 }, border: solid(k.blood) })
+                v.row_ix(j - from, ui.Box { style: st, w: px(CELL + 1.0), h: px(CELL), align: .Center, justify: .Center }) { mut v =>
+                    v.describe_click_label(a.project.library.icons[icon].name)
+                    if icon < d.shelf.thumbs.len() { v.image("i", ui.Size { w: 28.0, h: 28.0 }, d.shelf.thumbs[icon]) }
+                }
+                v.on_click(.Pick { icon })
+            }
+        }
+    }
+}
+
+priv fn middle(d: Desk, mut v: ui.View<Msg>, side: f32) {
+    let k = skin(d.app.dark)
+    let a = d.app
+    let grid = a.project.library.family.grid
+    v.col("stage-area", ui.Box { w: .Fill, h: .Fill, align: .Center }) { mut v =>
+        v.row("caption", ui.Box { w: .Fill, h: px(44.0), gap: 8.0, align: .Center, pad: ui.Insets.xy(18.0, 0.0) }) { mut v =>
+            say(mut v, "name", a.icon.name, 14.0, ui.FACE_SEMIBOLD, k.ink)
+            let bad = a.findings.len()
+            if bad > 0 {
+                let st = v.style(ui.Style { radius: 6.0, pad: ui.Insets.xy(7.0, 0.0), color: solid(k.warn), hover_bg: solid(k.raised), font: face(11.5, ui.FACE_MEDIUM) })
+                v.button_box("bad", if bad == 1 { "1 finding" } else { "$bad findings" }, .Hug, px(22.0), st, .TabTo { tab: .Check })
+            }
+            v.space()
+            for l in [glyphemia.Look.Outline, glyphemia.Look.Filled, glyphemia.Look.Duo] { chip(mut v, d, l.name(), title(l.name()), a.look == l, .Hug, .LookTo { look: l }) }
+            v.rect("bar", ui.Box { w: px(1.0), h: px(16.0), style: v.style(ui.Style { bg: solid(k.edge) }) })
+            for i in 0..a.project.library.family.weights.len() {
+                let w = a.project.library.family.weights[i]
+                chip(mut v, d, "w-${w.name}", title(w.name), a.weight == i, .Hug, .WeightTo { index: i })
+            }
+        }
+        v.col("well", ui.Box { w: .Fill, h: .Fill, align: .Center, justify: .Center, gap: 14.0 }) { mut v =>
+            let st = v.style(ui.Style { radius: 14.0, clip_children: true, border_w: 1.0, border: solid(k.edge) })
+            v.stack("stage", ui.Box { style: st, w: px(side), h: px(side) }) { mut v =>
+                v.describe_label("Drawing of ${a.icon.name}")
+                v.image("art", ui.Size { w: side, h: side }, d.shelf.stage)
+            }
+            v.on_input { move e =>
+                let x = e.x.to_f64() / e.rect.w.to_f64() * grid
+                let y = e.y.to_f64() / e.rect.h.to_f64() * grid
+                match e.kind {
+                    .Down { button, clicks } => if button == .Left { .Send(Msg.Down { x, y, clicks, free: e.mods.opt }) } else { .Pass }
+                    .Move => .Send(Msg.Move { x, y, free: e.mods.opt })
+                    .Up { .. } => .Send(Msg.Up)
+                    .Cancel => .Send(Msg.Up)
+                    .Leave => .Send(Msg.Leave)
+                    _ => .Pass
+                }
+            }
+            v.row("sizes", ui.Box { w: .Hug, h: px(50.0), gap: 22.0, align: .Center }) { mut v =>
+                for i in 0..SIZES.len {
+                    if i < d.shelf.sizes.len() { v.image("size-$i", ui.Size { w: SIZES[i].to_f32(), h: SIZES[i].to_f32() }, d.shelf.sizes[i]) }
+                }
+            }
+        }
+    }
+}
+
+priv fn title(s: str) -> str {
+    if s.is_empty() { return "" }
+    "${s[0..1].upper()}${s[1..]}"
+}
+
+/// The timeline: transport, a ruler, and a row for every moving property.
+priv fn foot(d: Desk, mut v: ui.View<Msg>, w: f32) {
+    let k = skin(d.app.dark)
+    let a = d.app
+    let moves = a.icon.moves()
+    let label: f32 = 148.0
+    let rail = std.f32.max(w - label - 36.0, 100.0)
+    v.col("foot", ui.Box { w: .Fill, h: px(FOOT), pad: ui.Insets { left: 14.0, top: 8.0, right: 14.0 }, style: v.style(ui.Style { bg: solid(k.panel) }) }) { mut v =>
+        v.row("transport", ui.Box { w: .Fill, h: px(34.0), gap: 8.0, align: .Center }) { mut v =>
+            knob(mut v, d, if a.playing { "pause" } else { "play" }, "Play (Space)", a.playing, true, .Play)
+            say(mut v, "ms", "${(a.t * a.icon.motion_ms.to_f64()).to_u64()} / ${a.icon.motion_ms} ms", 12.0, ui.FACE_TABULAR_MONO, k.soft)
+            v.space()
+            chip(mut v, d, "loop", if a.icon.once { "Plays once" } else { "Loops" }, false, .Hug, .Once)
+        }
+        if !moves {
+            v.col("still", ui.Box { w: .Fill, h: .Fill, align: .Center, justify: .Center, gap: 8.0, pad: ui.Insets { bottom: 20.0 } }) { mut v =>
+                say(mut v, "t", "This icon stands still.", 13.0, ui.FACE_MEDIUM, k.soft)
+                push(mut v, d, "add", "Add motion", false, .Hug, .TabTo { tab: .Motion })
+            }
+            return
+        }
+        v.row("ruler", ui.Box { w: .Fill, h: px(22.0) }) { mut v =>
+            v.spacer("pad", px(label), .Fill)
+            rail_canvas(d, mut v, rail, 22.0, .None, 0)
+            v.on_input { move e =>
+                match e.kind {
+                    .Down { .. } => .Send(Msg.Scrub { t: along(e.x, rail) })
+                    .Move => if !a.scrubbing { .Pass } else { .Send(Msg.Scrub { t: along(e.x, rail) }) }
+                    .Up { .. } => .Send(Msg.ScrubDone)
+                    .Cancel => .Send(Msg.ScrubDone)
+                    _ => .Pass
+                }
+            }
+        }
+        v.scroll("tracks", ui.Box { w: .Fill, h: .Fill }) { mut v =>
+            v.col("list", ui.Box { w: .Fill, h: .Hug }) { mut v =>
+                for i in 0..a.icon.tracks.len() { track_row(d, mut v, .None, i, "Whole icon", rail, label) }
+                for l in 0..a.icon.layers.len() { for i in 0..a.icon.layers[l].tracks.len() { track_row(d, mut v, .Some(l), i, "${l + 1} ${kind(a.icon.layers[l].shape)}", rail, label) } }
+            }
+        }
+    }
+}
+
+priv fn along(x: f32, rail: f32) -> f64 { std.f64.clamp((x.to_f64() - 6.0) / (rail.to_f64() - 12.0), 0.0, 1.0) }
+
+priv fn track_row(d: Desk, mut v: ui.View<Msg>, owner: Option<u64>, i: u64, name: str, rail: f32, label: f32) {
+    let k = skin(d.app.dark)
+    let a = d.app
+    let t = a.tracks(owner)
+    let id = "${owner ?? 999}-$i"
+    v.row("track-$id", ui.Box { w: .Fill, h: px(24.0), align: .Center }) { mut v =>
+        v.row("name", ui.Box { w: px(label), h: .Fill, gap: 6.0, align: .Center }) { mut v =>
+            say(mut v, "n", name, 12.0, ui.FACE_MEDIUM, if owner == a.layer && owner is .Some(_) { k.ink } else { k.soft })
+            say(mut v, "p", t[i].prop.name(), 11.5, ui.FACE_REGULAR, k.faint)
+        }
+        rail_canvas(d, mut v, rail, 24.0, owner, i + 1)
+        v.on_input { move e =>
+            match e.kind {
+                .Down { .. } => {
+                    let at = along(e.x, rail)
+                    let best: f64 = 9.0 / rail.to_f64()
+                    let hit: Option<u64> = .None
+                    for q in 0..t[i].keys.len() {
+                        let far = (t[i].keys[q].t - at).abs()
+                        if far < best {
+                            best = far
+                            hit = .Some(q)
+                        }
+                    }
+                    if hit is .Some(q) { .Send(Msg.KeyDown { owner, track: i, key: q }) } else { .Send(Msg.Scrub { t: at }) }
+                }
+                .Move => if a.key_held is .Some(h) { .Send(Msg.KeyTo { owner: h.0, track: h.1, key: h.2, t: along(e.x, rail) }) } else if a.scrubbing { .Send(Msg.Scrub { t: along(e.x, rail) }) } else { .Pass }
+                .Up { .. } => .Send(Msg.KeyDone)
+                .Cancel => .Send(Msg.KeyDone)
+                _ => .Pass
+            }
+        }
+    }
+}
+
+/// Track zero is the ruler.
+priv fn rail_canvas(d: Desk, mut v: ui.View<Msg>, rail: f32, h: f32, owner: Option<u64>, track: u64) {
+    let k = skin(d.app.dark)
+    let a = d.app
+    let span = rail - 12.0
+    let head = 6.0 + a.t.to_f32() * span
+    let keys: Vec<glyphemia.Key> = if track == 0 { [] } else { a.tracks(owner)[track - 1].keys.clone() }
+    v.canvas("rail", ui.Size { w: rail, h }) { mut c, _ =>
+        let thin = ui.canvas.StrokeStyle { width: 1.0, ink: shade(k.edge, 1.0) }
+        if track == 0 {
+            for i in 0..=20u64 {
+                let x = 6.0 + span * i.to_f32() / 20.0
+                c.line(ui.canvas.Pt.new(x, if i % 5 == 0 { 10.0 } else { 15.0 }), ui.canvas.Pt.new(x, h), ui.canvas.StrokeStyle { width: 1.0, ink: shade(if i % 5 == 0 { k.faint } else { k.edge }, 1.0) })
+            }
+        } else {
+            c.line(ui.canvas.Pt.new(6.0, h * 0.5), ui.canvas.Pt.new(rail - 6.0, h * 0.5), thin)
+            if keys.len() > 1 {
+                let from = 6.0 + keys[0].t.to_f32() * span
+                let to = 6.0 + keys[keys.len() - 1].t.to_f32() * span
+                c.line(ui.canvas.Pt.new(from, h * 0.5), ui.canvas.Pt.new(to, h * 0.5), ui.canvas.StrokeStyle { width: 3.0, ink: shade(k.blood, 0.4), caps: ui.CAP_ROUND })
+            }
+            for q in keys {
+                let x = 6.0 + q.t.to_f32() * span
+                c.line(ui.canvas.Pt.new(x - 0.01, h * 0.5), ui.canvas.Pt.new(x + 0.01, h * 0.5), ui.canvas.StrokeStyle { width: 9.0, ink: shade(k.blood, 1.0), caps: ui.CAP_ROUND })
+            }
+        }
+        c.line(ui.canvas.Pt.new(head, 0.0), ui.canvas.Pt.new(head, h), ui.canvas.StrokeStyle { width: 1.5, ink: shade(k.ink, 0.9) })
+    }
+}
+
+pub fn kind(s: glyphemia.Shape) -> str {
+    match s { .Line(_) => "Line", .Poly(_) => "Polygon", .Rect => "Rectangle", .Circle => "Circle", .Ellipse => "Ellipse", .Arc => "Arc", .Dot => "Dot", .Star => "Star", .Ngon => "Ngon", .Gear => "Gear", .Path => "Path", .Use(p) => p.clone() }
+}
+
+priv fn inspector(d: Desk, mut v: ui.View<Msg>) {
+    let k = skin(d.app.dark)
+    let a = d.app
+    v.col("inspector", ui.Box { w: px(RIGHT), h: .Fill, style: v.style(ui.Style { bg: solid(k.panel) }) }) { mut v =>
+        v.row("tabs", ui.Box { w: .Fill, h: px(44.0), gap: 2.0, align: .Center, pad: ui.Insets.xy(10.0, 0.0) }) { mut v =>
+            for t in [(Tab.Design, "Design"), (Tab.Motion, "Motion"), (Tab.Recipe, "Recipe"), (Tab.Check, "Check")] { chip(mut v, d, t.1, t.1, a.tab == t.0, .Fill, .TabTo { tab: t.0 }) }
+        }
+        seam(mut v, "s", k)
+        v.scroll("pages", ui.Box { w: .Fill, h: .Fill }) { mut v =>
+            v.col("page", ui.Box { w: .Fill, h: .Hug, gap: 10.0, pad: ui.Insets { left: 14.0, top: 14.0, right: 14.0, bottom: 28.0 } }) { mut v =>
+                match a.tab { .Design => design(d, mut v), .Motion => motion_page(d, mut v), .Recipe => recipe(d, mut v), .Check => check(d, mut v) }
+            }
+        }
+    }
+}
+
+/// A labelled value that can be typed over.
+priv fn entry(mut v: ui.View<Msg>, d: Desk, slot: Slot, label: str, w: ui.Sizing) {
+    let k = skin(d.app.dark)
+    let name = "slot-$slot"
+    v.col("box-$name", ui.Box { w, h: .Hug, gap: 4.0 }) { mut v =>
+        hush(mut v, "l", label, k)
+        let st = v.style(ui.Style { radius: 7.0, pad: ui.Insets.xy(9.0, 6.0), bg: solid(k.ground), border_w: 1.0, border: solid(k.edge), color: solid(k.ink), focus_for: v.scope_id().child(name), font: face(12.5, if slot == .Name || slot == .Tags || slot == .Group { ui.FACE_REGULAR } else { ui.FACE_TABULAR_MONO }) })
+        v.field(name, label, d.app.read(slot), ui.FieldSpec { h: px(30.0), style: st }, |move s| Msg.Typed { slot, text: move s })
+        if !(slot == .Name || slot == .Tags || slot == .Group) {
+            let by = match slot { .Turn => 15.0, .Millis => 100.0, .Copies => 1.0, .Width => 0.25, .Round => 0.5, _ => 0.25 }
+            v.on_key(.Up, ui.Mods {}, .Bump { slot, by })
+            v.on_key(.Down, ui.Mods {}, .Bump { slot, by: 0.0 - by })
+        }
+    }
+}
+
+priv fn design(d: Desk, mut v: ui.View<Msg>) {
+    let k = skin(d.app.dark)
+    let a = d.app
+    let fam = a.project.library.family
+    entry(mut v, d, .Name, "Name", .Fill)
+    v.row("about", ui.Box { w: .Fill, h: .Hug, gap: 8.0 }) { mut v =>
+        entry(mut v, d, .Group, "Group", px(118.0))
+        entry(mut v, d, .Tags, "Tags", .Fill)
+    }
+    v.row("icon-tools", ui.Box { w: .Fill, h: .Hug, gap: 8.0 }) { mut v =>
+        push(mut v, d, "dup", "Duplicate", false, .Fill, .CopyIcon)
+        push(mut v, d, "del", "Remove", false, .Fill, .EraseIcon)
+    }
+    hush(mut v, "h-var", "Every look and weight", k)
+    v.col("variants", ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
+        let looks = [glyphemia.Look.Outline, glyphemia.Look.Filled, glyphemia.Look.Duo]
+        for r in 0..3u64 {
+            v.row_ix(r, ui.Box { w: .Fill, h: px(52.0), gap: 4.0 }) { mut v =>
+                for c in 0..fam.weights.len() {
+                    let on = a.look == looks[r] && a.weight == c
+                    let st = v.style(ui.Style { radius: 9.0, bg: solid(if on { k.raised } else { k.ground }), hover_bg: solid(k.raised), border_w: if on { 1.5 } else { 0.0 }, border: solid(k.blood) })
+                    v.row_ix(c, ui.Box { style: st, w: .Fill, h: .Fill, align: .Center, justify: .Center }) { mut v =>
+                        v.describe_click_label("${looks[r].name()} ${fam.weights[c].name}")
+                        let at = r * fam.weights.len() + c
+                        if at < d.shelf.variants.len() { v.image("i", ui.Size { w: 32.0, h: 32.0 }, d.shelf.variants[at]) }
+                    }
+                    v.on_click(.Variant { look: looks[r], index: c })
+                }
+            }
+        }
+    }
+    v.row("h-lay", ui.Box { w: .Fill, h: px(28.0), align: .Center }) { mut v =>
+        hush(mut v, "t", "Layers, front first", k)
+        v.space()
+        let some = a.layer is .Some(_)
+        knob(mut v, d, "up", "Bring forward", false, some, .LayerShift { up: true })
+        knob(mut v, d, "down", "Send back", false, some, .LayerShift { up: false })
+        knob(mut v, d, "copy", "Duplicate layer", false, some, .LayerCopy)
+        knob(mut v, d, "trash", "Delete", false, some, .Erase)
+    }
+    v.col("layers", ui.Box { w: .Fill, h: .Hug, gap: 1.0 }) { mut v =>
+        let i = a.icon.layers.len()
+        while i > 0 {
+            i -= 1
+            let l = a.icon.layers[i]
+            let on = a.layer == .Some(i)
+            let st = v.style(ui.Style { radius: 7.0, pad: ui.Insets.xy(9.0, 0.0), bg: if on { solid(k.raised) } else { .None }, hover_bg: solid(k.raised) })
+            v.row_ix(i, ui.Box { style: st, w: .Fill, h: px(30.0), gap: 7.0, align: .Center }) { mut v =>
+                v.describe_click_label("Layer ${i + 1}, ${kind(l.shape)}")
+                say(mut v, "k", kind(l.shape), 12.5, if on { ui.FACE_SEMIBOLD } else { ui.FACE_MEDIUM }, k.ink)
+                if l.role != .Auto { say(mut v, "r", l.role.word(), 11.5, ui.FACE_REGULAR, k.soft) }
+                if l.over { say(mut v, "o", "over", 11.5, ui.FACE_REGULAR, k.soft) }
+                if l.copies > 1 { say(mut v, "c", "×${l.copies}", 11.5, ui.FACE_REGULAR, k.soft) }
+                if !l.tracks.is_empty() { say(mut v, "m", "moves", 11.5, ui.FACE_REGULAR, k.blood) }
+            }
+            v.on_click(.LayerPick { layer: i })
+        }
+    }
+    let .Some(at) = a.layer else {
+        say(mut v, "tip", "Pick a layer to change it, or draw with a tool above.", 12.0, ui.FACE_REGULAR, k.soft)
+        return
+    }
+    if at >= a.icon.layers.len() { return }
+    let l = a.icon.layers[at]
+    seam(mut v, "s-l", k)
+    v.row("place", ui.Box { w: .Fill, h: .Hug, gap: 6.0 }) { mut v =>
+        entry(mut v, d, .X, "Left", .Fill)
+        entry(mut v, d, .Y, "Top", .Fill)
+        entry(mut v, d, .W, "Width", .Fill)
+        entry(mut v, d, .H, "Height", .Fill)
+    }
+    v.row("form", ui.Box { w: .Fill, h: .Hug, gap: 6.0 }) { mut v =>
+        entry(mut v, d, .Round, "Corners", .Fill)
+        entry(mut v, d, .Width, "Line ×", .Fill)
+        entry(mut v, d, .Turn, "Turn°", .Fill)
+        entry(mut v, d, .Copies, "Copies", .Fill)
+    }
+    v.row("align", ui.Box { w: .Fill, h: .Hug, justify: .SpaceBetween }) { mut v =>
+        knob(mut v, d, "left", "Align left", false, true, .AlignTo { edge: .Left })
+        knob(mut v, d, "center", "Align center", false, true, .AlignTo { edge: .Center })
+        knob(mut v, d, "right", "Align right", false, true, .AlignTo { edge: .Right })
+        knob(mut v, d, "top", "Align top", false, true, .AlignTo { edge: .Top })
+        knob(mut v, d, "middle", "Align middle", false, true, .AlignTo { edge: .Middle })
+        knob(mut v, d, "bottom", "Align bottom", false, true, .AlignTo { edge: .Bottom })
+    }
+    hush(mut v, "h-role", "In the filled look", k)
+    let roles = [glyphemia.Role.Auto, glyphemia.Role.Body, glyphemia.Role.Hole, glyphemia.Role.Cut, glyphemia.Role.Line, glyphemia.Role.Invert]
+    for r in 0..2u64 {
+        v.row_at("roles", r, ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
+            for c in 0..3u64 {
+                let role = roles[r * 3 + c]
+                pick(mut v, d, role.word(), title(role.word()), l.role == role, .RoleTo { role })
+            }
+        }
+    }
+    v.row("flags", ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
+        pick(mut v, d, "over", "In front", l.over, .Over)
+        pick(mut v, d, "full", "Solid", l.full, .Full)
+        pick(mut v, d, "mirror", "Mirrored", l.mirror is .Some(_), .Mirror)
+    }
+}
+
+priv fn motion_page(d: Desk, mut v: ui.View<Msg>) {
+    let k = skin(d.app.dark)
+    let a = d.app
+    hush(mut v, "h-on", "Moves", k)
+    v.row("target", ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
+        pick(mut v, d, "whole", "Whole icon", a.owner() is .None, .Whole { on: true })
+        if a.layer is .Some(l) && l < a.icon.layers.len() { pick(mut v, d, "one", "${l + 1} ${kind(a.icon.layers[l].shape)}", !a.whole, .Whole { on: false }) }
+    }
+    if a.layer is .None { say(mut v, "tip", "Pick a layer on the drawing to move it alone.", 12.0, ui.FACE_REGULAR, k.soft) }
+    hush(mut v, "h-how", "How", k)
+    let now = a.tracks(a.owner())
+    let names: Vec<str> = [n.clone() for n in glyphemia.PRESETS.split(" ")]
+    let r: u64 = 0
+    while r * 2 < names.len() {
+        v.row_at("how", r, ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
+            for c in 0..2u64 {
+                let i = r * 2 + c
+                if i < names.len() {
+                    let p = glyphemia.preset(names[i], .None)
+                    let on = !now.is_empty() && p.len() == now.len() && p[0].text() == now[0].text()
+                    pick(mut v, d, names[i], title(names[i].replace("-", " ")), on, .Motion { name: names[i].clone() })
+                }
+            }
+        }
+        r += 1
+    }
+    entry(mut v, d, .Millis, "Length in milliseconds", .Fill)
+    push(mut v, d, "off", "Take the motion off", false, .Fill, .MotionOff)
+}
+
+priv fn recipe(d: Desk, mut v: ui.View<Msg>) {
+    let k = skin(d.app.dark)
+    say(mut v, "tip", "This text is the icon. Agents write it, the studio edits it, and both read the same file.", 12.0, ui.FACE_REGULAR, k.soft)
+    v.col("code", ui.Box { w: .Fill, h: .Hug, gap: 3.0, style: v.style(ui.Style { radius: 9.0, pad: ui.Insets.all(12.0), bg: solid(k.ground) }) }) { mut v =>
+        let i: u64 = 0
+        for row in d.app.icon.text().split("\n") {
+            i += 1
+            if row.is_empty() { continue }
+            v.text("line-$i", row, v.style(ui.Style { font: face(11.0, ui.FACE_MONO), color: solid(if i == 1 { k.blood } else { k.ink }) }))
+        }
+    }
+    v.row("do", ui.Box { w: .Fill, h: .Hug, gap: 8.0 }) { mut v =>
+        push(mut v, d, "copy", "Copy", false, .Fill, .Ask { wish: .CopyRecipe })
+        push(mut v, d, "paste", "Paste a recipe", false, .Fill, .Ask { wish: .PasteRecipe })
+    }
+    push(mut v, d, "svg", "Copy as SVG", false, .Fill, .Ask { wish: .CopySvg })
+}
+
+priv fn check(d: Desk, mut v: ui.View<Msg>) {
+    let k = skin(d.app.dark)
+    if d.app.findings.is_empty() {
+        v.row("ok", ui.Box { w: .Fill, h: .Hug, gap: 8.0, align: .Center }) { mut v =>
+            v.image("i", ui.Size { w: 20.0, h: 20.0 }, picture(d, "check", 1))
+            say(mut v, "t", "Nothing to fix.", 13.0, ui.FACE_MEDIUM, k.ink)
+        }
+        say(mut v, "what", "Checked for clipping, crowding, balance, size and a clean outline in every look and weight.", 12.0, ui.FACE_REGULAR, k.soft)
+        return
+    }
+    for i in 0..d.app.findings.len() {
+        let f = d.app.findings[i]
+        v.col_ix(i, ui.Box { w: .Fill, h: .Hug, gap: 4.0, style: v.style(ui.Style { radius: 9.0, pad: ui.Insets.all(12.0), bg: solid(k.ground) }) }) { mut v =>
+            say(mut v, "c", f.code, 11.5, ui.FACE_MONO, if f.level is .Error { k.blood } else { k.warn })
+            say(mut v, "m", f.message, 12.5, ui.FACE_REGULAR, k.ink)
+            if !f.fix.is_empty() { say(mut v, "f", f.fix, 12.0, ui.FACE_REGULAR, k.soft) }
+        }
+    }
+}
+
+priv fn export_panel(d: Desk, mut v: ui.View<Msg>) {
+    let k = skin(d.app.dark)
+    let a = d.app
+    v.col("veil", ui.Box { w: .Fill, h: .Fill, align: .Center, justify: .Center, style: v.style(ui.Style { overlay: true, bg: .Some(ui.Color.srgb(0u8, 0u8, 0u8, 0.45)) }) }) { mut v =>
+        let st = v.style(ui.Style { overlay: true, radius: 16.0, pad: ui.Insets.all(22.0), bg: solid(k.panel), border_w: 1.0, border: solid(k.edge), shadow_blur: 48.0, shadow_dy: 16.0, shadow_alpha: 0.5 })
+        v.col("card", ui.Box { style: st, w: px(420.0), h: .Hug, gap: 12.0 }) { mut v =>
+            v.row("head", ui.Box { w: .Fill, h: .Hug, align: .Center }) { mut v =>
+                say(mut v, "t", "Export", 17.0, ui.FACE_SEMIBOLD, k.ink)
+                v.space()
+                knob(mut v, d, "close", "Close", false, true, .ExportPanel { open: false })
+            }
+            hush(mut v, "h1", "Icons", k)
+            v.row("scope", ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
+                pick(mut v, d, "all", "All ${a.project.library.icons.len()}", a.export_all, .ScopeTo { all: true })
+                pick(mut v, d, "one", "Only ${a.icon.name}", !a.export_all, .ScopeTo { all: false })
+            }
+            hush(mut v, "h2", "Files", k)
+            let list = [(Format.Svg, "SVG"), (Format.Motion, "Animated SVG"), (Format.Png, "PNG"), (Format.Apng, "Animated PNG"), (Format.Lottie, "Lottie"), (Format.Sprite, "SVG sprite")]
+            for r in 0..2u64 {
+                v.row_at("files", r, ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
+                    for c in 0..3u64 {
+                        let f = list[r * 3 + c]
+                        pick(mut v, d, f.1, f.1, a.formats.contains(f.0), .FormatFlip { format: f.0 })
+                    }
+                }
+            }
+            hush(mut v, "h3", "Versions", k)
+            v.row("versions", ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
+                pick(mut v, d, "looks", if a.export_looks { "Every look" } else { "Only ${a.look.name()}" }, a.export_looks, .LooksFlip)
+                pick(mut v, d, "weights", if a.export_weights { "Every weight" } else { "Only this weight" }, a.export_weights, .WeightsFlip)
+            }
+            v.spacer("gap", .Fill, px(4.0))
+            push(mut v, d, "go", "Choose a folder", true, .Fill, .Ask { wish: .Export })
+        }
+    }
+}
