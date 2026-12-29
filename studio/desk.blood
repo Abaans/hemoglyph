@@ -24,9 +24,10 @@ priv fn grant(mut sh: ui.Window, mut a: App, mut k: Loop, wish: Wish) needs { ui
             }
             .Fresh => {
                 if !may_leave(mut a, mut k, .Do { wish: .Fresh }) { return }
-                let got = ui.desktop.save_file(ui.desktop.SaveFileOptions { title: .Some("Start a library"), default_name: .Some("icons.gly"), allowed_extensions: [RECIPE] })?
-                let .Some(path) = got else { return }
-                glyphemia.store.write_whole(path, "library ${name_of(path)}\n\nicon first\n  circle 12 12 8\n")?
+                let got = ui.desktop.save_file(ui.desktop.SaveFileOptions { title: .Some("Start a library"), default_name: .Some("icons.gly") })?
+                let .Some(typed) = got else { return }
+                let path = as_recipe(typed)?
+                glyphemia.store.write_whole(path, "library ${name_of(path)}\n\nicon first in=basics tags=circle,start\n  circle 12 12 8\n")?
                 swap(mut a, mut k, path, false)?
             }
             .Save => if a.borrowed { save_as(mut a, mut k)? } else { save(mut a, mut k)? }
@@ -160,6 +161,15 @@ priv fn hold_unread(a: App, mut k: Loop, touched: Vec<u64>) fails { glyphemia.st
     fail glyphemia.store.Refused { why: "Saving would delete $what of ${last_part(lost[0].file)} that cannot be read. Save again to go ahead." }
 }
 
+/// Adds `.gly` to a name typed without it. The dialog only asked about the name as typed, so a
+/// file already there under the longer name is left alone.
+priv fn as_recipe(typed: str) -> str needs { std.sys.Fs } fails { glyphemia.store.Refused } {
+    if typed.ends_with(".$RECIPE") { return typed.clone() }
+    let path = "$typed.$RECIPE"
+    if (try std.sys.Fs.exists(path)).ok() ?? false { fail glyphemia.store.Refused { why: "${last_part(path)} is already there. Choose another name." } }
+    path
+}
+
 priv fn save(mut a: App, mut k: Loop) needs { std.sys.Fs } fails { glyphemia.store.Refused } {
     hold_unread(a, mut k, [i for i in 0..a.dirty.len() if a.dirty[i]])?
     let n: u64 = 0
@@ -185,7 +195,8 @@ priv fn save_as(mut a: App, mut k: Loop) needs { ui.desktop.Host, std.sys.Fs } f
     let one = a.project.sources.len() == 1
     let name: str = a.project.library.family.name.clone()
     let got = ui.desktop.save_file(ui.desktop.SaveFileOptions { title: .Some(if one { "Save the library" } else { "Save the library as a folder" }), default_name: .Some(if one { "$name.gly" } else { name.clone() }) })?
-    let .Some(path) = got else { return }
+    let .Some(typed) = got else { return }
+    let path: str = if one { as_recipe(typed)? } else { typed.clone() }
     if one {
         a.project.sources[0].path = path.clone()
     } else {
@@ -215,7 +226,7 @@ priv fn import(mut a: App, paths: Vec<str>) needs { std.sys.Fs } fails { glyphem
     let n = icons.len()
     if n > 0 { a.take_in(icons) }
     a.recheck()
-    if !trouble.is_empty() { a.say(trouble, true) } else { a.say(if n == 1 { "Imported 1 icon." } else { "Imported $n icons." }, false) }
+    if !trouble.is_empty() { a.say(trouble, true) } else { a.say(if n == 1 { "Imported 1 icon." } else { "Imported ${grouped(n)} icons." }, false) }
 }
 
 /// Takes recipe text in. A name that exists is replaced when it is the open icon, else added.
@@ -260,7 +271,7 @@ priv fn export(mut a: App, folder: str) needs { ui.desktop.Host, std.sys.Fs, std
         a.say("${b.failed.len()} files could not be written: ${b.failed[0]}", true)
         return
     }
-    a.say("Wrote ${b.files} files for ${b.icons} ${if b.icons == 1 { "icon" } else { "icons" }} in ${spelled(b.ms / 1000.0)} s.", false)
+    a.say("Wrote ${grouped(b.files)} files for ${grouped(b.icons)} ${if b.icons == 1 { "icon" } else { "icons" }} in ${spelled(b.ms / 1000.0)} s.", false)
     ui.desktop.reveal_file(plan.out)?
 }
 

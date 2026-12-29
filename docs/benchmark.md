@@ -29,8 +29,6 @@ The script builds the command, times it on `library/`, and prints the tables und
 
 ## Results
 
-<!-- Paste the output of scripts/bench.sh from here down to "Limits". -->
-
 ### Machine
 
 | What | Value |
@@ -39,35 +37,35 @@ The script builds the command, times it on `library/`, and prints the tables und
 | Memory | 48 GiB |
 | System | macOS 27.2.1 |
 | Compiler | blood 0.0.26 (#26b18274, store vintage #33f2e756) |
-| Load average before the run | 3.41 |
+| Load average before the run | 2.70 |
 | Size of the `glyphemia` binary | 1.79 MiB |
-| Peak memory, `check` | 46.4 MiB |
-| Peak memory, `build` of every drawing as SVG | 29.4 MiB |
+| Peak memory, `check` | 47.2 MiB |
+| Peak memory, `build` of every drawing as SVG | 30.9 MiB |
 
 ### Stages
 
 | What | Amount |
 | --- | --- |
-| Authored: recipe files | 11, 343.47 KiB |
-| Authored: icons | 1474 in 27 groups, 280 with motion |
+| Authored: recipe files | 11, 343.73 KiB |
+| Authored: icons | 1475 in 27 groups, 281 with motion |
 | Authored: parts | 39 |
-| Authored: layers | 5961 |
-| Distinct concepts | 1474; 0 exact copies, 0 near-duplicate pairs |
-| Derived: drawings | 13266 (1474 icons x 3 looks x 3 weights) |
-| Derived: SVG text | 12732.09 KiB |
-| Derived: files on disk | 13267, 12917.81 KiB |
+| Authored: layers | 5963 |
+| Distinct concepts | 1475; 0 exact copies, 0 near-duplicate pairs |
+| Derived: drawings | 13275 (1475 icons x 3 looks x 3 weights) |
+| Derived: SVG text | 12741.41 KiB |
+| Derived: files on disk | 13276, 12927.26 KiB |
 
 Milliseconds: median (fastest to slowest) of 7 runs after one warm-up.
 
 | Stage | Covers | Items | 1 worker | 18 workers |
 | --- | --- | ---: | ---: | ---: |
-| parse | recipe text to a library in memory | 1474 | 3.53 (3.48 to 3.67) | runs on one |
-| draw+fold | every drawing resolved and folded into one path | 13266 | 1270.13 (1251.81 to 1318.82) | 121.47 (117.74 to 124.36) |
-| svg | draw+fold again, then SVG text, in memory | 13266 | 1454.48 (1431.67 to 1524.33) | 134.18 (129.99 to 138.28) |
-| png | one 96 px outline PNG per icon, encoded, in memory | 1474 | 163.78 (160.21 to 179.04) | 14.43 (13.99 to 16.08) |
-| validate | every measurement `check` makes of an icon | 1474 | 784.65 (777.65 to 825.96) | 60.22 (57.6 to 60.71) |
-| build | every drawing as an SVG file on disk, and a manifest | 13266 | 2303.77 (2273.21 to 2428.5) | 709.34 (616.07 to 731.11) |
-| compare | every icon against every other, for copies | 1474 | 7.15 (6.99 to 7.44) | runs on one |
+| parse | recipe text to a library in memory | 1475 | 3.49 (3.43 to 3.52) | runs on one |
+| draw+fold | every drawing resolved and folded into one path | 13275 | 1255.34 (1225.34 to 1269.99) | 120.72 (118.29 to 122.28) |
+| svg | draw+fold again, then SVG text, in memory | 13275 | 1447.46 (1396.46 to 1458.73) | 134.22 (130.2 to 139.08) |
+| png | one 96 px outline PNG per icon, encoded, in memory | 1475 | 162.68 (156.09 to 163.67) | 14.22 (13.78 to 14.74) |
+| validate | every measurement `check` makes of an icon | 1475 | 779.88 (732.92 to 785.18) | 59.54 (57.34 to 63.79) |
+| build | every drawing as an SVG file on disk, and a manifest | 13275 | 2298.31 (2237.92 to 2335.95) | 678.09 (630.26 to 741.36) |
+| compare | every icon against every other, for copies | 1475 | 7.06 (6.93 to 7.09) | runs on one |
 
 ### Beside another renderer
 
@@ -75,11 +73,11 @@ Milliseconds: median (fastest to slowest) of 7 runs after one warm-up.
 
 | Command | Work | ms per icon |
 | --- | --- | ---: |
-| `rsvg-convert ICON.svg` | one process per icon: start, read an SVG, draw, write a PNG | 12.24 (11.90 to 12.63) |
-| `rsvg-convert` on an empty SVG | one process per icon: start, write a blank PNG | 11.71 (11.48 to 12.18) |
-| `glyphemia render` | one process per icon: start, read a recipe, derive the drawing, draw, write a PNG | 2.95 (2.59 to 3.14) |
-| `glyphemia --version` | one process per icon: start only | 2.33 (2.29 to 2.36) |
-| `glyphemia build --formats png` | all 200 icons in one process, on every core | 0.09 (0.07 to 0.29) |
+| `rsvg-convert ICON.svg` | one process per icon: start, read an SVG, draw, write a PNG | 11.94 (11.90 to 12.21) |
+| `rsvg-convert` on an empty SVG | one process per icon: start, write a blank PNG | 11.72 (11.62 to 11.76) |
+| `glyphemia render` | one process per icon: start, read a recipe, derive the drawing, draw, write a PNG | 2.65 (2.64 to 2.67) |
+| `glyphemia --version` | one process per icon: start only | 2.37 (2.35 to 2.38) |
+| `glyphemia build --formats png` | all 200 icons in one process, on every core | 0.08 (0.07 to 0.08) |
 
 Drawn with rsvg-convert version 2.62.4.
 
