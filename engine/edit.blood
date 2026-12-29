@@ -29,6 +29,7 @@ pub fn Library.root(lib: Library, icon: Icon, width: f64) -> Affine {
 }
 
 /// Which node of a path a handle stands for: a contour, a segment and a point on it.
+@derive(Copy)
 priv struct Spot { contour: u64, seg: u64, part: u8, from: Pt }
 
 priv fn spots(p: Path) -> Vec<Spot> {
@@ -305,7 +306,7 @@ priv fn less(pts: Vec<Pt>, i: u64) -> Vec<Pt> { [pts[k] for k in 0..pts.len() if
 /// Every mark at the drawn weight, with the layer each came from.
 pub fn Library.marks(lib: Library, icon: Icon, width: f64) -> Vec<Mark> {
     let out: Vec<Mark> = []
-    marks_into(lib, icon, Frame { m: lib.root(icon, width) }, width, mut out)
+    marks_into(lib, icon, Frame { m: lib.root(icon, width) }, width, mut 0, mut out)
     out
 }
 

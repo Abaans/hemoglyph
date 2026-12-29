@@ -1,0 +1,37 @@
+name: ci
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  command:
+    strategy:
+      fail-fast: false
+      matrix: { os: [macos-15, ubuntu-24.04] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anomalyco/blood/.github/actions/setup-blood@v0.0.26
+      - run: blood check cli
+      - run: blood test engine
+      - run: blood test store
+      - run: blood test cli
+      - run: blood build glyphemia.cli.main --opt 1 --lto thin -o build/glyphemia
+      - run: build/glyphemia check library --strict
+      - run: build/glyphemia fmt library --check
+      - run: build/glyphemia build library -o build/set --formats svg,motion,png,lottie,sprite --json
+      - uses: actions/upload-artifact@v4
+        with: { name: "glyphemia-${{ matrix.os }}", path: build/glyphemia }
+
+  studio:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anomalyco/blood/.github/actions/setup-blood@v0.0.26
+      - run: blood check studio
+      - run: blood test studio
+      - run: scripts/app.sh "$RUNNER_TEMP/app"

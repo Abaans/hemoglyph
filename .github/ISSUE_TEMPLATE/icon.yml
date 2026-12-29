@@ -1,0 +1,11 @@
+name: Ask for an icon
+description: Something the set should have
+labels: [needs-triage]
+body:
+  - type: input
+    id: name
+    attributes: { label: What it shows, placeholder: "a tide table" }
+    validations: { required: true }
+  - type: textarea
+    id: use
+    attributes: { label: Where you would use it }

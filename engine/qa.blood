@@ -67,38 +67,50 @@ priv fn visit(c: Cover, i: u64, mut seen: Vec<bool>, mut todo: Vec<u64>) {
     todo.push(i)
 }
 
+/// Whether each pixel has `want` within `r` pixels of it. Past the edge counts as `outside`.
+priv fn near_to(of: Vec<bool>, want: bool, outside: bool, w: u64, h: u64, r: u64) -> Vec<bool> {
+    let out = Vec.filled<bool>(w * h, false)
+    // For each row of the disc, how far it reaches to either side.
+    let spans: Vec<u64> = []
+    for dy in 0..r + 1 {
+        let n: u64 = 0
+        while (n + 1) * (n + 1) + dy * dy <= r * r + 1 && n < r { n += 1 }
+        spans.push(n)
+    }
+    // How many wanted pixels lie before each place in a row.
+    let sums = Vec.filled<u32>((w + 1) * h, 0)
+    for y in 0..h {
+        let n: u32 = 0
+        for x in 0..w {
+            if of[y * w + x] == want { n += 1 }
+            sums[y * (w + 1) + x + 1] = n
+        }
+    }
+    for y in 0..h {
+        for k in 0..r * 2 + 1 {
+            let span = spans[if k < r { r - k } else { k - r }]
+            let inside = y + k >= r && y + k - r < h
+            if !inside {
+                if outside { for x in 0..w { out[y * w + x] = true } }
+                continue
+            }
+            let row = (y + k - r) * (w + 1)
+            for x in 0..w {
+                let from = if x > span { x - span } else { 0 }
+                let to = std.num.min(x + span + 1, w)
+                if sums[row + to] > sums[row + from] || (outside && (x < span || x + span >= w)) { out[y * w + x] = true }
+            }
+        }
+    }
+    out
+}
+
 /// The largest patch that closes up when ink spreads by `r` pixels and shrinks back.
-priv fn tight_patch(c: Cover, r: i64) -> u64 {
-    let w = c.w.to_i64()
-    let h = c.h.to_i64()
-    let grown = Vec.filled<bool>(c.px.len(), false)
-    for y in 0..h {
-        for x in 0..w {
-            if c.px[(y * w + x).to_u64()] < 0.5 { continue }
-            for dy in (0 - r)..(r + 1) {
-                for dx in (0 - r)..(r + 1) {
-                    if dx * dx + dy * dy <= r * r + 1 && x + dx >= 0 && x + dx < w && y + dy >= 0 && y + dy < h { grown[((y + dy) * w + x + dx).to_u64()] = true }
-                }
-            }
-        }
-    }
+priv fn tight_patch(c: Cover, r: u64) -> u64 {
+    let ink = [a >= 0.5 for a in c.px]
+    let open = near_to(near_to(ink, true, false, c.w, c.h, r), false, true, c.w, c.h, r)
     let lost = Cover.new(c.w, c.h)
-    for y in 0..h {
-        for x in 0..w {
-            let i = (y * w + x).to_u64()
-            lost.px[i] = 1.0
-            if c.px[i] >= 0.5 { continue }
-            let keep = true
-            for dy in (0 - r)..(r + 1) {
-                for dx in (0 - r)..(r + 1) {
-                    if dx * dx + dy * dy > r * r + 1 { continue }
-                    let inside = x + dx >= 0 && x + dx < w && y + dy >= 0 && y + dy < h
-                    if !inside || !grown[((y + dy) * w + x + dx).to_u64()] { keep = false }
-                }
-            }
-            if keep { lost.px[i] = 0.0 }
-        }
-    }
+    for i in 0..ink.len() { if ink[i] || open[i] { lost.px[i] = 1.0 } }
     let seen = Vec.filled<bool>(c.px.len(), false)
     let todo: Vec<u64> = []
     let most: u64 = 0
@@ -131,6 +143,16 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
     if icon.group.is_empty() { note(mut r, icon, .Note, "meta.group", "in no group", "add in=group") }
 
     let main = l.draw(icon, f.style(.Outline, f.drawn()))
+    if f.corners is .Sharp {
+        for m in main.marks {
+            // A part's own line numbers belong to the part, so a `use` is named where it stands.
+            for k in m.path.contours {
+                if m.halo || m.dot || !k.is_point() { continue }
+                note(mut r, icon, .Warning, "shape.length", "a line of no length draws nothing with sharp corners", "use `dot`, or give the line some length")
+                r.findings[r.findings.len() - 1].line = icon.layers[m.layer].line
+            }
+        }
+    }
     let c = main.cover(QA_SIZE, .None)
     let unit = QA_SIZE.to_f64() / f.grid
     let box = ink_box(c)
@@ -139,7 +161,10 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
         return r
     }
     // Extents from the path itself; the pixels only see what is on the canvas.
-    let real = fold_all(main.ink_plies(.None)).path.bounds()
+    let bench = Bench.new()
+    let plain = main.ink_plies(.None)
+    let outline = fold(plain, mut bench)
+    let real = outline.path.bounds()
     let past = std.f64.max(std.f64.max(0.0 - real.x0, 0.0 - real.y0), std.f64.max(real.x1, real.y1) - f.grid)
     let edge = (f.grid - f.live) * 0.5
     let over = std.f64.max(std.f64.max(edge - real.x0, edge - real.y0), std.f64.max(real.x1, real.y1) - f.grid + edge)
@@ -166,32 +191,40 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
     let open_light = clear_areas(l.draw(icon, f.style(.Outline, light)).cover(QA_SIZE, .None), least)
     let open_bold = clear_areas(l.draw(icon, f.style(.Outline, bold)).cover(QA_SIZE, .None), least)
     if open_bold < open_light { note(mut r, icon, .Warning, "counter.closed", "$open_light openings at the lightest weight, $open_bold at the heaviest", "open up the small gaps") }
-    let tight = tight_patch(c, (unit * 0.45).to_i64())
+    let tight = tight_patch(c, (unit * 0.45).to_u64())
     if tight.to_f64() > unit * unit * 1.6 { note(mut r, icon, .Warning, "detail.tight", "lines run closer together than they can be told apart", "leave at least one line width between them") }
 
     // The folded path must cover what its plies cover, in every look.
     let looks: Vec<Look> = [.Outline, .Filled, .Duo]
     let m = Affine { a: unit, d: unit }
+    let always = shown_always(main)
+    let first: (u64, u64) = (0, 0)
+    let blank = false
     for look in looks {
-        let d = l.draw(icon, f.style(look, f.drawn()))
-        let plies = d.ink_plies(.None)
-        let folded = fold_all(plies)
-        let want = stack_cover(plies, m, QA_SIZE, QA_SIZE)
-        let have = folded.path.cover(m, QA_SIZE, QA_SIZE)
-        let worst: f32 = 0.0
-        let odd: u64 = 0
-        for i in 0..want.px.len() {
-            let gap = (want.px[i] - have.px[i]).abs()
-            if gap > 0.35 { odd += 1 }
-            worst = std.f32.max(worst, gap)
+        let at: (u64, u64) = (0, 0)
+        if look is .Outline {
+            at = (compare(mut r, c, outline.path.cover(m, QA_SIZE, QA_SIZE)), outline.loose)
+            first = at
+            r.path = outline.path.svg(2)
+        } else {
+            let d = l.draw(icon, f.style(look, f.drawn()))
+            if look is .Duo && always && shown_always(d) {
+                // The lines of the duo look are the outline's, which was just measured.
+                at = first
+            } else {
+                let plies = d.ink_plies(.None)
+                let folded = fold(plies, mut bench)
+                let have = folded.path.cover(m, QA_SIZE, QA_SIZE)
+                at = (compare(mut r, stack_cover(plies, m, QA_SIZE, QA_SIZE), have), folded.loose)
+                if look is .Filled {
+                    r.fills = folded.path.svg(2) != r.path
+                    if ink_box(have).is_empty() { blank = true }
+                }
+            }
         }
-        r.worst = std.f64.max(r.worst, worst.to_f64())
-        if odd > 2 || folded.loose > 0 { note(mut r, icon, .Error, "fold.mismatch", "the ${look.name()} path differs from its layers in $odd places", "nudge shapes that touch without crossing") }
-        if look is .Outline { r.path = folded.path.svg(2) }
-        if look is .Filled {
-            r.fills = folded.path.svg(2) != r.path
-            if ink_box(have).is_empty() { note(mut r, icon, .Error, "filled.empty", "the filled look is blank", "give one shape the `body` role") }
-        }
+        let (odd, loose) = at
+        if odd > 2 || loose > 0 { note(mut r, icon, .Error, "fold.mismatch", mismatch(look, if odd > 2 { odd } else { 0 }, loose), "nudge shapes that touch without crossing") }
+        if look is .Filled && blank { note(mut r, icon, .Error, "filled.empty", "the filled look is blank", "give one shape the `body` role") }
     }
     r.signature = main.cover(SIGNATURE, .None).px
     r
@@ -211,16 +244,32 @@ pub fn copies(reports: Vec<Report>) -> Vec<Finding> {
         }
     }
     let ink = [mass(r.signature) for r in reports]
+    let rough = [coarse(r.signature) for r in reports]
     for i in 0..reports.len() {
         if ink[i] == 0.0 { continue }
         for j in (i + 1)..reports.len() {
             // Overlap can only be high when the amounts of ink are close.
             if ink[j] < ink[i] * 0.88 || ink[i] < ink[j] * 0.88 { continue }
+            // No more ink can be shared than the coarser picture allows.
+            let most: f32 = 0.0
+            for k in 0..COARSE * COARSE { most += std.f32.min(rough[i][k], rough[j][k]) }
+            if most < (ink[i] + ink[j] - most) * 0.89 { continue }
             if reports[i].path == reports[j].path { continue }
             let s = overlap(reports[i].signature, reports[j].signature)
             if s > 0.9 { out.push(Finding { level: .Warning, code: "duplicate.near", icon: reports[j].name.clone(), message: "covers ${short(s.to_f64() * 100.0, 1)}% of the same ink as `${reports[i].name}`", fix: "make the difference easier to see" }) }
         }
     }
+    out
+}
+
+/// Side of the grid that rules most pairs out early.
+const COARSE: u64 = 6
+
+priv fn coarse(a: Vec<f32>) -> [f32; 36] {
+    let out: [f32; 36] = [0.0; 36]
+    if a.len() < SIGNATURE * SIGNATURE { return out }
+    let k = SIGNATURE / COARSE
+    for y in 0..SIGNATURE { for x in 0..SIGNATURE { out[y / k * COARSE + x / k] += a[y * SIGNATURE + x] } }
     out
 }
 
@@ -240,3 +289,31 @@ priv fn overlap(a: Vec<f32>, b: Vec<f32>) -> f32 {
     }
     if any > 0.0 { both / any } else { 0.0 }
 }
+
+/// Counts the pixels where two covers part, and keeps the widest gap.
+priv fn compare(mut r: Report, want: Cover, have: Cover) -> u64 {
+    let worst: f32 = 0.0
+    let odd: u64 = 0
+    for i in 0..want.px.len() {
+        let gap = (want.px[i] - have.px[i]).abs()
+        if gap > 0.35 { odd += 1 }
+        worst = std.f32.max(worst, gap)
+    }
+    r.worst = std.f64.max(r.worst, worst.to_f64())
+    odd
+}
+
+/// Whether nothing in a drawing belongs to one look only.
+priv fn shown_always(d: Drawing) -> bool {
+    for m in d.marks { if m.only is .Some(_) { return false } }
+    true
+}
+
+/// What `fold.mismatch` says.
+priv fn mismatch(look: Look, odd: u64, loose: u64) -> str {
+    let differs = if odd > 0 { "differs from its layers in ${counted(odd, "place", "places")}" } else { "" }
+    let open = if loose > 0 { "has ${counted(loose, "outline that does not close", "outlines that do not close")}" } else { "" }
+    "the ${look.name()} path $differs${if odd > 0 && loose > 0 { " and " } else { "" }}$open"
+}
+
+priv fn counted(n: u64, one: str, many: str) -> str { if n == 1 { "1 $one" } else { "$n $many" } }

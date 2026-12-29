@@ -28,10 +28,10 @@ priv struct Done { files: u64 = 0, bytes: u64 = 0, failed: Vec<str> = [], symbol
 priv fn put(mut d: Done, path: str, move body: Vec<u8>) needs { std.sys.Fs } {
     let n = body.len()
     try {
-        std.sys.Fs.write(path, body)?
+        write_export(path, body)?
         d.files += 1
         d.bytes += n
-    } catch { std.sys.IoError { kind, .. } => d.failed.push("$path: $kind") }
+    } catch { std.sys.IoError { kind, .. } => d.failed.push(cannot("write", path, kind).why.clone()) }
 }
 
 @derive(std.Json)
@@ -40,13 +40,16 @@ pub struct ManifestIcon { pub name: str, pub group: str, pub tags: Vec<str>, pub
 pub struct Manifest { pub library: str, pub author: str, pub license: str, pub grid: f64, pub count: u64, pub variants: Vec<str>, pub icons: Vec<ManifestIcon> }
 
 /// The look and weight pairs a plan asks for, with their folder names.
-priv fn variants(l: glyphemia.Library, p: Plan) -> Vec<(glyphemia.Look, f64, str)> {
+priv fn variants(l: glyphemia.Library, p: Plan) -> Vec<(glyphemia.Look, f64, str)> fails { Refused } {
     let out: Vec<(glyphemia.Look, f64, str)> = []
     for look in p.looks {
         if p.weights.is_empty() {
             out.push((look, l.family.drawn(), look.name()))
         } else {
-            for w in p.weights { if l.family.weight(w) is .Some(v) { out.push((look, v, "${look.name()}-$w")) } }
+            for w in p.weights {
+                let .Some(v) = l.family.weight(w) else { fail Refused { why: "`$w` is not a weight of this library; use ${std.text.join([x.name.clone() for x in l.family.weights], ", ")} or all" } }
+                out.push((look, v, "${look.name()}-$w"))
+            }
         }
     }
     out
@@ -55,18 +58,18 @@ priv fn variants(l: glyphemia.Library, p: Plan) -> Vec<(glyphemia.Look, f64, str
 /// Builds every icon the plan covers. Files that could not be written are listed, not fatal.
 pub fn build(l: glyphemia.Library, only: Vec<u64>, p: Plan) -> Built needs { std.sys.Fs, std.tasks.Tasks } fails { Refused } {
     let start = std.perf.now_ns()
-    let kinds = variants(l, p)
-    if kinds.is_empty() { fail Refused { why: "no such weight; the library has ${std.text.join([w.name.clone() for w in l.family.weights], ", ")}" } }
+    let kinds = variants(l, p)?
+    if kinds.is_empty() { fail Refused { why: "no look was asked for; use outline, filled or duo" } }
     let dirs: Vec<str> = [p.out.clone()]
     for k in kinds {
         if p.has("svg") { dirs.push("${p.out}/svg/${k.2}") }
         if p.has("motion") { dirs.push("${p.out}/motion/${k.2}") }
         if p.has("lottie") { dirs.push("${p.out}/lottie/${k.2}") }
-        if p.has("apng") { dirs.push("${p.out}/apng/${k.2}") }
+        if p.has("apng") { for s in p.sizes { dirs.push("${p.out}/apng/${k.2}-$s") } }
         if p.has("png") { for s in p.sizes { dirs.push("${p.out}/png/${k.2}-$s") } }
         if p.has("sprite") { dirs.push("${p.out}/sprite") }
     }
-    for d in dirs { try { std.sys.Fs.make_dir_all(d)? } catch { std.sys.IoError { kind, .. } => fail Refused { why: "cannot create `$d`: $kind" } } }
+    for d in dirs { try { std.sys.Fs.make_dir_all(d)? } catch { std.sys.IoError { kind, .. } => fail cannot("make", d, kind) } }
 
     let done = std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> Done { one(l, l.icons[i], kinds, p) })
     let b = Built { icons: only.len() }
@@ -109,7 +112,7 @@ priv fn one(l: glyphemia.Library, icon: glyphemia.Icon, kinds: Vec<(glyphemia.Lo
                 "png" => for s in p.sizes { put(mut d, "${p.out}/png/$dir-$s/${icon.name}.png", drawing.cover(s, .None).canvas(ink).png()) }
                 "motion" if icon.moves() => put(mut d, "${p.out}/motion/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, glyphemia.SvgOptions { motion: true, digits: l.family.digits })))
                 "lottie" if icon.moves() => put(mut d, "${p.out}/lottie/$dir/${icon.name}.json", std.bytes.of_str(drawing.lottie(icon, 240)))
-                "apng" if icon.moves() => for s in p.sizes { put(mut d, "${p.out}/apng/$dir/${icon.name}.png", drawing.apng(icon, s, p.fps, ink)) }
+                "apng" if icon.moves() => for s in p.sizes { put(mut d, "${p.out}/apng/$dir-$s/${icon.name}.png", drawing.apng(icon, s, p.fps, ink)) }
                 "sprite" => {
                     let s = drawing.svg(icon, look, glyphemia.SvgOptions { expand: p.expand, digits: l.family.digits })
                     let from = s.find("viewBox") ?? 0

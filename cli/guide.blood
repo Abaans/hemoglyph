@@ -1,4 +1,22 @@
-/// The guide that `glyphemia guide` prints.
-namespace glyphemia.cli
+/// The guide that `glyphemia guide` prints, and the program that brings it up to date.
+namespace glyphemia.cli.guide
 
-pub const GUIDE: str = "guide pending\n"
+/// The source text of `guide_text.blood` for one version of the guide.
+pub fn source(guide: str) -> str { "/// Generated from docs/guide.md by `blood run glyphemia.cli.guide.main`.\nnamespace glyphemia.cli\n\npub const GUIDE: str = r##\"$guide\"##\n" }
+
+/// Copies docs/guide.md into the command. Run it from the repository root after editing the guide.
+pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio } {
+    try {
+        std.sys.write_text("cli/guide_text.blood", source(std.sys.Fs.read_text("docs/guide.md")?))?
+        0
+    } catch {
+        std.sys.IoError { path, kind } => {
+            std.sys.Stdio.eprintln("cannot copy the guide: `$path`: $kind; run this from the repository root")
+            2
+        }
+        _ => {
+            std.sys.Stdio.eprintln("docs/guide.md is not UTF-8 text")
+            2
+        }
+    }
+}

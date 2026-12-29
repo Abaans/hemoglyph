@@ -1,0 +1,46 @@
+namespace glyphemia.store
+
+const PAIR: str = "library pair\n\nicon still in=a tags=x,y\n  circle 12 12 9\n\nicon moving in=b tags=z\n  motion 800\n  play spin\n  rect 5 5 14 14\n"
+
+test "a build writes every format, and the manifest says what is there" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.tasks.PoolTasks } {
+        let dir = std.r#test.TempDir.with_prefix("gly")?
+        defer tidy(move dir)
+        let l = read(PAIR).library
+        let out = dir.join("dist")?
+        let b = build(l, [0, 1], Plan { out: out.clone(), looks: [.Outline, .Filled], weights: ["bold"], formats: ["svg", "motion", "png", "apng", "lottie", "sprite"], sizes: [16, 24], fps: 5 })?
+        assert b.icons == 2 && b.failed.is_empty()
+        // Per look: 2 svg, 1 motion, 4 png, 2 apng, 1 lottie, 1 sprite. Then the manifest.
+        assert b.files == 23
+        for f in ["svg/outline-bold/still.svg", "motion/filled-bold/moving.svg", "png/outline-bold-16/still.png", "apng/filled-bold-16/moving.png", "apng/filled-bold-24/moving.png", "lottie/outline-bold/moving.json", "sprite/filled-bold.svg"] {
+            assert std.sys.Fs.exists("$out/$f")?
+        }
+        assert !std.sys.Fs.exists("$out/motion/outline-bold/still.svg")?
+        assert (std.sys.Fs.stat("$out/svg/outline-bold/still.svg")?.mode.to_u32() & 292) == 292
+        let text = std.sys.Fs.read_text("$out/manifest.json")?
+        let m = std.json.decode<Manifest>(text)?
+        assert m.library == "pair" && m.count == 2 && m.variants == ["outline-bold", "filled-bold"]
+        assert m.icons[0].name == "still" && m.icons[0].motion_ms == 0 && m.icons[0].tags == ["x", "y"]
+        assert m.icons[1].motion_ms == 800 && m.icons[1].looks == ["outline", "filled"]
+        let total: u64 = 0
+        for s in std.fs_ops.walk_dir(out)? { if std.sys.Fs.stat(s.path)?.kind is .File { total += std.sys.Fs.stat(s.path)?.len } }
+        assert total == b.bytes
+    }
+}
+
+test "a weight the library does not have stops the build" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.tasks.PoolTasks } {
+        let why = try { let _ = build(read(PAIR).library, [0], Plan { out: "/nowhere", weights: ["regular", "heavy"] })?; "" } catch { Refused { why } => why }
+        assert why.contains("`heavy`") && why.contains("light, regular, bold")
+    }
+}
+
+test "a folder that cannot be made is refused" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.tasks.PoolTasks } {
+        let dir = std.r#test.TempDir.with_prefix("gly")?
+        defer tidy(move dir)
+        std.sys.write_text(dir.join("file")?, "x")?
+        let why = try { let _ = build(read(PAIR).library, [0], Plan { out: dir.join("file/dist")? })?; "" } catch { Refused { why } => why, _ => "another failure" }
+        assert why.contains("cannot make")
+    }
+}

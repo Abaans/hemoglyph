@@ -11,6 +11,8 @@ pub struct Mark {
     /// The clearance under an `over` layer, not a layer itself.
     pub halo: bool = false
     pub over: bool = false
+    /// Marks that came forward together share a number. A mark in front is read only against these.
+    pub front: u64 = 0
     pub only: Option<Look> = .None
     pub width: f64 = 1.0
     /// Outermost first, each with its pivot set.
@@ -24,6 +26,7 @@ pub struct Mark {
 pub enum Paint { Fill, Stroke, Both }
 
 /// One mark as a look paints it.
+@derive(Copy)
 pub struct Stroke {
     pub mode: Mode
     pub paint: Paint
@@ -31,6 +34,7 @@ pub struct Stroke {
     pub mark: u64
 }
 
+@derive(Copy)
 pub struct Style {
     pub look: Look = .Outline
     /// Line width in canvas units.
@@ -101,7 +105,8 @@ priv fn round_corners(c: Contour, r: f64) -> Contour {
             out.push(Seg { a, b: a.add(u.mul(k)), c: d.sub(v.mul(k)), d })
         }
     }
-    Contour { segs: out, closed: c.closed }
+    if out.is_empty() { return c.clone() }
+    Contour { segs: out, closed: c.closed, turned: c.turned }
 }
 
 priv fn around(c: Pt, r: f64, deg: f64) -> Pt {
@@ -129,7 +134,7 @@ priv fn shape_path(s: Shape, round: f64) -> Path {
             Path { contours: [round_corners(Contour { segs, closed: false }, round)] }
         }
         .Poly(pts) => polygon(pts, round)
-        .Rect { x, y, w, h, r } => polygon([pt(x, y), pt(x + w, y), pt(x + w, y + h), pt(x, y + h)], std.f64.min(r, std.f64.min(w, h) * 0.5))
+        .Rect { x, y, w, h, r } => polygon([pt(x, y), pt(x + w, y), pt(x + w, y + h), pt(x, y + h)], std.f64.min(std.f64.max(r, round), std.f64.min(w, h) * 0.5))
         .Circle { c, r } => oval(c, r, r)
         .Ellipse { c, rx, ry } => oval(c, rx, ry)
         .Arc { c, r, from, to } => {
@@ -230,7 +235,7 @@ priv struct Frame {
 }
 
 /// Every mark of an icon in canvas units, with dots sized for `width`.
-priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut out: Vec<Mark>) {
+priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut fronts: u64, mut out: Vec<Mark>) {
     if frame.depth > 8 { return }
     let mid = lib.family.center()
     for index in 0..icon.layers.len() {
@@ -247,11 +252,16 @@ priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut out: 
                 let tracks = frame.tracks.clone()
                 carry(l.tracks, frame.m, m.apply(mid), mut tracks)
                 carry(part.tracks, m, m.apply(mid), mut tracks)
-                marks_into(lib, part, Frame { m, tracks, role, only, width: frame.width * l.width, layer: .Some(layer), depth: frame.depth + 1 }, width, mut group)
+                marks_into(lib, part, Frame { m, tracks, role, only, width: frame.width * l.width, layer: .Some(layer), depth: frame.depth + 1 }, width, mut fronts, mut group)
             }
             if l.over {
-                for g in group { if !g.halo { out.push(Mark { path: g.path.clone(), role: g.role, dot: g.dot, full: g.full, halo: true, only: g.only, width: g.width, tracks: g.tracks.clone(), layer }) } }
-                for i in 0..group.len() { group[i].over = true }
+                fronts += 1
+                for g in group { if !g.halo { out.push(Mark { path: g.path.clone(), role: g.role, dot: g.dot, full: g.full, halo: true, front: fronts, only: g.only, width: g.width, tracks: g.tracks.clone(), layer }) } }
+                for i in 0..group.len() {
+                    if group[i].over || group[i].halo { continue }
+                    group[i].over = true
+                    group[i].front = fronts
+                }
             }
             out.append_move(move group)
             continue
@@ -270,8 +280,10 @@ priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut out: 
         let tracks = frame.tracks.clone()
         // A layer turns and grows about its own middle unless told otherwise.
         carry(l.tracks, frame.m, path.bounds().center(), mut tracks)
-        let mark = Mark { path, role, dot, full: l.full, over: l.over, only, width: frame.width * l.width, tracks, layer }
-        if l.over { out.push(Mark { path: mark.path.clone(), role, dot, full: l.full, halo: true, only, width: mark.width, tracks: mark.tracks.clone(), layer }) }
+        if l.over { fronts += 1 }
+        let front = if l.over { fronts } else { 0 }
+        let mark = Mark { path, role, dot, full: l.full, over: l.over, front, only, width: frame.width * l.width, tracks, layer }
+        if l.over { out.push(Mark { path: mark.path.clone(), role, dot, full: l.full, halo: true, front, only, width: mark.width, tracks: mark.tracks.clone(), layer }) }
         out.push(move mark)
     }
 }
@@ -339,7 +351,7 @@ priv fn edge_distance(shape: Vec<Vec<Pt>>, p: Pt) -> f64 {
 /// A region the filled look has inked or cleared so far.
 priv struct Region { shape: Vec<Vec<Pt>>, ink: bool }
 
-priv fn is_inked(regions: Vec<Region>, p: Pt) -> bool {
+priv fn is_inked(regions: [Region], p: Pt) -> bool {
     let i = regions.len()
     while i > 0 {
         i -= 1
@@ -349,7 +361,7 @@ priv fn is_inked(regions: Vec<Region>, p: Pt) -> bool {
 }
 
 /// Reads a layer's part from where it lies.
-priv fn infer(m: Mark, regions: Vec<Region>, width: f64) -> Role {
+priv fn infer(m: Mark, regions: [Region], width: f64) -> Role {
     let closed = m.dot || m.path.is_closed()
     let within: u64 = 0
     let outside: u64 = 0
@@ -369,7 +381,7 @@ priv fn infer(m: Mark, regions: Vec<Region>, width: f64) -> Role {
         if within == 0 && outside == 0 && is_inked(regions, m.path.bounds().center()) { return .Hole }
         return .Body
     }
-    if m.over || within == 0 { return .Line }
+    if within == 0 { return .Line }
     if outside == 0 { return .Cut }
     .Invert
 }
@@ -379,8 +391,55 @@ priv fn stops_at(regions: Vec<Region>, p: Pt, width: f64) -> bool {
     false
 }
 
-/// Runs the ends of a cut past the silhouette when they stop at it, so no sliver is left.
-priv fn reach(p: Path, regions: Vec<Region>, width: f64) -> Path {
+/// The distance from `p` to the nearest point of a centerline.
+priv fn centerline_gap(path: Path, p: Pt) -> f64 {
+    let best: f64 = 1000000.0
+    for c in path.contours {
+        for s in c.segs {
+            let n = s.pieces(0.02)
+            let last = s.a
+            for i in 1..=n {
+                let q = s.at(i.to_f64() / n.to_f64())
+                let v = q.sub(last)
+                let t = std.f64.clamp(p.sub(last).dot(v) / std.f64.max(v.dot(v), 0.000000000001), 0.0, 1.0)
+                best = std.f64.min(best, p.dist(last.add(v.mul(t))))
+                last = q
+            }
+        }
+    }
+    best
+}
+
+/// How far a cut of radius `r` may run on from `p` before it nicks a layer it does not meet yet.
+priv fn room(d: Drawing, p: Pt, dir: Pt, width: f64, r: f64, gap: f64) -> f64 {
+    let far = width
+    for s in d.ink {
+        let m = d.marks[s.mark]
+        if !(s.mode is .Add) || m.halo { continue }
+        let keep = r + s.width * 0.5
+        // The shape the cut stops at is the one to run past, and one it already meets is cut as drawn.
+        if centerline_gap(m.path, p) < std.f64.max(keep, width * 0.75) { continue }
+        // Under the clearing of a shape in front, there is nothing left to nick.
+        let free: f64 = 0.0
+        for i in (s.mark + 1)..d.marks.len() {
+            let h = d.marks[i]
+            if h.halo && centerline_gap(h.path, p) < width * 0.75 { free = gap + width * 0.5 - r }
+        }
+        for i in 1..=16u64 {
+            let t = width * i.to_f64() / 16.0
+            if t > far { break }
+            if t <= free { continue }
+            if centerline_gap(m.path, p.add(dir.mul(t))) < keep {
+                far = width * (i - 1).to_f64() / 16.0
+                break
+            }
+        }
+    }
+    far
+}
+
+/// Runs the ends of a cut of radius `r` past the silhouette when they stop at it, so no sliver is left.
+priv fn reach(p: Path, d: Drawing, regions: Vec<Region>, width: f64, r: f64, gap: f64) -> Path {
     let out = Path {}
     for c in p.contours {
         let k = c.clone()
@@ -388,12 +447,15 @@ priv fn reach(p: Path, regions: Vec<Region>, width: f64) -> Path {
             let last = c.segs[c.segs.len() - 1]
             let first = c.segs[0]
             let tail = stops_at(regions, last.d, width)
-            if tail { k.segs.push(Seg.straight(last.d, last.d.add(last.heading(true).mul(width)))) }
+            let on = last.heading(true)
+            let end = last.d.add(on.mul(if tail { room(d, last.d, on, width, r, gap) } else { 0.0 }))
+            if tail { k.segs.push(Seg.straight(last.d, end)) }
             if stops_at(regions, first.a, width) {
+                let back = first.heading(false).mul(-1.0)
                 k.segs = []
-                k.segs.push(Seg.straight(first.a.sub(first.heading(false).mul(width)), first.a))
+                k.segs.push(Seg.straight(first.a.add(back.mul(room(d, first.a, back, width, r, gap))), first.a))
                 for s in c.segs { k.segs.push(s) }
-                if tail { k.segs.push(Seg.straight(last.d, last.d.add(last.heading(true).mul(width)))) }
+                if tail { k.segs.push(Seg.straight(last.d, end)) }
             }
         }
         out.contours.push(move k)
@@ -406,7 +468,7 @@ priv fn seat(lib: Library, icon: Icon) -> Affine {
     if icon.fit is .None { return Affine {} }
     let drawn = lib.family.drawn()
     let marks: Vec<Mark> = []
-    marks_into(lib, icon, Frame {}, drawn, mut marks)
+    marks_into(lib, icon, Frame {}, drawn, mut 0, mut marks)
     let mid = lib.family.center()
     let b = Box2 {}
     for m in marks {
@@ -443,9 +505,13 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
     let tracks: Vec<Track> = []
     carry(icon.tracks, root, root.apply(mid), mut tracks)
     let all: Vec<Mark> = []
-    marks_into(lib, icon, Frame { m: root, tracks }, w, mut all)
+    let fronts: u64 = 0
+    marks_into(lib, icon, Frame { m: root, tracks }, w, mut fronts, mut all)
     let d = Drawing { corners: style.corners, grid: fam.grid }
     let regions: Vec<Region> = []
+    // Where the regions of each front begin.
+    let floors = Vec.filled<u64>(fronts + 1, std.u64.MAX)
+    floors[0] = 0
     for m0 in all {
         if m0.only is .Some(look) && look != style.look { continue }
         let m = m0.clone()
@@ -453,20 +519,21 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
         let lw = w * m.width
         let role = m.role
         if style.look is .Outline {
-            d.ink.push(line_look(m, i, lw, fam.gap))
+            if shows_line(m) { d.ink.push(line_look(m, i, lw, fam.gap)) }
             d.marks.push(move m)
             continue
         }
         if m.halo {
+            if floors[m.front] == std.u64.MAX { floors[m.front] = regions.len() }
             // A halo clears whatever its layer covers.
             if role is .Body || m.dot || m.path.is_closed() {
                 regions.push(Region { shape: outline_points(m.path.shut()), ink: false })
             }
         } else if role is .Auto {
-            role = infer(m, regions, lw)
+            role = infer(m, regions.view_of()[floors[m.front]..], lw)
         }
         if style.look is .Duo {
-            d.ink.push(line_look(m, i, lw, fam.gap))
+            if shows_line(m) { d.ink.push(line_look(m, i, lw, fam.gap)) }
             if m.halo {
                 d.tint.push(line_look(m, i, lw, fam.gap))
             } else if role is .Body && !m.dot {
@@ -487,11 +554,12 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
                     d.ink.push(Stroke { mode: .Cut, paint: .Fill, width: 0.0, mark: i })
                 }
                 .Cut => {
-                    m.path = reach(m.path, regions, lw)
-                    d.ink.push(Stroke { mode: .Cut, paint: .Stroke, width: lw * fam.cut, mark: i })
+                    // A solid cut keeps its shape; only a line runs on.
+                    if !m.full { m.path = reach(m.path, d, regions, lw, lw * fam.cut * 0.5, fam.gap) }
+                    d.ink.push(Stroke { mode: .Cut, paint: within_paint(m), width: lw * fam.cut, mark: i })
                 }
-                .Invert => d.ink.push(Stroke { mode: .Invert, paint: .Stroke, width: lw, mark: i })
-                _ => d.ink.push(Stroke { mode: .Add, paint: paint_for(m, m.full), width: lw, mark: i })
+                .Invert => d.ink.push(Stroke { mode: .Invert, paint: within_paint(m), width: lw, mark: i })
+                _ => if shows_line(m) { d.ink.push(Stroke { mode: .Add, paint: paint_for(m, m.full), width: lw, mark: i }) }
             }
         }
         if !m.halo && (role is .Body | .Hole) { regions.push(Region { shape: outline_points(m.path.shut()), ink: role is .Body }) }
@@ -503,6 +571,12 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
 
 /// Marks without a line of their own only fill.
 priv fn paint_for(m: Mark, solid: bool) -> Paint { if m.dot || m.width == 0.0 { .Fill } else if solid { .Both } else { .Stroke } }
+
+/// How a mark that cuts or inverts is painted: a line, unless it is solid in every look.
+priv fn within_paint(m: Mark) -> Paint { if m.dot || m.full { paint_for(m, true) } else { .Stroke } }
+
+/// Whether a mark has anything to show as a line: a width, or a surface that is always solid.
+priv fn shows_line(m: Mark) -> bool { m.width > 0.0 || m.full || m.dot || m.halo }
 
 /// How a mark looks when everything is a line.
 priv fn line_look(m: Mark, i: u64, lw: f64, gap: f64) -> Stroke {
@@ -535,7 +609,7 @@ priv fn plies_of(d: Drawing, strokes: Vec<Stroke>, t: Option<f64>) -> Vec<Ply> {
             }
         }
         if s.paint is .Stroke | .Both {
-            let line = if pose.draw < 1.0 { Path { contours: [c.trim(0.0, drawn_part(pose.draw)) for c in m.path.contours] } } else { m.path.clone() }
+            let line = if pose.draw < 1.0 { Path { contours: [c.drawn(drawn_part(pose.draw)) for c in m.path.contours] } } else { m.path.clone() }
             let ink = line.ink(nib)
             shape.contours.append_move(move ink.contours)
         }

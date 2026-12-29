@@ -139,7 +139,14 @@ priv fn side_into(mut out: Vec<Seg>, c: Contour, d: f64, corners: Corners) {
 pub fn Contour.ink(c: Contour, nib: Nib) -> Path {
     let r = nib.width * 0.5
     let segs = [s for s in c.segs if s.a.dist(s.d) > 0.000001 || !s.line]
-    if segs.is_empty() { return Path {} }
+    if segs.is_empty() {
+        // Round ends meet around a point and make a dot, as in SVG.
+        if r <= 0.0 || c.segs.is_empty() || !(nib.corners is .Round) { return Path {} }
+        let dot: Vec<Seg> = []
+        let at = c.segs[0].a
+        round_into(mut dot, at, pt(at.x, at.y - r), pt(at.x, at.y - r), std.f64.TAU)
+        return Path { contours: [Contour { segs: dot, closed: true }] }
+    }
     let src = Contour { segs, closed: c.closed }
     let back = src.flip()
     let left: Vec<Seg> = []

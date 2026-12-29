@@ -1,5 +1,5 @@
 #!/bin/sh
-# Rebuilds the brand files from brand/mark.gly. Needs rsvg-convert, and iconutil on macOS.
+# Rebuilds the brand files from brand/mark.gly and brand/wordmark.gly. Needs rsvg-convert, and iconutil on macOS.
 # usage: scripts/brand.sh path/to/glyphemia
 set -eu
 cd "$(dirname "$0")/.."
@@ -11,6 +11,12 @@ d=$("$bin" render brand/mark.gly mark --look filled --format path)
 mark() { printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%s" fill-rule="evenodd" d="%s"/></svg>\n' "$1" "$d"; }
 mark '#E3262B' > brand/mark.svg
 mark '#F6EEE6' > brand/mark-bone.svg
+
+letters=$("$bin" render brand/wordmark.gly letters --look filled --format path)
+drop=$("$bin" render brand/wordmark.gly drop --look filled --format path)
+word() { printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 23 138 31"><title>glyphemia</title><path fill="%s" fill-rule="evenodd" d="%s"/><path fill="%s" d="%s"/></svg>\n' "$1" "$letters" "$2" "$drop"; }
+word '#F6EEE6' '#FF4238' > brand/wordmark-dark.svg
+word '#2A0D10' '#C9202A' > brand/wordmark-light.svg
 
 # The tile is Apple's 1024 grid: an 824 square with a continuous corner.
 cat > brand/icon.svg <<SVG

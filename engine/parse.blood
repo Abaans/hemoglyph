@@ -454,7 +454,7 @@ priv fn icon_statement(text: str, base: u64, words: Vec<str>, toks: Vec<Tok>, mu
                 r.say(.Error, "motion.preset", col, "`$name` is not a preset", did_you_mean(name, PRESETS))
                 return
             }
-            while (try tracks.remove(0)).ok() is .Some(t) { push_track(mut r, move t) }
+            for t in move tracks { push_track(mut r, move t) }
         }
         _ => layer_statement(text, base, words, toks, mut r)
     }

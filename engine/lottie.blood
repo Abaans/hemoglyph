@@ -62,7 +62,7 @@ priv fn shapes_of(r: Reel, d: Drawing, s: Stroke) -> str {
     let parts: Vec<str> = []
     if s.paint is .Stroke | .Both {
         let caps = match r.corners { .Round => "\"lc\":2,\"lj\":2", .Sharp => "\"lc\":1,\"lj\":1,\"ml\":4" }
-        let items = [sh(c, r.k) for c in m.path.contours]
+        let items = [sh(if draw is .Some(_) { c.as_written() } else { c.clone() }, r.k) for c in m.path.contours]
         if draw is .Some(i) {
             let e = keyed(r, m.tracks[i], |v: f64| num(100.0 * (1.0 - 1.2 * (1.0 - v))))
             items.push("{\"ty\":\"tm\",\"s\":{\"a\":0,\"k\":0},\"e\":$e,\"o\":{\"a\":0,\"k\":0},\"m\":1}")
@@ -126,18 +126,20 @@ priv fn layers_of(mut r: Reel, d: Drawing, strokes: Vec<Stroke>) -> Vec<str> {
                 layer_json(r, 1, "\"ty\":4,\"td\":1", ",\"shapes\":[$shapes]", "100")
             ]
         }
-        let line = if s.paint is .Fill { Path {} } else { m.path.ink(Nib { width: s.width, corners: d.corners }) }
+        let shape = if s.paint is .Stroke { Path {} } else { m.path.shut() }
+        if !(s.paint is .Fill) {
+            let line = m.path.ink(Nib { width: s.width, corners: d.corners })
+            shape.contours.append_move(move line.contours)
+        }
         if s.mode is .Invert {
-            let under = fold_all(base.clone())
-            let beyond = fold_all([Ply { shape: line.clone() }, Ply { mode: .Cut, shape: under.path }])
+            let under = fold_all(base)
+            let beyond = fold_all([Ply { shape: shape.clone() }, Ply { mode: .Cut, shape: under.path }])
             if !beyond.path.is_empty() {
                 let items = [sh(c, r.k) for c in beyond.path.contours]
                 items.push("{\"ty\":\"fl\",\"c\":{\"a\":0,\"k\":[0,0,0,1]},\"o\":{\"a\":0,\"k\":100},\"r\":1}")
                 layers.push(layer_json(r, layers.len() + 1, "\"ty\":4", ",\"shapes\":[${group(items, rest_tr())}]", "100"))
             }
         }
-        let shape = if s.paint is .Stroke { Path {} } else { m.path.shut() }
-        shape.contours.append_move(move line.contours)
         base.push(Ply { mode: s.mode, shape })
     }
     flipped(layers)

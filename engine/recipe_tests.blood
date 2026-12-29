@@ -145,3 +145,191 @@ test "png files carry their header, pixels and a checksum" {
     let a = d.apng(l.icons[0], 24, 10, Ink {})
     assert std.text.from_utf8_lossy(a).contains("acTL")
 }
+
+/// Coverage at a canvas point of an icon drawn from `body`, on a grid four pixels to the unit.
+priv fn ink_at(body: str, look: Look, t: Option<f64>, at: Pt) -> f32 {
+    let l = one(body)
+    let c = l.draw(l.icons[0], l.family.style(look, 1.5)).cover(96, t)
+    c.px[(at.y * 4.0).to_u64() * 96 + (at.x * 4.0).to_u64()]
+}
+
+priv fn inked(body: str, look: Look, at: Pt) -> bool { ink_at(body, look, .None, at) > 0.9 }
+
+test "a drawn line starts where the recipe starts it, whichever way it bends" {
+    let draw = "  key draw 0:0 1:1 ease=linear\n"
+    for shape in ["line 3 12 21 12", "path M3 12C6 11 18 11 21 12", "path M3 12C6 13 18 13 21 12", "line 21 12 3 12 mirror=12 scale=-1,1 only=outline"] {
+        assert ink_at("  $shape\n$draw", .Outline, .Some(0.5), pt(5.0, 12.0)) > 0.4
+    }
+    // Reflected, so it draws from the right.
+    let right = "  path M3 12C6 13 18 13 21 12 scale=-1,1\n$draw"
+    assert ink_at(right, .Outline, .Some(0.5), pt(19.0, 12.0)) > 0.4 && ink_at(right, .Outline, .Some(0.5), pt(5.0, 12.0)) == 0.0
+    let left = "  path M3 12C6 13 18 13 21 12\n$draw"
+    assert ink_at(left, .Outline, .Some(0.5), pt(19.0, 12.0)) == 0.0
+    let l = one(left)
+    let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+    assert d.svg(l.icons[0], .Outline, SvgOptions { motion: true }).contains("d=\"M3 12c")
+    assert d.lottie(l.icons[0], 240).contains("\"v\":[[30,120],[210,120]]")
+}
+
+test "a part in front keeps its own cuts" {
+    let l = parse("part card\n  rect 4 4 16 16 2\n  line 8 12 16 12\nicon a\n  circle 6 6 4\n  use card over\nicon b\n  rect 2 2 20 20\n  line 12 6 12 18 over\npart both\n  rect 4 4 16 16 2\n  line 12 8 12 16 over\n  line 7 7 7 17\nicon c\n  use both over\n").library
+    let filled = [l.draw(i, l.family.style(.Filled, 1.5)).cover(24, .None) for i in l.icons]
+    assert filled[0].px[12 * 24 + 12] < 0.6 && filled[0].px[8 * 24 + 12] > 0.99
+    // A lone line in front stays ink on its own clearing.
+    assert filled[1].px[12 * 24 + 11] > 0.7 && filled[1].px[12 * 24 + 10] < 0.1
+    assert filled[2].px[12 * 24 + 6] < 0.6 && filled[2].px[12 * 24 + 11] > 0.7
+}
+
+test "a surface without a line shows only where a look fills it" {
+    let tint = "  rect 4 4 16 16 body w=0 only=duo\n"
+    let c = ink_at(tint, .Duo, .None, pt(12.0, 12.0))
+    assert (c - 0.2).abs() < 0.01
+    assert !inked("  rect 4 4 16 16 body w=0\n", .Outline, pt(12.0, 12.0))
+    assert inked("  rect 4 4 16 16 body w=0\n", .Filled, pt(12.0, 12.0))
+    for shape in ["path M8 8H16L12 14", "path M8 8H16L12 14z", "circle 12 10 2"] {
+        assert inked("  rect 4 4 16 16\n  $shape full w=0\n", .Outline, pt(12.0, 10.0))
+        assert ink_at("  rect 4 4 16 16\n  $shape full w=0\n", .Filled, .None, pt(12.0, 10.0)) == 0.0
+    }
+}
+
+test "a mismatch says what is wrong" {
+    assert mismatch(.Filled, 0, 1) == "the filled path has 1 outline that does not close"
+    assert mismatch(.Duo, 0, 3) == "the duo path has 3 outlines that do not close"
+    assert mismatch(.Outline, 7, 0) == "the outline path differs from its layers in 7 places"
+    assert mismatch(.Outline, 7, 1) == "the outline path differs from its layers in 7 places and has 1 outline that does not close"
+}
+
+test "a line of no length is a dot with round corners, and a finding with sharp ones" {
+    for shape in ["line 12 12 12 12", "line 12 12 12 12 r=1", "path M12 12h0", "path M12 12z"] {
+        assert inked("  $shape\n", .Outline, pt(12.0, 12.0))
+        let l = one("  circle 12 12 9\n  $shape\n")
+        let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+        let s = d.svg(l.icons[0], .Outline, SvgOptions {})
+        assert s.contains("M12 12h0") || s.contains("m0 9h0")
+        assert codes(l.inspect(l.icons[0]).findings).is_empty()
+        l.family.corners = .Sharp
+        let found = l.inspect(l.icons[0]).findings
+        assert codes(found) == ["shape.length"] && found[0].line == 3
+    }
+}
+
+test "a cut that runs past the edge leaves its neighbours whole" {
+    let body = "  rect 3 4 10 16\n  rect 15.6 9 5 6 1\n"
+    let cut = "  line 7 12 13 12\n"
+    // It clears the edge of its own shape,
+    assert ink_at("$body$cut", .Filled, .None, pt(13.4, 12.0)) < 0.1
+    // and the shape beside it is as it was.
+    for x in [14.9f64, 15.1, 15.4] { assert (ink_at(body, .Filled, .None, pt(x, 12.0)) - ink_at("$body$cut", .Filled, .None, pt(x, 12.0))).abs() < 0.01 }
+}
+
+/// Reads back what `apng` and `Canvas.png` write: every frame on show, with how long it stays.
+priv fn frames_in(file: Vec<u8>) -> Vec<(Canvas, u32)> {
+    let out: Vec<(Canvas, u32)> = []
+    let kind: u8 = 0
+    let colors: Vec<u32> = []
+    let show = Canvas { w: 0, h: 0, px: [] }
+    let area = Area { x: 0, y: 0, w: 0, h: 0 }
+    let ms: u32 = 0
+    let at: u64 = 8
+    while at < file.len() {
+        let len = big(file, at)
+        let name = std.text.from_utf8_lossy(file.slice(at + 4, at + 8))
+        let b = file.slice(at + 8, at + 8 + len)
+        assert std.hash.crc32(file.view_of()[at + 4..at + 8 + len]) == big(file, at + 8 + len).to_u32()
+        at += len + 12
+        match name {
+            "IHDR" => {
+                show = Canvas { w: big(b, 0), h: big(b, 4), px: Vec.filled<u8>(big(b, 0) * big(b, 4) * 4, 0) }
+                area = Area { x: 0, y: 0, w: show.w, h: show.h }
+                kind = b[9]
+            }
+            "PLTE" => for i in 0..len / 3 { colors.push((255u32 << 24) | (b[i * 3].to_u32() << 16) | (b[i * 3 + 1].to_u32() << 8) | b[i * 3 + 2].to_u32()) }
+            "tRNS" => for i in 0..len { colors[i] = (colors[i] & 16777215) | (b[i].to_u32() << 24) }
+            "fcTL" => {
+                area = Area { w: big(b, 4), h: big(b, 8), x: big(b, 12), y: big(b, 16) }
+                ms = b[20].to_u32() * 256 + b[21].to_u32()
+                assert b[24] == 0 && b[25] == 0
+            }
+            "IDAT" | "fdAT" => {
+                let px = (try std.compress.deflate.inflate_zlib(if name == "fdAT" { b.slice(4, len) } else { b.clone() }, std.compress.deflate.Options.default())).ok() ?? []
+                let step: u64 = match kind { 0 | 3 => 1, 4 => 2, 2 => 3, _ => 4 }
+                let row = area.w * step + 1
+                assert px.len() == row * area.h
+                for y in 0..area.h {
+                    assert px[y * row] == 0
+                    for x in 0..area.w {
+                        let p = y * row + 1 + x * step
+                        let to = ((area.y + y) * show.w + area.x + x) * 4
+                        let (r, g, bl, a) = match kind {
+                            0 => (px[p], px[p], px[p], 255u8)
+                            2 => (px[p], px[p + 1], px[p + 2], 255u8)
+                            3 => { let c = colors[px[p].to_u64()]; (((c >> 16) & 255).to_u8(), ((c >> 8) & 255).to_u8(), (c & 255).to_u8(), (c >> 24).to_u8()) }
+                            4 => (px[p], px[p], px[p], px[p + 1])
+                            _ => (px[p], px[p + 1], px[p + 2], px[p + 3])
+                        }
+                        show.px[to] = r
+                        show.px[to + 1] = g
+                        show.px[to + 2] = bl
+                        show.px[to + 3] = a
+                    }
+                }
+                out.push((Canvas { w: show.w, h: show.h, px: show.px.clone() }, ms))
+            }
+            _ => {}
+        }
+    }
+    out
+}
+
+priv fn big(b: Vec<u8>, at: u64) -> u64 { (b[at].to_u64() << 24) | (b[at + 1].to_u64() << 16) | (b[at + 2].to_u64() << 8) | b[at + 3].to_u64() }
+
+test "stills keep every pixel in the smallest layout that holds them" {
+    let l = one("  circle 12 12 9\n  dot 12 12\n")
+    let shape = l.draw(l.icons[0], l.family.style(.Outline, 1.5)).cover(64, .None)
+    let many = Canvas.filled(40, 30, Ink { r: 9, g: 9, b: 9 })
+    for i in 0..many.px.len() { many.px[i] = ((i * i / 7 + i) % 251).to_u8() }
+    let grey = Canvas { w: 40, h: 30, px: many.px.clone() }
+    for i in 0..grey.px.len() / 4 { for k in 1..3u64 { grey.px[i * 4 + k] = grey.px[i * 4] } }
+    let solid = Canvas { w: 40, h: 30, px: many.px.clone() }
+    for i in 0..solid.px.len() / 4 { solid.px[i * 4 + 3] = 255 }
+    let paper = Canvas.filled(64, 64, Ink { r: 255, g: 250, b: 240 })
+    paper.paint(shape, 0, 0, Ink { r: 200, g: 20, b: 30 })
+    let made = [(shape.canvas(Ink { r: 200, g: 20, b: 30 }), 3u8), (move paper, 3u8), (move grey, 4u8), (move solid, 2u8), (move many, 6u8)]
+    for m in made {
+        let file = m.0.png()
+        assert file[25] == m.1
+        let got = frames_in(file)
+        assert got.len() == 1 && got[0].0.px == m.0.px
+    }
+}
+
+test "an animation stores only what changes and plays back every frame" {
+    let l = one("  motion 1000\n  rect 4 4 16 16 2\n  dot 12 12\n  key x 0:0 0.4:0 0.6:3 1:3\n")
+    let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+    let file = d.apng(l.icons[0], 48, 20, Ink { r: 30, g: 60, b: 90 })
+    let got = frames_in(file)
+    let at: u32 = 0
+    let k: u64 = 0
+    for i in 0..20u64 {
+        // The picture on show when frame `i` begins.
+        while k + 1 < got.len() && at + got[k].1 <= i.to_u32() * 50 {
+            at += got[k].1
+            k += 1
+        }
+        assert got[k].0.px == d.cover(48, .Some(i.to_f64() / 20.0)).canvas(Ink { r: 30, g: 60, b: 90 }).px
+    }
+    assert got.len() < 8
+    let whole: u32 = 0
+    for g in got { whole += g.1 }
+    assert whole == 1000
+    let still = d.apng(l.icons[0], 48, 20, Ink {})
+    assert still.len() < 3 * d.cover(48, .None).canvas(Ink {}).png().len()
+}
+
+test "a rect rounds its corners by its fifth number or by r=" {
+    let a = one("  rect 4 4 16 16 5\n")
+    let b = one("  rect 4 4 16 16 r=5\n")
+    let x = a.draw(a.icons[0], a.family.style(.Filled, 1.5)).svg(a.icons[0], .Filled, SvgOptions {})
+    assert x == b.draw(b.icons[0], b.family.style(.Filled, 1.5)).svg(b.icons[0], .Filled, SvgOptions {})
+    assert !inked("  rect 4 4 16 16 r=5\n", .Filled, pt(4.0, 4.0))
+}

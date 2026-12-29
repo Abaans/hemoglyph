@@ -1,10 +1,18 @@
 library first author=Glyphemia license=CC0-1.0
+  grid 24
+  live 20
+  weights light=1.25 regular=1.5 bold=2
+  corners round
+  cut 1
+  gap 1.5
+  dot .8
+  digits 2
 
 icon bell in=communication tags=notification,alert,ring
   motion 1200
-  path M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 7.5H4c0-1 2-2.5 2-7.5z
   play ring about=12,3
-  path M10 20.5a2.2 2.2 0 0 0 4 0 line
+  path M6.25 9a5.75 5.75 0 0 1 11.5 0c0 5 2 6 2 7.25H4.25c0-1.25 2-2.25 2-7.25z
+  path M10 19.25a2.2 2.2 0 0 0 4 0
 
 icon camera in=media tags=photo,picture
   path M3 8.5a2 2 0 0 1 2-2h2.5L9 4h6l1.5 2.5H19a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z
@@ -38,7 +46,7 @@ icon search-off in=action tags=find,none
 icon sun in=weather tags=day,light
   motion 6000
   circle 12 12 4
-  line 12 2.75 12 5 repeat=8 about=12,12
+  line 12 2.75 12 5 about=12,12 repeat=8
   play spin about=12,12
 
 icon star in=shape tags=favorite,rate

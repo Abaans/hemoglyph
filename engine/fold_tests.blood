@@ -80,3 +80,23 @@ test "shapes that touch, share edges or nearly coincide fold cleanly in every lo
         }
     }
 }
+
+test "a fold is the same at any size, and in storage that was used before" {
+    let w = Bench.new()
+    let last = ""
+    for k in [1.0f64, 64.0, 4096.0] {
+        // At the largest, points no longer fit the short sort key.
+        let at = Affine { a: k, d: k }
+        let plies = [
+            Ply { shape: Shape.Rect { x: 3.0, y: 3.0, w: 12.0, h: 12.0, r: 0.0 }.path(0.0).map(at) }
+            Ply { shape: Shape.Rect { x: 9.0, y: 9.0, w: 12.0, h: 12.0, r: 0.0 }.path(0.0).map(at) }
+            Ply { mode: .Cut, shape: Shape.Poly { pts: [pt(6.0, 6.0), pt(18.0, 12.0), pt(6.0, 18.0)] }.path(0.0).map(at) }
+        ]
+        let got = fold(plies, mut w)
+        assert got.loose == 0
+        let s = got.path.map(Affine { a: 1.0 / k, d: 1.0 / k }).svg(1)
+        if !last.is_empty() { assert s == last }
+        last = s
+    }
+    assert !last.is_empty()
+}

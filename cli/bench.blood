@@ -1,127 +1,203 @@
-/// Times the engine a stage at a time, and says exactly what each number covers.
+/// Times the engine a stage at a time, and keeps what was authored apart from what was derived.
 namespace glyphemia.cli
 
+/// What people and agents wrote.
 @derive(std.Json)
-pub struct BenchOut {
-    /// Icons a person or an agent wrote.
-    pub authored: u64
-    pub statements: u64
-    pub recipe_bytes: u64
-    pub groups: u64
-    /// Icons whose outline no other icon draws.
-    pub distinct: u64
-    pub exact_copies: u64
-    pub near_copies: u64
-    /// Icons whose filled look differs from the outline.
-    pub filled_differs: u64
-    pub moving: u64
-    /// Looks times weights, per icon.
-    pub variants: u64
-    pub threads: u64
-    pub runs: u64
-    pub parse_ms: f64
-    pub svg_ms: f64
-    pub svg_files: u64
-    pub svg_bytes: u64
-    pub raster_ms: f64
-    pub check_ms: f64
-    pub compare_ms: f64
-    pub write_ms: f64
-    pub written: u64
-}
+pub struct AuthoredOut { pub files: u64, pub bytes: u64, pub icons: u64, pub parts: u64, pub layers: u64, pub groups: u64, pub moving: u64 }
 
-priv fn median(v: Vec<f64>) -> f64 {
-    let s = v.clone()
-    s.sort_by_key(|x: f64| (x * 1000.0).to_u64())
-    if s.is_empty() { 0.0 } else { s[s.len() / 2] }
-}
+/// What the engine makes from it. Drawings are icons times looks times weights, and are not icons.
+@derive(std.Json)
+pub struct DerivedOut { pub looks: u64, pub weights: u64, pub drawings: u64, pub svg_bytes: u64, pub files: u64, pub bytes: u64 }
 
-priv fn brief(v: f64) -> str { glyphemia.short(v, 2) }
+@derive(std.Json)
+pub struct ConceptsOut { pub distinct: u64, pub exact_copies: u64, pub near_pairs: u64, pub filled_differs: u64 }
+
+/// Milliseconds over the timed runs.
+@derive(std.Json)
+pub struct TimingOut { pub median: f64, pub low: f64, pub high: f64 }
+
+@derive(std.Json)
+pub struct StageOut { pub name: str, pub covers: str, pub items: u64, pub one_worker: TimingOut, pub all_workers: Option<TimingOut> }
+
+@derive(std.Json)
+pub struct BenchOut { pub ok: bool, pub workers: u64, pub runs: u64, pub authored: AuthoredOut, pub derived: DerivedOut, pub concepts: ConceptsOut, pub stages: Vec<StageOut> }
+
+/// The clock readings of one pass over every stage, in stage order.
+priv struct Pass { ms: Vec<f64> = [], svg_bytes: u64 = 0, files: u64 = 0, bytes: u64 = 0 }
 
 priv fn since(t: u64) -> f64 { (std.perf.now_ns() - t).to_f64() / 1000000.0 }
 
-priv fn bench(o: BenchOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { glyphemia.store.Refused } {
+/// The middle reading, with the fastest and the slowest.
+priv fn timing(v: Vec<f64>) -> TimingOut {
+    if v.is_empty() { return TimingOut { median: 0.0, low: 0.0, high: 0.0 } }
+    let s: Vec<u64> = [(x * 1000000.0).to_u64() for x in v]
+    s.sort()
+    let n = s.len()
+    let mid = if n % 2 == 1 { s[n / 2].to_f64() } else { (s[n / 2 - 1] + s[n / 2]).to_f64() * 0.5 }
+    TimingOut { median: mid / 1000000.0, low: s[0].to_f64() / 1000000.0, high: s[n - 1].to_f64() / 1000000.0 }
+}
+
+const ALL_LOOKS: Vec<glyphemia.Look> = [.Outline, .Filled, .Duo]
+
+/// Every parallel stage once, on whatever workers the caller provides.
+priv fn pass(l: glyphemia.Library, out: Option<str>) -> Pass needs { std.sys.Fs, std.tasks.Tasks } fails { glyphemia.store.Refused } {
+    let r = Pass {}
+    let all = [i for i in 0..l.icons.len()]
+    let widths = [w.width for w in l.family.weights]
+    let looks = ALL_LOOKS
+
+    let t = std.perf.now_ns()
+    let _ = std.tasks.par_map_dynamic(all.view_of(), 4, |i: u64| -> u64 {
+        let n: u64 = 0
+        for k in looks { for w in widths { n += glyphemia.fold_all(l.draw(l.icons[i], l.family.style(k, w)).ink_plies(.None)).path.contours.len() } }
+        n
+    })
+    r.ms.push(since(t))
+
+    t = std.perf.now_ns()
+    let sizes = std.tasks.par_map_dynamic(all.view_of(), 4, |i: u64| -> u64 {
+        let n: u64 = 0
+        for k in looks { for w in widths { n += l.draw(l.icons[i], l.family.style(k, w)).svg(l.icons[i], k, glyphemia.SvgOptions { expand: true, digits: l.family.digits }).len() } }
+        n
+    })
+    r.ms.push(since(t))
+    for b in sizes { r.svg_bytes += b }
+
+    t = std.perf.now_ns()
+    let _ = std.tasks.par_map_dynamic(all.view_of(), 4, |i: u64| -> u64 { l.draw(l.icons[i], l.family.style(.Outline, l.family.drawn())).cover(96, .None).canvas(glyphemia.Ink {}).png().len() })
+    r.ms.push(since(t))
+
+    t = std.perf.now_ns()
+    let _ = glyphemia.store.inspect(l, all)
+    r.ms.push(since(t))
+
+    if out is .Some(dir) {
+        let b = glyphemia.store.build(l, all, glyphemia.store.Plan { out: dir.clone(), weights: [w.name.clone() for w in l.family.weights], expand: true })?
+        if !b.failed.is_empty() { fail refuse(b.failed[0].clone()) }
+        r.ms.push(b.ms)
+        r.files = b.files
+        r.bytes = b.bytes
+    }
+    r
+}
+
+priv fn bench(o: BenchOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { glyphemia.store.Refused, Faulty } {
+    if o.runs == 0 || o.runs > 1000 { fail refuse("runs must be from 1 to 1000") }
     let p = glyphemia.store.open(o.library)?
     let l = p.library
+    let bad = [f.clone() for f in p.findings if f.level is .Error]
+    if !bad.is_empty() { fail Faulty { why: "nothing timed; fix the recipe errors first", findings: bad } }
+    if l.icons.is_empty() { fail refuse("`${o.library}` holds no icons to time") }
     let texts: Vec<str> = []
-    for s in p.sources { texts.push((try std.sys.Fs.read_text(s.path)).ok() ?? "") }
-    let all = [i for i in 0..l.icons.len()]
-    let looks: Vec<glyphemia.Look> = [.Outline, .Filled, .Duo]
-    let widths = [w.width for w in l.family.weights]
-    let variants = looks.len() * widths.len()
-    let r = BenchOut { authored: all.len(), statements: 0, recipe_bytes: 0, groups: 0, distinct: 0, exact_copies: 0, near_copies: 0, filled_differs: 0, moving: 0, variants, threads: std.tasks.Tasks.width(), runs: o.runs, parse_ms: 0.0, svg_ms: 0.0, svg_files: all.len() * variants, svg_bytes: 0, raster_ms: 0.0, check_ms: 0.0, compare_ms: 0.0, write_ms: 0.0, written: 0 }
+    for s in p.sources { texts.push(try { std.sys.Fs.read_text(s.path)? } catch { _ => fail refuse("cannot read `${s.path}` again; leave the library alone while it is timed") }) }
+
+    let authored = AuthoredOut { files: texts.len(), bytes: 0, icons: l.icons.len(), parts: l.parts.len(), layers: 0, groups: 0, moving: 0 }
     let groups: Set<str> = Set.new()
     for i in l.icons {
-        r.statements += i.layers.len()
-        groups.insert(i.group.clone())
-        if i.moves() { r.moving += 1 }
+        authored.layers += i.layers.len()
+        if !i.group.is_empty() { groups.insert(i.group.clone()) }
+        if i.moves() { authored.moving += 1 }
     }
-    r.groups = groups.len()
-    for t in texts { r.recipe_bytes += t.len() }
+    for i in l.parts { authored.layers += i.layers.len() }
+    for t in texts { authored.bytes += t.len() }
+    authored.groups = groups.len()
+
+    let reports = glyphemia.store.inspect(l, [i for i in 0..l.icons.len()])
+    let concepts = ConceptsOut { distinct: 0, exact_copies: 0, near_pairs: 0, filled_differs: 0 }
+    for f in glyphemia.copies(reports) { if f.code == "duplicate.exact" { concepts.exact_copies += 1 } else { concepts.near_pairs += 1 } }
+    for x in reports { if x.fills { concepts.filled_differs += 1 } }
+    concepts.distinct = l.icons.len() - concepts.exact_copies
+
     let parse: Vec<f64> = []
-    let svg: Vec<f64> = []
-    let raster: Vec<f64> = []
-    let check: Vec<f64> = []
     let compare: Vec<f64> = []
-    let write: Vec<f64> = []
-    for _ in 0..std.num.max(o.runs, 1) {
+    let one: Vec<Vec<f64>> = []
+    let many: Vec<Vec<f64>> = []
+    let last = Pass {}
+    // The first round warms caches and is thrown away.
+    for round in 0..=o.runs {
         let t = std.perf.now_ns()
         let n: u64 = 0
         for x in texts { n += glyphemia.parse(x).library.icons.len() }
-        parse.push(since(t))
-        if n != all.len() { fail glyphemia.store.Refused { why: "parsing gave $n icons, not ${all.len()}" } }
-
+        let parsed = since(t)
+        if n != l.icons.len() { fail refuse("parsing gave $n icons, not ${l.icons.len()}") }
         t = std.perf.now_ns()
-        let sizes = std.tasks.par_map_dynamic(all.view_of(), 4, |i: u64| -> u64 {
-            let b: u64 = 0
-            for k in looks { for w in widths { b += l.draw(l.icons[i], l.family.style(k, w)).svg(l.icons[i], k, glyphemia.SvgOptions { expand: true, digits: l.family.digits }).len() } }
-            b
-        })
-        svg.push(since(t))
-        r.svg_bytes = 0
-        for b in sizes { r.svg_bytes += b }
-
-        t = std.perf.now_ns()
-        let _ = std.tasks.par_map_dynamic(all.view_of(), 4, |i: u64| -> u64 { l.draw(l.icons[i], l.family.style(.Outline, l.family.drawn())).cover(96, .None).px.len() })
-        raster.push(since(t))
-
-        t = std.perf.now_ns()
-        let reports = glyphemia.store.inspect(l, all)
-        check.push(since(t))
-        t = std.perf.now_ns()
-        let twins = glyphemia.copies(reports)
-        compare.push(since(t))
-        r.exact_copies = 0
-        r.near_copies = 0
-        for f in twins { if f.code == "duplicate.exact" { r.exact_copies += 1 } else { r.near_copies += 1 } }
-        r.filled_differs = 0
-        for x in reports { if x.fills { r.filled_differs += 1 } }
-        if o.out is .Some(dir) {
-            let b = glyphemia.store.build(l, all, glyphemia.store.Plan { out: dir.clone(), weights: [w.name.clone() for w in l.family.weights], expand: true })?
-            write.push(b.ms)
-            r.written = b.files
+        let _ = glyphemia.copies(reports)
+        let compared = since(t)
+        let a = provide { std.tasks.Tasks.Deterministic } { pass(l, o.out)? }
+        let b = pass(l, o.out)?
+        if round > 0 {
+            parse.push(parsed)
+            compare.push(compared)
+            one.push(a.ms.clone())
+            many.push(b.ms.clone())
         }
+        last = move b
     }
-    r.distinct = r.authored - r.exact_copies
-    r.parse_ms = median(parse)
-    r.svg_ms = median(svg)
-    r.raster_ms = median(raster)
-    r.check_ms = median(check)
-    r.compare_ms = median(compare)
-    r.write_ms = median(write)
-    if o.json {
-        say_json(r)
-        return 0
-    }
-    say("authored    ${r.authored} icons, ${r.statements} drawing statements, ${r.recipe_bytes} bytes, ${r.groups} groups\n")
-    say("distinct    ${r.distinct} by outline path; ${r.exact_copies} exact copies, ${r.near_copies} near copies\n")
-    say("looks       ${r.filled_differs} have a filled look unlike their outline; ${r.moving} move\n")
-    say("threads     ${r.threads}, median of ${r.runs} runs\n")
-    say("parse       ${brief(r.parse_ms)} ms, one thread\n")
-    say("svg         ${brief(r.svg_ms)} ms for ${r.svg_files} folded files (${variants} per icon), ${r.svg_bytes} bytes, in memory\n")
-    say("raster      ${brief(r.raster_ms)} ms for ${r.authored} previews at 96 px\n")
-    say("check       ${brief(r.check_ms)} ms, every measurement in three looks\n")
-    say("compare     ${brief(r.compare_ms)} ms, every icon against every other, one thread\n")
-    if r.written > 0 { say("build       ${brief(r.write_ms)} ms for ${r.written} files on disk\n") }
+
+    let weights = l.family.weights.len()
+    let drawings = l.icons.len() * 3 * weights
+    let derived = DerivedOut { looks: 3, weights, drawings, svg_bytes: last.svg_bytes, files: last.files, bytes: last.bytes }
+    let stages: Vec<StageOut> = [StageOut { name: "parse", covers: "recipe text to a library in memory", items: l.icons.len(), one_worker: timing(parse), all_workers: .None }]
+    let names: Vec<(str, str, u64)> = [
+        ("draw+fold", "every drawing resolved and folded into one path", drawings)
+        ("svg", "draw+fold again, then SVG text, in memory", drawings)
+        ("png", "one 96 px outline PNG per icon, encoded, in memory", l.icons.len())
+        ("validate", "every measurement `check` makes of an icon", l.icons.len())
+        ("build", "every drawing as an SVG file on disk, and a manifest", drawings)
+    ]
+    for k in 0..one[0].len() { stages.push(StageOut { name: names[k].0.clone(), covers: names[k].1.clone(), items: names[k].2, one_worker: timing([r[k] for r in one]), all_workers: .Some(timing([r[k] for r in many])) }) }
+    stages.push(StageOut { name: "compare", covers: "every icon against every other, for copies", items: l.icons.len(), one_worker: timing(compare), all_workers: .None })
+
+    let r = BenchOut { ok: true, workers: std.tasks.Tasks.width(), runs: o.runs, authored, derived, concepts, stages }
+    if o.json { say_json(r) } else if o.markdown { say(bench_markdown(r)) } else { say(bench_text(r)) }
     0
+}
+
+priv fn ms(v: f64) -> str {
+    let s = glyphemia.short(v, 2)
+    if s.starts_with(".") { "0$s" } else { s }
+}
+
+priv fn spread(t: TimingOut) -> str { "${ms(t.median)} (${ms(t.low)} to ${ms(t.high)})" }
+
+priv fn kib(n: u64) -> str { "${ms(n.to_f64() / 1024.0)} KiB" }
+
+/// Each line as a label and a value, shared by both layouts.
+priv fn facts(r: BenchOut) -> Vec<(str, str)> {
+    let a = r.authored
+    let d = r.derived
+    let out: Vec<(str, str)> = [
+        ("Authored: recipe files", "${a.files}, ${kib(a.bytes)}")
+        ("Authored: icons", "${a.icons} in ${a.groups} groups, ${a.moving} with motion")
+        ("Authored: parts", "${a.parts}")
+        ("Authored: layers", "${a.layers}")
+        ("Distinct concepts", "${r.concepts.distinct}; ${r.concepts.exact_copies} exact copies, ${r.concepts.near_pairs} near-duplicate pairs")
+        ("Derived: drawings", "${d.drawings} (${a.icons} icons x ${d.looks} looks x ${d.weights} weights)")
+        ("Derived: SVG text", kib(d.svg_bytes))
+    ]
+    if d.files > 0 { out.push(("Derived: files on disk", "${d.files}, ${kib(d.bytes)}")) }
+    out
+}
+
+priv fn bench_text(r: BenchOut) -> str {
+    let out = ""
+    for f in facts(r) { out.push("${f.0}: ${f.1}\n") }
+    out.push("\nmedian ms (fastest to slowest), ${r.runs} runs after one warm-up\n")
+    for s in r.stages {
+        out.push("${s.name}: ${spread(s.one_worker)} on one worker")
+        if s.all_workers is .Some(t) { out.push(", ${spread(t)} on ${r.workers}") }
+        out.push("; ${s.items} items: ${s.covers}\n")
+    }
+    out
+}
+
+priv fn bench_markdown(r: BenchOut) -> str {
+    let out = "| What | Amount |\n| --- | --- |\n"
+    for f in facts(r) { out.push("| ${f.0} | ${f.1} |\n") }
+    out.push("\nMilliseconds: median (fastest to slowest) of ${r.runs} runs after one warm-up.\n\n| Stage | Covers | Items | 1 worker | ${r.workers} workers |\n| --- | --- | ---: | ---: | ---: |\n")
+    for s in r.stages {
+        let many = if s.all_workers is .Some(t) { spread(t) } else { "runs on one" }
+        out.push("| ${s.name} | ${s.covers} | ${s.items} | ${spread(s.one_worker)} | $many |\n")
+    }
+    out
 }

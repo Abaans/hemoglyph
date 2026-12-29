@@ -19,88 +19,317 @@ pub struct Project {
     pub findings: Vec<glyphemia.Finding> = []
 }
 
+/// A failed file operation with what to do about it.
+pub fn cannot(what: str, path: str, kind: std.sys.IoKind) -> Refused {
+    let why = match kind {
+        .NotFound => "there is no such file or folder; check the path, or make the folder first"
+        .Denied | .NotPermitted => "permission denied; choose another place or change its permissions"
+        .IsDir => "it is a folder; name a file inside it"
+        .NotDir | .Exists => "part of the path is a file, not a folder; choose another path"
+        k => "$k"
+    }
+    Refused { why: "cannot $what `$path`: $why" }
+}
+
 priv fn gather(dir: str, mut out: Vec<str>) needs { std.sys.Fs } fails { std.sys.IoError } {
     let names = std.sys.Fs.list(dir)?
     names.sort_by_key(|e: std.sys.DirEntry| e.name.clone())
     for e in names {
         if e.name.starts_with(".") { continue }
-        let path = "$dir/${e.name}"
+        let path = if dir.ends_with("/") { "$dir${e.name}" } else { "$dir/${e.name}" }
         if e.kind is .Dir { gather(path, mut out)? } else if e.name.ends_with(".gly") { out.push(path) }
     }
 }
 
-priv fn has_family(text: str) -> bool { text.starts_with("library ") || text.contains("\nlibrary ") }
+/// The line of the first `library` block, or 0.
+pub fn family_line(text: str) -> u32 {
+    let n: u32 = 0
+    for line in text.split("\n") {
+        n += 1
+        if !line.starts_with("library") { continue }
+        if line.len() == 7 { return n }
+        let c = line.byte(7)
+        if c == ' ' || c == '\t' || c == '\r' || c == ';' || c == '#' { return n }
+    }
+    0
+}
+
+/// Farther from the origin than any drawing goes. Past this, exact arithmetic runs out.
+const FAR: f64 = 100000.0
+
+priv fn is_near(v: f64) -> bool { v.abs() <= FAR }
+priv fn is_near_pt(p: glyphemia.Pt) -> bool { is_near(p.x) && is_near(p.y) }
+
+priv fn is_near_track(t: glyphemia.Track) -> bool {
+    for k in t.keys { if !is_near(k.v) { return false } }
+    is_near_pt(t.about ?? glyphemia.Pt {})
+}
+
+priv fn is_near_layer(l: glyphemia.Layer) -> bool {
+    if l.shape is .Arc { from, to, .. } { if !is_near(from) || !is_near(to) { return false } }
+    let zero = glyphemia.Pt {}
+    if !is_near_pt(l.at) || !is_near_pt(l.scale) || !is_near_pt(l.about ?? zero) || !is_near_pt(l.step ?? zero) { return false }
+    if !is_near(l.turn) || !is_near(l.round) || !is_near(l.mirror ?? 0.0) { return false }
+    let b = l.shape.path(0.0).bounds()
+    if !b.is_empty() && !(is_near(b.x0) && is_near(b.y0) && is_near(b.x1) && is_near(b.y1)) { return false }
+    for t in l.tracks { if !is_near_track(t) { return false } }
+    true
+}
+
+/// Takes out layers with numbers too large to draw, and says so.
+priv fn drop_far(mut icons: Vec<glyphemia.Icon>, mut out: Vec<glyphemia.Finding>) {
+    for i in 0..icons.len() {
+        let kept: Vec<glyphemia.Layer> = []
+        let all = std.mem.take(mut icons[i].layers)
+        for l in all {
+            if is_near_layer(l) { kept.push(l.clone()) } else { out.push(glyphemia.Finding { level: .Error, code: "shape.range", icon: icons[i].name.clone(), line: l.line, message: "a number here is too large to draw", fix: "keep numbers between -100000 and 100000" }) }
+        }
+        icons[i].layers = move kept
+        for t in icons[i].tracks {
+            if !is_near_track(t) {
+                out.push(glyphemia.Finding { level: .Error, code: "motion.range", icon: icons[i].name.clone(), line: icons[i].line, message: "a motion key is too large to draw", fix: "keep numbers between -100000 and 100000" })
+                icons[i].tracks = []
+                break
+            }
+        }
+    }
+}
+
+/// Reads recipe text, and refuses numbers no drawing can use.
+pub fn read(text: str) -> glyphemia.Parsed {
+    let p = glyphemia.parse(text)
+    drop_far(mut p.library.icons, mut p.findings)
+    drop_far(mut p.library.parts, mut p.findings)
+    p
+}
 
 /// Reads a `.gly` file or a folder. Mistakes in the text are findings, not failures.
 pub fn open(path: str) -> Project needs { std.sys.Fs } fails { Refused } {
     let files: Vec<str> = []
-    if !((try std.sys.Fs.exists(path)).ok() ?? false) { fail Refused { why: "`$path` does not exist; `glyphemia new $path` starts one" } }
+    let start = if path.ends_with(".gly") { path.clone() } else if path.ends_with("/") { "${path}icons.gly" } else { "$path/icons.gly" }
+    if !((try std.sys.Fs.exists(path)).ok() ?? false) { fail Refused { why: "`$path` does not exist; `glyphemia new $start` starts one" } }
     try {
         if std.sys.Fs.stat(path)?.kind is .Dir { gather(path, mut files)? } else { files.push(path.clone()) }
     } catch {
-        std.sys.IoError { kind, .. } => fail Refused { why: "cannot read `$path`: $kind" }
+        std.sys.IoError { kind, path: at } => fail cannot("read", if at.is_empty() { path } else { at }, kind)
     }
-    if files.is_empty() { fail Refused { why: "`$path` holds no .gly files" } }
+    if files.is_empty() { fail Refused { why: "`$path` holds no .gly files; `glyphemia new $start` starts one" } }
     let p = Project { root: path.clone() }
     let led = false
     for f in files {
-        let text = try { std.sys.Fs.read_text(f)? } catch { _ => fail Refused { why: "cannot read `$f` as text" } }
-        let read = glyphemia.parse(text)
-        for x in read.findings {
+        let text = try { std.sys.Fs.read_text(f)? } catch {
+            std.sys.IoError { kind, .. } => fail cannot("read", f, kind)
+            _ => fail Refused { why: "`$f` is not UTF-8 text; a library is a plain text .gly file" }
+        }
+        let got = read(text)
+        for x in got.findings {
             let x2 = x.clone()
             x2.file = f.clone()
             p.findings.push(x2)
         }
-        let leads = !led && has_family(text)
+        let line = family_line(text)
+        let leads = !led && line > 0
+        if led && line > 0 { p.findings.push(glyphemia.Finding { level: .Error, code: "family.shared", file: f.clone(), line, message: "another file already has the `library` block", fix: "keep one `library` block and remove this one" }) }
         if leads { led = true }
-        p.sources.push(Source { path: f.clone(), library: read.library, leads })
+        p.sources.push(Source { path: f.clone(), library: got.library, leads })
     }
     p.refresh()
     p
 }
 
+/// One name, defined by two files.
+priv fn shared(name: str, first: str, second: str, line: u32) -> glyphemia.Finding {
+    glyphemia.Finding { level: .Error, code: "name.shared", icon: name.clone(), file: second.clone(), line, message: "`$name` is already in $first", fix: "rename or remove one; name its file as the library to change only that one" }
+}
+
 /// Rebuilds the merged library from the sources.
 pub fn Project.refresh(mut p: Project) {
     let all = glyphemia.Library {}
-    let seen: Set<str> = Set.new()
+    let icons: Map<str, u64> = Map.new()
+    let parts: Map<str, u64> = Map.new()
     p.findings = [f.clone() for f in p.findings if f.code != "name.shared" && !f.code.starts_with("use.")]
-    for s in p.sources {
-        if s.leads { all.family = s.library.family.clone() }
-        for x in s.library.parts { all.parts.push(x.clone()) }
-        for i in s.library.icons {
-            if seen.contains(i.name) { p.findings.push(glyphemia.Finding { level: .Error, code: "name.shared", icon: i.name.clone(), file: s.path.clone(), line: i.line, message: "`${i.name}` is already in another file", fix: "rename or remove one" }) } else { seen.insert(i.name.clone()) }
+    for s in 0..p.sources.len() {
+        if p.sources[s].leads { all.family = p.sources[s].library.family.clone() }
+        for x in p.sources[s].library.parts {
+            // Two of one name in one file is the reader's `name.duplicate`.
+            if parts.lookup(x.name) is .Some(o) { if o != s { p.findings.push(shared(x.name, p.sources[o].path, p.sources[s].path, x.line)) } } else { parts.insert(x.name.clone(), s) }
+            all.parts.push(x.clone())
+        }
+        for i in p.sources[s].library.icons {
+            if icons.lookup(i.name) is .Some(o) { if o != s { p.findings.push(shared(i.name, p.sources[o].path, p.sources[s].path, i.line)) } } else { icons.insert(i.name.clone(), s) }
             all.icons.push(i.clone())
         }
     }
+    let from = p.findings.len()
     all.check_uses(mut p.findings)
     p.library = move all
+    p.place_uses(from)
 }
 
-/// The source and position that hold an icon.
+/// Says which file each `use.*` finding is in. They come in library order, icons before parts.
+priv fn Project.place_uses(mut p: Project, from: u64) {
+    let uses: Vec<(str, str, u32, str)> = []
+    if from == p.findings.len() { return }
+    for s in p.sources { for i in s.library.icons { uses_of(i, s.path, mut uses) } }
+    for s in p.sources { for i in s.library.parts { uses_of(i, s.path, mut uses) } }
+    let at: u64 = 0
+    for k in from..p.findings.len() {
+        while at < uses.len() {
+            let u = uses[at]
+            at += 1
+            if u.0 == p.findings[k].icon && u.2 == p.findings[k].line && p.findings[k].message.contains("`${u.1}`") {
+                p.findings[k].file = u.3.clone()
+                break
+            }
+        }
+    }
+}
+
+priv fn uses_of(i: glyphemia.Icon, path: str, mut out: Vec<(str, str, u32, str)>) {
+    for y in i.layers { if y.shape is .Use(part) { out.push((i.name.clone(), part.clone(), y.line, path.clone())) } }
+}
+
+/// The source and position that hold an icon. The first, when files share the name.
 pub fn Project.locate(p: Project, name: str) -> Option<(u64, u64)> {
     for s in 0..p.sources.len() { if p.sources[s].library.find(name) is .Some(i) { return .Some((s, i)) } }
     .None
 }
 
+/// The source and position of a part.
+pub fn Project.locate_part(p: Project, name: str) -> Option<(u64, u64)> {
+    for s in 0..p.sources.len() { if p.sources[s].library.part(name) is .Some(i) { return .Some((s, i)) } }
+    .None
+}
+
+/// The source and position behind one icon of the merged library.
+pub fn Project.home_of(p: Project, icon: u64) -> (u64, u64) {
+    let left = icon
+    for s in 0..p.sources.len() {
+        let n = p.sources[s].library.icons.len()
+        if left < n { return (s, left) }
+        left -= n
+    }
+    (0, 0)
+}
+
+/// Files that define this name, as an icon or as a part.
+pub fn Project.holders(p: Project, name: str) -> Vec<str> {
+    let out: Vec<str> = []
+    for s in p.sources {
+        for i in s.library.icons { if i.name == name { out.push(s.path.clone()) } }
+        for i in s.library.parts { if i.name == name { out.push(s.path.clone()) } }
+    }
+    out
+}
+
+/// Measures icons and places every finding in the file its icon came from, even when files share a name.
+pub fn Project.inspect(p: Project, only: Vec<u64>) -> Vec<glyphemia.Finding> needs { std.tasks.Tasks } {
+    let out: Vec<glyphemia.Finding> = []
+    let reports = inspect(p.library, only)
+    let seen: Map<str, u64> = Map.new()
+    for i in only { seen.insert(p.library.icons[i].name.clone(), (seen.lookup(p.library.icons[i].name) ?? 0) + 1) }
+    // Copies are reported by name alone, so a shared name carries its file while they are compared.
+    let whose: Map<str, u64> = Map.new()
+    for k in 0..only.len() {
+        let (s, _) = p.home_of(only[k])
+        for f in reports[k].findings {
+            let g = f.clone()
+            g.file = p.sources[s].path.clone()
+            out.push(g)
+        }
+        let name = p.library.icons[only[k]].name.clone()
+        if (seen.lookup(name) ?? 0) > 1 { reports[k].name = "$name in ${p.sources[s].path}" }
+        whose.insert(reports[k].name.clone(), only[k])
+    }
+    for f in glyphemia.copies(reports) {
+        let g = f.clone()
+        if whose.lookup(f.icon) is .Some(i) {
+            g.icon = p.library.icons[i].name.clone()
+            g.file = p.sources[p.home_of(i).0].path.clone()
+            g.line = p.library.icons[i].line
+        }
+        out.push(g)
+    }
+    out
+}
+
+/// Lines a save would drop, because the reader could not use them. `except` names drawings being replaced or removed.
+pub fn Project.unread(p: Project, touched: Vec<u64>, except: Vec<str>) -> Vec<glyphemia.Finding> {
+    let out: Vec<glyphemia.Finding> = []
+    for f in p.findings {
+        if !(f.level is .Error) || f.code.starts_with("name.") || f.code.starts_with("use.") { continue }
+        if !f.icon.is_empty() && except.contains(f.icon) { continue }
+        for s in touched { if p.sources[s].path == f.file { out.push(f.clone()) } }
+    }
+    out
+}
+
 /// Writes one source back, by way of a neighbour file so a crash cannot leave half of it.
-pub fn Project.save(p: Project, source: u64) needs { std.sys.Fs } fails { Refused } {
-    let s = p.sources[source]
-    write_whole(s.path, s.library.text(s.leads))?
+pub fn Project.save(p: Project, source: u64) needs { std.sys.Fs } fails { Refused } { p.save_all([source])? }
+
+/// Writes several sources. None is replaced unless all of them could be written.
+pub fn Project.save_all(p: Project, touched: Vec<u64>) needs { std.sys.Fs } fails { Refused } {
+    let ready: Vec<str> = []
+    for s in touched {
+        let path = p.sources[s].path.clone()
+        try {
+            stage(path, p.sources[s].library.text(p.sources[s].leads))?
+            ready.push(path.clone())
+        } catch {
+            std.sys.IoError { kind, .. } => {
+                for r in ready { let _ = try std.sys.Fs.remove("$r.part") }
+                fail cannot("write", path, kind)
+            }
+        }
+    }
+    for path in ready { swap_in(path)? }
+}
+
+/// Writes `path.part`, flushed to disk, with the permissions of the file it will replace.
+priv fn stage(path: str, text: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let kept: u32 = if (try std.sys.Fs.stat(path)).ok() is .Some(was) { was.mode.to_u32() & 511 } else { 0 }
+    let _ = try std.sys.Fs.remove("$path.part")
+    let fd = std.sys.Fs.open_mode_os(std.path.OsPath.from_str("$path.part"), .CreateNew, if kept == 0 { 420 } else { kept })?
+    defer std.sys.Fs.close_quiet(move fd)
+    std.sys.Fs.write_all(fd, text)?
+    std.sys.Fs.sync(fd, .Ordered)?
+}
+
+/// Writes an export. It can be made again, so it is not flushed to disk one file at a time.
+pub fn write_export(path: str, body: [u8]) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let fd = std.sys.Fs.open(path, .Truncate)?
+    defer std.sys.Fs.close_quiet(move fd)
+    std.sys.Fs.write_all(fd, body)?
+}
+
+priv fn swap_in(path: str) needs { std.sys.Fs } fails { Refused } {
+    try { std.sys.Fs.rename("$path.part", path)? } catch {
+        std.sys.IoError { kind, .. } => {
+            let _ = try std.sys.Fs.remove("$path.part")
+            fail cannot("write", path, kind)
+        }
+    }
 }
 
 pub fn write_whole(path: str, text: str) needs { std.sys.Fs } fails { Refused } {
-    try {
-        std.sys.write_text("$path.part", text)?
-        std.sys.Fs.rename("$path.part", path)?
-    } catch {
-        std.sys.IoError { kind, .. } => fail Refused { why: "cannot write `$path`: $kind" }
-    }
+    try { stage(path, text)? } catch { std.sys.IoError { kind, .. } => fail cannot("write", path, kind) }
+    swap_in(path)?
 }
 
 /// What `upsert` did with each name.
 pub struct Change { pub added: Vec<str> = [], pub replaced: Vec<str> = [], pub touched: Vec<u64> = [] }
 
-priv fn Change.touch(mut c: Change, i: u64) { if !c.touched.contains(i) { c.touched.push(i) } }
+pub fn Change.touch(mut c: Change, i: u64) { if !c.touched.contains(i) { c.touched.push(i) } }
+
+/// Where a new file named by `--into` goes: inside the library's folder.
+priv fn Project.new_file(p: Project, path: str) -> str fails { Refused } {
+    if !path.ends_with(".gly") { fail Refused { why: "`$path` would not be read back; name a file that ends in .gly" } }
+    if p.root.ends_with(".gly") { fail Refused { why: "`${p.root}` is one file, so new icons cannot go into `$path`; use a folder as the library" } }
+    let root = if p.root.ends_with("/") { p.root.clone() } else { "${p.root}/" }
+    if path.starts_with(root) { return path.clone() }
+    if path.starts_with("/") || path.split("/").contains("..") { fail Refused { why: "`$path` is outside `${p.root}`; name a file inside the library folder" } }
+    "$root$path"
+}
 
 /// Adds icons and parts, replacing those whose names exist. New ones go to `into`, or the last file.
 pub fn Project.upsert(mut p: Project, extra: glyphemia.Library, into: Option<str>) -> Change fails { Refused } {
@@ -115,16 +344,15 @@ pub fn Project.upsert(mut p: Project, extra: glyphemia.Library, into: Option<str
             }
         }
         if !hit {
-            p.sources.push(Source { path: if path.contains("/") { path.clone() } else { "${p.root}/$path" }, library: glyphemia.Library {} })
+            p.sources.push(Source { path: p.new_file(path)?, library: glyphemia.Library {} })
             home = p.sources.len() - 1
         }
     }
     for part in extra.parts {
-        let at: Option<(u64, u64)> = .None
-        for s in 0..p.sources.len() { if p.sources[s].library.part(part.name) is .Some(i) { at = .Some((s, i)) } }
-        if at is .Some(spot) {
+        if p.locate_part(part.name) is .Some(spot) {
+            p.forget(part.name, spot.0)
             p.sources[spot.0].library.parts[spot.1] = part.clone()
-            c.replaced.push(part.name.clone())
+            if !c.added.contains(part.name) { c.replaced.push(part.name.clone()) }
             c.touch(spot.0)
         } else {
             p.sources[home].library.parts.push(part.clone())
@@ -134,8 +362,9 @@ pub fn Project.upsert(mut p: Project, extra: glyphemia.Library, into: Option<str
     }
     for icon in extra.icons {
         if p.locate(icon.name) is .Some(spot) {
+            p.forget(icon.name, spot.0)
             p.sources[spot.0].library.icons[spot.1] = icon.clone()
-            c.replaced.push(icon.name.clone())
+            if !c.added.contains(icon.name) { c.replaced.push(icon.name.clone()) }
             c.touch(spot.0)
         } else {
             p.sources[home].library.icons.push(icon.clone())
@@ -145,6 +374,12 @@ pub fn Project.upsert(mut p: Project, extra: glyphemia.Library, into: Option<str
     }
     p.refresh()
     c
+}
+
+/// Drops what was found in a drawing that is about to be replaced.
+priv fn Project.forget(mut p: Project, name: str, source: u64) {
+    let path = p.sources[source].path.clone()
+    p.findings = [f.clone() for f in p.findings if f.icon != name || f.file != path || f.code == "name.duplicate"]
 }
 
 /// Names whose words match every word of `query`, best first. An empty query lists everything.

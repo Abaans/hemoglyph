@@ -1,0 +1,15 @@
+name: Something is wrong
+description: A crash, a bad drawing or a wrong result
+labels: [needs-triage]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened, description: What you did, what you expected and what you got. }
+    validations: { required: true }
+  - type: textarea
+    id: recipe
+    attributes: { label: Recipe, description: "The output of `glyphemia show <library> <icon>`, if an icon is involved.", render: text }
+  - type: input
+    id: version
+    attributes: { label: Version and system, placeholder: "glyphemia --version, macOS 15" }
+    validations: { required: true }

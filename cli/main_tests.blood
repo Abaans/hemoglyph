@@ -1,0 +1,118 @@
+namespace glyphemia.cli
+
+/// Remove a test folder, whatever happened inside it.
+priv fn sweep(move dir: std.r#test.TempDir) needs { std.sys.Fs } { let _ = try dir.close() }
+
+/// Run one command line, split at spaces, with `@` standing for the test folder.
+priv fn type_in(dir: str, line: str) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } {
+    answer([std.bytes.Bytes.from_vec(std.bytes.of_str(w.replace("@", dir))) for w in line.split(" ")])
+}
+
+const BELL: str = "icon bell in=alerts tags=ring\n  circle 12 12 9\n"
+const BAD: str = "icon bad in=alerts tags=ring\n  circel 12 12 9\n"
+
+priv fn fill(dir: str) needs { std.sys.Fs } fails { std.sys.IoError } {
+    std.sys.write_text("$dir/ok.gly", BELL)?
+    std.sys.write_text("$dir/bad.gly", BAD)?
+    std.sys.write_text("$dir/empty.gly", "")?
+    std.sys.write_text("$dir/file", "x")?
+    std.sys.write_text("$dir/a.svg", "<svg viewBox=\"0 0 24 24\"><path d=\"M4 4h16v16h-16z\"/></svg>")?
+}
+
+test "every verb exits as the guide says, with one JSON object" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.sys.Stdio.Capture, std.tasks.PoolTasks } {
+        let dir = std.r#test.TempDir.with_prefix("gly")?
+        defer sweep(move dir)
+        let at = dir.path().clone()
+        fill(at)?
+        let wrong = ""
+        let cases: Vec<(u8, str)> = [
+            (0, "guide"), (0, "check @/ok.gly"), (0, "list @/ok.gly"), (0, "list @/ok.gly zebra"), (0, "show @/ok.gly bell"),
+            (0, "render @/ok.gly bell"), (0, "render @/ok.gly bell --format png -o @/b.png"), (0, "build @/ok.gly -o @/dist"),
+            (0, "sheet @/ok.gly -o @/sheet.png"), (0, "fmt @/ok.gly --check"), (0, "new @/new/lib.gly"), (0, "bench @/ok.gly --runs 1"),
+            (0, "import @/ok.gly @/a.svg"), (0, "rename @/ok.gly bell chime"), (0, "remove @/ok.gly chime"),
+            (1, "check @/bad.gly"), (1, "build @/bad.gly -o @/dist2"), (1, "render @/bad.gly bad"),
+            (2, "check @/none.gly"), (2, "show @/ok.gly nope"), (2, "render @/ok.gly nope"), (2, "check @/ok.gly --only zebra"),
+            (2, "check"), (2, "nope"), (2, "check @/ok.gly --bogus"), (2, "build @/ok.gly -o @/file/dist"), (2, "build @/ok.gly --formats pdf"),
+            (2, "render @/ok.gly a --color red"), (2, "render @/ok.gly a --format png"), (2, "new @/ok.gly"), (2, "new @/x.gly --name a#b"),
+            (2, "import @/ok.gly @/none.svg"), (2, "rename @/ok.gly a Bad_Name"), (2, "remove @/ok.gly nope"),
+        ]
+        for (code, line) in cases {
+            std.sys.Stdio.Capture.clear_stdout()
+            let got = type_in(at, "$line --json")
+            let text = std.sys.Stdio.Capture.stdout_text()?
+            let good = (try std.json.decode_value_bytes(std.bytes.of_str(text), 64)).is_ok()
+            if got != code || !good || !text.starts_with("{") { wrong = "$wrong$line: exit $got, wanted $code: $text\n" }
+        }
+        assert wrong == ""
+    }
+}
+
+test "apply reads stdin, and a broken recipe changes nothing" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.sys.Stdio.Capture, std.tasks.PoolTasks } {
+        let dir = std.r#test.TempDir.with_prefix("gly")?
+        defer sweep(move dir)
+        let at = dir.path().clone()
+        fill(at)?
+        std.sys.Stdio.Capture.feed_text(BAD)
+        assert type_in(at, "apply @/ok.gly") == 1
+        assert std.sys.Fs.read_text("$at/ok.gly")? == BELL
+        std.sys.Stdio.Capture.feed_text("icon star in=shapes tags=rate\n  star 12 12 9 4 5\n")
+        assert type_in(at, "apply @/ok.gly") == 0
+        assert std.sys.Fs.read_text("$at/ok.gly")?.contains("icon star in=shapes")
+    }
+}
+
+test "apply with nothing on stdin is refused" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.sys.Stdio.Capture, std.tasks.PoolTasks } {
+        let dir = std.r#test.TempDir.with_prefix("gly")?
+        defer sweep(move dir)
+        let at = dir.path().clone()
+        fill(at)?
+        assert type_in(at, "apply @/ok.gly") == 2
+    }
+}
+
+test "a save never drops a line it could not read" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.sys.Stdio.Capture, std.tasks.PoolTasks } {
+        let dir = std.r#test.TempDir.with_prefix("gly")?
+        defer sweep(move dir)
+        let at = dir.path().clone()
+        std.sys.write_text("$at/both.gly", "$BELL\n$BAD")?
+        assert type_in(at, "rename @/both.gly bell chime") != 0
+        assert type_in(at, "fmt @/both.gly") != 0
+        assert std.sys.Fs.read_text("$at/both.gly")? == "$BELL\n$BAD"
+    }
+}
+
+test "odd SVG input is imported with a warning or refused" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.sys.Stdio.Capture, std.tasks.PoolTasks } {
+        let dir = std.r#test.TempDir.with_prefix("gly")?
+        defer sweep(move dir)
+        let at = dir.path().clone()
+        fill(at)?
+        std.sys.write_text("$at/huge.svg", "<svg viewBox=\"0 0 24 24\"><path d=\"M1e30 4h16v16z\"/></svg>")?
+        std.sys.write_text("$at/css.svg", "<svg viewBox=\"0 0 24 24\"><style>path{fill:none}</style><path d=\"M4 4h16v16h-16z\"/></svg>")?
+        assert type_in(at, "import @/ok.gly @/huge.svg --json") == 1
+        assert std.sys.Stdio.Capture.stdout_text()?.contains("import.range")
+        std.sys.Stdio.Capture.clear_stdout()
+        assert type_in(at, "import @/ok.gly @/css.svg --json") == 0
+        assert std.sys.Stdio.Capture.stdout_text()?.contains("import.unsupported")
+    }
+}
+
+test "the built-in guide is docs/guide.md, and its recipes are clean" {
+    provide { std.sys.SystemFs, std.tasks.PoolTasks } {
+        let guide = std.sys.Fs.read_text("docs/guide.md")?
+        // When this fails, run: blood run glyphemia.cli.guide.main
+        assert GUIDE == guide
+        let recipes = ""
+        let inside = false
+        for line in guide.split("\n") {
+            if line == "```gly" { inside = true } else if line == "```" { inside = false } else if inside { recipes = "$recipes$line\n" }
+        }
+        let got = glyphemia.store.read(recipes)
+        assert std.text.join(["${f.code} line ${f.line}: ${f.message}" for f in got.findings], "\n") == ""
+        assert got.library.icons.len() >= 10
+    }
+}

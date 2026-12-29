@@ -1,0 +1,113 @@
+/// The `import` verb: SVG files in, recipes out.
+namespace glyphemia.cli
+
+/// `Some/Path/Arrow Up.svg` to `arrow-up`.
+priv fn name_from(path: str) -> str {
+    let file = std.path.file_name(path) ?? path
+    let low = file.lower()
+    let stem = if low.ends_with(".svg") { low[0..low.len() - 4].clone() } else { low }
+    let b: [u8] = stem
+    let out: Vec<u8> = []
+    for c in b {
+        if (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') { out.push(c) } else if !out.is_empty() && out[out.len() - 1] != '-' { out.push('-') }
+    }
+    while !out.is_empty() && out[out.len() - 1] == '-' { let _ = (try out.pop()).ok() }
+    std.text.from_utf8_lossy(out)
+}
+
+/// Whether any number is too large for exact arithmetic.
+priv fn has_far_number(s: str) -> bool {
+    let b: [u8] = s
+    let i: u64 = 0
+    while i < b.len() {
+        let digit = b[i] >= '0' && b[i] <= '9'
+        // Digits inside a word or a color are not numbers of the drawing.
+        let word = i > 0 && ((b[i - 1] >= 'a' && b[i - 1] <= 'z') || (b[i - 1] >= 'A' && b[i - 1] <= 'Z') || b[i - 1] == '_' || b[i - 1] == '#')
+        let path = i > 0 && "MmLlHhVvCcSsQqTtAaZz".contains(std.text.from_utf8_lossy([b[i - 1]]))
+        if !digit {
+            i += 1
+            continue
+        }
+        let from = i
+        if glyphemia.read_number(b, mut i) is .Some(v) && v > 1000000000.0 && (!word || path) { return true }
+        if i == from { i += 1 }
+    }
+    false
+}
+
+/// Attributes that place or size a shape.
+const PLACED: str = "x y width height cx cy r rx ry x1 y1 x2 y2 stroke-width"
+
+/// The first placing attribute with a unit other than px, such as `width="80%"`.
+priv fn odd_length(s: str) -> Option<str> {
+    let at: u64 = 0
+    while (try s.find_from("=\"", at)).ok() is .Some(eq) {
+        let start = eq
+        while start > 0 && s.byte(start - 1) > ' ' { start -= 1 }
+        let end = (try s.find_from("\"", eq + 2)).ok() ?? s.len()
+        let value = s[eq + 2..end].trim()
+        if PLACED.split(" ").contains(s[start..eq]) && !value.is_empty() {
+            let c = value.byte(value.len() - 1)
+            let odd = c == '%' || (c >= 'a' && c <= 'z')
+            if odd && !value.ends_with("px") { return .Some(s[start..std.num.min(end + 1, s.len())].clone()) }
+        }
+        at = end + 1
+        if at >= s.len() { break }
+    }
+    .None
+}
+
+priv fn doubt(name: str, file: str, move message: str, move fix: str) -> glyphemia.Finding { glyphemia.Finding { level: .Warning, code: "import.unsupported", icon: name.clone(), file: file.clone(), message, fix } }
+
+/// What an SVG holds that the reader passes over. Silence would leave a wrong drawing unexplained.
+priv fn doubts(name: str, file: str, svg: str) -> Vec<glyphemia.Finding> {
+    let out: Vec<glyphemia.Finding> = []
+    // Lengths on the outer <svg> only size the page.
+    let open = svg.find("<svg") ?? 0
+    let from = (try svg.find_from(">", open)).ok() ?? svg.len()
+    let inside = svg[from..]
+    if inside.contains("<style") { out.push(doubt(name, file, "rules in <style> are not read, so fills and strokes may be wrong", "write fill and stroke as attributes, then import again")) }
+    if inside.contains(" mask=") || inside.contains(" clip-path=") { out.push(doubt(name, file, "masks and clips are ignored", "apply them to the paths first, or use the `hole`, `cut` and `over` words")) }
+    if inside.contains("opacity=\"0") || inside.contains("opacity=\".") || inside.contains("opacity:0") || inside.contains("opacity:.") { out.push(doubt(name, file, "opacity is ignored, so faint shapes come in solid", "remove shapes that should not be ink; the duo look adds its own tint")) }
+    if inside.contains("visibility=\"hidden\"") || inside.contains("visibility:hidden") { out.push(doubt(name, file, "hidden shapes are drawn", "delete them from the file")) }
+    if inside.contains("<svg") { out.push(doubt(name, file, "the position of an inner <svg> is ignored", "replace it with a <g transform>")) }
+    if odd_length(inside) is .Some(a) { out.push(doubt(name, file, "`$a` is read as plain units", "write lengths as plain numbers")) }
+    out
+}
+
+priv fn import(o: ImportOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused, Faulty } {
+    let p = glyphemia.store.open(o.library)?
+    if o.files.is_empty() { fail refuse("name at least one SVG file, as in `glyphemia import ${o.library} bell.svg`") }
+    if o.group is .Some(g) && !one_word(g) { fail refuse("`$g` is not a group; use one word, as in `arrows`") }
+    let extra = glyphemia.Library {}
+    let found: Vec<glyphemia.Finding> = []
+    let taken: Map<str, str> = Map.new()
+    for f in o.files {
+        let text = try { std.sys.Fs.read_text(f)? } catch {
+            std.sys.IoError { kind, .. } => fail glyphemia.store.cannot("read", f, kind)
+            _ => fail refuse("`$f` is not UTF-8 text; export it as a plain, uncompressed SVG")
+        }
+        let name = name_from(f)
+        if !glyphemia.good_name(name) { fail refuse("`$f` gives no icon name; rename the file with letters, digits and dashes") }
+        if taken.lookup(name) is .Some(first) { fail refuse("`$first` and `$f` would both be `$name`; rename one file") }
+        taken.insert(name.clone(), f.clone())
+        if has_far_number(text) {
+            found.push(glyphemia.Finding { level: .Error, code: "import.range", icon: name.clone(), file: f.clone(), message: "a number in this file is too large to draw", fix: "check its coordinates and viewBox" })
+            continue
+        }
+        let got = p.library.import_svg(name, text)
+        for x in got.findings {
+            let y = x.clone()
+            y.file = f.clone()
+            found.push(y)
+        }
+        for x in doubts(name, f, text) { found.push(x.clone()) }
+        if got.icon.layers.is_empty() { continue }
+        let icon = got.icon.clone()
+        if o.group is .Some(g) { icon.group = g.clone() }
+        extra.icons.push(icon)
+    }
+    let c = p.upsert(extra, o.into)?
+    keep_unread(p, c.touched, [])?
+    finish(p, c, [], found, !extra.icons.is_empty(), o.json)?
+}

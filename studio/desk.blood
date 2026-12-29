@@ -118,6 +118,7 @@ priv fn swap(mut a: App, mut k: Loop, path: str, borrowed: bool) needs { std.sys
     a = move next
     k.stamps = stamps(a.project)
     k.told = false
+    k.warned = false
 }
 
 /// The library shipped inside the app, or the one in a checkout the studio is run from.
@@ -150,7 +151,17 @@ priv fn name_of(path: str) -> str {
     std.text.from_utf8_lossy(out)
 }
 
+/// Stops the first save that would drop lines the reader could not use. A second save goes ahead.
+priv fn hold_unread(a: App, mut k: Loop, touched: Vec<u64>) fails { glyphemia.store.Refused } {
+    let lost = a.project.unread(touched, [])
+    if lost.is_empty() || k.warned { return }
+    k.warned = true
+    let what: str = if lost.len() == 1 { "line ${lost[0].line}" } else { "${lost.len()} lines" }
+    fail glyphemia.store.Refused { why: "Saving would delete $what of ${last_part(lost[0].file)} that cannot be read. Save again to go ahead." }
+}
+
 priv fn save(mut a: App, mut k: Loop) needs { std.sys.Fs } fails { glyphemia.store.Refused } {
+    hold_unread(a, mut k, [i for i in 0..a.dirty.len() if a.dirty[i]])?
     let n: u64 = 0
     for i in 0..a.dirty.len() {
         if !a.dirty[i] { continue }
@@ -160,11 +171,17 @@ priv fn save(mut a: App, mut k: Loop) needs { std.sys.Fs } fails { glyphemia.sto
     }
     k.stamps = stamps(a.project)
     k.told = false
+    if k.warned {
+        k.warned = false
+        a.project.findings = []
+        a.recheck()
+    }
     a.say(if n == 0 { "Nothing to save." } else if n == 1 { "Saved." } else { "Saved $n files." }, false)
 }
 
 /// Writes the whole library somewhere new and carries on from there.
 priv fn save_as(mut a: App, mut k: Loop) needs { ui.desktop.Host, std.sys.Fs } fails { glyphemia.store.Refused, ui.desktop.Error } {
+    hold_unread(a, mut k, [i for i in 0..a.project.sources.len()])?
     let one = a.project.sources.len() == 1
     let name: str = a.project.library.family.name.clone()
     let got = ui.desktop.save_file(ui.desktop.SaveFileOptions { title: .Some(if one { "Save the library" } else { "Save the library as a folder" }), default_name: .Some(if one { "$name.gly" } else { name.clone() }) })?
@@ -281,6 +298,7 @@ priv fn look_at_disk(mut a: App, mut k: Loop) needs { std.sys.Fs } {
     let name: str = a.icon.name.clone()
     let added = [i.name.clone() for i in fresh.project.library.icons if a.project.library.find(i.name) is .None]
     a.project = fresh.project.clone()
+    k.warned = false
     a.dirty = fresh.dirty.clone()
     a.undo = []
     a.redo = []

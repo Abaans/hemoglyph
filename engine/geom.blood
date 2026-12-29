@@ -169,6 +169,8 @@ pub fn Seg.len(s: Seg) -> f64 {
 pub struct Contour {
     pub segs: Vec<Seg> = []
     pub closed: bool = false
+    /// Runs against the way it was written. Winding is evened out for fills; a line still draws from its own start.
+    pub turned: bool = false
 }
 
 pub fn Contour.len(c: Contour) -> f64 {
@@ -184,7 +186,19 @@ pub fn Contour.flip(c: Contour) -> Contour {
         i -= 1
         out.push(c.segs[i].flip())
     }
-    Contour { segs: out, closed: c.closed }
+    Contour { segs: out, closed: c.closed, turned: !c.turned }
+}
+
+/// The contour the way it was written.
+pub fn Contour.as_written(c: Contour) -> Contour { if c.turned { c.flip() } else { c.clone() } }
+
+/// The first `part` of the contour as it is drawn, from 0 to 1.
+pub fn Contour.drawn(c: Contour, part: f64) -> Contour { if c.turned { c.trim(1.0 - part, 1.0) } else { c.trim(0.0, part) } }
+
+/// Whether the contour is a single point.
+pub fn Contour.is_point(c: Contour) -> bool {
+    for s in c.segs { if s.a.dist(s.d) > 0.000001 || !s.line { return false } }
+    !c.segs.is_empty()
 }
 
 /// The part of `c` between two fractions of its length, as an open contour.
@@ -205,7 +219,7 @@ pub fn Contour.trim(c: Contour, from: f64, to: f64) -> Contour {
         }
         at += n
     }
-    Contour { segs: out, closed: c.closed && from <= 0.0 && to >= 1.0 }
+    Contour { segs: out, closed: c.closed && from <= 0.0 && to >= 1.0, turned: c.turned }
 }
 
 pub struct Path {
@@ -215,7 +229,7 @@ pub struct Path {
 pub fn Path.map(p: Path, m: Affine) -> Path {
     let out = Vec.with_capacity<Contour>(p.contours.len())
     for c in p.contours {
-        out.push(Contour { segs: [s.map(m) for s in c.segs], closed: c.closed })
+        out.push(Contour { segs: [s.map(m) for s in c.segs], closed: c.closed, turned: c.turned })
     }
     Path { contours: out }
 }
@@ -285,10 +299,16 @@ pub struct Pen {
     pub path: Path = Path {}
     segs: Vec<Seg> = []
     start: Pt = Pt {}
+    /// A line was asked for that went nowhere: a dot, when nothing else follows.
+    still: bool = false
     pub at: Pt = Pt {}
 }
 
 pub fn Pen.flush(mut p: Pen, closed: bool) {
+    if p.segs.is_empty() && p.still {
+        p.path.contours.push(Contour { segs: [Seg.straight(p.start, p.start)] })
+    }
+    p.still = false
     if !p.segs.is_empty() {
         let segs = std.mem.take(mut p.segs)
         p.path.contours.push(Contour { segs, closed })
@@ -302,7 +322,7 @@ pub fn Pen.move_to(mut p: Pen, to: Pt) {
 }
 
 pub fn Pen.line_to(mut p: Pen, to: Pt) {
-    if p.at.dist(to) > 0.0000001 { p.segs.push(Seg.straight(p.at, to)) }
+    if p.at.dist(to) > 0.0000001 { p.segs.push(Seg.straight(p.at, to)) } else { p.still = true }
     p.at = to
 }
 
@@ -316,6 +336,7 @@ pub fn Pen.quad_to(mut p: Pen, q: Pt, d: Pt) {
 }
 
 pub fn Pen.close(mut p: Pen) {
+    p.still = true
     if p.at.dist(p.start) > 0.0000001 { p.segs.push(Seg.straight(p.at, p.start)) }
     p.at = p.start
     p.flush(true)

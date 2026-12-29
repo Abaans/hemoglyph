@@ -23,6 +23,8 @@ priv struct Loop {
     toast_until: u64 = 0
     title: str = ""
     told: bool = false
+    /// Set once a save has been held back over lines it would drop.
+    warned: bool = false
     leaving: Leaving = .Stay
 }
 
@@ -213,7 +215,7 @@ priv fn dress(mut sh: ui.Window, mut d: Desk, scale: f64) needs { ui.WindowHost 
     let side = (20.0 * scale).to_u64()
     for icon in lib.icons {
         let set = d.shelf.chrome.lookup(icon.name) ?? [ui.ImageId.none(), ui.ImageId.none(), ui.ImageId.none()]
-        let inks = [s.soft.clone(), s.ink.clone(), s.blood.clone()]
+        let inks = [s.soft, s.ink, s.blood]
         for i in 0..3 {
             let c = plain(lib, icon, .Outline, 1.6, side, .None, inks[i])
             set[i] = sh.replace_image(set[i], c.px.view_of(), c.w, c.h)

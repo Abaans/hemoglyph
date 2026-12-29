@@ -106,6 +106,7 @@ priv fn Quill.contour(mut q: Quill, c: Contour) {
     q.x = sx
     q.y = sy
     q.curve = false
+    let from = q.out.len()
     let n = c.segs.len()
     for i in 0..n {
         let s = c.segs[i]
@@ -137,6 +138,8 @@ priv fn Quill.contour(mut q: Quill, c: Contour) {
         q.x = x
         q.y = y
     }
+    // A line this short is still a dot, but only when something is drawn.
+    if !c.closed && q.out.len() == from { q.put('H', [sx], 'h', [0]) }
     if c.closed {
         q.out.push('z')
         q.cmd = 'z'
@@ -153,6 +156,7 @@ pub fn Path.svg(p: Path, digits: u64) -> str {
     std.text.from_utf8_lossy(q.out)
 }
 
+@derive(Copy)
 pub struct SvgOptions {
     /// Fold everything into filled outlines, even where live strokes would do.
     pub expand: bool = false
@@ -297,22 +301,21 @@ priv fn strokes_body(d: Drawing, strokes: Vec<Stroke>, icon: Icon, o: SvgOptions
             if draw is .Some(t) {
                 // Each contour draws from its own start, at the same pace.
                 let cls = sheet.class_for(frames_of(t, |v: f64| "stroke-dashoffset:${short(1.2 * (1.0 - v), 3)}"), t.ease, .None)
-                for c in m.path.contours { out = "$out<path class=\"$cls\" pathLength=\"1\" stroke-dasharray=\"1 2\" $attrs d=\"${Path { contours: [c.clone()] }.svg(o.digits)}\"/>" }
+                for c in m.path.contours { out = "$out<path class=\"$cls\" pathLength=\"1\" stroke-dasharray=\"1 2\" $attrs d=\"${Path { contours: [c.as_written()] }.svg(o.digits)}\"/>" }
             } else {
                 out = "$out<path $attrs d=\"${m.path.svg(o.digits)}\"/>"
             }
-        }
-        if s.mode is .Invert {
-            // Black took the whole line away; the part beyond the ink comes back in white.
-            let under = fold_all(base.clone())
-            let line = m.path.ink(Nib { width: s.width, corners: d.corners })
-            let beyond = fold_all([Ply { shape: line }, Ply { mode: .Cut, shape: under.path }])
-            if !beyond.path.is_empty() { out = "$out<path fill=\"#fff\" d=\"${beyond.path.svg(o.digits)}\"/>" }
         }
         let shape = if s.paint is .Stroke { Path {} } else { m.path.shut() }
         if !(s.paint is .Fill) {
             let line = m.path.ink(Nib { width: s.width, corners: d.corners })
             shape.contours.append_move(move line.contours)
+        }
+        if s.mode is .Invert {
+            // Black took the whole shape away; the part beyond the ink comes back in white.
+            let under = fold_all(base)
+            let beyond = fold_all([Ply { shape: shape.clone() }, Ply { mode: .Cut, shape: under.path }])
+            if !beyond.path.is_empty() { out = "$out<path fill=\"#fff\" d=\"${beyond.path.svg(o.digits)}\"/>" }
         }
         base.push(Ply { mode: s.mode, shape })
     }

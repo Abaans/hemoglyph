@@ -765,3 +765,9 @@ icon set-square in=education tags=ruler,geometry,drafting
 icon cone in=science tags=geometry,solid,volume
   path M12 2.75L3.75 17.5c0 2 3.7 3.75 8.25 3.75s8.25-1.75 8.25-3.75z
   path M7 15.25c1.35-.5 3.1-.75 5-.75s3.65.25 5 .75
+
+icon blood-donor in=health tags=give,heart,transfusion
+  motion 1200
+  play beat
+  path M12 20.5C6 16.4 2.75 13 2.75 9a5 5 0 0 1 9.25-2.65A5 5 0 0 1 21.25 9c0 4-3.25 7.4-9.25 11.5z
+  path M12 9.5c.5 1.4 2.25 2.5 2.25 4.5a2.25 2.25 0 0 1-4.5 0c0-2 1.75-3.1 2.25-4.5z

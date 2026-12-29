@@ -82,7 +82,7 @@ pub fn Library.import_svg(l: Library, name: str, svg: str) -> Imported {
     let root = false
     while true {
         let step = try { s.next()? } catch {
-            _ => {
+            xml.Error.Malformed { .. } | xml.Error.Truncated { .. } | xml.Error.TooLarge { .. } | xml.Error.TooManyAttributes { .. } | xml.Error.WrongState { .. } => {
                 out.findings.push(Finding { level: .Error, code: "import.xml", icon: name.clone(), message: "this is not well-formed XML", fix: "check the file" })
                 return out
             }

@@ -1,6 +1,6 @@
 # Glyphemia guide
 
-Glyphemia draws icons from recipes. A recipe is plain text: one icon, one shape per line. You describe the drawing once, as lines on a 24 unit canvas. The engine derives the outline, filled and duo looks, every weight, the motion and the exports. Nothing here asks a question or opens a window.
+Glyphemia draws icons from recipes. A recipe is plain text: one icon, one shape per line. You describe the drawing once, as lines on a 24 unit canvas. The engine derives the outline, filled and duo looks, every weight, the motion and the exports. No command here asks a question or opens a window.
 
 ## The loop
 
@@ -8,26 +8,36 @@ Glyphemia draws icons from recipes. A recipe is plain text: one icon, one shape 
 glyphemia new icons.gly --name acme
 glyphemia apply icons.gly --json <<'GLY'
 icon bell in=communication tags=notification,alert
-  path M6.25 10a5.75 5.75 0 0 1 11.5 0c0 5 2 6 2 7.25H4.25c0-1.25 2-2.25 2-7.25z
-  path M10 20.25a2.2 2.2 0 0 0 4 0
+  path M6.25 9a5.75 5.75 0 0 1 11.5 0c0 5 2 6 2 7.25H4.25c0-1.25 2-2.25 2-7.25z
+  path M10 19.25a2.2 2.2 0 0 0 4 0
 GLY
 glyphemia check icons.gly --json
 glyphemia sheet icons.gly -o sheet.png
 glyphemia build icons.gly -o dist --weights all
 ```
 
-1. `apply` adds or replaces icons by name. It saves only when the checks find no errors.
-2. `check` measures the drawings. Each finding has a `code`, a place, a `message` and a `fix`.
-3. `sheet` draws icons with labels on one PNG. Look at it. Checks measure; they do not see whether a drawing reads as a bell.
+1. `apply` adds or replaces icons by name. It checks what you sent, and saves only when it finds no errors.
+2. `check` measures the whole library and compares every icon with every other. Each finding has a `code`, a `file` and `line`, a `message` and a `fix`.
+3. `sheet` draws icons with labels on one PNG. Look at it. Checks measure. They do not see whether a drawing reads as a bell.
 4. Repeat until the sheet is right, then `build`.
 
-Exit codes: 0 done, 1 the checks found errors, 2 it could not run. With `--json`, stdout is one JSON object.
+To change an icon, print its recipe with `show`, edit the text, and send it back through `apply`. The whole icon is replaced, so send every line of it.
+
+### Exit codes and JSON
+
+| Exit | Means | Read |
+| --- | --- | --- |
+| 0 | Done. | |
+| 1 | The recipes have errors. With `check --strict`, or warnings. With `fmt --check`, or a file would change. | `findings` |
+| 2 | It could not run: a wrong argument, a missing file, a folder it cannot write. | `error` |
+
+With `--json`, stdout is one JSON object whatever happens. `ok` is true when the exit code is 0. A command that stopped gives `error`, which names the problem and the fix, and `findings`. Without `--json`, problems with the command go to stderr. Notes, the mildest findings, are only listed in JSON.
 
 ## A library
 
-A library is one `.gly` file, or a folder of them read together. One file starts with a `library` block, which sets the rules every icon shares.
+A library is one `.gly` file, or a folder of them read together. One file holds the `library` block, which sets the rules every icon shares. A second block is an error. Every icon name is used once across the folder.
 
-```
+```gly
 library acme author=Acme license=MIT
   grid 24
   live 20
@@ -43,24 +53,29 @@ library acme author=Acme license=MIT
 | --- | --- |
 | `grid` | Canvas side in units. |
 | `live` | Ink stays inside a centered square this wide. |
-| `weights` | Line widths by name. You draw at `regular`; heavier lines grow inward, so the outer size holds. |
+| `weights` | Line widths by name. You draw at `regular`, or at the middle one when none has that name. Heavier lines grow inward, so the outer size holds. |
 | `corners` | `round` or `sharp` ends and joins. |
 | `cut` | Cutout width in the filled look, as a multiple of the line width. |
 | `gap` | Clear space around `over` layers, in units. |
 | `dot` | Dot radius as a multiple of the line width. |
-| `digits` | Decimal places in exports. |
+| `digits` | Decimal places in exports, 0 to 4. |
+
+Every rule is optional and has the value shown above. `apply` never changes this block. Edit it in the file, then run `check`, because a rule changes every icon.
 
 ## An icon
 
-```
+```gly
 # A note that travels with the icon.
-icon name in=group tags=word,word fit=auto
-  shape numbers modifiers
+icon badge in=shapes tags=label,round fit=auto
+  circle 12 12 9.25
+  line 8 12 16 12
 ```
 
-Names use lowercase letters, digits and dashes. `;` separates shapes on one line. `#` starts a note. Coordinates start at the top left; y grows downward.
+The first line is `icon`, a name, then `in=group`, `tags=word,word` and `fit=`, all optional. Each indented line is a shape: its word, its numbers, its modifiers.
 
-`fit` is optional. `auto` centers the ink. `circle`, `square`, `wide` and `tall` also scale it to a keyline of that shape. Lines keep their width.
+Names use lowercase letters, digits and dashes. Attributes hold no spaces. `;` separates shapes on one line. `#` starts a note. Coordinates start at the top left, and y grows downward.
+
+`fit=auto` centers the ink. `fit=circle`, `fit=square`, `fit=wide` and `fit=tall` also scale it to a keyline of that shape. Lines keep their width. `fit` measures the layers that every look shows and ignores layers with `only=`, so all looks stay in the same place.
 
 ### Shapes
 
@@ -72,12 +87,36 @@ Names use lowercase letters, digits and dashes. `;` separates shapes on one line
 | `circle` | `x y radius` |
 | `ellipse` | `x y rx ry` |
 | `arc` | `x y radius from to`, degrees clockwise from three o'clock, open |
-| `dot` | `x y [radius]`, solid |
+| `dot` | `x y [radius]`, solid. Without a radius it follows the line weight. |
 | `star` | `x y outer inner points` |
 | `ngon` | `x y radius sides` |
 | `gear` | `x y outer inner teeth` |
 | `path` | SVG path data, all commands |
 | `use` | the name of a `part` or another icon |
+
+One of each:
+
+```gly
+icon shapes-lines in=samples tags=line,arc
+  line 3 5 12 3 21 5
+  arc 12 13 7 0 180
+  ellipse 12 13 3 2
+
+icon shapes-closed in=samples tags=poly,rect
+  rect 3 3 18 18 3
+  poly 7 16 12 8 17 16 r=1
+
+icon shapes-round in=samples tags=gear,dot
+  gear 12 12 9.25 7 8 r=1
+  dot 12 12
+
+icon shapes-points in=samples tags=star
+  star 12 12.6 9.6 4.6 5 r=1
+
+icon shapes-sides in=samples tags=hexagon
+  ngon 12 12 9.25 6 r=1.5
+  path M9 12l2 2 4-4
+```
 
 ### Roles: what happens in the filled look
 
@@ -95,6 +134,14 @@ This is right most of the time. When it is not, write the role as a modifier. Or
 
 An open `path` stays a line. Give it `body` when it should fill, such as an umbrella top.
 
+A cut that stops at the edge of a solid runs on slightly past it. Otherwise a thin sliver of ink would stay at the edge. So a line from side to side splits the solid in two, and you do not need to overshoot by hand:
+
+```gly
+icon drawer in=objects tags=storage,cabinet
+  rect 3.75 3.75 16.5 16.5 2.5
+  line 3.75 12 20.25 12
+```
+
 ### Modifiers
 
 | Modifier | Effect |
@@ -103,8 +150,8 @@ An open `path` stays a line. Give it `body` when it should fill, such as an umbr
 | `full` | Solid inside in every look. |
 | `over` | In front: clears a gap around itself. Use it wherever shapes overlap. |
 | `only=outline` | Appears in one look: `outline`, `filled` or `duo`. |
-| `r=1` | Rounds the corners of `line`, `poly`, `star`, `ngon` and `gear`. |
-| `w=0.75` | Line width as a multiple. `w=0` with `full` leaves only the surface. |
+| `r=1` | Rounds the straight corners of `line`, `poly`, `star`, `ngon`, `gear` and `path`. On `rect` it means the same as the fifth number. |
+| `w=0.75` | Line width as a multiple. |
 | `at=2,-1` | Moves it. |
 | `scale=0.5` or `scale=-1,1` | Scales it about the pivot. |
 | `turn=45` | Turns it, degrees clockwise. |
@@ -113,9 +160,21 @@ An open `path` stays a line. Give it `body` when it should fill, such as an umbr
 | `repeat=3 step=4,0` | Copies in a row. |
 | `mirror=12` | Adds a reflection across the vertical line at x. |
 
+Placement runs in one fixed order, however you write it: `scale`, `turn`, `at`, `repeat`, then `mirror`. So `mirror` reflects the shape after it was turned:
+
+```gly
+icon wings in=shapes tags=roof,pair
+  line 14 8 20 8 turn=30 about=14,8 mirror=12
+  line 12 4 12 20
+```
+
+`w=0` takes the line away and leaves the surface. With `full`, that surface is solid in every look. Without `full`, the outline look shows nothing of the layer, while the filled look still fills it. SVG shapes that have a fill and no stroke are imported as `full w=0`.
+
+An icon needs something in the outline look. If every layer has `only=filled`, `check` reports `icon.empty`.
+
 ### Parts
 
-```
+```gly
 part folder
   path M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z
 
@@ -125,22 +184,26 @@ icon folder-plus in=files tags=new,directory
   line 9.25 13.25 14.75 13.25
 ```
 
-A part is drawn once and used by name. It takes the same modifiers as a shape.
+A part is drawn once and used by name. It takes the roles, `over`, `only=`, `w=` and every placement modifier. `full` and `r=` belong on the shapes inside the part. When a part and an icon share a name, `use` means the part. Changing a part changes every icon that uses it.
 
 ### Motion
 
 Motion lines under the `icon` line move the whole icon. Under a shape, they move that shape.
 
-```
-icon bell in=communication tags=notification
+```gly
+icon alarm in=communication tags=notification
   motion 1200
-  path M6.25 10a5.75 5.75 0 0 1 11.5 0c0 5 2 6 2 7.25H4.25c0-1.25 2-2.25 2-7.25z
   play ring about=12,3
+  path M6.25 9a5.75 5.75 0 0 1 11.5 0c0 5 2 6 2 7.25H4.25c0-1.25 2-2.25 2-7.25z
+  path M10 19.25a2.2 2.2 0 0 0 4 0
+  key x 0:0 0.5:1 1:0
 ```
 
-`motion 1200` loops every 1200 ms; `motion 600 once` plays once. Presets for `play`: `draw spin ring pulse beat bounce shake float blink pop nudge-up nudge-down nudge-left nudge-right`.
+`motion 1200` loops every 1200 ms. `motion 600 once` plays once. Without a `motion` line it loops every 1000 ms. Presets for `play`: `draw spin ring pulse beat bounce shake float blink pop nudge-up nudge-down nudge-left nudge-right`.
 
 Or set keys yourself: `key turn 0:0 0.5:20 1:0 ease=inout about=12,3`. Properties: `turn` in degrees, `x` and `y` in units, `scale` and `fade` as multiples, `draw` from 0 to 1. Times run from 0 to 1. Eases: `linear in out inout back`. A shape turns and scales about its own middle unless `about` says otherwise.
+
+The formats `motion`, `apng` and `lottie` need an icon that moves. `render` refuses a still icon, and `build` skips it for those formats.
 
 ## Drawing well
 
@@ -158,7 +221,13 @@ Or set keys yourself: `key turn 0:0 0.5:20 1:0 ease=inout about=12,3`. Propertie
 
 | Code | Means |
 | --- | --- |
-| `syntax.*` `shape.*` `family.*` `name.*` `use.*` | The text cannot be read as meant. |
+| `syntax.*` `shape.*` `motion.*` `family.*` | The text cannot be read as meant. That line is left out of the drawing. |
+| `shape.length` | A line of no length draws nothing with sharp corners. |
+| `family.shared` | Two files have a `library` block. |
+| `family.ignored` | `apply` was sent a `library` block, which it does not use. |
+| `name.format` `name.duplicate` `name.shared` | Not a name, used twice in one file, or used in two files. |
+| `use.missing` `use.cycle` | `use` names nothing, or ends up at itself. |
+| `icon.empty` | The outline look shows nothing. |
 | `bounds.clip` | Ink runs off the canvas. |
 | `bounds.live` | Ink runs past the live area. |
 | `optical.center` `optical.small` | Off middle, or too small beside its neighbours. |
@@ -168,21 +237,62 @@ Or set keys yourself: `key turn 0:0 0.5:20 1:0 ease=inout about=12,3`. Propertie
 | `filled.empty` | The filled look came out blank. |
 | `duplicate.exact` `duplicate.near` | Two icons draw the same, or nearly. |
 | `meta.tags` `meta.group` | Search will not find it. |
+| `import.*` | Part of an SVG file was skipped, or read in a way that may be wrong. |
+
+A file with lines that cannot be read is never rewritten, because saving would drop them. `apply`, `remove`, `rename`, `import` and `fmt` stop and list the lines. The exception is an icon you are replacing or removing: applying a good `bell` over a broken one is how to mend it.
 
 ## Verbs
 
 | Verb | Does |
 | --- | --- |
-| `new FILE` | Starts a library. |
-| `check LIB [--only WORDS] [--strict] [--fast]` | Reads and measures. |
-| `list LIB [WORDS]` | Lists or searches names, tags and groups. |
-| `show LIB ICON` | Prints one recipe; `--json` adds the SVG. |
-| `apply LIB [--into FILE] [--dry-run] [--force]` | Upserts icons from stdin. |
-| `remove LIB ICON...` | Removes icons nothing else uses. |
-| `rename LIB FROM TO` | Renames, and updates every `use`. |
-| `render LIB ICON [--format svg|motion|png|apng|lottie|path] [--look] [--weight] [--size] [-o FILE]` | Writes one file. |
-| `build LIB [-o DIR] [--formats] [--looks] [--weights all] [--sizes]` | Writes everything, in parallel, with a manifest. |
-| `sheet LIB [-o FILE] [--only] [--looks] [--size] [--columns] [--skip] [--limit] [--dark]` | Draws a labelled overview. |
-| `import LIB SVG...` | Turns SVG files into editable recipes. |
+| `guide` | Prints this. |
+| `new FILE [--name WORD]` | Starts a library, and its folder when there is none. |
+| `check LIB [--only WORDS] [--strict] [--fast]` | Reads and measures. `--fast` only reads. |
+| `list LIB [WORDS]` | Lists icons, or those whose name, tags or group match every word, best first. |
+| `show LIB ICON` | Prints the recipe of an icon or part. `--json` adds the file and the SVG. |
+| `apply LIB [--into FILE] [--dry-run] [--force]` | Adds or replaces icons and parts from stdin. |
+| `remove LIB ICON...` | Removes icons or parts nothing else uses. |
+| `rename LIB FROM TO` | Renames an icon or part, and updates every `use`. |
+| `render LIB ICON [-o FILE] [--format] [--look] [--weight] [--size] [--color] [--fps] [--expand]` | Writes one file, or text to stdout. |
+| `build LIB [-o DIR] [--formats] [--looks] [--weights] [--sizes] [--only] [--fps] [--expand]` | Writes everything, in parallel, with a manifest. |
+| `sheet LIB [-o FILE] [--only] [--looks] [--weight] [--size] [--columns] [--skip] [--limit] [--dark]` | Draws a labelled overview. |
+| `import LIB SVG... [--group WORD] [--into FILE]` | Turns SVG files into editable recipes. |
 | `fmt LIB [--check]` | Rewrites files in their canonical form. |
-| `bench LIB [--runs] [--out DIR]` | Times each stage. |
+| `bench LIB [--runs N] [--out DIR] [--markdown]` | Times each stage. |
+
+Every verb takes `--json`, and `glyphemia VERB --help` lists its options.
+
+### render
+
+`--format` is `svg`, `motion`, `png`, `apng`, `lottie` or `path`. `--weight` is a weight name or a width in units. `--color` is six hex digits and colors `png` and `apng`. The text formats use the color of the text around them. `--size` is in pixels, 96 for pictures and 240 for Lottie unless you say otherwise.
+
+A plain SVG keeps live strokes where it can, so its `stroke-width` can still be changed. `--expand` folds them into one filled path. `--format path` prints that path's data alone.
+
+```sh
+glyphemia render icons.gly bell > bell.svg
+glyphemia render icons.gly bell --look filled --weight bold --expand -o bell-filled.svg
+glyphemia render icons.gly bell --format png --size 256 --color ff0055 -o bell.png
+```
+
+### build
+
+| Format | Written to |
+| --- | --- |
+| `svg` | `svg/outline/bell.svg` |
+| `motion` | `motion/outline/bell.svg`, SVG with CSS animation |
+| `png` | `png/outline-96/bell.png`, one folder per size |
+| `apng` | `apng/outline-96/bell.png`, one folder per size |
+| `lottie` | `lottie/outline/bell.json` |
+| `sprite` | `sprite/outline.svg`, every icon as a `<symbol>` |
+
+`--formats`, `--looks`, `--weights` and `--sizes` take lists with commas, such as `--formats svg,png --sizes 24,48`. The default formats are `svg,motion,sprite` in all three looks. Without `--weights` only the weight you draw at is written, in folders named for the look. With it, folders also carry the weight: `svg/outline-bold`. `manifest.json` lists the icons with their groups, tags and motion.
+
+`build` overwrites its own files and removes nothing. After a `remove` or `rename`, build into a fresh folder.
+
+### import
+
+The file name becomes the icon name. The reader takes paths, basic shapes, groups, transforms, `viewBox`, and fill and stroke written as attributes or `style="..."`. It warns about what it passes over: `<use>`, `<style>` rules, masks, clips, text, images, gradients, opacity, percentages and units other than px. It adds no tags. Files it can read are saved even when others fail. Run `check` and look at a `sheet` afterwards.
+
+### Several files
+
+New icons go to the last file of a folder, unless `--into arrows.gly` names another. A file that does not exist yet is made inside the library folder. Icons that already exist are replaced where they are. When two files share an icon name, `rename` and `remove` stop. Name one file as the library to change only that one.

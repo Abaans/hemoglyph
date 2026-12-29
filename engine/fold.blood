@@ -31,6 +31,8 @@ const FINE: f64 = 16384.0
 /// How far, in lattice steps, an edge bends to pass through a point beside it.
 const REACH: f64 = 2.0
 const ROUNDS: u64 = 16
+/// The most level strips that edges are sorted into, so each is compared only with those at its height.
+const BANDS: u64 = 64
 
 /// A point on the lattice.
 @derive(Copy, Eq, Hash)
@@ -44,7 +46,18 @@ priv struct Edge {
     t1: f64
     seg: u32
     ply: u32
+    /// Not yet compared with the edges it was laid or split beside.
+    fresh: bool = true
 }
+
+/// What the sweep needs of an edge it has passed the start of, once for every strip it lies in.
+/// `rank` is its place in the sweep, `next` the one before it in the same strip, one up.
+@derive(Copy)
+priv struct Open { right: i64, top: i64, bottom: i64, edge: u32, rank: u32, first: u32, next: u32, fresh: bool }
+
+/// Level strips across the drawing. A height falls in the strip `(y - top) >> shift`.
+@derive(Copy)
+priv struct Strips { top: i64, shift: i64 }
 
 /// Every edge between the same two points, as one. `from..to` are its edges in `Bench.edges`.
 @derive(Copy)
@@ -71,11 +84,19 @@ pub struct Bench {
     edges: Vec<Edge> = []
     spare: Vec<Edge> = []
     cuts: Vec<Cross> = []
-    keyed: Vec<(i64, u32)> = []
-    live: Vec<u32> = []
+    keyed: Vec<u64> = []
+    live: Vec<Open> = []
+    near: Vec<(u32, u32)> = []
+    /// Edges by their two ends, then by source and place.
+    order: Vec<(u64, u64, u64)> = []
+    sorted: Vec<(u64, u64, u64)> = []
     walls: Vec<Wall> = []
     dots: Vec<Dot> = []
-    ids: Map<Dot, u32> = Map.new()
+    /// A hash table of indices into `dots`, one up, with zero for a free slot.
+    slots: Vec<u32> = []
+    /// Edges by band: where each band starts in `banded`.
+    bands: Vec<u32> = []
+    banded: Vec<u32> = []
     /// Walls around each point: how many, and up to two of them.
     around: Vec<(u32, u32, u32)> = []
     chain: Vec<(u32, bool)> = []
@@ -163,30 +184,96 @@ priv fn meet(mut w: Bench, i: u32, j: u32, reach: f64) {
     if at != f.a && at != f.b { w.cuts.push(Cross { edge: j, t: s, at }) }
 }
 
+/// Strips that cover every edge.
+priv fn strips_of(edges: Vec<Edge>) -> Strips {
+    if edges.is_empty() { return Strips { top: 0, shift: 0 } }
+    let top = std.i64.MAX
+    let bottom = std.i64.MIN
+    for e in edges {
+        top = std.num.min(top, std.num.min(e.a.y, e.b.y))
+        bottom = std.num.max(bottom, std.num.max(e.a.y, e.b.y))
+    }
+    let shift: i64 = 0
+    while (bottom - top) >> shift >= BANDS.to_i64() { shift += 1 }
+    Strips { top, shift }
+}
+
+@inline priv fn Strips.at(s: Strips, y: i64) -> u64 { std.num.clamp((y - s.top) >> s.shift, 0, BANDS.to_i64() - 1).to_u64() }
+
 /// Finds every meeting by sweeping along x.
 priv fn cross_edges(mut w: Bench, reach: f64) {
     let slack = reach.to_i64()
-    w.keyed.clear()
+    let strips = strips_of(w.edges)
+    // The last open edge of each strip, one up, and how many there are fresh.
+    let heads: [u32; 64] = [0; 64]
+    let news: [u32; 64] = [0; 64]
     w.live.clear()
-    for i in 0..w.edges.len() { w.keyed.push((std.num.min(w.edges[i].a.x, w.edges[i].b.x), i.to_u32())) }
-    w.keyed.sort()
+    w.keyed.clear()
+    // Two edges that met nothing last time will not meet each other now, so only those near a fresh one take part.
+    let least: [i64; 64] = [std.i64.MAX; 64]
+    let most: [i64; 64] = [std.i64.MIN; 64]
+    let stale = false
+    for e in w.edges { if !e.fresh { stale = true } }
+    if stale { for e in w.edges {
+        if !e.fresh { continue }
+        let left = std.num.min(e.a.x, e.b.x) - slack
+        let right = std.num.max(e.a.x, e.b.x) + slack
+        for b in strips.at(std.num.min(e.a.y, e.b.y) - slack)..=strips.at(std.num.max(e.a.y, e.b.y) + slack) {
+            least[b] = std.num.min(least[b], left)
+            most[b] = std.num.max(most[b], right)
+        }
+    } }
+    for i in 0..w.edges.len() {
+        let e = w.edges[i]
+        let left = std.num.min(e.a.x, e.b.x)
+        if stale && !e.fresh {
+            let right = std.num.max(e.a.x, e.b.x)
+            let beside = false
+            for b in strips.at(std.num.min(e.a.y, e.b.y))..=strips.at(std.num.max(e.a.y, e.b.y)) { if left <= most[b] && right >= least[b] { beside = true } }
+            if !beside { continue }
+        }
+        // Sorted by left end, then by place, in one number.
+        w.keyed.push(((left + 549755813888).to_u64() << 24) | i)
+    }
+    w.keyed.sort_u64()
     for k in 0..w.keyed.len() {
-        let (x, i) = w.keyed[k]
-        let e = w.edges[i.to_u64()]
-        let lo = std.num.min(e.a.y, e.b.y) - slack
-        let hi = std.num.max(e.a.y, e.b.y) + slack
-        let kept: u64 = 0
-        for m in 0..w.live.len() {
-            let j = w.live[m]
-            let f = w.edges[j.to_u64()]
-            if std.num.max(f.a.x, f.b.x) + slack >= x {
-                w.live[kept] = j
-                kept += 1
-                if std.num.min(f.a.y, f.b.y) <= hi && std.num.max(f.a.y, f.b.y) >= lo { meet(mut w, j, i, reach) }
+        let i = w.keyed[k] & 16777215
+        let e = w.edges[i]
+        let x = std.num.min(e.a.x, e.b.x) - slack
+        let top = std.num.min(e.a.y, e.b.y)
+        let bottom = std.num.max(e.a.y, e.b.y)
+        let lo = top - slack
+        let hi = bottom + slack
+        let from = strips.at(lo)
+        w.near.clear()
+        for b in from..=strips.at(hi) {
+            if !e.fresh && news[b] == 0 { continue }
+            let before: u64 = 0
+            let at = heads[b].to_u64()
+            while at != 0 {
+                let f = w.live[at - 1]
+                if f.right < x {
+                    // The sweep has left this one behind.
+                    if before == 0 { heads[b] = f.next } else { w.live[before - 1].next = f.next }
+                    if f.fresh { news[b] -= 1 }
+                    at = f.next.to_u64()
+                    continue
+                }
+                before = at
+                at = f.next.to_u64()
+                // An edge in several strips counts in the first they share.
+                if (e.fresh || f.fresh) && f.top <= hi && f.bottom >= lo && std.num.max(from, f.first.to_u64()) == b { w.near.push((f.rank, f.edge)) }
             }
         }
-        w.live.truncate(kept)
-        w.live.push(i)
+        if w.near.len() > 1 { w.near.sort_unstable() }
+        for m in 0..w.near.len() { meet(mut w, w.near[m].1, i.to_u32(), reach) }
+        let first = strips.at(top)
+        let right = std.num.max(e.a.x, e.b.x)
+        for b in first..=strips.at(bottom) {
+            w.live.push(Open { right, top, bottom, edge: i.to_u32(), rank: k.to_u32(), first: first.to_u32(), next: heads[b], fresh: e.fresh })
+            heads[b] = w.live.len().to_u32()
+            if e.fresh { news[b] += 1 }
+        }
     }
 }
 
@@ -197,6 +284,11 @@ priv fn split_edges(mut w: Bench) {
     let at: u64 = 0
     for i in 0..w.edges.len() {
         let e = w.edges[i]
+        if at >= w.cuts.len() || w.cuts[at].edge.to_u64() != i {
+            e.fresh = false
+            w.spare.push(e)
+            continue
+        }
         let from = e.a
         let t0 = e.t0
         while at < w.cuts.len() && w.cuts[at].edge.to_u64() == i {
@@ -216,34 +308,79 @@ priv fn split_edges(mut w: Bench) {
 }
 
 priv fn id_of(mut w: Bench, p: Dot) -> u32 {
-    if w.ids.lookup(p) is .Some(i) { return i }
+    let mask = w.slots.len() - 1
+    let at = (p.x.to_u64().wrapping_mul(11400714819323198485) ^ p.y.to_u64().wrapping_mul(14029467366897019727)).wrapping_mul(11400714819323198485) >> 32 & mask
+    while w.slots[at] != 0 {
+        let i = w.slots[at] - 1
+        if w.dots[i.to_u64()] == p { return i }
+        at = (at + 1) & mask
+    }
     let i = w.dots.len().to_u32()
     w.dots.push(p)
-    w.ids.insert(p, i)
+    w.slots[at] = i + 1
     w.around.push((0u32, 0u32, 0u32))
     i
 }
 
-priv fn low(e: Edge) -> Dot { if before(e.a, e.b) { e.a } else { e.b } }
-priv fn high(e: Edge) -> Dot { if before(e.a, e.b) { e.b } else { e.a } }
+/// A point as one number that sorts by x, then y.
+@inline priv fn packed_dot(p: Dot) -> u64 { ((p.x + 2147483648).to_u32().to_u64() << 32) | (p.y + 2147483648).to_u32().to_u64() }
 
 /// Gathers edges that lie on each other. A wall runs the way of its first edge.
 priv fn raise_walls(mut w: Bench) {
-    w.edges.sort_by { a, b =>
-        let p = low(a)
-        let q = low(b)
-        if p != q { return if before(p, q) { .Less } else { .Greater } }
-        let r = high(a)
-        let s = high(b)
-        if r != s { return if before(r, s) { .Less } else { .Greater } }
-        a.seg.cmp(b.seg)
+    w.order.clear()
+    let left = std.i64.MAX
+    let top = std.i64.MAX
+    let wide: i64 = 0
+    for e in w.edges {
+        left = std.num.min(left, std.num.min(e.a.x, e.b.x))
+        top = std.num.min(top, std.num.min(e.a.y, e.b.y))
     }
+    for e in w.edges { wide = std.num.max(wide, std.num.max(std.num.max(e.a.x, e.b.x) - left, std.num.max(e.a.y, e.b.y) - top)) }
+    for i in 0..w.edges.len() {
+        let e = w.edges[i]
+        let a = packed_dot(e.a)
+        let b = packed_dot(e.b)
+        w.order.push((std.num.min(a, b), std.num.max(a, b), (e.seg.to_u64() << 32) | i))
+    }
+    if wide < 1048576 {
+        // The first end and the place fit one number. Few edges share an end, so the rest sorts in passing.
+        w.keyed.clear()
+        for i in 0..w.edges.len() {
+            let e = w.edges[i]
+            let p = if before(e.a, e.b) { e.a } else { e.b }
+            w.keyed.push(((p.x - left).to_u64() << 44) | ((p.y - top).to_u64() << 24) | i)
+        }
+        w.keyed.sort_u64()
+        w.sorted.clear()
+        for k in 0..w.keyed.len() {
+            let o = w.order[w.keyed[k] & 16777215]
+            w.sorted.push(o)
+            let at = k
+            while at > 0 && w.sorted[at - 1] > o {
+                w.sorted[at] = w.sorted[at - 1]
+                at -= 1
+            }
+            w.sorted[at] = o
+        }
+        std.mem.swap(mut w.order, mut w.sorted)
+    } else {
+        w.order.sort_unstable()
+    }
+    w.spare.clear()
+    for k in 0..w.order.len() { w.spare.push(w.edges[w.order[k].2 & 4294967295]) }
+    std.mem.swap(mut w.edges, mut w.spare)
+    // At most two points an edge, in a table never more than half full.
+    let size: u64 = 64
+    while size < w.edges.len() * 4 { size *= 2 }
+    w.slots.clear()
+    for _ in 0..size { w.slots.push(0) }
     let i: u64 = 0
     while i < w.edges.len() {
         let from = i
         let e = w.edges[i]
+        let (low, high, _) = w.order[i]
         i += 1
-        while i < w.edges.len() && low(w.edges[i]) == low(e) && high(w.edges[i]) == high(e) { i += 1 }
+        while i < w.edges.len() && w.order[i].0 == low && w.order[i].1 == high { i += 1 }
         let a = id_of(mut w, e.a)
         let b = id_of(mut w, e.b)
         let id = w.walls.len().to_u32()
@@ -311,11 +448,40 @@ priv fn stacked(wind: Vec<i64>, plies: [Ply]) -> bool {
     on
 }
 
+/// Lists the edges in each strip, so a point is compared only with edges at its height.
+priv fn lay_bands(mut w: Bench) -> Strips {
+    let strips = strips_of(w.edges)
+    w.bands.clear()
+    w.banded.clear()
+    for _ in 0..BANDS + 3 { w.bands.push(0) }
+    // Counted two places ahead, so that filling leaves each strip's start in its own place.
+    let total: u64 = 0
+    for e in w.edges {
+        if e.a.y == e.b.y { continue }
+        for b in strips.at(std.num.min(e.a.y, e.b.y))..=strips.at(std.num.max(e.a.y, e.b.y)) {
+            w.bands[b + 2] += 1
+            total += 1
+        }
+    }
+    for b in 1..BANDS + 3 { w.bands[b] += w.bands[b - 1] }
+    for _ in 0..total { w.banded.push(0) }
+    for i in 0..w.edges.len() {
+        let e = w.edges[i]
+        if e.a.y == e.b.y { continue }
+        for b in strips.at(std.num.min(e.a.y, e.b.y))..=strips.at(std.num.max(e.a.y, e.b.y)) {
+            w.banded[w.bands[b + 1].to_u64()] = i.to_u32()
+            w.bands[b + 1] += 1
+        }
+    }
+    strips
+}
+
 /// Keeps the runs with ink on one side, turned so the ink is on the right.
 ///
 /// The winding just left of a wall's middle (just below it, for a level wall) is counted from the
 /// edges further left. Crossing the wall changes it by the wall's own edges, so both sides are exact.
 priv fn judge_runs(mut w: Bench, plies: [Ply]) {
+    let strips = lay_bands(mut w)
     for r in 0..w.runs.len() {
         let run = w.runs[r]
         let link = w.chain[run.first.to_u64()]
@@ -326,7 +492,9 @@ priv fn judge_runs(mut w: Bench, plies: [Ply]) {
         let px = a.x + b.x
         let py = a.y + b.y
         for i in 0..plies.len() { w.wind[i] = 0 }
-        for k in 0..w.edges.len() {
+        let band = strips.at(py >> 1)
+        for n in w.bands[band].to_u64()..w.bands[band + 1].to_u64() {
+            let k = w.banded[n].to_u64()
             let e = w.edges[k]
             if (e.a.y * 2 <= py) == (e.b.y * 2 <= py) { continue }
             if k >= wall.from.to_u64() && k < wall.to.to_u64() { continue }
@@ -433,7 +601,6 @@ pub fn fold(plies: [Ply], mut w: Bench) -> Folded {
     w.cuts.clear()
     w.walls.clear()
     w.dots.clear()
-    w.ids.clear()
     w.around.clear()
     w.chain.clear()
     w.runs.clear()
