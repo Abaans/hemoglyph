@@ -159,7 +159,7 @@ icon microphone-off in=media tags=mute,mic,silent fit=auto
   path M5.25 11.25a6.75 6.75 0 0 0 13.5 0
   line 12 18 12 21.25
   line 8.5 21.25 15.5 21.25
-  line 3.5 4 18.75 19.25 over
+  use slash over
 
 icon microphone-stage in=media tags=karaoke,sing,vocal
   use media-stage scale=.93 turn=45
@@ -405,7 +405,7 @@ icon camera in=media tags=photo,picture,shoot
 icon camera-off in=media tags=disabled,photo,private
   path M2.75 9.25a2.5 2.5 0 0 1 2.5-2.5h1.4a1.5 1.5 0 0 0 1.25-.65l.95-1.45A1.5 1.5 0 0 1 10.1 4h3.8a1.5 1.5 0 0 1 1.25.65l.95 1.45a1.5 1.5 0 0 0 1.25.65h1.4a2.5 2.5 0 0 1 2.5 2.5V17.5a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5z
   circle 12 13 3.75
-  line 3.25 3.25 20.75 20.75 over
+  use slash over
 
 icon camera-instant in=media tags=photo,retro,print
   rect 3.5 2.75 17 12.5 2.5
@@ -766,7 +766,7 @@ icon wifi-off in=devices tags=offline,disconnected,internet
   arc 12 18.25 5 225 315
   arc 12 18.25 9 225 315
   arc 12 18.25 13 225 315
-  line 4 3.5 20 19.5 over
+  use slash over
 
 icon signal-bars in=devices tags=cellular,reception,network
   rect 2.75 15.25 2.5 5 .75

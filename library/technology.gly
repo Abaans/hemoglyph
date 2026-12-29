@@ -156,8 +156,8 @@ icon database in=development tags=storage,sql,data
   use technology-database
 
 icon database-plus in=development tags=new,create,storage
-  use technology-database at=-1,0
-  path M17.75 14v7M14.25 17.5h7 over
+  use technology-database
+  use badge-plus over at=6.5,6
 
 icon database-search in=development tags=query,find,lookup
   use technology-database at=-1,0
@@ -214,9 +214,7 @@ icon cloud-sync in=development tags=refresh,update,storage
 
 icon cloud-lock in=development tags=secure,private,encrypted
   use technology-cloud at=0,-1.5
-  path M15.25 15.25v-1.5a2.25 2.25 0 0 1 4.5 0v1.5z hole only=filled w=2
-  path M15.25 15.25v-1.5a2.25 2.25 0 0 1 4.5 0v1.5 line over
-  rect 13.75 15.25 7.5 5.5 1.25 over
+  use badge-lock over at=5.5,4.5
 
 icon cloud-compute in=development tags=computing,network,hosting
   use technology-cloud at=0,-2.5
@@ -525,7 +523,7 @@ icon shield-half in=security tags=protection,partial,coverage
 
 icon shield-check in=security tags=verified,safe,protected
   use technology-shield
-  line 8.5 12 11 14.5 15.5 9.5
+  use mark-check at=0,.25
 
 icon shield-alert in=security tags=threat,risk,vulnerable
   use technology-shield
@@ -703,8 +701,7 @@ icon vpn in=security tags=tunnel,private,network,proxy
   circle 11.5 11.5 8.75
   ellipse 11.5 11.5 3.75 8.75 cut
   line 2.75 11.5 20.25 11.5
-  path M15.25 16v-1.5a2.25 2.25 0 0 1 4.5 0V16 line over
-  rect 13.75 16 7.5 5.25 1.25 over
+  use badge-lock over at=5.5,4.5
 
 icon smoke-detector in=security tags=alarm,fire,sensor,safety
   motion 2200

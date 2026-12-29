@@ -40,11 +40,15 @@ A library is one `.gly` file, or a folder of them read together. One file holds 
 ```gly
 library acme author=Acme license=MIT
   grid 24
-  live 20
+  live 23
+  size 19
   weights light=1.25 regular=1.5 bold=2
+  detail 0.8
   corners round
-  cut 1
-  gap 1.5
+  radius 0.8
+  bends smooth
+  cut 0.8
+  gap 1.25
   dot 0.8
   digits 2
 ```
@@ -53,14 +57,18 @@ library acme author=Acme license=MIT
 | --- | --- |
 | `grid` | Canvas side in units. |
 | `live` | Ink stays inside a centered square this wide. |
+| `size` | How wide a plain circle comes out. Every other shape is sized to look as large as that circle. `0` draws shapes exactly as written. |
 | `weights` | Line widths by name. You draw at `regular`, or at the middle one when none has that name. Heavier lines grow inward, so the outer size holds. |
+| `detail` | Width of the finest lines inside a closed shape, as a multiple of the line width. |
 | `corners` | `round` or `sharp` ends and joins. |
-| `cut` | Cutout width in the filled look, as a multiple of the line width. |
+| `radius` | The share of a written corner radius that is drawn. |
+| `bends` | `smooth` corners ease into their turn. `plain` corners are arcs. |
+| `cut` | Width of a cutout that parts a solid in the filled look, as a multiple of the line width. |
 | `gap` | Clear space around `over` layers, in units. |
 | `dot` | Dot radius as a multiple of the line width. |
 | `digits` | Decimal places in exports, 0 to 4. |
 
-Every rule is optional and has the value shown above. `apply` never changes this block. Edit it in the file, then run `check`, because a rule changes every icon.
+Every rule is optional and has the value shown above. `new` also writes the signs that states share, listed under [Parts](#parts). `apply` never changes the `library` block. Edit it in the file, then run `check`, because a rule changes every icon.
 
 ## An icon
 
@@ -75,7 +83,9 @@ The first line is `icon`, a name, then `in=group`, `tags=word,word` and `fit=`, 
 
 Names use lowercase letters, digits and dashes. Attributes hold no spaces. `;` separates shapes on one line. `#` starts a note. Coordinates start at the top left, and y grows downward.
 
-`fit=auto` centers the ink. `fit=circle`, `fit=square`, `fit=wide` and `fit=tall` also scale it to a keyline of that shape. Lines keep their width. `fit` measures the layers that every look shows and ignores layers with `only=`, so all looks stay in the same place.
+The engine sizes every icon: a square comes out smaller than a circle, a wide card wider, a tall phone taller, so that all look equally large. So draw natural proportions and do not stretch a thing to fill the canvas. The first layer sets the size when it is most of the drawing. A drawing may sit up to half a unit off the middle on purpose.
+
+`fit=auto` centers the ink exactly. `fit=drawn` turns sizing off, for a thing that is meant to be small. `fit=circle`, `fit=square`, `fit=wide` and `fit=tall` scale to a keyline of that shape instead. Lines keep their width. `fit` measures the layers that every look shows and ignores layers with `only=`, so all looks stay in the same place.
 
 ### Shapes
 
@@ -178,13 +188,20 @@ An icon needs something in the outline look. If every layer has `only=filled`, `
 part folder
   path M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z
 
-icon folder-plus in=files tags=new,directory
+icon folder-star in=files tags=favorite,directory
   use folder
-  line 12 10.5 12 16
-  line 9.25 13.25 14.75 13.25
+  star 12 13.5 3 1.4 5 r=.4 full w=0
 ```
 
-A part is drawn once and used by name. It takes the roles, `over`, `only=`, `w=` and every placement modifier. `full` and `r=` belong on the shapes inside the part. When a part and an icon share a name, `use` means the part. Changing a part changes every icon that uses it.
+A part is drawn once and used by name. It takes the roles, `over`, `only=`, `w=` and every placement modifier. `full` and `r=` belong on the shapes inside the part. A new library holds these parts. Use them for every state, so that the same state looks the same everywhere:
+
+| Part | For |
+| --- | --- |
+| `badge-plus` `badge-minus` `badge-check` `badge-x` `badge-lock` | A state in the corner: `use badge-plus over at=6.5,6`. |
+| `mark-plus` `mark-minus` `mark-check` `mark-x` | The same signs in the middle of a circle, shield or clipboard. |
+| `slash` | Off or not available: `use slash over`, last. |
+
+When a part and an icon share a name, `use` means the part. Changing a part changes every icon that uses it.
 
 ### Motion
 
@@ -207,15 +224,38 @@ The formats `motion`, `apng` and `lottie` need an icon that moves. `render` refu
 
 ## Drawing well
 
-- Ink spans 2 to 22, so centerlines run from 2.75 to 21.25 at the regular weight.
-- Match optical size: a circle has radius 9.25, a square runs from 3.75 to 20.25, a wide shape 2.75 to 21.25 by 5 to 19, a tall one the reverse.
-- Put coordinates on whole, half or quarter units. Prefer whole and half for straight edges.
-- Leave 3 units between parallel centerlines. 2.5 is the floor.
-- Round outer corners by 2 to 2.5, inner ones by 1, tips by 0.5 to 1.
-- Draw the thing people recognize, from its most telling side, with the two or three details that name it. Three to seven shapes is usual.
-- Do not float dots or stubs that explain nothing. Do not write letters unless the letter is the idea.
-- Keep one light source, one perspective: flat and frontal.
-- Draw your own. Do not copy another set's path data, and leave out logos.
+One hand draws the whole set. The engine keeps line width, corner shape, gaps and size the same. The rest is up to you.
+
+**Choose the picture.** Draw the thing people recognize, flat, from its most telling side. Keep the two or three details that name it and drop the others. Three to seven shapes is usual. Do not float dots or stubs that explain nothing. Do not write letters unless the letter is the idea.
+
+**Keep real proportions.** A phone is 11 by 19, a card 19 by 14, a book 15 by 18. A drawing 18.5 units across on its longer side is a good start: 2.75 to 21.25 for a circle or a wide card, 3.75 to 20.25 for a square.
+
+**Build from plain geometry.** Straight lines, circles and corners of one radius. Write coordinates on whole, half or quarter units. Mirror what is symmetric with `mirror=12`, so both sides are the same.
+
+**Let curves flow.** Where a curve goes on into another piece, both run in the same direction at the point they share. Where they do not, make it a clear corner of 20 degrees or more. A slight angle shows as a lump.
+
+**End a line somewhere.** It ends on the centerline of the line it meets, or at least 3 units away from it. Two shapes share one line where they touch. They do not run side by side.
+
+**Round by the size of the part.**
+
+| Corner | Radius |
+| --- | --- |
+| Outside of a card, screen, box or building | 2.5 to 3 |
+| A smaller body, such as a handle or a lid | 1.5 to 2 |
+| A part inside | 1 |
+| The tip of a triangle, arrow, leaf or flame | 0.5 to 0.75 |
+
+**Leave air.** 3 units between parallel centerlines, never less than 2.5. An opening narrower than a line closes at the heaviest weight. When it does not fit, take a detail out.
+
+**Make small parts solid.** A knob, a pupil, a wheel hub, a pushpin head, the stripe of a card: anything under about 4 units across is `dot`, or `full w=0`, and not a ring. A solid accent also tells a part from the body, as in the header of a calendar or the pocket of a wallet. Use one or two at most.
+
+**Put things in front with `over`.** Only for a separate thing that covers another: a badge, a hand holding a card, a second window. Parts of one object join without a gap.
+
+**Make the filled look read by itself.** The body is solid and the details are cut out of it. The gaps between solid parts are as wide as a line. A shape that only an outline can tell needs a role or an `only=filled` layer.
+
+**Look like the neighbours.** The same thing has the same shape in every icon: take it from a `part`, or `use` the icon itself. Before you draw a cloud, a person or a hand, run `list` and see how the set draws it.
+
+Draw your own. Do not copy another set's path data, and leave out logos.
 
 ## Findings
 
@@ -233,6 +273,12 @@ The formats `motion`, `apng` and `lottie` need an icon that moves. `render` refu
 | `optical.center` `optical.small` | Off middle, or too small beside its neighbours. |
 | `counter.closed` | An opening disappears at the heaviest weight. |
 | `detail.tight` | Lines too close to tell apart. |
+| `corner.sharp` | A square corner in a round family. |
+| `line.thin` | A line made too fine with `w=`. |
+| `path.kink` | A curve meets the next piece at a slight angle. |
+| `joint.loose` | A line stops just beside the line it should meet. |
+| `badge.own` | A state is drawn in its own way and not with the shared sign. |
+| `size.drift` | `fit=drawn` leaves the icon much larger or smaller than the others. |
 | `fold.mismatch` | The combined path does not match its layers. |
 | `filled.empty` | The filled look came out blank. |
 | `duplicate.exact` `duplicate.near` | Two icons draw the same, or nearly. |

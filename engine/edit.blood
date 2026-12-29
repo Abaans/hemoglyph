@@ -24,7 +24,9 @@ pub fn Affine.undo(m: Affine) -> Affine {
 /// Where the recipe's coordinates land on the canvas at one line width.
 pub fn Library.root(lib: Library, icon: Icon, width: f64) -> Affine {
     let fam = lib.family
-    let k = (fam.live - width) / (fam.live - fam.drawn())
+    // Heavier lines grow inward: the outer edge stays where the drawn weight put it.
+    let side = if fam.size == 0.0 { fam.live } else { fam.size }
+    let k = (side - width) / (side - fam.drawn())
     Affine.scale_at(k, k, fam.center()).after(seat(lib, icon))
 }
 

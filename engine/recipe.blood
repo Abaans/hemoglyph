@@ -81,7 +81,7 @@ pub struct Layer {
 }
 
 @derive(Copy, Eq, Show)
-pub enum Fit { None, Auto, Circle, Square, Wide, Tall }
+pub enum Fit { None, Drawn, Auto, Circle, Square, Wide, Tall }
 
 pub struct Icon {
     pub name: str
@@ -118,12 +118,20 @@ pub struct Family {
     /// The canvas is `grid` by `grid` units.
     pub grid: f64 = 24.0
     /// Ink stays within a centered square this wide.
-    pub live: f64 = 20.0
+    pub live: f64 = 23.0
+    /// Diameter of a plain circle. Every other shape is scaled to look as large. Zero leaves drawings as they are.
+    pub size: f64 = 19.0
     pub weights: Vec<Weight> = [Weight { name: "light", width: 1.25 }, Weight { name: "regular", width: 1.5 }, Weight { name: "bold", width: 2.0 }]
     /// Cutout width as a multiple of the line width.
-    pub cut: f64 = 1.0
+    pub cut: f64 = 0.8
     /// Clearance around `over` layers, in units.
-    pub gap: f64 = 1.5
+    pub gap: f64 = 1.25
+    /// Width of lines drawn inside a closed shape, as a multiple of the line width.
+    pub detail: f64 = 0.8
+    /// Corner radii as a multiple of the ones written, so one number makes a whole set crisper or softer.
+    pub radius: f64 = 0.8
+    /// Round corners ease into their straight sides instead of meeting them as a plain arc.
+    pub smooth: bool = true
     /// Dot radius as a multiple of the line width.
     pub dot: f64 = 0.8
     pub corners: Corners = .Round

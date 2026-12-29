@@ -665,20 +665,29 @@ priv fn App.typed(mut a: App, slot: Slot, text: str) {
 
 priv fn App.align(mut a: App, edge: Edge) {
     let .Some(l) = a.layer else { return }
-    let fam = a.project.library.family
-    let b = a.project.library.layer_box(a.icon, l, a.width())
-    let lo = (fam.grid - fam.live) * 0.5
+    let lib = a.project.library
+    let fam = lib.family
+    let side = if fam.size == 0.0 { fam.live } else { fam.size }
+    let lo = (fam.grid - side) * 0.5
     let hi = fam.grid - lo
     let mid = fam.grid * 0.5
-    let by = match edge {
-        .Left => glyphemia.pt(lo - b.x0, 0.0)
-        .Center => glyphemia.pt(mid - b.center().x, 0.0)
-        .Right => glyphemia.pt(hi - b.x1, 0.0)
-        .Top => glyphemia.pt(0.0, lo - b.y0)
-        .Middle => glyphemia.pt(0.0, mid - b.center().y)
-        .Bottom => glyphemia.pt(0.0, hi - b.y1)
+    let trial = a.icon.clone()
+    // Moving a layer may change how the whole drawing is sized and placed, so look again.
+    for _ in 0..4u64 {
+        let b = lib.layer_box(trial, l, a.width())
+        let by = match edge {
+            .Left => glyphemia.pt(lo - b.x0, 0.0)
+            .Center => glyphemia.pt(mid - b.center().x, 0.0)
+            .Right => glyphemia.pt(hi - b.x1, 0.0)
+            .Top => glyphemia.pt(0.0, lo - b.y0)
+            .Middle => glyphemia.pt(0.0, mid - b.center().y)
+            .Bottom => glyphemia.pt(0.0, hi - b.y1)
+        }
+        if by.len() < 0.002 { break }
+        trial.layers[l] = trial.layers[l].slide(by.mul(1.0 / lib.root(trial, a.width()).a))
     }
-    a.edit_layer("") { mut x => x = x.slide(by) }
+    let layer = trial.layers[l].clone()
+    a.edit_layer("") { mut x => x = layer.clone() }
 }
 
 /// The tracks a preset or a timeline row belongs to.

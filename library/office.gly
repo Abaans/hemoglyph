@@ -28,20 +28,16 @@ icon file-text in=files tags=document,article,content
 
 icon file-plus in=files tags=new,create,document
   use office-page
-  line 12 11.75 12 17.25
-  line 9.25 14.5 14.75 14.5
+  use badge-plus over at=6.5,6
 
 icon file-check in=files tags=approved,done,document
-  motion 1600
   use office-page
-  line 9 14.75 11.25 17 15.25 12.5
-  key draw 0:0 .5:1 1:1 ease=out
-  key fade 0:1 .88:1 1:0
+  use badge-check over at=6.5,6
+  play pop
 
 icon file-x in=files tags=delete,remove,document
   use office-page
-  line 9.75 12.25 14.25 16.75
-  line 14.25 12.25 9.75 16.75
+  use badge-x over at=6.5,6
 
 icon file-search in=files tags=find,lookup,document
   use office-page
@@ -120,12 +116,11 @@ icon folder-open in=files tags=directory,browse,expand
 
 icon folder-plus in=files tags=new,create,directory
   use office-folder
-  line 12 10.5 12 16
-  line 9.25 13.25 14.75 13.25
+  use badge-plus over at=6.5,6
 
 icon folder-check in=files tags=done,complete,directory
   use office-folder
-  line 8.75 13.25 11 15.5 15.25 11
+  use badge-check over at=6.5,6
 
 icon folder-search in=files tags=find,browse,directory
   use office-folder
@@ -208,11 +203,9 @@ icon clipboard in=files tags=board,copy,document
   use office-board
 
 icon clipboard-check in=files tags=done,inspection,task
-  motion 1600
   use office-board
-  line 8.5 14 11 16.5 15.5 11.5
-  key draw 0:0 .5:1 1:1 ease=out
-  key fade 0:1 .88:1 1:0
+  use mark-check at=0,1.5
+  play pop
 
 icon clipboard-list in=files tags=checklist,survey,form
   use office-board
@@ -823,20 +816,16 @@ icon calendar-days in=office tags=month,dates,schedule
 
 icon calendar-plus in=office tags=new,event,add
   use office-calendar
-  line 12 12.5 12 18
-  line 9.25 15.25 14.75 15.25
+  use badge-plus over at=6.5,6
 
 icon calendar-check in=office tags=booked,done,event
-  motion 1600
   use office-calendar
-  line 8.75 15.25 11 17.5 15.25 13
-  key draw 0:0 .5:1 1:1 ease=out
-  key fade 0:1 .88:1 1:0
+  use badge-check over at=6.5,6
+  play pop
 
 icon calendar-x in=office tags=cancel,delete,event
   use office-calendar
-  line 9.75 13 14.25 17.5
-  line 14.25 13 9.75 17.5
+  use badge-x over at=6.5,6
 
 icon calendar-range in=office tags=period,span,timeline
   use office-calendar

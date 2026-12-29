@@ -75,7 +75,7 @@ icon chat-quote in=communication tags=quote,testimonial,review,citation
 
 icon chat-off in=communication tags=mute,disabled,message,silence
   path M12 3c5.1 0 9.25 3.7 9.25 8.5s-4.15 8.5-9.25 8.5c-1.4 0-2.75-.3-3.95-.8L3.5 20.75l1.2-4.3a8.1 8.1 0 0 1-1.95-4.95c0-4.8 4.15-8.5 9.25-8.5z
-  line 3.5 3.25 20.5 20.75 over
+  use slash over
 
 icon thought-bubble in=communication tags=thinking,idea,dream,wonder
   path M8 15.75a4.2 4.2 0 0 1-1.6-8.05A4.4 4.4 0 0 1 12 4.1a4.4 4.4 0 0 1 6.1 2.6A4.5 4.5 0 0 1 17 15.5a4.6 4.6 0 0 1-4.6.9A4.6 4.6 0 0 1 8 15.75z
@@ -231,7 +231,7 @@ icon bell-ring in=communication tags=notification,alarm,sound,alert
 icon bell-off in=communication tags=mute,silent,disturb,notification
   use people-bell
   path M9.75 20.25a3 3 0 0 0 4.5 0
-  line 3.5 3 20.5 20 over
+  use slash over
 
 icon bell-snooze in=communication tags=sleep,later,pause,alarm
   use people-bell
@@ -326,16 +326,19 @@ icon user-circle in=people tags=avatar,profile,account,me
   path M5.9 18.5c1-2.5 3.1-3.75 6.1-3.75s5.1 1.25 6.1 3.75
 
 icon user-plus in=people tags=add,invite,follow,new
-  use people-person
-  path M19 4.5v5.5M16.25 7.25h5.5 at=-.5,0
+  circle 12 7 4.25
+  path M4.25 19c0-3.1 3.2-4.75 7.75-4.75s7.75 1.65 7.75 4.75a2.25 2.25 0 0 1-2.25 2.25h-11A2.25 2.25 0 0 1 4.25 19z
+  use badge-plus over at=6.5,6
 
 icon user-check in=people tags=verified,approved,follow,attendance
-  use people-person
-  path M16.25 8l1.75 1.75 3.25-3.75
+  circle 12 7 4.25
+  path M4.25 19c0-3.1 3.2-4.75 7.75-4.75s7.75 1.65 7.75 4.75a2.25 2.25 0 0 1-2.25 2.25h-11A2.25 2.25 0 0 1 4.25 19z
+  use badge-check over at=6.5,6
 
 icon user-x in=people tags=block,ban,reject,delete
-  use people-person
-  path M16.75 5.25l4.25 4.25M21 5.25l-4.25 4.25
+  circle 12 7 4.25
+  path M4.25 19c0-3.1 3.2-4.75 7.75-4.75s7.75 1.65 7.75 4.75a2.25 2.25 0 0 1-2.25 2.25h-11A2.25 2.25 0 0 1 4.25 19z
+  use badge-x over at=6.5,6
 
 icon user-search in=people tags=find,recruit,hire,lookup
   circle 9.5 7 4
@@ -738,7 +741,7 @@ icon ear in=people tags=listen,hear,hearing,body
 icon ear-off in=people tags=deaf,hard-of-hearing,silent,accessibility fit=auto
   path M5.75 9a6.25 6.25 0 0 1 12.5 0c0 3-1.4 4.4-2.75 5.8-.95 1-1.3 1.9-1.5 3.2a3.9 3.9 0 0 1-7.7-.4C5.9 15 5.75 12 5.75 9z
   path M9.25 9.5a2.75 2.75 0 0 1 5.5-.25c0 1.9-1.9 2.25-2.25 4-.2 1-.9 1.5-2 1.5
-  path M18.25 16.5l4 4M22.25 16.5l-4 4
+  use slash over
 
 icon nose in=people tags=smell,sniff,scent,body
   path M9.5 2.75v5.5c0 2.5-4.75 4.5-4.75 8.25a2.85 2.85 0 0 0 4.75 2.1c.6 1.8 1.5 2.65 2.5 2.65s1.9-.85 2.5-2.65a2.85 2.85 0 0 0 4.75-2.1c0-3.75-4.75-5.75-4.75-8.25v-5.5

@@ -56,7 +56,7 @@ pub fn App.stage(a: App, side: u64, scale: f64) -> glyphemia.Canvas {
         let lo = (fam.grid - fam.live) * 0.5 * k
         let live = glyphemia.Shape.Rect { x: lo, y: lo, w: fam.live * k, h: fam.live * k, r: 0.0 }.path(0.0)
         lay(mut out, live.ink(glyphemia.Nib { width: scale }), s.faint, 0.55)
-        lay(mut out, glyphemia.Shape.Circle { c: glyphemia.pt(side.to_f64() * 0.5, side.to_f64() * 0.5), r: fam.live * k * 0.5 }.path(0.0).ink(glyphemia.Nib { width: scale }), s.faint, 0.4)
+        lay(mut out, glyphemia.Shape.Circle { c: glyphemia.pt(side.to_f64() * 0.5, side.to_f64() * 0.5), r: (if fam.size == 0.0 { fam.live } else { fam.size }) * k * 0.5 }.path(0.0).ink(glyphemia.Nib { width: scale }), s.faint, 0.4)
     }
     let d = lib.draw(a.icon, fam.style(a.look, a.width()))
     out.paint(d.cover(side, if editing { .None } else { .Some(a.t) }), 0, 0, s.ink)

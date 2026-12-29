@@ -178,7 +178,7 @@ priv fn placed(s: Shape, m: Affine) -> Shape {
         .Poly(pts) => return .Poly([m.apply(p) for p in pts])
         _ => {}
     }
-    let path = shape_path(s, 0.0).map(m)
+    let path = shape_path(s, 0.0, Turning {}).map(m)
     let data = path.svg(3)
     .Path { path, data }
 }
@@ -190,7 +190,7 @@ priv fn layer_from(l: Library, s: Shape, b: Brush, mut out: Imported) {
     let shape = placed(s, b.m)
     if filled && b.even {
         // Even-odd is one inversion per contour; folding them gives a path any rule can fill.
-        let f = fold_all([Ply { mode: .Invert, shape: Path { contours: [c.shut()] } } for c in shape_path(shape, 0.0).contours])
+        let f = fold_all([Ply { mode: .Invert, shape: Path { contours: [c.shut()] } } for c in shape_path(shape, 0.0, Turning {}).contours])
         shape = .Path { data: f.path.svg(3), path: f.path }
     }
     let scale = (b.m.a * b.m.d - b.m.b * b.m.c).abs().sqrt()

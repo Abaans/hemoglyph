@@ -47,7 +47,7 @@ test "undo takes an affine back" {
 }
 
 test "clicks find the line first, then the inside, topmost first" {
-    let l = parse("icon x in=g tags=t\n  rect 3 3 18 18\n  circle 12 12 4\n").library
+    let l = parse("icon x in=g tags=t\n  rect 3 3 18 18\n  circle 12 12 4\nlibrary x\n  size 0\n").library
     assert l.layer_under(l.icons[0], 1.5, pt(3.1, 12.0), 0.8) == .Some(0)
     assert l.layer_under(l.icons[0], 1.5, pt(12.0, 12.0), 0.8) == .Some(1)
     assert l.layer_under(l.icons[0], 1.5, pt(5.5, 5.5), 0.8) == .Some(0)

@@ -388,9 +388,8 @@ icon bookmark in=interface tags=save,later,favorite
   path M5.75 5.75A2.5 2.5 0 0 1 8.25 3.25h7.5A2.5 2.5 0 0 1 18.25 5.75V20.75L12 16.5 5.75 20.75z
 
 icon bookmark-plus in=interface tags=save,new,later
-  path M5.25 5.5A2.5 2.5 0 0 1 7.75 3h8.5A2.5 2.5 0 0 1 18.75 5.5V21L12 17 5.25 21z
-  line 12 7 12 13
-  line 9 10 15 10
+  path M5.75 5.75A2.5 2.5 0 0 1 8.25 3.25h7.5A2.5 2.5 0 0 1 18.25 5.75V20.75L12 16.5 5.75 20.75z
+  use badge-plus over at=5.5,-5.5
 
 icon flag in=interface tags=report,mark,milestone
   motion 1600
@@ -408,7 +407,8 @@ icon eye in=interface tags=view,visible,show
 
 icon eye-off in=interface tags=hide,hidden,invisible
   path M2.75 12C4.75 7.9 8 5.5 12 5.5s7.25 2.4 9.25 6.5c-2 4.1-5.25 6.5-9.25 6.5S4.75 16.1 2.75 12z
-  line 4 4 20 20 over
+  circle 12 12 3
+  use slash over
 
 icon login in=interface tags=signin,enter,access
   motion 1300

@@ -1,9 +1,15 @@
 /// What recipes mean: reading, writing, roles, looks, motion, exports, import and checks.
 namespace glyphemia
 
-priv const SAMPLE: str = "# Shared rules.\nlibrary test author=me license=MIT\n  grid 24\n  live 20\n  weights light=1.25 regular=1.5 bold=2\n  corners round\n  cut 1\n  gap 1.5\n  dot .8\n  digits 2\n\npart plus\n  line 12 9 12 15\n  line 9 12 15 12\n\n# A note.\nicon camera in=media tags=photo,picture\n  motion 1200 once\n  play pulse\n  path M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\n  circle 12 13 3.75\n  key turn 0:0 1:90 ease=out about=12,13\n  dot 18 9.5\n  line 2 22 22 2 invert w=.75\n  use plus at=2,-1 scale=.5 turn=45 mirror=12\n  star 12 12 9 4 5 full over only=filled r=1 repeat=3 step=1,0\n"
+priv const SAMPLE: str = "# Shared rules.\nlibrary test author=me license=MIT\n  grid 24\n  live 20\n  size 0\n  weights light=1.25 regular=1.5 bold=2\n  detail 1\n  corners round\n  radius 1\n  bends plain\n  cut 1\n  gap 1.5\n  dot .8\n  digits 2\n\npart plus\n  line 12 9 12 15\n  line 9 12 15 12\n\n# A note.\nicon camera in=media tags=photo,picture\n  motion 1200 once\n  play pulse\n  path M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\n  circle 12 13 3.75\n  key turn 0:0 1:90 ease=out about=12,13\n  dot 18 9.5\n  line 2 22 22 2 invert w=.75\n  use plus at=2,-1 scale=.5 turn=45 mirror=12\n  star 12 12 9 4 5 full over only=filled r=1 repeat=3 step=1,0\n"
 
-priv fn one(body: str) -> Library { parse("icon a in=g tags=t\n$body").library }
+/// Rules under which a recipe is drawn exactly where it is written. Last, so line numbers hold.
+priv const PLAIN: str = "library plain\n  live 20\n  size 0\n  detail 1\n  radius 1\n  bends plain\n  cut 1\n  gap 1.5\n"
+
+/// The first icon of `text` under those rules, or under the rules a new library starts with.
+priv fn exact(text: str) -> Library { parse("$text$PLAIN").library }
+priv fn one(body: str) -> Library { exact("icon a in=g tags=t\n$body") }
+priv fn styled(body: str) -> Library { parse("icon a in=g tags=t\n$body").library }
 
 priv fn role_in_fill(body: str, at: u64) -> Role {
     let l = one(body)
@@ -54,7 +60,7 @@ test "heavier lines grow inward" {
 }
 
 test "fit scales the drawing to its keyline and leaves the line width alone" {
-    let l = parse("icon a fit=circle\n  circle 3 3 2\n").library
+    let l = exact("icon a fit=circle\n  circle 3 3 2\n")
     let b = fold_all(l.draw(l.icons[0], l.family.style(.Outline, 1.5)).ink_plies(.None)).path.bounds()
     assert (b.w() - 20.0).abs() < 0.01 && b.center().dist(pt(12.0, 12.0)) < 0.01
 }
@@ -120,13 +126,13 @@ test "svg files come in as editable layers" {
 test "an even-odd ring keeps its hole" {
     let l = Library {}
     let got = l.import_svg("x", "<svg viewBox='0 0 24 24'><path fill-rule='evenodd' d='M2 2h20v20H2zM8 8h8v8H8z'/></svg>")
-    let lib = Library { icons: [got.icon.clone()] }
+    let lib = Library { icons: [got.icon.clone()], family: one("").family }
     let c = lib.draw(lib.icons[0], lib.family.style(.Outline, 1.5)).cover(24, .None)
     assert c.px[12 * 24 + 12] < 0.01 && c.px[4 * 24 + 4] > 0.99
 }
 
 test "checks catch clipping, crowding, copies and drawings off the middle" {
-    let l = parse("icon a in=g tags=t\n  circle 12 12 9\nicon b in=g tags=t\n  circle 12 12 9\nicon c in=g tags=t\n  circle 18 12 9\nicon d in=g tags=t\n  rect 4 4 16 16\n  line 7 11.2 17 11.2\n  line 7 13 17 13\nicon e in=g tags=t\n  circle 12 12 9.05\nicon f\n  rect 11 11 2 2\n").library
+    let l = exact("icon a in=g tags=t\n  circle 12 12 9\nicon b in=g tags=t\n  circle 12 12 9\nicon c in=g tags=t\n  circle 18 12 9\nicon d in=g tags=t\n  rect 4 4 16 16\n  line 7 11.2 17 11.2\n  line 7 13 17 13\nicon e in=g tags=t\n  circle 12 12 9.05\nicon f\n  rect 11 11 2 2\n")
     let rs = [l.inspect(i) for i in l.icons]
     assert codes(rs[0].findings).is_empty()
     assert codes(rs[2].findings).contains("bounds.clip") && codes(rs[2].findings).contains("optical.center")
@@ -172,7 +178,7 @@ test "a drawn line starts where the recipe starts it, whichever way it bends" {
 }
 
 test "a part in front keeps its own cuts" {
-    let l = parse("part card\n  rect 4 4 16 16 2\n  line 8 12 16 12\nicon a\n  circle 6 6 4\n  use card over\nicon b\n  rect 2 2 20 20\n  line 12 6 12 18 over\npart both\n  rect 4 4 16 16 2\n  line 12 8 12 16 over\n  line 7 7 7 17\nicon c\n  use both over\n").library
+    let l = exact("part card\n  rect 4 4 16 16 2\n  line 8 12 16 12\nicon a\n  circle 6 6 4\n  use card over\nicon b\n  rect 2 2 20 20\n  line 12 6 12 18 over\npart both\n  rect 4 4 16 16 2\n  line 12 8 12 16 over\n  line 7 7 7 17\nicon c\n  use both over\n")
     let filled = [l.draw(i, l.family.style(.Filled, 1.5)).cover(24, .None) for i in l.icons]
     assert filled[0].px[12 * 24 + 12] < 0.6 && filled[0].px[8 * 24 + 12] > 0.99
     // A lone line in front stays ink on its own clearing.
@@ -332,4 +338,78 @@ test "a rect rounds its corners by its fifth number or by r=" {
     let x = a.draw(a.icons[0], a.family.style(.Filled, 1.5)).svg(a.icons[0], .Filled, SvgOptions {})
     assert x == b.draw(b.icons[0], b.family.style(.Filled, 1.5)).svg(b.icons[0], .Filled, SvgOptions {})
     assert !inked("  rect 4 4 16 16 r=5\n", .Filled, pt(4.0, 4.0))
+}
+
+priv fn wide(l: Library, at: u64) -> Box2 { fold_all(l.draw(l.icons[at], l.family.style(.Outline, l.family.drawn())).ink_plies(.None)).path.bounds() }
+
+test "shapes are sized to look alike, whatever numbers they were drawn with" {
+    let l = parse("icon a\n  circle 12 12 9.25\nicon b\n  circle 12 12 6\nicon c\n  rect 3 3 18 18 2\nicon d\n  rect 2.75 5 18.5 14 2\nicon e fit=drawn\n  circle 12 12 8\n").library
+    assert (wide(l, 0).w() - 19.0).abs() < 0.1
+    // As far as the engine will stretch a drawing, and no further.
+    assert wide(l, 1).w() < 12.0 * 1.15 + 1.6
+    let square = wide(l, 2).w()
+    assert square < 18.6 && square > 16.0
+    let card = wide(l, 3)
+    assert card.w() > square + 1.5 && card.h() < square - 0.5
+    assert (wide(l, 4).w() - 17.5).abs() < 0.01
+}
+
+test "smooth corners start to turn before a plain arc would, however the corner is written" {
+    let plain = one("  rect 4 4 16 16 3\n")
+    for body in ["  rect 4 4 16 16 3\n", "  path M7 4h10a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z\n", "  poly 4 4 20 4 20 20 4 20 r=3\n"] {
+        let l = styled(body)
+        let turn = Turning { radius: 1.0, smooth: true }
+        let p = l.icons[0].layers[0].shape.path(l.icons[0].layers[0].round, turn)
+        let sharp = plain.icons[0].layers[0].shape.path(0.0, Turning {})
+        // Longer curves, shorter straights, and the same box.
+        let straight: f64 = 0.0
+        for s in p.contours[0].segs { if s.line { straight += s.len() } }
+        let before: f64 = 0.0
+        for s in sharp.contours[0].segs { if s.line { before += s.len() } }
+        assert straight < before - 4.0
+        assert (p.bounds().w() - 16.0).abs() < 0.001
+    }
+}
+
+test "lines inside a shape are finer than its outline" {
+    let l = styled("  rect 4 4 16 16 2\n  line 8 12 16 12\n")
+    let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+    assert d.ink[0].width == 1.5 && d.ink[1].width < 1.4 && d.ink[1].width > 1.1
+}
+
+test "on a solid a line shows as a cut, and a shape in front keeps its own line" {
+    let l = one("  circle 12 12 8 full\n  line 8 12 16 12\n")
+    assert l.draw(l.icons[0], l.family.style(.Outline, 1.5)).cover(24, .None).px[12 * 24 + 10] < 0.6
+    let k = one("  rect 3 6 18 6 full\n  rect 9 4 6 10 1 over\n")
+    let c = k.draw(k.icons[0], k.family.style(.Outline, 1.5)).cover(96, .None)
+    assert c.px[36 * 96 + 36] > 0.9 && c.px[36 * 96 + 48] < 0.1
+}
+
+test "checks name what breaks the family" {
+    let has = [
+        ("  rect 4 4 16 16\n", "corner.sharp")
+        ("  circle 12 12 9\n  line 8 12 16 12 w=.5\n", "line.thin")
+        ("  rect 4 4 16 16 2\n  line 4.75 12 16 12\n", "joint.loose")
+        ("  path M4 18V8c0-3 3-4 6-4l10 1.5V18z\n", "path.kink")
+    ]
+    for h in has {
+        let l = styled(h.0)
+        assert codes(l.inspect(l.icons[0]).findings).contains(h.1)
+    }
+    let clean = styled("  rect 4 4 16 16 2\n  line 4 12 20 12\n")
+    assert codes(clean.inspect(clean.icons[0]).findings).is_empty()
+    let b = parse("part badge-plus\n  circle 12 12 4 full\nicon box in=g tags=t\n  rect 4 4 16 16 2\nicon box-plus in=g tags=t\n  rect 4 4 16 16 2\n  line 12 9 12 15\n  line 9 12 15 12\n").library
+    assert codes(b.inspect(b.icons[1]).findings).contains("badge.own")
+}
+
+test "a new library starts with its rules and the shared signs, in canonical form" {
+    let p = parse(starter("acme"))
+    assert p.findings.is_empty() && p.library.family.name == "acme"
+    assert p.library.text(true) == starter("acme")
+    for sign in ["badge-plus", "badge-minus", "badge-check", "badge-x", "badge-lock", "slash", "mark-check"] { assert p.library.part(sign) is .Some(_) }
+}
+
+test "a clearing leaves no crumb inside a narrow arch" {
+    let l = one("  circle 10 10 8\n  path M9.75 12V9.25a2.25 2.25 0 0 1 4.5 0V12 line over\n")
+    for look in [Look.Filled, Look.Outline] { assert l.draw(l.icons[0], l.family.style(look, 1.5)).cover(96, .None).px[42 * 96 + 48] < 0.05 }
 }

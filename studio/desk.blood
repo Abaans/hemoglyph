@@ -27,7 +27,7 @@ priv fn grant(mut sh: ui.Window, mut a: App, mut k: Loop, wish: Wish) needs { ui
                 let got = ui.desktop.save_file(ui.desktop.SaveFileOptions { title: .Some("Start a library"), default_name: .Some("icons.gly") })?
                 let .Some(typed) = got else { return }
                 let path = as_recipe(typed)?
-                glyphemia.store.write_whole(path, "library ${name_of(path)}\n\nicon first in=basics tags=circle,start\n  circle 12 12 8\n")?
+                glyphemia.store.write_whole(path, "${glyphemia.starter(name_of(path))}\nicon first in=basics tags=circle,start\n  circle 12 12 9.25\n")?
                 swap(mut a, mut k, path, false)?
             }
             .Save => if a.borrowed { save_as(mut a, mut k)? } else { save(mut a, mut k)? }

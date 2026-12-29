@@ -31,7 +31,7 @@ blood build glyphemia.cli.main --opt 1 --lto thin -o build/glyphemia
    GLY
    ```
 
-4. **Check.** `glyphemia check LIB --json`. Each finding names a file, a line and a fix. Clear errors and warnings.
+4. **Check.** `glyphemia check LIB --json`. Each finding names a file, a line and a fix. Clear every error and warning: a family is held together by `check --strict`.
 5. **Draw a sheet.** `glyphemia sheet LIB --only WORDS -o sheet.png`.
 6. **Look.** Open the PNG and view it. Ask of each icon: would somebody name it without the label? Does it weigh the same as its neighbours? Does the filled look still show the details? If not, go back to step 3.
 7. **Build.** `glyphemia build LIB -o dist --weights all`. For one file, use `glyphemia render`.
@@ -45,7 +45,9 @@ A passing check does not mean the drawing is right. Never call an icon finished 
 ## Family rules
 
 - Do not change the `library` block to fix one icon. It changes every icon.
-- Keep ink from 2 to 22. At the regular weight that puts centerlines from 2.75 to 21.25.
+- Draw natural proportions, about 18.5 units on the longer side. The engine sizes every icon to look as large as the others.
+- Follow "Drawing well" in the guide: corner radii by part, curves that flow, line ends that meet, solid small parts.
+- Show a state with the shared signs: `use badge-plus over at=6.5,6`, `use mark-check`, `use slash over`.
 - Leave 3 units between parallel lines, and never less than 2.5.
 - Use whole, half and quarter units.
 - Three to seven shapes, seen from the front. Show what names the thing and leave out the rest.

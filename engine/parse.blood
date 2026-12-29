@@ -310,7 +310,7 @@ priv fn header(words: Vec<str>, toks: Vec<Tok>, base: u64, home: Home, mut r: Re
             "in" => icon.group = v
             "tags" => icon.tags = [t.clone() for t in v.split(",") if !t.is_empty()]
             "fit" => {
-                icon.fit = match v { "auto" => .Auto, "circle" => .Circle, "square" => .Square, "wide" => .Wide, "tall" => .Tall, _ => .None }
+                icon.fit = match v { "drawn" => .Drawn, "auto" => .Auto, "circle" => .Circle, "square" => .Square, "wide" => .Wide, "tall" => .Tall, _ => .None }
                 if icon.fit is .None && v != "none" { bad.push((toks[i].from - base, words[i].clone())) }
             }
             _ => bad.push((toks[i].from - base, words[i].clone()))
@@ -344,20 +344,32 @@ priv fn family_rule(words: Vec<str>, col: u64, mut r: Reader) {
             }
             return
         }
+        "bends" => {
+            let w = if words.len() > 1 { words[1].clone() } else { "" }
+            match w {
+                "smooth" => r.out.family.smooth = true
+                "plain" => r.out.family.smooth = false
+                _ => r.say(.Error, "family.bends", col, "cannot read `$w`", "write `bends smooth` or `bends plain`")
+            }
+            return
+        }
         _ => {}
     }
     let .Some(n) = v else {
-        r.say(.Error, "family.rule", col, "`${words[0]}` needs a number", did_you_mean(words[0], "grid live weights cut gap dot corners digits"))
+        r.say(.Error, "family.rule", col, "`${words[0]}` needs a number", did_you_mean(words[0], "grid live size weights detail cut gap dot corners radius bends digits"))
         return
     }
     match words[0] {
         "grid" if n >= 8.0 && n <= 1024.0 => r.out.family.grid = n
         "live" if n > 0.0 => r.out.family.live = n
+        "size" if n == 0.0 || n > 4.0 => r.out.family.size = n
+        "detail" if n > 0.2 && n <= 1.0 => r.out.family.detail = n
+        "radius" if n > 0.0 && n <= 2.0 => r.out.family.radius = n
         "cut" if n > 0.0 && n < 8.0 => r.out.family.cut = n
         "gap" if n >= 0.0 && n < 8.0 => r.out.family.gap = n
         "dot" if n > 0.0 && n < 8.0 => r.out.family.dot = n
         "digits" if n >= 0.0 && n <= 4.0 => r.out.family.digits = n.to_u64()
-        w => r.say(.Error, "family.rule", col, "`$w ${words[1]}` is not a family rule", did_you_mean(w, "grid live weights cut gap dot corners digits"))
+        w => r.say(.Error, "family.rule", col, "`$w ${words[1]}` is not a family rule", did_you_mean(w, "grid live size weights detail cut gap dot corners radius bends digits"))
     }
 }
 

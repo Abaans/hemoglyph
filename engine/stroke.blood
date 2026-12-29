@@ -83,8 +83,9 @@ priv fn round_into(mut out: Vec<Seg>, center: Pt, a: Pt, b: Pt, sweep: f64) {
     }
 }
 
-/// Joins two offset runs on the side at signed distance `d` of corner `p`.
-priv fn join_into(mut out: Vec<Seg>, p: Pt, u: Pt, v: Pt, d: f64, corners: Corners) {
+/// Joins two offset runs on the side at signed distance `d` of corner `p`. `back` marks the side walked
+/// against the path: where a path doubles back on itself both sides look alike, and only one may bulge.
+priv fn join_into(mut out: Vec<Seg>, p: Pt, u: Pt, v: Pt, d: f64, corners: Corners, back: bool) {
     let a = p.add(u.normal().mul(d))
     let b = p.add(v.normal().mul(d))
     if a.dist(b) < 0.0001 {
@@ -92,6 +93,7 @@ priv fn join_into(mut out: Vec<Seg>, p: Pt, u: Pt, v: Pt, d: f64, corners: Corne
         return
     }
     let turn = u.cross(v).atan2(u.dot(v))
+    if turn.abs() > 3.14159 { turn = if back { -std.f64.PI } else { std.f64.PI } }
     // The left side (positive `d`) opens up when the path turns right.
     let outer = turn * d > 0.0
     if !outer {
@@ -124,13 +126,13 @@ priv fn cap_into(mut out: Vec<Seg>, p: Pt, dir: Pt, r: f64, nib: Nib) {
 }
 
 /// One side of a contour, offset by `d`.
-priv fn side_into(mut out: Vec<Seg>, c: Contour, d: f64, corners: Corners) {
+priv fn side_into(mut out: Vec<Seg>, c: Contour, d: f64, corners: Corners, back: bool) {
     let n = c.segs.len()
     for i in 0..n {
         offset_into(c.segs[i], d, 5, mut out)
         if i + 1 < n || c.closed {
             let next = c.segs[(i + 1) % n]
-            join_into(mut out, next.a, c.segs[i].heading(true), next.heading(false), d, corners)
+            join_into(mut out, next.a, c.segs[i].heading(true), next.heading(false), d, corners, back)
         }
     }
 }
@@ -150,15 +152,15 @@ pub fn Contour.ink(c: Contour, nib: Nib) -> Path {
     let src = Contour { segs, closed: c.closed }
     let back = src.flip()
     let left: Vec<Seg> = []
-    side_into(mut left, src, r, nib.corners)
+    side_into(mut left, src, r, nib.corners, false)
     if src.closed {
         let right: Vec<Seg> = []
-        side_into(mut right, back, r, nib.corners)
+        side_into(mut right, back, r, nib.corners, true)
         return Path { contours: [Contour { segs: left, closed: true }, Contour { segs: right, closed: true }] }
     }
     let last = src.segs[src.segs.len() - 1]
     cap_into(mut left, last.d, last.heading(true), r, nib)
-    side_into(mut left, back, r, nib.corners)
+    side_into(mut left, back, r, nib.corners, true)
     let first = back.segs[back.segs.len() - 1]
     cap_into(mut left, first.d, first.heading(true), r, nib)
     Path { contours: [Contour { segs: left, closed: true }] }

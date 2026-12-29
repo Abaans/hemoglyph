@@ -4,7 +4,7 @@
 
 **Library.** One `.gly` file, or a folder of them read together, with one set of family rules.
 
-**Family.** The rules every icon in a library shares: canvas, live area, weights, corners, cut, gap, dot and digits.
+**Family.** The rules every icon in a library shares: canvas, live area, size, weights, detail, corners, cut, gap, dot and digits.
 
 **Icon.** One named drawing. Its looks, weights and formats are versions of it and are not counted as more icons.
 
@@ -25,6 +25,10 @@
 **Fold.** Combining every layer into one path with no overlaps.
 
 **Keyline.** The circle, square, wide or tall shape that icons are fitted to, so they look the same size.
+
+**Sign.** A shared part that shows a state: a badge in the corner, a mark in the middle or the slash.
+
+**Optical size.** How large a drawing looks, which depends on the ground it covers and not on its box. Every icon is drawn at the same one.
 
 **Finding.** One problem reported by a check, with a code, a place, a message and a fix. An error stops a save. A warning does not.
 

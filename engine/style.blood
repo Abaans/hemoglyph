@@ -55,15 +55,17 @@ pub const TINT: f64 = 0.2
 
 pub fn Family.style(f: Family, look: Look, width: f64) -> Style { Style { look, width, corners: f.corners } }
 
-priv fn polygon(pts: Vec<Pt>, round: f64) -> Path {
+priv fn polygon(pts: Vec<Pt>, round: f64, by: Turning) -> Path {
     let segs: Vec<Seg> = []
     let n = pts.len()
     for i in 0..n { segs.push(Seg.straight(pts[i], pts[(i + 1) % n])) }
-    Path { contours: [round_corners(Contour { segs, closed: true }, round)] }
+    Path { contours: [round_corners(Contour { segs, closed: true }, round, by)] }
 }
 
 /// Replaces corners between straight runs with arcs of radius `r`, or less where the run is short.
-priv fn round_corners(c: Contour, r: f64) -> Contour {
+///
+/// A smooth corner starts turning earlier, by up to `EASE` of the radius, and passes close to the same middle point.
+priv fn round_corners(c: Contour, r: f64, by: Turning) -> Contour {
     if r <= 0.0 { return c.clone() }
     let n = c.segs.len()
     let out: Vec<Seg> = []
@@ -83,8 +85,20 @@ priv fn round_corners(c: Contour, r: f64) -> Contour {
             continue
         }
         let want = r * (turn * 0.5).tan()
-        cut.push(std.f64.min(want, std.f64.min(c.segs[i].len(), c.segs[next].len()) * 0.5))
+        let most = std.f64.min(c.segs[i].len(), c.segs[next].len()) * 0.5
+        // A run that is all corner is a round end, and stays one.
+        cut.push(if want > most * 0.9 && turn < 1.75 { std.f64.min(want, most) } else { std.f64.min(want * by.keep(turn), most) })
     }
+    // The room left on both runs for a smooth corner to start early.
+    let lead: Vec<f64> = []
+    for i in 0..n {
+        let next = (i + 1) % n
+        let own = if i == 0 { cut[n - 1] } else { cut[i - 1] }
+        let far = cut[next]
+        let left = std.f64.min(c.segs[i].len() - own - cut[i], c.segs[next].len() - far - cut[i]) * 0.25
+        lead.push(if by.smooth && cut[i] > 0.0 { std.f64.clamp(left, 0.0, cut[i] * EASE) } else { 0.0 })
+    }
+    for i in 0..n { cut[i] += lead[i] }
     for i in 0..n {
         let s = c.segs[i]
         let before = if i == 0 { cut[n - 1] } else { cut[i - 1] }
@@ -99,14 +113,62 @@ priv fn round_corners(c: Contour, r: f64) -> Contour {
         if cut[i] > 0.0 {
             let v = c.segs[(i + 1) % n].heading(false)
             let turn = u.cross(v).atan2(u.dot(v)).abs()
-            let k = 1.3333333333333333 * (turn * 0.25).tan() * cut[i] / (turn * 0.5).tan()
-            let a = s.d.sub(u.mul(cut[i]))
-            let d = s.d.add(v.mul(cut[i]))
-            out.push(Seg { a, b: a.add(u.mul(k)), c: d.sub(v.mul(k)), d })
+            out.push(bend(s.d, u, v, cut[i], if by.smooth { lead[i] } else { 0.0 }))
         }
     }
     if out.is_empty() { return c.clone() }
     Contour { segs: out, closed: c.closed, turned: c.turned }
+}
+
+/// The curve around corner `p`, from heading `u` to heading `v`. It takes `cut` of each run, `lead` of it to start early.
+priv fn bend(p: Pt, u: Pt, v: Pt, cut: f64, lead: f64) -> Seg {
+    let turn = u.cross(v).atan2(u.dot(v)).abs()
+    let t = cut - lead
+    let k = 1.3333333333333333 * (turn * 0.25).tan() * t / (turn * 0.5).tan() + lead * 1.15
+    let a = p.sub(u.mul(cut))
+    let d = p.add(v.mul(cut))
+    Seg { a, b: a.add(u.mul(k)), c: d.sub(v.mul(k)), d }
+}
+
+/// Eases plain arcs between two straight runs into them, as `round_corners` does for corners it makes itself.
+priv fn ease_arcs(c: Contour, by: Turning) -> Contour {
+    let n = c.segs.len()
+    if n < 3 { return c.clone() }
+    let out = c.clone()
+    for i in 0..n {
+        if !c.closed && (i == 0 || i + 1 == n) { continue }
+        let s = c.segs[i]
+        let before = c.segs[(i + n - 1) % n]
+        let after = c.segs[(i + 1) % n]
+        if s.line || !before.line || !after.line { continue }
+        let u = before.heading(true)
+        let v = after.heading(false)
+        if u.dot(s.heading(false)) < 0.999 || v.dot(s.heading(true)) < 0.999 { continue }
+        let turn = u.cross(v).atan2(u.dot(v)).abs()
+        if turn < 0.3 || turn > 2.4 { continue }
+        // The corner the arc cuts off, the same distance from both ends when the arc is part of a circle.
+        let across = s.d.sub(s.a)
+        let t = across.cross(v) / u.cross(v)
+        let p = s.a.add(u.mul(t))
+        if t <= 0.0 || (p.dist(s.d) - t).abs() > t * 0.03 { continue }
+        let want = 1.3333333333333333 * (turn * 0.25).tan() * t / (turn * 0.5).tan()
+        if (s.a.dist(s.b) - want).abs() > want * 0.05 || (s.c.dist(s.d) - want).abs() > want * 0.05 { continue }
+        // Only corners get crisper. A sweep of the shape itself keeps its radius.
+        let less = if t > 3.0 { t } else { t * by.keep(turn) }
+        let room = std.f64.min(before.len(), after.len()) * 0.25 + t - less
+        let lead = if by.smooth { std.f64.min(less * EASE, room) } else { 0.0 }
+        out.segs[i] = bend(p, u, v, less + lead, lead)
+    }
+    for i in 0..n {
+        let next = (i + 1) % n
+        if i + 1 == n && !c.closed { break }
+        // Straight runs give up what their corners took.
+        if out.segs[i].line && !out.segs[next].line { out.segs[i] = Seg.straight(out.segs[i].a, out.segs[next].a) }
+        if !out.segs[i].line && out.segs[next].line { out.segs[next] = Seg.straight(out.segs[i].d, out.segs[next].d) }
+    }
+    let kept: Vec<Seg> = []
+    for s in out.segs { if !s.line || s.a.dist(s.d) > 0.0001 { kept.push(s) } }
+    Contour { segs: kept, closed: c.closed, turned: c.turned }
 }
 
 priv fn around(c: Pt, r: f64, deg: f64) -> Pt {
@@ -114,9 +176,21 @@ priv fn around(c: Pt, r: f64, deg: f64) -> Pt {
     pt(c.x + r * a.cos(), c.y + r * a.sin())
 }
 
+/// How much earlier than a plain arc a smooth corner starts to turn.
+priv const EASE: f64 = 0.3
+
+/// How a family turns the corners a recipe writes.
+@derive(Copy)
+pub struct Turning { pub radius: f64 = 1.0, pub smooth: bool = false }
+
+/// The share of a written radius that a corner keeps. Points keep less than right angles, or they go blunt.
+priv fn Turning.keep(t: Turning, turn: f64) -> f64 {
+    if t.radius >= 1.0 { t.radius } else { t.radius * std.f64.clamp(1.0 - (turn - 1.65) * 1.1, 0.4, 1.0) }
+}
+
 /// The centerline of a shape before placement. `Use` has none of its own.
-pub fn Shape.path(s: Shape, round: f64) -> Path {
-    let p = shape_path(s, round)
+pub fn Shape.path(s: Shape, round: f64, by: Turning = Turning {}) -> Path {
+    let p = shape_path(s, round, by)
     // The largest contour runs clockwise, so fills add to their own outline.
     let most: f64 = 0.0
     for c in p.contours {
@@ -126,15 +200,15 @@ pub fn Shape.path(s: Shape, round: f64) -> Path {
     if most >= 0.0 { p } else { Path { contours: [c.flip() for c in p.contours] } }
 }
 
-priv fn shape_path(s: Shape, round: f64) -> Path {
+priv fn shape_path(s: Shape, round: f64, by: Turning) -> Path {
     match s {
         .Line(pts) => {
             let segs: Vec<Seg> = []
             for i in 1..pts.len() { segs.push(Seg.straight(pts[i - 1], pts[i])) }
-            Path { contours: [round_corners(Contour { segs, closed: false }, round)] }
+            Path { contours: [round_corners(Contour { segs, closed: false }, round, by)] }
         }
-        .Poly(pts) => polygon(pts, round)
-        .Rect { x, y, w, h, r } => polygon([pt(x, y), pt(x + w, y), pt(x + w, y + h), pt(x, y + h)], std.f64.min(std.f64.max(r, round), std.f64.min(w, h) * 0.5))
+        .Poly(pts) => polygon(pts, round, by)
+        .Rect { x, y, w, h, r } => polygon([pt(x, y), pt(x + w, y), pt(x + w, y + h), pt(x, y + h)], std.f64.min(std.f64.max(r, round), std.f64.min(w, h) * 0.5), by)
         .Circle { c, r } => oval(c, r, r)
         .Ellipse { c, rx, ry } => oval(c, rx, ry)
         .Arc { c, r, from, to } => {
@@ -147,12 +221,12 @@ priv fn shape_path(s: Shape, round: f64) -> Path {
         .Star { c, outer, inner, n } => {
             let pts: Vec<Pt> = []
             for i in 0..n * 2 { pts.push(around(c, if i % 2 == 0 { outer } else { inner }, i.to_f64() * 180.0 / n.to_f64() - 90.0)) }
-            polygon(pts, round)
+            polygon(pts, round, by)
         }
         .Ngon { c, r, n } => {
             let pts: Vec<Pt> = []
             for i in 0..n { pts.push(around(c, r, i.to_f64() * 360.0 / n.to_f64() - 90.0)) }
-            polygon(pts, round)
+            polygon(pts, round, by)
         }
         .Gear { c, outer, inner, n } => {
             let pts: Vec<Pt> = []
@@ -164,9 +238,12 @@ priv fn shape_path(s: Shape, round: f64) -> Path {
                 pts.push(around(c, outer, mid + step * 0.18))
                 pts.push(around(c, inner, mid + step * 0.3))
             }
-            polygon(pts, round)
+            polygon(pts, round, by)
         }
-        .Path { path, .. } => if round > 0.0 { Path { contours: [round_corners(k, round) for k in path.contours] } } else { path.clone() }
+        .Path { path, .. } => {
+            let p = if round > 0.0 { Path { contours: [round_corners(k, round, by) for k in path.contours] } } else { path.clone() }
+            if by.smooth || by.radius != 1.0 { Path { contours: [ease_arcs(k, by) for k in p.contours] } } else { p }
+        }
         .Use(_) => Path {}
     }
 }
@@ -270,7 +347,7 @@ priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut front
         let base = if l.shape is .Dot { c, r } {
             Shape.Dot { c, r: if r == 0.0 { lib.family.dot * width * l.width * frame.width } else { r } }.path(0.0)
         } else {
-            l.shape.path(l.round)
+            l.shape.path(l.round, Turning { radius: lib.family.radius, smooth: lib.family.smooth })
         }
         let path = Path {}
         for spot in spots {
@@ -463,35 +540,133 @@ priv fn reach(p: Path, d: Drawing, regions: Vec<Region>, width: f64, r: f64, gap
     out
 }
 
+/// The size of drawn marks: the box and the convex hull of their centerlines.
+priv struct Extent { box: Box2, hull: f64, around: f64, closed: bool }
+
+priv fn extent(marks: Vec<Mark>, layer: Option<u64>) -> Extent {
+    let pts: Vec<Pt> = []
+    let box = Box2 {}
+    let closed = false
+    for m in marks {
+        if m.halo || m.only is .Some(.Filled | .Duo) { continue }
+        if layer is .Some(k) && m.layer != k { continue }
+        if !m.dot && m.path.is_closed() { closed = true }
+        for c in m.path.contours {
+            for s in c.segs {
+                let n: u64 = if s.line { 1 } else { 6 }
+                for i in 0..=n {
+                    let p = s.at(i.to_f64() / n.to_f64())
+                    pts.push(p)
+                    box.add(p)
+                }
+            }
+        }
+    }
+    let (hull, around) = hull_of(pts)
+    Extent { box, hull, around, closed }
+}
+
+/// Area and length of the convex hull.
+priv fn hull_of(pts: Vec<Pt>) -> (f64, f64) {
+    if pts.len() < 2 { return (0.0, 0.0) }
+    let at = pts[0]
+    for p in pts { if p.x < at.x || (p.x == at.x && p.y < at.y) { at = p } }
+    let start = at
+    let area: f64 = 0.0
+    let length: f64 = 0.0
+    for _ in 0..pts.len() {
+        let next = at
+        for p in pts {
+            if p.dist(at) < 0.000001 { continue }
+            if next.dist(at) < 0.000001 { next = p }
+            let side = next.sub(at).cross(p.sub(at))
+            if side < -0.000001 || (side.abs() <= 0.000001 && p.dist(at) > next.dist(at)) { next = p }
+        }
+        area += at.cross(next) * 0.5
+        length += at.dist(next)
+        at = next
+        if at.dist(start) < 0.000001 { break }
+    }
+    (area.abs(), length)
+}
+
+/// How large `e` looks beside a circle `size` wide, once scaled by `k`.
+priv fn looks(e: Extent, k: f64, size: f64, w: f64) -> f64 {
+    let bw = e.box.w() * k + w
+    let bh = e.box.h() * k + w
+    let hull = e.hull * k * k + e.around * k * w * 0.5 + std.f64.PI * w * w * 0.25
+    let fill = std.f64.clamp(hull / (bw * bh), 0.3, 1.0)
+    let aspect = bw / bh
+    (bw * bh).sqrt() / (size * std.f64.pow(std.f64.PI * 0.25 / fill, if fill > std.f64.PI * 0.25 { 0.3 } else { 0.1 }) * std.f64.pow(aspect, if aspect > 1.0 { 0.3 } else { 0.15 }))
+}
+
+/// How much larger to draw so that `e` looks as large as a circle `size` wide, with lines of width `w`.
+///
+/// The eye goes by the ground a shape covers. A square fills its box and is drawn smaller than a circle, a star larger.
+/// Wide shapes may run wider and tall ones a little taller.
+priv fn optical(e: Extent, size: f64, w: f64) -> f64 {
+    let lo: f64 = 0.8
+    let hi: f64 = 1.15
+    for _ in 0..24 {
+        let mid = (lo + hi) * 0.5
+        if looks(e, mid, size, w) < 1.0 { lo = mid } else { hi = mid }
+    }
+    (lo + hi) * 0.5
+}
+
 /// Where the recipe's own coordinates land on the canvas, before any weight is applied.
 priv fn seat(lib: Library, icon: Icon) -> Affine {
-    if icon.fit is .None { return Affine {} }
-    let drawn = lib.family.drawn()
+    let fam = lib.family
+    if icon.fit is .Drawn || (icon.fit is .None && fam.size == 0.0) { return Affine {} }
+    let w = fam.drawn()
     let marks: Vec<Mark> = []
-    marks_into(lib, icon, Frame {}, drawn, mut 0, mut marks)
-    let mid = lib.family.center()
-    let b = Box2 {}
-    for m in marks {
-        if m.halo || m.only is .Some(_) { continue }
-        let k = m.path.bounds().grow(if m.dot { 0.0 } else { drawn * m.width * 0.5 })
-        b.add(pt(k.x0, k.y0))
-        b.add(pt(k.x1, k.y1))
-    }
-    if b.is_empty() { return Affine {} }
-    let live = lib.family.live
+    marks_into(lib, icon, Frame {}, w, mut 0, mut marks)
+    let all = extent(marks, .None)
+    if all.box.is_empty() { return Affine {} }
+    let mid = fam.center()
+    let c = all.box.center()
+    let slide = if icon.fit is .None { Affine {} } else { Affine.move_by(mid.x - c.x, mid.y - c.y) }
+    let size = if fam.size == 0.0 { fam.live } else { fam.size }
     let (gw, gh) = match icon.fit {
-        .Circle => (live, live)
-        .Square => (live * 0.9, live * 0.9)
-        .Wide => (live, live * 0.8)
-        .Tall => (live * 0.8, live)
+        .Circle => (size, size)
+        .Square => (size * 0.92, size * 0.92)
+        .Wide => (size * 1.2, size * 0.9)
+        .Tall => (size * 0.8, size * 1.1)
         _ => (0.0f64, 0.0f64)
     }
-    let c = b.center()
-    let slide = Affine.move_by(mid.x - c.x, mid.y - c.y)
-    if gw == 0.0 { return slide }
-    // Lines keep their width, so only the centerline's share of the box scales.
-    let k = std.f64.min((gw - drawn) / std.f64.max(b.w() - drawn, 0.01), (gh - drawn) / std.f64.max(b.h() - drawn, 0.01))
-    Affine.scale_at(k, k, mid).after(slide)
+    let k: f64 = 1.0
+    if gw > 0.0 {
+        // Lines keep their width, so only the centerline's share of the box scales.
+        k = std.f64.min((gw - w) / std.f64.max(all.box.w(), 0.01), (gh - w) / std.f64.max(all.box.h(), 0.01))
+    } else if fam.size > 0.0 {
+        // The first layer sets the size when it is most of the drawing, so a folder stays a folder whatever sits on it.
+        let base = extent(marks, .Some(first_layer(marks)))
+        // Loose lines, such as arrows, have no body to weigh. They follow the plain circle.
+        k = if all.closed { optical(all, size, w) } else { fam.size / (fam.grid - 4.0) }
+        if base.closed && base.hull > all.hull * 0.7 { k = std.f64.min(optical(base, size, w), k * 1.05) }
+        k = std.f64.min(k, std.f64.min((fam.live - w) / std.f64.max(all.box.w(), 0.01), (fam.live - w) / std.f64.max(all.box.h(), 0.01)))
+    } else {
+        return slide
+    }
+    let m = Affine.scale_at(k, k, mid).after(slide)
+    // Then back inside, if something reaches past the live area.
+    let half = (fam.live - w) * 0.5
+    let a = m.apply(pt(all.box.x0, all.box.y0))
+    let b = m.apply(pt(all.box.x1, all.box.y1))
+    if icon.fit is .None {
+        // A drawing may sit half a unit off the middle on purpose, as a play triangle does. Never more.
+        half = (b.x - a.x) * 0.5 + 0.5
+        let tall = (b.y - a.y) * 0.5 + 0.5
+        return Affine.move_by(push_back(a.x, b.x, mid.x, std.f64.min(half, (fam.live - w) * 0.5)), push_back(a.y, b.y, mid.y, std.f64.min(tall, (fam.live - w) * 0.5))).after(m)
+    }
+    Affine.move_by(push_back(a.x, b.x, mid.x, half), push_back(a.y, b.y, mid.y, half)).after(m)
+}
+
+priv fn push_back(lo: f64, hi: f64, at: f64, half: f64) -> f64 { std.f64.max(at - half - lo, 0.0) - std.f64.max(hi - at - half, 0.0) }
+
+priv fn first_layer(marks: Vec<Mark>) -> u64 {
+    for m in marks { if !m.halo && !(m.only is .Some(.Filled | .Duo)) { return m.layer } }
+    0
 }
 
 /// The marks and paint order of `icon` in one style.
@@ -499,9 +674,7 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
     let fam = lib.family
     let w = style.width
     let mid = fam.center()
-    // Heavier lines grow inward: the outer edge stays where the drawn weight put it.
-    let k = (fam.live - w) / (fam.live - fam.drawn())
-    let root = Affine.scale_at(k, k, mid).after(seat(lib, icon))
+    let root = lib.root(icon, w)
     let tracks: Vec<Track> = []
     carry(icon.tracks, root, root.apply(mid), mut tracks)
     let all: Vec<Mark> = []
@@ -512,14 +685,21 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
     // Where the regions of each front begin.
     let floors = Vec.filled<u64>(fronts + 1, std.u64.MAX)
     floors[0] = 0
-    for m0 in all {
+    let fine = details(all, style.look, fam, w)
+    let solids: Vec<Region> = []
+    for at in 0..all.len() {
+        let m0 = all[at]
         if m0.only is .Some(look) && look != style.look { continue }
         let m = m0.clone()
         let i = d.marks.len()
-        let lw = w * m.width
+        let lw = w * m.width * fine[at]
         let role = m.role
+        // On a solid, a line can only show as a cut.
+        let knocked = !(style.look is .Filled) && !m.halo && !m.full && inside(m, solids, lw)
         if style.look is .Outline {
-            if shows_line(m) { d.ink.push(line_look(m, i, lw, fam.gap)) }
+            if knocked { d.ink.push(Stroke { mode: .Cut, paint: within_paint(m), width: lw, mark: i }) } else if shows_line(m) { d.ink.push(line_look(m, i, lw, fam.gap)) }
+            if m.halo && m.path.is_closed() { solids.push(Region { shape: outline_points(m.path), ink: false }) }
+            if m.full && !m.halo { solids.push(Region { shape: outline_points(m.path.shut()), ink: true }) }
             d.marks.push(move m)
             continue
         }
@@ -533,7 +713,11 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
             role = infer(m, regions.view_of()[floors[m.front]..], lw)
         }
         if style.look is .Duo {
-            if shows_line(m) { d.ink.push(line_look(m, i, lw, fam.gap)) }
+            if m.halo && m.path.is_closed() { solids.push(Region { shape: outline_points(m.path), ink: false }) }
+            if m.full && !m.halo { solids.push(Region { shape: outline_points(m.path.shut()), ink: true }) }
+            if knocked {
+                d.ink.push(Stroke { mode: .Cut, paint: within_paint(m), width: lw, mark: i })
+            } else if shows_line(m) { d.ink.push(line_look(m, i, lw, fam.gap)) }
             if m.halo {
                 d.tint.push(line_look(m, i, lw, fam.gap))
             } else if role is .Body && !m.dot {
@@ -555,8 +739,13 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
                 }
                 .Cut => {
                     // A solid cut keeps its shape; only a line runs on.
-                    if !m.full { m.path = reach(m.path, d, regions, lw, lw * fam.cut * 0.5, fam.gap) }
-                    d.ink.push(Stroke { mode: .Cut, paint: within_paint(m), width: lw * fam.cut, mark: i })
+                    // One that meets the edge parts two solids, and needs less than a line that is read by itself.
+                    // Only what lies in the same front counts. A sign on a badge knows nothing of the shape behind it.
+                    let near = [regions[j].clone() for j in std.num.min(floors[m.front], regions.len())..regions.len()]
+                    let parts = !m.full && meets_edge(m.path, near, lw)
+                    let cw = if follows_edge(m.path, near, lw) { lw + 0.1 } else if parts { std.f64.min(lw, w * m.width * fam.cut) } else { lw }
+                    if !m.full { m.path = reach(m.path, d, near, lw, cw * 0.5, fam.gap) }
+                    d.ink.push(Stroke { mode: .Cut, paint: within_paint(m), width: cw, mark: i })
                 }
                 .Invert => d.ink.push(Stroke { mode: .Invert, paint: within_paint(m), width: lw, mark: i })
                 _ => if shows_line(m) { d.ink.push(Stroke { mode: .Add, paint: paint_for(m, m.full), width: lw, mark: i }) }
@@ -569,6 +758,59 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
     d
 }
 
+/// The share of the line width each mark is drawn with: less for lines inside a closed shape.
+///
+/// One or two such lines are the message, a tick or a cross, and lose half as much as a row of them.
+priv fn details(all: Vec<Mark>, look: Look, fam: Family, w: f64) -> Vec<f64> {
+    let out = Vec.filled<f64>(all.len(), 1.0)
+    if fam.detail == 1.0 { return out }
+    let bodies: Vec<Region> = []
+    let found: Vec<u64> = []
+    let lines: u64 = 0
+    for i in 0..all.len() {
+        let m = all[i]
+        if m.only is .Some(k) && k != look { continue }
+        if m.halo { continue }
+        if m.path.is_closed() {
+            if !m.dot { bodies.push(Region { shape: outline_points(m.path), ink: true }) }
+            continue
+        }
+        if m.width != 1.0 || m.full || m.role is .Line | .Body | .Invert || !inside(m, bodies, w) { continue }
+        found.push(i)
+        for c in m.path.contours { lines += c.segs.len() }
+    }
+    for i in found { out[i] = if lines > 4 { fam.detail } else { (1.0 + fam.detail) * 0.5 } }
+    out
+}
+
+/// Whether a mark lies wholly on the given shapes.
+priv fn inside(m: Mark, regions: Vec<Region>, width: f64) -> bool {
+    !regions.is_empty() && infer(m, regions.view_of(), width) is .Hole | .Cut
+}
+
+priv fn meets_edge(p: Path, regions: Vec<Region>, width: f64) -> bool {
+    for c in p.contours {
+        if c.closed || c.segs.is_empty() { continue }
+        if stops_at(regions, c.segs[0].a, width) || stops_at(regions, c.segs[c.segs.len() - 1].d, width) { return true }
+    }
+    false
+}
+
+/// Whether a cut runs along the edge of a solid, or touches it from inside. It then takes the whole
+/// line that marks the edge and a hair more, or a sliver of it would stay.
+priv fn follows_edge(p: Path, regions: Vec<Region>, width: f64) -> bool {
+    for c in p.contours {
+        for s in c.segs {
+            for i in 0..5u64 {
+                if i == 0 && !c.closed { continue }
+                let at = s.at(i.to_f64() * 0.2)
+                for r in regions { if r.ink && edge_distance(r.shape, at) < width * 0.15 { return true } }
+            }
+        }
+    }
+    false
+}
+
 /// Marks without a line of their own only fill.
 priv fn paint_for(m: Mark, solid: bool) -> Paint { if m.dot || m.width == 0.0 { .Fill } else if solid { .Both } else { .Stroke } }
 
@@ -578,10 +820,18 @@ priv fn within_paint(m: Mark) -> Paint { if m.dot || m.full { paint_for(m, true)
 /// Whether a mark has anything to show as a line: a width, or a surface that is always solid.
 priv fn shows_line(m: Mark) -> bool { m.width > 0.0 || m.full || m.dot || m.halo }
 
+/// Whether an open line folds back so far that what lies inside would show as a crumb, as in the shackle of a lock.
+priv fn narrow(p: Path, least: f64) -> bool {
+    for c in p.contours {
+        if c.segs.is_empty() || c.segs[0].a.dist(c.segs[c.segs.len() - 1].d) > least { return false }
+    }
+    true
+}
+
 /// How a mark looks when everything is a line.
 priv fn line_look(m: Mark, i: u64, lw: f64, gap: f64) -> Stroke {
     if m.halo {
-        let solid = m.dot || m.full || m.role is .Body || m.path.is_closed()
+        let solid = m.dot || m.full || m.role is .Body || m.path.is_closed() || narrow(m.path, lw + gap * 2.0 + 1.5)
         return Stroke { mode: .Cut, paint: if solid { .Both } else { .Stroke }, width: (if m.dot { 0.0 } else { lw }) + gap * 2.0, mark: i }
     }
     Stroke { mode: .Add, paint: paint_for(m, m.full), width: lw, mark: i }

@@ -88,7 +88,7 @@ priv fn block(i: Icon, word: str) -> str {
     out = "$out$word ${i.name}"
     if !i.group.is_empty() { out = "$out in=${i.group}" }
     if !i.tags.is_empty() { out = "$out tags=${std.text.join(i.tags, ",")}" }
-    match i.fit { .None => {}, .Auto => out = "$out fit=auto", .Circle => out = "$out fit=circle", .Square => out = "$out fit=square", .Wide => out = "$out fit=wide", .Tall => out = "$out fit=tall" }
+    match i.fit { .None => {}, .Drawn => out = "$out fit=drawn", .Auto => out = "$out fit=auto", .Circle => out = "$out fit=circle", .Square => out = "$out fit=square", .Wide => out = "$out fit=wide", .Tall => out = "$out fit=tall" }
     out = "$out\n"
     if i.motion_ms != 1000 || i.once { out = "$out  motion ${i.motion_ms}${if i.once { " once" } else { "" }}\n" }
     motion_lines(i.tracks, mut out)
@@ -111,7 +111,7 @@ pub fn Family.text(f: Family) -> str {
     if !f.license.is_empty() { out = "$out license=${f.license}" }
     let weights = std.text.join(["${w.name}=${n(w.width)}" for w in f.weights], " ")
     let corners = match f.corners { .Round => "round", .Sharp => "sharp" }
-    "$out\n  grid ${n(f.grid)}\n  live ${n(f.live)}\n  weights $weights\n  corners $corners\n  cut ${n(f.cut)}\n  gap ${n(f.gap)}\n  dot ${n(f.dot)}\n  digits ${f.digits}\n"
+    "$out\n  grid ${n(f.grid)}\n  live ${n(f.live)}\n  size ${n(f.size)}\n  weights $weights\n  detail ${n(f.detail)}\n  corners $corners\n  radius ${n(f.radius)}\n  bends ${if f.smooth { "smooth" } else { "plain" }}\n  cut ${n(f.cut)}\n  gap ${n(f.gap)}\n  dot ${n(f.dot)}\n  digits ${f.digits}\n"
 }
 
 /// The whole library as recipe text.

@@ -92,7 +92,7 @@ test "numbers typed in the inspector join into one step" {
     a.on(.Typed { slot: .X, text: "" })
     assert a.read(.X).is_empty() && a.undo.len() == 1
     a.on(.AlignTo { edge: .Left })
-    assert (a.measure(.X) - 2.0).abs() < 0.01
+    assert (a.measure(.X) - 2.5).abs() < 0.01
 }
 
 test "motion is applied, retimed and taken off" {
