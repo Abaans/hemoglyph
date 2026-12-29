@@ -54,7 +54,7 @@ priv fn knob(mut v: ui.View<Msg>, d: Desk, name: str, label: str, on: bool, able
     let k = skin(d.app.dark)
     let st = v.style(ui.Style { radius: 8.0, bg: if on { solid(k.raised) } else { .None }, hover_bg: if able { solid(k.raised) } else { .None }, pressed_bg: solid(k.edge), opacity: if able { 1.0 } else { 0.35 } })
     v.row(label, ui.Box { style: st, w: px(32.0), h: px(32.0), align: .Center, justify: .Center }) { mut v =>
-        v.describe_click_label(label)
+        v.describe_label(label)
         v.image("i", ui.Size { w: 20.0, h: 20.0 }, picture(d, name, if on { 2 } else { 0 }))
     }
     if able { v.on_click(msg) }
@@ -258,7 +258,7 @@ priv fn shelf_row(d: Desk, mut v: ui.View<Msg>, i: u64) {
                 let on = icon == a.picked
                 let st = v.style(ui.Style { radius: 10.0, bg: if on { solid(k.raised) } else { .None }, hover_bg: solid(k.raised), border_w: if on { 1.5 } else { 0.0 }, border: solid(k.blood) })
                 v.row_ix(j - from, ui.Box { style: st, w: px(CELL + 1.0), h: px(CELL), align: .Center, justify: .Center }) { mut v =>
-                    v.describe_click_label(a.project.library.icons[icon].name)
+                    v.describe_label(a.project.library.icons[icon].name)
                     if icon < d.shelf.thumbs.len() { v.image("i", ui.Size { w: 28.0, h: 28.0 }, d.shelf.thumbs[icon]) }
                 }
                 v.on_click(.Pick { icon })
@@ -494,7 +494,7 @@ priv fn design(d: Desk, mut v: ui.View<Msg>) {
                     let on = a.look == looks[r] && a.weight == c
                     let st = v.style(ui.Style { radius: 9.0, bg: solid(if on { k.raised } else { k.ground }), hover_bg: solid(k.raised), border_w: if on { 1.5 } else { 0.0 }, border: solid(k.blood) })
                     v.row_ix(c, ui.Box { style: st, w: .Fill, h: .Fill, align: .Center, justify: .Center }) { mut v =>
-                        v.describe_click_label("${looks[r].name()} ${fam.weights[c].name}")
+                        v.describe_label("${looks[r].name()} ${fam.weights[c].name}")
                         let at = r * fam.weights.len() + c
                         if at < d.shelf.variants.len() { v.image("i", ui.Size { w: 32.0, h: 32.0 }, d.shelf.variants[at]) }
                     }
@@ -520,7 +520,7 @@ priv fn design(d: Desk, mut v: ui.View<Msg>) {
             let on = a.layer == .Some(i)
             let st = v.style(ui.Style { radius: 7.0, pad: ui.Insets.xy(9.0, 0.0), bg: if on { solid(k.raised) } else { .None }, hover_bg: solid(k.raised) })
             v.row_ix(i, ui.Box { style: st, w: .Fill, h: px(30.0), gap: 7.0, align: .Center }) { mut v =>
-                v.describe_click_label("Layer ${i + 1}, ${kind(l.shape)}")
+                v.describe_label("Layer ${i + 1}, ${kind(l.shape)}")
                 say(mut v, "k", kind(l.shape), 12.5, if on { ui.FACE_SEMIBOLD } else { ui.FACE_MEDIUM }, k.ink)
                 if l.role != .Auto { say(mut v, "r", l.role.word(), 11.5, ui.FACE_REGULAR, k.soft) }
                 if l.over { say(mut v, "o", "over", 11.5, ui.FACE_REGULAR, k.soft) }

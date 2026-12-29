@@ -2,7 +2,7 @@
 /// and exits 0 when it did the work, 1 when the recipes have errors, 2 when it could not run.
 namespace glyphemia.cli
 
-pub const VERSION: str = "0.1.0"
+pub const VERSION: str = "0.1.1"
 
 /// Make, check and export icon libraries.
 @derive(cli.Command)

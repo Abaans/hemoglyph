@@ -39,6 +39,6 @@ codesign --verify --strict "$app"
 zip=dist/Glyphemia-$version-macos-$(uname -m).zip
 mkdir -p dist
 rm -f "$zip"
-ditto -c -k --keepParent "$app" "$zip"
+ditto -c -k --norsrc --noextattr --keepParent "$app" "$zip"
 echo "$zip $(du -h "$zip" | cut -f1)"
 echo "$app $(du -sh "$app" | cut -f1)"

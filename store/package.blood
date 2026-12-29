@@ -1,6 +1,6 @@
 Package {
     name: "glyphemia.store"
-    version: "0.1.0"
+    version: "0.1.1"
     caps: [.Fs, .Scheduler]
     test_caps: [.Env]
     deps: [Dep { name: "glyphemia", caps: [] }]
