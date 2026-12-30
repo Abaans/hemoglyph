@@ -219,19 +219,42 @@ priv struct Sheet {
     id: str
     rules: Vec<str> = []
     names: Vec<str> = []
+    clips: Vec<str> = []
     timing: str
+    seconds: f64
 }
 
-priv fn Sheet.class_for(mut s: Sheet, move frames: str, ease: Ease, origin: Option<Pt>) -> str {
+/// An ease as CSS spells it.
+priv fn curve_of(ease: Ease) -> str {
     let (a, b, c, d) = ease.handles()
-    let curve = if ease is .Linear { "linear" } else { "cubic-bezier(${short(a, 2)},${short(b, 2)},${short(c, 2)},${short(d, 2)})" }
+    match ease { .Linear => "linear", .Hold => "steps(1,end)", _ => "cubic-bezier(${short(a, 3)},${short(b, 3)},${short(c, 3)},${short(d, 3)})" }
+}
+
+priv fn Sheet.class_for(mut s: Sheet, move frames: str, t: Track, origin: Option<Pt>) -> str {
+    let curve = curve_of(t.ease)
+    // A start in the past, so that the loop is whole from the first moment.
+    let late = if t.delay == 0.0 { "" } else { " ${short((t.delay - 1.0) * s.seconds, 3)}s" }
     let place = if origin is .Some(p) { ";transform-origin:${short(p.x, 3)}px ${short(p.y, 3)}px" } else { "" }
-    let rule = "{$frames}|$curve ${s.timing}$place"
+    let rule = "{$frames}|$curve ${s.timing}$late$place"
     for i in 0..s.rules.len() { if s.rules[i] == rule { return s.names[i].clone() } }
     let name = "${s.id}-${s.rules.len()}"
     s.rules.push(rule)
     s.names.push(name.clone())
     name
+}
+
+/// The reference to a clip, shared by everything that shows through the same window.
+priv fn Sheet.clip_for(mut s: Sheet, move shape: str) -> str {
+    let at = s.clips.len()
+    for i in 0..s.clips.len() { if s.clips[i] == shape { at = i } }
+    if at == s.clips.len() { s.clips.push(shape) }
+    "url(#${s.id}-c$at)"
+}
+
+priv fn Sheet.windows(s: Sheet) -> str {
+    let out = ""
+    for i in 0..s.clips.len() { out = "$out<clipPath id=\"${s.id}-c$i\">${s.clips[i]}</clipPath>" }
+    out
 }
 
 priv fn Sheet.css(s: Sheet) -> str {
@@ -248,24 +271,34 @@ priv fn Sheet.css(s: Sheet) -> str {
 
 priv fn frames_of(t: Track, form: |f64| -> str) -> str {
     let out = ""
-    for k in t.keys { out = "$out${short(k.t * 100.0, 2)}%{${form(k.v)}}" }
+    for i in 0..t.keys.len() {
+        let k = t.keys[i]
+        // CSS hangs an ease on the key it starts from.
+        let own = if i + 1 < t.keys.len() && !(t.ease_to(i + 1) == t.ease) { ";animation-timing-function:${curve_of(t.ease_to(i + 1))}" } else { "" }
+        out = "$out${short(k.t * 100.0, 2)}%{${form(k.v)}$own}"
+    }
     out
 }
 
 /// The groups that carry a mark's motion, outermost first.
 priv fn chain_of(m: Mark, mut sheet: Sheet) -> Vec<str> {
     let out: Vec<str> = []
-    for t in m.tracks {
+    for i in 0..m.tracks.len() + 1 {
+        if i == m.carried && !m.window.is_empty() { out.push(sheet.clip_for("<path d=\"${m.window.svg(3)}\"/>")) }
+        if i == m.tracks.len() { break }
+        let t = m.tracks[i]
         let frames = match t.prop {
             .Turn => frames_of(t, |v: f64| "transform:rotate(${short(v, 3)}deg)")
             .X => frames_of(t, |v: f64| "transform:translateX(${short(v, 3)}px)")
             .Y => frames_of(t, |v: f64| "transform:translateY(${short(v, 3)}px)")
             .Scale => frames_of(t, |v: f64| "transform:scale(${short(v, 3)})")
+            .Wide => frames_of(t, |v: f64| "transform:scaleX(${short(v, 3)})")
+            .Tall => frames_of(t, |v: f64| "transform:scaleY(${short(v, 3)})")
             .Fade => frames_of(t, |v: f64| "opacity:${short(v, 3)}")
             .Draw => continue
         }
-        let origin: Option<Pt> = if t.prop is .Turn | .Scale { t.about } else { .None }
-        out.push(sheet.class_for(frames, t.ease, origin))
+        let origin: Option<Pt> = if t.prop is .Turn | .Scale | .Wide | .Tall { t.about } else { .None }
+        out.push(sheet.class_for(frames, t, origin))
     }
     out
 }
@@ -286,21 +319,21 @@ priv fn strokes_body(d: Drawing, strokes: Vec<Stroke>, icon: Icon, o: SvgOptions
             out = "$out</g>"
         }
         for i in same..chain.len() {
-            out = "$out<g class=\"${chain[i]}\">"
+            out = if chain[i].starts_with("url(") { "$out<g clip-path=\"${chain[i]}\">" } else { "$out<g class=\"${chain[i]}\">" }
             open.push(chain[i].clone())
         }
         let ink = if !masked { "currentColor" } else if s.mode is .Add { "#fff" } else { "#000" }
         let draw: Option<Track> = .None
-        for t in m.tracks { if t.prop is .Draw { draw = .Some(Track { prop: .Draw, keys: t.keys.clone(), ease: t.ease }) } }
+        for t in m.tracks { if t.prop is .Draw { draw = .Some(t.clone()) } }
         if s.paint is .Fill | .Both {
-            let cls = if draw is .Some(t) { " class=\"${sheet.class_for(frames_of(t, |v: f64| "opacity:${short(v, 3)}"), t.ease, .None)}\"" } else { "" }
+            let cls = if draw is .Some(t) { " class=\"${sheet.class_for(frames_of(t, |v: f64| "opacity:${short(if v > 1.0 { 2.0 - v } else { v }, 3)}"), t, .None)}\"" } else { "" }
             out = "$out<path$cls fill=\"$ink\" d=\"${m.path.shut().svg(o.digits)}\"/>"
         }
         if s.paint is .Stroke | .Both {
             let attrs = "fill=\"none\" stroke=\"$ink\" stroke-width=\"${short(s.width, 3)}\"${stroke_attrs(d.corners)}"
             if draw is .Some(t) {
                 // Each contour draws from its own start, at the same pace.
-                let cls = sheet.class_for(frames_of(t, |v: f64| "stroke-dashoffset:${short(1.2 * (1.0 - v), 3)}"), t.ease, .None)
+                let cls = sheet.class_for(frames_of(t, |v: f64| "stroke-dashoffset:${short(1.2 * (1.0 - v), 3)}"), t, .None)
                 for c in m.path.contours { out = "$out<path class=\"$cls\" pathLength=\"1\" stroke-dasharray=\"1 2\" $attrs d=\"${Path { contours: [c.as_written()] }.svg(o.digits)}\"/>" }
             } else {
                 out = "$out<path $attrs d=\"${m.path.svg(o.digits)}\"/>"
@@ -327,8 +360,8 @@ priv fn strokes_body(d: Drawing, strokes: Vec<Stroke>, icon: Icon, o: SvgOptions
 
 priv fn motion_body(d: Drawing, icon: Icon, look: Look, o: SvgOptions) -> str {
     let ms = icon.motion_ms.to_f64()
-    let sheet = Sheet { id: "g-${icon.name}-${look.name()}", timing: "${short(ms / 1000.0, 3)}s ${if icon.once { "both" } else { "infinite" }}" }
+    let sheet = Sheet { id: "g-${icon.name}-${look.name()}", timing: "${short(ms / 1000.0, 3)}s ${if icon.once { "both" } else { "infinite" }}", seconds: ms / 1000.0 }
     let tint = if d.tint.is_empty() { "" } else { "<g opacity=\".2\">${strokes_body(d, d.tint, icon, o, "${sheet.id}-t", mut sheet)}</g>" }
     let ink = strokes_body(d, d.ink, icon, o, "${sheet.id}-m", mut sheet)
-    "${sheet.css()}$tint$ink"
+    "${sheet.css()}${sheet.windows()}$tint$ink"
 }

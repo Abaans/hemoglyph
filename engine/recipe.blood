@@ -37,13 +37,22 @@ pub enum Shape {
 }
 
 @derive(Copy, Eq, Show)
-pub enum Prop { Turn, X, Y, Scale, Fade, Draw }
+pub enum Prop { Turn, X, Y, Scale, Wide, Tall, Fade, Draw }
 
 @derive(Copy, Eq, Show)
-pub enum Ease { Linear, In, Out, InOut, Back }
+pub enum Ease { Linear, In, Out, InOut, Back, Sine, Fall, Throw, Hold }
+
+/// A pivot named by where it is on the shape, for motion.
+@derive(Copy, Eq, Show)
+pub enum Side { Middle, Top, Bottom, Left, Right }
 
 @derive(Copy, Eq)
-pub struct Key { pub t: f64, pub v: f64 }
+pub struct Key {
+    pub t: f64
+    pub v: f64
+    /// The ease that leads here, when it is not the track's.
+    pub ease: Option<Ease> = .None
+}
 
 /// One property over the motion's length, with key times from 0 to 1.
 pub struct Track {
@@ -51,6 +60,12 @@ pub struct Track {
     pub keys: Vec<Key>
     pub ease: Ease = .InOut
     pub about: Option<Pt> = .None
+    /// The pivot when `about` names no point.
+    pub side: Side = .Middle
+    /// How much later in the loop this runs, from 0 to 1.
+    pub delay: f64 = 0.0
+    /// The `play` line this and the tracks after it came from.
+    pub play: str = ""
 }
 
 pub struct Layer {
@@ -71,6 +86,12 @@ pub struct Layer {
     pub copies: u64 = 1
     /// Copies step by this much. Without a step they turn about `about`.
     pub step: Option<Pt> = .None
+    /// How much later in the loop each copy moves than the one before.
+    pub stagger: f64 = 0.0
+    /// While it moves, the layer shows only inside this box: a slot, a door, a horizon.
+    pub inside: Option<Box2> = .None
+    /// Stands still on purpose while the rest moves.
+    pub held: bool = false
     /// Adds a reflected copy across the vertical line at this x.
     pub mirror: Option<f64> = .None
     /// Line width as a multiple of the style's. Zero leaves only the surface.

@@ -185,6 +185,8 @@ pub struct SheetOpts {
     skip: u64 = 0,
     @cli.Command(value_name: "N", help: "Draw at most this many")
     limit: u64 = 100000,
+    @cli.Command(value_name: "N", help: "Draw the icons that move, each at rest and at this many moments of its motion")
+    moments: u64 = 0,
     dark: bool = false,
     json: bool = false,
 }
@@ -732,14 +734,16 @@ priv fn build(o: BuildOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
 priv fn sheet(o: SheetOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { glyphemia.store.Refused } {
     let p = glyphemia.store.open(o.library)?
     if p.library.icons.is_empty() { fail refuse("`${o.library}` holds no icons; add some with `glyphemia apply`") }
-    let all = picked(p, o.only)?
+    let all = [i for i in picked(p, o.only)? if o.moments == 0 || p.library.icons[i].moves()]
+    if all.is_empty() { fail refuse("none of these icons moves; add `play` or `key` lines first") }
+    if o.moments > 60 { fail refuse("--moments goes up to 60") }
     let only: Vec<u64> = []
     for i in 0..all.len() { if i >= o.skip && only.len() < o.limit { only.push(all[i]) } }
     if only.is_empty() { fail refuse("--skip and --limit leave none of the ${all.len()} icons to draw") }
     if o.size < 16 || o.size > 1024 || o.columns == 0 { fail refuse("size must be from 16 to 1024 and columns at least 1") }
     let looks = looks_of(o.looks)?
-    if only.len() * looks.len() * (o.size + 40) * (o.size + 40) > 300000000 { fail refuse("the sheet would be too large; use a smaller --size, or --skip and --limit for a page at a time") }
-    let c = glyphemia.store.sheet(p.library, only, looks, width_of(p.library, o.weight)?, o.size, o.columns, o.dark)
+    if only.len() * looks.len() * (o.moments + 1) * (o.size + 40) * (o.size + 40) > 300000000 { fail refuse("the sheet would be too large; use a smaller --size, or --skip and --limit for a page at a time") }
+    let c = glyphemia.store.sheet(p.library, only, looks, width_of(p.library, o.weight)?, o.size, if o.moments == 0 { o.columns } else { 1 }, o.dark, o.moments)
     deliver(.Some(o.out.clone()), c.png())?
     if o.json {
         say_json(SheetOut { ok: true, out: o.out.clone(), width: c.w, height: c.h, icons: [p.library.icons[i].name.clone() for i in only] })

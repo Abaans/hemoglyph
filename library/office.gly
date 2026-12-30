@@ -31,9 +31,10 @@ icon file-plus in=files tags=new,create,document
   use badge-plus over at=6.5,6
 
 icon file-check in=files tags=approved,done,document
+  motion 1500
   use office-page
   use badge-check over at=6.5,6
-  play pop
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
 
 icon file-x in=files tags=delete,remove,document
   use office-page
@@ -61,11 +62,13 @@ icon spreadsheet in=files tags=table,cells,document
   line 10.5 12 10.5 21 cut
 
 icon file-export in=files tags=send,output,document
-  motion 1200
+  motion 1500
   path M5 2.75H10.5L15.75 8V19A2.25 2.25 0 0 1 13.5 21.25H5A2.25 2.25 0 0 1 2.75 19V5A2.25 2.25 0 0 1 5 2.75z
   path M10.25 3V6.75A1.5 1.5 0 0 0 11.75 8.25H15.5 cut
   path M9 14.75H21.5M18.5 11.75L21.5 14.75L18.5 17.75 over
-  key x 0:0 .4:-1.75 .75:0 1:0
+  key draw 0:1 .3:1 .48:2:in .52:1:hold 1:1
+  key x 0:0 .3:0 .48:1:in .52:0:hold 1:0
+  key fade 0:1 .48:1 .5:0:hold .52:0 .74:1 1:1
 
 icon file-zip in=files tags=archive,compressed,document
   use office-page
@@ -92,11 +95,12 @@ icon file-stack in=files tags=documents,pile,batch
   line 8 17 13 17
 
 icon document-scan in=files tags=digitize,capture,ocr
-  motion 1800
+  motion 2200
   path M2.75 7V5A2.25 2.25 0 0 1 5 2.75H7M17 2.75H19A2.25 2.25 0 0 1 21.25 5V7M21.25 17V19A2.25 2.25 0 0 1 19 21.25H17M7 21.25H5A2.25 2.25 0 0 1 2.75 19V17 line
+  key scale 0:1 .12:.95 .24:1:sine 1:1 about=12,12
   rect 7 6 10 12 1.5
   line 2.75 12 21.25 12 invert
-  key y 0:-3.5 .5:3.5 1:-3.5
+  key y 0:0 .25:3:sine .75:-3:sine 1:0:sine
 
 icon document-compare in=files tags=diff,versions,review
   path M8.5 4.25H5A2.25 2.25 0 0 0 2.75 6.5V17.5A2.25 2.25 0 0 0 5 19.75H8.5z
@@ -128,10 +132,10 @@ icon folder-search in=files tags=find,browse,directory
   line 13.1 14.35 15 16.25
 
 icon folder-upload in=files tags=send,up,directory
-  motion 1200
+  motion 1500
   use office-folder
-  path M12 17V10.25M8.25 13.5L12 9.75L15.75 13.5
-  play nudge-up
+  path M12 17V10.25M8.25 13.5L12 9.75L15.75 13.5 inside=3.5,8,20.5,18.5
+  key y 0:0 .12:.5 .42:-12:in .45:11.5:hold .82:0:out 1:0
 
 icon folder-heart in=files tags=favorite,loved,directory
   use office-folder
@@ -158,12 +162,16 @@ icon archive in=files tags=box,storage,old
   line 9.75 12.75 14.25 12.75
 
 icon unarchive in=files tags=restore,extract,box
-  motion 1200
+  motion 1500
   path M4.5 11.25H19.5V18.5A2.25 2.25 0 0 1 17.25 20.75H6.75A2.25 2.25 0 0 1 4.5 18.5z
-  path M4.5 11.25L2.75 7.5M19.5 11.25L21.25 7.5 line
+  path M4.5 11.25L2.75 7.5 line
+  key turn 0:0 .2:0 .32:-10:out .5:4:sine .66:0:sine 1:0 about=4.5,11.25
+  path M19.5 11.25L21.25 7.5 line
+  key turn 0:0 .2:0 .32:10:out .5:-4:sine .66:0:sine 1:0 about=19.5,11.25
   line 9.75 15.25 14.25 15.25
   path M12 8V3M9 5.75L12 2.75L15 5.75
-  key y 0:0 .4:1 .75:0 1:0
+  key y 0:0 .12:1 .42:-1.25:in .45:3:hold .82:0:out 1:0
+  key fade 0:1 .32:1 .43:0 .47:0 .6:1 1:1
 
 icon file-cabinet in=files tags=drawers,records,storage
   rect 4.5 2.75 15 18.5 2.25
@@ -204,9 +212,11 @@ icon clipboard in=files tags=board,copy,document
   use office-board
 
 icon clipboard-check in=files tags=done,inspection,task
+  motion 1600
   use office-board
   use mark-check at=0,1.5
-  play pop
+  key draw 0:0 .15:0 .5:1:out 1:1
+  key fade 0:1 .88:1 1:0
 
 icon clipboard-list in=files tags=checklist,survey,form
   use office-board
@@ -280,13 +290,15 @@ icon align-justify in=editing tags=text,paragraph,format
   line 3.5 19 20.5 19
 
 icon indent in=editing tags=text,paragraph,right
-  motion 1200
+  motion 1600
   line 3.5 5 20.5 5
   line 12 9.67 20.5 9.67
+  key wide 0:1 .25:1.3 .4:1.3 .55:1:out 1:1 about=20.5,12
   line 12 14.33 20.5 14.33
+  key wide 0:1 .25:1.3 .4:1.3 .55:1:out 1:1 about=20.5,12
   line 3.5 19 20.5 19
   poly 3.75 9.25 7.75 12 3.75 14.75 full r=.75
-  play nudge-right
+  key x 0:0 .25:-.5 .4:-.5 .55:2:out .8:0 1:0
 
 icon outdent in=editing tags=text,paragraph,left
   line 3.5 5 20.5 5
@@ -303,12 +315,12 @@ icon list-numbers in=editing tags=ordered,steps,text
   line 11 17.75 20.75 17.75
 
 icon list-checks in=editing tags=tasks,done,todo
-  motion 2000
+  motion 2400
   line 3 6.5 5 8.5 8.75 4.5
-  key draw 0:0 .3:1 1:1 ease=out
+  key draw 0:0 .08:0 .28:1:out 1:1
   key fade 0:1 .88:1 1:0
   line 3 16.5 5 18.5 8.75 14.5
-  key draw 0:0 .3:0 .6:1 1:1 ease=out
+  key draw 0:0 .4:0 .6:1:out 1:1
   key fade 0:1 .88:1 1:0
   line 12.5 6.5 21 6.5
   line 12.5 16.5 21 16.5
@@ -388,10 +400,10 @@ icon clear-format in=editing tags=remove,style,plain
   path M15 14.5L20.5 20M20.5 14.5L15 20
 
 icon spell-check in=editing tags=proofread,grammar,text
-  motion 1600
+  motion 1800
   path M3 15L7.75 3.5L12.5 15M4.5 11.25H11
   line 11.5 17.75 14.75 21 21 13.75
-  key draw 0:0 .5:1 1:1 ease=out
+  key draw 0:0 .2:0 .55:1:out 1:1
   key fade 0:1 .88:1 1:0
 
 icon page-break in=editing tags=split,document,section
@@ -409,8 +421,9 @@ icon table-grid in=editing tags=grid,cells,rows,columns,records,database
   line 15 9 15 20 cut
 
 icon pencil in=editing tags=edit,write,draw fit=auto
-  motion 900
-  key turn 0:0 .25:-8 .5:0 .75:-8 1:0 about=4,20
+  motion 1500
+  key x 0:0 .12:-.75 .7:1.25:linear .92:0 1:0
+  key y 0:0 .12:0 .22:-.8:sine .32:.3:sine .42:-.8:sine .52:.3:sine .62:-.8:sine .7:0:sine .82:-1:out .92:0:in 1:0
   path M9 3.25A1.75 1.75 0 0 1 10.75 1.5H13.25A1.75 1.75 0 0 1 15 3.25V18L12.6 23.4A0.65 0.65 0 0 1 11.4 23.4L9 18z turn=45
   line 9 6 15 6 turn=45
 
@@ -499,33 +512,41 @@ icon dropper in=editing tags=eyedropper,color,pick fit=auto
   line 9.5 13.5 14.5 13.5 turn=45
 
 icon paint-bucket in=editing tags=fill,color,pour
+  motion 1500
   poly 10.75 4.5 18.5 12.25 10.75 20 3 12.25 r=1.75
+  key turn 0:0 .3:5:sine .6:5 .9:0:sine 1:0 about=17.5,12.25
   line 3.75 12.25 17.75 12.25 line
+  key turn 0:0 .3:5:sine .6:5 .9:0:sine 1:0 about=17.5,12.25
   line 6.5 2.75 9.5 5.75 line
+  key turn 0:0 .3:5:sine .6:5 .9:0:sine 1:0 about=17.5,12.25
   path M20 15.25C21 16.75 21.25 17.5 21.25 18.5A1.25 1.25 0 0 1 18.75 18.5C18.75 17.5 19 16.75 20 15.25z full
+  play drip by=2
 
 icon spray-can in=editing tags=paint,graffiti,aerosol
-  motion 1400
   path M4 12.25A3.75 3.75 0 0 1 7.75 8.5h3.5A3.75 3.75 0 0 1 15 12.25v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z
   path M7 8.5L7.4 4.75a1.1 1.1 0 0 1 1.1-1h2a1.1 1.1 0 0 1 1.1 1L12 8.5z
+  key tall 0:1 .08:.86:out .8:.86 .92:1:out 1:1 about=9.5,8.5
   line 4 13 15 13
   dot 15.25 6 1.1
-  play blink
+  play stream by=2.5,0
   dot 19 3.75 1.1
-  play blink
+  play stream by=2,-1 delay=.35
   dot 19 8.25 1.1
-  play blink
+  play stream by=2,1 delay=.65
 
 icon magic-wand in=editing tags=auto,enhance,effect
   motion 1800
   rect 10.13 9 3.75 14.5 1.25 turn=45
+  key turn 0:0 .18:-9 .32:5:in .46:-1.5:out .56:0:sine 1:0 about=4.5,19.5
   line 10.13 12.5 13.88 12.5 turn=45
+  key turn 0:0 .18:-9 .32:5:in .46:-1.5:out .56:0:sine 1:0 about=4.5,19.5
   path M18 2.75C18.3 4.9 19.1 5.7 21.25 6C19.1 6.3 18.3 7.1 18 9.25C17.7 7.1 16.9 6.3 14.75 6C16.9 5.7 17.7 4.9 18 2.75z full
-  key scale 0:1 .3:.7 .6:1 1:1
+  key scale 0:1 .3:.55 .46:1.12:out .6:1:sine 1:1
+  key turn 0:0 .3:0 .6:90:out 1:90
   path M7.5 3.5V7.5M5.5 5.5H9.5
-  key scale 0:1 .2:1 .5:.5 .8:1 1:1
+  play twinkle by=.4 delay=.2
   path M19 14V18M17 16H21
-  key scale 0:1 .4:1 .7:.5 1:1
+  play twinkle by=.4 delay=.55
 
 icon lasso in=editing tags=select,freeform,region
   path M5.8 14C3.9 13 2.75 11.3 2.75 9.5C2.75 5.75 6.9 3 12 3S21.25 5.75 21.25 9.5S17.1 16 12 16C11 16 10.1 15.9 9.4 15.75 line
@@ -587,22 +608,24 @@ icon perspective in=editing tags=distort,grid,skew
   line 11 5.5 11 18.5 cut
 
 icon scissors in=editing tags=cut,trim,clip
-  motion 900
+  motion 1300
   circle 5.75 6.5 3 line
+  key turn 0:0 .2:8 .36:-8:in .52:8 .68:-8:in .86:0 1:0 about=12.25,12
   circle 5.75 17.5 3 line
+  key turn 0:0 .2:-8 .36:8:in .52:-8 .68:8:in .86:0 1:0 about=12.25,12
   path M8 8.5L12.25 11.25L21.5 17.25C18.75 18.25 16.25 17.5 14 15.25L8 9.25z full w=.75
-  key turn 0:0 .5:-12 1:0 about=13.5,12
+  key turn 0:0 .2:8 .36:-8:in .52:8 .68:-8:in .86:0 1:0 about=12.25,12
   path M8 15.5L12.25 12.75L21.5 6.75C18.75 5.75 16.25 6.5 14 8.75L8 14.75z full w=.75
-  key turn 0:0 .5:12 1:0 about=13.5,12
+  key turn 0:0 .2:-8 .36:8:in .52:-8 .68:8:in .86:0 1:0 about=12.25,12
 
 icon copy in=editing tags=duplicate,clone,clipboard
   path M15.75 5.5V5A2.25 2.25 0 0 0 13.5 2.75H5A2.25 2.25 0 0 0 2.75 5V13.5A2.25 2.25 0 0 0 5 15.75H5.5 line
   rect 8.5 8.5 12.75 12.75 2.25
 
 icon signature in=editing tags=sign,autograph,contract
-  motion 2400
+  motion 2600
   path M3 15.5C6.5 13 10.5 8.5 10.5 5.25C10.5 3.75 9.75 3 8.75 3C7 3 6.25 5.5 6.25 8.75C6.25 12.25 7.25 15.75 9 15.75C11 15.75 11.75 11.25 13.25 11.25C14.75 11.25 13.5 15.25 15 15.25C16.25 15.25 16.75 13.25 18 13.25C19 13.25 19 14.75 21 14.75
-  key draw 0:0 .6:1 1:1
+  key draw 0:0 .65:1 1:1
   key fade 0:1 .88:1 1:0
   line 3 20.5 21 20.5
 
@@ -610,10 +633,11 @@ icon paperclip in=office tags=attach,attachment,fasten
   path M19.75 11.25L11.75 19.25A5 5 0 0 1 4.68 12.18L12.68 4.18A3.35 3.35 0 0 1 17.42 8.92L9.75 16.6A1.7 1.7 0 0 1 7.35 14.2L14 7.5
 
 icon stapler in=office tags=staple,fasten,desk
+  motion 1300
   path M3 14V9.75A4.25 4.25 0 0 1 7.25 5.5h3c4.25 0 7.25 1 9.75 2.75a3 3 0 0 1 1.25 2.5V13a1 1 0 0 1-1 1z turn=-8 about=3,14
-  key turn 0:0 .4:6 .6:6 1:0 about=4,14
+  key turn 0:0 .26:-3 .4:12:fall .52:12 .66:-2:out .8:0:sine 1:0 about=4,14
   line 3 11 21.25 11 turn=-8 about=3,14
-  key turn 0:0 .4:6 .6:6 1:0 about=4,14
+  key turn 0:0 .26:-3 .4:12:fall .52:12 .66:-2:out .8:0:sine 1:0 about=4,14
   path M5 14V17.5a2 2 0 0 0 2 2H21.25 line
 
 icon binder-clip in=office tags=bulldog,fasten,paper
@@ -663,9 +687,9 @@ icon journal in=office tags=diary,planner,elastic
   line 8 11 10.5 11
 
 icon rubber-stamp in=office tags=approve,seal,mark
-  motion 1200
+  motion 1500
   path M12 2.75a3.75 3.75 0 0 1 3.75 3.75c0 2-1.5 2.75-1.5 4.5 0 1.25.75 2 2.25 2h1a2.25 2.25 0 0 1 2.25 2.25v2H4.25v-2A2.25 2.25 0 0 1 6.5 13h1c1.5 0 2.25-.75 2.25-2 0-1.75-1.5-2.5-1.5-4.5A3.75 3.75 0 0 1 12 2.75z
-  key y 0:0 .35:-1 .55:.25 .7:0 1:0
+  key y 0:0 .3:-1 .42:2.25:fall .58:2.25 .82:0 1:0
   line 4.25 21 19.75 21 line
 
 icon tape-dispenser in=office tags=sticky,adhesive,desk
@@ -687,25 +711,39 @@ icon ink-bottle in=office tags=calligraphy,jar,writing
   path M4 14.75C6 13.5 8 13.5 10 14.75S14 16 16 14.75S19 13.75 20 14.25 cut
 
 icon printer in=office tags=print,paper,output
-  motion 1600
+  motion 2200
   path M6.75 7.5V4.25A1.5 1.5 0 0 1 8.25 2.75H15.75A1.5 1.5 0 0 1 17.25 4.25V7.5 line
   path M6.75 17.5H5A2.25 2.25 0 0 1 2.75 15.25V9.75A2.25 2.25 0 0 1 5 7.5H19A2.25 2.25 0 0 1 21.25 9.75V15.25A2.25 2.25 0 0 1 19 17.5H17.25 body
-  rect 6.75 14 10.5 7.25 1.5 body over
-  key y 0:0 .25:-2 .7:0 1:0
+  rect 6.75 14 10.5 7.25 1.5 cut full only=filled w=2.6
+  rect 6.75 14 10.5 7.25 1.5 body over inside=0,14,24,30
+  key y 0:0 .08:0 .2:1.25:fall .23:-8:hold .38:-5.2:out .44:-5.2 .57:-2.4:out .63:-2.4 .78:0:out 1:0
+  key fade 0:1 .1:1 .2:0 .23:0 .24:1 1:1
+  line 8.25 14 15.75 14 line
   dot 17.75 10.25 .9
+  play blink
 
 icon shredder in=office tags=destroy,paper,confidential
-  motion 900
-  path M6.5 9V5A2.25 2.25 0 0 1 8.75 2.75H15.25A2.25 2.25 0 0 1 17.5 5V9 line
+  motion 1800
+  path M6.5 9V5A2.25 2.25 0 0 1 8.75 2.75H15.25A2.25 2.25 0 0 1 17.5 5V9 line inside=0,-4,24,9
+  key y 0:0 .06:0 .62:7:linear .78:7 .8:0:hold 1:0
+  key fade 0:1 .62:1 .63:0 .8:0 .95:1 1:1
   rect 2.75 9 18.5 5 1.75
   line 6.5 17 6.5 20
-  key y 0:0 .5:1 1:0
+  key draw 0:0 .1:0 .5:1:linear 1:1
+  key y 0:0 .6:0 .9:2:fall 1:2
+  key fade 0:1 .7:1 .88:0 1:0
   line 10.17 17 10.17 21.25
-  key y 0:0 .5:-1 1:0
+  key draw 0:0 .06:0 .55:1:linear 1:1
+  key y 0:0 .64:0 .94:1.5:fall 1:1.5
+  key fade 0:1 .74:1 .92:0 1:0
   line 13.83 17 13.83 20
-  key y 0:0 .5:1 1:0
+  key draw 0:0 .12:0 .52:1:linear 1:1
+  key y 0:0 .57:0 .87:2:fall 1:2
+  key fade 0:1 .67:1 .85:0 1:0
   line 17.5 17 17.5 21.25
-  key y 0:0 .5:-1 1:0
+  key draw 0:0 .08:0 .56:1:linear 1:1
+  key y 0:0 .66:0 .96:1.5:fall 1:1.5
+  key fade 0:1 .76:1 .94:0 1:0
 
 icon pencil-cup in=office tags=holder,stationery,desk
   path M5 11.5H19L17.75 19.4A2.2 2.2 0 0 1 15.6 21.25H8.4A2.2 2.2 0 0 1 6.25 19.4z
@@ -719,13 +757,20 @@ icon desk-tray in=office tags=paper,inbox,organizer
   path M2.75 16.25H7.5l1.75 2.25h5.5l1.75-2.25h4.75V19.5a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z r=.75
 
 icon typewriter in=office tags=write,author,vintage
+  motion 2000
   path M7.5 8V3.75a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1V8 line
+  key x 0:.9 .12:.9 .16:.3:out .32:.3 .36:-.3:out .52:-.3 .56:-.9:out .72:-.9 .92:.9 1:.9
   line 10.75 5.75 13.25 5.75
+  key x 0:.9 .12:.9 .16:.3:out .32:.3 .36:-.3:out .52:-.3 .56:-.9:out .72:-.9 .92:.9 1:.9
   poly 5.5 10 18.5 10 21.25 21.25 2.75 21.25 r=2
   line 3.75 9.5 20.25 9.5 w=1.75
+  key x 0:.9 .12:.9 .16:.3:out .32:.3 .36:-.3:out .52:-.3 .56:-.9:out .72:-.9 .92:.9 1:.9
   dot 8.25 13.75 1
+  key scale 0:1 .1:1 .14:.55:in .24:1:out 1:1
   dot 12 13.75 1
+  key scale 0:1 .5:1 .54:.55:in .64:1:out 1:1
   dot 15.75 13.75 1
+  key scale 0:1 .3:1 .34:.55:in .44:1:out 1:1
   line 8.5 17.5 15.5 17.5
 
 icon briefcase in=office tags=work,business,job
@@ -777,10 +822,14 @@ icon desk in=office tags=table,workspace,furniture
   line 19.25 14 19.25 19 line
 
 icon office-chair in=office tags=seat,swivel,furniture
+  motion 2600
   rect 7.75 2.5 8.5 7.5 2.5
+  key wide 0:1 .2:.25:in .4:1:out .6:.25:in .8:1:out 1:1 about=12,12
   line 12 10 12 21 line
   path M4 8.25V11.25A2.25 2.25 0 0 0 6.25 13.5H17.75A2.25 2.25 0 0 0 20 11.25V8.25 line
+  key wide 0:1 .2:.25:in .4:1:out .6:.25:in .8:1:out 1:1 about=12,12
   rect 6.25 12 11.5 3 1.5 full w=0
+  key wide 0:1 .2:.25:in .4:1:out .6:.25:in .8:1:out 1:1 about=12,12
   path M6 20.75L12 18L18 20.75 line
   dot 6 20.75 1.25
   dot 12 20.75 1.25
@@ -824,9 +873,10 @@ icon calendar-plus in=office tags=new,event,add
   use badge-plus over at=6.5,6
 
 icon calendar-check in=office tags=booked,done,event
+  motion 1500
   use office-calendar
   use badge-check over at=6.5,6
-  play pop
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
 
 icon calendar-x in=office tags=cancel,delete,event
   use office-calendar
@@ -850,51 +900,68 @@ icon desk-calendar in=office tags=day,date,flip
   path M6 17.25L4.5 21H19.5L18 17.25 line
 
 icon clock in=office tags=time,hour,watch
-  motion 4000
+  motion 12000
   circle 12 12 9.25
   line 12 12 12 6.5
-  play spin about=12,12
+  key turn 0:0 1:4320:linear about=12,12
   line 12 12 15.5 14
+  play spin about=12,12
 
 icon alarm-clock in=office tags=wake,time,reminder
-  play shake
+  motion 1500
+  play vibrate by=.6 times=9
   circle 12 13 7.75
   path M12 9V13L14.75 14.75
-  path M2.75 6.5L6 3.5M21.25 6.5L18 3.5
+  path M2.75 6.5L6 3.5
+  key turn 0:0 .05:-8:sine .1:4:sine .15:-8:sine .2:4:sine .25:-8:sine .3:4:sine .35:-8:sine .4:4:sine .45:-8:sine .5:4:sine .6:0:sine 1:0
+  path M21.25 6.5L18 3.5
+  key turn 0:0 .05:-4:sine .1:8:sine .15:-4:sine .2:8:sine .25:-4:sine .3:8:sine .35:-4:sine .4:8:sine .45:-4:sine .5:8:sine .6:0:sine 1:0
   path M6.5 18.75L4.75 20.75M17.5 18.75L19.25 20.75 line
 
 icon stopwatch in=office tags=timing,race,speed
-  motion 2000
+  motion 2400
   circle 12 13.5 7.75
   line 9.5 2.75 14.5 2.75
+  key y 0:0 .06:1:in .12:1 .18:0:out 1:0
   line 12 2.75 12 5.75 line
+  key tall 0:1 .06:.67:in .12:.67 .18:1:out 1:1 about=12,5.75
   line 17.48 8.02 19.25 6.25 line
   line 12 13.5 12 9.25
-  play spin about=12,13.5
+  key turn 0:0 .1:0 .85:360:linear 1:360 about=12,13.5
 
 icon hourglass in=office tags=wait,loading,sand
   motion 4800
-  key turn 0:0 .3:0 .5:180 .8:180 1:360 about=12,12
-  key scale 0:1 .3:1 .4:.9 .5:1 .8:1 .9:.9 1:1 about=12,12
+  key turn 0:0 .68:0 .92:180 .93:360:hold 1:360 about=12,12
+  key scale 0:1 .68:1 .8:.88:sine .92:1:sine 1:1 about=12,12
   line 5 2.75 19 2.75 line
   line 5 21.25 19 21.25 line
   path M7 2.75H17V6.75C17 9.5 13.5 10.5 13.5 12S17 14.5 17 17.25V21.25H7V17.25C7 14.5 10.5 13.5 10.5 12S7 9.5 7 6.75z
   line 9.75 7 14.25 7
+  key y 0:0 .6:2:linear .93:0:hold 1:0
+  key wide 0:1 .6:.35:linear .93:1:hold 1:1
+  key fade 0:1 .56:1 .62:0 .93:0 1:1
   path M9.75 18.5C10 16.75 11 16 12 16S14 16.75 14.25 18.5z full
+  key scale 0:.3 .6:1:out .93:.3:hold 1:.3 about=12,18.5
+  key fade 0:1 .7:1 .78:0 .93:0 1:1
 
 icon timer in=office tags=countdown,remaining,duration
-  motion 3000
+  motion 3600
   path M12 2.75A9.25 9.25 0 1 1 2.75 12 line
-  key draw 0:0 .8:1 1:1
-  key fade 0:1 .88:1 1:0
-  line 12 7 12 12 15.25 14
+  key draw 0:1 .75:0:linear .82:0 .97:1:out 1:1
+  line 12 7 12 12
+  key turn 0:0 .75:-360:linear 1:-360 about=12,12
+  line 12 12 15.25 14
+  key turn 0:0 .75:-30:linear .82:-30 .97:0:out 1:0 about=12,12
   dot 3.99 7.38 1
   dot 7.38 3.99 1
 
 icon pocket-watch in=office tags=antique,time,vintage
+  motion 1800
   circle 12 14 7.25
+  play swing by=13 about=12,4.5
   circle 12 4.5 1.75 line
   line 12 9.75 12 14 15 14
+  play swing by=13 about=12,4.5
 
 icon locked-files in=files tags=secure,private,documents,encrypted
   use files at=-1,-1

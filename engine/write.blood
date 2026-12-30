@@ -43,35 +43,38 @@ pub fn Layer.text(l: Layer) -> str {
     if l.about is .Some(p) { out = "$out about=${at(p)}" }
     if l.copies != 1 { out = "$out repeat=${l.copies}" }
     if l.step is .Some(p) { out = "$out step=${at(p)}" }
+    if l.stagger != 0.0 { out = "$out stagger=${n(l.stagger)}" }
+    if l.inside is .Some(b) { out = "$out inside=${n(b.x0)},${n(b.y0)},${n(b.x1)},${n(b.y1)}" }
+    if l.held { out = "$out held" }
     if l.mirror is .Some(x) { out = "$out mirror=${n(x)}" }
     out
 }
 
 pub fn Track.text(t: Track) -> str {
     let out = "key ${t.prop.name()}"
-    for k in t.keys { out = "$out ${n(k.t)}:${n(k.v)}" }
+    for k in t.keys { out = "$out ${n(k.t)}:${n(k.v)}${if k.ease is .Some(e) && !(e == t.ease) { ":${e.name()}" } else { "" }}" }
     if !(t.ease is .InOut) { out = "$out ease=${t.ease.name()}" }
-    if t.about is .Some(p) { out = "$out about=${at(p)}" }
+    if t.about is .Some(p) { out = "$out about=${at(p)}" } else if !(t.side is .Middle) { out = "$out about=${t.side.name()}" }
+    if t.delay != 0.0 { out = "$out delay=${n(t.delay)}" }
     out
 }
 
-/// Motion lines, using a preset's name where the tracks are exactly that preset.
+/// Whether the tracks from `i` on are still exactly the move the first one names.
+priv fn still_plays(tracks: Vec<Track>, i: u64) -> u64 {
+    if tracks[i].play.is_empty() { return 0 }
+    let .Some(m) = read_move(tracks[i].play) else { return 0 }
+    let p = m.tracks()
+    if i + p.len() > tracks.len() { return 0 }
+    for j in 0..p.len() { if p[j].text() != tracks[i + j].text() { return 0 } }
+    p.len()
+}
+
+/// Motion lines, as `play` where the tracks are exactly that move.
 priv fn motion_lines(tracks: Vec<Track>, mut out: str) {
     let i: u64 = 0
     while i < tracks.len() {
-        let took: u64 = 0
-        for name in PRESETS.split(" ") {
-            let p = preset(name, tracks[i].about)
-            if i + p.len() > tracks.len() { continue }
-            let same = true
-            for j in 0..p.len() { if p[j].text() != tracks[i + j].text() { same = false } }
-            if same {
-                let pivot = if tracks[i].about is .Some(q) { " about=${at(q)}" } else { "" }
-                out = "$out  play $name$pivot\n"
-                took = p.len()
-                break
-            }
-        }
+        let took = still_plays(tracks, i)
+        if took > 0 { out = "$out  play ${tracks[i].play}\n" }
         if took == 0 {
             out = "$out  ${tracks[i].text()}\n"
             took = 1

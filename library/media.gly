@@ -48,9 +48,11 @@ icon record in=media tags=rec,capture,start
   motion 1600
   circle 12 12 9.25
   circle 12 12 5.25 full only=outline
+  play blink
   circle 12 12 5.25 full only=duo
-  play pulse
+  play blink
   circle 12 12 6 cut only=filled
+  play blink
 
 icon skip-next in=media tags=track,forward,song
   poly 4.5 4.75 15.5 12 4.5 19.25 r=1.75
@@ -61,16 +63,26 @@ icon skip-previous in=media tags=track,back,song
   line 4.5 5 4.5 19
 
 icon fast-forward in=media tags=speed,seek,ahead
-  motion 900
+  motion 1200
   poly 2.75 5.75 11.25 12 2.75 18.25 r=1.25
+  key x 0:0 .5:10:linear .75:0:hold 1:0
+  key scale 0:1 .5:1 .74:0:linear .76:1:hold 1:1 about=11.25,12
+  key scale 0:1 .74:1 .76:0:hold 1:1:linear about=2.75,12
   poly 12.75 5.75 21.25 12 12.75 18.25 r=1.25
-  play nudge-right
+  key x 0:0 .25:-10:hold .5:-10 1:0:linear
+  key scale 0:1 .24:0:linear .26:1:hold 1:1 about=21.25,12
+  key scale 0:1 .24:1 .26:0:hold .5:1:linear 1:1 about=12.75,12
 
 icon rewind in=media tags=back,seek,reverse
-  motion 900
+  motion 1200
   poly 11.25 5.75 2.75 12 11.25 18.25 r=1.25
+  key x 0:0 .25:10:hold .5:10 1:0:linear
+  key scale 0:1 .24:0:linear .26:1:hold 1:1 about=2.75,12
+  key scale 0:1 .24:1 .26:0:hold .5:1:linear 1:1 about=11.25,12
   poly 21.25 5.75 12.75 12 21.25 18.25 r=1.25
-  play nudge-left
+  key x 0:0 .5:-10:linear .75:0:hold 1:0
+  key scale 0:1 .5:1 .74:0:linear .76:1:hold 1:1 about=12.75,12
+  key scale 0:1 .74:1 .76:0:hold 1:1:linear about=21.25,12
 
 icon play-circle in=media tags=start,video,button
   circle 12 12 9.25
@@ -118,22 +130,26 @@ icon volume-off in=media tags=mute,silent,sound
   line 21 9.5 16 14.5
 
 icon volume-low in=media tags=quiet,sound,audio
+  motion 1600
   use media-cone at=2,0
   arc 12.5 12 5.5 -38 38
+  play radiate about=12.5,12
 
 icon volume-high in=media tags=loud,sound,audio
   motion 1400
   use media-cone
   arc 10.75 12 5.5 -38 38
+  play radiate about=10.75,12
   arc 10.75 12 9.75 -42 42
-  play blink
+  play radiate about=10.75,12 delay=.14
 
 icon speaker in=media tags=sound,audio,hifi
-  motion 700
+  motion 800
   rect 5 2.75 14 18.5 2.5
   circle 12 14.75 3.5
-  play beat
+  play beat by=.84
   dot 12 7
+  play beat by=.75 delay=.5
 
 icon soundbar in=media tags=speaker,home,theater,tv fit=auto
   rect 2.75 15 18.5 5 2.25
@@ -194,8 +210,8 @@ icon earbuds in=devices tags=wireless,earphones,listen
   dot 6.5 7 mirror=12
 
 icon music-note in=media tags=song,sound,tune
-  motion 1400
-  key y 0:0 .4:1.25 .7:-.25 1:0
+  motion 1200
+  key turn 0:0 .25:-6:sine .75:6:sine 1:0:sine about=8.75,20.75
   circle 8.75 17.25 3.5
   line 12.25 17.25 12.25 3.25
   poly 12.25 3.25 18.5 5.25 18.5 9.25 12.25 7.25 full
@@ -227,6 +243,7 @@ icon piano in=media tags=keys,keyboard,instrument
   line 15.1 12.25 15.1 19.25
 
 icon drum in=media tags=snare,beat,percussion
+  motion 900
   path M2.75 10.5v6c0 2.1 4.1 3.75 9.25 3.75s9.25-1.65 9.25-3.75v-6c0-2.1-4.1-3.75-9.25-3.75S2.75 8.4 2.75 10.5z
   path M2.75 10.5c0 2.1 4.1 3.75 9.25 3.75s9.25-1.65 9.25-3.75 cut only=outline
   path M2.75 10.5c0 2.1 4.1 3.75 9.25 3.75s9.25-1.65 9.25-3.75 cut only=duo
@@ -235,6 +252,7 @@ icon drum in=media tags=snare,beat,percussion
   line 12 14.25 12 20.25
   line 17 13.75 17 19.75
   line 11.5 9.5 19.5 3 over
+  play strike by=16 about=19.5,3
 
 icon trumpet in=media tags=brass,horn,instrument
   line 2.75 8 2.75 12
@@ -271,13 +289,13 @@ icon accordion in=media tags=squeezebox,folk,instrument
   dot 18.9 8.5 .9 repeat=3 step=0,3.5
 
 icon metronome in=media tags=tempo,beat,rhythm
-  motion 1600
+  motion 1400
   poly 8 3 16 3 19.75 21 4.25 21 r=2
   line 5.25 16.5 18.75 16.5
   line 12 16.5 12 6.5
-  key turn 0:-14 .5:14 1:-14 about=12,16.5
+  play swing by=17 about=12,16.5
   dot 12 9.25 1.6
-  key turn 0:-14 .5:14 1:-14 about=12,16.5
+  play swing by=17 about=12,16.5
 
 icon violin in=media tags=fiddle,strings,classical,bow fit=auto
   path M12 8.5c3 0 4.5 1.25 4.5 3 0 1-.25 1.5-.75 2.25-1.5.75-1.5 2.5.25 3.25.9.39 1.5 1.5 1.5 2.75 0 2.5-2.25 3.75-5.5 3.75s-5.5-1.25-5.5-3.75c0-1.25.6-2.36 1.5-2.75 1.75-.75 1.75-2.5.25-3.25-.5-.75-.75-1.25-.75-2.25 0-1.75 1.5-3 4.5-3z r=.3 turn=40
@@ -291,27 +309,55 @@ icon violin in=media tags=fiddle,strings,classical,bow fit=auto
   line 12 4.25 9.5 4.25 line turn=40
 
 icon maracas in=media tags=shaker,latin,percussion
-  motion 700
-  play shake
+  motion 900
   line 8.75 11.5 14.5 20.75
+  key turn 0:0 .12:-9:sine .3:1.5:sine .48:-9:sine .66:1.5:sine .8:0:sine 1:0 about=14.5,20.75
   line 15.25 11.5 9.5 20.75
+  key turn 0:0 .12:9:sine .3:-1.5:sine .48:9:sine .66:-1.5:sine .8:0:sine 1:0 about=9.5,20.75
   ellipse 6.5 7.5 3.5 4.5 turn=-32 about=6.5,7.5
+  key turn 0:0 .12:-9:sine .3:1.5:sine .48:-9:sine .66:1.5:sine .8:0:sine 1:0 about=14.5,20.75
   ellipse 17.5 7.5 3.5 4.5 turn=32 about=17.5,7.5
+  key turn 0:0 .12:9:sine .3:-1.5:sine .48:9:sine .66:-1.5:sine .8:0:sine 1:0 about=9.5,20.75
   line 3.5 9.4 9.5 5.6
+  key turn 0:0 .12:-9:sine .3:1.5:sine .48:-9:sine .66:1.5:sine .8:0:sine 1:0 about=14.5,20.75
   line 20.5 9.4 14.5 5.6
+  key turn 0:0 .12:9:sine .3:-1.5:sine .48:9:sine .66:-1.5:sine .8:0:sine 1:0 about=9.5,20.75
 
 icon tuning-fork in=media tags=pitch,tone,tune
+  motion 1100
   path M8.5 2.75v7.5a3.5 3.5 0 0 0 7 0v-7.5
+  play vibrate by=.4
   line 12 13.75 12 21.25
-  path M5 4.25c-.9 1.75-.9 3.75 0 5.5 mirror=12
+  play vibrate by=.4
+  path M5 4.25c-.9 1.75-.9 3.75 0 5.5
+  play stream by=-2.25,0
+  path M19 4.25c.9 1.75 .9 3.75 0 5.5
+  play stream by=2.25,0
 
 icon equalizer in=media tags=levels,audio,spectrum
-  motion 900
-  line 3.25 19.25 5.25 19.25 repeat=3 step=0,-3.5
-  line 8.4 19.25 10.4 19.25 repeat=5 step=0,-3.5
-  play blink
-  line 13.6 19.25 15.6 19.25 repeat=4 step=0,-3.5
-  line 18.75 19.25 20.75 19.25 repeat=2 step=0,-3.5
+  motion 1100
+  line 3.25 19.25 5.25 19.25
+  line 3.25 15.75 5.25 15.75
+  key fade 0:1 .3:0:hold .4:1:hold 1:1
+  line 3.25 12.25 5.25 12.25
+  key fade 0:1 .2:0:hold .5:1:hold .75:0:hold .9:1:hold 1:1
+  line 8.4 19.25 10.4 19.25 repeat=2 step=0,-3.5
+  line 8.4 12.25 10.4 12.25
+  key fade 0:1 .24:0:hold .34:1:hold 1:1
+  line 8.4 8.75 10.4 8.75
+  key fade 0:1 .17:0:hold .4:1:hold .7:0:hold .76:1:hold 1:1
+  line 8.4 5.25 10.4 5.25
+  key fade 0:1 .1:0:hold .48:1:hold .62:0:hold .86:1:hold 1:1
+  line 13.6 19.25 15.6 19.25
+  line 13.6 15.75 15.6 15.75
+  key fade 0:1 .52:0:hold .58:1:hold 1:1
+  line 13.6 12.25 15.6 12.25
+  key fade 0:1 .46:0:hold .64:1:hold 1:1
+  line 13.6 8.75 15.6 8.75
+  key fade 0:1 .15:0:hold .28:1:hold .4:0:hold .72:1:hold 1:1
+  line 18.75 19.25 20.75 19.25
+  line 18.75 15.75 20.75 15.75
+  key fade 0:1 .1:0:hold .24:1:hold .55:0:hold .8:1:hold 1:1
 
 icon audio-mixer in=media tags=faders,console,audio
   rect 2.75 2.75 18.5 18.5 2.75
@@ -325,22 +371,22 @@ icon audio-mixer in=media tags=faders,console,audio
 icon waveform in=media tags=audio,voice,sound
   motion 1200
   line 3 10.5 3 13.5
-  key scale 0:1 .02:1 .14:.5 .3:1 1:1
+  key tall 0:1 .22:.4:sine .46:1:sine .66:.65:sine .9:1:sine 1:1 about=3,12
   line 6 7.5 6 16.5
-  key scale 0:1 .13:1 .25:.5 .41:1 1:1
+  key tall 0:1 .22:.4:sine .46:1:sine .66:.65:sine .9:1:sine 1:1 about=6,12 delay=.09
   line 9 3.5 9 20.5
-  key scale 0:1 .24:1 .36:.5 .52:1 1:1
+  key tall 0:1 .22:.4:sine .46:1:sine .66:.65:sine .9:1:sine 1:1 about=9,12 delay=.18
   line 12 8.5 12 15.5
-  key scale 0:1 .35:1 .47:.5 .63:1 1:1
+  key tall 0:1 .22:.4:sine .46:1:sine .66:.65:sine .9:1:sine 1:1 about=12,12 delay=.27
   line 15 5.5 15 18.5
-  key scale 0:1 .46:1 .58:.5 .74:1 1:1
+  key tall 0:1 .22:.4:sine .46:1:sine .66:.65:sine .9:1:sine 1:1 about=15,12 delay=.36
   line 18 9 18 15
-  key scale 0:1 .57:1 .69:.5 .85:1 1:1
+  key tall 0:1 .22:.4:sine .46:1:sine .66:.65:sine .9:1:sine 1:1 about=18,12 delay=.45
   line 21 11 21 13
-  key scale 0:1 .68:1 .8:.5 .96:1 1:1
+  key tall 0:1 .22:.4:sine .46:1:sine .66:.65:sine .9:1:sine 1:1 about=21,12 delay=.54
 
 icon vinyl in=media tags=record,lp,album
-  motion 2400
+  motion 1800
   circle 12 12 9.25
   circle 12 12 2.75
   arc 12 12 6 190 260
@@ -368,15 +414,21 @@ icon radio in=devices tags=fm,broadcast,tuner
   line 14.25 16 18 16
 
 icon boombox in=devices tags=stereo,retro,music
+  motion 800
   path M6.25 8.5V6a2 2 0 0 1 2-2h7.5a2 2 0 0 1 2 2v2.5 line
   rect 2.75 8.5 18.5 11.5 2.5
   circle 7.25 14.25 2.5
+  play beat by=.84
   circle 16.75 14.25 2.5
+  play beat by=.84
   line 12 12.25 12 16.25
 
 icon podcast in=media tags=show,broadcast,episode
+  motion 1700
   arc 12 11.5 8.75 128 412
+  play radiate about=12,11.5 delay=.14
   arc 12 11.5 5 140 400
+  play radiate about=12,11.5
   dot 12 11.25 2
   rect 10 15 4 6.5 2 full w=0
 
@@ -409,7 +461,7 @@ icon film-strip in=media tags=movie,frames,cinema
   dot 18.4 6.25 .8 repeat=4 step=0,3.85
 
 icon film-reel in=media tags=movie,cinema,spool
-  motion 3000
+  motion 2400
   circle 12 12 9.25
   dot 12 6.75 1.8 repeat=5
   play spin about=12,12
@@ -417,11 +469,14 @@ icon film-reel in=media tags=movie,cinema,spool
   line 12 21.25 21.25 21.25
 
 icon clapper in=media tags=film,scene,director fit=auto
-  motion 1400
+  motion 1500
   path M3 11h18v7a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18z
+  key y 0:0 .44:0 .5:.5:out .62:0:sine 1:0
   line 7.5 15.75 16.5 15.75
+  key y 0:0 .44:0 .5:.5:out .62:0:sine 1:0
   use media-clap turn=-12 about=3.5,11
-  key turn 0:0 .35:-8 .5:12 .65:0 1:0 about=3.5,11
+  key turn 0:0 .32:-10 .44:12:fall .52:7:throw .6:12:fall .72:12 .92:0 1:0 about=3.5,11
+  key y 0:0 .44:0 .5:.5:out .62:0:sine 1:0
 
 icon camera in=media tags=photo,picture,shoot
   path M2.75 9.25a2.5 2.5 0 0 1 2.5-2.5h1.4a1.5 1.5 0 0 0 1.25-.65l.95-1.45A1.5 1.5 0 0 1 10.1 4h3.8a1.5 1.5 0 0 1 1.25.65l.95 1.45a1.5 1.5 0 0 0 1.25.65h1.4a2.5 2.5 0 0 1 2.5 2.5V17.5a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5z
@@ -448,10 +503,20 @@ icon camera-lens in=media tags=zoom,optics,photo
   line 11.5 9 11.5 15
 
 icon aperture in=media tags=iris,shutter,exposure
-  motion 5000
+  motion 2000
   circle 12 12 9.25
-  line 16.17 12.13 10.94 21.19 about=12,12 repeat=6
-  play spin about=12,12
+  line 16.17 12.13 10.94 21.19
+  key turn 0:0 .12:0 .34:-14:in .46:-14 .76:0:out 1:0 about=10.94,21.19
+  line 16.17 12.13 10.94 21.19 turn=60 about=12,12
+  key turn 0:0 .12:0 .34:-14:in .46:-14 .76:0:out 1:0 about=3.51,15.68
+  line 16.17 12.13 10.94 21.19 turn=120 about=12,12
+  key turn 0:0 .12:0 .34:-14:in .46:-14 .76:0:out 1:0 about=4.57,6.49
+  line 16.17 12.13 10.94 21.19 turn=180 about=12,12
+  key turn 0:0 .12:0 .34:-14:in .46:-14 .76:0:out 1:0 about=13.06,2.81
+  line 16.17 12.13 10.94 21.19 turn=240 about=12,12
+  key turn 0:0 .12:0 .34:-14:in .46:-14 .76:0:out 1:0 about=20.49,8.32
+  line 16.17 12.13 10.94 21.19 turn=300 about=12,12
+  key turn 0:0 .12:0 .34:-14:in .46:-14 .76:0:out 1:0 about=19.43,17.51
 
 icon tripod in=media tags=camera,stand,stabilize
   path M7.5 4.5h1.4l.8-1.25a1.1 1.1 0 0 1 .95-.5h2.7a1.1 1.1 0 0 1 .95.5l.8 1.25h1.4a1.75 1.75 0 0 1 1.75 1.75v3a1.75 1.75 0 0 1-1.75 1.75h-9a1.75 1.75 0 0 1-1.75-1.75v-3A1.75 1.75 0 0 1 7.5 4.5z
@@ -461,10 +526,10 @@ icon tripod in=media tags=camera,stand,stabilize
   line 12.25 11 18 21.25 line
 
 icon camera-flash in=media tags=strobe,photo,light,bolt
-  motion 1400
+  motion 1600
   path M2.75 9.25a2.5 2.5 0 0 1 2.5-2.5h1.4a1.5 1.5 0 0 0 1.25-.65l.95-1.45A1.5 1.5 0 0 1 10.1 4h3.8a1.5 1.5 0 0 1 1.25.65l.95 1.45a1.5 1.5 0 0 0 1.25.65h1.4a2.5 2.5 0 0 1 2.5 2.5V17.5a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5z
   poly 13 8 8.75 13.75 11.5 13.75 11 17.25 15.25 11.5 12.5 11.5 full r=.25 w=.5
-  play blink
+  play flash
 
 icon image in=media tags=picture,photo,landscape
   rect 2.75 4 18.5 16 2.5
@@ -495,19 +560,20 @@ icon subtitles in=media tags=captions,cc,text
   line 15.5 15.5 17.5 15.5
 
 icon screen-share in=media tags=present,display,mirror
-  motion 1400
+  motion 1500
   rect 2.75 3.5 18.5 13.5 2.5
   line 8.5 20.5 15.5 20.5
-  path M12 13.5V7M9.25 9.5L12 6.75L14.75 9.5
-  play nudge-up
+  path M12 13.5V7M9.25 9.5L12 6.75L14.75 9.5 inside=3.5,4.25,20.5,16.25
+  key y 0:0 .12:1 .42:-11:in .45:11:hold .82:0:out 1:0
 
 icon cast in=media tags=stream,tv,wireless
-  motion 1500
+  motion 1600
   path M2.75 8V7a2.5 2.5 0 0 1 2.5-2.5h13.5a2.5 2.5 0 0 1 2.5 2.5v10a2.5 2.5 0 0 1-2.5 2.5H14.5
   dot 3.6 18.65 1.6
   arc 2.75 19.5 4.75 270 360
-  play blink
+  play radiate about=2.75,19.5
   arc 2.75 19.5 8.25 270 360
+  play radiate about=2.75,19.5 delay=.14
 
 icon picture-in-picture in=media tags=pip,floating,video
   rect 2.75 4.5 18.5 15 2.5
@@ -573,11 +639,14 @@ icon smartphone in=devices tags=mobile,phone,cell
   line 10.5 18 13.5 18
 
 icon phone-vibrate in=devices tags=silent,buzz,ringing
-  motion 700
   rect 7.75 3.5 8.5 17 2.25
+  play vibrate by=.9
   line 11.25 17.25 12.75 17.25
-  line 4.75 7.75 3.25 10.25 4.75 12.75 3.25 15.25 mirror=12
-  play shake
+  play vibrate by=.9
+  line 4.75 7.75 3.25 10.25 4.75 12.75 3.25 15.25
+  play stream by=-1.5,0
+  line 19.25 7.75 20.75 10.25 19.25 12.75 20.75 15.25
+  play stream by=1.5,0
 
 icon flip-phone in=devices tags=clamshell,retro,mobile
   path M8.25 2.75h7.5a2 2 0 0 1 2 2l-.5 5.75h-10.5l-.5-5.75a2 2 0 0 1 2-2z
@@ -685,7 +754,7 @@ icon battery-empty in=devices tags=power,dead,charge
   use media-battery
 
 icon battery-low in=devices tags=power,charge,warning
-  motion 1200
+  motion 1300
   use media-battery
   rect 5.9 9.9 1.2 4.2 .5 full
   play blink
@@ -699,11 +768,11 @@ icon battery-full in=devices tags=power,charged,level
   rect 5.9 9.9 9.2 4.2 .5 full
 
 icon battery-charging in=devices tags=power,charger,energy
-  motion 1300
+  motion 1500
   rect 2.75 6.75 15.5 10.5 2.5
   line 21.25 10.5 21.25 13.5
   poly 12.25 3.5 6.25 13 10.25 13 8.75 20.5 14.75 11 10.75 11 over r=.75
-  play pulse
+  play pulse by=.84
 
 icon battery-cell in=devices tags=aa,alkaline,power
   rect 9.5 2.75 5 3 .75
@@ -720,8 +789,9 @@ icon power-bank in=devices tags=portable,charger,backup
 icon wireless-charging in=devices tags=qi,power,inductive
   motion 1500
   poly 13.5 4.5 7.75 13 11.25 13 10.5 19.5 16.25 11 12.75 11 r=.75
+  play pulse by=.9
   path M5 6.5a8.5 8.5 0 0 0 0 11 mirror=12
-  play blink
+  play radiate about=12,12
 
 icon chip in=devices tags=cpu,processor,hardware
   line 9 2.75 9 5.75 about=12,12 repeat=4
@@ -744,7 +814,7 @@ icon graphics-card in=devices tags=gpu,video,hardware
   line 8.5 19.25 15.5 19.25
 
 icon cooling-fan in=devices tags=pc,airflow,heatsink
-  motion 1200
+  motion 900
   rect 2.75 2.75 18.5 18.5 3
   path M12 12C9.75 10 9.5 6 12.5 5.5C15.25 5.05 16 7.75 14.25 9.25C13.25 10.1 12.5 10.75 12 12z full w=0 about=12,12 repeat=3
   play spin about=12,12
@@ -760,33 +830,38 @@ icon motherboard in=devices tags=mainboard,circuit,hardware
   dot 17.25 16.75 1.1
 
 icon router in=devices tags=modem,internet,network
-  motion 1500
+  motion 1600
   line 5.5 13.5 5.5 5
   line 18.5 13.5 18.5 5
   rect 2.75 13.5 18.5 6.5 2
   dot 6.75 16.75 .9
+  play blink
   line 11 16.75 17 16.75
   arc 12 11 2.25 215 325
+  play radiate about=12,11
   arc 12 11 5.25 225 315
-  play blink
+  play radiate about=12,11 delay=.14
 
 icon antenna in=devices tags=tower,broadcast,signal,transmitter,mast,radio
-  motion 1600
+  motion 1700
   line 12 7.5 6.75 21.25 mirror=12
   line 9.8 13.25 14.2 13.25
   line 8.28 17.25 15.72 17.25
   dot 12 7.5 1.75
   arc 12 7.5 5 -40 40 mirror=12
+  play radiate about=12,7.5
   arc 12 7.5 8.75 -33 33 mirror=12
-  play blink
+  play radiate about=12,7.5 delay=.14
 
 icon wifi in=devices tags=wireless,internet,signal
-  motion 1500
+  motion 1700
   dot 12 18.25 1.5
   arc 12 18.25 5 225 315
-  play blink
+  play radiate about=12,18.25
   arc 12 18.25 9 225 315
+  play radiate about=12,18.25 delay=.12
   arc 12 18.25 13 225 315
+  play radiate about=12,18.25 delay=.24
 
 icon wifi-off in=devices tags=offline,disconnected,internet
   dot 12 18.25 1.5
@@ -825,9 +900,9 @@ icon retro-handheld in=devices tags=gaming,8bit,portable
   dot 16.1 15 1
 
 icon joystick in=devices tags=arcade,gaming,lever
-  motion 1600
+  motion 2000
   use media-stick
-  key turn 0:0 .25:-14 .75:14 1:0 about=12,15
+  key turn 0:0 .14:-18 .3:-18 .42:18 .62:18 .7:-6 .78:4:sine .86:-2:sine .94:0:sine 1:0 about=12,15
   path M7 15h10a2 2 0 0 1 1.85 1.25l1.6 4.1a1 1 0 0 1-.9 1.4H4.45a1 1 0 0 1-.9-1.4l1.6-4.1A2 2 0 0 1 7 15z
   line 14.5 18.4 16 18.4
 
@@ -845,8 +920,9 @@ icon game-cartridge in=devices tags=retro,rom,gaming
   line 14.5 17.25 14.5 18.25
 
 icon dice in=devices tags=game,random,chance
-  motion 1400
-  play shake
+  motion 1500
+  key turn 0:0 .5:360 1:360 about=12,12
+  key scale 0:1 .25:.7 .4:.7 .54:1:in 1:1 about=12,12
   rect 3.25 3.25 17.5 17.5 3.5
   dot 7.75 7.75 1.35 about=12,12 repeat=4
   dot 12 12 1.35
@@ -864,9 +940,12 @@ icon smart-glasses in=devices tags=ar,wearable,eyewear
   line 16.5 14.5 18.5 14.5
 
 icon drone in=devices tags=quadcopter,aerial,flying
-  motion 2000
+  motion 2200
   play float
-  line 2.75 6 8.25 6 line mirror=12
+  line 2.75 6 8.25 6 line
+  play flap by=.2 times=10 about=5.5,6
+  line 21.25 6 15.75 6 line
+  play flap by=.2 times=10 about=18.5,6 delay=.05
   path M5.5 6V7.75a3 3 0 0 0 3 3 line mirror=12
   rect 8.5 8.25 7 6.5 2.5
   path M9.5 14.65l-2.25 4.1 line mirror=12
@@ -944,12 +1023,13 @@ icon external-drive in=devices tags=portable,usb,storage,backup fit=auto
   rect 16.9 17 3.2 4 .5 full w=0
 
 icon optical-disc in=devices tags=cd,dvd,blu-ray,media
-  motion 3000
-  play spin about=12,12
+  motion 1600
   circle 12 12 9.25
   circle 12 12 1.75
   path M12.74 7.81L13.22 5.11A7 7 0 0 1 17.73 7.98L15.48 9.56A4.25 4.25 0 0 0 12.74 7.81z full w=.4
+  play spin about=12,12
   path M11.26 16.19L10.78 18.89A7 7 0 0 1 6.27 16.02L8.52 14.44A4.25 4.25 0 0 0 11.26 16.19z full w=.4
+  play spin about=12,12
 
 icon cable-connector in=devices tags=plug,socket,disconnect,adapter,join
   path M9.5 7.75v8.5H7.75a4.25 4.25 0 0 1 0-8.5z r=.5 turn=-45

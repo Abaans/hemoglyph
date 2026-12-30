@@ -19,7 +19,8 @@ glyphemia build icons.gly -o dist --weights all
 1. `apply` adds or replaces icons by name. Run `list icons.gly bell` first to see whether the name, or the thing under another name, is already there. It checks what you sent, and saves only when it finds no errors. With `--strict` it saves only when there are no warnings either, so nothing that breaks a family rule gets in. Use it for every icon that is meant to last.
 2. `check` measures the whole library and compares every icon with every other. Each finding has a `code`, a `file` and `line`, a `message` and a `fix`. A place in a message is in recipe units, after `at=`, `turn=` and `scale=` have moved the shape. For icons just sent to `apply`, `file` is `stdin` and lines count from the top of what you sent.
 3. `sheet` draws icons with labels on one PNG. Look at both looks: `--looks outline,filled`. Checks measure. They do not see whether a drawing reads as a bell.
-4. Repeat until the sheet is right, then `build`.
+4. When it moves, look at the motion too: `sheet --moments 12` draws each moving icon at twelve moments. See [Moving well](#moving-well).
+5. Repeat until the sheet is right, then `build`.
 
 `--only` takes words that every icon must match, or a list of names with commas: `--only bell,lock,`. `sheet`, `check` and `build` all take it.
 
@@ -178,6 +179,9 @@ icon drawer in=objects tags=storage,cabinet
 | `about=12,12` | The pivot. The middle of the canvas by default. |
 | `repeat=8` | Copies spread evenly around the pivot. |
 | `repeat=3 step=4,0` | Copies in a row. |
+| `repeat=3 step=4,0 stagger=.3` | Each copy moves this much later in the loop than the one before. |
+| `inside=0,0,24,12` | While it moves, the layer shows only inside this box, given as left, top, right, bottom. |
+| `held` | Stands still on purpose while the rest moves. It turns off `motion.left` for this layer. |
 | `mirror=12` | Adds a reflection across the vertical line at x. |
 
 Placement runs in one fixed order, however you write it: `scale`, `turn`, `at`, `repeat`, then `mirror`. So `mirror` reflects the shape after it was turned:
@@ -219,16 +223,51 @@ Motion lines under the `icon` line move the whole icon. Under a shape, they move
 
 ```gly
 icon alarm in=communication tags=notification
-  motion 1200
-  play ring about=12,3
+  motion 1600
   path M6.25 9a5.75 5.75 0 0 1 11.5 0c0 5 2 6 2 7.25H4.25c0-1.25 2-2.25 2-7.25z
+  play ring by=11 about=12,3
   path M10 19.25a2.2 2.2 0 0 0 4 0
-  key x 0:0 0.5:1 1:0
+  play ring by=20 about=12,3 delay=.05
 ```
 
-`motion 1200` loops every 1200 ms. `motion 600 once` plays once. Without a `motion` line it loops every 1000 ms. Presets for `play`: `draw spin ring pulse beat bounce shake float blink pop nudge-up nudge-down nudge-left nudge-right`.
+`motion 1200` loops every 1200 ms. `motion 600 once` plays once. Without a `motion` line it loops every 1000 ms.
 
-Or set keys yourself: `key turn 0:0 0.5:20 1:0 ease=inout about=12,3`. Properties: `turn` in degrees, `x` and `y` in units, `scale` and `fade` as multiples, `draw` from 0 to 1. Times run from 0 to 1. Eases: `linear in out inout back`. A shape turns and scales about its own middle unless `about` says otherwise.
+`play` names a move. Each one already has the timing of the real thing, so pick it by what happens, and not by how it looks:
+
+| What happens | Moves |
+| --- | --- |
+| It hangs or stands on a pivot | `swing` goes back and forth for ever. `ring` is struck and dies out. `sway` bends in the wind from its foot. |
+| It turns on an axle | `spin` runs. `tick` goes in steps, as a clock hand does: `times=12`. |
+| It is hit, dropped or pushed | `strike` lifts slowly, falls fast and recoils. `bounce` keeps half its speed each time. `press` goes down and comes back. `shake` rattles and settles. `vibrate` buzzes and rests. `wobble` is soft and jiggles. |
+| It gives something off | `stream` runs past at one speed: rain, sand, speed lines. `drip` grows, lets go and falls faster and faster. `drift` floats down: snow, leaves. `rise` goes up and thins out: steam, smoke, bubbles. `radiate` spreads from its source: sound, signal, heat. `burst` flies out and drops: confetti, sparks. |
+| It lives or burns | `beat` for a heart. `breathe` for lungs. `flap` for wings, folded about the body. `wink` for eyelids. `flicker` for a flame, from its foot. |
+| It shines | `blink` for a lamp. `flash` for lightning. `twinkle` for a star. |
+| A line is drawn | `draw` writes it. `flow` runs along it and leaves again: wind, water, current, a route. |
+| It only points | `nudge-up` `nudge-down` `nudge-left` `nudge-right` `float` `pulse` `pop`. |
+
+A move takes these, in any order:
+
+| Word | Meaning |
+| --- | --- |
+| `by=` | How far. Degrees for a turn, units for a distance, and a direction as `by=-1.5,3.5`. For `pulse` `beat` `breathe` `flap` `twinkle` `radiate` it is the smallest size, as in `by=.9`. For `flicker` and `wobble` it is the share it stretches, as in `by=.15`. A minus sign turns the other way: `spin by=-360`. |
+| `about=` | The pivot or the source, as `about=12,3`, or a side of the shape: `about=top`, `bottom`, `left`, `right`. |
+| `delay=` | How much later in the loop it runs, from 0 to 1. The loop stays whole. |
+| `during=` | The share of the loop it takes, as `during=.4,.9`. It holds still before and after. This is how one thing causes the next: the drop lands at .4, the ring spreads from .4 on. |
+| `times=` | How often in one loop. A quick flame can so burn on a slow balloon. |
+
+How far they go by themselves: `ring` 16 degrees, `swing` 12, `sway` 5, `strike` -20, `spin` and `tick` 360. `float` 1.25 units up, `press` 1 down, `shake` 1.5, `vibrate` .6, `bounce` 3.5 up, `stream` and `drift` 4 down, `drip` 5 down, `rise` 3.5 up, `burst` 1.5 of fall, every `nudge` 2. A turn above zero is clockwise, so the head of a hammer that points left goes up with a plus and one that points right with a minus.
+
+Several `play` lines under one shape add up. The first is the outermost. Things that move together are easiest as one `part`, placed with `use` and moved once.
+
+What comes out of something, or goes into it, needs an edge to pass. `inside=` is that edge: toast in a slot, paper in a printer, the sun behind the horizon. The box is in the numbers of the drawing and does not move with the layer. Put its side on the centerline of the line the thing disappears behind, and let it hold the whole shape at rest:
+
+```text
+line 2.75 16.5 21.25 16.5
+path M7 16.5a5 5 0 0 1 10 0 body inside=0,0,24,16.5
+key y 0:5.75 .45:0:out 1:0
+```
+
+Or set keys yourself: `key turn 0:0 0.5:20 1:0 ease=sine about=12,12`. Properties: `turn` in degrees, `x` and `y` in units, `scale`, `wide`, `tall` and `fade` as multiples, `draw` from 0 to 1, and on to 2 as the line leaves again. Times run from 0 to 1. `about=` and `delay=` work as above. Eases: `linear in out inout back sine fall throw hold`. A key can have its own, which leads up to it: `key y 0:0 .4:-3:throw .8:0:fall 1:0`. `throw` and `fall` are what gravity does on the way up and on the way down, `sine` is a spring or a pendulum, and `hold` jumps at the end. Jump only while nothing shows, faded out or outside `inside=`: `key y 0:0 .4:-12:in .45:12:hold .8:0:out 1:0`. A line under `draw` shows nothing before about .17.
 
 The formats `motion`, `apng` and `lottie` need an icon that moves. `render` refuses a still icon, and `build` skips it for those formats.
 
@@ -283,6 +322,46 @@ icon walking in=people tags=person,pedestrian fit=auto
 
 Draw your own. Do not copy another set's path data, and leave out logos.
 
+## Moving well
+
+People know how things move before they know what they are looking at. A drawing that slides or fades where the real thing would swing or fall looks broken, however smooth it is. So work it out from the thing, and never start with a list of moves.
+
+**Say what happens, in one sentence, with its cause.** "Someone struck the bell, so it swings on its hook, the clapper follows late, and the sound spreads." "Drops fall out of the cloud." If you cannot name the cause, ask what the thing is for, and show that. An icon that has no motion of its own is better still.
+
+**Go through every shape and give it a part:**
+
+1. *Held.* What is bolted down, stands on the ground or carries the rest does not move: the cloud, the lamp base, the axle, the dial.
+2. *Driven.* What the cause moves. Put its pivot where the real hinge, hook, axle or foot is. Everything rigidly joined to it gets the same line, so it does not come apart.
+3. *Following.* What hangs loose, such as a clapper, a tail, a tassel or liquid. It does what the driven part does, a little later and a little farther: the same move with a larger `by=` and `delay=.05`.
+4. *Given off.* Rain, sound, steam, sparks, light, speed lines. It leaves its source, goes away from it and is gone. It never stands still beside a thing that moves, and never slides back.
+
+**Get the forces right.**
+
+- Falling speeds up and rising slows down. Use `drip`, `bounce`, or the eases `fall` and `throw`. Rain and snow fall at one speed.
+- A swing passes the middle fast and stops at the ends. As it dies down the angle shrinks, and the time does not.
+- Small and light is quick, large and heavy is slow. A wing 300 ms, a bell 450, a hanging lamp 1400, a ship 3000 for once back and forth. `motion` is the whole loop, so a `ring` with three swings and a rest is about 1600.
+- Slow before fast: a hammer is lifted for longer than it falls. After a hit there is a small recoil.
+- Things that touch stay in touch: a wheel turns as far as it rolls, meshed gears turn against each other, a lid stays on its hinge.
+- Only soft things squash.
+
+**Do not move as one.** Several drops, sparks or bubbles have different delays, uneven ones: `0`, `.4`, `.7`. Waves from one source start one after the other from the inside out: `0`, `.12`, `.24`. Copies in a row can do it with `stagger=`.
+
+**Keep it clear at a glance.** One cause at a time. A quiet moment before it repeats, except for what never stops. At rest, and to people who asked for less motion, the plain drawing is shown, so draw that first.
+
+```gly
+icon rain in=weather tags=cloud,shower
+  motion 900
+  path M7.5 15a4 4 0 0 1-.4-8 5.5 5.5 0 0 1 10.6 1.2A3.4 3.4 0 0 1 17.25 15z
+  line 8.5 17.5 7.25 20.5
+  play stream by=-1.5,3.5
+  line 12.75 17.5 11.5 20.5
+  play stream by=-1.5,3.5 delay=.4
+  line 17 17.5 15.75 20.5
+  play stream by=-1.5,3.5 delay=.7
+```
+
+**Then watch it.** `glyphemia sheet icons.gly --only rain, --moments 12 --looks outline -o strip.png` draws the icon at rest and then twelve moments of its motion. Follow each part from left to right. Does it come from somewhere and go somewhere? Does the pivot stay put? Do joined parts stay joined, and do parts stay clear of each other? Would a stranger say what is happening?
+
 ## Findings
 
 | Code | Means |
@@ -305,6 +384,10 @@ Draw your own. Do not copy another set's path data, and leave out logos.
 | `joint.loose` | A line stops just beside the line it should meet. |
 | `badge.own` | A state is drawn in its own way and not with the shared sign. |
 | `size.drift` | `fit=drawn` leaves the icon much larger or smaller than the others. |
+| `motion.left` | Rain, sound, sparks or steam stands still while the rest moves. |
+| `motion.none` | A `motion` line, and nothing that moves. |
+| `motion.jump` | The loop does not end where it began. |
+| `motion.clip` | The motion leaves the canvas. |
 | `fold.mismatch` | The combined path does not match its layers. |
 | `filled.sliver` | A cut leaves a crumb, a thin bridge, a long needle or a hairline of ink in the filled look. |
 | `duo.lost` | The duo look leaves out lines that the outline draws. Copy the `only=outline` layer with `only=duo`. |
@@ -329,7 +412,7 @@ A file with lines that cannot be read is never rewritten, because saving would d
 | `rename LIB FROM TO` | Renames an icon or part, and updates every `use`. |
 | `render LIB ICON [-o FILE] [--format] [--look] [--weight] [--size] [--color] [--fps] [--expand]` | Writes one file, or text to stdout. |
 | `build LIB [-o DIR] [--formats] [--looks] [--weights] [--sizes] [--only] [--fps] [--expand]` | Writes everything, in parallel, with a manifest. |
-| `sheet LIB [-o FILE] [--only] [--looks] [--weight] [--size] [--columns] [--skip] [--limit] [--dark]` | Draws a labelled overview. |
+| `sheet LIB [-o FILE] [--only] [--looks] [--weight] [--size] [--columns] [--skip] [--limit] [--moments N] [--dark]` | Draws a labelled overview. `--moments` draws only icons that move, each at rest and at that many moments of its motion. |
 | `import LIB SVG... [--group WORD] [--into FILE]` | Turns SVG files into editable recipes. |
 | `fmt LIB [--check]` | Rewrites files in their canonical form. |
 | `bench LIB [--runs N] [--out DIR] [--markdown]` | Times each stage. |

@@ -21,28 +21,49 @@ part nature-laurel-leaf
 icon sun in=weather tags=day,sunny,light,clear
   motion 8000
   circle 12 12 4.5
-  line 12 2.75 12 4.75 repeat=8
+  line 12 2.75 12 4.75 repeat=4
   play spin about=12,12
+  key scale 0:1 .125:1.1 .25:1 .375:1.1 .5:1 .625:1.1 .75:1 .875:1.1 1:1 about=12,12
+  line 12 2.75 12 4.75 turn=45 repeat=4
+  play spin about=12,12
+  key scale 0:1.1 .125:1 .25:1.1 .375:1 .5:1.1 .625:1 .75:1.1 .875:1 1:1.1 about=12,12
 
 icon sunrise in=weather tags=dawn,morning,daybreak
-  motion 1600
-  path M7 16.5a5 5 0 0 1 10 0 body
+  motion 3200
+  path M7 16.5a5 5 0 0 1 10 0 body inside=0,0,24,16.5
+  key y 0:5.75 .45:0:out 1:0
+  key fade 0:1 .9:1 1:0
   line 2.75 16.5 21.25 16.5
   line 7 20 17 20
-  line 4.25 9.75 5.5 11
-  line 19.75 9.75 18.5 11
+  line 5.5 11 4.25 9.75
+  key draw 0:0 .45:0 .62:1 1:1
+  key fade 0:1 .9:1 1:0
+  line 18.5 11 19.75 9.75
+  key draw 0:0 .45:0 .62:1 1:1
+  key fade 0:1 .9:1 1:0
   line 12 3.75 12 8
-  play nudge-up
+  key y 0:3.5 .45:0:out 1:0
+  key fade 0:0 .12:1 .9:1 1:0
   line 9.5 5.75 12 3.25 14.5 5.75
-  play nudge-up
+  key y 0:3.5 .45:0:out 1:0
+  key fade 0:0 .12:1 .9:1 1:0
 
 icon sunset in=weather tags=dusk,evening,golden-hour
-  path M6 14a6 6 0 0 1 12 0z
+  motion 4800
+  path M6 14a6 6 0 0 1 12 0z inside=0,0,24,14
+  key y 0:0 .15:0 .7:7 .8:7 .81:0:hold 1:0
+  key fade 0:1 .78:1 .8:0 .82:0 1:1
+  line 6 14 18 14 line
   line 12 2.75 12 4.75
+  key fade 0:1 .1:1 .35:0 .82:0 1:1
   line 3.75 6.25 5.25 7.5
+  key fade 0:1 .15:1 .4:0 .82:0 1:1
   line 20.25 6.25 18.75 7.5
+  key fade 0:1 .15:1 .4:0 .82:0 1:1
   path M2.75 17.5c1.5-1 3-1 4.6 0s3.1 1 4.65 0 3.1-1 4.65 0 3.1 1 4.6 0
+  play float by=.6,0 times=2
   path M7.4 20.75c1.5-1 3-1 4.6 0s3.1 1 4.6 0
+  play float by=-.6,0 times=2
 
 icon moon in=weather tags=night,crescent,dark,lunar
   path M20.25 14.75A8.75 8.75 0 1 1 9.25 3.75a7 7 0 0 0 11 11z
@@ -51,7 +72,7 @@ icon moon-stars in=weather tags=night,sleep,clear-night
   motion 2400
   path M18.5 15.5A7.75 7.75 0 1 1 8.5 5.5a6.25 6.25 0 0 0 10 10z
   star 17 6.5 3.5 1.25 4 full r=.5 w=.5
-  play blink
+  play twinkle
 
 icon full-moon in=weather tags=moon,phase,lunar,craters
   circle 12 12 9.25
@@ -81,99 +102,132 @@ icon cloud in=weather tags=overcast,sky,weather
   use nature-cloud
 
 icon cloudy in=weather tags=clouds,overcast,grey
+  motion 5000
   path M9.25 7.25a4.7 4.7 0 0 1 8.7-1.3 3.9 3.9 0 0 1 1.55 7.3 line
+  play float by=1,0
   use nature-cloud-low over
+  play float by=-.75,0
 
 icon cloud-sun in=weather tags=partly-cloudy,sunny-spells,fair
+  motion 3200
   circle 14.5 10 3.75
   line 14.5 2.75 14.5 3.75
+  key scale 0:1 .5:1.12 1:1 about=14.5,10
   line 19.6 4.9 19 5.5
+  key scale 0:1 .5:1.12 1:1 about=14.5,10 delay=.5
   line 21.25 10 20.75 10
+  key scale 0:1 .5:1.12 1:1 about=14.5,10
   line 9.4 4.9 10 5.5
+  key scale 0:1 .5:1.12 1:1 about=14.5,10 delay=.5
   use nature-cloud-low over
+  key x 0:0 .25:-.7 .75:.7 1:0
 
 icon cloud-moon in=weather tags=partly-cloudy,night,evening
   path M15.5 3a5 5 0 0 0 5.75 7A6 6 0 1 1 15.5 3z
   use nature-cloud-low over
 
 icon rain in=weather tags=cloud,shower,wet,forecast
-  motion 1200
+  motion 900
   use nature-cloud-high
   line 8.5 17.25 7 20.75
-  play nudge-down
+  play stream by=-1.5,3.5
   line 12.75 17.25 11.25 20.75
-  play nudge-down
+  play stream by=-1.5,3.5 delay=.4
   line 17 17.25 15.5 20.75
-  play nudge-down
+  play stream by=-1.5,3.5 delay=.7
 
 icon drizzle in=weather tags=light-rain,cloud,mist
+  motion 1100
   use nature-cloud-high
   line 8 17.25 8 17.75
+  play stream by=0,2.25
   line 12 17.25 12 17.75
+  play stream by=0,2.25 delay=.45
   line 16 17.25 16 17.75
+  play stream by=0,2.25 delay=.75
   line 10 20.5 10 21
+  play stream by=0,2.25 delay=.25
   line 14 20.5 14 21
+  play stream by=0,2.25 delay=.6
 
 icon thunderstorm in=weather tags=storm,lightning,cloud,thunder
   motion 1800
   use nature-cloud-high at=0,.25
   poly 13.5 10.75 9 16.75 12 16.75 11 21.75 15.25 15.25 12.25 15.25 full over r=.5 w=.5
-  play blink
+  play flash
 
 icon snow in=weather tags=cloud,snowfall,winter,flurry
+  motion 3000
   use nature-cloud-high at=0,-.5
   line 7.75 16.5 7.75 21.5 w=.8 about=7.75,19 repeat=3
+  play drift by=2.5
   line 16.25 16.5 16.25 21.5 w=.8 about=16.25,19 repeat=3
+  play drift by=2.5 delay=.4
 
 icon hail in=weather tags=cloud,ice,storm
+  motion 700
   use nature-cloud-high
   dot 7 18.5 1.25
+  play stream by=3
   dot 17 18.5 1.25
+  play stream by=3 delay=.4
   dot 12 20.25 1.25
+  play stream by=3 delay=.7
 
 icon sleet in=weather tags=cloud,ice,rain,freezing
+  motion 1200
   use nature-cloud-high at=0,-.5
   line 6.75 17.25 5.25 20.75
+  play stream by=-1.25,3
   line 18.75 17.25 17.25 20.75
+  play stream by=-1.25,3 delay=.4
   line 12 16.5 12 21.5 w=.8 about=12,19 repeat=3
+  play drift by=2.5 delay=.7
 
 icon fog in=weather tags=mist,haze,cloud,visibility
+  motion 5000
   use nature-cloud-high at=0,-.5
   line 2.75 17.25 13 17.25
+  key x 0:0 .25:-1 .75:1 1:0
   line 16.5 17.25 21.25 17.25
+  key x 0:0 .25:-1 .75:1 1:0
   line 5.5 20.5 8 20.5
+  key x 0:0 .25:1.25 .75:-1.25 1:0
   line 11.5 20.5 18.5 20.5
+  key x 0:0 .25:1.25 .75:-1.25 1:0
 
 icon wind in=weather tags=breeze,gust,air,blow
-  motion 1800
+  motion 2000
   path M2.75 8.5h8.5a2.5 2.5 0 1 0-2.4-3.2
-  play draw
-  key fade 0:1 .88:1 1:0
+  play flow
   path M2.75 12.25h15.5a3 3 0 1 0-2.9-3.75
-  play draw
-  key fade 0:1 .88:1 1:0
+  play flow delay=.12
   path M5.5 16h8.5a2.5 2.5 0 1 1-2.4 3.2
-  play draw
-  key fade 0:1 .88:1 1:0
+  play flow delay=.3
 
 icon tornado in=weather tags=twister,cyclone,storm,funnel
-  motion 1400
-  key x 0:0 .25:-.75 .75:.75 1:0
+  motion 1300
   ellipse 12 5.25 8.75 2.5
+  key x 0:0 .25:-.6 .75:.6 1:0
   path M5 10.25c3 1.6 10 1.6 13.25 0
+  key x 0:0 .25:-1 .75:1 1:0 delay=.08
   path M7.75 13.75c2.25 1.2 6.25 1.2 8.75 0
+  key x 0:0 .25:-1.4 .75:1.4 1:0 delay=.16
   path M10.25 17.1c1.25.7 3 .7 4.5 0
+  key x 0:0 .25:-1.8 .75:1.8 1:0 delay=.24
   line 12.75 20.5 13 20.5
+  key x 0:0 .25:-2.2 .75:2.2 1:0 delay=.32
 
 icon hurricane in=weather tags=cyclone,typhoon,storm,warning
   motion 3000
-  key turn 0:0 1:-360 ease=linear about=12,12
+  play spin by=-360
+  key scale 0:.92 1:.92
   path M18.5 3.25C10 3 5.75 7 5.75 12c0 3 2 5.6 4.9 6.2-1.15 1.3-3.15 2.3-5.15 2.55C14 21 18.25 17 18.25 12c0-3-2-5.6-4.9-6.2 1.15-1.3 3.15-2.3 5.15-2.55z
   circle 12 12 2.5
 
 icon lightning in=weather tags=bolt,thunder,strike,storm
-  motion 1500
-  play blink
+  motion 1800
+  play flash
   poly 14 2.75 4.25 13.75 11 13.75 10 21.25 19.75 10 13 10 r=.5
 
 icon rainbow in=weather tags=arc,color,cloud,after-rain
@@ -189,9 +243,11 @@ icon thermometer in=weather tags=temperature,degrees,heat
   line 16.5 12.5 19.5 12.5
 
 icon heat in=weather tags=hot,temperature,heatwave,summer fit=auto
+  motion 2400
   use nature-thermometer at=-5,0
   circle 16.75 8 2
   dot 16.75 3.5 .75 about=16.75,8 repeat=8
+  play spin by=45 about=16.75,8
 
 icon cold in=weather tags=freezing,temperature,frost,winter
   use nature-thermometer at=-5,0
@@ -209,12 +265,17 @@ icon humidity in=weather tags=moisture,percent,damp,drop
   circle 14.5 16.25 .75 full w=.75
 
 icon raindrops in=weather tags=water,rain,drops,precipitation
+  motion 1700
   path M9 3c2.9 3.3 5.25 6 5.25 8.75a5.25 5.25 0 0 1-10.5 0C3.75 9 6.1 6.3 9 3z
+  play drip by=4
   path M17.25 12.75c1.8 2 3 3.4 3 5.1a3 3 0 0 1-6 0c0-1.7 1.2-3.1 3-5.1z
+  play drip by=2 delay=.75
 
 icon snowflake in=weather tags=winter,cold,frozen,ice
-  motion 8000
-  play spin
+  motion 4000
+  key x 0:0 .25:-1 .75:1 1:0
+  key y 0:.5 .25:-.5 .5:.5 .75:-.5 1:.5
+  key turn 0:0 .25:-12 .75:12 1:0 about=12,12
   line 12 12 12 2.75 repeat=6
   line 9.5 4 12 6.5 14.5 4 repeat=6
 
@@ -226,8 +287,11 @@ icon windsock in=weather tags=wind-direction,airfield,breeze
   motion 1600
   line 4.5 3 4.5 21
   path M4.5 4.5l16 2.75v5L4.5 15z
+  play sway by=4 about=4.5,9.75
   line 9.75 5.5 9.75 14
+  play sway by=4 about=4.5,9.75
   line 15 6.4 15 13.1
+  play sway by=4 about=4.5,9.75
 
 icon snowman in=weather tags=winter,christmas,snow
   circle 12 15.75 5.5
@@ -273,20 +337,29 @@ icon solar-system in=nature tags=sun,planets,orbits,space
 
 icon galaxy in=nature tags=spiral,space,universe,milky-way
   motion 9000
-  play spin
+  play spin by=-360
+  key scale 0:.92 1:.92
   circle 12 12 1.75 full
   path M12 7.75A4.25 4.25 0 0 1 16.25 12c0 4.25-3.5 6.75-7.5 6.75-2.25 0-4.25-.5-6-1.75
   path M12 16.25A4.25 4.25 0 0 1 7.75 12c0-4.25 3.5-6.75 7.5-6.75 2.25 0 4.25.5 6 1.75
   dot 5.25 7 1
+  play twinkle
   dot 18.75 17 1
+  play twinkle delay=.4
 
 icon comet in=nature tags=space,tail,asteroid,sky
+  motion 1200
   circle 7.75 16.25 5
   line 9.5 7.75 14.5 2.75
+  play flow
   line 14 10 21.25 2.75
+  play flow delay=.35
   line 16.25 14.5 21.25 9.5
+  play flow delay=.65
 
 icon meteor in=nature tags=fireball,impact,space,burning fit=auto
+  motion 700
+  play vibrate by=.35,-.35 times=8
   path M4 11.5L10.5 4.25L11.25 7.75L20.75 3.25L16.25 12.75L19.75 13.5L12.5 20A6 6 0 0 1 4 11.5z
   circle 8.75 15.25 2.5
 
@@ -311,10 +384,16 @@ icon stars in=nature tags=night-sky,space,sparkle
   star 18.25 5.5 3.5 1.6 5 full r=.5 w=.5
 
 icon shooting-star in=nature tags=wish,falling-star,night,meteor
+  motion 900
   star 8.75 14.75 7 3.3 5 r=.75
+  key x 0:0 .5:-.4 1:0
+  key y 0:0 .5:.4 1:0
   line 11.5 5.75 14.5 2.75
+  play stream by=2.5,-2.5
   line 16 7.75 21 2.75
+  play stream by=2.5,-2.5 delay=.4
   line 18 12.5 21.25 9.25
+  play stream by=2.5,-2.5 delay=.7
 
 icon tree in=nature tags=oak,deciduous,park,plant
   path M8.25 16.5a5 5 0 0 1-2.6-8.9 6.5 6.5 0 0 1 12.7 0 5 5 0 0 1-2.6 8.9z
@@ -331,12 +410,19 @@ icon pine-tree in=nature tags=conifer,evergreen,christmas,fir
 icon palm-tree in=nature tags=tropical,beach,coconut,summer fit=auto
   motion 3000
   path M12.5 8.75C10 4 5.5 3.75 2.75 8.25 6 7.25 9 7.25 12.5 8.75z
-  play float
+  play sway by=2.5 about=10.75,21.25
+  play sway by=5 about=12.5,8.75 delay=.06
   path M12.5 8.75C15 4 19 4.25 21.25 9 18.25 7.75 15.75 7.5 12.5 8.75z
-  play float
+  play sway by=2.5 about=10.75,21.25
+  play sway by=5 about=12.5,8.75 delay=.06
   path M12.5 8.75C8.5 8.5 5.75 10.75 5.75 14.75
+  play sway by=2.5 about=10.75,21.25
+  play sway by=5 about=12.5,8.75 delay=.06
   path M12.5 8.75C16.25 9 18.5 11.25 18.25 15.25
+  play sway by=2.5 about=10.75,21.25
+  play sway by=5 about=12.5,8.75 delay=.06
   path M12.5 8.75C13.25 12.75 12.75 17 10.75 21.25
+  play sway by=2.5 about=10.75,21.25
   line 7 21.25 15.5 21.25
 
 icon forest in=nature tags=woods,trees,pine,park
@@ -374,12 +460,17 @@ icon flower in=nature tags=blossom,petals,bloom,garden
   circle 12 12 2.75
 
 icon daisy in=nature tags=flower,stem,spring,garden
-  motion 2400
+  motion 2600
   ellipse 12 5.25 1.9 2.75 about=12,9.75 repeat=6
-  play spin about=12,9.75
+  play sway by=5 about=12,21.25
+  play sway by=5 about=12,17 delay=.06
   circle 12 9.75 1.5 full over
+  play sway by=5 about=12,21.25
+  play sway by=5 about=12,17 delay=.06
   line 12 17 12 21.25
+  play sway by=5 about=12,21.25
   path M12 21.25c0-3 1.75-4.75 5.75-4.75 0 3-2 4.75-5.75 4.75z
+  play sway by=7 about=12,21.25 delay=.06
 
 icon tulip in=nature tags=flower,spring,garden,bulb
   path M7 3.5l2.75 2.25L12 2.75l2.25 3L17 3.5v5a5 5 0 0 1-10 0z
@@ -410,21 +501,63 @@ icon cherry-blossom in=nature tags=sakura,flower,spring,japan
   line 12 12.5 12 9.5 about=12,12.5 repeat=5
 
 icon dandelion in=nature tags=seeds,wish,blow,fluff
-  motion 2600
+  motion 3200
   dot 12 9.5 1.4
+  play sway by=4 about=11.25,21.25
   line 12 6.25 12 4.5
-  line 12 6.25 12 4.5 turn=45 about=12,9.5 mirror=12
-  line 12 6.25 12 4.5 turn=90 about=12,9.5 mirror=12
-  line 12 6.25 12 4.5 turn=135 about=12,9.5 mirror=12
+  play sway by=4 about=11.25,21.25
+  key x 0:0 .42:0 .9:4:sine 1:4
+  key y 0:0 .42:0 .9:-.5:sine 1:-.5
+  key fade 0:0 .1:1 .76:1 .9:0 1:0
   dot 12 3.25 1.1
-  play pulse about=12,9.5
-  dot 12 3.25 1.1 turn=45 about=12,9.5 mirror=12
-  play pulse about=12,9.5
-  dot 12 3.25 1.1 turn=90 about=12,9.5 mirror=12
-  play pulse about=12,9.5
-  dot 12 3.25 1.1 turn=135 about=12,9.5 mirror=12
-  play pulse about=12,9.5
+  play sway by=4 about=11.25,21.25
+  key x 0:0 .42:0 .9:4:sine 1:4
+  key y 0:0 .42:0 .9:-.5:sine 1:-.5
+  key fade 0:0 .1:1 .76:1 .9:0 1:0
+  line 12 6.25 12 4.5 turn=45 about=12,9.5
+  play sway by=4 about=11.25,21.25
+  key x 0:0 .34:0 .8:3.5:sine 1:3.5
+  key y 0:0 .34:0 .8:-1.75:sine 1:-1.75
+  key fade 0:0 .1:1 .66:1 .8:0 1:0
+  dot 12 3.25 1.1 turn=45 about=12,9.5
+  play sway by=4 about=11.25,21.25
+  key x 0:0 .34:0 .8:3.5:sine 1:3.5
+  key y 0:0 .34:0 .8:-1.75:sine 1:-1.75
+  key fade 0:0 .1:1 .66:1 .8:0 1:0
+  line 12 6.25 12 4.5 turn=-45 about=12,9.5
+  play sway by=4 about=11.25,21.25
+  dot 12 3.25 1.1 turn=-45 about=12,9.5
+  play sway by=4 about=11.25,21.25
+  line 12 6.25 12 4.5 turn=90 about=12,9.5
+  play sway by=4 about=11.25,21.25
+  key x 0:0 .3:0 .75:3:sine 1:3
+  key y 0:0 .3:0 .75:-2:sine 1:-2
+  key fade 0:0 .1:1 .61:1 .75:0 1:0
+  dot 12 3.25 1.1 turn=90 about=12,9.5
+  play sway by=4 about=11.25,21.25
+  key x 0:0 .3:0 .75:3:sine 1:3
+  key y 0:0 .3:0 .75:-2:sine 1:-2
+  key fade 0:0 .1:1 .61:1 .75:0 1:0
+  line 12 6.25 12 4.5 turn=-90 about=12,9.5
+  play sway by=4 about=11.25,21.25
+  dot 12 3.25 1.1 turn=-90 about=12,9.5
+  play sway by=4 about=11.25,21.25
+  line 12 6.25 12 4.5 turn=135 about=12,9.5
+  play sway by=4 about=11.25,21.25
+  key x 0:0 .38:0 .85:4:sine 1:4
+  key y 0:0 .38:0 .85:-2:sine 1:-2
+  key fade 0:0 .1:1 .71:1 .85:0 1:0
+  dot 12 3.25 1.1 turn=135 about=12,9.5
+  play sway by=4 about=11.25,21.25
+  key x 0:0 .38:0 .85:4:sine 1:4
+  key y 0:0 .38:0 .85:-2:sine 1:-2
+  key fade 0:0 .1:1 .71:1 .85:0 1:0
+  line 12 6.25 12 4.5 turn=-135 about=12,9.5
+  play sway by=4 about=11.25,21.25
+  dot 12 3.25 1.1 turn=-135 about=12,9.5
+  play sway by=4 about=11.25,21.25
   path M12 9.5c.35 4.5.25 8.25-.75 11.75 line
+  play sway by=4 about=11.25,21.25
 
 icon cactus in=nature tags=desert,succulent,saguaro,plant
   path M9 20.75V16.5H7.25a4 4 0 0 1-4-4V10.25a1.75 1.75 0 0 1 3.5 0v2a.75.75 0 0 0 .75.75H9V5.75a3 3 0 0 1 6 0v4.75h1.5a.75.75 0 0 0 .75-.75v-2a1.75 1.75 0 0 1 3.5 0V10a4 4 0 0 1-4 4H15v6.75z
@@ -433,11 +566,16 @@ icon cactus in=nature tags=desert,succulent,saguaro,plant
   line 5.5 20.75 18.5 20.75
 
 icon sprout in=nature tags=seedling,grow,plant,new
-  motion 2400
-  key turn 0:0 .25:-3 .75:3 1:0 about=12,21.25
+  motion 3400
   line 12 21.25 12 11.5
+  key draw 0:0 .35:1:out 1:1
+  key fade 0:1 .92:1 1:0
   path M12 14.5C7 14.5 3.5 11.5 3.25 6 8.75 6 12 9.25 12 14.5z
+  key scale 0:0 .2:0 .5:1:back 1:1 about=12,14.5
+  key fade 0:1 .92:1 1:0
   path M12 11.25C12 6.5 15.25 3.25 20.75 3.25c0 5-3.5 8-8.75 8z
+  key scale 0:0 .32:0 .62:1:back 1:1 about=12,11.25
+  key fade 0:1 .92:1 1:0
 
 icon seeds in=nature tags=plant,sow,grain,garden
   path M6.75 3.25c2.25 1.75 3.25 3.75 3.25 5.75a3.25 3.25 0 0 1-6.5 0c0-2 1-4 3.25-5.75z turn=-20 about=6.75,8
@@ -498,29 +636,31 @@ icon mountains in=nature tags=peak,snow,hiking,landscape
   line 6.75 10.25 8.5 12 9.75 10.5 11 12 12.5 10.25
 
 icon volcano in=nature tags=eruption,lava,mountain,magma
-  motion 1600
+  motion 1500
   path M2.75 20.75L8.5 10h7l5.75 10.75z
   line 8.5 10 10.25 14 12 12.25 13.75 15.25 15.5 10
   line 12 7 12 2.75
-  play float
+  play burst about=12,10
   line 8.25 7 6.5 3.75
-  play float
+  play burst about=12,10 delay=.35
   line 15.75 7 17.5 3.75
-  play float
+  play burst about=12,10 delay=.65
 
 icon wave in=nature tags=ocean,surf,sea,water
   path M2.75 17C4.5 9 8.75 4.25 14.25 4.25c4 0 6.75 2.25 7 5.75-1.75-1.75-4.25-2-5.75-.75-2.25 2-.75 6.25 4.25 7.75z
   line 2.75 20.5 21.25 20.5
 
 icon tide in=nature tags=sea-level,high-tide,low-tide,water
-  motion 2400
+  motion 4000
   line 12 3.25 12 12.5
+  key tall 0:1 .5:.838 1:1 about=12,3.25
   line 9 5.75 12 2.75 15 5.75
   line 9 10 12 13 15 10
+  key y 0:0 .5:-1.5 1:0
   path M2.75 17c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
-  play float
+  key y 0:0 .5:-1.5 1:0
   path M2.75 20.5c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
-  play float
+  key y 0:0 .5:-1.5 1:0
 
 icon island in=nature tags=beach,tropical,palm,vacation
   path M4.5 17.25c1.25-3 4-4.5 7.5-4.5s6.25 1.5 7.5 4.5z
@@ -539,28 +679,29 @@ icon desert in=nature tags=dunes,sand,arid,sahara
   path M2.75 15.25C6 12.75 9 13 12 15.5s6 2.75 9.25.5v2.75a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z
 
 icon waterfall in=nature tags=cascade,river,cliff,water
-  motion 1500
+  motion 1600
   path M2.75 9.5H10A1.5 1.5 0 0 1 11.5 11V17H2.75z
   path M2.75 6.25H11.5A3.25 3.25 0 0 1 14.75 9.5V17
-  play draw
-  key fade 0:1 .88:1 1:0
+  play flow
   path M2.75 3H12A6 6 0 0 1 18 9V17
-  play draw
-  key fade 0:1 .88:1 1:0
+  play flow delay=.4
   path M2.75 20.5c1.5-1 3-1 4.6 0s3.1 1 4.65 0 3.1-1 4.65 0 3.1 1 4.6 0
+  play float by=.5
 
 icon campfire in=nature tags=bonfire,camping,fire,outdoors
-  motion 1200
+  motion 1300
   path M12.25 2.75c.5 2.75 4.75 4.25 4.75 8.25a5 5 0 0 1-10 0c0-2 .9-3.4 2-4.25.2 1.25.75 1.9 1.5 2.1-.25-2.35.4-4.5 1.75-6.1z
-  play pulse about=12,16
+  play flicker about=12,16
   line 4 17.25 20 21.25
   line 20 17.25 4 21.25
 
 icon flame in=nature tags=fire,burn,hot,streak
-  motion 1200
+  motion 1300
   path M12.75 2.75c.5 4 6.5 6 6.5 11.5a7.25 7 0 0 1-14.5 0c0-3 1.4-5.1 3-6.25.25 1.75 1 2.75 2.25 3-.4-3.5.75-6.5 2.75-8.25z
-  play pulse about=12,21
+  play flicker by=.08 about=12,21.25
   path M12 13c1.75 1.25 2.5 2.1 2.5 3.4a2.5 2.5 0 0 1-5 0c0-1.3.75-2.15 2.5-3.4z
+  play flicker by=.08 about=12,21.25
+  play flicker about=12,18.75 delay=.1
 
 icon rock in=nature tags=stone,boulder,geology,mineral
   poly 2.75 19.5 4.75 10 10.5 4.75 17.5 7 20 13.5 21 19.5 r=1
@@ -654,15 +795,19 @@ icon water-drop in=nature tags=liquid,aqua,hydration,rain
   path M8.75 14.25a3.25 3.25 0 0 0 3.25 3.25
 
 icon ripple in=nature tags=puddle,drop,splash,water
-  motion 1800
+  motion 2200
   path M12 2.75c2 2.4 3 3.75 3 5.25a3 3 0 0 1-6 0c0-1.5 1-2.85 3-5.25z
-  play nudge-down
+  play drip by=4 delay=.55
   path M8 13.75c-1.5.5-2.25 1.1-2.25 1.75 0 1.4 2.8 2.25 6.25 2.25s6.25-.85 6.25-2.25c0-.65-.75-1.25-2.25-1.75
+  key scale 0:.4 .34:.4 .75:1.05:out 1:1.05 about=12,15.75
+  key fade 0:0 .34:0 .4:1 .58:1 .78:0 1:0
   path M4 14.25c-.75.75-1.25 1.5-1.25 2.25 0 2.75 4.1 4.75 9.25 4.75s9.25-2 9.25-4.75c0-.75-.5-1.5-1.25-2.25
+  key scale 0:.5 .42:.5 .9:1.05:out 1:1.05 about=12,16
+  key fade 0:0 .42:0 .5:1 .7:1 .92:0 1:0
 
 icon recycle in=nature tags=reuse,eco,waste,sustainable
-  motion 5000
-  play spin about=12,13
+  motion 4500
+  play tick times=3 about=12,13
   line 9.25 7.55 12 2.8 16.25 10.15 r=1.5 about=12,13 repeat=3
   line 13.25 9.35 16.25 10.15 17.05 7.15 about=12,13 repeat=3
 
@@ -858,9 +1003,12 @@ icon penguin in=animals tags=antarctic,bird,cold,flightless
   line 7.75 21.25 9.5 20.1 mirror=12
 
 icon fish in=animals tags=sea,seafood,fishing,aquarium
-  motion 1800
-  play float
-  path M2.75 12C5.25 7.75 8.5 5.75 12 5.75c2.75 0 4.75 1.5 6 3.5l3.25-2.5c-.75 3.5-.75 7 0 10.5L18 14.75c-1.25 2-3.25 3.5-6 3.5-3.5 0-6.75-2-9.25-6.25z
+  motion 1600
+  key x 0:.4 .5:-.4 1:.4
+  path M2.75 12C5.25 7.75 8.5 5.75 12 5.75c2.75 0 4.75 1.5 6 3.5l3.25-2.5c-.75 3.5-.75 7 0 10.5L18 14.75c-1.25 2-3.25 3.5-6 3.5-3.5 0-6.75-2-9.25-6.25z line w=0
+  path M18 14.75c-1.25 2-3.25 3.5-6 3.5-3.5 0-6.75-2-9.25-6.25C5.25 7.75 8.5 5.75 12 5.75c2.75 0 4.75 1.5 6 3.5 body
+  path M18 9.25l3.25-2.5c-.75 3.5-.75 7 0 10.5L18 14.75 body
+  key wide 0:1 .25:.55 .5:1 .75:.55 1:1 about=18,12
   dot 7.5 11
   path M12 9c1.25 2 1.25 4 0 6
 
@@ -885,13 +1033,22 @@ icon octopus in=animals tags=tentacles,ocean,squid,sea
   dot 9.5 9.25 1.1 mirror=12
 
 icon jellyfish in=animals tags=ocean,medusa,sting,sea
-  motion 2400
-  play float
+  motion 2200
+  key y 0:.5 .35:-.9:out 1:.5
   path M3.75 12c0-5.5 3.5-9.25 8.25-9.25s8.25 3.75 8.25 9.25c0 .75-.5 1.25-1.25 1.25H5c-.75 0-1.25-.5-1.25-1.25z
+  key wide 0:1 .25:.86 .75:1 1:1 about=12,13.25
+  key tall 0:1 .25:1.06 .75:1 1:1 about=12,13.25
   path M8 9.25c.25-1.5 1-2.5 2.25-3
+  key wide 0:1 .25:.86 .75:1 1:1 about=12,13.25
   path M7 13.25c1.25 2.5-1.25 4 0 7
+  key wide 0:1 .25:.86 .75:1 1:1 about=12,13.25
+  key tall 0:1 .3:.9 .6:1.05 1:1 about=12,13.25
   path M12 13.25c1.25 2.75-1.25 5 0 8
+  key wide 0:1 .25:.86 .75:1 1:1 about=12,13.25
+  key tall 0:1 .3:.9 .6:1.05 1:1 about=12,13.25
   path M17 13.25c1.25 2.5-1.25 4 0 7
+  key wide 0:1 .25:.86 .75:1 1:1 about=12,13.25
+  key tall 0:1 .3:.9 .6:1.05 1:1 about=12,13.25
 
 icon crab in=animals tags=claws,beach,seafood,crustacean
   path M12 11c4 0 6.5 1.75 6.5 4.5S16 20 12 20s-6.5-1.75-6.5-4.5S8 11 12 11z
@@ -926,11 +1083,12 @@ icon snake in=animals tags=serpent,reptile,python,danger
   dot 18.75 4.75 .75
 
 icon bee in=animals tags=honey,insect,pollinate,buzz
-  motion 700
+  motion 1200
+  key y 0:0 .5:-.7 1:0
   path M9.5 11C8 7.75 5 6.25 3.5 7.5 2 8.75 2.75 12 5 13 6.75 13.75 8.75 12.75 9.5 11z
-  play shake about=9.5,11
+  play flap by=.6 times=8 about=9.5,11
   path M14.5 11C16 7.75 19 6.25 20.5 7.5 22 8.75 21.25 12 19 13 17.25 13.75 15.25 12.75 14.5 11z
-  play shake about=14.5,11
+  play flap by=.6 times=8 about=14.5,11
   path M12 6.5c2.75 0 4.25 2.5 4.25 6.25 0 3.5-1.75 6.75-4.25 8.5-2.5-1.75-4.25-5-4.25-8.5 0-3.75 1.5-6.25 4.25-6.25z over
   path M7.75 12c2.75.75 5.75.75 8.5 0
   path M8.5 16c2.25.6 4.75.6 7 0
@@ -938,9 +1096,9 @@ icon bee in=animals tags=honey,insect,pollinate,buzz
   path M13.5 6.5C13.75 4.75 14.5 3.5 15.75 2.75
 
 icon butterfly in=animals tags=insect,wings,spring,transform
-  motion 1600
-  play float
+  key y 0:-.6 .6:.6 1:-.6
   path M12 10.5C10.25 7.5 7 5.25 4.25 5.25 2.75 5.25 2.5 6.5 2.75 8.25c.4 2.75 2 4.5 4.5 4.75-2 .5-2.75 1.75-2.5 3.5.3 2 1.6 3 3.25 3 2.25 0 3.5-1.25 4-3.5 body mirror=12
+  play flap by=.4
   line 12 10 12 17.5 over w=1.25
   path M12 10c0-2.75-.75-4.75-2.25-6.5 mirror=12
 
@@ -973,9 +1131,17 @@ icon spider in=animals tags=arachnid,halloween,web,bug
   circle 12 8 2.1
 
 icon bat in=animals tags=halloween,vampire,night,wings
-  motion 1200
-  play float
-  path M9.5 6l1.5 1.75h2L14.5 6l.75 3.5C16.5 9 17.25 7.75 17.5 6c2.25 1.75 3.75 5 3.75 9-1.25-1-2.75-1-4 .5-1.25-.75-2.8.1-3.5 1L12 18.75l-1.75-2.25c-.7-.9-2.25-1.75-3.5-1-1.25-1.5-2.75-1.5-4-.5 0-4 1.5-7.25 3.75-9 .25 1.75 1 3 2.25 3.5z
+  motion 700
+  key y 0:-.6 .6:.7 1:-.6
+  path M9.5 6l1.5 1.75h2L14.5 6l.75 3.5C16.5 9 17.25 7.75 17.5 6c2.25 1.75 3.75 5 3.75 9-1.25-1-2.75-1-4 .5-1.25-.75-2.8.1-3.5 1L12 18.75l-1.75-2.25c-.7-.9-2.25-1.75-3.5-1-1.25-1.5-2.75-1.5-4-.5 0-4 1.5-7.25 3.75-9 .25 1.75 1 3 2.25 3.5z line w=0
+  path M8.75 9.5L9.5 6l1.5 1.75h2L14.5 6l.75 3.5 body
+  path M10.25 16.5L12 18.75l1.75-2.25 body
+  poly 8.75 9.5 15.25 9.5 13.75 16.5 10.25 16.5 full only=filled w=0
+  poly 8.75 9.5 15.25 9.5 13.75 16.5 10.25 16.5 body only=duo w=0
+  path M8.75 9.5C7.5 9 6.75 7.75 6.5 6 4.25 7.75 2.75 11 2.75 15c1.25-1 2.75-1 4 .5 1.25-.75 2.8.1 3.5 1 body
+  play flap by=.6 about=9.25,13
+  path M15.25 9.5C16.5 9 17.25 7.75 17.5 6c2.25 1.75 3.75 5 3.75 9-1.25-1-2.75-1-4 .5-1.25-.75-2.8.1-3.5 1 body
+  play flap by=.6 about=14.75,13
   dot 10.75 11 .75
   dot 13.25 11 .75
 
@@ -995,16 +1161,25 @@ icon starfish in=animals tags=sea-star,beach,ocean,tropical
 icon caterpillar in=animals tags=larva,worm,garden,insect
   motion 1600
   circle 4.75 14.75 2.75
+  key y 0:0 .12:-1.6 .28:0 1:0
   circle 9 14.75 2.75 over
-  play bounce
+  key y 0:0 .12:-1.6 .28:0 1:0 delay=.14
   circle 13.25 14.75 2.75 over
+  key y 0:0 .12:-1.6 .28:0 1:0 delay=.28
   circle 18 11 3.75 over
+  key y 0:0 .12:-.8 .28:0 1:0 delay=.42
   dot 19.25 10.5
+  key y 0:0 .12:-.8 .28:0 1:0 delay=.42
   path M16.5 7.4C16.25 6.1 15.65 5.1 14.75 4.5 line
+  key y 0:0 .12:-.8 .28:0 1:0 delay=.42
   path M19.5 7.4C19.75 6.1 20.35 5.1 21.25 4.5 line
+  key y 0:0 .12:-.8 .28:0 1:0 delay=.42
   line 4 17.4 4 19.75 line
+  key y 0:0 .12:-1.6 .28:0 1:0
   line 8.25 17.4 8.25 19.75 line
+  key y 0:0 .12:-1.6 .28:0 1:0 delay=.14
   line 12.5 17.4 12.5 19.75 line
+  key y 0:0 .12:-1.6 .28:0 1:0 delay=.28
 
 icon dragonfly in=animals tags=insect,pond,wings,summer
   path M12 9.25C9 6.25 5.75 4.9 3.9 5.4 2.2 6 2.6 8.25 5 8.9 7.25 9.5 9.5 9.6 12 9.25z mirror=12
@@ -1066,20 +1241,33 @@ icon compost in=nature tags=organic,bin,garden,waste,eco fit=auto
   path M15.25 10.5c-4 0-6.5 1.25-6.5 4.25 0 1.6 1.1 2.75 2.75 2.75 2.75 0 3.75-3 3.75-7z full w=0
 
 icon hazy-sun in=weather tags=haze,mist,smog,fog
+  motion 4000
   path M7.25 14.25a5 5 0 1 1 9.5 0 body
   line 12 2.5 12 4.25
+  key fade 0:1 .5:.35 1:1 ease=sine
   line 5 5.5 6.25 6.75 mirror=12
+  key fade 0:1 .5:.35 1:1 ease=sine
   line 2.25 12.5 4 12.5 mirror=12
+  key fade 0:1 .5:.35 1:1 ease=sine
   line 2.75 17.25 13 17.25
+  play float by=.75,0
   line 16.5 17.25 21.25 17.25
+  play float by=.75,0
   line 5.5 20.5 8 20.5
+  play float by=-1.25,0
   line 11.5 20.5 18.5 20.5
+  play float by=-1.25,0
 
 icon blizzard in=weather tags=snowstorm,wind,winter,storm
+  motion 1800
   path M2.75 8.5h8.5a2.5 2.5 0 1 0-2.4-3.2
+  play flow
   path M2.75 12.25h15.5a3 3 0 1 0-2.9-3.75
+  play flow delay=.15
   line 6.5 15.75 6.5 21.25 w=.8 about=6.5,18.5 repeat=3
+  play stream by=2.25,.75
   line 15.5 15.75 15.5 21.25 w=.8 about=15.5,18.5 repeat=3
+  play stream by=2.25,.75 delay=.45
 
 icon water-temperature in=weather tags=sea,pool,coolant,thermometer
   path M9.5 9.75V5a2.5 2.5 0 0 1 5 0v4.75a4 4 0 1 1-5 0z

@@ -17,19 +17,30 @@ priv fn num(v: f64) -> str {
 
 priv fn still(v: str) -> str { "{\"a\":0,\"k\":$v}" }
 
-/// An animated value; `form` turns a key into its components.
-priv fn keyed(r: Reel, t: Track, form: |f64| -> str) -> str {
-    let (x1, y1, x2, y2) = t.ease.handles()
+/// An animated value; `form` turns a value into its components. A span that passes `at` is parted there.
+priv fn keyed(r: Reel, t: Track, at: Option<f64>, form: |f64| -> str) -> str {
+    let spans = t.spans(at)
     let ks: Vec<str> = []
-    for i in 0..t.keys.len() {
-        let k = t.keys[i]
-        let ease = if i + 1 < t.keys.len() { ",\"o\":{\"x\":[${num(x1)}],\"y\":[${num(y1)}]},\"i\":{\"x\":[${num(x2)}],\"y\":[${num(y2)}]}" } else { "" }
-        ks.push("{\"t\":${num(k.t * r.end)},\"s\":[${form(k.v)}]$ease}")
+    for i in 0..spans.len() {
+        let s = spans[i]
+        let dt = s.d.x - s.a.x
+        let dv = s.d.y - s.a.y
+        let ease = if s.hold { ",\"h\":1" } else {
+            // Handles as shares of the span. A span that ends where it began has no height to share.
+            let y1 = if dv.abs() < 0.000001 { 0.0 } else { (s.b.y - s.a.y) / dv }
+            let y2 = if dv.abs() < 0.000001 { 1.0 } else { (s.c.y - s.a.y) / dv }
+            ",\"o\":{\"x\":[${num((s.b.x - s.a.x) / dt)}],\"y\":[${num(y1)}]},\"i\":{\"x\":[${num((s.c.x - s.a.x) / dt)}],\"y\":[${num(y2)}]}"
+        }
+        ks.push("{\"t\":${num(s.a.x * r.end)},\"s\":[${form(s.a.y)}]$ease}")
+        // A jump needs both values, a moment apart.
+        let last = i + 1 == spans.len()
+        if last || (spans[i + 1].a.y - s.d.y).abs() > 0.000001 { ks.push("{\"t\":${num(s.d.x * r.end - (if last { 0.0 } else { 0.01 }))},\"s\":[${form(s.d.y)}]${if last { "" } else { ",\"h\":1" }}}") }
     }
     "{\"a\":1,\"k\":[${std.text.join(ks, ",")}]}"
 }
 
-priv fn sh(c: Contour, k: f64) -> str {
+/// A contour as Lottie writes a path.
+priv fn outline(c: Contour, k: f64) -> str {
     let v: Vec<str> = []
     let i: Vec<str> = []
     let o: Vec<str> = []
@@ -46,8 +57,10 @@ priv fn sh(c: Contour, k: f64) -> str {
         i.push(if flat_in { "[0,0]" } else { "[${num((into.x - p.x) * k)},${num((into.y - p.y) * k)}]" })
         o.push(if flat_out { "[0,0]" } else { "[${num((from.x - p.x) * k)},${num((from.y - p.y) * k)}]" })
     }
-    "{\"ty\":\"sh\",\"ks\":{\"a\":0,\"k\":{\"c\":${if c.closed { "true" } else { "false" }},\"v\":[${std.text.join(v, ",")}],\"i\":[${std.text.join(i, ",")}],\"o\":[${std.text.join(o, ",")}]}}}"
+    "{\"a\":0,\"k\":{\"c\":${if c.closed { "true" } else { "false" }},\"v\":[${std.text.join(v, ",")}],\"i\":[${std.text.join(i, ",")}],\"o\":[${std.text.join(o, ",")}]}}"
 }
+
+priv fn sh(c: Contour, k: f64) -> str { "{\"ty\":\"sh\",\"ks\":${outline(c, k)}}" }
 
 priv fn tr(p: str, a: str, s: str, r: str, o: str) -> str { "{\"ty\":\"tr\",\"p\":$p,\"a\":$a,\"s\":$s,\"r\":$r,\"o\":$o}" }
 priv fn rest_tr() -> str { tr(still("[0,0]"), still("[0,0]"), still("[100,100]"), still("0"), still("100")) }
@@ -64,8 +77,9 @@ priv fn shapes_of(r: Reel, d: Drawing, s: Stroke) -> str {
         let caps = match r.corners { .Round => "\"lc\":2,\"lj\":2", .Sharp => "\"lc\":1,\"lj\":1,\"ml\":4" }
         let items = [sh(if draw is .Some(_) { c.as_written() } else { c.clone() }, r.k) for c in m.path.contours]
         if draw is .Some(i) {
-            let e = keyed(r, m.tracks[i], |v: f64| num(100.0 * (1.0 - 1.2 * (1.0 - v))))
-            items.push("{\"ty\":\"tm\",\"s\":{\"a\":0,\"k\":0},\"e\":$e,\"o\":{\"a\":0,\"k\":0},\"m\":1}")
+            let e = keyed(r, m.tracks[i], .Some(1.0), |v: f64| num(if v > 1.0 { 100.0 } else { 100.0 - 120.0 * (1.0 - v) }))
+            let b = if m.tracks[i].keys.any(|k| k.v > 1.0) { keyed(r, m.tracks[i], .Some(1.0), |v: f64| num(if v > 1.0 { 120.0 * (v - 1.0) } else { 0.0 })) } else { still("0") }
+            items.push("{\"ty\":\"tm\",\"s\":$b,\"e\":$e,\"o\":{\"a\":0,\"k\":0},\"m\":1}")
         }
         items.push("{\"ty\":\"st\",\"c\":{\"a\":0,\"k\":[0,0,0,1]},\"o\":{\"a\":0,\"k\":100},\"w\":{\"a\":0,\"k\":${num(s.width * r.k)}},$caps}")
         parts.push(group(items, rest_tr()))
@@ -73,7 +87,7 @@ priv fn shapes_of(r: Reel, d: Drawing, s: Stroke) -> str {
     if s.paint is .Fill | .Both {
         let shut = m.path.shut()
         let items = [sh(c, r.k) for c in shut.contours]
-        let o = if draw is .Some(i) { keyed(r, m.tracks[i], |v: f64| num(100.0 * v)) } else { still("100") }
+        let o = if draw is .Some(i) { keyed(r, m.tracks[i], .Some(1.0), |v: f64| num(100.0 * (if v > 1.0 { 2.0 - v } else { v }))) } else { still("100") }
         items.push("{\"ty\":\"fl\",\"c\":{\"a\":0,\"k\":[0,0,0,1]},\"o\":$o,\"r\":1}")
         parts.push(group(items, rest_tr()))
     }
@@ -88,11 +102,13 @@ priv fn shapes_of(r: Reel, d: Drawing, s: Stroke) -> str {
         let pivot = still("[${num(px)},${num(py)}]")
         let same = still("[100,100]")
         let turn = match t.prop {
-            .Turn => tr(pivot, pivot, same, keyed(r, t, |v: f64| num(v)), still("100"))
-            .X => tr(keyed(r, t, |v: f64| "${num(px + v * k)},${num(py)}"), pivot, same, still("0"), still("100"))
-            .Y => tr(keyed(r, t, |v: f64| "${num(px)},${num(py + v * k)}"), pivot, same, still("0"), still("100"))
-            .Scale => tr(pivot, pivot, keyed(r, t, |v: f64| "${num(v * 100.0)},${num(v * 100.0)}"), still("0"), still("100"))
-            .Fade => tr(pivot, pivot, same, still("0"), keyed(r, t, |v: f64| num(v * 100.0)))
+            .Turn => tr(pivot, pivot, same, keyed(r, t, .None, |v: f64| num(v)), still("100"))
+            .X => tr(keyed(r, t, .None, |v: f64| "${num(px + v * k)},${num(py)}"), pivot, same, still("0"), still("100"))
+            .Y => tr(keyed(r, t, .None, |v: f64| "${num(px)},${num(py + v * k)}"), pivot, same, still("0"), still("100"))
+            .Scale => tr(pivot, pivot, keyed(r, t, .None, |v: f64| "${num(v * 100.0)},${num(v * 100.0)}"), still("0"), still("100"))
+            .Wide => tr(pivot, pivot, keyed(r, t, .None, |v: f64| "${num(v * 100.0)},100"), still("0"), still("100"))
+            .Tall => tr(pivot, pivot, keyed(r, t, .None, |v: f64| "100,${num(v * 100.0)}"), still("0"), still("100"))
+            .Fade => tr(pivot, pivot, same, still("0"), keyed(r, t, .None, |v: f64| num(v * 100.0)))
             .Draw => continue
         }
         let inner = parts.clone()
@@ -107,6 +123,13 @@ priv fn layer_json(r: Reel, ind: u64, kind: str, extra: str, fade: str) -> str {
 
 priv fn flipped(v: Vec<str>) -> Vec<str> { [v[v.len() - 1 - i].clone() for i in 0..v.len()] }
 
+/// The window a mark shows through, as a layer mask. It stays put when the whole icon moves.
+priv fn mask_of(r: Reel, m: Mark) -> str {
+    if m.window.is_empty() { return "" }
+    let all = [ "{\"inv\":false,\"mode\":\"a\",\"pt\":${outline(c, r.k)},\"o\":{\"a\":0,\"k\":100},\"x\":{\"a\":0,\"k\":0}}" for c in m.window.contours ]
+    ",\"hasMask\":true,\"masksProperties\":[${std.text.join(all, ",")}]"
+}
+
 /// Layers for a run of strokes, topmost first.
 priv fn layers_of(mut r: Reel, d: Drawing, strokes: Vec<Stroke>) -> Vec<str> {
     let layers: Vec<str> = []
@@ -115,15 +138,16 @@ priv fn layers_of(mut r: Reel, d: Drawing, strokes: Vec<Stroke>) -> Vec<str> {
     for s in strokes {
         let shapes = shapes_of(r, d, s)
         let m = d.marks[s.mark]
+        let mask = mask_of(r, m)
         if s.mode is .Add {
-            layers.push(layer_json(r, layers.len() + 1, "\"ty\":4", ",\"shapes\":[$shapes]", "100"))
+            layers.push(layer_json(r, layers.len() + 1, "\"ty\":4", "$mask,\"shapes\":[$shapes]", "100"))
         } else if !layers.is_empty() {
             let id = "c${r.assets.len()}"
             r.assets.push("{\"id\":\"$id\",\"layers\":[${std.text.join(flipped(layers), ",")}]}")
             // Paint order; the matte ends up right above what it cuts.
             layers = [
                 layer_json(r, 2, "\"ty\":0,\"tt\":2,\"refId\":\"$id\"", ",\"w\":$size,\"h\":$size", "100")
-                layer_json(r, 1, "\"ty\":4,\"td\":1", ",\"shapes\":[$shapes]", "100")
+                layer_json(r, 1, "\"ty\":4,\"td\":1", "$mask,\"shapes\":[$shapes]", "100")
             ]
         }
         let shape = if s.paint is .Stroke { Path {} } else { m.path.shut() }

@@ -507,3 +507,113 @@ test "a cut that ends on a slope clears it across its whole width" {
     let c = l.draw(l.icons[0], l.family.style(.Filled, 1.5)).cover(192, .None)
     for y in 0..160 { for x in 93..99 { assert c.px[y * 192 + x] < 0.1 } }
 }
+
+priv fn only(text: str) -> Library { parse("library t\n  size 0\n$text").library }
+
+test "a move is written back as it was sent, and as keys once it is changed" {
+    let text = "icon a in=x tags=y,z\n  circle 12 12 9\n  play stream by=-1.5,3.5 delay=.4\n  key turn 0:0 .4:9:throw 1:0 ease=sine about=bottom delay=.2\n"
+    let l = only(text)
+    assert l.icons[0].text() == text
+    l.icons[0].layers[0].tracks[0].keys[0].v = -3.0
+    assert !l.icons[0].text().contains("play")
+}
+
+test "a delay moves the loop and keeps it whole" {
+    let l = only("icon a in=x tags=y,z\n  circle 12 12 3\n  key x 0:0 .5:4 1:0 ease=linear delay=.25\n")
+    let t = l.icons[0].layers[0].tracks[0]
+    assert (t.at(0.75) - 4.0).abs() < 0.0001 && (t.at(0.25) - 0.0).abs() < 0.0001 && (t.at(0.0) - 2.0).abs() < 0.0001
+    let s = t.spans(.None)
+    assert s[0].a.x.abs() < 0.0001 && (s[0].a.y - 2.0).abs() < 0.001 && (s[s.len() - 1].d.x - 1.0).abs() < 0.0001 && (s[s.len() - 1].d.y - 2.0).abs() < 0.001
+    for i in 1..s.len() { assert (s[i].a.x - s[i - 1].d.x).abs() < 0.0001 }
+}
+
+test "falling is half a parabola" {
+    assert (Ease.Fall.at(0.5) - 0.25).abs() < 0.001 && (Ease.Throw.at(0.5) - 0.75).abs() < 0.001
+    let m = Move { name: "bounce" }.tracks()
+    // Half the speed left after a bounce: a quarter of the height.
+    assert m[0].keys[1].v == -3.5 && m[0].keys[3].v == -0.875
+}
+
+test "a pivot can be a side of the shape" {
+    let l = only("icon a in=x tags=y,z\n  rect 6 4 8 12\n  play sway\n  circle 12 12 3\n  play swing about=top\n")
+    let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+    let .Some(a) = d.marks[0].tracks[0].about else { assert false }
+    let .Some(b) = d.marks[1].tracks[0].about else { assert false }
+    assert a.dist(pt(10.0, 16.0)) < 0.01 && b.dist(pt(12.0, 9.0)) < 0.01
+}
+
+test "a line can run along its path and leave again" {
+    let l = only("icon a in=x tags=y,z\n  line 4 12 20 12\n  play flow\n")
+    let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+    let early = d.cover(24, .Some(0.3)).px
+    let lift: f32 = 0.3
+    let late = d.cover(24, .Some(0.75)).px
+    let row: u64 = 288
+    assert early[row + 5] > late[row + 5] + lift && late[row + 18] > early[row + 18] + lift
+}
+
+test "every named move closes its loop, and the exports know it" {
+    for name in PRESETS.split(" ") {
+        let l = only("icon a in=x tags=y,z\n  rect 8 8 8 8 1\n  play $name delay=.3\n")
+        assert !l.icons[0].layers[0].tracks.is_empty()
+        let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+        let svg = d.svg(l.icons[0], .Outline, SvgOptions { motion: true })
+        assert svg.contains("infinite -.7s") && !svg.contains("NaN")
+        assert !d.lottie(l.icons[0], 240).contains("NaN")
+        if name is "draw" | "pop" { continue }
+        let r = l.inspect(l.icons[0])
+        for f in r.findings { assert f.code != "motion.jump" }
+    }
+}
+
+
+priv fn checked(text: str) -> Vec<Finding> {
+    let l = only(text)
+    let out: Vec<Finding> = l.inspect(l.icons[0]).findings.clone()
+    out
+}
+
+test "sound that stands still beside its bell is found, and so is a loop that jumps" {
+    let bell = "icon a in=x tags=y,z\n  motion 1200\n  circle 12 12 4\n  play ring about=12,4\n  path M3 9A8 8 0 0 1 5 5\n"
+    assert codes(checked(bell)).contains("motion.left")
+    assert !codes(checked("$bell  play radiate about=12,12\n")).contains("motion.left")
+    assert codes(checked("icon a in=x tags=y,z\n  circle 12 12 4\n  key x 0:0 1:4\n")).contains("motion.jump")
+    assert codes(checked("icon a in=x tags=y,z\n  circle 12 12 4\n  key x 0:0 .5:12 1:0\n")).contains("motion.clip")
+}
+
+test "copies can take turns, and a move can keep to its share of the loop" {
+    let text = "icon a in=x tags=y,z\n  motion 900\n  line 6 8 5 12 repeat=3 step=5,0 stagger=.3\n  play stream during=.2,.8 delay=.9\n"
+    let l = only(text)
+    assert l.icons[0].text() == text
+    let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+    assert d.marks.len() == 3
+    let late = [m.tracks[0].delay for m in d.marks]
+    assert (late[0] - 0.9).abs() < 0.0001 && (late[1] - 0.2).abs() < 0.0001 && (late[2] - 0.5).abs() < 0.0001
+    let t = l.icons[0].layers[0].tracks[0]
+    assert t.keys[0].t == 0.2 && (t.keys[1].t - 0.8).abs() < 0.0001
+    // Still, the three are one path at rest.
+    assert d.svg(l.icons[0], .Outline, SvgOptions {}).split("<path").len() == 2
+    assert codes(checked("icon a in=x tags=y,z\n  motion 900\n  circle 12 12 9\n")).contains("motion.none")
+}
+
+test "toast rises out of the slot, and shows nothing below it" {
+    let text = "icon a in=x tags=y,z\n  motion 900\n  line 4 12 20 12\n  rect 8 5 8 7 1 inside=2,2,22,12\n  key y 0:0 .5:7 1:0\n"
+    let l = only(text)
+    assert l.icons[0].text() == text
+    let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+    let low = fold_all(d.ink_plies(.Some(0.4))).path.bounds()
+    assert low.y1 < 12.8
+    // At rest nothing is cut away, so the still picture is as it was drawn.
+    assert d.svg(l.icons[0], .Outline, SvgOptions {}) == only(text.replace(" inside=2,2,22,12", "")).draw(l.icons[0], l.family.style(.Outline, 1.5)).svg(l.icons[0], .Outline, SvgOptions {})
+    let svg = d.svg(l.icons[0], .Outline, SvgOptions { motion: true })
+    assert svg.contains("<clipPath id=\"g-a-outline-c0\">") && svg.contains("clip-path=\"url(#g-a-outline-c0)\"")
+    assert d.lottie(l.icons[0], 240).contains("\"hasMask\":true")
+}
+
+test "a move can run several times in one loop, and a line can be held" {
+    let l = only("icon a in=x tags=y,z\n  circle 12 12 4\n  play stream times=3\n")
+    let y = l.icons[0].layers[0].tracks[0]
+    assert (y.at(0.1) - y.at(0.1 + 1.0 / 3.0)).abs() < 0.01 && y.at(0.32) > y.at(0.35)
+    let bell = "icon a in=x tags=y,z\n  motion 1200\n  circle 12 12 4\n  play ring about=12,4\n  path M3 9A8 8 0 0 1 5 5"
+    assert codes(checked("$bell\n")).contains("motion.left") && !codes(checked("$bell held\n")).contains("motion.left")
+}

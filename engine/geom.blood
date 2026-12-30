@@ -195,6 +195,9 @@ pub fn Contour.as_written(c: Contour) -> Contour { if c.turned { c.flip() } else
 /// The first `part` of the contour as it is drawn, from 0 to 1.
 pub fn Contour.drawn(c: Contour, part: f64) -> Contour { if c.turned { c.trim(1.0 - part, 1.0) } else { c.trim(0.0, part) } }
 
+/// What lies between two shares of the contour, in the direction it is drawn.
+pub fn Contour.window(c: Contour, from: f64, to: f64) -> Contour { if c.turned { c.trim(1.0 - to, 1.0 - from) } else { c.trim(from, to) } }
+
 /// Whether the contour is a single point.
 pub fn Contour.is_point(c: Contour) -> bool {
     for s in c.segs { if s.a.dist(s.d) > 0.000001 || !s.line { return false } }

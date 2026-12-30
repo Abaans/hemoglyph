@@ -236,6 +236,84 @@ priv fn written(back: Affine, p: Pt) -> str {
     "${short(q.x, 1)} ${short(q.y, 1)}"
 }
 
+/// How far a mark lies from every other mark, line to line.
+priv fn apart(d: Drawing, i: u64) -> f64 {
+    let own = outline_points(d.marks[i].path)
+    let best: f64 = 1000.0
+    for j in 0..d.marks.len() {
+        if j == i || d.marks[j].halo { continue }
+        let other = outline_points(d.marks[j].path)
+        for pts in own { for p in pts { best = std.f64.min(best, edge_distance(other, p)) } }
+        for pts in other { for p in pts { best = std.f64.min(best, edge_distance(own, p)) } }
+    }
+    best
+}
+
+/// Whether a mark is nothing but short lines that curve or lean: rays, drops, sparks and waves.
+priv fn is_given_off(m: Mark) -> bool {
+    if m.halo || m.dot || m.full || m.path.contours.is_empty() { return false }
+    for c in m.path.contours {
+        if c.closed || c.segs.is_empty() || c.len() > 12.0 { return false }
+        let a = c.segs[0].a
+        let z = c.segs[c.segs.len() - 1].d
+        let plain = c.segs.len() == 1 && c.segs[0].line
+        if plain && ((a.x - z.x).abs() < 0.3 || (a.y - z.y).abs() < 0.3) { return false }
+    }
+    true
+}
+
+/// How the motion holds up: nothing runs off the canvas, the loop closes, and no loose line is left standing.
+priv fn movement(d: Drawing, icon: Icon, w: f64, back: Affine, mut r: Report) {
+    let mid = pt(d.grid * 0.5, d.grid * 0.5)
+    let far: f64 = 0.0
+    let which: u64 = 0
+    let when: f64 = 0.0
+    for m in d.marks {
+        if m.halo || m.tracks.is_empty() { continue }
+        let half = if m.dot || m.width == 0.0 { 0.0 } else { w * m.width * 0.5 }
+        for i in 0..32u64 {
+            let p = pose_at(m.tracks, (i.to_f64() + 0.5) / 32.0, mid)
+            if p.fade < 0.3 || p.draw <= 0.0 || p.draw >= 2.0 { continue }
+            let b = m.path.map(p.place).bounds()
+            if !m.window.is_empty() {
+                let o = m.window.bounds()
+                if b.x1 < o.x0 || b.x0 > o.x1 || b.y1 < o.y0 || b.y0 > o.y1 { continue }
+                b = Box2 { x0: std.f64.max(b.x0, o.x0 + half), y0: std.f64.max(b.y0, o.y0 + half), x1: std.f64.min(b.x1, o.x1 - half), y1: std.f64.min(b.y1, o.y1 - half) }
+            }
+            let past = std.f64.max(std.f64.max(0.0 - b.x0, 0.0 - b.y0), std.f64.max(b.x1, b.y1) - d.grid) + half
+            if past > far { far = past; which = m.layer; when = (i.to_f64() + 0.5) / 32.0 }
+        }
+    }
+    if far > 0.15 {
+        note(mut r, icon, .Warning, "motion.clip", "the motion runs ${short(far, 1)} units off the canvas at ${short(when, 2)} of the loop", "move less with `by=`, or make room for it with a smaller drawing")
+        if which < icon.layers.len() { r.findings[r.findings.len() - 1].line = icon.layers[which].line }
+    }
+    if !icon.once {
+        let seams: Vec<f64> = []
+        for m in d.marks { for t in m.tracks { if !seams.contains(t.delay) { seams.push(t.delay) } } }
+        for s in seams {
+            // As close as can be, or a fast start would pass for a jump.
+            let after = d.cover(48, .Some(s + 0.000001))
+            let before = d.cover(48, .Some(if s < 0.000001 { 0.999999 } else { s - 0.000001 }))
+            let jump: f32 = 0.0
+            for i in 0..after.px.len() { jump += (after.px[i] - before.px[i]).abs() }
+            if jump > mass(after.px) * 0.05 + 3.0 {
+                note(mut r, icon, .Warning, "motion.jump", "the loop jumps where it starts again", "end every `key` on the value it began with, or fade the shape out before it goes back")
+                break
+            }
+        }
+    }
+    if !icon.tracks.is_empty() { return }
+    for i in 0..d.marks.len() {
+        let m = d.marks[i]
+        if m.held || !m.tracks.is_empty() || !is_given_off(m) || apart(d, i) < w * 1.3 { continue }
+        let p = m.path.bounds().center()
+        note(mut r, icon, .Warning, "motion.left", "a loose line near ${written(back, p)} stands still while the rest moves", "rain, sound, sparks and steam move with what makes them: `play stream`, `radiate`, `burst`, `rise`. If it is fixed to something still, write `held`")
+        if m.layer < icon.layers.len() { r.findings[r.findings.len() - 1].line = icon.layers[m.layer].line }
+        break
+    }
+}
+
 /// How lines meet: curves that flow into what follows, and ends that reach the line they stop at.
 priv fn joints(d: Drawing, icon: Icon, w: f64, back: Affine, mut r: Report) {
     let kinked: Vec<(u64, Pt, f64)> = []
@@ -308,6 +386,11 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
     }
     let back = l.root(icon, f.drawn()).undo()
     joints(main, icon, f.drawn(), back, mut r)
+    if icon.moves() {
+        movement(main, icon, f.drawn(), back, mut r)
+    } else if icon.motion_ms != 1000 || icon.once {
+        note(mut r, icon, .Warning, "motion.none", "has a `motion` line, and nothing in it moves", "add `play` or `key` lines, or take the `motion` line out")
+    }
     let c = main.cover(QA_SIZE, .None)
     let unit = QA_SIZE.to_f64() / f.grid
     let box = ink_box(c)

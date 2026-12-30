@@ -127,12 +127,18 @@ icon tractor in=travel tags=farm,agriculture,field,vehicle
 icon ambulance in=travel tags=emergency,hospital,rescue,paramedic
   motion 900
   rect 6.75 3.5 3 2.5 .5 full
-  play blink
+  key y 0:0 .14:-.45 .3:0 .52:-.25 .68:0 1:0 ease=sine
+  key fade 0:1 .25:.15:hold .5:1:hold .75:.15:hold .97:1:hold 1:1
   path M5.25 17.5H3.75a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2H14.5a3 3 0 0 1 2.5 1.35l2.4 3.9a2.5 2.5 0 0 1 1.85 2.4v2.85a1 1 0 0 1-1 1h-1.5 body
+  key y 0:0 .14:-.45 .3:0 .52:-.25 .68:0 1:0 ease=sine
   line 9.25 17.5 14.75 17.5
+  key y 0:0 .14:-.45 .3:0 .52:-.25 .68:0 1:0 ease=sine
   path M14 6v5.25h5.4
+  key y 0:0 .14:-.45 .3:0 .52:-.25 .68:0 1:0 ease=sine
   line 8.25 8 8.25 11.5
+  key y 0:0 .14:-.45 .3:0 .52:-.25 .68:0 1:0 ease=sine
   line 6.5 9.75 10 9.75
+  key y 0:0 .14:-.45 .3:0 .52:-.25 .68:0 1:0 ease=sine
   use travel-wheel at=-4.75,5.5
   use travel-wheel at=4.75,5.5
 
@@ -179,9 +185,11 @@ icon moped in=travel tags=scooter,delivery,ride,motorbike
   use travel-wheel at=6.5,5.25
 
 icon helicopter in=travel tags=chopper,flight,rescue,aircraft
-  motion 500
+  motion 2400
+  key y 0:0 .5:-.8 1:0 ease=sine
+  key turn 0:0 .3:1.5 .8:-1.5 1:0 ease=sine about=12.5,4
   line 6.25 3.75 18.75 3.75
-  key scale 0:1 .5:.5 1:1 about=12.5,3.75
+  play flap by=.12 times=8 about=12.5,3.75
   line 12.5 3.75 12.5 7.5 line
   path M12.5 7.5C17.75 7.5 21.25 10.75 21.25 14a2.25 2.25 0 0 1-2.25 2.25H13.25c-2 0-3.25-1-4.25-2.6S6.75 11.4 5 11.1L4 10.9a1.25 1.25 0 0 1-1-1L2.5 7h1.6l1.4 1.75h2.9c1.5 0 2.1-1.25 4.1-1.25z r=.6
   path M15.5 8v2.75a1 1 0 0 0 1 1h3.9
@@ -193,47 +201,66 @@ icon airplane in=travel tags=flight,plane,travel,aircraft fit=auto
   path M12 2.25c1.35 0 2.1 1.6 2.1 3.25V9.25l6.4 4.2a1.6 1.6 0 0 1 .75 1.35v1.45l-7.15-2v3.25l3 2.35v1.65L12 20l-5.1 1.5V19.85l3-2.35v-3.25l-7.15 2V14.8a1.6 1.6 0 0 1 .75-1.35L9.9 9.25V5.5c0-1.65.75-3.25 2.1-3.25z turn=45
 
 icon takeoff in=travel tags=departure,flight,airport,plane
-  motion 1400
+  motion 2800
   use travel-plane at=.25,.5 scale=.95 turn=-20 about=12,9
-  play nudge-up
+  key x 0:-1.75 .95:1.5:in .97:-1.75:hold 1:-1.75
+  key y 0:2.3 .35:2.3 .95:-1.75 .97:2.3:hold 1:2.3
+  key turn 0:20 .32:20 .55:0 .95:0 .97:20:hold 1:20 about=8,12
+  key fade 0:0 .08:1 .82:1 .95:0 1:0
   line 3.5 19.75 20.5 19.75
 
 icon landing in=travel tags=arrival,flight,airport,plane
-  motion 1400
+  motion 2800
   use travel-plane at=0,1.5 scale=.95 turn=16 about=12,9
-  key y 0:0 .4:-1.25 1:0
+  key x 0:-1.75 .75:1:out .95:1.5 .98:-1.75:hold 1:-1.75
+  key y 0:-1.75 .55:2.4 .62:1.9:throw .69:2.4:fall .95:2.4 .98:-1.75:hold 1:-1.75
+  key turn 0:0 .3:0 .52:-22 .72:-16 .95:-16 .98:0:hold 1:0 about=9,12
+  key fade 0:0 .15:1 .84:1 .95:0 1:0
   line 3.5 20.25 20.5 20.25
 
 icon hot-air-balloon in=travel tags=balloon,flight,adventure,float
-  motion 3000
-  play float
+  motion 4200
+  play float by=1
+  key x 0:0 .25:.6 .75:-.6 1:0 ease=sine
   path M12 2.75A7.25 7.25 0 0 1 19.25 10c0 2.5-2 4.25-4.75 5.5h-5C6.75 14.25 4.75 12.5 4.75 10A7.25 7.25 0 0 1 12 2.75z
   path M9.75 15.5C8.25 11 8.75 6 12 2.75c3.25 3.25 3.75 8.25 2.25 12.75
   line 12 2 12 4 cut only=filled
   line 10 15.5 10 19 line
+  play swing by=3 about=12,10
   line 14 15.5 14 19 line
+  play swing by=3 about=12,10
   rect 9.25 18.25 5.5 3.75 1 full w=0
+  play swing by=3 about=12,10
 
 icon rocket in=travel tags=launch,space,startup,ship
-  motion 700
+  motion 900
+  key y 0:0 .5:-.7 1:0 ease=sine
+  play vibrate by=.18 times=10
   path M7.5 11.5l-2.4 2.4a2 2 0 0 0-.6 1.4V19l3-2.5z
   path M16.5 11.5l2.4 2.4a2 2 0 0 1 .6 1.4V19l-3-2.5z
   path M12 2.75c3 2.25 4.5 5.25 4.5 8.5v5.25h-9v-5.25c0-3.25 1.5-6.25 4.5-8.5z
   circle 12 10 1.75
   line 12 19.25 12 21.25
-  play blink
+  key tall 0:1 .15:1.45 .3:.8 .45:1.5 .6:.9 .8:1.4 1:1 ease=sine about=12,19.25
 
 icon ufo in=travel tags=alien,saucer,space,abduction
-  motion 2600
-  play float
+  motion 2200
+  play float by=.8
+  key turn 0:0 .25:3 .75:-3 1:0 ease=sine about=12,11.5
   path M7.5 8.22a4.5 4.75 0 0 1 9 0 body
   ellipse 12 11.5 9.25 3.75 body
   dot 7.25 11.5
+  play blink
   dot 12 12.25
+  play blink delay=.33
   dot 16.75 11.5
+  play blink delay=.66
   line 7 18 6 20.75
+  play stream by=-.8,2.2
   line 12 18.25 12 21
+  play stream by=0,2.4 delay=.4
   line 17 18 18 20.75
+  play stream by=.8,2.2 delay=.7
 
 icon boat in=travel tags=speedboat,motorboat,yacht,water fit=auto
   path M2.75 10.75h18.5c-.75 2.75-2.75 5-5.75 5H5.75a2.5 2.5 0 0 1-2.4-1.8z
@@ -242,8 +269,9 @@ icon boat in=travel tags=speedboat,motorboat,yacht,water fit=auto
   path M2.75 19.5c1.5 0 1.6-.75 3.1-.75s1.55.75 3.05.75 1.6-.75 3.1-.75 1.55.75 3.05.75 1.6-.75 3.1-.75 1.6.75 3.1.75 line
 
 icon sailboat in=travel tags=sailing,boat,yacht,sea
-  motion 2800
-  key turn 0:-4 .5:4 1:-4 about=12,21
+  motion 3200
+  key y 0:0 .25:-.6 .5:0 .75:.6 1:0 ease=sine
+  play swing by=4.5 about=12,20
   path M10.5 2.75v11.5H4.25C6 11.5 8.75 7.5 10.5 2.75z
   path M13.75 5.5c3.25 1.75 5.75 5 6 8.75h-6z
   path M2.75 17.25h18.5l-1.4 2.7a2.5 2.5 0 0 1-2.2 1.3H6.35a2.5 2.5 0 0 1-2.2-1.3z
@@ -294,35 +322,47 @@ icon anchor in=travel tags=harbor,marine,port,nautical
   path M5 13c.25 5 3.25 8 7 8s6.75-3 7-8 line
 
 icon ship-wheel in=travel tags=helm,rudder,sailing,steer
-  motion 5000
-  key turn 0:0 .5:60 1:0 about=12,12
+  motion 4000
+  key turn 0:0 .08:-6 .4:95 .5:88 .6:88 .92:-5 1:0 about=12,12
   circle 12 12 6 line
   circle 12 12 2 body
   line 12 10 12 2.75 line about=12,12 repeat=6
 
 icon cable-car in=travel tags=gondola,ski-lift,mountain,aerial
+  motion 3000
   line 2.75 6 21.25 2.75
   path M6.75 9h10.5a2 2 0 0 1 2 2v6.5a3.75 3.75 0 0 1-3.75 3.75h-7a3.75 3.75 0 0 1-3.75-3.75V11a2 2 0 0 1 2-2z
+  play swing by=5 about=12,4.4
   line 4.75 15 19.25 15
+  play swing by=5 about=12,4.4
   line 12 9 12 15
+  play swing by=5 about=12,4.4
   line 12 4.4 12 9 line
+  play swing by=5 about=12,4.4
 
 icon traffic-light in=travel tags=signal,stop,go,junction
-  motion 2400
+  motion 3600
   rect 6.5 2.75 11 18.5 3.5
   dot 12 7 1.5
-  key fade 0:1 .3:1 .34:.25 .96:.25 1:1
+  key fade 0:1 .38:1 .4:.25 .97:.25 1:1
   dot 12 12 1.5
-  key fade 0:.25 .3:.25 .34:1 .63:1 .67:.25 1:.25
+  key fade 0:.25 .77:.25 .8:1 .97:1 1:.25
   dot 12 17 1.5
-  key fade 0:.25 .63:.25 .67:1 .96:1 1:.25
+  key fade 0:.25 .38:.25 .4:1 .77:1 .8:.25 1:.25
 
 icon road in=travel tags=highway,street,route,drive
-  motion 900
+  motion 800
   path M3 20.25L7.75 3.75h8.5L21 20.25 body
   line 12 3.75 12 6.25
+  key y 0:0 .99:6.5 1:0:hold ease=linear
+  key tall 0:1 .99:1.12 1:1:hold ease=linear
   line 12 10 12 13
+  key y 0:0 .99:7 1:0:hold ease=linear
+  key tall 0:1 .99:1.11 1:1:hold ease=linear
   line 12 16.75 12 20.25
+  key y 0:0 .3:2 .5:-14.5:hold .99:-13.5 1:0:hold ease=linear
+  key tall 0:1 .3:1.05 .5:.7:hold .99:.8 1:1:hold ease=linear
+  key fade 0:1 .25:0 .55:0 .95:1 1:1
 
 icon roundabout in=travel tags=traffic-circle,junction,rotary,intersection fit=auto
   dot 12 12 2.5
@@ -341,15 +381,19 @@ icon fuel in=travel tags=gas,petrol,pump,station
   path M14 12.5h1a1.75 1.75 0 0 1 1.75 1.75V16a2.25 2.25 0 0 0 4.5 0V9a3 3 0 0 0-.85-2.1L17.75 4.25 line
 
 icon charging-station in=travel tags=ev,electric,charger,vehicle
-  motion 1600
+  motion 3000
   path M3.75 20.5V5.5a2 2 0 0 1 2-2H11.5a2 2 0 0 1 2 2v15z
   path M9.5 7.5L7 12.25h3.25L7.75 17
-  play blink
+  key fade 0:.15 .3:.15 .33:1 .38:.3 .43:1 .55:1 .62:.4 .7:1 .85:1 .92:.15 1:.15
   line 2 20.5 15.25 20.5
   path M13.5 13.75h.75a1.5 1.5 0 0 1 1.5 1.5v1a1.5 1.5 0 0 0 3 0V11.5 line
+  key tall 0:1 .08:1 .22:1.16 .85:1.16 .97:1 1:1 about=16,17.75
   path M16 7.5h5.5V9a2.5 2.5 0 0 1-2.5 2.5h-.5A2.5 2.5 0 0 1 16 9z full
+  key y 0:0 .08:0 .22:-1 .85:-1 .97:0 1:0
   line 17.25 4.75 17.25 7.5 line
+  key y 0:0 .08:0 .22:-1 .85:-1 .97:0 1:0
   line 20.25 4.75 20.25 7.5 line
+  key y 0:0 .08:0 .22:-1 .85:-1 .97:0 1:0
 
 icon tire in=travel tags=wheel,tyre,rim,car-part
   motion 3000
@@ -359,8 +403,8 @@ icon tire in=travel tags=wheel,tyre,rim,car-part
   dot 12 9.4 .85 about=12,12 repeat=5
 
 icon steering-wheel in=travel tags=drive,car,driver,control
-  motion 2600
-  key turn 0:0 .25:-25 .7:25 1:0 about=12,12
+  motion 3400
+  key turn 0:0 .25:-42 .35:-36 .65:34 .75:28 .95:0 1:0 about=12,12
   circle 12 12 9.25 line
   path M9.5 10.75h5a1.25 1.25 0 0 1 1.2 1.6l-.6 2a2 2 0 0 1-1.9 1.4h-2.4a2 2 0 0 1-1.9-1.4l-.6-2a1.25 1.25 0 0 1 1.2-1.6z body
   path M8.3 11.5C6.5 11.25 4.75 11 2.8 11 line
@@ -412,25 +456,27 @@ icon map in=travel tags=navigation,atlas,directions,location
   line 15 6.5 15 20
 
 icon map-pin in=travel tags=location,place,marker,address
-  motion 1300
-  key scale 0:1 .4:.86 .8:1 1:1 about=12,21.25
-  key y 0:0 .4:-2 .8:0 1:0
+  motion 1800
+  key y 0:0 .22:-1.4:throw .4:0:fall .48:-.4:throw .56:0:fall 1:0
+  key turn 0:0 .4:0 .48:5 .6:-3 .72:1.5 .82:0 1:0 ease=sine about=12,21.25
   path M12 21.25c-4.75-4.25-7.25-7.75-7.25-11.25a7.25 7.25 0 0 1 14.5 0c0 3.5-2.5 7-7.25 11.25z
   circle 12 10 2.75
 
 icon route in=travel tags=path,directions,journey,way
-  motion 2400
+  motion 2800
   circle 5.25 18.75 2.25
+  key scale 0:1 .06:.8 .14:1 1:1
   path M7.5 18.75h8.25a3.25 3.25 0 0 0 0-6.5h-7.5a3.25 3.25 0 0 1 0-6.5h2.25
-  play draw
-  key fade 0:1 .88:1 1:0
+  key draw 0:0 .08:0 .5:1 .82:1 1:2
   path M17 9.75c-2.2-1.9-3-3-3-4.25a3 3 0 0 1 6 0c0 1.25-.8 2.35-3 4.25z full
+  key scale 0:.1 .48:.1 .62:1:back 1:1 about=17,9.75
+  key fade 0:0 .48:0 .52:1 .88:1 .98:0 1:0
 
 icon compass in=travel tags=direction,navigate,north,explore
-  motion 3200
+  motion 2800
   circle 12 12 9.25
   path M16 8l-2.25 5.75L8 16l2.25-5.75z
-  key turn 0:0 .3:50 .55:-20 .8:8 1:0 about=12,12
+  key turn 0:0 .12:55 .28:-34 .44:20 .6:-10 .76:4 .9:0 1:0 ease=sine about=12,12
 
 icon signpost in=travel tags=directions,sign,guide,way
   path M5.25 5.5h10.5l3.5 2.25-3.5 2.25H5.25a.75.75 0 0 1-.75-.75v-3a.75.75 0 0 1 .75-.75z
@@ -583,15 +629,19 @@ icon stadium in=places tags=arena,sports,venue,match
   path M17 6.25V2.75h3 line
 
 icon lighthouse in=places tags=beacon,coast,harbor,guide
-  motion 2400
+  motion 3200
   path M9.25 10.25h5.5L16.5 21.25h-9z
   path M9.75 10.25V6.5h4.5v3.75z
   path M9 6.5L12 3l3 3.5z
   line 9 14.25 15.25 14.25
   line 8.25 18 15.75 18
   line 7.5 10.25 16.5 10.25
-  path M6.25 7.5L2.75 6.25M17.75 7.5l3.5-1.25
-  play blink
+  line 6.25 7.5 2.75 6.25
+  key scale 0:.3 .25:1 .5:.3 1:.3 ease=sine about=9.75,8.75
+  key fade 0:0 .12:1 .38:1 .5:0 1:0
+  line 17.75 7.5 21.25 6.25
+  key scale 0:.3 .25:1 .5:.3 1:.3 ease=sine about=14.25,8.75 delay=.5
+  key fade 0:0 .12:1 .38:1 .5:0 1:0 delay=.5
 
 icon windmill in=places tags=mill,netherlands,farm,flour
   motion 5000
@@ -651,8 +701,11 @@ icon theater in=places tags=stage,curtain,drama,performance
   line 2.75 19.75 21.25 19.75
 
 icon fountain in=places tags=water,park,plaza,square
+  motion 1800
   path M10.4 13.5V6.25a2.75 3.25 0 0 0-5.5 0v2
+  key draw 0:0 .4:1 .6:1 1:2 ease=linear
   path M13.6 13.5V6.25a2.75 3.25 0 0 1 5.5 0v2
+  key draw 0:0 .4:1 .6:1 1:2 ease=linear delay=.5
   path M2.75 13.5h18.5a5 5 0 0 1-5 4.5h-8.5a5 5 0 0 1-5-4.5z
   line 7.5 21.25 16.5 21.25
   line 12 18 12 21.25
@@ -675,6 +728,7 @@ icon city in=places tags=skyline,downtown,buildings,urban
   line 4.7 14.75 4.7 16 only=filled
 
 icon tower-crane in=places tags=crane,construction,building,site
+  motion 4600
   line 2.75 8 21.25 8
   line 2.75 8 8.5 3 21.25 8 r=.5
   line 6.5 8 6.5 21.25
@@ -683,7 +737,11 @@ icon tower-crane in=places tags=crane,construction,building,site
   line 4.25 21.25 12.75 21.25
   rect 2 8 3 4 .75 full w=0
   line 18 8 18 13 line
+  key x 0:0 .08:0 .38:-3 .52:-3 .82:0 1:0
+  key turn 0:0 .08:0 .18:-7 .3:5 .42:-3 .52:1 .62:7 .74:-5 .86:3 .95:-1 1:0 ease=sine about=18,8
   rect 15.5 13 5 4.25 .75 full w=0
+  key x 0:0 .08:0 .38:-3 .52:-3 .82:0 1:0
+  key turn 0:0 .08:0 .18:-7 .3:5 .42:-3 .52:1 .62:7 .74:-5 .86:3 .95:-1 1:0 ease=sine about=18,8
 
 icon playground in=places tags=slide,kids,park,play
   line 4 3.5 4 20.5
@@ -694,11 +752,12 @@ icon playground in=places tags=slide,kids,park,play
   path M8.75 8c4.75.5 4.5 5.25 6 8.5.75 1.9 2 3 4 3h2.25
 
 icon swing in=places tags=playground,kids,park,play
-  motion 1800
+  motion 2000
   path M7 4.25L3.5 20.5M17 4.25L20.5 20.5
   line 4.5 4.25 19.5 4.25
   path M9.75 4.25V15.25M14.25 4.25V15.25M8.75 15.25h6.5
-  key turn 0:-7 .5:7 1:-7 about=12,4.25
+  key tall 0:1 .25:.8 .5:1 .75:.8 1:1 ease=sine about=12,4.25
+  key wide 0:1 .25:1.25 .5:1 .75:.85 1:1 ease=sine about=12,4.25
 
 icon ferris-wheel in=places tags=amusement-park,carnival,fair,ride
   motion 8000
@@ -929,14 +988,21 @@ icon trophy in=sport tags=winner,cup,champion,award
   path M11.25 14c0 3-1 4.75-3.5 6.75h8.5c-2.5-2-3.5-3.75-3.5-6.75z full
 
 icon whistle in=sport tags=referee,coach,foul,blow
-  motion 700
-  play shake
+  motion 1200
   path M9 9h12.25v3.25a1 1 0 0 1-.8 1l-5.25 1A6.25 6.25 0 1 1 9 9z
+  play vibrate by=.35 times=8
   circle 9 15.25 2.25
+  play vibrate by=.35 times=8
+  key x 0:0 .08:1.4 .18:-1.2 .28:1.2 .38:-1.4 .48:1 .6:0 1:0 ease=sine
+  key y 0:0 .13:-1.2 .23:.8 .33:-1 .43:1 .6:0 1:0 ease=sine
   line 13 9 13 11.5
+  play vibrate by=.35 times=8
   line 9 5.75 9 3.75 line
+  play radiate about=9,10
   line 5 6.5 4 4.75 line
+  play radiate about=9,10
   line 13 6.5 14 4.75 line
+  play radiate about=9,10
 
 icon goal in=sport tags=soccer,net,score,football
   path M2.75 19.5V6.5a1.5 1.5 0 0 1 1.5-1.5h15.5a1.5 1.5 0 0 1 1.5 1.5v13 line
@@ -1082,10 +1148,10 @@ icon kayak in=travel tags=canoe,paddle,rowing,river
   ellipse 20.75 14.75 2.2 .7 full turn=45 about=12,12
 
 icon speedometer in=travel tags=gauge,dashboard,speed,mph
-  motion 1800
+  motion 3200
   path M5.6 19.25a9.25 9.25 0 1 1 12.8 0z body
   path M12 14L16 9
-  key turn 0:-75 .6:10 .8:-6 1:-75 about=12,14
+  key turn 0:-78 .08:-78 .3:-14 .37:-30 .6:14 .66:9 .72:12 .78:10 .97:-78 1:-78 about=12,14
   dot 12 14 1.4
   dot 6.5 13 .9
   dot 8 8.75 .9
@@ -1093,12 +1159,16 @@ icon speedometer in=travel tags=gauge,dashboard,speed,mph
   dot 17.5 13 .9
 
 icon escalator in=travel tags=stairs,mall,moving-stairs,transit
-  motion 1400
+  motion 1800
   path M4.75 16.25h1.9a2 2 0 0 0 1.5-.65l7.2-7.95A2 2 0 0 1 16.85 7H19.25a2.25 2.25 0 0 1 0 4.5h-.9a2 2 0 0 0-1.5.65L9.65 20.1a2 2 0 0 1-1.5.65h-3.4a2.25 2.25 0 0 1 0-4.5z
   dot 7.75 4.5 1.9
-  key y 0:0 .5:1 1:0
+  key x 0:-1.1 1:2.1 ease=linear
+  key y 0:1 1:-2 ease=linear
+  key fade 0:0 .15:1 .82:1 1:0 ease=linear
   rect 6 7.5 3.5 6 1.75 full w=0
-  key y 0:0 .5:1 1:0
+  key x 0:-1.1 1:2.1 ease=linear
+  key y 0:1 1:-2 ease=linear
+  key fade 0:0 .15:1 .82:1 1:0 ease=linear
 
 icon beach in=travel tags=parasol,umbrella,vacation,seaside
   path M3.25 11.75a8.75 8.75 0 0 1 17.5 0z turn=-14 about=12,12
@@ -1131,19 +1201,19 @@ icon railroad-crossing in=travel tags=level-crossing,train,warning,crossbuck
   line 18 3.25 6 11.25 line w=1.9
   line 12 7.25 12 21.25 line
   circle 7.5 16 2.25 line
-  key fade 0:1 .5:.2 1:1
+  key fade 0:1 .42:1 .5:.2 .92:.2 1:1
   circle 16.5 16 2.25 full
-  key fade 0:.2 .5:1 1:.2
+  key fade 0:.2 .42:.2 .5:1 .92:1 1:.2
   line 9.75 16 14.25 16 line
 
 icon toll-gate in=travel tags=barrier,boom-gate,checkpoint,parking fit=auto
-  motion 2600
+  motion 3200
   rect 6 9.5 15.75 3.5 1 turn=-24 about=6,11.25
-  key turn 0:0 .35:22 .7:22 1:0 about=6,11.25
+  key turn 0:0 .15:0 .38:22:in .43:20 .48:22 .7:22 .95:0 1:0 about=6,11.25
   line 13.25 9.5 13.25 13 turn=-24 about=6,11.25
-  key turn 0:0 .35:22 .7:22 1:0 about=6,11.25
+  key turn 0:0 .15:0 .38:22:in .43:20 .48:22 .7:22 .95:0 1:0 about=6,11.25
   line 17.5 9.5 17.5 13 turn=-24 about=6,11.25
-  key turn 0:0 .35:22 .7:22 1:0 about=6,11.25
+  key turn 0:0 .15:0 .38:22:in .43:20 .48:22 .7:22 .95:0 1:0 about=6,11.25
   path M3.5 20.75V9a1.5 1.5 0 0 1 1.5-1.5H7A1.5 1.5 0 0 1 8.5 9V20.75z over
   dot 6 11.25
   line 2.25 20.75 21.75 20.75
@@ -1199,17 +1269,27 @@ icon hurdle in=sport tags=athletics,track,obstacle,jump
   line 6 14 18 14
 
 icon gymnastic-rings in=sport tags=gymnastics,rings,calisthenics,pull-up
+  motion 2400
   line 2.75 3.25 21.25 3.25
   line 7 3.25 7 13 line
+  play swing by=8 about=7,3.25
   line 17 3.25 17 13 line
+  play swing by=8 about=17,3.25 delay=.04
   circle 7 16.75 3.75 line
+  play swing by=8 about=7,3.25
   circle 17 16.75 3.75 line
+  play swing by=8 about=17,3.25 delay=.04
 
 icon punching-bag in=sport tags=boxing,heavy-bag,training,gym
+  motion 1800
   path M9 9L12 3.25 15 9 line
+  play ring by=9 about=12,3.25
   rect 7.5 9 9 12.25 2.25
+  play ring by=9 about=12,3.25
   line 7.5 12.25 16.5 12.25
+  play ring by=9 about=12,3.25
   line 7.5 17.75 16.5 17.75
+  play ring by=9 about=12,3.25
   line 9.25 3.25 14.75 3.25
 
 icon billiards in=sport tags=pool,eight-ball,snooker,cue
@@ -1279,8 +1359,10 @@ icon car-battery in=travel tags=power,vehicle,charge,terminal
   line 14.5 13.5 18.5 13.5
 
 icon windshield-wiper in=travel tags=car,rain,windscreen,wash
+  motion 1600
   path M5.75 4.25c4-1 8.5-1 12.5 0L21.25 16c-6-1.5-12.5-1.5-18.5 0z r=1.5
   use travel-wiper over turn=-27 about=15,20.5
+  key turn 0:0 .45:35 .5:35 .95:0 1:0 about=15,20.5
   dot 15 20.5 1.5
 
 icon headlight in=travel tags=car,beam,lamp,lights
@@ -1482,10 +1564,15 @@ icon campsite in=travel tags=camping,tent,tree,outdoors
   line 1.75 20.25 22.25 20.25 line
 
 icon car-horn in=travel tags=honk,beep,klaxon,sound
+  motion 1200
   line 2.75 9.5 2.75 14.5
+  play vibrate by=.25 times=8
   line 2.75 12 9 12
+  play vibrate by=.25 times=8
   path M8 12C11.5 12 14.5 10 17 6.25V17.75C14.5 14 11.5 12 8 12z full
+  play vibrate by=.25 times=8
   path M20.25 9.25a5 5 0 0 1 0 5.5 line
+  play radiate by=.9 about=13,12
 
 icon accelerator-pedal in=travel tags=gas,throttle,brake,speed,car
   path M16 7.5h3.5a1.5 1.5 0 0 1 1.5 1.4l.6 10.35a1.9 1.9 0 0 1-1.9 2H15.8a1.9 1.9 0 0 1-1.9-2L14.5 8.9A1.5 1.5 0 0 1 16 7.5z

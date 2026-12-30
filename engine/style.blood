@@ -17,6 +17,12 @@ pub struct Mark {
     pub width: f64 = 1.0
     /// Outermost first, each with its pivot set.
     pub tracks: Vec<Track> = []
+    /// What the mark shows through while it moves, in canvas units. Empty shows all of it.
+    pub window: Path = Path {}
+    /// How many of the tracks move the window too.
+    pub carried: u64 = 0
+    /// Stands still on purpose.
+    pub held: bool = false
     /// Index of the icon layer this came from.
     pub layer: u64 = 0
 }
@@ -283,27 +289,49 @@ pub fn Layer.placements(l: Layer, pivot: Pt) -> Vec<Affine> {
 }
 
 /// Tracks written in one space, carried by `m` to another. `rest` is the pivot of tracks that name none.
-priv fn carry(tracks: Vec<Track>, m: Affine, rest: Pt, mut out: Vec<Track>) {
+priv fn carry(tracks: Vec<Track>, m: Affine, rest: Pt, box: Box2, mut out: Vec<Track>) {
     let flip = if m.a * m.d - m.b * m.c < 0.0 { -1.0 } else { 1.0 }
+    // A quarter turn swaps width and height.
+    let lies = m.b.abs() > m.a.abs()
     for t in tracks {
-        let about: Option<Pt> = .Some(if t.about is .Some(p) { m.apply(p) } else { rest })
+        let c = box.center()
+        let own = if t.about is .Some(p) { m.apply(p) } else if box.is_empty() { rest } else {
+            match t.side { .Middle => rest, .Top => pt(c.x, box.y0), .Bottom => pt(c.x, box.y1), .Left => pt(box.x0, c.y), .Right => pt(box.x1, c.y) }
+        }
+        let about: Option<Pt> = .Some(own)
         match t.prop {
             .X | .Y => {
                 let dx = if t.prop is .X { m.a } else { m.c }
                 let dy = if t.prop is .X { m.b } else { m.d }
-                if dx.abs() > 0.000001 { out.push(Track { prop: .X, keys: [Key { t: k.t, v: k.v * dx } for k in t.keys], ease: t.ease, about }) }
-                if dy.abs() > 0.000001 { out.push(Track { prop: .Y, keys: [Key { t: k.t, v: k.v * dy } for k in t.keys], ease: t.ease, about }) }
+                if dx.abs() > 0.000001 { out.push(Track { prop: .X, keys: [Key { t: k.t, v: k.v * dx, ease: k.ease } for k in t.keys], ease: t.ease, about, delay: t.delay }) }
+                if dy.abs() > 0.000001 { out.push(Track { prop: .Y, keys: [Key { t: k.t, v: k.v * dy, ease: k.ease } for k in t.keys], ease: t.ease, about, delay: t.delay }) }
             }
-            .Turn => out.push(Track { prop: .Turn, keys: [Key { t: k.t, v: k.v * flip } for k in t.keys], ease: t.ease, about })
-            _ => out.push(Track { prop: t.prop, keys: t.keys.clone(), ease: t.ease, about })
+            .Turn => out.push(Track { prop: .Turn, keys: [Key { t: k.t, v: k.v * flip, ease: k.ease } for k in t.keys], ease: t.ease, about, delay: t.delay })
+            .Wide | .Tall => out.push(Track { prop: if (t.prop is .Wide) != lies { .Wide } else { .Tall }, keys: t.keys.clone(), ease: t.ease, about, delay: t.delay })
+            _ => out.push(Track { prop: t.prop, keys: t.keys.clone(), ease: t.ease, about, delay: t.delay })
         }
     }
+}
+
+/// Whether a track turns about a side, which takes the size of the drawing to find.
+priv fn sided(tracks: Vec<Track>) -> bool { tracks.any(|t| t.about is .None && !(t.side is .Middle)) }
+
+/// The box around everything a drawing shows, placed by `m`.
+priv fn drawn_box(lib: Library, icon: Icon, m: Affine, width: f64) -> Box2 {
+    let marks: Vec<Mark> = []
+    marks_into(lib, icon, Frame { m }, width, mut 0, mut marks)
+    let all = Path {}
+    for x in marks { for c in x.path.contours { all.contours.push(c.clone()) } }
+    all.bounds()
 }
 
 /// What a `use` hands down to the layers of the part.
 priv struct Frame {
     m: Affine = Affine {}
     tracks: Vec<Track> = []
+    window: Path = Path {}
+    carried: u64 = 0
+    held: bool = false
     role: Role = .Auto
     only: Option<Look> = .None
     width: f64 = 1.0
@@ -321,19 +349,23 @@ priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut front
         let role = if l.role is .Auto { frame.role } else { l.role }
         let only = if l.only is .None { frame.only } else { l.only }
         let spots = l.placements(mid)
+        let held = l.held || frame.held
+        let window = if l.inside is .Some(b) { opening(b).map(frame.m) } else { frame.window.clone() }
+        let carried = if l.inside is .Some(_) { frame.tracks.len() } else { frame.carried }
         if l.shape is .Use(name) {
             let .Some(part) = lib.drawing(name) else { continue }
             let group: Vec<Mark> = []
-            for spot in spots {
-                let m = frame.m.after(spot)
+            for i in 0..spots.len() {
+                let m = frame.m.after(spots[i])
                 let tracks = frame.tracks.clone()
-                carry(l.tracks, frame.m, m.apply(mid), mut tracks)
-                carry(part.tracks, m, m.apply(mid), mut tracks)
-                marks_into(lib, part, Frame { m, tracks, role, only, width: frame.width * l.width, layer: .Some(layer), depth: frame.depth + 1 }, width, mut fronts, mut group)
+                let box = if sided(l.tracks) || sided(part.tracks) { drawn_box(lib, part, m, width) } else { Box2 {} }
+                carry(later(l.tracks, l.stagger * (i % l.copies).to_f64()), frame.m, m.apply(mid), box, mut tracks)
+                carry(part.tracks, m, m.apply(mid), box, mut tracks)
+                marks_into(lib, part, Frame { m, tracks, window: window.clone(), carried, held, role, only, width: frame.width * l.width, layer: .Some(layer), depth: frame.depth + 1 }, width, mut fronts, mut group)
             }
             if l.over {
                 fronts += 1
-                for g in group { if !g.halo { out.push(Mark { path: g.path.clone(), role: g.role, dot: g.dot, full: g.full, halo: true, front: fronts, only: g.only, width: g.width, tracks: g.tracks.clone(), layer }) } }
+                for g in group { if !g.halo { out.push(Mark { path: g.path.clone(), role: g.role, dot: g.dot, full: g.full, halo: true, front: fronts, only: g.only, width: g.width, tracks: g.tracks.clone(), window: g.window.clone(), carried: g.carried, layer }) } }
                 for i in 0..group.len() {
                     if group[i].over || group[i].halo { continue }
                     group[i].over = true
@@ -349,20 +381,46 @@ priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut front
         } else {
             l.shape.path(l.round, Turning { radius: lib.family.radius, smooth: lib.family.smooth })
         }
-        let path = Path {}
-        for spot in spots {
-            let q = place(base, frame.m.after(spot))
-            path.contours.append_move(move q.contours)
-        }
-        let tracks = frame.tracks.clone()
-        // A layer turns and grows about its own middle unless told otherwise.
-        carry(l.tracks, frame.m, path.bounds().center(), mut tracks)
         if l.over { fronts += 1 }
         let front = if l.over { fronts } else { 0 }
-        let mark = Mark { path, role, dot, full: l.full, over: l.over, front, only, width: frame.width * l.width, tracks, layer }
-        if l.over { out.push(Mark { path: mark.path.clone(), role, dot, full: l.full, halo: true, front, only, width: mark.width, tracks: mark.tracks.clone(), layer }) }
-        out.push(move mark)
+        // Copies that take turns are marks of their own.
+        let turns = l.stagger > 0.0 && l.copies > 1 && !l.tracks.is_empty()
+        for turn in 0..(if turns { l.copies } else { 1 }) {
+            let path = Path {}
+            for i in 0..spots.len() {
+                if turns && i % l.copies != turn { continue }
+                let q = place(base, frame.m.after(spots[i]))
+                path.contours.append_move(move q.contours)
+            }
+            let tracks = frame.tracks.clone()
+            // A layer turns and grows about its own middle unless told otherwise.
+            carry(later(l.tracks, l.stagger * turn.to_f64()), frame.m, path.bounds().center(), path.bounds(), mut tracks)
+            let mark = Mark { path, role, dot, full: l.full, over: l.over, front, only, width: frame.width * l.width, tracks, window: window.clone(), carried, held, layer }
+            if l.over { out.push(Mark { path: mark.path.clone(), role, dot, full: l.full, halo: true, front, only, width: mark.width, tracks: mark.tracks.clone(), window: window.clone(), carried, layer }) }
+            out.push(move mark)
+        }
     }
+}
+
+priv fn opening(b: Box2) -> Path { Shape.Rect { x: b.x0, y: b.y0, w: b.w(), h: b.h(), r: 0.0 }.path(0.0) }
+
+/// The part of `shape` that shows through `window`.
+priv fn seen_through(shape: Path, window: Path) -> Path {
+    let rest = opening(Box2 { x0: -1000.0, y0: -1000.0, x1: 1000.0, y1: 1000.0 })
+    // Everything but the window, taken away.
+    let wall = fold_all([Ply { shape: rest }, Ply { mode: .Cut, shape: window.clone() }])
+    fold_all([Ply { shape: shape.clone() }, Ply { mode: .Cut, shape: wall.path }]).path
+}
+
+/// The same tracks, `by` later in the loop.
+priv fn later(tracks: Vec<Track>, by: f64) -> Vec<Track> {
+    let out = tracks.clone()
+    if by == 0.0 { return out }
+    for i in 0..out.len() {
+        out[i].delay += by
+        out[i].delay -= out[i].delay.floor()
+    }
+    out
 }
 
 /// The contour with its ends joined.
@@ -729,10 +787,11 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
     let mid = fam.center()
     let root = lib.root(icon, w)
     let tracks: Vec<Track> = []
-    carry(icon.tracks, root, root.apply(mid), mut tracks)
+    carry(icon.tracks, root, root.apply(mid), if sided(icon.tracks) { drawn_box(lib, icon, root, w) } else { Box2 {} }, mut tracks)
     let all: Vec<Mark> = []
     let fronts: u64 = 0
     marks_into(lib, icon, Frame { m: root, tracks }, w, mut fronts, mut all)
+    if icon.once { for i in 0..all.len() { all[i].tracks = [t.waited() for t in all[i].tracks] } }
     let d = Drawing { corners: style.corners, grid: fam.grid }
     let regions: Vec<Region> = []
     // Where the regions of each front begin.
@@ -929,6 +988,8 @@ priv fn line_look(m: Mark, i: u64, lw: f64, gap: f64) -> Stroke {
 
 /// How much of a line shows for a `draw` value. Slightly behind it, so round caps start hidden.
 pub fn drawn_part(v: f64) -> f64 { std.f64.clamp(1.0 - 1.2 * (1.0 - v), 0.0, 1.0) }
+/// Where what is left of a line begins, once it leaves again.
+pub fn gone_part(v: f64) -> f64 { std.f64.clamp(1.2 * (v - 1.0), 0.0, 1.0) }
 
 priv fn plies_of(d: Drawing, strokes: Vec<Stroke>, t: Option<f64>) -> Vec<Ply> {
     let out: Vec<Ply> = []
@@ -939,21 +1000,27 @@ priv fn plies_of(d: Drawing, strokes: Vec<Stroke>, t: Option<f64>) -> Vec<Ply> {
         if pose.fade <= 0.0 { continue }
         let nib = Nib { width: s.width, corners: d.corners }
         let moved = !pose.place.is_identity()
+        let start = out.len()
         let shape = Path {}
         if s.paint is .Fill | .Both {
             shape = m.path.shut()
-            if pose.draw < 1.0 {
-                // The surface fades in while its outline is drawn.
-                if pose.draw > 0.0 { out.push(Ply { mode: s.mode, shape: if moved { shape.map(pose.place) } else { shape.clone() }, alpha: pose.fade * pose.draw }) }
+            if pose.draw != 1.0 {
+                // The surface fades in while its outline is drawn, and out as it leaves.
+                let show = if pose.draw < 1.0 { pose.draw } else { 2.0 - pose.draw }
+                if show > 0.0 { out.push(Ply { mode: s.mode, shape: if moved { shape.map(pose.place) } else { shape.clone() }, alpha: pose.fade * show }) }
                 shape = Path {}
             }
         }
         if s.paint is .Stroke | .Both {
-            let line = if pose.draw < 1.0 { Path { contours: [c.drawn(drawn_part(pose.draw)) for c in m.path.contours] } } else { m.path.clone() }
+            let line = if pose.draw != 1.0 { Path { contours: [c.window(gone_part(pose.draw), drawn_part(pose.draw)) for c in m.path.contours] } } else { m.path.clone() }
             let ink = line.ink(nib)
             shape.contours.append_move(move ink.contours)
         }
         if !shape.is_empty() { out.push(Ply { mode: s.mode, shape: if moved { shape.map(pose.place) } else { shape }, alpha: pose.fade }) }
+        if t is .Some(x) && !m.window.is_empty() {
+            let window = if m.carried == 0 { m.window.clone() } else { m.window.map(pose_at([m.tracks[i].clone() for i in 0..m.carried], x, mid).place) }
+            for i in start..out.len() { out[i].shape = seen_through(out[i].shape, window) }
+        }
     }
     out
 }

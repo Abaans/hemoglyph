@@ -1,68 +1,389 @@
-/// Motion: presets, easing, and where a track is at a moment.
+/// Motion: the moves things make, easing, and where a track is at a moment.
 namespace glyphemia
 
-pub const PRESETS: str = "draw spin ring pulse beat bounce shake float blink pop nudge-up nudge-down nudge-left nudge-right"
+pub const PRESETS: str = "draw flow spin tick swing ring sway shake vibrate wobble bounce float strike press stream drip drift rise flicker burst radiate twinkle flash blink wink pulse beat breathe flap pop nudge-up nudge-down nudge-left nudge-right"
 
-priv fn track(prop: Prop, keys: Vec<Key>, ease: Ease, about: Option<Pt>) -> Track { Track { prop, keys: keys.clone(), ease, about } }
+/// One `play` line: a named move and how far, from where, when and how often.
+pub struct Move {
+    pub name: str
+    /// One number, or two for a direction. Empty takes the move's own reach.
+    pub by: Vec<f64> = []
+    pub about: Option<Pt> = .None
+    pub side: Side = .Middle
+    pub delay: f64 = 0.0
+    /// The share of the loop it takes. Before and after, it holds still.
+    pub from: f64 = 0.0
+    pub to: f64 = 1.0
+    /// Zero takes the move's own count.
+    pub times: u64 = 0
+}
+
 @inline priv fn k(t: f64, v: f64) -> Key { Key { t, v } }
+/// A key reached with an ease of its own.
+@inline priv fn by(t: f64, v: f64, e: Ease) -> Key { Key { t, v, ease: .Some(e) } }
 
-/// The tracks a preset stands for. An unknown name gives none.
-pub fn preset(name: str, about: Option<Pt>) -> Vec<Track> {
-    match name {
-        "draw" => [track(.Draw, [k(0.0, 0.0), k(0.7, 1.0), k(1.0, 1.0)], .InOut, about)]
-        "spin" => [track(.Turn, [k(0.0, 0.0), k(1.0, 360.0)], .Linear, about)]
-        "ring" => [track(.Turn, [k(0.0, 0.0), k(0.12, 14.0), k(0.28, -12.0), k(0.44, 9.0), k(0.6, -6.0), k(0.76, 3.0), k(1.0, 0.0)], .InOut, about)]
-        "pulse" => [track(.Scale, [k(0.0, 1.0), k(0.5, 0.88), k(1.0, 1.0)], .InOut, about)]
-        "beat" => [track(.Scale, [k(0.0, 1.0), k(0.14, 0.86), k(0.28, 1.0), k(0.42, 0.9), k(0.7, 1.0), k(1.0, 1.0)], .Out, about)]
-        "bounce" => [track(.Y, [k(0.0, 0.0), k(0.3, -2.0), k(0.55, 0.0), k(0.7, -0.75), k(0.85, 0.0), k(1.0, 0.0)], .InOut, about)]
-        "shake" => [track(.X, [k(0.0, 0.0), k(0.15, -1.5), k(0.35, 1.5), k(0.55, -1.0), k(0.75, 0.6), k(1.0, 0.0)], .InOut, about)]
-        "float" => [track(.Y, [k(0.0, 0.0), k(0.5, -1.25), k(1.0, 0.0)], .InOut, about)]
-        "blink" => [track(.Fade, [k(0.0, 1.0), k(0.45, 0.15), k(0.9, 1.0), k(1.0, 1.0)], .InOut, about)]
-        "pop" => [track(.Scale, [k(0.0, 0.4), k(0.6, 1.0), k(1.0, 1.0)], .Back, about), track(.Fade, [k(0.0, 0.0), k(0.25, 1.0), k(1.0, 1.0)], .Out, about)]
-        "nudge-up" => [track(.Y, [k(0.0, 0.0), k(0.35, -2.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut, about)]
-        "nudge-down" => [track(.Y, [k(0.0, 0.0), k(0.35, 2.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut, about)]
-        "nudge-left" => [track(.X, [k(0.0, 0.0), k(0.35, -2.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut, about)]
-        "nudge-right" => [track(.X, [k(0.0, 0.0), k(0.35, 2.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut, about)]
+priv fn Move.reach(m: Move, own: f64) -> f64 { if m.by.is_empty() { own } else { m.by[0] } }
+
+/// How far a move goes. One number keeps the move's own direction.
+priv fn Move.way(m: Move, own: Pt) -> Pt {
+    if m.by.len() > 1 { return pt(m.by[0], m.by[1]) }
+    if m.by.is_empty() { return own }
+    own.mul(m.by[0] / own.dist(Pt {}))
+}
+
+/// One share of a path across the canvas, on both axes. An axis that does not move gets no track.
+priv fn path_of(way: Pt, shares: Vec<Key>, ease: Ease) -> Vec<Track> {
+    let out: Vec<Track> = []
+    if way.x != 0.0 { out.push(Track { prop: .X, keys: [Key { t: s.t, v: s.v * way.x, ease: s.ease } for s in shares], ease }) }
+    if way.y != 0.0 { out.push(Track { prop: .Y, keys: [Key { t: s.t, v: s.v * way.y, ease: s.ease } for s in shares], ease }) }
+    out
+}
+
+/// A swing that dies out. Every swing takes as long as the one before, as a pendulum's do.
+priv fn dying(a: f64) -> Vec<Key> {
+    [k(0.0, 0.0), by(0.06, a, .Throw), k(0.2, a * -0.8), k(0.34, a * 0.6), k(0.48, a * -0.42), k(0.62, a * 0.26), k(0.76, a * -0.12), k(0.88, 0.0), k(1.0, 0.0)]
+}
+
+/// The same keys `n` times over. Where the end is not the start, it goes back at once.
+priv fn again(keys: Vec<Key>, n: u64) -> Vec<Key> {
+    let out = keys.clone()
+    let last = keys[keys.len() - 1].v
+    for i in 1..n {
+        for j in 0..keys.len() {
+            let q = keys[j]
+            if j == 0 && q.v == last { continue }
+            out.push(Key { t: q.t + i.to_f64() + (if j == 0 { 0.001 } else { 0.0 }), v: q.v, ease: if j == 0 { .Some(.Hold) } else { q.ease } })
+        }
+    }
+    for i in 0..out.len() { out[i].t = out[i].t / n.to_f64() }
+    out
+}
+
+/// The tracks a move stands for. An unknown name gives none.
+pub fn Move.tracks(m: Move) -> Vec<Track> {
+    let side: Side = .Middle
+    let n = m.times
+    let out: Vec<Track> = match m.name {
+        // Lines.
+        "draw" => [Track { prop: .Draw, keys: [k(0.0, 0.0), k(0.7, 1.0), k(1.0, 1.0)] }]
+        "flow" => [Track { prop: .Draw, keys: [k(0.0, 0.0), k(0.5, 1.0), k(1.0, 2.0)], ease: .Linear }]
+        // Around a pivot.
+        "spin" => [Track { prop: .Turn, keys: [k(0.0, 0.0), k(1.0, m.reach(360.0))], ease: .Linear }]
+        "tick" => {
+            let count = if n == 0 { 12 } else { n }
+            let each = m.reach(360.0) / count.to_f64()
+            let keys: Vec<Key> = [k(0.0, 0.0)]
+            for i in 0..count {
+                let at = i.to_f64()
+                keys.push(k((at + 0.7) / count.to_f64(), at * each))
+                keys.push(by((at + 1.0) / count.to_f64(), (at + 1.0) * each, .Back))
+            }
+            [Track { prop: .Turn, keys, ease: .Linear }]
+        }
+        "swing" => {
+            let a = m.reach(12.0)
+            [Track { prop: .Turn, keys: [k(0.0, -a), k(0.5, a), k(1.0, -a)], ease: .Sine }]
+        }
+        "ring" => [Track { prop: .Turn, keys: dying(m.reach(16.0)), ease: .Sine }]
+        "sway" => {
+            side = .Bottom
+            let a = m.reach(5.0)
+            [Track { prop: .Turn, keys: [k(0.0, 0.0), k(0.3, a), k(0.5, a * 0.45), k(0.7, a * 0.85), k(1.0, 0.0)], ease: .Sine }]
+        }
+        "strike" => {
+            let a = m.reach(-20.0)
+            [Track { prop: .Turn, keys: [k(0.0, 0.0), k(0.42, a), k(0.5, a), by(0.62, 0.0, .Fall), by(0.7, a * 0.16, .Throw), by(0.78, 0.0, .Fall), k(1.0, 0.0)], ease: .Sine }]
+        }
+        // From side to side, or up and down.
+        "shake" => path_of(m.way(pt(1.5, 0.0)), [k(0.0, 0.0), k(0.08, -1.0), k(0.22, 1.0), k(0.36, -0.7), k(0.5, 0.45), k(0.64, -0.25), k(0.78, 0.1), k(0.88, 0.0), k(1.0, 0.0)], .Sine)
+        "vibrate" => {
+            let count = if n == 0 { 14 } else { n }
+            let keys: Vec<Key> = [k(0.0, 0.0)]
+            for i in 0..count { keys.push(k(0.6 * (i.to_f64() + 0.5) / count.to_f64(), if i % 2 == 0 { -1.0 } else { 1.0 })) }
+            keys.push(k(0.6, 0.0))
+            keys.push(k(1.0, 0.0))
+            path_of(m.way(pt(0.6, 0.0)), keys, .Linear)
+        }
+        "float" => path_of(m.way(pt(0.0, -1.25)), [k(0.0, 0.0), k(0.5, 1.0), k(1.0, 0.0)], .Sine)
+        "press" => path_of(m.way(pt(0.0, 1.0)), [k(0.0, 0.0), k(0.25, 0.0), by(0.38, 1.0, .Fall), k(0.55, 1.0), by(0.72, 0.0, .Throw), k(1.0, 0.0)], .Sine)
+        "nudge-up" => path_of(m.way(pt(0.0, -2.0)), [k(0.0, 0.0), k(0.35, 1.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut)
+        "nudge-down" => path_of(m.way(pt(0.0, 2.0)), [k(0.0, 0.0), k(0.35, 1.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut)
+        "nudge-left" => path_of(m.way(pt(-2.0, 0.0)), [k(0.0, 0.0), k(0.35, 1.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut)
+        "nudge-right" => path_of(m.way(pt(2.0, 0.0)), [k(0.0, 0.0), k(0.35, 1.0), k(0.7, 0.0), k(1.0, 0.0)], .InOut)
+        // Each bounce keeps half the speed, so it takes half the time and reaches a quarter of the height.
+        "bounce" => {
+            side = .Bottom
+            let t = path_of(m.way(pt(0.0, -3.5)), [k(0.0, 0.0), by(0.28, 1.0, .Throw), by(0.56, 0.0, .Fall), by(0.7, 0.25, .Throw), by(0.84, 0.0, .Fall), by(0.91, 0.0625, .Throw), by(0.98, 0.0, .Fall), k(1.0, 0.0)], .Linear)
+            t.push(Track { prop: .Tall, keys: [k(0.0, 0.9), k(0.08, 1.05), k(0.28, 1.0), k(0.52, 1.04), k(0.57, 0.88), k(0.64, 1.0), k(0.82, 1.0), k(0.85, 0.95), k(0.9, 1.0), k(0.97, 1.0), k(1.0, 0.9)], ease: .Sine })
+            t.push(Track { prop: .Wide, keys: [k(0.0, 1.08), k(0.08, 0.96), k(0.28, 1.0), k(0.52, 0.97), k(0.57, 1.1), k(0.64, 1.0), k(0.82, 1.0), k(0.85, 1.04), k(0.9, 1.0), k(0.97, 1.0), k(1.0, 1.08)], ease: .Sine })
+            t
+        }
+        // What a thing gives off.
+        "stream" => {
+            let t = path_of(m.way(pt(0.0, 4.0)), [k(0.0, -0.5), k(1.0, 0.5)], .Linear)
+            t.push(Track { prop: .Fade, keys: [k(0.0, 0.0), k(0.2, 1.0), k(0.8, 1.0), k(1.0, 0.0)], ease: .Linear })
+            t
+        }
+        "drip" => {
+            side = .Top
+            let t = path_of(m.way(pt(0.0, 5.0)), [k(0.0, 0.0), k(0.4, 0.0), k(0.8, 1.0), k(1.0, 1.0)], .Fall)
+            t.push(Track { prop: .Scale, keys: [k(0.0, 0.2), k(0.4, 1.0), k(1.0, 1.0)], ease: .Throw })
+            t.push(Track { prop: .Fade, keys: [k(0.0, 0.0), k(0.08, 1.0), k(0.74, 1.0), k(0.82, 0.0), k(1.0, 0.0)], ease: .Linear })
+            t
+        }
+        "drift" => {
+            let t = path_of(m.way(pt(0.0, 4.0)), [k(0.0, -0.5), k(1.0, 0.5)], .Linear)
+            t.push(Track { prop: .X, keys: [k(0.0, 0.0), by(0.25, 0.9, .Throw), k(0.75, -0.9), by(1.0, 0.0, .Fall)], ease: .Sine })
+            t.push(Track { prop: .Fade, keys: [k(0.0, 0.0), k(0.2, 1.0), k(0.8, 1.0), k(1.0, 0.0)], ease: .Linear })
+            t
+        }
+        "rise" => {
+            let t = path_of(m.way(pt(0.0, -3.5)), [k(0.0, -0.45), k(1.0, 0.55)], .Linear)
+            t.push(Track { prop: .X, keys: [k(0.0, 0.0), by(0.25, 0.5, .Throw), k(0.75, -0.5), by(1.0, 0.0, .Fall)], ease: .Sine })
+            t.push(Track { prop: .Scale, keys: [k(0.0, 0.8), k(1.0, 1.12)], ease: .Linear })
+            t.push(Track { prop: .Fade, keys: [k(0.0, 0.0), k(0.25, 1.0), k(0.6, 1.0), k(1.0, 0.0)], ease: .Linear })
+            t
+        }
+        "burst" => [
+            Track { prop: .Y, keys: [k(0.0, 0.0), k(0.45, 0.0), k(1.0, m.reach(1.5))], ease: .Fall }
+            Track { prop: .Scale, keys: [k(0.0, 0.15), k(0.45, 1.0), k(1.0, 1.06)], ease: .Throw }
+            Track { prop: .Fade, keys: [k(0.0, 0.0), k(0.08, 1.0), k(0.65, 1.0), k(0.95, 0.0), k(1.0, 0.0)], ease: .Linear }
+        ]
+        "radiate" => {
+            let count = if n == 0 { 1 } else { n }
+            let small = m.reach(0.72)
+            let grow: Vec<Key> = []
+            let fade: Vec<Key> = []
+            for i in 0..count {
+                let a = i.to_f64() / count.to_f64()
+                let d = 1.0 / count.to_f64()
+                // Back to the start while nothing shows.
+                grow.push(if i == 0 { k(0.0, small) } else { by(a + 0.001, small, .Hold) })
+                grow.push(k(a + d * 0.999, 1.12))
+                fade.push(k(a, 0.0))
+                fade.push(k(a + d * 0.2, 1.0))
+                fade.push(k(a + d * 0.5, 1.0))
+            }
+            grow[grow.len() - 1].t = 1.0
+            fade.push(k(1.0, 0.0))
+            [Track { prop: .Scale, keys: grow, ease: .Linear }, Track { prop: .Fade, keys: fade, ease: .Linear }]
+        }
+        // Heat, light and life.
+        "flicker" => {
+            side = .Bottom
+            let a = m.reach(0.12)
+            [
+                Track { prop: .Turn, keys: [k(0.0, 0.0), k(0.2, a * 16.0), k(0.42, a * -18.0), k(0.62, a * 12.0), k(0.82, a * -12.0), k(1.0, 0.0)], ease: .Sine }
+                Track { prop: .Tall, keys: [k(0.0, 1.0), k(0.14, 1.0 + a * 0.6), k(0.28, 1.0 - a), k(0.46, 1.0 + a * 0.8), k(0.6, 1.0 - a * 0.5), k(0.8, 1.0 + a * 0.4), k(1.0, 1.0)], ease: .Sine }
+                Track { prop: .Wide, keys: [k(0.0, 1.0), k(0.14, 1.0 - a * 0.5), k(0.28, 1.0 + a * 0.6), k(0.46, 1.0 - a * 0.6), k(0.6, 1.0 + a * 0.3), k(0.8, 1.0 - a * 0.3), k(1.0, 1.0)], ease: .Sine }
+            ]
+        }
+        "twinkle" => [
+            Track { prop: .Scale, keys: [k(0.0, 1.0), k(0.5, m.reach(0.5)), k(1.0, 1.0)], ease: .Sine }
+            Track { prop: .Fade, keys: [k(0.0, 1.0), k(0.5, 0.35), k(1.0, 1.0)], ease: .Sine }
+        ]
+        "flash" => [Track { prop: .Fade, keys: [k(0.0, 1.0), k(0.06, 0.1), k(0.12, 1.0), k(0.18, 0.25), k(0.24, 1.0), k(0.7, 1.0), k(0.92, 0.35), k(1.0, 1.0)], ease: .Linear }]
+        "blink" => [Track { prop: .Fade, keys: [k(0.0, 1.0), k(0.45, 0.15), k(0.9, 1.0), k(1.0, 1.0)] }]
+        "wink" => [Track { prop: .Tall, keys: [k(0.0, 1.0), k(0.4, 1.0), by(0.47, 0.08, .Fall), by(0.58, 1.0, .Throw), k(1.0, 1.0)], ease: .Linear }]
+        "pulse" => [Track { prop: .Scale, keys: [k(0.0, 1.0), k(0.5, m.reach(0.88)), k(1.0, 1.0)], ease: .Sine }]
+        // The squeeze, the smaller second squeeze, then a rest as long as both.
+        "beat" => {
+            let a = 1.0 - m.reach(0.86)
+            [Track { prop: .Scale, keys: [k(0.0, 1.0), k(0.1, 1.0 - a), k(0.24, 1.0 + a * 0.25), k(0.34, 1.0 - a * 0.5), k(0.52, 1.0), k(1.0, 1.0)], ease: .Sine }]
+        }
+        "breathe" => {
+            let a = m.reach(0.92)
+            [Track { prop: .Scale, keys: [k(0.0, a), k(0.4, 1.0), k(0.48, 1.0), k(1.0, a)], ease: .Sine }]
+        }
+        "flap" => {
+            let count = if n == 0 { 1 } else { n }
+            let shut = m.reach(0.4)
+            let keys: Vec<Key> = [k(0.0, 1.0)]
+            for i in 0..count {
+                keys.push(k((i.to_f64() + 0.6) / count.to_f64(), shut))
+                keys.push(k((i.to_f64() + 1.0) / count.to_f64(), 1.0))
+            }
+            [Track { prop: .Wide, keys, ease: .Sine }]
+        }
+        "wobble" => {
+            side = .Bottom
+            let a = m.reach(0.12)
+            [
+                Track { prop: .Tall, keys: [k(0.0, 1.0), k(0.1, 1.0 - a), k(0.26, 1.0 + a * 0.7), k(0.42, 1.0 - a * 0.45), k(0.58, 1.0 + a * 0.25), k(0.74, 1.0 - a * 0.1), k(0.88, 1.0), k(1.0, 1.0)], ease: .Sine }
+                Track { prop: .Wide, keys: [k(0.0, 1.0), k(0.1, 1.0 + a * 0.8), k(0.26, 1.0 - a * 0.55), k(0.42, 1.0 + a * 0.35), k(0.58, 1.0 - a * 0.2), k(0.74, 1.0 + a * 0.08), k(0.88, 1.0), k(1.0, 1.0)], ease: .Sine }
+            ]
+        }
+        "pop" => [
+            Track { prop: .Scale, keys: [k(0.0, 0.4), k(0.6, 1.0), k(1.0, 1.0)], ease: .Back }
+            Track { prop: .Fade, keys: [k(0.0, 0.0), k(0.25, 1.0), k(1.0, 1.0)], ease: .Out }
+        ]
         _ => []
     }
+    if n > 1 && !(m.name is "tick" | "vibrate" | "radiate" | "flap") { for i in 0..out.len() { out[i].keys = again(out[i].keys, n) } }
+    if !(m.side is .Middle) { side = m.side }
+    for i in 0..out.len() {
+        out[i].about = m.about
+        if m.about is .None { out[i].side = side }
+        out[i].delay = m.delay
+        if m.from > 0.0 || m.to < 1.0 { out[i].keys = [Key { t: m.from + q.t * (m.to - m.from), v: q.v, ease: q.ease } for q in out[i].keys] }
+    }
+    if !out.is_empty() { out[0].play = m.text() }
+    out
+}
+
+/// The words after `play`.
+pub fn Move.text(m: Move) -> str {
+    let out = m.name.clone()
+    if m.by.len() == 1 { out = "$out by=${short(m.by[0], 4)}" }
+    if m.by.len() > 1 { out = "$out by=${short(m.by[0], 4)},${short(m.by[1], 4)}" }
+    if m.times > 0 { out = "$out times=${m.times}" }
+    if m.about is .Some(p) { out = "$out about=${short(p.x, 4)},${short(p.y, 4)}" } else if !(m.side is .Middle) { out = "$out about=${m.side.name()}" }
+    if m.from > 0.0 || m.to < 1.0 { out = "$out during=${short(m.from, 4)},${short(m.to, 4)}" }
+    if m.delay != 0.0 { out = "$out delay=${short(m.delay, 4)}" }
+    out
+}
+
+/// The tracks a move stands for, with nothing but its name.
+pub fn preset(name: str, about: Option<Pt>) -> Vec<Track> { Move { name: name.clone(), about }.tracks() }
+
+pub fn Side.name(s: Side) -> str {
+    match s { .Middle => "middle", .Top => "top", .Bottom => "bottom", .Left => "left", .Right => "right" }
+}
+
+pub fn Side.parse(s: str) -> Option<Side> {
+    match s { "middle" => .Some(.Middle), "top" => .Some(.Top), "bottom" => .Some(.Bottom), "left" => .Some(.Left), "right" => .Some(.Right), _ => .None }
 }
 
 /// The CSS `cubic-bezier` handles of an ease.
 pub fn Ease.handles(e: Ease) -> (f64, f64, f64, f64) {
     match e {
-        .Linear => (0.0, 0.0, 1.0, 1.0)
+        .Linear | .Hold => (0.0, 0.0, 1.0, 1.0)
         .In => (0.55, 0.0, 1.0, 0.45)
         .Out => (0.0, 0.55, 0.45, 1.0)
         .InOut => (0.45, 0.0, 0.55, 1.0)
         .Back => (0.34, 1.4, 0.64, 1.0)
+        .Sine => (0.364, 0.0, 0.636, 1.0)
+        // Constant pull: exactly half a parabola, gaining speed or losing it.
+        .Fall => (0.3333333333333333, 0.0, 0.6666666666666667, 0.3333333333333333)
+        .Throw => (0.3333333333333333, 0.6666666666666667, 0.6666666666666667, 1.0)
     }
 }
 
 pub fn Ease.at(e: Ease, x: f64) -> f64 {
-    if e is .Linear || x <= 0.0 || x >= 1.0 { return x }
+    if x <= 0.0 { return 0.0 }
+    if x >= 1.0 { return 1.0 }
+    if e is .Linear { return x }
+    if e is .Hold { return 0.0 }
     let (x1, y1, x2, y2) = e.handles()
+    let t = along_bezier(x1, x2, x)
+    let u = 1.0 - t
+    3.0 * u * u * t * y1 + 3.0 * u * t * t * y2 + t * t * t
+}
+
+/// How far along a curve from 0 to 1 with handles `a` and `b` the value `x` lies.
+priv fn along_bezier(a: f64, b: f64, x: f64) -> f64 {
     let lo: f64 = 0.0
     let hi: f64 = 1.0
     for _ in 0..30u64 {
         let t = (lo + hi) * 0.5
         let u = 1.0 - t
-        if 3.0 * u * u * t * x1 + 3.0 * u * t * t * x2 + t * t * t < x { lo = t } else { hi = t }
+        if 3.0 * u * u * t * a + 3.0 * u * t * t * b + t * t * t < x { lo = t } else { hi = t }
     }
-    let t = (lo + hi) * 0.5
-    let u = 1.0 - t
-    3.0 * u * u * t * y1 + 3.0 * u * t * t * y2 + t * t * t
+    (lo + hi) * 0.5
 }
 
-/// The value of a track at `t` from 0 to 1.
-pub fn Track.at(tr: Track, t: f64) -> f64 {
+/// The ease that leads to key `i`.
+pub fn Track.ease_to(tr: Track, i: u64) -> Ease { tr.keys[i].ease ?? tr.ease }
+
+/// The value of a track at `t` from 0 to 1 of the loop.
+pub fn Track.at(tr: Track, when: f64) -> f64 {
     let n = tr.keys.len()
+    let t = when
+    if tr.delay != 0.0 {
+        t -= tr.delay
+        if t < 0.0 { t += 1.0 }
+    }
     if t <= tr.keys[0].t { return tr.keys[0].v }
     for i in 1..n {
         let a = tr.keys[i - 1]
         let b = tr.keys[i]
-        if t <= b.t { return a.v + (b.v - a.v) * tr.ease.at((t - a.t) / (b.t - a.t)) }
+        if t <= b.t { return a.v + (b.v - a.v) * tr.ease_to(i).at((t - a.t) / (b.t - a.t)) }
     }
     tr.keys[n - 1].v
+}
+
+/// The same track for a motion that plays once: it waits, then runs faster and still ends with the rest.
+pub fn Track.waited(tr: Track) -> Track {
+    let out = tr.clone()
+    if tr.delay == 0.0 { return out }
+    out.keys = [Key { t: 0.0, v: tr.keys[0].v }]
+    for key in tr.keys { out.keys.push(Key { t: tr.delay + key.t * (1.0 - tr.delay), v: key.v, ease: key.ease }) }
+    out.delay = 0.0
+    out
+}
+
+/// A piece of a track between two keys: time across, value up, with its handles in place.
+@derive(Copy)
+pub struct Span { pub a: Pt, pub b: Pt, pub c: Pt, pub d: Pt, pub hold: bool = false }
+
+@inline priv fn mid_way(p: Pt, q: Pt, u: f64) -> Pt { p.add(q.sub(p).mul(u)) }
+
+priv fn Span.split(s: Span, u: f64) -> (Span, Span) {
+    let ab = mid_way(s.a, s.b, u)
+    let bc = mid_way(s.b, s.c, u)
+    let cd = mid_way(s.c, s.d, u)
+    let abc = mid_way(ab, bc, u)
+    let bcd = mid_way(bc, cd, u)
+    let m = mid_way(abc, bcd, u)
+    if s.hold { return (Span { a: s.a, b: s.a, c: pt(m.x, s.a.y), d: pt(m.x, s.a.y), hold: true }, Span { a: pt(m.x, s.a.y), b: pt(m.x, s.a.y), c: s.d, d: s.d, hold: true }) }
+    (Span { a: s.a, b: ab, c: abc, d: m }, Span { a: m, b: bcd, c: cd, d: s.d })
+}
+
+priv fn Span.moved(s: Span, by: f64) -> Span {
+    let v = pt(by, 0.0)
+    Span { a: s.a.add(v), b: s.b.add(v), c: s.c.add(v), d: s.d.add(v), hold: s.hold }
+}
+
+priv fn flat(t0: f64, t1: f64, v: f64) -> Span { Span { a: pt(t0, v), b: pt(t0, v), c: pt(t1, v), d: pt(t1, v), hold: true } }
+
+/// The whole loop as spans from 0 to 1 with the delay worked in, for formats that know no delay.
+/// A span that passes `at` in value is parted there.
+pub fn Track.spans(tr: Track, at: Option<f64>) -> Vec<Span> {
+    let all: Vec<Span> = []
+    let n = tr.keys.len()
+    if tr.keys[0].t > 0.0 { all.push(flat(0.0, tr.keys[0].t, tr.keys[0].v)) }
+    for i in 1..n {
+        let p = tr.keys[i - 1]
+        let q = tr.keys[i]
+        let e = tr.ease_to(i)
+        let (x1, y1, x2, y2) = e.handles()
+        let dt = q.t - p.t
+        let dv = q.v - p.v
+        let s = Span { a: pt(p.t, p.v), b: pt(p.t + x1 * dt, p.v + y1 * dv), c: pt(p.t + x2 * dt, p.v + y2 * dv), d: pt(q.t, q.v), hold: e is .Hold }
+        if at is .Some(v) && !s.hold && (p.v - v) * (q.v - v) < 0.0 {
+            let (x, y) = s.split(along_bezier(y1, y2, (v - p.v) / dv))
+            all.push(x)
+            all.push(y)
+        } else {
+            all.push(s)
+        }
+    }
+    if tr.keys[n - 1].t < 1.0 { all.push(flat(tr.keys[n - 1].t, 1.0, tr.keys[n - 1].v)) }
+    if tr.delay == 0.0 { return all }
+    // What ran past the end comes round to the start.
+    let cut = 1.0 - tr.delay
+    let late: Vec<Span> = []
+    let early: Vec<Span> = []
+    for s in all {
+        if s.d.x <= cut + 0.000001 { late.push(s.moved(tr.delay)) } else if s.a.x >= cut - 0.000001 { early.push(s.moved(tr.delay - 1.0)) } else {
+            let w = s.d.x - s.a.x
+            let (x, y) = s.split(along_bezier((s.b.x - s.a.x) / w, (s.c.x - s.a.x) / w, (cut - s.a.x) / w))
+            late.push(x.moved(tr.delay))
+            early.push(y.moved(tr.delay - 1.0))
+        }
+    }
+    early.append_move(move late)
+    early
 }
 
 /// Where a set of tracks puts a drawing at one moment.
@@ -70,6 +391,7 @@ pub fn Track.at(tr: Track, t: f64) -> f64 {
 pub struct Pose {
     pub place: Affine = Affine {}
     pub fade: f64 = 1.0
+    /// From 0 to 1 a line is drawn, from 1 to 2 it leaves again from its start.
     pub draw: f64 = 1.0
 }
 
@@ -83,8 +405,10 @@ pub fn pose_at(tracks: Vec<Track>, t: f64, center: Pt) -> Pose {
             .X => p.place = p.place.after(Affine.move_by(v, 0.0))
             .Y => p.place = p.place.after(Affine.move_by(0.0, v))
             .Scale => p.place = p.place.after(Affine.scale_at(v, v, c))
+            .Wide => p.place = p.place.after(Affine.scale_at(v, 1.0, c))
+            .Tall => p.place = p.place.after(Affine.scale_at(1.0, v, c))
             .Fade => p.fade *= std.f64.clamp(v, 0.0, 1.0)
-            .Draw => p.draw = std.f64.min(p.draw, std.f64.clamp(v, 0.0, 1.0))
+            .Draw => p.draw = std.f64.clamp(v, 0.0, 2.0)
         }
     }
     p

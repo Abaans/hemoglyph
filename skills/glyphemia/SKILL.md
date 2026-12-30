@@ -34,7 +34,8 @@ blood build glyphemia.cli.main --opt 1 --lto thin -o build/glyphemia
 4. **Check.** `glyphemia check LIB --json`. Each finding names a file, a line and a fix. Clear every error and warning: a family is held together by `check --strict`.
 5. **Draw a sheet.** `glyphemia sheet LIB --only WORDS -o sheet.png`.
 6. **Look.** Open the PNG and view it. Ask of each icon: would somebody name it without the label? Does it weigh the same as its neighbours? Does the filled look still show the details? If not, go back to step 3.
-7. **Build.** `glyphemia build LIB -o dist --weights all`. For one file, use `glyphemia render`.
+7. **Move it as the thing moves.** Only when the thing has a motion of its own. Read "Moving well" in the guide. Say in one sentence what happens and why, then give every shape its part: held, driven, following or given off. Then draw `glyphemia sheet LIB --only NAME, --moments 12 --looks outline -o strip.png`, view it, and follow each part from left to right.
+8. **Build.** `glyphemia build LIB -o dist --weights all`. For one file, use `glyphemia render`.
 
 A passing check does not mean the drawing is right. Never call an icon finished before you have looked at it.
 
@@ -56,6 +57,7 @@ A passing check does not mean the drawing is right. Never call an icon finished 
 
 ## Pitfalls
 
+- **Moving one part is not motion.** When a bell swings, its clapper follows and its sound spreads. When it rains, the drops fall. Go through every shape.
 - **Order matters.** Draw the big shape first, then its details. The filled look decides what is solid and what is cut out from what already lies underneath.
 - **Overlaps need `over`.** It clears a gap around the front shape. Without it, lines run into each other.
 - **`apply` replaces the whole icon.** To edit, start from `show` and send every line back.

@@ -159,7 +159,7 @@ priv fn Reader.say(mut r: Reader, level: Level, code: str, col: u64, move messag
 
 const SHAPES: str = "line poly rect circle ellipse arc dot star ngon gear path use"
 const STATEMENTS: str = "line poly rect circle ellipse arc dot star ngon gear path use motion key play"
-const WORDS: str = "auto body hole cut line invert full over at= scale= turn= about= repeat= step= mirror= w= r= only="
+const WORDS: str = "auto body hole cut line invert full over held at= scale= turn= about= repeat= step= stagger= inside= mirror= w= r= only="
 
 /// The word in `list` closest to `s`, when one is close enough to suggest.
 pub fn nearest(s: str, list: Vec<str>) -> Option<str> {
@@ -384,19 +384,61 @@ priv fn put_track(mut i: Icon, move t: Track) {
 }
 
 pub fn Prop.name(p: Prop) -> str {
-    match p { .Turn => "turn", .X => "x", .Y => "y", .Scale => "scale", .Fade => "fade", .Draw => "draw" }
+    match p { .Turn => "turn", .X => "x", .Y => "y", .Scale => "scale", .Wide => "wide", .Tall => "tall", .Fade => "fade", .Draw => "draw" }
 }
 
 pub fn Ease.name(e: Ease) -> str {
-    match e { .Linear => "linear", .In => "in", .Out => "out", .InOut => "inout", .Back => "back" }
+    match e { .Linear => "linear", .In => "in", .Out => "out", .InOut => "inout", .Back => "back", .Sine => "sine", .Fall => "fall", .Throw => "throw", .Hold => "hold" }
 }
 
 priv fn read_ease(s: str) -> Option<Ease> {
-    match s { "linear" => .Some(.Linear), "in" => .Some(.In), "out" => .Some(.Out), "inout" => .Some(.InOut), "back" => .Some(.Back), _ => .None }
+    match s { "linear" => .Some(.Linear), "in" => .Some(.In), "out" => .Some(.Out), "inout" => .Some(.InOut), "back" => .Some(.Back), "sine" => .Some(.Sine), "fall" => .Some(.Fall), "throw" => .Some(.Throw), "hold" => .Some(.Hold), _ => .None }
 }
 
 priv fn read_prop(s: str) -> Option<Prop> {
-    match s { "turn" => .Some(.Turn), "x" => .Some(.X), "y" => .Some(.Y), "scale" => .Some(.Scale), "fade" => .Some(.Fade), "draw" => .Some(.Draw), _ => .None }
+    match s { "turn" => .Some(.Turn), "x" => .Some(.X), "y" => .Some(.Y), "scale" => .Some(.Scale), "wide" => .Some(.Wide), "tall" => .Some(.Tall), "fade" => .Some(.Fade), "draw" => .Some(.Draw), _ => .None }
+}
+
+/// Reads one word of a `play` line into the move. False when it makes no sense.
+priv fn Move.take(mut m: Move, word: str) -> bool {
+    let (k, v) = pair(word)
+    match k {
+        "about" => {
+            if Side.parse(v) is .Some(s) { m.side = s; return true }
+            m.about = point(v)
+            m.about is .Some(_)
+        }
+        "by" => {
+            if number(v) is .Some(one) { m.by = [one]; return one != 0.0 }
+            let .Some(p) = point(v) else { return false }
+            m.by = [p.x, p.y]
+            !(p == Pt {})
+        }
+        "delay" => {
+            m.delay = number(v) ?? -1.0
+            m.delay >= 0.0 && m.delay < 1.0
+        }
+        "during" => {
+            let .Some(p) = point(v) else { return false }
+            m.from = p.x
+            m.to = p.y
+            p.x >= 0.0 && p.y <= 1.0 && p.y - p.x >= 0.02
+        }
+        "times" => {
+            let n = number(v) ?? 0.0
+            m.times = std.f64.clamp(n, 0.0, 60.0).to_u64()
+            n >= 1.0 && n <= 60.0
+        }
+        _ => false
+    }
+}
+
+/// The move a `play` line names, from the words after `play`.
+pub fn read_move(text: str) -> Option<Move> {
+    let words = text.split(" ")
+    let m = Move { name: words[0].clone() }
+    for i in 1..words.len() { if !m.take(words[i]) { return .None } }
+    .Some(m)
 }
 
 priv fn icon_statement(text: str, base: u64, words: Vec<str>, toks: Vec<Tok>, mut r: Reader) {
@@ -421,7 +463,7 @@ priv fn icon_statement(text: str, base: u64, words: Vec<str>, toks: Vec<Tok>, mu
         "key" => {
             let p: Option<Prop> = if words.len() > 1 { read_prop(words[1]) } else { .None }
             let .Some(prop) = p else {
-                r.say(.Error, "motion.property", col, "`key` needs a property", "use one of: turn x y scale fade draw")
+                r.say(.Error, "motion.property", col, "`key` needs a property", "use one of: turn x y scale wide tall fade draw")
                 return
             }
             let t = Track { prop, keys: [] }
@@ -429,20 +471,30 @@ priv fn icon_statement(text: str, base: u64, words: Vec<str>, toks: Vec<Tok>, mu
                 let (k, v) = pair(words[i])
                 let c = toks[i].from - base
                 if k == "ease" {
-                    let .Some(e) = read_ease(v) else { r.say(.Error, "motion.ease", c, "`$v` is not an ease", "use one of: linear in out inout back"); return }
+                    let .Some(e) = read_ease(v) else { r.say(.Error, "motion.ease", c, "`$v` is not an ease", "use one of: linear in out inout back sine fall throw hold"); return }
                     t.ease = e
                     continue
                 }
                 if k == "about" {
                     t.about = point(v)
-                    if t.about is .None { r.say(.Error, "motion.about", c, "cannot read `${words[i]}`", "write about=12,3") }
+                    if Side.parse(v) is .Some(s) { t.side = s } else if t.about is .None { r.say(.Error, "motion.about", c, "cannot read `${words[i]}`", "write about=12,3 or about=top, bottom, left, right or middle") }
+                    continue
+                }
+                if k == "delay" {
+                    let d = number(v) ?? -1.0
+                    if d < 0.0 || d >= 1.0 { r.say(.Error, "motion.delay", c, "cannot read `${words[i]}`", "write a share of the loop, from 0 up to 1, as in delay=.33"); return }
+                    t.delay = d
                     continue
                 }
                 let colon = words[i].find(":") ?? words[i].len()
                 let a = number(words[i][0..colon])
-                let z: Option<f64> = if colon < words[i].len() { number(words[i][colon + 1..]) } else { .None }
+                let rest = if colon < words[i].len() { words[i][colon + 1..].clone() } else { "" }
+                let more = rest.find(":") ?? rest.len()
+                let own: Option<Ease> = if more < rest.len() { read_ease(rest[more + 1..].clone()) } else { .None }
+                if more < rest.len() && own is .None { r.say(.Error, "motion.ease", c, "`${rest[more + 1..]}` is not an ease", "use one of: linear in out inout back sine fall throw hold"); return }
+                let z: Option<f64> = if rest.is_empty() { .None } else { number(rest[0..more]) }
                 if a is .Some(at) && z is .Some(value) && at >= 0.0 && at <= 1.0 && (t.keys.is_empty() || at > t.keys[t.keys.len() - 1].t) {
-                    t.keys.push(Key { t: at, v: value })
+                    t.keys.push(Key { t: at, v: value, ease: own })
                 } else {
                     r.say(.Error, "motion.key", c, "cannot read `${words[i]}`", "write time:value with rising times from 0 to 1, as in 0:0 0.5:12 1:0")
                     return
@@ -456,12 +508,14 @@ priv fn icon_statement(text: str, base: u64, words: Vec<str>, toks: Vec<Tok>, mu
         }
         "play" => {
             let name = if words.len() > 1 { words[1].clone() } else { "" }
-            let about: Option<Pt> = .None
+            let m = Move { name: name.clone() }
             for i in 2..words.len() {
-                let (k, v) = pair(words[i])
-                if k == "about" && point(v) is .Some(p) { about = .Some(p) } else { r.say(.Error, "motion.play", toks[i].from - base, "cannot read `${words[i]}`", "`play` takes about=x,y") }
+                if !m.take(words[i]) {
+                    r.say(.Error, "motion.play", toks[i].from - base, "cannot read `${words[i]}`", "`play` takes by=4 or by=-1,4, about=12,3 or about=bottom, delay=.33, during=.2,.8 and times=2")
+                    return
+                }
             }
-            let tracks = preset(name, about)
+            let tracks = m.tracks()
             if tracks.is_empty() {
                 r.say(.Error, "motion.preset", col, "`$name` is not a preset", did_you_mean(name, PRESETS))
                 return
@@ -575,7 +629,7 @@ pub fn usage(kind: str) -> str {
 }
 
 priv fn is_modifier(w: str) -> bool {
-    w.contains("=") || w is "auto" | "body" | "hole" | "cut" | "line" | "invert" | "full" | "over"
+    w.contains("=") || w is "auto" | "body" | "hole" | "cut" | "line" | "invert" | "full" | "over" | "held"
 }
 
 priv fn modifier(mut l: Layer, w: str) -> bool {
@@ -590,6 +644,16 @@ priv fn modifier(mut l: Layer, w: str) -> bool {
         "invert" => l.role = .Invert
         "full" => l.full = true
         "over" => l.over = true
+        "held" => l.held = true
+        "inside" => {
+            let v4: Vec<f64> = []
+            for x in v.split(",") {
+                let .Some(q) = number(x) else { return false }
+                v4.push(q)
+            }
+            if v4.len() != 4 || v4[2] <= v4[0] || v4[3] <= v4[1] { return false }
+            l.inside = .Some(Box2 { x0: v4[0], y0: v4[1], x1: v4[2], y1: v4[3] })
+        }
         "at" => {
             let .Some(p) = point(v) else { return false }
             l.at = p
@@ -615,6 +679,11 @@ priv fn modifier(mut l: Layer, w: str) -> bool {
             let .Some(c) = n else { return false }
             if c < 1.0 || c > 64.0 || c != c.floor() { return false }
             l.copies = c.to_u64()
+        }
+        "stagger" => {
+            let .Some(d) = n else { return false }
+            if d <= 0.0 || d >= 1.0 { return false }
+            l.stagger = d
         }
         "step" => {
             let .Some(p) = point(v) else { return false }

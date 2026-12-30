@@ -131,18 +131,18 @@ pub fn inspect(l: glyphemia.Library, only: Vec<u64>) -> Vec<glyphemia.Report> ne
     std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> glyphemia.Report { l.inspect(l.icons[i]) })
 }
 
-/// A labelled grid of icons, for looking at many at once.
-pub fn sheet(l: glyphemia.Library, only: Vec<u64>, looks: Vec<glyphemia.Look>, width: f64, size: u64, columns: u64, dark: bool) -> glyphemia.Canvas needs { std.tasks.Tasks } {
+/// A labelled grid of icons, for looking at many at once. With `moments`, each look is drawn at rest and then that many times through its motion.
+pub fn sheet(l: glyphemia.Library, only: Vec<u64>, looks: Vec<glyphemia.Look>, width: f64, size: u64, columns: u64, dark: bool, moments: u64) -> glyphemia.Canvas needs { std.tasks.Tasks } {
     let paper = if dark { glyphemia.Ink { r: 17, g: 14, b: 15 } } else { glyphemia.Ink { r: 255, g: 255, b: 255 } }
     let ink = if dark { glyphemia.Ink { r: 245, g: 240, b: 238 } } else { glyphemia.Ink { r: 20, g: 16, b: 17 } }
     let faint = if dark { glyphemia.Ink { r: 150, g: 138, b: 138 } } else { glyphemia.Ink { r: 120, g: 110, b: 112 } }
-    let n = looks.len()
+    let n = looks.len() * (moments + 1)
     let cell_w = size * n + 12 * (n - 1) + 28
     let cell_h = size + 34
     let cols = std.num.max(std.num.min(columns, only.len()), 1)
     let rows = (only.len() + cols - 1) / cols
     let c = glyphemia.Canvas.filled(cell_w * cols, cell_h * rows, paper)
-    let covers = std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> Vec<glyphemia.Cover> { [l.draw(l.icons[i], l.family.style(k, width)).cover(size, .None) for k in looks] })
+    let covers = std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> Vec<glyphemia.Cover> { film(l, i, looks, width, size, moments) })
     for i in 0..only.len() {
         let x = (i % cols) * cell_w + 14
         let y = (i / cols) * cell_h + 10
@@ -150,4 +150,15 @@ pub fn sheet(l: glyphemia.Library, only: Vec<u64>, looks: Vec<glyphemia.Look>, w
         c.label(l.icons[only[i]].name, x, y + size + 6, 2, cell_w - 16, faint)
     }
     c
+}
+
+/// One icon in every look, at rest or at evenly spaced moments of its motion.
+priv fn film(l: glyphemia.Library, i: u64, looks: Vec<glyphemia.Look>, width: f64, size: u64, moments: u64) -> Vec<glyphemia.Cover> {
+    let out: Vec<glyphemia.Cover> = []
+    for k in looks {
+        let d = l.draw(l.icons[i], l.family.style(k, width))
+        out.push(d.cover(size, .None))
+        for m in 0..moments { out.push(d.cover(size, .Some(m.to_f64() / moments.to_f64()))) }
+    }
+    out
 }

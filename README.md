@@ -12,7 +12,7 @@ Glyphemia draws icons from short text recipes. You draw an icon once, as lines o
 
 There is a native Mac app for people and a command for agents. Both use the same engine and the same files, so you can fix by hand what an agent drew, and the other way round.
 
-It comes with **1,618 icons**, 287 of them animated. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 2.6 MB download.
+It comes with **1,618 icons**, 349 of them animated. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 2.6 MB download.
 
 ![One recipe drawn in three looks and three weights](docs/images/looks.svg)
 
@@ -57,7 +57,7 @@ glyphemia build icons.gly -o dist --weights all
 
 ![Twenty animated icons](docs/images/motion.svg)
 
-Motion is part of the recipe. The picture above is one SVG file made from the engine's own exports. It respects the reduced motion setting.
+Motion is part of the recipe, and each move has the timing of the real thing: a struck bell swings, its clapper lags and the sound spreads, a dropped ball keeps half its speed, paper comes out of the slot. `glyphemia check` warns when rain, sound or steam stands still beside something that moves. The picture above is one SVG file made from the engine's own exports. It respects the reduced motion setting.
 
 | Export | What you get |
 | --- | --- |
@@ -93,10 +93,10 @@ Measured on an Apple M5 Pro with 18 cores. Median of 7 runs.
 
 | Work | Time |
 | --- | ---: |
-| Check all 1,618 icons, and compare each with every other | 120 ms |
-| Work out 14,562 drawings, three looks in three weights | 157 ms |
-| The same, written to disk as 14,562 SVG files | 703 ms |
-| Draw 1,618 PNG files in memory at 96 px | 18 ms |
+| Check all 1,618 icons, and compare each with every other | 127 ms |
+| Work out 14,562 drawings, three looks in three weights | 161 ms |
+| The same, written to disk as 14,562 SVG files | 674 ms |
+| Draw 1,618 PNG files in memory at 96 px | 19 ms |
 
 The 1,618 icons are different drawings. Looks and weights are never counted as icons. [The benchmark](docs/benchmark.md) has the method, the spread and the limits.
 

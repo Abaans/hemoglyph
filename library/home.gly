@@ -14,13 +14,17 @@ icon banana in=food tags=fruit,snack,yellow fit=auto
   path M18.25 9.5c.25 4.25-3.25 8-8 8.5 cut only=filled
 
 icon cherries in=food tags=fruit,berry,red fit=auto
-  motion 2400
-  key turn 0:0 .25:6 .75:-6 1:0 about=15,3.25
+  motion 1500
   path M7 13C7.5 8.75 10.25 5 14.5 3 line
+  play swing by=4 about=14.75,3.25
   path M15 3.75c1.5 2.25 2.25 4.75 2.25 7.75 line
+  play swing by=4 about=14.75,3.25 delay=.05
   path M14.75 3.25c2.5-1 5-.5 6.75 1.75-2.75 1.5-5.25 1-6.75-1.75z body
+  play sway by=4 about=14.75,3.25
   circle 6.75 17 4
+  play swing by=4 about=14.75,3.25
   circle 17.25 15.5 4
+  play swing by=4 about=14.75,3.25 delay=.05
 
 icon grapes in=food tags=fruit,bunch,wine
   path M12 5.75c0-1.75.9-2.75 3-3 line
@@ -35,10 +39,11 @@ icon grapes in=food tags=fruit,bunch,wine
   dot 12 18 2.4 only=filled
 
 icon citrus in=food tags=orange,lemon,slice,vitamin
-  motion 6000
+  motion 2800
+  key x 0:0 .25:-1.25 .75:1.25 1:0
+  key turn 0:0 .25:-7.5 .75:7.5 1:0 about=12,12
   circle 12 12 9.25
   path M12 10.5 9.4 5.9A6.6 6.6 0 0 1 14.6 5.9z full r=.5 w=0 about=12,12 repeat=6
-  play spin about=12,12
 
 icon lemon in=food tags=fruit,sour,yellow fit=auto
   path M4.75 9.6C6.25 7.4 8.9 6 12 6s5.75 1.4 7.25 3.6l1.35.85a1.85 1.85 0 0 1 0 3.1l-1.35.85C17.75 16.6 15.1 18 12 18s-5.75-1.4-7.25-3.6l-1.35-.85a1.85 1.85 0 0 1 0-3.1z turn=-40
@@ -180,7 +185,7 @@ icon cake in=food tags=birthday,party,dessert,celebration fit=auto
   line 2.75 20.25 21.25 20.25 line
   line 12 11.25 12 7.75 line
   path M12 2.75c1 1 1.5 1.6 1.5 2.35a1.5 1.5 0 0 1-3 0c0-.75.5-1.35 1.5-2.35z full w=.6
-  key scale 0:1 .3:.7 .6:1.1 1:1 about=12,6.6
+  play flicker about=12,6.6
 
 icon cake-slice in=food tags=dessert,pastry,sweet,piece fit=auto
   path M2.75 11.5 14.5 4.25a6.75 6.75 0 0 1 6.75 6.75v7a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2z
@@ -262,18 +267,25 @@ icon onigiri in=food tags=rice,ball,japanese,snack fit=auto
   path M8 20.5v-5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v5
 
 icon noodles in=food tags=ramen,bowl,pasta,soup fit=auto
-  motion 1600
+  motion 2000
   path M2.75 12h18.5c0 3.75-2.1 6.5-5 7.75v.5a1 1 0 0 1-1 1h-6.5a1 1 0 0 1-1-1v-.5c-2.9-1.25-5-4-5-7.75z
-  path M6.75 12V6M10 12V5.5 line
-  play nudge-up
+  path M6.75 12V6 line
+  key tall 0:1 .2:1 .45:1.167:out .7:1.167 .9:1 1:1 about=6.75,12
+  path M10 12V5.5 line
+  key tall 0:1 .2:1 .45:1.154:out .7:1.154 .9:1 1:1 about=10,12
   line 4.25 6.5 20.25 3 line
+  key y 0:0 .2:0 .45:-1:out .7:-1 .9:0 1:0
   path M13.5 12a3 3 0 0 1 6 0 line
 
 icon soup in=food tags=bowl,hot,broth,meal fit=auto
   motion 2400
   path M2.75 11.5h18.5c0 4.25-2.65 7.5-6 8.75h-6.5c-3.35-1.25-6-4.5-6-8.75z
-  path M8 8c-1-1.25 1-2.25 0-3.75M12 8c-1-1.25 1-2.25 0-3.75M16 8c-1-1.25 1-2.25 0-3.75 line
-  play float
+  path M8 8c-1-1.25 1-2.25 0-3.75 line
+  play rise by=3 delay=.4
+  path M12 8c-1-1.25 1-2.25 0-3.75 line
+  play rise by=3
+  path M16 8c-1-1.25 1-2.25 0-3.75 line
+  play rise by=3 delay=.7
 
 icon salad in=food tags=bowl,greens,healthy,vegetarian fit=auto
   path M2.75 12.5h18.5c0 4-2.65 7-6 8.25h-6.5c-3.35-1.25-6-4.25-6-8.25z
@@ -342,8 +354,8 @@ icon candy in=food tags=sweet,wrapped,treat,sugar
   path M10.25 13.75c1.5-.25 3-1.75 3.5-3.5
 
 icon lollipop in=food tags=candy,sweet,sugar,treat fit=auto
-  motion 900 once
-  key turn 0:0 .4:-6 .7:3 1:0 about=21,21
+  motion 1600
+  play ring by=5 about=21.25,21.25
   circle 10 10 7.25
   path M9.5 10a1.25 1.25 0 0 1 2.5 0 2.5 2.5 0 0 1-5 0 3.6 3.6 0 0 1 7.2 0
   line 15.15 15.15 21.25 21.25 line
@@ -356,10 +368,10 @@ icon chocolate in=food tags=bar,cocoa,sweet,candy fit=auto
   path M4.75 13.25 8.4 15.25 12 13.25 15.6 15.25 19.25 13.25V19.25a2 2 0 0 1-2 2H6.75a2 2 0 0 1-2-2z body
 
 icon popcorn in=food tags=cinema,snack,movie fit=auto
-  motion 1200
+  motion 1400
   path M4.25 9l1.6 10.4a2.2 2.2 0 0 0 2.15 1.85h8a2.2 2.2 0 0 0 2.15-1.85L19.75 9z
   path M4.5 9a2.75 2.75 0 0 1 2.25-4.25 3 3 0 0 1 5.25-1 3 3 0 0 1 5.25 1A2.75 2.75 0 0 1 19.5 9 line
-  key scale 0:1 .25:.86 .5:1 .7:.93 .85:1 1:1 about=12,9
+  key tall 0:1 .1:1.2:throw .2:1:fall .3:1 .38:1.12:throw .46:1:fall .52:1.16:throw .62:1:fall 1:1 about=12,9
   line 9.25 9 10 21.25
   line 14.75 9 14 21.25
 
@@ -374,8 +386,10 @@ icon coffee in=food tags=cup,mug,drink,hot,cafe fit=auto
   motion 2400
   path M3.5 9.75h13v6.5a4 4 0 0 1-4 4h-5a4 4 0 0 1-4-4z
   path M16.5 11.75h1.25a2.75 2.75 0 0 1 0 5.5H16.5 line
-  path M7.75 6.5c-1-1.25 1-2.25 0-3.75M12.25 6.5c-1-1.25 1-2.25 0-3.75 line
-  play float
+  path M7.75 6.5c-1-1.25 1-2.25 0-3.75 line
+  play rise by=3
+  path M12.25 6.5c-1-1.25 1-2.25 0-3.75 line
+  play rise by=3 delay=.45
 
 icon coffee-cup in=food tags=takeaway,paper,latte,drink fit=auto
   path M6 7l1.5 12.65a1.8 1.8 0 0 0 1.8 1.6h5.4a1.8 1.8 0 0 0 1.8-1.6L18 7 body
@@ -436,14 +450,14 @@ icon cocktail in=food tags=martini,bar,alcohol,drink fit=auto
   dot 12 8.75 1.6
 
 icon champagne in=food tags=flute,toast,celebration,sparkling fit=auto
-  motion 1800
+  motion 2000
   path M8.25 2.75h7.5l.5 6.5c.25 3.5-1.5 6-4.25 6s-4.5-2.5-4.25-6z
   line 12 15.25 12 21.25 line
   line 8.5 21.25 15.5 21.25 line
   dot 11 11 .9
-  play float
+  play rise by=4
   dot 13 7 .9
-  play float
+  play rise by=4 delay=.45
 
 icon bubble-tea in=food tags=boba,milk,drink,straw fit=auto
   path M5.25 9.5l1.35 9.6a2.2 2.2 0 0 0 2.2 1.9h6.4a2.2 2.2 0 0 0 2.2-1.9L18.75 9.5z
@@ -501,14 +515,16 @@ icon chef-hat in=home tags=cook,kitchen,restaurant fit=auto
   line 13.75 10.75 13.75 13.25
 
 icon pot in=home tags=cooking,saucepan,kitchen,stew fit=auto
-  motion 900
+  motion 1300
   path M4.75 10.5h14.5v6.75a3 3 0 0 1-3 3h-8.5a3 3 0 0 1-3-3z
   line 2.75 13 4.75 13 line
   line 21.25 13 19.25 13 line
   path M4.75 7.5C5.5 5.5 8.5 4.75 12 4.75s6.5.75 7.25 2.75z body
-  play shake
+  key y 0:0 .1:-.9:throw .2:0:fall .3:-.7:throw .4:0:fall .5:-.4:throw .58:0:fall 1:0
+  key turn 0:0 .1:-3 .2:0 .3:3 .4:0 .5:-1.5 .58:0 1:0 about=12,7.5
   line 12 4.75 12 2.75 line
-  play shake about=12,6
+  key y 0:0 .1:-.9:throw .2:0:fall .3:-.7:throw .4:0:fall .5:-.4:throw .58:0:fall 1:0
+  key turn 0:0 .1:-3 .2:0 .3:3 .4:0 .5:-1.5 .58:0 1:0 about=12,7.5
 
 icon pan in=home tags=frying,skillet,cooking,kitchen fit=auto
   circle 9.5 14.5 6.75
@@ -517,23 +533,27 @@ icon pan in=home tags=frying,skillet,cooking,kitchen fit=auto
   dot 9.5 14.4 1.25
 
 icon kettle in=home tags=electric,boil,water,kitchen fit=auto
-  motion 700
-  play shake
+  motion 1100
   path M3.25 5.75H15c.25 5 2.25 7 2.25 10.5a1.5 1.5 0 0 1-1.5 1.5H6.25a1.5 1.5 0 0 1-1.5-1.5C4.75 13 6 11.5 5.75 9.25z r=.75
+  play vibrate by=.35 times=8
   path M15.25 7.5h1.75a3.75 3.75 0 0 1 3.75 3.75v2a2.25 2.25 0 0 1-2.25 2.25h-1.35 line
+  play vibrate by=.35 times=8
   line 10.25 5.75 10.25 3.25 line
+  play vibrate by=.35 times=8
   line 4.25 21 17.75 21 line
   line 9 10 9 13.5
+  play vibrate by=.35 times=8
 
 icon toaster in=home tags=bread,breakfast,kitchen,appliance fit=auto
-  motion 1600
-  path M6.75 10.25V7.5a2.5 2.5 0 0 1 1.25-4.75h8a2.5 2.5 0 0 1 1.25 4.75v2.75 body
-  key scale 0:1 .3:.7 .55:1.02 .7:1 1:1 about=12,9.75
+  motion 2800
+  path M6.75 10.25V7.5a2.5 2.5 0 0 1 1.25-4.75h8a2.5 2.5 0 0 1 1.25 4.75v2.75 body inside=0,-4,24,10.25
+  key y 0:0 .1:0 .25:5.25 .6:5.25 .68:-.6:throw .75:0:fall 1:0
   line 5 9.9 19 9.9 cut only=filled w=2.8
   rect 2.75 10.25 18.5 9 2.75 body
   line 6 19.25 6 21.25 line
   line 18 19.25 18 21.25 line
   line 17.25 13.25 17.25 16.25
+  key y 0:0 .1:0 .25:.9 .6:.9 .65:0 1:0
   line 6.75 14.75 12.5 14.75
 
 icon blender in=home tags=smoothie,mix,kitchen,appliance fit=auto
@@ -590,8 +610,8 @@ icon dishwasher in=home tags=dishes,clean,kitchen,appliance fit=auto
   path M12 14.75v3.25M10 18h4
 
 icon whisk in=home tags=baking,beat,egg,utensil fit=auto
-  motion 800
-  key turn 0:0 .25:-8 .75:8 1:0 about=20,4
+  motion 500
+  play swing by=5 about=4.25,19.75
   path M12 13.75C8.5 12.5 6.75 10 6.75 7a5.25 5.25 0 0 1 10.5 0c0 3-1.75 5.5-5.25 6.75z line turn=45
   path M12 13.75c-1.75-2.25-2-4-2-6.5 0-2.25.5-4 2-5.5 1.5 1.5 2 3.25 2 5.5 0 2.5-.25 4.25-2 6.5z line turn=45
   line 12 13.75 12 23 line w=1.75 turn=45
@@ -607,13 +627,15 @@ icon ladle in=home tags=soup,serve,utensil,cooking fit=auto
   path M15.5 13.75V5.5a2.75 2.75 0 0 1 5.5 0v.75 line
 
 icon rolling-pin in=home tags=baking,dough,utensil fit=auto
-  motion 1400
+  motion 1500
   key x 0:0 .25:-1 .75:1 1:0
   key y 0:0 .25:-1 .75:1 1:0
   rect 5.75 7.75 12.5 8.5 2.5 turn=-45
   rect .5 10.75 5.5 2.5 1.25 full w=0 turn=-45
   rect 18 10.75 5.5 2.5 1.25 full w=0 turn=-45
   line 9 10.75 12.5 10.75 turn=-45
+  key x 0:0 .25:-1 .75:1 1:0
+  key y 0:0 .25:-1 .75:1 1:0
 
 icon cutting-board in=home tags=chop,kitchen,wood,prep fit=auto
   path M9.75 7V4.75a2.25 2.25 0 0 1 4.5 0V7h2.5A2.25 2.25 0 0 1 19 9.25V19a2.25 2.25 0 0 1-2.25 2.25h-9.5A2.25 2.25 0 0 1 5 19V9.25A2.25 2.25 0 0 1 7.25 7z
@@ -623,7 +645,7 @@ icon cutting-board in=home tags=chop,kitchen,wood,prep fit=auto
 
 icon knife in=home tags=chef,cut,blade,kitchen fit=auto
   motion 900
-  key turn 0:0 .4:10 .6:0 1:0 about=6,18
+  play strike by=-7 about=17.75,2
   path M9 14.25v7.5a1.5 1.5 0 0 0 1.5 1.5h1a1.5 1.5 0 0 0 1.5-1.5v-7.5 body turn=45
   line 8 14.25 14 14.25 cut only=filled w=3.2 turn=45
   path M9 .75v13.5h6V8.75c0-3.75-2.25-6.75-6-8z body r=.75 turn=45
@@ -636,8 +658,10 @@ icon grater in=home tags=cheese,shred,utensil,kitchen fit=auto
   dot 9 17.5 .9 mirror=12
 
 icon salt in=home tags=shaker,pepper,seasoning,spice fit=auto
-  motion 900
-  key turn 0:0 .25:-14 .5:8 .75:-10 1:0 about=12,18
+  motion 2600
+  key x 0:0 .24:1.5 .3:1.5 .36:.5 .42:2.5 .48:.5 .54:2.5 .6:.5 .66:2.5 .72:1.5 .78:1.5 1:0
+  key y 0:0 .24:1.5 .3:1.5 .36:.5 .42:2.5 .48:.5 .54:2.5 .6:.5 .66:2.5 .72:1.5 .78:1.5 1:0
+  key turn 0:0 .24:135 .78:135 1:0 about=12,12
   path M7.5 9.75h9l1.35 9.2a2 2 0 0 1-2 2.3h-7.7a2 2 0 0 1-2-2.3z
   line 6.5 9.75 17.5 9.75 cut only=filled w=3.2
   path M7 9.75V7.75a5 5 0 0 1 10 0v2z body
@@ -767,18 +791,18 @@ icon floor-lamp in=home tags=light,arc,living fit=auto
   path M11.5 14.75a4.9 4.9 0 0 1 9.75 0z r=.5
 
 icon ceiling-lamp in=home tags=pendant,light,hanging,kitchen fit=auto
-  motion 3000
-  key turn 0:0 .2:7 .45:-5 .7:2.5 1:0 about=12,2.75
+  motion 1600
+  play swing by=6 about=12,2.75
   line 12 2.75 12 7.5 line
   path M3.25 16.25a8.75 8.75 0 0 1 17.5 0z r=.75
   path M9.25 16.25a2.75 2.75 0 0 0 5.5 0 line
 
 icon light-bulb in=home tags=idea,light,lamp,bright fit=auto
-  motion 2000
-  play pulse
+  motion 2400
   path M9 17c0-2.25-3-3.75-3-8a6 6 0 0 1 12 0c0 4.25-3 5.75-3 8z
   line 9.5 20.5 14.5 20.5 line
   path M9.25 9A2.75 2.75 0 0 1 12 6.25
+  key fade 0:0 .1:0 .13:1 .18:.2 .24:1 .9:1 1:0
 
 icon candle in=home tags=flame,light,wax,cozy fit=auto
   motion 1400
@@ -787,7 +811,7 @@ icon candle in=home tags=flame,light,wax,cozy fit=auto
   path M3.75 18h16.5a3.25 3.25 0 0 1-3.25 3.25H7A3.25 3.25 0 0 1 3.75 18z body
   line 12 8 12 12.75
   path M12 1.75c1.75 1.75 2.5 2.75 2.5 3.9a2.5 2.5 0 0 1-5 0c0-1.15.75-2.15 2.5-3.9z full w=0
-  key scale 0:1 .25:.9 .5:1.05 .75:.93 1:1 about=12,8
+  play flicker about=12,8
 
 icon bathtub in=home tags=bath,bathroom,soak,hotel fit=auto
   path M2.75 12h18.5v1.75a5 5 0 0 1-5 5h-8.5a5 5 0 0 1-5-5z r=.75
@@ -797,11 +821,21 @@ icon bathtub in=home tags=bath,bathroom,soak,hotel fit=auto
   line 17 18.75 17.75 20.75 line
 
 icon shower in=home tags=bathroom,water,wash fit=auto
-  motion 1200
+  motion 800
   path M3.25 21.25V7a4.25 4.25 0 0 1 8.5 0v.5 line
   path M6.25 13a5.5 5.5 0 0 1 11 0z r=.75
-  path M8 16.25v.5M11.75 16.25v.5M15.5 16.25v.5M8 20.25v.5M11.75 20.25v.5M15.5 20.25v.5 line
-  play nudge-down
+  path M8 16.25v.5 line
+  play stream by=0,2.5
+  path M11.75 16.25v.5 line
+  play stream by=0,2.5 delay=.55
+  path M15.5 16.25v.5 line
+  play stream by=0,2.5 delay=.25
+  path M8 20.25v.5 line
+  play stream by=0,2.5 delay=.4
+  path M11.75 20.25v.5 line
+  play stream by=0,2.5 delay=.85
+  path M15.5 20.25v.5 line
+  play stream by=0,2.5 delay=.7
 
 icon toilet in=home tags=bathroom,restroom,wc fit=auto
   path M10.25 11V4.5a1.75 1.75 0 0 0-1.75-1.75H5.25A1.75 1.75 0 0 0 3.5 4.5V11 body
@@ -822,14 +856,13 @@ icon sink in=home tags=basin,wash,bathroom fit=auto
   path M9.5 17.5c.1 1.5-.1 2.5-.75 3.75h6.5c-.65-1.25-.85-2.25-.75-3.75 body
 
 icon faucet in=home tags=tap,water,plumbing,kitchen fit=auto
-  motion 1400
+  motion 1500
   path M2.75 8.25h11a6.25 6.25 0 0 1 6.25 6.25v.75h-4.5v-.75a1.75 1.75 0 0 0-1.75-1.75h-11z r=.75
   line 9 8.25 9 4 line
   line 5.75 4 12.25 4 line
   line 5.75 8.75 5.75 12.25 cut only=filled
   path M17.75 18c.9 1 1.25 1.6 1.25 2.15a1.25 1.25 0 0 1-2.5 0c0-.55.35-1.15 1.25-2.15z full w=.5
-  key y 0:0 .7:2 1:2
-  key fade 0:1 .4:1 .8:0 1:0
+  play drip by=2
 
 icon mirror in=home tags=vanity,reflection,beauty,bathroom fit=auto
   circle 12 9.25 6.5
@@ -851,11 +884,11 @@ icon soap-dispenser in=home tags=soap,dispenser,pump,wash,hygiene fit=auto
 
 # Cleaning
 icon washing-machine in=home tags=laundry,clean,clothes,appliance fit=auto
-  motion 2000
+  motion 1300
   rect 3.75 2.75 16.5 18.5 2.5
   circle 12 13.75 4.5
   path M7.75 13.75c1.5-1 2.75-1 4.25 0s2.75 1 4.25 0 line
-  play shake
+  play swing by=16 about=12,13.75
   dot 7.25 6 1
   line 13.75 6 16.75 6
 
@@ -872,20 +905,30 @@ icon vacuum in=home tags=hoover,clean,carpet,appliance fit=auto
   path M17 17.25h2.25c1.5 0 2.5 1 2.5 2.5H17z full r=.5
 
 icon robot-vacuum in=home tags=clean,smart,floor,appliance
-  motion 5000
-  play spin
+  motion 6000
+  key x 0:-.35 .2:-.35 .33:-.35 .53:.69 .67:.69 .87:-.35 1:-.35
+  key y 0:.6 .2:-.6 .33:-.6 .53:0 .67:0 .87:.6 1:.6
+  key turn 0:0 .2:0 .33:120 .53:120 .67:240 .87:240 1:360 about=12,12
   circle 12 12 9.25
   arc 12 12 5.75 205 335
   circle 12 13 2
 
 icon broom in=home tags=sweep,clean,dust fit=auto
-  motion 1200
-  key turn 0:0 .25:-9 .75:9 1:0 about=18.5,4
+  motion 1100
   line 12 1.5 12 11 line turn=40
+  play swing by=6 about=18.75,4
   path M8.25 14.75v-1a2.75 2.75 0 0 1 2.75-2.75h2a2.75 2.75 0 0 1 2.75 2.75v1l2.75 7h-13z r=.5 turn=40
+  play swing by=6 about=18.75,4
+  play swing by=4 about=12.6,11.2 delay=.06
   line 8.25 14.75 15.75 14.75 turn=40
+  play swing by=6 about=18.75,4
+  play swing by=4 about=12.6,11.2 delay=.06
   line 10.25 18.25 10 21.75 turn=40
+  play swing by=6 about=18.75,4
+  play swing by=4 about=12.6,11.2 delay=.06
   line 13.75 18.25 14 21.75 turn=40
+  play swing by=6 about=18.75,4
+  play swing by=4 about=12.6,11.2 delay=.06
 
 icon bucket in=home tags=pail,mop,clean,water fit=auto
   path M4 10h16l-1.6 9.4a2.2 2.2 0 0 1-2.15 1.85h-8.5A2.2 2.2 0 0 1 5.6 19.4z r=.5
@@ -901,12 +944,12 @@ icon spray-bottle in=home tags=cleaner,disinfect,clean fit=auto
   dot 3.75 6.4 1
 
 icon trash in=home tags=bin,garbage,delete,waste fit=auto
-  motion 1200
+  motion 1700
   path M5.25 7l1 12.25a2.15 2.15 0 0 0 2.15 2h7.2a2.15 2.15 0 0 0 2.15-2l1-12.25z
   line 10 11 10.25 17
   line 14 11 13.75 17
   path M3.5 7h17M8.75 7V4.5A1.75 1.75 0 0 1 10.5 2.75h3a1.75 1.75 0 0 1 1.75 1.75V7 line
-  key turn 0:0 .3:7 .6:0 1:0 about=20.5,7
+  key turn 0:0 .28:9:out .5:9 .62:0:fall .69:2.5:throw .76:0:fall 1:0 about=20.5,7
 
 # House
 icon plant-pot in=home tags=houseplant,leaf,garden,decor fit=auto
@@ -941,16 +984,16 @@ icon stairs in=home tags=steps,staircase,floor,climb fit=auto
   path M2.75 20.25v-4.5h4.75v-4h4.75v-4h4.75v-4h4.25v16.5z r=.75
 
 icon fireplace in=home tags=fire,chimney,warm,cozy fit=auto
-  motion 1400
+  motion 1300
   path M4.75 4h14.5v16.5H4.75z
   line 2.75 4 21.25 4 line
   path M8 20.5V11a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v9.5z hole
   line 2.75 20.5 21.25 20.5 line
   path M12 12.5c1.25 1.4 1.9 2.25 1.9 3.25a1.9 1.9 0 0 1-3.8 0c0-1 .65-1.85 1.9-3.25z body full w=.4
-  key scale 0:1 .3:.72 .6:1.1 1:1 about=12,17.5
+  play flicker about=12,17.65
 
 icon fan in=home tags=cooling,air,summer,breeze fit=auto
-  motion 1500
+  motion 900
   circle 12 9.75 7
   path M12 9.75c-2-.75-2.75-3-1.25-4.25 1.75-1.25 3.5.75 1.25 4.25z full w=.4 about=12,9.75 repeat=3
   play spin about=12,9.75
@@ -958,12 +1001,16 @@ icon fan in=home tags=cooling,air,summer,breeze fit=auto
   line 7.75 21.25 16.25 21.25 line
 
 icon air-conditioner in=home tags=cooling,climate,ac,appliance fit=auto
-  motion 1800
+  motion 1500
   rect 2.75 4.25 18.5 8.5 2.25
   line 6.5 9.25 14.5 9.25
   line 17.5 7.5 17.5 7.75
-  path M7 16c1 1.25-1 2.25 0 3.75M12 16c1 1.25-1 2.25 0 3.75M17 16c1 1.25-1 2.25 0 3.75 line
-  play nudge-down
+  path M7 16c1 1.25-1 2.25 0 3.75 line
+  play stream by=0,3
+  path M12 16c1 1.25-1 2.25 0 3.75 line
+  play stream by=0,3 delay=.55
+  path M17 16c1 1.25-1 2.25 0 3.75 line
+  play stream by=0,3 delay=.25
 
 icon radiator in=home tags=heating,warm,heater fit=auto
   rect 4 5.25 16 13 2
@@ -980,13 +1027,12 @@ icon socket in=home tags=outlet,power,electricity,wall fit=auto
   dot 14 12 1.05
 
 icon plug in=home tags=power,electricity,connect,cord,electric,outlet,charger,socket fit=auto
-  motion 1400
+  motion 1600
+  key y 0:0 .1:0 .35:.8 .48:-1:in .6:0 1:0
   path M6.25 8.5h11.5v3a5.75 5.75 0 0 1-11.5 0z r=.5
   line 9.25 8.5 9.25 3.5 line
   line 14.75 8.5 14.75 3.5 line
   line 12 17.25 12 21.25 line
-  play draw
-  key fade 0:1 .88:1 1:0
 
 icon light-switch in=home tags=toggle,wall,electricity fit=auto
   rect 5 2.75 14 18.5 2.75
@@ -1158,12 +1204,15 @@ icon glasses in=clothing tags=eyewear,spectacles,reading,vision fit=auto
   path M2.75 13.5 4.5 7.25a1.5 1.5 0 0 1 1.75-1M21.25 13.5 19.5 7.25a1.5 1.5 0 0 0-1.75-1 line
 
 icon sunglasses in=clothing tags=shades,eyewear,summer,cool fit=auto
-  motion 900 once
-  key y 0:-3 .6:.5 1:0 ease=out
+  motion 1000 once
+  key y 0:-5 .36:0:fall .48:-1:throw .6:0:fall 1:0
+  key fade 0:0 .15:1 1:1
   path M2.75 7.25h7.75v5a4.25 4.25 0 0 1-3.9 4.25c-2.5 0-3.85-2-3.85-4.75z body r=.75 mirror=12
   line 10.5 8.5 13.5 8.5 line
   line 5.5 12.5 7.5 10.25
+  key fade 0:0 .6:0 .72:1 1:1
   line 16.5 12.5 18.5 10.25
+  key fade 0:0 .6:0 .72:1 1:1
 
 icon tie in=clothing tags=necktie,formal,business,office fit=auto
   path M9.25 2.75h5.5l1 1.75-1.75 3h-4l-1.75-3z r=.75
@@ -1204,21 +1253,28 @@ icon power-strip in=home tags=extension,outlet,socket,surge,electricity,cord
   line 8.5 7.25 5 7.25 line
 
 icon ceiling-fan in=home tags=cooling,air,breeze,blades fit=auto
+  motion 900
   path M9.25 2.5h5.5l-1 2.25h-3.5z full r=.5 w=0
   line 12 4 12 8 line
   path M9 8.75a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V13H9z full w=0
   path M9 9.75L3.25 7.75a1.35 1.35 0 0 0-1.75 1.3v2.9a1.35 1.35 0 0 0 1.6 1.3L9 11.75 body only=outline mirror=12
+  play flap by=.35 times=2 about=12,11
   path M9 9.75L3.25 7.75a1.35 1.35 0 0 0-1.75 1.3v2.9a1.35 1.35 0 0 0 1.6 1.3L9 11.75 body only=duo mirror=12
+  play flap by=.35 times=2 about=12,11
   path M7 9.25L3.25 7.75a1.35 1.35 0 0 0-1.75 1.3v2.9a1.35 1.35 0 0 0 1.6 1.3L7 12.25z body only=filled mirror=12
+  play flap by=.35 times=2 about=12,11
   path M9.25 13.25h5.5a2.75 3.25 0 0 1-5.5 0z body only=outline
   path M9.25 13.25h5.5a2.75 3.25 0 0 1-5.5 0z body only=duo
   path M9.25 15h5.5a2.75 2.25 0 0 1-5.5 0z full only=filled w=0
 
 icon sprinkler in=home tags=garden,lawn,water,irrigation
+  motion 1300
   line 7 21.25 17 21.25
   path M10.25 21.25V13.5a1.75 1.75 0 0 1 3.5 0v7.75z full
   path M9 9.75C8 6 3.5 6 2.75 10.75 line mirror=12
+  play flow
   path M10.25 7C9.75 4 7.75 2.75 5.5 2.75 line mirror=12
+  play flow delay=.35
 
 icon lipstick in=clothing tags=makeup,cosmetics,beauty,cosmetic
   rect 7 13.25 10 8 1.5
@@ -1278,9 +1334,9 @@ icon spigot in=home tags=tap,garden,hose,outdoor,valve fit=auto
   rect 5.5 3 8 2.75 1.25 full w=.75
 
 icon air-purifier in=home tags=clean,filter,fresh,allergy,appliance fit=auto
-  motion 2400
+  motion 2000
   path M7.25 5.25h7.5a1.75 1.75 0 1 0-1.6-2.45 line
-  play float
+  play flow
   rect 5.75 8.25 12.5 13.5 3.25 body
   line 8.75 18.25 10.75 16.25
   path M15 11.5c.6 3.75-.75 6.25-3.1 6.25a2.65 2.65 0 0 1-2.65-2.65c0-2.35 2.25-3.35 5.75-3.6z full w=0
@@ -1325,16 +1381,24 @@ icon desk-lamp in=home tags=light,study,work,reading,office fit=auto
   dot 4.25 12.25 1.4
 
 icon chandelier in=home tags=light,ceiling,lampshade,luxury,ballroom fit=auto
-  motion 3000
-  key turn 0:0 .2:4 .45:-3 .7:1.5 1:0 about=12,2.75
+  motion 2000
   line 9.75 2.75 14.25 2.75 line
   line 12 2.75 12 17.5 line
+  play swing by=3 about=12,2.75
   path M12 7.5c.25 2 2 2.5 2 4.5 0 1.5-.75 2.5-2 2.5s-2-1-2-2.5c0-2 1.75-2.5 2-4.5z full w=0
+  play swing by=3 about=12,2.75
   path M12 17.5c-4 1-7.5-.5-7.5-4.25 line mirror=12
+  play swing by=3 about=12,2.75
   line 2.75 13 6.25 13 line mirror=12
+  play swing by=3 about=12,2.75
   rect 3.5 9.5 2 3.5 .5 full w=0 mirror=12
+  play swing by=3 about=12,2.75
   path M4.5 4.25c1 1.25 1.5 2 1.5 2.75a1.5 1.5 0 0 1-3 0c0-.75.5-1.5 1.5-2.75z full w=0 mirror=12
+  play swing by=3 about=12,2.75
+  key tall 0:1 .14:1.08 .28:.88 .46:1.1 .6:.94 .8:1.05 1:1 about=12,8.5
   path M12 17.5c1.1 1.35 1.6 2.1 1.6 2.9a1.6 1.6 0 0 1-3.2 0c0-.8.5-1.55 1.6-2.9z full w=0
+  play swing by=3 about=12,2.75
+  play swing by=6 about=12,17.5 delay=.06
 
 icon mug in=food tags=cup,coffee,drink,tea,ceramic fit=auto
   path M3.5 3.5h13V17a3.25 3.25 0 0 1-3.25 3.25h-6.5A3.25 3.25 0 0 1 3.5 17z r=.75
@@ -1356,31 +1420,54 @@ icon lounge-chair in=home tags=chaise,sunbed,pool,recliner,relax fit=auto
   line 18.25 16 18.25 20 line
 
 icon hand-shower in=home tags=shower,bathroom,handheld,spray,rinse fit=auto
-  motion 1200
+  motion 800
   path M12.3 7.2C14.25 3.75 18.75 4 18.75 8.75V20.5 line w=1.4
   path M3.75 10.75h10a5 5 0 0 0-10 0z body turn=45 about=8.75,10.75
-  path M5 14v.5M8.75 14v.5M12.5 14v.5M5 17.75v.5M8.75 17.75v.5M12.5 17.75v.5 line turn=45 about=8.75,10.75
-  play nudge-down
+  path M5 14v.5 line turn=45 about=8.75,10.75
+  play stream by=-1.75,1.75
+  path M8.75 14v.5 line turn=45 about=8.75,10.75
+  play stream by=-1.75,1.75 delay=.55
+  path M12.5 14v.5 line turn=45 about=8.75,10.75
+  play stream by=-1.75,1.75 delay=.25
+  path M5 17.75v.5 line turn=45 about=8.75,10.75
+  play stream by=-1.75,1.75 delay=.4
+  path M8.75 17.75v.5 line turn=45 about=8.75,10.75
+  play stream by=-1.75,1.75 delay=.85
+  path M12.5 17.75v.5 line turn=45 about=8.75,10.75
+  play stream by=-1.75,1.75 delay=.7
 
 icon hammock in=home tags=relax,garden,nap,summer,camping fit=auto
   motion 3000
   line 2.75 4 2.75 20.25 line mirror=12
   line 2.75 6.75 5.5 10 line mirror=12
+  key tall 0:1 .25:.85 .5:1 .75:.85 1:1 about=12,6.75
   path M5.5 10c3.75 2.75 9.25 2.75 13 0-.75 4.75-2.75 7.25-6.5 7.25S6.25 14.75 5.5 10z
+  key tall 0:1 .25:.85 .5:1 .75:.85 1:1 about=12,6.75
   line 9.5 11.75 9.5 16.6
+  key tall 0:1 .25:.85 .5:1 .75:.85 1:1 about=12,6.75
   line 14.5 11.75 14.5 16.6
+  key tall 0:1 .25:.85 .5:1 .75:.85 1:1 about=12,6.75
 
 icon wind-chime in=home tags=garden,bells,breeze,porch,melody fit=auto
+  motion 2600
   path M3 8L12 2.75 21 8 line
   line 3 8 21 8 line
   line 6 8 6 15 line
+  play swing by=3 about=6,8 delay=.01
   line 10 8 10 18 line
+  play swing by=3 about=10,8 delay=.08
   line 14 8 14 20.75 line
+  play swing by=3 about=14,8 delay=.15
   line 18 8 18 16.5 line
+  play swing by=3 about=18,8 delay=.22
   line 6 11.5 6 15 line w=1.75
+  play swing by=3 about=6,8 delay=.01
   line 10 11.5 10 18 line w=1.75
+  play swing by=3 about=10,8 delay=.08
   line 14 11.5 14 20.75 line w=1.75
+  play swing by=3 about=14,8 delay=.15
   line 18 11.5 18 16.5 line w=1.75
+  play swing by=3 about=18,8 delay=.22
 
 icon lunchbox in=food tags=lunch,school,meal,container,snack fit=auto
   path M8.5 6V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1 line
@@ -1415,12 +1502,13 @@ icon space-heater in=home tags=warm,electric,winter,heating fit=auto
   line 7.5 18.5 6.5 21.25 line mirror=12
 
 icon tumble-dryer in=home tags=laundry,dry,clothes,appliance fit=auto
-  motion 2000
+  motion 2200
   rect 3.75 2.75 16.5 18.5 2.5
   circle 12 13.75 4.75
   path M10.25 16.25c-1-.9 1-1.8 0-2.7s1-1.8 0-2.7 line
+  play rise by=1.5
   path M13.75 16.25c-1-.9 1-1.8 0-2.7s1-1.8 0-2.7 line
-  play shake
+  play rise by=1.5 delay=.45
   dot 7.25 6 1
   line 13.75 6 16.75 6
 
@@ -1457,16 +1545,20 @@ icon lava-lamp in=home tags=retro,light,decor,glow fit=auto
   dot 13.1 9.75 1
 
 icon yo-yo in=home tags=toy,string,play,trick fit=auto
-  motion 1400
-  play bounce
+  motion 1100
   circle 15 15 6
+  key y 0:0 .5:-2.5:throw 1:0:fall
   circle 9.5 15.25 6 over
+  key y 0:0 .5:-2.5:throw 1:0:fall
   circle 9.5 15.25 1.75
+  key y 0:0 .5:-2.5:throw 1:0:fall
   circle 10.5 3 2 line
   line 10.5 5 10.5 9.3 line
+  key tall 0:1 .5:.42:throw 1:1:fall about=10.5,5
 
 icon spinning-top in=home tags=toy,spin,play,whirl fit=auto
-  motion 1600
+  motion 1300
+  key turn 0:0 .25:-6 .75:6 1:0 about=12,21.25
   line 12 2.75 12 6.25
   path M4 10c0-2.2 3.6-3.75 8-3.75s8 1.55 8 3.75c0 2.75-2.75 5.5-5.25 7.25L12 21.25l-2.75-4C6.75 15.5 4 12.75 4 10z
   path M4.25 11c1.1 1.6 4 2.6 7.75 2.6s6.65-1 7.75-2.6 cut
@@ -1479,10 +1571,16 @@ icon picnic-basket in=food tags=outing,lunch,hamper,wicker fit=auto
   path M6.38 13.5v.9a2.1 2.1 0 0 0 3.75 0 2.1 2.1 0 0 0 3.75 0 2.1 2.1 0 0 0 3.75 0v-.9z full w=0
 
 icon hot-drink in=food tags=coffee,tea,steam,saucer,warm fit=auto
+  motion 2600
   path M3.75 9h13v3a5.75 5.75 0 0 1-5.75 5.75H9.5A5.75 5.75 0 0 1 3.75 12z
   path M16.75 10.25h.75a2.75 2.75 0 0 1 0 5.5H15.25 line
   line 3 21 17.5 21 line
-  path M6.25 6c-1-1.25 1-2.25 0-3.75M10.25 6c-1-1.25 1-2.25 0-3.75M14.25 6c-1-1.25 1-2.25 0-3.75 line
+  path M6.25 6c-1-1.25 1-2.25 0-3.75 line
+  play flow
+  path M10.25 6c-1-1.25 1-2.25 0-3.75 line
+  play flow delay=.4
+  path M14.25 6c-1-1.25 1-2.25 0-3.75 line
+  play flow delay=.7
 
 icon recessed-light in=home tags=downlight,ceiling,spotlight,lamp fit=auto
   path M7.5 9.5V5.25a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2V9.5 body
@@ -1493,11 +1591,15 @@ icon recessed-light in=home tags=downlight,ceiling,spotlight,lamp fit=auto
   line 6.75 14.5 4.25 17.75 mirror=12
 
 icon leaking-pipe in=home tags=plumbing,leak,water,repair fit=auto
+  motion 1500
   path M5 9H12.25a1.5 1.5 0 0 0 1.5-1.5V4.5H19.25V9A5.5 5.5 0 0 1 13.75 14.5H5z
   rect 2.75 7.5 2.75 8.5 1 full
   rect 12 2.75 9 2.75 1 full
   line 10 14.5 9 12.75 10.75 11.5
   path M10 16.75c1.5 1.75 2.1 2.7 2.1 3.75a2.1 2.1 0 0 1-4.2 0c0-1.05.6-2 2.1-3.75z full w=0
+  key y 0:-.5 .5:0:out .8:4:fall 1:4
+  key scale 0:.15 .5:1:throw 1:1 about=10,16.75
+  key fade 0:0 .06:1 .6:1 .74:0 1:0
 
 icon sliding-door in=home tags=patio,glass,slide,entrance
   rect 2.75 3 18.5 17.25 2
