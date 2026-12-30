@@ -1,0 +1,1327 @@
+part factory-energy-rotor
+  path M11.25 9C10.25 6.25 10.75 4 12 1.5C12.9 4 13.1 6.5 12.75 9z full r=.4 w=0 about=12,9 repeat=3
+  dot 12 9 1.4
+
+part factory-energy-forearm
+  line 10.75 7.25 18 6.25 w=1.5
+  line 18 6.5 18 10.25 line
+  path M15.25 14V10.25H20.75V14 line r=1
+
+icon wind-turbine in=industry tags=wind-power,renewable,energy,windmill,rotor fit=auto
+  motion 4000
+  poly 11.5 11.25 12.5 11.25 13 21.25 11 21.25 full r=.3 w=.35 held
+  line 8 21.25 16 21.25
+  use factory-energy-rotor
+  play spin about=12,9
+
+icon wind-farm in=industry tags=wind-turbines,renewable,wind-park,energy,green-power fit=auto
+  motion 4200
+  line 8 10 8 21
+  line 17.75 14.5 17.75 21
+  line 2.75 21 21.25 21
+  use factory-energy-rotor at=-4,-1 scale=.86 about=12,9
+  play spin about=8,8
+  use factory-energy-rotor at=5.75,4 scale=.6 about=12,9
+  play spin times=2 about=17.75,13 delay=.06
+
+icon offshore-wind in=industry tags=wind-turbine,sea,ocean,renewable,wind-park fit=auto
+  motion 4000
+  path M11.4 11.25h1.2L13.25 16.5h-2.5z full r=.3 w=.6 held
+  path M2.75 17.75q2.3-2 4.6 0t4.65 0 4.65 0 4.6 0 line
+  key x 0:0 .25:-.7 .5:0 .75:.7 1:0 ease=sine
+  path M5.5 21.25q2.15-2 4.35 0t4.3 0 4.35 0 line
+  key x 0:0 .25:.8 .5:0 .75:-.8 1:0 ease=sine
+  use factory-energy-rotor scale=.92 about=12,9
+  play spin about=12,9
+
+icon solar-panel in=industry tags=photovoltaic,renewable,solar-power,energy,green
+  motion 2600
+  poly 5.75 4 18.25 4 21.25 15.5 2.75 15.5 r=1.25
+  line 4.25 9.75 19.75 9.75
+  line 9.9 4 8.9 15.5
+  play flash during=.1,.6
+  line 14.1 4 15.1 15.5
+  play flash during=.25,.75
+  line 12 15.5 12 20.25 line
+  line 7.75 20.25 16.25 20.25 line
+
+icon solar-farm in=industry tags=solar-park,photovoltaic,field,renewable,sun
+  motion 3600
+  dot 12 4.75 2.25
+  key x 0:0 .3:5 .36:5 .37:-5:hold .43:-5 .8:0 1:0
+  key y 0:0 .3:3.5:in .36:3.5 .43:3.5 .8:0:out 1:0
+  key fade 0:1 .22:1 .32:0 .45:0 .55:1 1:1
+  poly 6.5 9.5 17.5 9.5 18.5 13 5.5 13 r=.75
+  line 12 9.5 12 13
+  poly 4.5 16 19.5 16 21.25 20.75 2.75 20.75 r=.75
+  line 9.5 16 8.75 20.75
+  line 14.5 16 15.25 20.75
+
+icon hydro-dam in=industry tags=hydropower,hydroelectric,reservoir,water,barrage
+  motion 1800
+  poly 9.5 3.5 13.25 3.5 17.5 20.5 9.5 20.5 r=1.25
+  path M2.75 7q1.1-1.5 2.25 0t2.25 0 2.25 0 line
+  key tall 0:1 .5:-1 1:1 ease=sine about=6,7
+  line 2.75 11.5 6.25 11.5 held
+  line 2.75 16 6.25 16 held
+  path M15.8 13.75c3 0 5.2 2.25 5.45 6.75 line
+  play flow
+  line 2.75 20.5 21.25 20.5
+
+icon power-plant in=industry tags=power-station,energy,electricity,cooling-towers,generation
+  motion 2800
+  path M3.75 9.5h5.5c-.4 3.75.1 7 1.5 10.75H2.25C3.65 16.5 4.15 13.25 3.75 9.5z r=.75
+  path M11.5 20.25V13.5h9.75v6.75z r=1
+  rect 16.5 6 2.5 7.5 .5
+  line 14.5 17 18.25 17
+  path M5.25 6.5c-1-1.4 1-2.1 0-3.75 line
+  play rise by=-2
+  path M8 6.5c-1-1.4 1-2.1 0-3.75 line
+  play rise by=-2 delay=.45
+
+icon cooling-tower in=industry tags=power-plant,steam,hyperboloid,nuclear,industry
+  motion 3000
+  path M7 9.5h10c-.6 4 .25 7.75 2.25 11.5H4.75C6.75 17.25 7.6 13.5 7 9.5z r=1
+  line 7 13 17 13
+  path M8.75 6.5c-1.25-1.6 1.25-2.4 0-4.25 line
+  play rise by=-2.5
+  path M12 6.5c-1.25-1.6 1.25-2.4 0-4.25 line
+  play rise by=-2.5 delay=.35
+  path M15.25 6.5c-1.25-1.6 1.25-2.4 0-4.25 line
+  play rise by=-2.5 delay=.65
+
+icon nuclear-plant in=industry tags=nuclear-power,reactor,atomic,containment-dome,energy
+  motion 2800
+  path M2.75 20.25V12a5.25 5.25 0 0 1 10.5 0v8.25z r=1
+  dot 8 12.75 .9
+  path M8 9.25a3.5 3.5 0 0 1 3 1.75L9.5 11.9a1.7 1.7 0 0 0-1.5-.9z full w=0 turn=-30 about=8,12.75 repeat=3
+  play blink
+  path M15.25 9.75h4.5c-.3 3.75.25 7 1.75 10.5H13.25 line only=outline
+  path M15.25 9.75h4.5c-.3 3.75.25 7 1.75 10.5H13.25 line only=duo
+  path M15.5 9.75h4.25c-.3 3.75.25 7 1.75 10.5H15.5z body only=filled
+  path M17.5 6.75c-1.1-1.5 1.1-2.25 0-4 line
+  play rise by=-2
+
+icon power-pole in=industry tags=utility-pole,telephone-pole,power-line,electricity,wires
+  motion 2200
+  line 12 2.75 12 21.25
+  line 3.75 7.5 20.25 7.5
+  line 7.25 7.5 12 12.25 held
+  line 16.75 7.5 12 12.25 held
+  rect 2.75 3.5 2 4 .75 full w=0
+  play blink during=0,.55
+  rect 7 3.5 2 4 .75 full w=0
+  play blink during=.12,.67
+  rect 15 3.5 2 4 .75 full w=0
+  play blink during=.24,.79
+  rect 19.25 3.5 2 4 .75 full w=0
+  play blink during=.36,.91
+
+icon oil-pumpjack in=industry tags=oil-well,pump-jack,nodding-donkey,petroleum,derrick
+  motion 3200
+  line 2.75 20.5 21.25 20.5
+  line 8.5 20.5 11.75 8.5 15 20.5 r=.5
+  line 4.25 11 4.25 20.5
+  key tall 0:1 .25:1.13 .75:.87 1:1 ease=sine about=4.25,20.5
+  line 5 8.5 18.75 8.5
+  key turn 0:0 .25:9 .75:-9 1:0 ease=sine about=11.75,8.5
+  path M7 5.25C4.25 5.25 3.25 8.5 4.25 12L7 10.5z full r=.6 w=.6
+  key turn 0:0 .25:9 .75:-9 1:0 ease=sine about=11.75,8.5
+  rect 17 7 4.25 4.5 1 full w=0
+  key turn 0:0 .25:9 .75:-9 1:0 ease=sine about=11.75,8.5
+
+icon oil-rig in=industry tags=offshore-platform,drilling,petroleum,sea,oil-platform
+  motion 2600
+  rect 3.5 10.75 15 3.5 1
+  line 6.5 14.25 6.5 17
+  line 15.5 14.25 15.5 17
+  line 5.5 10.75 9.5 2.5 13.5 10.75 r=.5
+  line 18.5 12.5 20.5 9
+  path M20.75 2.5c.25 1.5 1.5 2 1.5 3.6a1.75 1.75 0 0 1-3.5 0c0-1.5 1.5-2 2-3.6z full w=0
+  play flicker times=3
+  path M2.25 20.5q2.4-2 4.85 0t4.9 0 4.9 0 4.85 0 line
+  key x 0:0 .25:-.7 .5:0 .75:.7 1:0 ease=sine
+
+icon oil-derrick in=industry tags=oil-well,gusher,drilling,petroleum,oil-tower
+  motion 1800
+  line 5.25 21.25 10.25 9 13.75 9 18.75 21.25 r=.5
+  line 3 21.25 21 21.25
+  line 8.6 13 17 17 held
+  line 7 17 17 17 held
+  line 12 9 12 2.75
+  play flow
+  path M9 6C9 3 5.5 2.5 4.5 6.5 line
+  play flow delay=.12
+  path M15 6C15 3 18.5 2.5 19.5 6.5 line
+  play flow delay=.2
+
+icon gas-flare in=industry tags=flare-stack,burn-off,refinery,natural-gas,flame
+  motion 1600
+  path M12.5 2.25c.4 2.25 3.25 3.25 3.25 5.9a3.75 3.75 0 0 1-7.5 0c0-1.5.75-2.65 1.6-3.4.25.85.6 1.35 1.15 1.55-.2-1.75.4-3 1.5-4.05z full r=.6 w=0
+  play flicker times=2
+  rect 10.25 14 3.5 7.25 .75
+  line 10.25 15.75 4.75 21.25
+  line 13.75 15.75 19.25 21.25
+  line 3 21.25 21 21.25
+
+icon oil-drum in=industry tags=oil-barrel,crude,petroleum,drum,fuel
+  motion 2600
+  key turn 0:0 .25:-7:sine .4:-7 .55:0:fall .63:-1.6:throw .71:0:fall 1:0 about=5.25,21.25
+  path M6.5 2.75h11a1 1 0 0 1 1 1V20.25a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V3.75a1 1 0 0 1 1-1z
+  line 5.5 6.5 18.5 6.5
+  line 5.5 17.5 18.5 17.5
+  path M12 8.75c1.4 1.6 2.25 2.75 2.25 4a2.25 2.25 0 0 1-4.5 0c0-1.25.85-2.4 2.25-4z full w=0
+
+icon robot-arm in=industry tags=industrial-robot,automation,manipulator,factory,manufacturing
+  motion 3200
+  path M3.75 21.25v-1.5a2 2 0 0 1 2-2h5.5a2 2 0 0 1 2 2v1.5z
+  line 8.5 17.75 8.35 9.75 w=1.5
+  use factory-energy-forearm
+  key turn 0:0 .1:0 .35:16:sine .55:16 .85:0:sine 1:0 about=8.25,7.5
+  circle 8.25 7.5 2.5
+
+icon pressure-gauge in=industry tags=psi,bar,dial,pressure-meter,instrument
+  motion 2400
+  circle 12 9.75 7.25
+  line 12 9.75 8.5 6.75
+  key turn 0:0 .12:0 .4:112:out .47:103:sine .53:109:sine .7:106 .95:0:sine 1:0 about=12,9.75
+  dot 12 9.75 1.4
+  line 12 17 12 19.25
+  rect 8.25 19 7.5 2.5 .75 full w=0
+
+icon vertical-axis-turbine in=industry tags=vawt,darrieus,wind-power,renewable,energy fit=auto
+  motion 2000
+  line 12 2.25 12 21.25
+  line 8 21.25 16 21.25
+  path M12 3.5C4.5 6.5 4.5 14.5 12 17.5 line w=1.4
+  key wide 0:1 .5:-1 1:1 ease=sine about=12,10
+  path M12 3.5C19.5 6.5 19.5 14.5 12 17.5 line w=1.4
+  key wide 0:1 .5:-1 1:1 ease=sine about=12,10
+
+icon tidal-turbine in=industry tags=tidal-power,underwater,marine-energy,current,renewable fit=auto
+  motion 3600
+  path M2.75 4q2.3-2 4.6 0t4.65 0 4.65 0 4.6 0 line
+  key x 0:0 .25:-.7 .5:0 .75:.7 1:0 ease=sine
+  line 12 14.5 12 21.25
+  line 7.5 21.25 16.5 21.25
+  use factory-energy-rotor at=0,4 scale=.8 about=12,9
+  play spin about=12,13
+
+icon wave-energy in=industry tags=wave-power,buoy,sea,marine-energy,renewable
+  motion 2800
+  path M8.25 12.5h7.5l-1.5 4h-4.5z full r=1 w=.6
+  key y 0:0 .25:-1.25 .75:1.25 1:0 ease=sine
+  path M12 12.25V9 line
+  key y 0:0 .25:-1.25 .75:1.25 1:0 ease=sine
+  poly 12.75 2 8.5 7 11.5 7 11 10.5 15.5 5.25 12.5 5.25 full r=.5 w=0
+  play flash during=.2,.7
+  path M2.25 14.75q2-1.75 4 0 line
+  key y 0:0 .25:-.8 .75:.8 1:0 ease=sine
+  path M17.75 14.75q2-1.75 4 0 line
+  key y 0:0 .25:-.8 .75:.8 1:0 ease=sine
+  path M2.75 20.25q2.3-2 4.6 0t4.65 0 4.65 0 4.6 0 line
+  key x 0:0 .25:.7 .5:0 .75:-.7 1:0 ease=sine
+
+icon geothermal-plant in=industry tags=geothermal,earth-heat,steam,renewable,power-plant
+  motion 2600
+  path M5.25 12.25V8.25l4.5-2.5v2.5l4.5-2.5v6.5z r=.75
+  line 2.75 12.25 21.25 12.25
+  line 18 12.25 18 7
+  path M18 5.5c-1-1.1 1-1.65 0-3 line
+  play rise by=-2
+  path M7 21.25c-1.5-2 1.5-3.25 0-5.25 line
+  play rise by=-2
+  path M12 21.25c-1.5-2 1.5-3.25 0-5.25 line
+  play rise by=-2 delay=.35
+  path M17 21.25c-1.5-2 1.5-3.25 0-5.25 line
+  play rise by=-2 delay=.65
+
+icon biogas-plant in=industry tags=anaerobic-digester,methane,bioenergy,dome,renewable
+  motion 3000
+  path M3.75 11.5C3.75 6.5 7.25 3.75 12 3.75s8.25 2.75 8.25 7.75z body
+  key tall 0:.88 .5:1.05 1:.88 ease=sine about=12,11.5
+  path M3.75 11.5h16.5v7.25a1.5 1.5 0 0 1-1.5 1.5H5.25a1.5 1.5 0 0 1-1.5-1.5z
+  line 3.75 11.5 20.25 11.5 cut only=filled
+  path M14.75 13.5c-3.25 0-5.25.75-5.25 2.75 0 1.25.9 2 2 2 2 0 3.25-1.75 3.25-4.75z full w=0
+
+icon transmission-tower in=industry tags=pylon,electricity,power-line,high-voltage,grid
+  motion 2000
+  line 5.5 21.25 10.5 3 13.5 3 18.5 21.25 r=.5
+  line 3.5 7.25 20.5 7.25
+  line 3.5 13 20.5 13
+  line 16.25 13 6 19.75 held
+  dot 3.5 9.75 1.1
+  play blink during=0,.6
+  dot 20.5 9.75 1.1
+  play blink during=.15,.75
+  dot 3.5 15.5 1.1
+  play blink during=.3,.9
+  dot 20.5 15.5 1.1
+  play blink during=.4,1
+
+icon solar-tower in=industry tags=concentrated-solar,heliostat,csp,mirrors,renewable
+  motion 2400
+  path M10.5 9h3l.75 12.25h-4.5z r=.6
+  rect 9.75 3.25 4.5 5.75 1 full w=.6
+  path M2.75 14.25L6.25 18.5M4.5 16.4V21.25 line held
+  path M21.25 14.25L17.75 18.5M19.5 16.4V21.25 line held
+  line 5 13 7.75 8.5
+  play flow
+  line 19 13 16.25 8.5
+  play flow delay=.1
+  line 2.75 21.25 21.25 21.25
+
+icon water-turbine in=industry tags=hydropower,francis,runner,volute,hydroelectric
+  motion 2400
+  path M12 20.25A8.25 8.25 0 0 1 12 3.75H21.25V9H19.7A8.25 8.25 0 0 1 12 20.25z r=1
+  path M12 12Q12.75 9 15.5 9 cut about=12,12 repeat=5
+  play spin about=12,12
+  dot 12 12 1.4
+
+icon steam-turbine in=industry tags=rotor,blades,generator,power-plant,shaft
+  motion 1500
+  poly 5.25 9 18.75 3.5 18.75 20.5 5.25 15 r=1.5
+  line 2 12 5.25 12 line
+  line 18.75 12 22 12 line
+  line 9.75 7.2 9.75 16.8
+  play flash during=0,.5
+  line 14.25 5.4 14.25 18.6
+  play flash during=.15,.65
+
+icon nuclear-reactor in=industry tags=reactor-core,control-rods,atomic,fission,vessel
+  motion 3400
+  path M4.75 9v6.5a7.25 5.75 0 0 0 14.5 0V9z r=.5
+  line 3 9 21 9
+  line 8 3 8 14
+  key y 0:0 .15:0 .45:2:sine .6:2 .9:0:sine 1:0
+  line 12 3 12 14
+  key y 0:0 .15:0 .45:2:sine .6:2 .9:0:sine 1:0 delay=.05
+  line 16 3 16 14
+  key y 0:0 .15:0 .45:2:sine .6:2 .9:0:sine 1:0 delay=.1
+
+icon radioactive-barrel in=industry tags=nuclear-waste,toxic,drum,hazardous-waste,contamination
+  motion 2400
+  path M6.5 2.75h11a1 1 0 0 1 1 1V20.25a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V3.75a1 1 0 0 1 1-1z
+  line 5.5 5.75 18.5 5.75
+  line 5.5 18.25 18.5 18.25
+  dot 12 12 1
+  path M12 8a4 4 0 0 1 3.46 2L13.7 11a2 2 0 0 0-1.7-1z full w=0 turn=-30 about=12,12 repeat=3
+  play blink
+
+icon knife-switch in=industry tags=breaker,lever,electric-switch,circuit,on-off
+  motion 2600
+  rect 2.75 16.25 18.5 4.5 1.25
+  line 6.25 16.25 6.25 12.75
+  line 17.75 16.25 17.75 12.25 line
+  line 6.25 12.75 15 5.5 w=1.3
+  key turn 0:0 .15:0 .4:39:in .46:36 .52:39.5 .7:39.5 .95:0:sine 1:0 about=6.25,12.75
+  rect 14 3 5.5 2.75 1.25 full w=0 turn=-39.6 about=15,5.5
+  key turn 0:0 .15:0 .4:39:in .46:36 .52:39.5 .7:39.5 .95:0:sine 1:0 about=6.25,12.75
+
+icon tesla-coil in=industry tags=arc,high-voltage,electricity,lightning,discharge
+  motion 1300
+  ellipse 12 7 6 2.25
+  rect 9.75 9.25 4.5 9 .5
+  line 9.75 12.25 14.25 12.25
+  line 9.75 15.25 14.25 15.25
+  rect 6 18.25 12 3 1
+  line 3.5 3 5 5.5 2.25 7.5 3.5 10.5 r=.3
+  play flash times=2
+  line 20.5 3 19 5.5 21.75 7.5 20.5 10.5 r=.3
+  play flash times=2 delay=.2
+
+icon power-cable in=industry tags=electric-cable,wire,conductor,copper,sheath
+  motion 1800
+  rect 2.75 6.75 8.5 10.5 1.5
+  path M11.25 9L15.5 6.5M11.25 12H16M11.25 15L15.5 17.5 line w=2 held
+  line 15.5 6.5 20.75 3.5 line
+  play flash during=0,.5
+  line 16 12 21.25 12 line
+  play flash during=.15,.65
+  line 15.5 17.5 20.75 20.5 line
+  play flash during=.3,.8
+
+icon insulator in=industry tags=high-voltage,ceramic,power-line,electrical,porcelain fit=auto
+  motion 2000
+  line 12 2.25 12 21.75
+  path M6.5 8a5.5 3.25 0 0 1 11 0z full r=.6 w=.6
+  path M6.5 13a5.5 3.25 0 0 1 11 0z full r=.6 w=.6
+  path M6.5 18a5.5 3.25 0 0 1 11 0z full r=.6 w=.6
+  path M20.5 5L18.75 9.5H21L19.25 14 line r=.3
+  play flash
+  path M3.5 5L5.25 9.5H3L4.75 14 line r=.3
+  play flash delay=.12
+
+icon power-transformer in=industry tags=substation,voltage,step-down,electricity,utility
+  motion 1600
+  rect 3.75 9.25 16.5 11 1.5
+  line 7.5 9.25 7.5 3
+  line 16.5 9.25 16.5 3
+  line 5.5 5.75 9.5 5.75
+  line 14.5 5.75 18.5 5.75
+  poly 12.75 10.75 8.75 15.5 11.5 15.5 11 19 15.25 14 12.5 14 full r=.4 w=0
+  play flash
+
+icon battery-9v in=industry tags=nine-volt,block-battery,smoke-alarm-battery,power,cell fit=auto
+  motion 2200
+  path M7.75 6.5V4h3v2.5 line r=.4
+  ellipse 15 4.75 1.75 1.75 full w=0
+  rect 5 6.5 14 14.75 2
+  line 5 10.5 19 10.5
+  poly 12.75 11.75 9 16.25 11.5 16.25 11 19.75 15 15 12.5 15 full r=.4 w=0
+  play flash
+
+icon button-battery in=industry tags=coin-cell,cr2032,watch-battery,lithium,cell
+  motion 2600
+  key wide 0:1 .15:1 .5:-1:sine .55:-1 .9:1:sine 1:1 about=12,12
+  circle 12 12 9.25
+  circle 12 12 6 cut
+  line 12 9.5 12 14.5
+  line 9.5 12 14.5 12
+
+icon battery-pack in=industry tags=batteries,cells,aa,power,set
+  motion 2200
+  rect 4 4 2 2 .5 full w=0
+  rect 2.75 5.75 4.5 14.5 1.25
+  rect 11 4 2 2 .5 full w=0
+  rect 9.75 5.75 4.5 14.5 1.25
+  rect 18 4 2 2 .5 full w=0
+  rect 16.75 5.75 4.5 14.5 1.25
+  line 5 10.5 5 16.5
+  key tall 0:1 .1:.1 .2:.1 .35:1 1:1 about=5,16.5
+  line 12 10.5 12 16.5
+  key tall 0:1 .1:.1 .35:.1 .5:1 1:1 about=12,16.5
+  line 19 10.5 19 16.5
+  key tall 0:1 .1:.1 .5:.1 .65:1 1:1 about=19,16.5
+
+icon battery-storage in=industry tags=grid-battery,energy-storage,bess,container,megawatt
+  motion 2600
+  rect 2.75 5.25 18.5 13 1.5
+  line 5.5 18.25 5.5 20.75 line
+  line 18.5 18.25 18.5 20.75 line
+  rect 5.75 8.25 2.5 7 .5 full w=0
+  key fade 0:1 .1:.15 .2:.15 .3:1 1:1
+  rect 10.75 8.25 2.5 7 .5 full w=0
+  key fade 0:1 .1:.15 .35:.15 .45:1 1:1
+  rect 15.75 8.25 2.5 7 .5 full w=0
+  key fade 0:1 .1:.15 .5:.15 .6:1 1:1
+
+icon battery-recycling in=industry tags=used-batteries,e-waste,collection,disposal,bin
+  motion 2200
+  path M4 11.5h16l-1.25 8.25a1.75 1.75 0 0 1-1.75 1.5H7a1.75 1.75 0 0 1-1.75-1.5z
+  path M10 4V2.75h4V4h.5a1 1 0 0 1 1 1V11.5H8.5V5a1 1 0 0 1 1-1z full r=.5 w=.5 inside=0,0,24,11.5
+  key y 0:0 .15:-.75:sine .4:9.5:fall .75:9.5 .76:-11.5:hold 1:0:out
+  line 9 16.25 15 16.25
+
+icon water-mill in=industry tags=water-wheel,hydropower,paddle-wheel,stream,mill
+  motion 5000
+  path M2.75 18.5V9.5L9 3.25 15.25 9.5V18.5z r=1
+  line 6.25 11 6.25 13.5
+  circle 15.5 13.5 4.75 line over
+  path M15.5 13.5V6.75 line about=15.5,13.5 repeat=6
+  play spin about=15.5,13.5
+  path M2.5 21.75q2.35-1.5 4.7 0t4.75 0 4.75 0 4.7 0 line
+  key x 0:0 .25:.6 .5:0 .75:-.6 1:0 ease=sine
+
+icon battery-leak in=industry tags=corroded,acid,damaged,dead-battery,hazard fit=auto
+  motion 2200
+  rect 7.25 4 9.5 12 1.75
+  rect 10 1.75 4 2.25 .75 full w=0
+  line 12 8 12 12
+  line 10 10 14 10
+  path M8.75 16v2.25a1.25 1.25 0 0 0 2.5 0V16z full w=0
+  key tall 0:1 .4:1.3 1:1 ease=sine about=10,16
+  path M14.25 18c.9 1.1 1.4 1.8 1.4 2.5a1.4 1.4 0 0 1-2.8 0c0-.7.5-1.4 1.4-2.5z full w=0
+  play drip by=1.25
+
+icon solar-battery in=industry tags=solar-storage,renewable,off-grid,sun-power,home-energy
+  motion 3000
+  rect 5 12.5 14 8.75 1.75
+  rect 7.25 10.25 2.5 2.25 .5 full w=0
+  rect 14.25 10.25 2.5 2.25 .5 full w=0
+  rect 7.75 15.25 8.5 3.25 .4 full w=0
+  key wide 0:1 .15:.15:in .25:.15 .75:1 1:1 about=7.75,16.9
+  dot 12 6 2
+  path M12 2.25V2.75M8.75 3.25L9 3.5M15.25 3.25L15 3.5M7 6H7.5M17 6H16.5 line
+  key fade 0:1 .15:.2 .25:.2 .4:1 1:1
+
+icon battery-charger in=industry tags=aa-charger,rechargeable,dock,cells,power
+  motion 2600
+  path M2.75 12.5h18.5v6a1.75 1.75 0 0 1-1.75 1.75h-15a1.75 1.75 0 0 1-1.75-1.75z r=1
+  path M5.5 12.5V5.75h1V4h2v1.75h1V12.5z full r=.5 w=.6 inside=0,0,24,12.5
+  key y 0:0 .15:0 .35:-1.5:sine .5:0:fall 1:0
+  path M14.5 12.5V5.75h1V4h2v1.75h1V12.5z full r=.5 w=.6 inside=0,0,24,12.5
+  key y 0:0 .2:0 .4:-1.5:sine .55:0:fall 1:0
+  dot 7.5 16.5 1
+  play blink during=.5,1
+  dot 16.5 16.5 1
+  play blink during=.55,1
+
+icon oil-spill in=industry tags=leak,pollution,tipped-barrel,environment,contamination
+  motion 3000
+  rect 2.75 6.5 13 9.5 1.25
+  line 6 6.5 6 16
+  line 12.5 6.5 12.5 16
+  path M15.75 11.25h1.5a1.75 1.75 0 0 1 1.75 1.75V19 line
+  path M8 20.5c0-1.5 3-1.75 5-1.75h6c1.5 0 2.5.6 2.5 1.75z full r=.5 w=.6
+  key wide 0:.5 .6:1:out .9:1 1:.5:sine about=19,20
+
+icon oil-pipeline in=industry tags=pipe,petroleum,transport,gas-line,infrastructure
+  motion 1800
+  rect 2.75 6 18.5 6 .75
+  rect 6.75 4 2.5 10 .75 full w=0
+  rect 14.75 4 2.5 10 .75 full w=0
+  line 10.75 9 13.25 9
+  key x 0:-2.5 1:2.5 ease=linear
+  key fade 0:0 .2:1 .8:1 1:0
+  path M4.75 12V20.25M19.25 12V20.25M12 12V20.25 line
+  line 2.75 20.25 21.25 20.25 held
+
+icon wellhead in=industry tags=christmas-tree,oil-well,valves,gas-well,petroleum fit=auto
+  motion 2600
+  line 12 3.5 12 17.5
+  line 4.5 12 19.5 12
+  rect 8 17.5 8 3.75 1 full w=0
+  rect 9.75 9.75 4.5 4.5 1 full w=0
+  line 8.5 3.5 15.5 3.5 w=1.4
+  key wide 0:1 .15:.3:sine .3:1:sine .45:.3:sine .6:1:sine 1:1 about=12,3.5
+  line 4.5 8.75 4.5 15.25 w=1.4
+  key tall 0:1 .15:.3:sine .3:1:sine .45:.3:sine .6:1:sine 1:1 about=4.5,12 delay=.1
+  line 19.5 8.75 19.5 15.25 w=1.4
+  key tall 0:1 .15:.3:sine .3:1:sine .45:.3:sine .6:1:sine 1:1 about=19.5,12 delay=.2
+
+icon gas-sphere in=industry tags=spherical-tank,lng,propane,gas-storage,pressure-vessel
+  motion 3000
+  circle 12 10 7.25
+  path M4.75 10c3 3 11.5 3 14.5 0 cut
+  key tall 0:1 .4:-1 .55:-1 .95:1 1:1 ease=sine about=12,10
+  path M6.5 14.75V21.25M17.5 14.75V21.25 line
+  line 12 17.25 12 21.25 line
+  line 3.5 21.25 20.5 21.25
+
+icon lathe in=industry tags=turning,machining,metalwork,workshop,machine-tool
+  motion 1600
+  path M2.75 5.5h5.5v9.25H2.75z r=1
+  rect 8.25 7 2 6.25 .5 full w=0
+  path M10.25 10.1H17.5 line w=1.6
+  rect 17.5 7.5 3.75 7.25 1 full w=0
+  line 2.75 14.75 21.25 14.75 line
+  path M5 14.75V20.25H19V14.75 line r=.5
+  path M12.75 17.5v-4l1.25-1.5 1.25 1.5v4z full r=.3 w=0
+  key x 0:0 .5:-1.25 1:0 ease=sine
+
+icon milling-machine in=industry tags=mill,end-mill,machining,metalwork,machine-tool
+  motion 2600
+  path M14.5 2.75h4a1.75 1.75 0 0 1 1.75 1.75V20.25H14.5z r=.75
+  path M14.5 4h-6.5a1.5 1.5 0 0 0-1.5 1.5v3h5V8.5h3 line r=.5
+  line 9 8.5 9 11.5 w=1.6
+  play vibrate by=.35
+  rect 3 13.75 9 2.75 .5 full w=0
+  key x 0:0 .25:-.9 .75:.9 1:0 ease=sine
+  line 7.5 16.5 7.5 20.25 w=1.6
+  line 3.75 20.25 14.5 20.25 line
+
+icon cnc-machine in=industry tags=cnc,machining-center,milling,automation,manufacturing
+  motion 2800
+  rect 2.75 3.75 18.5 16.5 2
+  path M5.75 6.75h8.5v10H5.75z hole r=1
+  path M8.75 6.75h2.5v3.5L10 11.75l-1.25-1.5z full w=0
+  key x 0:0 .2:-1.6 .5:2.4 .75:-1 1:0 ease=sine
+  line 5.75 14 14.25 14
+  dot 17.75 8 1
+  play blink
+  line 17.75 12 17.75 15.5
+
+icon power-grid in=industry tags=electric-grid,electricity-network,distribution,smart-grid,supply
+  motion 2200
+  line 6.5 3 6.5 20.25
+  line 2.75 6.5 10.25 6.5
+  line 3.75 11.5 9.25 11.5
+  path M10.25 6.5C11 11 14.5 12.5 17.25 10.9 line
+  play flow
+  path M13.25 14.5L17.25 10.75 21.25 14.5V20.25H13.25z r=.5
+  dot 17.25 16.75 1.25
+  play blink
+
+icon oil-refinery in=industry tags=petroleum,petrochemical,distillation,plant,chemical-industry
+  motion 2800
+  path M2.75 20.25V11a2.25 2.25 0 0 1 4.5 0V20.25z r=.75
+  path M10 20.25V5.25a2.25 2.25 0 0 1 4.5 0V20.25z r=.75
+  path M17.25 20.25V13a2 2 0 0 1 4 0V20.25z r=.75
+  line 7.25 12.5 10 12.5 line held
+  line 14.5 15.75 17.25 15.75 line held
+  path M5 6c-1-1.1 1-1.75 0-3 line
+  play rise by=-2
+  path M19.25 8c-1-1.1 1-1.75 0-3 line
+  play rise by=-2 delay=.4
+
+icon hydraulic-press in=industry tags=press-machine,stamping,forming,compress,workshop
+  motion 2600
+  path M3.75 20.25V5.25a1.5 1.5 0 0 1 1.5-1.5h13.5a1.5 1.5 0 0 1 1.5 1.5V20.25z line
+  line 12 3.75 12 9 line w=1.8
+  key tall 0:1 .4:1.5:in .55:1.5 .9:1:sine 1:1 about=12,3.75
+  rect 7.25 8.5 9.5 3 .75 full w=0
+  key y 0:0 .4:2.6:in .55:2.6 .9:0:sine 1:0
+  rect 8.25 15.75 7.5 4.5 .5 line
+  key tall 0:1 .3:1 .4:.36:in .55:.36 .9:1:sine 1:1 about=12,20.25
+
+icon punch-press in=industry tags=stamping-press,flywheel,sheet-metal,die,forming
+  motion 1600
+  path M20.25 20.25V5a1.75 1.75 0 0 0-1.75-1.75H7.5V9.5H15v6H4v4.75z r=1
+  dot 17.6 6.75 1.4
+  path M9.75 9.5h3v2.25l-1.5 1.5-1.5-1.5z full r=.3 w=.4
+  key y 0:0 .2:-.5:sine .35:1:fall .45:1 .75:0:sine 1:0
+
+icon injection-molding in=industry tags=plastic,mold,machine,polymer,manufacturing
+  motion 3000
+  path M9.75 3.25h6.5L14.5 7.25V9.5h-3V7.25z r=.5
+  rect 7.25 9.5 14 4.5 1
+  path M7.25 11.75L5.75 11.75 line w=1.6
+  rect 2.75 7.25 3 9 .5 full w=0
+  key x 0:0 .15:0 .35:-1.25:sine .6:-1.25 .8:0:sine 1:0
+  line 11 11.75 17.5 11.75
+  play flow during=0,.6
+  path M9.5 14V20.25M19 14V20.25 line
+  line 2.75 20.25 21.25 20.25 held
+
+icon laser-cutter in=industry tags=laser-cutting,engraver,cnc,sheet-metal,fabrication
+  motion 2200
+  rect 8 2.75 8 5 1.25
+  path M10 7.75h4l-1.25 3.25h-1.5z full r=.3 w=.4
+  line 12 13 12 17.25 w=.8
+  play flash times=2
+  path M2.75 19H21.25 line w=1.6
+  path M8.75 16L6.5 13.75 line
+  play burst by=1
+  path M15.25 16L17.5 13.75 line
+  play burst by=1 delay=.15
+
+icon rolling-mill in=industry tags=steel-rolling,rollers,sheet-metal,metalworking,flatten
+  motion 2400
+  circle 12 6.25 3.5
+  circle 12 17.75 3.5
+  path M2.75 9.75H8L11 11.25H21.25V12.75H11L8 14.25H2.75z full w=0
+  line 12 4.75 12 7.75 cut
+  play spin about=12,6.25
+  line 12 16.25 12 19.25 cut
+  play spin by=-360 about=12,17.75
+
+icon blast-furnace in=industry tags=smelter,ironworks,steel-mill,foundry,molten
+  motion 2200
+  path M9 2.75h6l2.75 9.5-1.5 5v3H7.75v-3l-1.5-5z r=1
+  path M12 9.5c.3 1.6 2.4 2.4 2.4 4.6a2.4 2.4 0 0 1-4.8 0c0-1 .5-1.8 1.1-2.4.15.5.35.8.7.9-.1-1.2.1-2.2.6-3.1z full w=0
+  play flicker times=3
+  path M16.25 18.25h2.25a1.5 1.5 0 0 1 1.5 1.5V21.25 line
+  play flow
+  path M3.25 20.25V8.5L8 6.2 line r=.5 held
+
+icon crucible in=industry tags=melting-pot,molten,smelting,foundry,metal
+  motion 2200
+  path M5.25 9.5h13.5l-1.75 9a2.5 2.5 0 0 1-2.45 2h-5.1a2.5 2.5 0 0 1-2.45-2z r=1
+  path M8.5 9.5c.1 1.9.4 3 1.25 3s1.15-1.25 2.1-1.25 1.3 2.75 2.15 2.75 1.4-2 1.5-4.5 cut
+  path M8.5 6.25c-1-1.2 1-2 0-3.5 line
+  play rise by=-2
+  path M12 6.25c-1-1.2 1-2 0-3.5 line
+  play rise by=-2 delay=.35
+  path M15.5 6.25c-1-1.2 1-2 0-3.5 line
+  play rise by=-2 delay=.65
+
+icon power-hammer in=industry tags=forging-hammer,forge,blacksmith,drop-hammer,metalworking
+  motion 1500
+  path M6.5 20.25V7a3.75 3.75 0 0 1 3.75-3.75h5V7H11.5a1.25 1.25 0 0 0-1.25 1.25V20.25z r=.5
+  rect 13 7 4.5 5.5 .75 full w=0
+  key y 0:0 .4:-2:sine .55:2:fall .62:1.2:out .7:2:in .8:2 1:0:sine
+  rect 12.5 17 5.5 3.25 .5 full w=0
+  line 3.75 20.25 20.25 20.25 held
+  line 19.75 14.75 21.5 13.5 line
+  play burst by=1 during=.5,1
+  line 20.5 17 22.25 17 line
+  play burst by=1 during=.52,1
+
+icon mixing-tank in=industry tags=agitator,mixer,vat,stirring,chemical-reactor
+  motion 1600
+  rect 9.75 2 4.5 3.25 .75 full w=0
+  path M4.75 7.25h14.5v8.5a4 4 0 0 1-4 4h-6.5a4 4 0 0 1-4-4z r=1
+  line 12 5 12 7.25 line held
+  line 12 7.25 12 14.75 cut
+  line 8.5 14.75 15.5 14.75 w=1.4
+  key wide 0:1 .5:-1 1:1 ease=sine about=12,14.75
+  path M7 19.4V21.75M17 19.4V21.75 line
+
+icon hopper in=industry tags=bulk,grain,feeder,bin,discharge
+  motion 1400
+  path M3.25 3.25h17.5v4.5L14.5 13.5v2.75h-5V13.5L3.25 7.75z r=1
+  line 7.5 7.25 16.5 7.25
+  key y 0:0 .5:.75 1:0 ease=sine
+  dot 12 18 1.1
+  play stream by=0,3
+  dot 9.75 19.5 1.1
+  play stream by=0,2.5 delay=.35
+  dot 14.25 19.5 1.1
+  play stream by=0,2.5 delay=.7
+
+icon bottling-line in=industry tags=filling-machine,bottles,conveyor,beverage,packaging
+  motion 2600
+  rect 8.75 2.5 6.5 3 .75 full w=0
+  line 12 5.5 12 7.5
+  play flow during=.1,.6
+  path M10.75 9h2.5v2l1 1.75v5h-4.5v-5l1-1.75z r=.75
+  path M3.5 9H6v2l1 1.75v5H2.5v-5l1-1.75z r=.75
+  path M18 9h2.5v2l1 1.75v5H17v-5l1-1.75z r=.75
+  line 2.5 20.75 21.5 20.75
+
+icon vibrating-sieve in=industry tags=screen,sifter,sorting,sieve-shaker,grain-size
+  motion 1200
+  rect 3 8 18 3.5 1
+  play vibrate by=.5
+  dot 8 5 1.4
+  play bounce by=-1.5
+  dot 14.5 4.75 1.4
+  play bounce by=-1.5 delay=.3
+  dot 7.5 14.75 .9
+  play stream by=0,3
+  dot 12 15 .9
+  play stream by=0,3 delay=.4
+  dot 16.5 14.75 .9
+  play stream by=0,3 delay=.7
+  line 5 21 19 21
+
+icon cyclone-separator in=industry tags=dust-collector,cyclone,filter,air-cleaning,extraction
+  motion 1800
+  path M6.25 5.75h11.5V11L13.5 18.75h-3L6.25 11z r=.75
+  line 12 5.75 12 2.5 line
+  line 6.25 8 2.75 8 line
+  line 9 8.5 15 10.25 cut
+  play flow
+  line 9.75 12.25 13.5 13.5 cut
+  play flow delay=.15
+  dot 12 21.25 1
+  play stream by=0,1
+
+icon distillation-column in=industry tags=fractionating-tower,refining,chemical-plant,separation,tower
+  motion 2600
+  path M8 5.5a2.75 2.75 0 0 1 2.75-2.75h2.5A2.75 2.75 0 0 1 16 5.5V21.25H8z r=.75
+  line 8 8 13 8
+  key fade 0:1 .4:1 .5:.2 .6:1 1:1
+  line 11 12.25 16 12.25
+  key fade 0:1 .25:1 .35:.2 .45:1 1:1
+  line 8 16.5 13 16.5
+  key fade 0:1 .1:1 .2:.2 .3:1 1:1
+  line 16 5.75 20.25 5.75 line
+  line 16 18.5 20.25 18.5 line
+  line 8 12.25 3.75 12.25 line
+
+icon foundry-ladle in=industry tags=molten-metal,casting,pouring,steel,smelting
+  motion 3200
+  poly 3.25 5 17.5 9 13.75 16.75 4.25 14 full r=2 w=.6
+  key turn 0:0 .15:-9:sine .3:-9 .5:0:sine 1:0 about=16.5,9.25
+  line 10.5 7 13 2.5 line
+  key turn 0:0 .15:-9:sine .3:-9 .5:0:sine 1:0 about=16.5,9.25
+  line 19.25 10.75 19.25 17.5 w=1.4
+  key draw 0:1 .1:2:in .34:0:hold .54:1 1:1
+  path M14.75 21h7.5 line
+
+icon heat-exchanger in=industry tags=shell-and-tube,cooling,coil,thermal,radiator
+  motion 2200
+  rect 5 5 14 14 3
+  line 1.75 8.75 5 8.75 line
+  play flow during=0,.5
+  path M8 8.75H14.5a1.6 1.6 0 0 1 0 3.25H9.5a1.6 1.6 0 0 0 0 3.25H16 cut
+  play flow during=.15,.85
+  line 19 15.25 22.25 15.25 line
+  play flow during=.5,1
+
+icon steam-boiler in=industry tags=boiler,pressure-vessel,steam-drum,heating-plant,furnace
+  motion 2400
+  rect 2.75 8.25 18.5 9.5 3
+  rect 8 4.75 4 3.5 .75 full w=0
+  path M10 3.25V2.5 line
+  circle 8 13 2 cut
+  line 13 13 17.5 13
+  path M6 17.75V20.75M18 17.75V20.75 line
+  path M17 5.75c-1-1.1 1-1.75 0-3 line
+  play rise by=-1.5
+
+icon steel-coil in=industry tags=metal-roll,sheet-metal,coil,strip,steel
+  motion 3000
+  circle 10.5 11.75 7.75
+  path M10.5 9a2.75 2.75 0 1 1-2.75 2.75 cut
+  path M10.5 19.5H21.25 line
+  key draw 0:1 .1:.2:sine .6:1:sine 1:1
+
+icon metal-casting in=industry tags=mold,foundry,sand-casting,die-casting,ingot
+  motion 3000
+  path M2.75 9.5H7.5V13a4.5 4.5 0 0 0 9 0V9.5h4.75v9.75a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z r=.75
+  line 12 2.75 12 7 w=1.4
+  play flow during=0,.6
+  path M9.6 10.75h4.8V13a2.4 2.4 0 0 1-4.8 0z full w=0
+  key tall 0:1 .2:.1 .6:1 1:1 about=12,15.4
+
+icon steam-engine in=industry tags=flywheel,piston,industrial-revolution,locomotion,machine
+  motion 2200
+  circle 15.5 12 5.75 line
+  line 15.5 12 15.5 6.25 about=15.5,12 repeat=3
+  play spin about=15.5,12
+  dot 15.5 12 1.75
+  rect 2.75 9.5 5 5 1 full w=0
+  line 7.75 12 12.25 12 line apart
+  key wide 0:1 .25:.6 .5:1 .75:1 1:1 ease=sine about=7.75,12
+  line 2.75 20.75 21.25 20.75
+  line 5.25 6.75 5.25 9.5 line
+  path M5.25 5c-1-1.1 1-1.5 0-2.75 line
+  play rise by=-1.5
+
+icon electric-motor in=industry tags=motor,drive,induction,shaft,machine fit=auto
+  motion 1600
+  rect 5 5.5 12 11 2
+  line 9 5.5 9 16.5
+  line 13 5.5 13 16.5
+  rect 2.5 8 2.5 6 .75 full w=0
+  line 17 11 19.5 11 w=1.8
+  rect 19 8.75 2.5 4.5 .5 full w=0
+  key tall 0:1 .5:-1 1:1 ease=sine about=20.25,11
+  path M7.25 16.5V19.75M14.75 16.5V19.75 line
+  line 5 19.75 17 19.75
+
+icon pallet-wrapper in=industry tags=stretch-wrap,shrink-wrap,packaging,turntable,logistics fit=auto
+  motion 3000
+  rect 4 7 9.5 10 1
+  path M4 10.25h9.5M4 13.75h9.5 cut
+  line 2.75 20.25 14.75 20.25 w=1.6
+  path M19 20.25V3.75 line
+  rect 17.25 9.75 3.5 4.5 .75 full w=0
+  key y 0:0 .25:3 .75:-4 1:0 ease=sine
+  line 13.5 12 17.25 12 line
+  key y 0:0 .25:3 .75:-4 1:0 ease=sine
+
+icon worm-gear in=industry tags=worm-drive,screw,reducer,transmission,mechanism
+  motion 3000
+  gear 12 15.5 6.25 4.75 11 r=.5
+  key turn 0:0 1:32.727 ease=linear about=12,15.5
+  dot 12 15.5 1.5
+  rect 4.75 2.5 14.5 5 1.25
+  path M7.5 7.5L9.5 2.5M11 7.5L13 2.5M14.5 7.5L16.5 2.5 cut
+  line 2 5 4.75 5 line
+  line 19.25 5 22 5 line
+
+icon planetary-gear in=industry tags=epicyclic,sun-gear,ring-gear,transmission,mechanism
+  motion 6000
+  circle 12 12 9.25
+  gear 12 12 2.6 1.7 7 full r=.3 w=0
+  key turn 0:0 1:-360 ease=linear about=12,12
+  gear 12 6.6 2.5 1.7 7 full r=.3 w=0 about=12,12 repeat=3
+  play spin about=12,12
+
+icon ball-bearing in=industry tags=bearing,balls,race,rotation,mechanics
+  motion 4000
+  circle 12 12 9.25
+  circle 12 12 3.25 hole
+  dot 12 5.75 1.4 about=12,12 repeat=8
+  play spin about=12,12
+
+icon chain-drive in=industry tags=sprocket,roller-chain,transmission,drive,cog
+  motion 4000
+  path M7.5 5.5H16.5a6.5 6.5 0 0 1 0 13H7.5a6.5 6.5 0 0 1 0-13z line
+  gear 7.5 12 3.75 2.6 7 full r=.3 w=0
+  play spin about=7.5,12
+  gear 16.5 12 3.75 2.6 7 full r=.3 w=0
+  play spin about=16.5,12
+
+icon gearbox in=industry tags=transmission,reducer,gear-housing,drive,torque
+  motion 6000
+  path M6.75 3.75h10.5l3 3v10.5l-3 3H6.75l-3-3V6.75z r=1
+  line 1.75 9.5 3.75 9.5 line
+  line 20.25 14.5 22.25 14.5 line
+  gear 9.4 9.5 3.4 2.3 7 full r=.3 w=0
+  key turn 0:0 1:360 ease=linear about=9.4,9.5
+  gear 14.6 14.5 3.4 2.3 7 full r=.3 w=0
+  key turn 0:0 1:-360 ease=linear about=14.6,14.5
+
+icon rack-and-pinion in=industry tags=rack,pinion,linear-drive,gear,steering
+  motion 3200
+  gear 12 8.25 5.75 4.25 9 r=.5
+  key turn 0:0 .4:-20:sine .5:-20 .9:0:sine 1:0 about=12,8.25
+  dot 12 8.25 1.5
+  poly 3.75 20.5 3.75 17.5 5 17.5 5.75 15.25 7.25 15.25 8 17.5 9.75 17.5 10.5 15.25 12 15.25 12.75 17.5 14.5 17.5 15.25 15.25 16.75 15.25 17.5 17.5 20.25 17.5 20.25 20.5 full r=.3 w=.5
+  key x 0:0 .4:-1.75:sine .5:-1.75 .9:0:sine 1:0
+
+icon belt-drive in=industry tags=pulley,v-belt,transmission,motor-belt,drive
+  motion 3000
+  path M7.5 5.25L18.9 8.75a3.4 3.4 0 0 1 0 6.5L7.5 18.75 line
+  path M7.5 5.25a6.75 6.75 0 0 0 0 13.5 line
+  line 8.75 12 8.75 8.25 about=8.75,12 repeat=3
+  play spin about=8.75,12
+  dot 17.75 12 1.25
+
+icon centrifugal-governor in=industry tags=flyball-governor,steam-engine,speed-control,regulator,spinning
+  motion 3000
+  line 12 2.75 12 21.25
+  line 8 21.25 16 21.25
+  line 12 5 6 12.5
+  key turn 0:0 .4:22:sine .6:22 1:0:sine about=12,5
+  line 12 5 18 12.5
+  key turn 0:0 .4:-22:sine .6:-22 1:0:sine about=12,5
+  dot 5.25 13.5 2.25
+  key turn 0:0 .4:22:sine .6:22 1:0:sine about=12,5
+  dot 18.75 13.5 2.25
+  key turn 0:0 .4:-22:sine .6:-22 1:0:sine about=12,5
+  rect 9.75 14.5 4.5 2.75 .75 full w=0
+  key y 0:0 .4:-2:sine .6:-2 1:0:sine
+
+icon butterfly-valve in=industry tags=throttle,damper,disc,flow-control,pipe
+  motion 3000
+  circle 12 13.25 7.75 line w=1.4
+  circle 12 13.25 4.5 full w=0
+  key wide 0:1 .2:1 .45:.15:sine .6:.15 .85:1:sine 1:1 about=12,13.25
+  line 12 5.5 12 2.75 line
+  line 8.5 2.75 15.5 2.75 w=1.4
+  key wide 0:1 .2:1 .45:.2:sine .6:.2 .85:1:sine 1:1 about=12,2.75
+
+icon handwheel in=industry tags=valve-wheel,crank,control-wheel,open,close
+  motion 3000
+  key turn 0:0 .12:0 .5:180:sine .62:180 1:360:sine about=12,12
+  circle 12 12 8.75 line w=1.5
+  line 12 12 12 3.25 about=12,12 repeat=5
+  dot 12 12 2.75
+
+icon cam-follower in=industry tags=cam,camshaft,lifter,rocker,mechanism fit=auto
+  motion 2000
+  path M7.25 15a4.75 4.75 0 0 0 9.5 0C16.75 12 14.5 8.5 12 8.5S7.25 12 7.25 15z
+  key turn 0:0 .15:0 .4:180:sine .55:180 .85:360:sine 1:360 about=12,15
+  dot 12 15 1.4
+  path M9 6.75h6M12 6.75V3.5 line w=1.2 apart
+  key y 0:0 .15:0 .4:1.75:sine .55:1.75 .85:0:sine 1:0
+
+icon valve in=industry tags=gate-valve,shut-off,tap,plumbing,pipe
+  motion 2600
+  path M6.5 11.5h3.25a2.25 2.25 0 0 1 4.5 0H17.5v7h-11z r=.75
+  rect 3.5 9.75 3 10.5 1 full w=0
+  rect 17.5 9.75 3 10.5 1 full w=0
+  line 12 9.5 12 4.25 line w=1.2
+  line 6.75 4.25 17.25 4.25 w=1.8
+  key wide 0:1 .15:.3:sine .3:1:sine .45:.3:sine .6:1:sine 1:1 about=12,4.25
+
+icon ball-valve in=industry tags=quarter-turn,lever,shut-off,gas-cock,pipe fit=auto
+  motion 2600
+  rect 2.75 13 3 7.25 .75 full w=0
+  rect 18.25 13 3 7.25 .75 full w=0
+  path M5.75 14.5H8a4.5 4.5 0 0 1 8 0h2.25v4.25H16a4.5 4.5 0 0 1-8 0H5.75z r=.4
+  line 12 12.25 12 9
+  path M11 7h9.5a1.25 1.25 0 0 1 0 2.5H11z full r=.4 w=0
+  key wide 0:1 .15:1 .4:.2:sine .6:.2 .85:1:sine 1:1 about=12,8
+
+icon safety-valve in=industry tags=relief-valve,pressure-release,blow-off,steam,spring
+  motion 2000
+  path M7.5 10.5h9V15H14v5.25H10V15H7.5z r=.6
+  line 7 20.25 17 20.25 w=1.6
+  path M9 10.5V6.75a3 3 0 0 1 6 0v3.75 line
+  line 12 3.75 12 2.25 line
+  path M4.75 14.5c-1.1-1 -1.7 1-3 0M4.75 10.75c-1.1-1 -1.7 1-3 0 line
+  play rise by=-1,-.5
+  path M19.25 14.5c1.1-1 1.7 1 3 0M19.25 10.75c1.1-1 1.7 1 3 0 line
+  play rise by=1,-.5
+
+icon flow-meter in=industry tags=rotameter,flow-rate,gauge,litres,instrument fit=auto
+  motion 2600
+  path M8 4.25h8L14.75 19.75h-5.5z r=.5
+  rect 9.25 1.75 5.5 2.5 .5 full w=0
+  rect 9.25 19.75 5.5 2.5 .5 full w=0
+  poly 10.25 12 13.75 12 12 15 full r=.3 w=.5
+  key y 0:0 .15:0 .4:-4:out .5:-3.2:sine .6:-3.7:sine .75:-3.5 .95:0:sine 1:0
+  line 18.5 7 20.5 7
+  line 18.5 12 20.5 12
+  line 18.5 17 20.5 17
+
+icon ratchet-wheel in=industry tags=ratchet,pawl,one-way,mechanism,sprocket
+  motion 2400
+  path M11 6.25L13.5 3.5V6.6L17.4 7.2L15.6 9.7L19 13L15.6 14.3L16.2 18.4L13 17.1L10 20.5L8.7 17.3L4.6 17.7L6 14L3 11.25L6.5 10L6.1 6L9.5 7.4z r=.4
+  play tick times=8 about=11,12
+  dot 11 12 1.5
+  path M21.25 2L22 3.75L18.75 6.25L17.25 5.75L17.5 4.25z full r=.3 w=.5
+  play ring by=10 about=21.5,2.75
+
+icon pipe in=industry tags=plumbing,tube,flange,conduit,duct
+  motion 1800
+  rect 5.75 8 12.5 8 .5
+  rect 2.75 5.75 3 12.5 1 full w=0
+  rect 18.25 5.75 3 12.5 1 full w=0
+  line 9.5 12 14.5 12 cut
+  play flow
+
+icon pipe-elbow in=industry tags=bend,plumbing,corner-pipe,fitting,tube
+  motion 1800
+  path M5.75 5.25H11a7.75 7.75 0 0 1 7.75 7.75V18.25h-7.5V13.5a.75.75 0 0 0-.75-.75H5.75z r=.5
+  rect 2.75 3 3 12 1 full w=0
+  rect 9 18.25 12 3 1 full w=0
+  path M8.5 9H11a4 4 0 0 1 4 4v2.5 cut
+  play flow
+
+icon pipe-tee in=industry tags=t-fitting,junction,plumbing,branch,splitter
+  motion 1800
+  path M5.75 5.75h12.5v7.5h-2.5v5h-7.5v-5h-2.5z r=.5
+  rect 2.75 3.5 3 12 1 full w=0
+  rect 18.25 3.5 3 12 1 full w=0
+  rect 6 18.25 12 3 1 full w=0
+  line 12 15.75 12 9.5 15.5 9.5 cut r=.5
+  play flow
+
+icon water-pump in=industry tags=centrifugal-pump,impeller,pumping-station,motor,circulation
+  motion 2000
+  path M14.5 9.4V3.25h5.25V13a7.25 7.25 0 1 1-5.25-6.97z r=.5
+  rect 13 2 8.25 2 .75 full w=0
+  path M12.5 13.25Q12.5 11 14.5 10.5 cut about=12.5,13.25 repeat=4
+  play spin about=12.5,13.25
+
+icon hand-pump in=industry tags=village-pump,well,water,lever,cast-iron
+  motion 2600
+  path M9 8.5h5.5V20.25H9z r=.5
+  path M9.75 8.5a2 2 0 0 1 4 0z full w=.6
+  path M14.5 11.25h3.25a2 2 0 0 1 2 2V14.5 line w=1.4
+  path M11.75 6.5L6 7.75 3.25 14 line r=1 w=1.3
+  key turn 0:0 .2:-20:sine .4:0:sine .6:-20:sine .8:0:sine 1:0 about=11.75,6.5
+  line 6 20.75 17.5 20.75 w=1.4
+  dot 19.75 18 1.1
+  play drip by=2.5
+
+icon gear-pump in=industry tags=hydraulic-pump,gears,oil-pump,positive-displacement,flow
+  motion 5000
+  rect 5 3 14 18 6.5
+  gear 12 8.9 3.6 2.4 7 full r=.3 w=0
+  key turn 0:0 1:360 ease=linear about=12,8.9
+  gear 12 15.1 3.6 2.4 7 full r=.3 w=0 turn=25.7 about=12,15.1
+  key turn 0:0 1:-360 ease=linear about=12,15.1
+  line 1.75 12 5 12 line w=1.8
+  line 19 12 22.25 12 line w=1.8
+
+icon spray-nozzle in=industry tags=nozzle,atomizer,mist,jet,coating
+  motion 1200
+  rect 8.75 2.5 6.5 4.5 1
+  path M7.25 7h9.5v2.5L14.25 12h-4.5L7.25 9.5z full r=.5 w=.6
+  line 12 14.75 12 17
+  play stream by=0,3.5
+  line 9 14.75 7.75 17
+  play stream by=-1.8,3.25 delay=.4
+  line 15 14.75 16.25 17
+  play stream by=1.8,3.25 delay=.7
+
+icon valve-symbol in=industry tags=p-and-id,schematic,process-diagram,flow,bow-tie
+  motion 2400
+  poly 3 8 11.25 13.25 3 18.5 r=.75
+  poly 21 8 12.75 13.25 21 18.5 r=.75
+  rect 11.25 5.25 1.5 8.5 full w=0
+  line 8 5.25 16 5.25 w=1.4
+  key wide 0:1 .15:.3:sine .3:1:sine .45:.3:sine .6:1:sine 1:1 about=12,5.25
+
+icon vacuum-gripper in=industry tags=suction-cup,pick-and-place,lifter,handling,automation
+  motion 2800
+  line 12 2.5 12 6
+  key y 0:0 .15:0 .4:-1 .65:-1 .9:0 1:0 ease=sine
+  rect 4 6 16 3 1 full w=0
+  key y 0:0 .15:0 .4:-1 .65:-1 .9:0 1:0 ease=sine
+  path M4.5 14.5L6.25 11.5V9H8.75V11.5L10.5 14.5z full r=.3 w=.4
+  key y 0:0 .15:0 .4:-1 .65:-1 .9:0 1:0 ease=sine
+  path M13.5 14.5L15.25 11.5V9H17.75V11.5L19.5 14.5z full r=.3 w=.4
+  key y 0:0 .15:0 .4:-1 .65:-1 .9:0 1:0 ease=sine
+  rect 2.75 17 18.5 3.75 .75
+  key y 0:0 .15:0 .4:-1 .65:-1 .9:0 1:0 ease=sine
+
+icon delta-robot in=industry tags=parallel-robot,pick-and-place,spider,automation,packaging
+  motion 2400
+  rect 4.75 2.75 14.5 4 1.25
+  line 6.75 6.75 4 11.5 10.5 17 r=.5
+  key x 0:0 1:0
+  line 17.25 6.75 20 11.5 13.5 17 r=.5
+  path M9.5 17h5L13.25 20h-2.5z full r=.4 w=.5
+  key y 0:0 .5:.6 1:0
+
+icon gantry-robot in=industry tags=cartesian-robot,portal,linear-axis,automation,pick-and-place
+  motion 3200
+  path M3.75 21V5H20.25V21 line r=1
+  rect 9.5 3 5 4 .75 full w=0
+  key x 0:0 .2:-3:sine .3:-3 .6:3:sine .7:3 .9:0:sine 1:0
+  line 12 7 12 12.5
+  key x 0:0 .2:-3:sine .3:-3 .6:3:sine .7:3 .9:0:sine 1:0
+  path M9.75 15.75V12.5h4.5v3.25 line r=.5
+  key x 0:0 .2:-3:sine .3:-3 .6:3:sine .7:3 .9:0:sine 1:0
+  line 7.5 20.75 16.5 20.75
+
+icon warehouse-robot in=industry tags=agv,amr,shelf,logistics,automated-vehicle
+  motion 3000
+  key x 0:0 .3:1.5:sine .6:-1.5:sine .85:0:sine 1:0
+  rect 2.75 15.25 18.5 4 1.75
+  dot 7 20 1.75
+  dot 17 20 1.75
+  path M5 15.25V2.75M19 15.25V2.75 line
+  line 5 9 19 9
+  rect 7.5 4.5 3.5 4.5 .5 full w=0
+  rect 13 5.5 3.5 3.5 .5 full w=0
+
+icon pipe-flange in=industry tags=flange,bolted,coupling,gasket,fitting
+  motion 2800
+  circle 12 12 9.25
+  circle 12 12 3.25 hole
+  line 10.75 5.75 13.25 5.75 w=1.4 about=12,12 repeat=6
+  key turn 0:0 .1:0 .55:60:sine 1:60 about=12,12
+
+icon welding-robot in=industry tags=robotic-welding,automation,arc,car-factory,sparks
+  motion 2000
+  path M2.75 21.25v-1.5a2 2 0 0 1 2-2h4.5a2 2 0 0 1 2 2v1.5z
+  line 7 17.75 6.6 9.75 w=1.5 held
+  circle 6.5 7.5 2.25
+  line 8.75 7.1 15.5 5.75 w=1.5 held
+  path M15.5 5.75L17.75 11.5 line w=1.2 held
+  path M18.75 14.5L19.5 16.75 line
+  play burst by=1
+  path M20.75 13L22.5 14 line
+  play burst by=1 delay=.3
+  path M16.25 14.25L15 16 line
+  play burst by=1 delay=.6
+
+icon welding-torch in=industry tags=mig,tig,welder,torch,arc-welding
+  motion 1500
+  path M2.75 4.25L8.5 7.25H13L16.5 12 line r=1.5 w=2.2 held
+  path M10.25 8.5L8.5 13.5 line w=1.4 held
+  path M2.75 20.25H21.25 line w=1.5
+  path M18 14.5L18.25 17 line
+  play flash times=2
+  path M15.25 16.5L13.25 15.5 line
+  play burst by=1
+  path M20.75 16.5L22.25 15 line
+  play burst by=1 delay=.4
+
+icon stick-welding in=industry tags=electrode-holder,arc-welding,smaw,rod,welder
+  motion 1600
+  path M21 3.5L15 8 line w=2.4 held
+  path M13.25 5.75L16.75 10.25 line w=1.4 held
+  path M14.75 8.25L9.5 16.25 line held
+  path M2.75 20.25H21.25 line w=1.5
+  path M6 16.5L4 15.25 line
+  play burst by=1
+  path M7 12.75L6 10.75 line
+  play burst by=1 delay=.35
+  path M13 17L15 16 line
+  play burst by=1 delay=.65
+
+icon spot-welding in=industry tags=resistance-welding,electrodes,sheet-metal,car-body,joining
+  motion 2000
+  path M9.5 2.25h5V6L13 8.75h-2L9.5 6z full r=.4 w=.5
+  key y 0:0 .15:-.6:sine .35:1:fall .6:1 .8:0:sine 1:0
+  path M9.5 21.75h5V18L13 15.25h-2L9.5 18z full r=.4 w=.5
+  key y 0:0 .15:.6:sine .35:-1:fall .6:-1 .8:0:sine 1:0
+  line 2.75 12 21.25 12 w=1.6 held
+  path M6.5 9L5 7.5 line
+  play burst by=1 during=.35,.85
+  path M17.5 9L19 7.5 line
+  play burst by=1 during=.4,.9
+
+icon mine-elevator in=industry tags=mine-cage,shaft,lift,underground,hoist
+  motion 3600
+  path M4 2.75V21.25M20 2.75V21.25 line w=1.6
+  line 12 2 12 8 line
+  key tall 0:1 .1:1 .4:1.35:sine .6:1.35 .9:1:sine 1:1 about=12,2
+  path M8 12L12 8L16 12V18.25H8z r=.75
+  key y 0:0 .1:0 .4:2.1:sine .6:2.1 .9:0:sine 1:0
+  line 12 12 12 18.25
+  key y 0:0 .1:0 .4:2.1:sine .6:2.1 .9:0:sine 1:0
+
+icon detonator in=industry tags=plunger,blasting-box,tnt,explode,blow-up
+  motion 2400
+  rect 4.75 12 14.5 9.25 1.5
+  line 12 12 12 4.5 line w=1.6
+  key tall 0:1 .15:1.1:sine .35:.45:fall .65:.45 .9:1:sine 1:1 about=12,12
+  line 7.25 4.5 16.75 4.5 w=2
+  key y 0:0 .15:-.75:sine .35:4.1:fall .65:4.1 .9:0:sine 1:0
+  path M19.25 17.5H21.25 line
+  poly 12.75 13.5 9.75 17 11.75 17 11.25 19.75 14.25 16 12.25 16 full r=.3 w=0
+
+icon safety-lamp in=industry tags=davy-lamp,miner-lamp,lantern,mining,oil-lamp fit=auto
+  motion 1500
+  path M8.5 7V5.5a3.5 3.5 0 0 1 7 0V7 line
+  rect 7 7 10 2.5 .75 full w=0
+  path M8 9.5h8v8H8z r=.5
+  rect 6.5 17.5 11 3.75 1 full w=0
+  path M12 11c.3 1.2 1.9 1.9 1.9 3.6a1.9 1.9 0 0 1-3.8 0c0-1.7 1.6-2.2 1.9-3.6z full w=0
+  play flicker times=2
+
+icon tunnel-boring-machine in=industry tags=tbm,tunnelling,cutter-head,digging,underground
+  motion 4000
+  circle 12 12 9.25
+  path M12 12V5.5 cut w=1.4 about=12,12 repeat=4
+  play spin about=12,12
+  dot 16.25 7.75 1.1 about=12,12 repeat=4
+  play spin about=12,12
+  dot 12 12 1.75
+
+icon welding-machine in=industry tags=welder,power-source,inverter,ground-clamp,arc-welding
+  motion 2000
+  path M8.75 5.5V3.25h6.5V5.5 line r=1 held
+  rect 3.75 5.5 16.5 10.5 2
+  circle 8.25 10.75 1.9 full w=0 held
+  line 13 9 17 9 held
+  line 13 12.5 17 12.5
+  key wide 0:1 .1:.2:in .2:.2 .6:1 1:1 about=13,12.5
+  path M8 16v2.25a2.25 2.25 0 0 1-2.25 2.25H2.75 line held
+  path M16 16v2.25a2.25 2.25 0 0 0 2.25 2.25H21.25 line held
+
+icon open-pit-mine in=industry tags=quarry,opencast,surface-mining,excavation,terraces
+  motion 3800
+  path M2.75 7H5.5V11H8V15H16V11H18.5V7H21.25V18.75a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z r=.5
+  poly 10.75 12.25 10.5 9.5 12.5 8.5 14 10.25 13.25 12.25 full r=.5 w=0
+  key y 0:0 .12:0 .45:-5:sine .7:-5 .71:0:hold 1:0
+  key fade 0:1 .35:1 .48:0 .75:0 .92:1 1:1
+
+icon mining-truck in=industry tags=haul-truck,dump-truck,dumper,quarry,ore fit=auto
+  motion 2800
+  path M3 4h13l1 2.25h4.25V8.75H16l-2 3H6.25z full r=.6 w=.5
+  key turn 0:0 .15:0 .45:-13:sine .6:-13 .85:0:in 1:0 about=6.25,11.75
+  rect 4.5 11.75 16.25 2.75 .75 full w=0
+  circle 7.5 18.5 3
+  dot 7.5 18.5 1
+  circle 17.25 18.5 3
+  dot 17.25 18.5 1
+
+icon bucket-wheel-excavator in=industry tags=strip-mining,lignite,digger,giant-excavator,surface-mining
+  motion 5000
+  gear 7.25 11.5 5 3.5 8 r=.4
+  play spin by=-360 about=7.25,11.5
+  dot 7.25 11.5 1.25
+  path M14 12.5h7.25V17H14z r=.75
+  path M12 11.75L17.5 3.5 20.25 12.5 line r=.3
+  rect 12.25 18.75 10 2.75 1.3 full w=0
+
+icon emergency-stop in=industry tags=e-stop,kill-switch,panic-button,machine-safety,red-button
+  motion 2200
+  path M6.25 9.25a5.75 5 0 0 1 11.5 0V10.5H6.25z full r=.6 w=.6
+  key y 0:0 .15:0 .3:2:in .6:2 .75:0:out 1:0
+  rect 9.75 10.5 4.5 5 .25 full w=0
+  key tall 0:1 .15:1 .3:.6:in .6:.6 .75:1:out 1:1 about=12,15.5
+  rect 3.75 15.25 16.5 5 1.5
+
+icon control-lever in=industry tags=joystick,machine-lever,crane-control,throttle,operate
+  motion 2600
+  path M4.75 20.25v-2a2.5 2.5 0 0 1 2.5-2.5h9.5a2.5 2.5 0 0 1 2.5 2.5v2z r=.5
+  line 12 15.75 12 7 w=1.4
+  key turn 0:0 .2:-24:sine .35:-24 .6:24:sine .75:24 .95:0:sine 1:0 about=12,15.75
+  circle 12 5 2.5 full w=0
+  key turn 0:0 .2:-24:sine .35:-24 .6:24:sine .75:24 .95:0:sine 1:0 about=12,15.75
+
+icon crane-remote in=industry tags=pendant,hoist-control,up-down,overhead-crane,controller fit=auto
+  motion 2600
+  path M12 5.25V1.75 line w=1.4
+  rect 7 5.25 10 16 2.5
+  poly 12 7.75 14.25 11 9.75 11 full r=.4 w=0
+  key y 0:0 .1:.5:in .25:.5 .35:0:out 1:0
+  poly 12 16 14.25 12.75 9.75 12.75 full r=.4 w=0
+  key y 0:0 .45:0 .55:.5:in .7:.5 .8:0:out 1:0
+  dot 12 18.5 1
+
+icon assembly-line in=industry tags=production-line,robot-arm,conveyor,manufacturing,mass-production
+  motion 2600
+  rect 2.75 16.5 18.5 4 2
+  rect 4 11.25 4.5 5.25 .75 full w=0
+  rect 15.5 11.25 4.5 5.25 .75 full w=0
+  rect 9.5 2.5 5 2.5 .75 full w=0
+  line 12 5 12 7.5 w=1.4
+  key tall 0:1 .15:1 .4:1.6:sine .6:1.6 .85:1:sine 1:1 about=12,5
+  path M9.75 10V7.5h4.5V10 line r=.5
+  key y 0:0 .15:0 .4:1.5:sine .6:1.5 .85:0:sine 1:0
+
+icon quality-inspection in=industry tags=quality-control,machine-vision,defect-check,scanner,production
+  motion 2600
+  rect 8 2.75 8 4 1
+  dot 12 6.75 1.75
+  path M9 9.5L6.5 13.5M15 9.5L17.5 13.5 line
+  play flash
+  rect 8.75 13.5 6.5 5 .75 full w=0
+  key x 0:0 .3:0 .5:0 1:0
+  line 2.75 20.5 21.25 20.5 w=1.6
+
+icon smart-factory in=industry tags=industry-4.0,iot,connected,automation,digital-plant
+  motion 2000
+  poly 2.75 20.5 2.75 11.5 8.5 14.25 8.5 11.5 14.5 14.25 14.5 11.5 21.25 14.25 21.25 20.5 r=.75
+  dot 12 9 1.1
+  path M9.5 6.5a3.6 3.6 0 0 1 5 0 line
+  play radiate about=12,9
+  path M7.25 4.25a6.75 6.75 0 0 1 9.5 0 line
+  play radiate about=12,9 delay=.12
+
+icon smokestack in=industry tags=chimney,emissions,air-pollution,exhaust,industry
+  motion 3400
+  path M9.25 9.5h5.5L16.5 21.25h-9z r=.6
+  path M8.6 13.5H15.4M8 17.5H16 cut
+  path M10.5 6.75a2 2 0 0 1 .25-4 2.75 2.75 0 0 1 5-.0 2 2 0 0 1 2.25 2 2 2 0 0 1-2 2z full w=0
+  play rise by=1,-1
+
+icon exhaust-fan in=industry tags=ventilation,extractor,industrial-fan,airflow,ventilator
+  motion 1500
+  rect 3.75 3.75 16.5 16.5 2
+  circle 12 12 5.75
+  path M12 12C10.5 9.5 11 7.5 13.25 7.5C14.5 7.5 14.5 9.5 12 12z full w=0 about=12,12 repeat=4
+  play spin about=12,12
+
+icon stack-light in=industry tags=andon,signal-tower,tower-light,status-lamp,machine-alarm fit=auto
+  motion 2400
+  path M7.5 4.5a1.75 1.75 0 0 1 1.75-1.75h5.5A1.75 1.75 0 0 1 16.5 4.5V16h-9z r=.5
+  rect 9.75 4.75 4.5 2 .5 full w=0
+  key fade 0:1 .1:1 .15:.15 .35:.15 .4:1 1:1
+  rect 9.75 8.5 4.5 2 .5 full w=0
+  key fade 0:1 .3:1 .35:.15 .55:.15 .6:1 1:1
+  rect 9.75 12.25 4.5 2 .5 full w=0
+  key fade 0:1 .5:1 .55:.15 .75:.15 .8:1 1:1
+  line 12 16 12 21.25 w=1.4
+  line 8 21.25 16 21.25
+
+icon control-panel in=industry tags=switchboard,operator-panel,hmi,dials,machine-control
+  motion 2800
+  rect 2.75 3.75 18.5 16.5 2.5
+  path M6 11.25a3.5 3.5 0 0 1 7 0z full r=.4 w=0
+  dot 17.25 8 1.2
+  play blink during=0,.5
+  dot 17.25 11.75 1.2
+  play blink during=.35,.85
+  line 6.75 15.75 17.25 15.75
+  rect 8 14 2.25 3.5 .75 full w=0
+  key x 0:0 .15:0 .4:4.5:sine .7:4.5 .95:0:sine 1:0
+
+icon silo in=industry tags=grain-bin,storage,bulk,farm,cement fit=auto
+  motion 2800
+  path M7 7.75a5 5 0 0 1 10 0V21.25H7z r=.75
+  line 7 7.75 17 7.75
+  line 7 12.25 17 12.25
+  line 7 16.75 17 16.75
+  path M12 2.75H20a1 1 0 0 1 1 1V21.25 line
+  path M2.75 21.25a2.75 2.75 0 0 1 4.25-2.25V21.25z full w=0
+  key tall 0:1 .15:.3:in .3:.3 .8:1 1:1 about=5,21.25
+
+icon industrial-shredder in=industry tags=shredding,recycling,crusher,scrap,waste
+  motion 2400
+  path M3.5 3.25L6.25 10.25H17.75L20.5 3.25 line r=.5
+  rect 9.25 2.5 5.5 4.5 .75 full w=0
+  key y 0:0 .4:1.5:in .7:1.5 1:0:sine
+  gear 8.25 14 3.4 2.2 7 full r=.3 w=0
+  play spin about=8.25,14
+  gear 15.75 14 3.4 2.2 7 full r=.3 w=0
+  play spin by=-360 about=15.75,14
+  dot 8.25 20.75 1
+  play stream by=0,1.25
+  dot 12 20.25 1
+  play stream by=0,1.25 delay=.4
+  dot 15.75 20.75 1
+  play stream by=0,1.25 delay=.7
+
+icon start-stop-buttons in=industry tags=push-button,machine-switch,on-off,motor-control,operator fit=auto
+  motion 2600
+  rect 5.5 2.5 13 19 2.5
+  circle 12 7.75 2.75
+  key scale 0:1 .1:.8:in .25:.8 .35:1:out 1:1 about=12,7.75
+  rect 9.25 13.5 5.5 5 .75 full w=0
+  key scale 0:1 .5:1 .6:.8:in .75:.8 .85:1:out 1:1 about=12,16
+
+icon electric-generator in=industry tags=dynamo,alternator,coil,magnet,induction fit=auto
+  motion 2400
+  rect 2.75 4.5 4.5 11 1 full w=0
+  rect 16.75 4.5 4.5 11 1 full w=0
+  rect 9.5 5.5 5 9 1 line
+  key wide 0:1 .5:-1 1:1 ease=sine about=12,10
+  path M12 14.5V20.75 line
+  line 2.75 20.75 21.25 20.75
