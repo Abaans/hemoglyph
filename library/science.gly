@@ -655,11 +655,11 @@ icon atom in=science tags=physics,nuclear,electron
   motion 4000
   ellipse 12 12 10 4.25 line turn=45
   key turn 0:45 1:45 about=12,12
-  key tall 0:1 .5:.35 1:1 ease=sine about=12,12
+  key tall 0:1 .5:.66 1:1 ease=sine about=12,12
   key turn 0:-45 1:-45 about=12,12
   ellipse 12 12 10 4.25 line turn=-45
   key turn 0:-45 1:-45 about=12,12
-  key tall 0:1 .5:.35 1:1 ease=sine about=12,12 delay=.5
+  key tall 0:1 .5:.66 1:1 ease=sine about=12,12 delay=.5
   key turn 0:45 1:45 about=12,12
   dot 12 12 1.6
 

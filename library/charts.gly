@@ -1,0 +1,1465 @@
+part charts-base
+  use commerce-axes
+  line 7.25 14 10.75 9 13.75 11.75 20 4.75 line r=.75
+
+icon chart-diverging in=charts tags=tornado,positive-negative,sentiment,bar,graph
+  motion 2200
+  line 12 2.75 12 21.25
+  line 15 5 20.5 5 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 9 9.75 5.5 9.75 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.06
+  line 15 14.25 17.5 14.25 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.12
+  line 9 19 3.5 19 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.18
+
+icon chart-population in=charts tags=age-pyramid,demographics,census,gender,people
+  motion 2400
+  poly 10.25 3.5 7.75 3.5 7.75 9 5.25 9 5.25 14.75 2.75 14.75 2.75 20.5 10.25 20.5 full r=1
+  key wide 0:1 .2:.7 .46:1:back 1:1 about=10.25,12
+  poly 13.75 3.5 16.5 3.5 16.5 9 19 9 19 14.75 21.25 14.75 21.25 20.5 13.75 20.5 r=1
+  key wide 0:1 .2:.7 .46:1:back 1:1 about=13.75,12 delay=.08
+
+icon chart-bullet in=charts tags=goal,target,kpi,progress,bar
+  motion 2400
+  rect 2.75 4 18.5 6.5 2
+  line 6 7.25 12 7.25
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 16 4 16 10.5
+  rect 2.75 13.5 18.5 6.5 2
+  line 6 16.75 8 16.75
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.1
+  line 12.5 13.5 12.5 20
+
+icon chart-dumbbell in=charts tags=gap,before-after,difference,range,dot-plot
+  motion 2400
+  circle 5.5 5 2.25 line
+  line 7.75 5 16.5 5 line
+  key wide 0:1 .18:.35:sine .5:1:back 1:1 about=7.75,5
+  dot 18.5 5 2.25
+  key x 0:0 .18:-5.69:sine .5:0:back 1:0
+  circle 10 12 2.25 line
+  line 12.25 12 16 12 line
+  key wide 0:1 .18:.35:sine .5:1:back 1:1 about=12.25,12 delay=.08
+  dot 18.25 12 2.25
+  key x 0:0 .18:-2.44:sine .5:0:back 1:0 delay=.08
+  circle 5.5 19 2.25 line
+  line 7.75 19 11 19 line
+  key wide 0:1 .18:.35:sine .5:1:back 1:1 about=7.75,19 delay=.16
+  dot 13.25 19 2.25
+  key x 0:0 .18:-2.11:sine .5:0:back 1:0 delay=.16
+
+icon chart-slope in=charts tags=slopegraph,before-after,compare,change,ranking
+  motion 2600
+  line 4 2.75 4 21.25
+  line 20 2.75 20 21.25
+  line 4 17.5 20 6.5
+  key tall 0:1 .2:.6:sine .5:1:back 1:1 about=4,17.5
+  line 4 7.5 20 16
+  key tall 0:1 .2:.6:sine .5:1:back 1:1 about=4,7.5 delay=.06
+  dot 4 17.5 1.75
+  dot 4 7.5 1.75
+  dot 20 6.5 1.75
+  key y 0:0 .2:4.4:sine .5:0:back 1:0
+  dot 20 16 1.75
+  key y 0:0 .2:-3.4:sine .5:0:back 1:0 delay=.06
+
+icon chart-bump in=charts tags=ranking,position,race,standings,line
+  motion 2800
+  path M5.5 5C12 5 12 12 18.5 12 line
+  path M5.5 12C12 12 12 5 18.5 5 line over
+  line 5.5 19 18.5 19
+  dot 4.5 5 1.75
+  dot 4.5 12 1.75
+  dot 4.5 19 1.75
+  dot 19.5 12 1.75
+  key x 0:0 .04:0 .05:-1 .09:-3.77 .12:-5.81 .16:-7.5 .19:-9.19 .22:-11.23 .26:-14 .32:-14 .39:-11.23 .46:-9.19 .52:-7.5 .58:-5.81 .65:-3.77 .72:-1 .75:0 1:0 ease=linear
+  key y 0:0 .04:0 .05:0 .09:-.52 .12:-1.81 .16:-3.5 .19:-5.19 .22:-6.48 .26:-7 .32:-7 .39:-6.48 .46:-5.19 .52:-3.5 .58:-1.81 .65:-.52 .72:0 .75:0 1:0 ease=linear
+  dot 19.5 5 1.75
+  key x 0:0 .04:0 .05:-1 .09:-3.77 .12:-5.81 .16:-7.5 .19:-9.19 .22:-11.23 .26:-14 .32:-14 .39:-11.23 .46:-9.19 .52:-7.5 .58:-5.81 .65:-3.77 .72:-1 .75:0 1:0 ease=linear
+  key y 0:0 .04:0 .05:0 .09:.52 .12:1.81 .16:3.5 .19:5.19 .22:6.48 .26:7 .32:7 .39:6.48 .46:5.19 .52:3.5 .58:1.81 .65:.52 .72:0 .75:0 1:0 ease=linear
+  dot 19.5 19 1.75
+  key x 0:0 .04:0 .26:-14 .32:-14 .75:0 1:0 ease=linear
+  key y 0:0 .04:0 .26:0 .32:0 .75:0 1:0 ease=linear
+
+icon chart-violin in=charts tags=distribution,density,box-plot,statistics,spread
+  motion 2600
+  path M7 2.75C7 6.5 2.75 7.25 2.75 11.25C2.75 15.5 7 16 7 21.25C7 16 11.25 15.5 11.25 11.25C11.25 7.25 7 6.5 7 2.75z
+  key wide 0:1 .2:.6 .42:1.08 .56:1 1:1 ease=sine about=7,12
+  dot 7 11.25 1.25
+  path M17 4C17 8.5 14.5 8.25 14.5 10.5C14.5 12.25 13.25 13.25 13.25 15.25C13.25 18 17 18 17 20.5C17 18 20.75 18 20.75 15.25C20.75 13.25 19.5 12.25 19.5 10.5C19.5 8.25 17 8.5 17 4z
+  key wide 0:1 .2:.6 .42:1.08 .56:1 1:1 ease=sine about=17,12 delay=.1
+  dot 17 14.75 1.25
+
+icon chart-ridgeline in=charts tags=joyplot,distribution,density,mountains,overlap
+  motion 2600
+  path M2.75 9.5H8C10.5 9.5 10.75 3 13.25 3S16 9.5 18.5 9.5H21.25 line
+  key tall 0:1 .16:.6 .42:1:back 1:1 about=12,9.5
+  path M2.75 15H4C6.5 15 6.5 8.25 9 8.25S12 15 14.5 15H21.25 body over
+  key tall 0:1 .16:.6 .42:1:back 1:1 about=12,15 delay=.08
+  path M2.75 20.5H9C12 20.5 12.25 12.75 15.25 12.75S18 20.5 20.5 20.5H21.25 body over
+  key tall 0:1 .16:.6 .42:1:back 1:1 about=12,20.5 delay=.16
+  line 2.75 20.5 21.25 20.5
+
+icon chart-stream in=charts tags=streamgraph,theme-river,volume,flow,area
+  motion 3000
+  path M2.75 9.5C5.5 9.5 5.5 3.75 9 3.75S13 9 16 9S19 6.5 21.25 6.5V16C18.5 16 18 20.25 14.5 20.25S9.5 16 7 16S4.5 17 2.75 17z r=1
+  key tall 0:1 .25:.65 .5:1.05 .7:1 1:1 ease=sine about=12,12
+  path M2.75 13C6 13 7 9.75 10.5 9.75S16 14.5 21.25 12
+  key tall 0:1 .25:.65 .5:1.05 .7:1 1:1 ease=sine about=12,12
+
+icon chart-marimekko in=charts tags=mosaic,market-share,segments,proportion,stacked
+  motion 2800
+  rect 2.75 3.75 18.5 16.5 2.5
+  line 8 3.75 8 20.25
+  line 16.75 3.75 16.75 20.25
+  line 2.75 14.5 8 14.5
+  key y 0:0 .2:-5 .36:-5 .56:0 1:0 ease=sine
+  line 8 9.25 16.75 9.25
+  key y 0:0 .2:5 .36:5 .56:0 1:0 ease=sine delay=.08
+  line 16.75 16.25 21.25 16.25
+  key y 0:0 .2:-7 .36:-7 .56:0 1:0 ease=sine delay=.16
+
+icon chart-waffle in=charts tags=share,percent,grid,squares,proportion
+  motion 2600
+  rect 2.75 17.75 3.5 3.5 1 full w=0 repeat=4 step=5,0 stagger=.04
+  key scale 0:1 .1:.35 .26:1:back 1:1
+  rect 2.75 12.75 3.5 3.5 1 full w=0 repeat=4 step=5,0 stagger=.04
+  key scale 0:1 .1:.35 .26:1:back 1:1 delay=.16
+  rect 2.75 7.75 3.5 3.5 1 full w=0 repeat=2 step=5,0 stagger=.04
+  key scale 0:1 .1:.35 .26:1:back 1:1 delay=.32
+  dot 14.5 9.5 .9 repeat=2 step=5,0
+  dot 4.5 4.5 .9 repeat=4 step=5,0
+
+icon chart-pictogram in=charts tags=isotype,people,ratio,share,survey
+  motion 2200
+  circle 4.75 5 2 full w=0
+  key y 0:0 .1:-1.25:throw .2:0:fall 1:0
+  rect 2.75 9 4 11.5 1.75 full
+  key y 0:0 .1:-1.25:throw .2:0:fall 1:0
+  circle 12 5 2 full w=0
+  key y 0:0 .1:-1.25:throw .2:0:fall 1:0 delay=.18
+  rect 10 9 4 11.5 1.75 full
+  key y 0:0 .1:-1.25:throw .2:0:fall 1:0 delay=.18
+  circle 19.25 5 2 line
+  rect 17.25 9 4 11.5 1.75 line
+
+icon chart-error-bar in=charts tags=uncertainty,whisker,deviation,statistics,precision
+  motion 2400
+  path M5 9V20.5M3 9H7M3 20.5H7 line
+  key tall 0:1 .2:.6:sine .46:1:back 1:1 about=5,14.75
+  dot 5 14.75 2
+  path M12 5.5V17M10 5.5H14M10 17H14 line
+  key tall 0:1 .2:.6:sine .46:1:back 1:1 about=12,11.25 delay=.08
+  dot 12 11.25 2
+  path M19 3.5V11.5M17 3.5H21M17 11.5H21 line
+  key tall 0:1 .2:.6:sine .46:1:back 1:1 about=19,7.5 delay=.16
+  dot 19 7.5 2
+
+icon chart-contour in=charts tags=isoline,topographic,elevation,levels,density
+  motion 3000
+  path M21.2 12C21.22 13.91 19.33 16.4 17.8 17.8C16.26 19.2 14.1 20.24 12 20.4C9.9 20.56 6.65 20.19 5.21 18.79C3.78 17.39 3.26 14.12 3.4 12C3.54 9.88 4.63 7.63 6.06 6.06C7.49 4.49 10.07 2.55 12 2.6C13.93 2.65 16.12 4.78 17.66 6.34C19.19 7.91 21.18 10.09 21.2 12z
+  path M17.4 11.8C17.41 12.92 16.38 14.36 15.49 15.19C14.61 16.03 13.35 16.68 12.1 16.8C10.85 16.92 8.83 16.73 8 15.9C7.17 15.07 6.99 13.06 7.1 11.8C7.21 10.54 7.8 9.27 8.64 8.34C9.47 7.4 10.97 6.18 12.1 6.2C13.23 6.22 14.54 7.54 15.42 8.48C16.31 9.41 17.39 10.68 17.4 11.8z cut
+  key scale 0:1 .14:1 .3:1.09:out .46:1:sine 1:1 about=12.5,11.5
+  path M14.4 11.5C14.39 11.89 13.95 12.33 13.63 12.63C13.31 12.93 12.95 13.23 12.5 13.3C12.05 13.37 11.26 13.36 10.94 13.06C10.63 12.76 10.53 11.95 10.6 11.5C10.67 11.05 11.05 10.7 11.37 10.37C11.69 10.04 12.11 9.51 12.5 9.5C12.89 9.49 13.39 9.96 13.7 10.3C14.02 10.63 14.41 11.11 14.4 11.5z full w=0
+  key scale 0:1 .2:1.3:out .38:1:sine 1:1 about=12.5,11.5
+
+icon chart-column-3d in=charts tags=three-dimensional,isometric,bar,skyline
+  motion 2400
+  path M3 11L6.5 9.25L10 11V19.5L6.5 21.25L3 19.5z r=.5
+  key tall 0:1 .18:.6 .46:1:back 1:1 about=6.5,21.25
+  path M3 11L6.5 12.75L10 11M6.5 12.75V21.25
+  key tall 0:1 .18:.6 .46:1:back 1:1 about=6.5,21.25
+  path M14 4.5L17.5 2.75L21 4.5V19.5L17.5 21.25L14 19.5z r=.5
+  key tall 0:1 .18:.6 .46:1:back 1:1 about=17.5,21.25 delay=.1
+  path M14 4.5L17.5 6.25L21 4.5M17.5 6.25V21.25
+  key tall 0:1 .18:.6 .46:1:back 1:1 about=17.5,21.25 delay=.1
+
+icon chart-scatter-3d in=charts tags=three-dimensional,point-cloud,xyz,plot
+  motion 2600
+  line 9 2.75 9 14.5 20.75 14.5
+  line 9 14.5 3 20.5
+  dot 13 5.5 1.5
+  key x 0:0 .25:1.5 .5:-.75 .7:0 1:0 ease=sine
+  dot 18.25 9 1.5
+  key x 0:0 .25:-1.75 .5:.75 .7:0 1:0 ease=sine
+  dot 13.25 10.5 1.5
+  key x 0:0 .25:-1.25 .5:.5 .7:0 1:0 ease=sine
+  dot 11.5 18.75 1.5
+  key x 0:0 .25:1.75 .5:-.75 .7:0 1:0 ease=sine
+  dot 17.5 18.25 1.5
+  key x 0:0 .25:2 .5:-.75 .7:0 1:0 ease=sine
+
+icon chart-ternary in=charts tags=triangle,composition,mixture,three-parts,soil
+  motion 3000
+  poly 12 3 21.5 19.5 2.5 19.5 r=1
+  line 12 14 12 19.5
+  key wide 0:1 .5:1 1:1
+  line 12 14 7.25 11.25
+  line 12 14 16.75 11.25
+  dot 12 14 1.9
+  key x 0:0 .2:-3 .4:2.5 .6:0 1:0 ease=sine
+  key y 0:0 .2:2 .4:2 .6:0 1:0 ease=sine
+
+icon stem-and-leaf in=charts tags=plot,digits,distribution,statistics,data
+  motion 2400
+  line 9 2.75 9 21.25
+  dot 5 5.5 1.5
+  dot 5 12 1.5
+  dot 5 18.5 1.5
+  line 12.75 5.5 15 5.5 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 12.75 12 20.25 12 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 12.75 18.5 17.5 18.5 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+
+icon chart-regression in=charts tags=trendline,best-fit,correlation,linear,scatter
+  motion 2600
+  use commerce-axes
+  line 7.5 16 20.25 5.25
+  key turn 0:0 .18:22:sine .4:-9:sine .58:3:sine .7:0:sine 1:0 about=13.9,10.6
+  dot 9.5 10 1.35
+  dot 14.25 6 1.35
+  dot 14.5 14 1.35
+  dot 19.25 10.5 1.35
+
+icon chart-s-curve in=charts tags=sigmoid,adoption,logistic,cumulative,growth
+  motion 2800
+  use commerce-axes
+  path M7.25 16.5C15.5 16.5 11.75 5 20 5 line
+  dot 20 5 1.75
+  key x 0:0 .04:0 .07:-2.58 .1:-4.31 .12:-5.48 .15:-6.38 .18:-7.27 .2:-8.44 .23:-10.17 .26:-12.75 .32:-12.75 .38:-10.17 .43:-8.44 .48:-7.27 .54:-6.38 .59:-5.48 .64:-4.31 .69:-2.58 .75:0 1:0 ease=linear
+  key y 0:0 .04:0 .07:.49 .1:1.8 .12:3.64 .15:5.75 .18:7.86 .2:9.7 .23:11.01 .26:11.5 .32:11.5 .38:11.01 .43:9.7 .48:7.86 .54:5.75 .59:3.64 .64:1.8 .69:.49 .75:0 1:0 ease=linear
+
+icon chart-exponential in=charts tags=hockey-stick,growth,curve,viral,compound
+  motion 2400
+  use commerce-axes
+  path M7.25 16.5C14.5 16.5 18.25 12 18.75 4 line
+  key draw 0:0 .6:1 1:1
+  key fade 0:1 .88:1 1:0
+  line 15.75 6.5 18.75 3.75 21.25 6.75 line
+  key fade 0:0 .5:0 .6:1 .88:1 1:0
+
+icon chart-logarithmic in=charts tags=saturation,diminishing-returns,plateau,curve
+  motion 2800
+  use commerce-axes
+  path M7.25 16.5C7.75 8.5 12 5.25 20 5.25 line
+  dot 7.25 16.5 1.6
+  key x 0:0 .1:0 .2:.5 .3:1.8 .42:4.6 .56:8.8 .68:12.75 .8:12.75 .9:4.6 .97:0 1:0 ease=linear
+  key y 0:0 .1:0 .2:-3.4 .3:-6.4 .42:-9 .56:-10.7 .68:-11.25 .8:-11.25 .9:-9 .97:0 1:0 ease=linear
+
+icon chart-decay in=charts tags=half-life,exponential,falling,decline,curve
+  motion 2800
+  use commerce-axes
+  path M7.75 4.5C8.25 12.5 12 16.25 20 16.25 line
+  dot 20 16.25 1.75
+  key x 0:0 .04:0 .07:-2.8 .1:-5.22 .13:-7.26 .15:-8.94 .17:-10.26 .2:-11.25 .23:-11.91 .26:-12.25 .32:-12.25 .38:-11.91 .44:-11.25 .49:-10.26 .54:-8.94 .58:-7.26 .63:-5.22 .69:-2.8 .75:0 1:0 ease=linear
+  key y 0:0 .04:0 .07:-.18 .1:-.71 .13:-1.61 .15:-2.88 .17:-4.52 .2:-6.54 .23:-8.95 .26:-11.75 .32:-11.75 .38:-8.95 .44:-6.54 .49:-4.52 .54:-2.88 .58:-1.61 .63:-.71 .69:-.18 .75:0 1:0 ease=linear
+
+icon chart-forecast in=charts tags=prediction,projection,future,estimate,outlook
+  motion 2000
+  use commerce-axes
+  line 7 16 10 12 13 13.75 line r=.75
+  line 15.25 10.75 16.5 9 line
+  key fade 0:1 .1:0 .25:0 .38:1 1:1
+  line 18.75 6 20 4.25 line
+  key fade 0:1 .1:0 .42:0 .55:1 1:1
+  dot 13 13.75 1.6
+
+icon chart-confidence in=charts tags=band,uncertainty,interval,range,estimate
+  motion 2800
+  path M2.75 14.5C8 14.5 12 9 21.25 3.75V20.25C12 20.25 8 18 2.75 18z r=1
+  key tall 0:1 .2:.7 .5:1.05 .65:1 1:1 ease=sine about=2.75,16
+  path M2.75 16.25C9 16.25 14 13.5 21.25 11.5
+
+icon chart-outlier in=charts tags=anomaly,exception,deviation,odd-one-out,scatter
+  motion 2400
+  use commerce-axes
+  dot 8.5 15.75 1.35
+  dot 9 11.75 1.35
+  dot 12.5 13 1.35
+  dot 13 16.5 1.35
+  dot 17.5 6.75 1.35
+  key x 0:0 .15:-4.5:in .45:0:out 1:0
+  key y 0:0 .15:5.5:in .45:0:out 1:0
+  circle 17.5 6.75 3.75 line
+  key scale 0:1 .08:0:in .45:0 .62:1:back 1:1 about=17.5,6.75
+
+icon chart-cluster in=charts tags=grouping,segments,k-means,scatter,classification
+  motion 2600
+  dot 6.5 4.5 1.75
+  key x 0:0 .2:-1.5 .5:0:back 1:0
+  key y 0:0 .2:-.5 .5:0:back 1:0
+  dot 11 7.25 1.75
+  key x 0:0 .2:2.25 .5:0:back 1:0
+  dot 4.5 9 1.75
+  key x 0:0 .2:-1 .5:0:back 1:0
+  key y 0:0 .2:2 .5:0:back 1:0
+  dot 9 11.5 1.75
+  key y 0:0 .2:2 .5:0:back 1:0
+  circle 18.75 12.75 1.75 line
+  key y 0:0 .2:-2.5 .5:0:back 1:0
+  circle 14 16 1.75 line
+  key x 0:0 .2:-1.75 .5:0:back 1:0
+  circle 18.75 19.25 1.75 line
+  key x 0:0 .2:1 .5:0:back 1:0
+
+icon chart-anomaly in=charts tags=spike,detection,incident,alert,monitoring
+  motion 2400
+  line 2.75 18.5 6 18.5 8 15.75 10.25 18.5 14.25 7.75 18 18.5 21.25 18.5 line r=.75
+  key tall 0:1 .2:.45:sine .4:1:back 1:1 about=12,18.5
+  circle 14.25 8 5 line
+  key scale 0:1 .06:0:in .4:0 .58:1.1:out .68:1:sine 1:1 about=14.25,8
+
+icon chart-control in=charts tags=process,limits,quality,six-sigma,variation
+  motion 2600
+  line 2.75 4 21.25 4
+  line 2.75 20 21.25 20
+  line 4 13 8 8.5 12 15.5 16 9 20 12 r=.75
+  key tall 0:1 .2:.6 .42:1.2 .62:1 1:1 ease=sine about=12,12
+  dot 8 8.5 1.4
+  key y 0:0 .2:1.4 .42:-.7 .62:0 1:0 ease=sine
+  dot 12 15.5 1.4
+  key y 0:0 .2:-1.4 .42:.7 .62:0 1:0 ease=sine
+  dot 16 9 1.4
+  key y 0:0 .2:1.2 .42:-.6 .62:0 1:0 ease=sine
+
+icon chart-burndown in=charts tags=sprint,agile,remaining,scrum,progress
+  motion 2600
+  line 4 20 4 9 w=1.8
+  key draw 0:1 .15:.6 .42:1:out 1:1
+  line 9.33 20 9.33 12 w=1.8
+  key draw 0:1 .15:.6 .42:1:out 1:1 delay=.06
+  line 14.66 20 14.66 15 w=1.8
+  key draw 0:1 .15:.6 .42:1:out 1:1 delay=.12
+  line 20 20 20 18 w=1.8
+  line 6.5 4 20 12.75
+  key draw 0:0 .1:0 .6:1 1:1
+  key fade 0:1 .88:1 1:0
+
+icon chart-cohort in=charts tags=retention,triangle,churn,analysis,users
+  motion 2600
+  rect 2.75 2.75 3.5 3.5 1 full w=0 repeat=4 step=5,0 stagger=.04
+  key scale 0:1 .1:.35 .26:1:back 1:1
+  rect 2.75 7.75 3.5 3.5 1 full w=0 repeat=3 step=5,0 stagger=.04
+  key scale 0:1 .1:.35 .26:1:back 1:1 delay=.12
+  rect 2.75 12.75 3.5 3.5 1 full w=0 repeat=2 step=5,0 stagger=.04
+  key scale 0:1 .1:.35 .26:1:back 1:1 delay=.24
+  rect 2.75 17.75 3.5 3.5 1 full w=0
+  key scale 0:1 .1:.35 .26:1:back 1:1 delay=.36
+
+icon chart-correlation in=charts tags=correlogram,matrix,relation,coefficients,statistics
+  motion 2600
+  dot 5 5 2.5
+  dot 12 12 2.5
+  dot 19 19 2.5
+  dot 12 5 1
+  key scale 0:1 .2:1.9 .45:1:sine 1:1
+  dot 5 12 1
+  key scale 0:1 .2:1.9 .45:1:sine 1:1
+  dot 19 5 1.75
+  key scale 0:1 .2:.5 .45:1:sine 1:1 delay=.08
+  dot 5 19 1.75
+  key scale 0:1 .2:.5 .45:1:sine 1:1 delay=.08
+  dot 19 12 1.25
+  key scale 0:1 .2:1.6 .45:1:sine 1:1 delay=.16
+  dot 12 19 1.25
+  key scale 0:1 .2:1.6 .45:1:sine 1:1 delay=.16
+
+icon chart-contribution in=charts tags=activity,streak,calendar-heatmap,commits,days
+  motion 2600
+  rect 2.75 5.25 3.5 3.5 1 full w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine
+  rect 7.75 5.25 3.5 3.5 1 full w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.06
+  dot 14.5 7 .9
+  rect 17.75 5.25 3.5 3.5 1 full w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.18
+  dot 4.5 12 .9
+  rect 7.75 10.25 3.5 3.5 1 full w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.09
+  rect 12.75 10.25 3.5 3.5 1 full w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.15
+  rect 17.75 10.25 3.5 3.5 1 full w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.21
+  rect 2.75 15.25 3.5 3.5 1 full w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.06
+  dot 9.5 17 .9
+  rect 12.75 15.25 3.5 3.5 1 full w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.18
+  dot 19.5 17 .9
+
+icon chart-donut-half in=charts tags=semi-circle,half,parliament,arc,share
+  motion 2600
+  path M2.75 17A9.25 9.25 0 0 1 21.25 17H16.5A4.5 4.5 0 0 0 7.5 17z r=.75
+  line 9.42 13.31 6.69 9.42
+  key turn 0:0 .25:-38 .35:-38 .6:0 1:0 ease=sine about=12,17
+  line 15.18 13.82 18.54 10.46
+  key turn 0:0 .25:-60 .35:-60 .6:0 1:0 ease=sine about=12,17 delay=.05
+
+icon chart-pie-exploded in=charts tags=slices,share,separated,segments,wedge
+  motion 2400
+  path M10.5 13.5V4.25A8.5 8.5 0 0 0 4.5 19z r=.75
+  key x 0:0 .15:.75 .4:-.5:out .55:0:sine 1:0
+  path M13.5 10.5V2.75A8 8 0 0 1 21.25 10.5z r=.75
+  key x 0:0 .15:-1.25 .4:.5:out .55:0:sine 1:0
+  key y 0:0 .15:1.25 .4:-.5:out .55:0:sine 1:0
+  path M13.75 13.5H21.25A8.5 8.5 0 0 1 7.75 20.25z r=.75
+  key x 0:0 .15:-.75 .4:.25:out .55:0:sine 1:0
+  key y 0:0 .15:-1 .4:.5:out .55:0:sine 1:0
+
+icon chart-dendrogram in=charts tags=hierarchical-clustering,tree,taxonomy,phylogeny,branch
+  motion 2800
+  line 3.5 20.5 3.5 14 9 14 9 20.5 r=1
+  line 15 20.5 15 11 20.5 11 20.5 20.5 r=1
+  key draw 0:1 .1:.45:sine .4:1:out 1:1
+  line 6.25 14 6.25 6 17.75 6 17.75 11 r=1
+  line 12 6 12 2.75
+
+icon chart-icicle in=charts tags=partition,hierarchy,flame-graph,levels,profiling
+  motion 2600
+  rect 2.75 3 18.5 4.5 1.5
+  rect 2.75 10 11 4.5 1.5
+  key wide 0:1 .12:.45 .34:1:back 1:1 about=2.75,12
+  rect 16.25 10 5 4.5 1.5
+  key wide 0:1 .12:.45 .34:1:back 1:1 about=16.25,12 delay=.06
+  rect 2.75 17 5.5 4.5 1.5
+  key wide 0:1 .12:.45 .34:1:back 1:1 about=2.75,19 delay=.14
+  rect 10.75 17 3 4.5 1 full
+  key wide 0:1 .12:.45 .34:1:back 1:1 about=10.75,19 delay=.2
+
+icon chart-range in=charts tags=floating-bars,min-max,span,temperature,interval
+  motion 2400
+  rect 3 10 4 8 2
+  key y 0:0 .18:2 .4:-.75 .55:0 1:0 ease=sine
+  rect 10 6.5 4 10 2
+  key y 0:0 .18:-2.5 .4:1 .55:0 1:0 ease=sine delay=.06
+  rect 17 3 4 8.5 2
+  key y 0:0 .18:3 .4:-.75 .55:0 1:0 ease=sine delay=.12
+  line 2.75 21.25 21.25 21.25
+
+icon chart-ohlc in=charts tags=stock,open-high-low-close,price,trading,ticks
+  motion 2400
+  line 6 7 6 20.25
+  line 3 16.5 6 16.5
+  line 6 10.5 9 10.5
+  key y 0:0 .18:4 .36:-1.5 .54:0 1:0 ease=sine
+  line 17.5 3 17.5 17
+  line 14.5 6.5 17.5 6.5
+  line 17.5 13 20.5 13
+  key y 0:0 .18:-4 .36:1.75 .54:0 1:0 ease=sine delay=.08
+
+icon chart-kagi in=charts tags=trading,price,thick-thin,reversal,stocks
+  motion 2400
+  line 3.5 20.25 3.5 11 9 11 9 16.5 line r=1
+  line 9 16.5 14.5 16.5 14.5 3.75 20.5 3.75 20.5 12 line r=1 w=1.8
+  key draw 0:0 .65:1 1:1
+  key fade 0:1 .88:1 1:0
+
+icon chart-renko in=charts tags=bricks,trading,price,stairs,stocks
+  motion 2600
+  rect 2.75 17 4.75 4 1
+  rect 7.5 12.75 4.75 4 1
+  rect 12.25 8.5 4.75 4 1 full
+  key y 0:0 .1:-3:throw .3:0:fall .36:-.4:throw .42:0:fall 1:0
+  rect 17 4.25 4.25 4 1 full
+  key y 0:0 .1:-1.5:throw .3:0:fall .36:-.4:throw .42:0:fall 1:0 delay=.12
+
+icon chart-point-figure in=charts tags=trading,x-and-o,columns,price,stocks
+  motion 2600
+  path M3 4.5L6 7.5M6 4.5L3 7.5 line
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.16
+  path M3 10.5L6 13.5M6 10.5L3 13.5 line
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.08
+  path M3 16.5L6 19.5M6 16.5L3 19.5 line
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine
+  circle 12 9.5 1.75 line
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.26
+  circle 12 15.5 1.75 line
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.34
+  path M18 3L21 6M21 3L18 6 line
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.6
+  path M18 9L21 12M21 9L18 12 line
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.52
+  path M18 15L21 18M21 15L18 18 line
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.44
+
+icon chart-circular-bar in=charts tags=radial-bars,sunburst,polar,circle,spokes
+  motion 2600
+  line 12 7 12 2 w=1.6
+  key draw 0:1 .15:.35 .42:1:out 1:1
+  line 15.54 8.46 16.95 7.05 w=1.6
+  key draw 0:1 .15:.35 .42:1:out 1:1 delay=.05
+  line 17 12 21 12 w=1.6
+  key draw 0:1 .15:.35 .42:1:out 1:1 delay=.1
+  line 15.54 15.54 17.66 17.66 w=1.6
+  key draw 0:1 .15:.35 .42:1:out 1:1 delay=.15
+  line 12 17 12 22 w=1.6
+  key draw 0:1 .15:.35 .42:1:out 1:1 delay=.2
+  line 8.46 15.54 7.23 16.77 w=1.6
+  key draw 0:1 .15:.35 .42:1:out 1:1 delay=.25
+  line 7 12 3.5 12 w=1.6
+  key draw 0:1 .15:.35 .42:1:out 1:1 delay=.3
+  line 8.46 8.46 6.7 6.7 w=1.6
+  key draw 0:1 .15:.35 .42:1:out 1:1 delay=.35
+  dot 12 12 1.75
+
+icon chart-quadrant in=charts tags=matrix,2x2,positioning,strategy,priority
+  motion 2600
+  rect 3 3 18 18 2.5
+  line 12 3 12 21
+  line 3 12 21 12
+  dot 7.5 16.5 1.6
+  key x 0:0 .2:-1 .5:0:back 1:0
+  dot 16.5 7.5 1.6
+  key x 0:0 .15:0 .35:-9 .5:-9 .7:0 1:0
+  key y 0:0 .15:0 .35:0 .5:0 1:0
+
+icon chart-dual-axis in=charts tags=two-scales,secondary-axis,compare,combo
+  motion 2600
+  path M3 3.5V17.75A2.5 2.5 0 0 0 5.5 20.25H18.5A2.5 2.5 0 0 0 21 17.75V3.5 line
+  line 8.5 16.5 8.5 12 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 15.5 16.5 15.5 9.5 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 6.5 8 10 5 13.5 6.5 17.5 3.75 line r=.75
+  key draw 0:0 .15:0 .65:1 1:1
+  key fade 0:1 .88:1 1:0
+
+icon chart-legend in=charts tags=key,labels,series,colors,swatches
+  motion 2600
+  rect 3 3 4 4 1 full
+  key scale 0:1 .1:.6:sine .22:1:back 1:1
+  line 11 5 21 5
+  rect 3 10 4 4 1 line
+  key scale 0:1 .22:1 .32:.6:sine .44:1:back 1:1
+  line 11 12 18 12
+  dot 5 19 2
+  key scale 0:1 .44:1 .54:.6:sine .66:1:back 1:1
+  line 11 19 20 19
+
+icon chart-tooltip in=charts tags=hover,value,callout,data-point,label
+  motion 2400
+  line 2.75 20 8 15 12 16.5 21.25 10.5 line r=.75
+  dot 12 16.5 1.75
+  path M6.75 3H17.25A1.75 1.75 0 0 1 19 4.75V8A1.75 1.75 0 0 1 17.25 9.75H14L12 12L10 9.75H6.75A1.75 1.75 0 0 1 5 8V4.75A1.75 1.75 0 0 1 6.75 3z over r=.5
+  key scale 0:1 .1:1 .2:.3:in .3:.3 .46:1:back 1:1 about=12,12.5
+  line 9 6.4 15 6.4
+  key scale 0:1 .1:1 .2:.3:in .3:.3 .46:1:back 1:1 about=12,12.5
+
+icon chart-threshold in=charts tags=limit,goal-line,alert-level,target,columns
+  motion 2400
+  line 4.5 20.25 4.5 14 w=1.8
+  key draw 0:1 .15:.4 .42:1:out 1:1
+  line 9.5 20.25 9.5 16.5 w=1.8
+  key draw 0:1 .15:.4 .42:1:out 1:1 delay=.05
+  line 14.5 20.25 14.5 4 w=1.8
+  key draw 0:1 .15:.4 .42:1:out 1:1 delay=.1
+  line 19.5 20.25 19.5 13 w=1.8
+  key draw 0:1 .15:.4 .42:1:out 1:1 delay=.15
+  line 2.75 9 5.25 9
+  line 8.25 9 10.75 9
+  line 18.25 9 21.25 9
+
+icon chart-average in=charts tags=mean-line,deviation,residual,above-below,level
+  motion 2600
+  line 2.75 12 21.25 12
+  line 5 12 5 6.5
+  key tall 0:1 .15:.25 .42:1:back 1:1 about=5,12
+  dot 5 5.5 1.75
+  key y 0:0 .15:4.9 .42:0:back 1:0
+  line 9.67 12 9.67 16
+  key tall 0:1 .15:.25 .42:1:back 1:1 about=9.67,12 delay=.06
+  dot 9.67 17 1.75
+  key y 0:0 .15:-3.7 .42:0:back 1:0 delay=.06
+  line 14.33 12 14.33 8.5
+  key tall 0:1 .15:.25 .42:1:back 1:1 about=14.33,12 delay=.12
+  dot 14.33 7.5 1.75
+  key y 0:0 .15:3.4 .42:0:back 1:0 delay=.12
+  line 19 12 19 18.5
+  key tall 0:1 .15:.25 .42:1:back 1:1 about=19,12 delay=.18
+  dot 19 19.5 1.75
+  key y 0:0 .15:-5.6 .42:0:back 1:0 delay=.18
+
+icon chart-brush in=charts tags=range-selector,zoom,window,overview,scrub
+  motion 2800
+  line 2.75 8 6.5 4.5 10.5 7.5 14.5 3.5 18 6.5 21.25 3.75 line r=.75
+  line 2.75 17 21.25 17 line
+  rect 7.5 13 8.5 8 2 over
+  key x 0:0 .25:-3.5 .55:4 .8:0 1:0 ease=sine
+  line 11.75 15.5 11.75 18.5
+  key x 0:0 .25:-3.5 .55:4 .8:0 1:0 ease=sine
+
+icon chart-live in=charts tags=realtime,streaming,monitoring,now,ticker
+  motion 1600
+  line 2.75 15 6.5 9.5 10.5 14 15.5 8.5 line r=.75
+  dot 15.5 8.5 1.9
+  arc 15.5 8.5 5.25 -80 80
+  key scale 0:1 .3:.4:hold .7:1:out 1:1 about=15.5,8.5
+  key fade 0:1 .15:0 .3:0 .5:1 1:1
+  line 2.75 20.25 21.25 20.25
+
+icon chart-moving-average in=charts tags=smoothing,sma,trading,trend,indicator
+  motion 2600
+  line 2.75 13 5.5 7 8.5 14.5 12 6.5 15 13 18 4.5 21.25 9.5 line r=.5
+  path M2.75 18.5C9 18.5 13 17.5 21.25 14.5 line
+  dot 21.25 14.5 1.6
+  key x 0:0 .04:0 .09:-3.8 .13:-7.07 .16:-10 .19:-12.76 .23:-15.53 .26:-18.5 .32:-18.5 .39:-15.53 .45:-12.76 .51:-10 .58:-7.07 .66:-3.8 .75:0 1:0 ease=linear
+  key y 0:0 .04:0 .09:1.34 .13:2.37 .16:3.12 .19:3.63 .23:3.91 .26:4 .32:4 .39:3.91 .45:3.63 .51:3.12 .58:2.37 .66:1.34 .75:0 1:0 ease=linear
+
+icon chart-annotation in=charts tags=note,callout,label,comment,mark
+  motion 2600
+  line 2.75 20 7.5 14.5 12 17.5 21.25 11.5 line r=.75
+  line 7.5 14.5 7.5 6 11 6 line r=1
+  key draw 0:0 .4:1 1:1
+  key fade 0:1 .88:1 1:0
+  dot 7.5 14.5 1.75 full
+  line 14 4.5 21.25 4.5 line
+  key draw 0:0 .35:0 .6:1 1:1
+  key fade 0:1 .88:1 1:0
+  line 14 7.5 18.5 7.5 line
+  key draw 0:0 .5:0 .72:1 1:1
+  key fade 0:1 .88:1 1:0
+
+icon sparkline in=charts tags=mini-chart,inline,trend,compact,word-sized
+  motion 2600
+  line 3 5 21 5 line
+  line 3 9.5 8 9.5 line
+  line 10.5 16.5 13 11 15.75 14 18.5 9 21 12.5 line r=.5
+  key draw 0:0 .6:1 1:1
+  key fade 0:1 .88:1 1:0
+  line 3 14.5 7 14.5
+  line 3 20 21 20
+
+icon axis-3d in=charts tags=xyz,three-dimensional,coordinate,gizmo,space
+  motion 2800
+  line 11 13.5 11 3 held
+  line 8 6 11 3 14 6 r=.5 held
+  line 11 13.5 21 13.5 held
+  line 18 10.5 21 13.5 18 16.5 r=.5 held
+  line 11 13.5 4 20.5 held
+  line 4 16.5 4 20.5 8 20.5 r=.5 held
+  dot 11 13.5 1.9
+  key y 0:0 .14:-5:sine .28:0:sine 1:0
+  key x 0:0 .28:0 .42:5:sine .56:0:sine 1:0
+
+icon cartesian-plane in=charts tags=coordinates,quadrants,xy,graph,origin
+  motion 2800
+  line 12 2.75 12 21.25 held
+  line 9.25 5.5 12 2.75 14.75 5.5 held
+  line 2.75 12 21.25 12 held
+  line 18.5 9.25 21.25 12 18.5 14.75 held
+  dot 6.75 17 1.75
+  key x 0:0 .15:0 .35:9.5 .55:9.5 .75:0 1:0
+  key y 0:0 .15:0 .35:-8.75 .55:-8.75 .75:0 1:0
+
+icon polar-grid in=charts tags=polar-coordinates,radial,angle,radius,plot
+  motion 3000
+  circle 12 12 9.25 line
+  circle 12 12 4.75 line
+  line 12 2.75 12 21.25 line
+  line 2.75 12 21.25 12 line
+  dot 15.36 8.64 1.9
+  key turn 0:0 .6:360 1:360 about=12,12
+
+icon log-scale in=charts tags=logarithm,axis,ruler,ticks,scale
+  motion 2400
+  line 2.75 17 21.25 17
+  line 2.75 17 2.75 7
+  line 10.5 17 10.5 11.5
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 15 17 15 11.5
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.07
+  line 18.25 17 18.25 11.5
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.14
+  line 21.25 17 21.25 7
+
+icon chart-crosshair in=charts tags=cursor,guides,value,inspect,reading
+  motion 3000
+  use commerce-axes
+  line 3.75 8 11.5 8 line
+  key y 0:0 .25:3.5 .5:-1.5 .75:0 1:0 ease=sine
+  key wide 0:1 .25:.742 .5:1.387 .75:1 1:1 ease=sine about=3.75,8
+  line 14 20.25 14 10.5 line
+  key x 0:0 .25:-2 .5:3 .75:0 1:0 ease=sine
+  key tall 0:1 .25:.641 .5:1.154 .75:1 1:1 ease=sine about=14,20.25
+  circle 14 8 2.5 line
+  key x 0:0 .25:-2 .5:3 .75:0 1:0 ease=sine
+  key y 0:0 .25:3.5 .5:-1.5 .75:0 1:0 ease=sine
+
+icon trend-flat in=charts tags=stable,steady,unchanged,sideways,neutral
+  motion 2200
+  line 2.75 12 6.5 12 9 9 12.5 15 15 12 21.25 12 line r=.75
+  key tall 0:1 .2:1.5 .4:.5 .55:1 1:1 ease=sine about=12,12
+  line 18 8.5 21.25 12 18 15.5 line
+
+icon trend-spike in=charts tags=peak,surge,jump,burst,traffic
+  motion 2200
+  line 2.75 19 8 19 12 4 16 19 21.25 19 line r=1
+  key tall 0:1 .2:.35:sine .4:1.06:out .52:1:sine 1:1 about=12,19
+
+icon trend-dip in=charts tags=trough,drop,low,slump,valley
+  motion 2200
+  line 2.75 5 8 5 12 20 16 5 21.25 5 line r=1
+  key tall 0:1 .2:.35:sine .4:1.04:in .52:1:sine 1:1 about=12,5
+
+icon decline in=charts tags=decrease,loss,shrink,recession,falling-bars
+  motion 2400
+  line 4.5 20 4.5 12 w=1.7
+  key draw 0:1 .15:.7 .42:1:out 1:1
+  line 9.5 20 9.5 14.5 w=1.7
+  key draw 0:1 .15:.7 .42:1:out 1:1 delay=.06
+  line 14.5 20 14.5 16.5 w=1.7
+  key draw 0:1 .15:.7 .42:1:out 1:1 delay=.12
+  line 19.5 20 19.5 18.5 w=1.7
+  line 4 4 10.5 8.25 13.5 6.5 19.75 12 line r=.75
+  key draw 0:0 .6:1 1:1
+  key fade 0:1 .88:1 1:0
+  line 15.25 12.5 20 12.5 20 7.75 line r=.5
+  key fade 0:0 .5:0 .6:1 .88:1 1:0
+
+icon percent-up in=charts tags=increase,rate,gain,rise,growth
+  motion 2200
+  line 13 7 3.5 18
+  circle 5.25 8 2.25
+  circle 11.5 17 2.25
+  line 19 20 19 5 line
+  key y 0:0 .14:1:sine .36:-1.75:out .6:0:sine 1:0
+  line 16 8 19 5 22 8 line
+  key y 0:0 .14:1:sine .36:-1.75:out .6:0:sine 1:0
+
+icon percent-down in=charts tags=decrease,rate,loss,fall,cut
+  motion 2200
+  line 20.5 5.5 11 16.5
+  circle 12.75 6.5 2.25
+  circle 19 15.5 2.25
+  line 5 4 5 19 line
+  key y 0:0 .14:-1:sine .36:1.75:out .6:0:sine 1:0
+  line 2 16 5 19 8 16 line
+  key y 0:0 .14:-1:sine .36:1.75:out .6:0:sine 1:0
+
+icon distribution-skewed in=charts tags=skewness,asymmetric,tail,lognormal,statistics
+  motion 2600
+  path M2.75 17C5 17 4.75 4 8 4C11.5 4 12 15.5 21.25 17z r=.5
+  key wide 0:1 .2:.75 .45:1.04 .6:1 1:1 ease=sine about=2.75,17
+  line 2.75 20.75 21.25 20.75
+
+icon distribution-bimodal in=charts tags=two-peaks,camel,mixture,density,statistics
+  motion 2600
+  path M2.75 17C5.5 17 5 5 7.75 5S10 12 12 12S14 7.5 16.5 7.5S18.5 17 21.25 17z r=.5
+  key tall 0:1 .2:.6 .45:1.05 .6:1 1:1 ease=sine about=12,17
+  line 2.75 20.75 21.25 20.75
+
+icon standard-deviation in=charts tags=sigma,spread,variance,normal,statistics
+  motion 2800
+  path M2.75 15C7 15 7.5 3.5 12 3.5S17 15 21.25 15 line
+  key wide 0:1 .25:.8 .5:1.06 .65:1 1:1 ease=sine about=12,15
+  line 12 3.5 12 15 line
+  line 6 19.5 18 19.5 line
+  key wide 0:1 .25:.8 .5:1.06 .65:1 1:1 ease=sine about=12,19.5
+  line 8.5 17 6 19.5 8.5 22 line
+  key x 0:0 .25:1.2 .5:-.36 .65:0 1:0 ease=sine
+  line 15.5 17 18 19.5 15.5 22 line
+  key x 0:0 .25:-1.2 .5:.36 .65:0 1:0 ease=sine
+
+icon hypothesis-test in=charts tags=null,alternative,overlap,t-test,statistics
+  motion 2800
+  path M2.75 17C6 17 5.75 4.5 9 4.5S12 17 15.25 17 line
+  key x 0:0 .3:1.25 .55:0 1:0 ease=sine
+  path M8.75 17C12 17 11.75 4.5 15 4.5S18 17 21.25 17 line
+  key x 0:0 .3:-1.25 .55:0 1:0 ease=sine
+  line 2.75 20.5 21.25 20.5
+
+icon median in=charts tags=middle,average,center,statistics,half
+  motion 2400
+  line 3.5 20 3.5 15 w=1.7
+  line 7.75 20 7.75 12 w=1.7
+  line 12 20 12 9 w=1.7
+  line 16.25 20 16.25 6.5 w=1.7
+  line 20.5 20 20.5 4 w=1.7
+  dot 12 4.5 1.75
+  key y 0:0 .15:-1.25:throw .3:0:fall .38:-.4:throw .46:0:fall 1:0
+
+icon random-sample in=charts tags=sampling,population,selection,survey,subset
+  motion 2800
+  dot 4.5 4.5 1.4
+  dot 12 4.5 1.4
+  dot 19.5 4.5 1.4
+  dot 4.5 12 1.4
+  dot 4.5 19.5 1.4
+  dot 12 12 1.4
+  dot 19.5 12 1.4
+  dot 12 19.5 1.4
+  dot 19.5 19.5 1.4
+  circle 12 12 3.75 line
+  key x 0:0 .1:0 .28:7.5 .4:7.5 .7:0 1:0
+  key y 0:0 .1:0 .28:0 .4:0 .55:0 1:0
+
+icon trend-volatile in=charts tags=unstable,fluctuation,swing,choppy,risk
+  motion 2600
+  line 2.75 13 6 6 9.5 18.5 13 3.5 16.5 20 21.25 9 line r=.75
+  key tall 0:1 .2:.45 .4:1.06 .55:.8 .68:1 1:1 ease=sine about=12,12
+
+icon trend-recovery in=charts tags=rebound,bounce-back,v-shaped,turnaround,comeback
+  motion 2400
+  line 2.75 5.5 9 17.5 line
+  line 9 17.5 19.75 5.5 line
+  key draw 0:0 .55:1 1:1
+  key fade 0:1 .88:1 1:0
+  line 14 5.25 20 5.25 20 11.25 line r=.5
+  key fade 0:0 .45:0 .55:1 .88:1 1:0
+
+icon percent-ring in=charts tags=completion,progress,circle,share,rate
+  motion 2600
+  arc 12 12 9.25 -90 180 w=1.3
+  key draw 0:0 .7:1 1:1
+  key fade 0:1 .88:1 1:0
+  line 15 8.5 9 15.5 held
+  dot 9 9.25 1.5 held
+  dot 15 14.75 1.5 held
+
+icon p-value in=charts tags=significance,tail,hypothesis,statistics,probability
+  motion 2800
+  path M2.75 18C8.5 18 7.5 4 12 4C16.5 4 15.5 18 21.25 18 line
+  path M16.16 18V11C17.19 14.5 18.375 18 21.25 18z full
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine
+  line 2.75 18 21.25 18
+
+icon galton-board in=charts tags=probability,pins,binomial,quincunx,luck
+  motion 2400
+  dot 12 8.75 1.2
+  dot 8.5 13 1.2
+  dot 15.5 13 1.2
+  dot 5 17.25 1.2
+  dot 12 17.25 1.2
+  dot 19 17.25 1.2
+  line 2.75 21.25 21.25 21.25
+  dot 12 4.25 2
+  key x 0:0 .1:0 .2:1.75:linear .3:3.5:linear .4:1.75:linear .5:0:linear .56:-1:linear .7:-3.5:linear .74:-3.5 .75:0:hold 1:0
+  key y 0:0 .1:1.4:fall .2:2.5:linear .3:5.65:fall .4:6.75:linear .5:9.9:fall .56:10.5:linear .7:14.25:fall .74:14.25 .75:0:hold 1:0
+  key scale 0:1 .69:1 .74:0:in .76:0 .9:1:back 1:1
+
+icon table-column in=charts tags=select-column,field,spreadsheet,cells,data
+  motion 2600
+  rect 2.75 4 18.5 16 2.25 line
+  line 2.75 9 21.25 9 line
+  rect 9 4 6 16 full w=0
+  key x 0:0 .1:0 .28:3.25 .42:3.25 .62:-3.25 .74:-3.25 .9:0 1:0
+  line 9 4 9 20 line
+  key x 0:0 .1:0 .28:3.25 .42:3.25 .62:-3.25 .74:-3.25 .9:0 1:0
+  line 15 4 15 20 line
+  key x 0:0 .1:0 .28:3.25 .42:3.25 .62:-3.25 .74:-3.25 .9:0 1:0
+
+icon table-row in=charts tags=select-row,record,spreadsheet,cells,entry
+  motion 2600
+  rect 2.75 4 18.5 16 2.25 line
+  line 9 4 9 20 line
+  rect 2.75 9.5 18.5 5 full w=0
+  key y 0:0 .1:0 .28:2.75 .42:2.75 .62:-2.75 .74:-2.75 .9:0 1:0
+
+icon table-cell in=charts tags=select-cell,active,spreadsheet,field,value
+  motion 2800
+  rect 2.75 4 18.5 16 2.25 line
+  line 2.75 9.33 21.25 9.33 line
+  line 2.75 14.67 21.25 14.67 line
+  line 9 4 9 20 line
+  line 15 4 15 20 line
+  rect 9 9.33 6 5.34 full w=0
+  key x 0:0 .12:0 .22:6 .7:6 .8:0 1:0
+  key y 0:0 .36:0 .46:5.33 .54:5.33 .64:0 1:0
+
+icon table-pivot in=charts tags=pivot-table,crosstab,summary,rotate,spreadsheet
+  motion 2600
+  rect 3 3 4.5 4.5 1.25 full
+  rect 10.5 3 10.5 4.5 1.25
+  rect 3 10.5 4.5 10.5 1.25
+  path M12.25 19H15A4 4 0 0 0 19 15V12.25 line
+  key turn 0:0 .15:-8:sine .4:8:sine .6:0:sine 1:0 about=12.5,12.5
+  line 14.5 16.75 12.25 19 14.5 21.25 line
+  key turn 0:0 .15:-8:sine .4:8:sine .6:0:sine 1:0 about=12.5,12.5
+  line 16.75 14.5 19 12.25 21.25 14.5 line
+  key turn 0:0 .15:-8:sine .4:8:sine .6:0:sine 1:0 about=12.5,12.5
+
+icon table-filter in=charts tags=refine,rows,query,spreadsheet,funnel
+  motion 2400
+  path M11 20H5A2.25 2.25 0 0 1 2.75 17.75V6.25A2.25 2.25 0 0 1 5 4H19A2.25 2.25 0 0 1 21.25 6.25V9 line
+  line 2.75 9 21.25 9 line
+  line 9 4 9 20 line
+  poly 12.25 12.5 22 12.5 18.5 16.75 18.5 21 15.75 22.25 15.75 16.75 full r=.75 w=0
+  key turn 0:0 .12:-9:sine .28:9:sine .42:-5:sine .56:0:sine 1:0 about=17,15
+
+icon table-data-bars in=charts tags=conditional-formatting,in-cell,spreadsheet,compare,values
+  motion 2600
+  rect 2.75 3.5 18.5 17 2.25 line
+  line 8 3.5 8 20.5 line
+  line 11.25 7.25 18 7.25 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 11.25 12 14.5 12 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 11.25 16.75 16.5 16.75 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+
+icon table-merge-cells in=charts tags=combine,join,spreadsheet,span,cells
+  motion 2000
+  rect 2.75 4 18.5 16 2.25 line
+  line 12 4 12 7.5 line
+  line 12 16.5 12 20 line
+  path M5.5 12H10M7.75 9.75L10 12L7.75 14.25 line
+  key x 0:0 .15:-.75:sine .35:.9:out .6:0:sine 1:0
+  path M18.5 12H14M16.25 9.75L14 12L16.25 14.25 line
+  key x 0:0 .15:.75:sine .35:-.9:out .6:0:sine 1:0
+
+icon table-split-cells in=charts tags=divide,separate,spreadsheet,unmerge,cells
+  motion 2000
+  rect 2.75 4 18.5 16 2.25 line
+  line 12 4 12 20 line
+  path M9.25 9.5L6.5 12L9.25 14.5 line
+  key x 0:0 .15:.9:sine .35:-.9:out .6:0:sine 1:0
+  path M14.75 9.5L17.5 12L14.75 14.5 line
+  key x 0:0 .15:-.9:sine .35:.9:out .6:0:sine 1:0
+
+icon confusion-matrix in=charts tags=classification,true-positive,accuracy,machine-learning,error
+  motion 2800
+  rect 3 3 7.75 7.75 1.75 full
+  line 5.1 7 6.4 8.3 8.7 5.6
+  rect 13.25 3 7.75 7.75 1.75 line
+  dot 17.125 6.875 1.4
+  key scale 0:1 .3:1 .42:.4:sine .56:1:back 1:1
+  rect 3 13.25 7.75 7.75 1.75 line
+  dot 6.875 17.125 1.4
+  key scale 0:1 .3:1 .42:.4:sine .56:1:back 1:1 delay=.08
+  rect 13.25 13.25 7.75 7.75 1.75 full
+  line 15.35 17.25 16.65 18.55 18.95 15.85
+
+icon leaderboard in=charts tags=ranking,top,scores,standings,competition
+  motion 2800
+  star 5.25 5 3 1.4 5 full r=.4 w=0
+  key turn 0:0 .45:0 .7:72:out 1:72 about=5.25,5
+  line 10.5 5 20.5 5 w=1.8
+  dot 5.25 12.25 1.75
+  key y 0:0 .1:0 .3:6.75 .55:6.75 .75:0 1:0
+  line 10.5 12.25 17 12.25 w=1.8
+  key y 0:0 .1:0 .3:6.75 .55:6.75 .75:0 1:0
+  dot 5.25 19 1.75
+  key y 0:0 .1:0 .3:-6.75 .55:-6.75 .75:0 1:0
+  key x 0:0 .1:0 .2:-2:sine .3:0:sine .55:0 .65:-2:sine .75:0:sine 1:0
+  line 10.5 19 14 19 w=1.8
+  key y 0:0 .1:0 .3:-6.75 .55:-6.75 .75:0 1:0
+
+icon poll in=charts tags=survey,vote,results,questionnaire,options
+  motion 2400
+  rect 2.75 2.75 18.5 18.5 2.75
+  line 7.25 7.25 12.5 7.25 w=1.7
+  key draw 0:1 .15:.4 .42:1:out 1:1
+  line 7.25 12 16.75 12 w=1.7
+  key draw 0:1 .15:.4 .42:1:out 1:1 delay=.08
+  line 7.25 16.75 9.5 16.75 w=1.7
+  key draw 0:1 .15:.4 .42:1:out 1:1 delay=.16
+
+icon rating-distribution in=charts tags=reviews,stars,score,feedback,breakdown
+  motion 2600
+  star 7 12.25 5 2.4 5 r=.75
+  key turn 0:0 .4:72:out 1:72 about=7,12.25
+  line 14.5 4.75 21.25 4.75 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.1
+  line 14.5 9.6 18.5 9.6 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+  line 14.5 14.4 16.5 14.4 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.22
+  line 14.5 19.25 17.5 19.25 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.28
+
+icon kpi-card in=charts tags=metric,indicator,scorecard,statistic,tile
+  motion 2200
+  rect 2.75 5 18.5 14 2.75
+  line 6.25 9.25 10.75 9.25
+  line 6.5 14.5 11.5 14.5 w=1.7
+  poly 16.5 9 19 14.5 14 14.5 full r=.75 w=0
+  key y 0:0 .15:.75:sine .35:-1:out .55:0:sine 1:0
+
+icon dashboard-analytics in=charts tags=report,overview,widgets,bi,metrics
+  motion 2800
+  rect 3 3 18 7.75 2
+  line 6.25 8 9.75 6 13 7.75 17.75 5.75
+  key tall 0:1 .15:.2:sine .4:1:back 1:1 about=12,7
+  rect 3 13.25 9.25 7.75 2
+  line 6.25 18 6.25 16.5
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.1
+  line 9 18 9 16
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+  circle 17.5 17.25 3.5
+
+icon web-analytics in=charts tags=browser,traffic,website,visitors,statistics
+  motion 2400
+  rect 2.75 3.75 18.5 16.5 2.5
+  line 2.75 8.25 21.25 8.25
+  line 7.5 16.75 7.5 14.5 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 12 16.75 12 11.75 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 16.5 16.75 16.5 13.25 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+
+icon mobile-analytics in=charts tags=phone,app,smartphone,statistics,insights
+  motion 2400
+  rect 5.5 2.75 13 18.5 2.75
+  line 9 17 9 13.5
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 12 17 12 7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 15 17 15 10.5
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+
+icon laptop-analytics in=charts tags=computer,report,statistics,trend,remote-work
+  motion 2400
+  rect 4.75 4 14.5 11.5 2
+  path M2.75 18.75H21.25 line
+  line 8 11.5 10.75 8.5 13 10.5 16 7.5 r=.5
+  key draw 0:0 .62:1 1:1
+  key fade 0:1 .88:1 1:0
+
+icon presentation-chart in=charts tags=slides,meeting,report,board,statistics
+  motion 2600
+  line 2.75 3.75 21.25 3.75 line
+  path M4.25 3.75H19.75V13.75A2.25 2.25 0 0 1 17.5 16H6.5A2.25 2.25 0 0 1 4.25 13.75z
+  line 8.25 12.5 8.25 10.75 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 12 12.5 12 7.25 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 15.75 12.5 15.75 9 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+  path M12 16V18L8 21.25M12 18L16 21.25 line
+
+icon file-chart in=charts tags=report,document,statistics,analytics,paper
+  motion 2400
+  use office-page held
+  line 8.75 17.5 8.75 15.75
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 12 17.5 12 12.5
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 15.25 17.5 15.25 14
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+
+icon chart-search in=charts tags=analyze,inspect,research,insight,magnifier
+  motion 2600
+  key turn 0:0 .15:-6 .4:6 .6:0 1:0 ease=sine about=20.75,20.75
+  circle 10.5 10.5 7.75
+  line 16 16 20.75 20.75 line w=1.2
+  line 7.25 13 7.25 11.5
+  line 10.5 13 10.5 7.5
+  line 13.75 13 13.75 9.5
+
+icon chart-insight in=charts tags=idea,data-driven,discovery,light-bulb,learning
+  motion 2600
+  path M9 17c0-2.25-3.75-3.75-3.75-8.25a6.75 6.75 0 0 1 13.5 0C18.75 13.25 15 14.75 15 17z
+  line 9.5 20.75 14.5 20.75 line
+  line 9.25 11.5 9.25 10
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 12 11.5 12 6.25
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 14.75 11.5 14.75 8.25
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+
+icon gauge-linear in=charts tags=scale,slider,meter,level,indicator
+  motion 2800
+  rect 2.75 5 18.5 5.5 2.5
+  line 9 5 9 10.5
+  line 15 5 15 10.5
+  poly 17 14 20.25 19.25 13.75 19.25 full r=.75
+  key x 0:0 .2:-11 .35:-11 .65:.75 .75:0:sine 1:0
+
+icon goal-thermometer in=charts tags=fundraising,donation,target,campaign,progress
+  motion 2800
+  path M9 13.25V5.75a3 3 0 0 1 6 0v7.5a4.5 4.5 0 1 1-6 0z at=-3,0
+  line 9 15 9 9
+  key draw 0:1 .15:.3:sine .55:1:out 1:1
+  dot 9 16.75 1.75 full
+  path M18.5 9.5C16.25 8 15.25 6.9 15.25 5.6A1.7 1.7 0 0 1 18.5 4.75A1.7 1.7 0 0 1 21.75 5.6C21.75 6.9 20.75 8 18.5 9.5z full w=0
+  key scale 0:1 .5:1 .6:1.2:out .72:1:sine 1:1 about=18.5,7
+
+icon chart-drill-down in=charts tags=explore,click,detail,pie,interactive
+  motion 2400
+  path M10.5 13.5V3.75A8.75 8.75 0 1 0 13.5 19.5 line
+  path M13.5 2.75A8.5 8.5 0 0 1 21.25 10.5H13.5z r=.5
+  key x 0:0 .3:0 .45:.6:back .7:.6 .85:0:sine 1:0
+  key y 0:0 .3:0 .45:-.6:back .7:-.6 .85:0:sine 1:0
+  use interface-cursor at=12.5,12.5
+  key x 0:0 .12:1.25:sine .28:-.75:out .4:0:sine 1:0
+  key y 0:0 .12:1.25:sine .28:-.75:out .4:0:sine 1:0
+
+icon audience-growth in=charts tags=users,followers,subscribers,increase,community
+  motion 2400
+  circle 8.5 8 3.75
+  path M2.75 20c0-3.5 2.25-5.5 5.75-5.5s5.75 2 5.75 5.5z r=.75
+  line 18.5 20 18.5 6 line
+  key y 0:0 .14:1:sine .36:-1.75:out .6:0:sine 1:0
+  line 15.25 9.25 18.5 6 21.75 9.25 line
+  key y 0:0 .14:1:sine .36:-1.75:out .6:0:sine 1:0
+
+icon clipboard-chart in=charts tags=report,audit,results,statistics,survey
+  motion 2400
+  rect 4.5 4.25 15 17 2.25
+  rect 8.5 2.75 7 4 1.25 over
+  line 8.5 17.5 8.5 14.75 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 12 17.5 12 11.5 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 15.5 17.5 15.5 13 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+
+icon annual-report in=charts tags=booklet,brochure,earnings,yearly,shareholders
+  motion 2800
+  path M12 5.5C9.5 3.75 6.5 3.5 2.75 3.75V18.25C6.5 18 9.5 18.25 12 20C14.5 18.25 17.5 18 21.25 18.25V3.75C17.5 3.5 14.5 3.75 12 5.5z r=.75
+  line 12 5.5 12 20
+  line 15 14 15 11.5
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 18 13.5 18 8
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 5.75 8.25 9 9 held
+  line 5.75 12.5 9 13.25 held
+
+icon gauge-segmented in=charts tags=rating,zones,risk-level,score,credit-score
+  motion 2800
+  path M2.75 16A9.25 9.25 0 0 1 5.13 9.81 line w=1.8 held
+  path M8.69 7.36A9.25 9.25 0 0 1 15.31 7.36 line w=1.8 held
+  path M18.87 9.81A9.25 9.25 0 0 1 21.25 16 line w=1.8 held
+  line 12 16 15 11.5 line
+  key turn 0:0 .18:-90 .3:-90 .55:9:inout .66:-5 .76:3 .86:0 1:0 ease=sine about=12,16
+  dot 12 16 1.9
+
+icon map-tile in=charts tags=hexagon,cartogram,hexbin,density,states
+  motion 2800
+  ngon 6.4 4.73 2.6 6 full r=.6 w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine
+  ngon 12 4.73 2.6 6 full r=.6 w=0
+  ngon 3.6 9.57 2.6 6 full r=.6 w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.12
+  ngon 9.2 9.57 2.6 6 full r=.6 w=0
+  ngon 14.8 9.57 2.6 6 full r=.6 w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.3
+  ngon 20.4 9.57 2.6 6 full r=.6 w=0
+  ngon 12 14.43 2.6 6 full r=.6 w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.2
+  ngon 17.6 14.43 2.6 6 full r=.6 w=0
+  ngon 14.8 19.27 2.6 6 full r=.6 w=0
+  key fade 0:1 .15:.25 .4:1 1:1 ease=sine delay=.42
+
+icon location-analytics in=charts tags=map-pin,geography,store-traffic,place,statistics
+  motion 2400
+  path M12 21.5C6.75 16.75 4.25 13.5 4.25 10.25a7.75 7.75 0 0 1 15.5 0C19.75 13.5 17.25 16.75 12 21.5z
+  line 8.75 12.5 8.75 10.75 w=1.2
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 12 12.5 12 6.75 w=1.2
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 15.25 12.5 15.25 9 w=1.2
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+
+icon fishbone-diagram in=charts tags=ishikawa,cause-effect,root-cause,analysis,quality
+  motion 2800
+  line 2.75 12 16.5 12 line
+  poly 16.5 8 21.5 12 16.5 16 full r=.75
+  line 3.75 5 7.5 12 line
+  key draw 0:0 .35:1 1:1
+  key fade 0:1 .88:1 1:0
+  line 9.75 5 13.5 12 line
+  key draw 0:0 .15:0 .5:1 1:1
+  key fade 0:1 .88:1 1:0
+  line 3.75 19 7.5 12 line
+  key draw 0:0 .08:0 .43:1 1:1
+  key fade 0:1 .88:1 1:0
+  line 9.75 19 13.5 12 line
+  key draw 0:0 .23:0 .58:1 1:1
+  key fade 0:1 .88:1 1:0
+
+icon mind-map in=charts tags=brainstorm,ideas,branches,concept,topics
+  motion 2800
+  rect 7.75 9 8.5 6 2.5
+  path M7.75 12C5 12 7 5.5 4.75 5.5 line
+  path M7.75 12C5 12 7 18.5 4.75 18.5 line
+  path M16.25 12C19 12 17 5.5 19.25 5.5 line
+  path M16.25 12C19 12 17 18.5 19.25 18.5 line
+  dot 4.5 5.5 1.9
+  key scale 0:1 .12:.4:sine .3:1:back 1:1
+  dot 19.5 5.5 1.9
+  key scale 0:1 .12:.4:sine .3:1:back 1:1 delay=.12
+  dot 19.5 18.5 1.9
+  key scale 0:1 .12:.4:sine .3:1:back 1:1 delay=.24
+  dot 4.5 18.5 1.9
+  key scale 0:1 .12:.4:sine .3:1:back 1:1 delay=.36
+
+icon org-chart in=charts tags=organization,hierarchy,team,company,reporting
+  motion 2600
+  circle 12 4.5 2 full w=0
+  path M8.5 10.5a3.5 3 0 0 1 7 0z full r=.4
+  line 12 10.5 12 13 line
+  line 5.5 15 5.5 13 18.5 13 18.5 15 line r=1
+  circle 5.5 17.5 1.6 full w=0
+  key y 0:0 .2:0 .3:-.9:out .42:0:sine 1:0
+  path M2.75 21.75a2.75 2 0 0 1 5.5 0z full r=.4 w=0
+  circle 18.5 17.5 1.6 full w=0
+  key y 0:0 .36:0 .46:-.9:out .58:0:sine 1:0
+  path M15.75 21.75a2.75 2 0 0 1 5.5 0z full r=.4 w=0
+
+icon decision-tree in=charts tags=yes-no,branch,choice,model,classification
+  motion 2800
+  poly 12 2.75 16.5 7.25 12 11.75 7.5 7.25 r=.75
+  key scale 0:1 .08:.88:sine .18:1.06:out .26:1:sine 1:1 about=12,7.25
+  line 7.5 7.25 5.5 7.25 5.5 15.5 line r=1.5
+  line 16.5 7.25 18.5 7.25 18.5 15.5 line r=1.5
+  circle 5.5 18.25 2.75
+  key scale 0:1 .28:1 .38:.85:sine .5:1.1:out .58:1:sine 1:1 about=5.5,18.25
+  rect 15.75 15.5 5.5 5.5 1 full
+  key scale 0:1 .4:1 .5:.85:sine .62:1.1:out .7:1:sine 1:1 about=18.5,18.25
+
+icon swimlane in=charts tags=process,lanes,cross-functional,roles,workflow
+  motion 2800
+  rect 2.75 3.5 18.5 17 2.25 line
+  line 2.75 12 21.25 12 line
+  rect 5.75 5.75 4 4 1 full w=0
+  path M9.75 7.75H14.75A2.5 2.5 0 0 1 17.25 10.25V14 line
+  key draw 0:0 .6:1 1:1
+  key fade 0:1 .88:1 1:0
+  rect 15.25 14.25 4 4 1 full w=0
+
+icon venn-three in=charts tags=overlap,intersection,sets,triple,common
+  motion 2800
+  circle 12 8.75 6 line
+  key y 0:0 .26:-1 .44:-1 .7:0 1:0 ease=sine
+  circle 9.25 13.75 6 line
+  key x 0:0 .26:-.85 .44:-.85 .7:0 1:0 ease=sine
+  key y 0:0 .26:.5 .44:.5 .7:0 1:0 ease=sine
+  circle 14.75 13.75 6 line
+  key x 0:0 .26:.85 .44:.85 .7:0 1:0 ease=sine
+  key y 0:0 .26:.5 .44:.5 .7:0 1:0 ease=sine
+  path M12 8.42A6 6 0 0 1 15.1 13.9A6 6 0 0 1 8.9 13.9A6 6 0 0 1 12 8.42z full w=0
+  key scale 0:1 .26:.7 .44:.7 .7:1 1:1 ease=sine about=12,12
+
+icon word-cloud in=charts tags=tag-cloud,keywords,text-analysis,frequency,topics
+  motion 2800
+  path M6.75 19.5h10.25a4.5 4.5 0 0 0 .75-8.94A5.85 5.85 0 0 0 6.1 11.2 4.2 4.2 0 0 0 6.75 19.5z
+  line 10.25 10 13 10
+  key wide 0:1 .2:1.3 .45:1 1:1 ease=sine about=11.6,10
+  line 8.5 13.25 15.5 13.25 w=1.4
+  key wide 0:1 .2:.6 .45:1 1:1 ease=sine about=12,13.25
+  line 7.5 16.25 11 16.25
+  line 14 16.25 16.5 16.25
+
+icon roadmap in=charts tags=milestones,timeline,plan,phases,project
+  motion 2800
+  line 2.75 12 21.25 12 line
+  dot 5.75 12 1.75
+  rect 2.75 3 6 5 1.25
+  key y 0:0 .1:1:sine .24:-.4:out .34:0:sine 1:0
+  dot 12 12 1.75
+  rect 9 16 6 5 1.25
+  key y 0:0 .22:0 .32:-1:sine .46:.4:out .56:0:sine 1:0
+  dot 18.25 12 1.75
+  rect 15.25 3 6 5 1.25 full
+  key y 0:0 .44:0 .54:1:sine .68:-.4:out .78:0:sine 1:0
+
+icon pert-chart in=charts tags=critical-path,dependencies,project,schedule,network
+  motion 3000
+  line 6.25 10.65 10.5 6.65 line w=1.4
+  line 13.5 6.65 17.75 10.65 line w=1.4
+  line 6.25 13.35 10.5 17.35 line
+  line 13.5 17.35 17.75 13.35 line
+  dot 4.75 12 2.5
+  key scale 0:1 .08:.8:sine .18:1.2:out .28:1:sine 1:1
+  dot 12 5.25 2.5
+  key scale 0:1 .24:1 .3:.8:sine .4:1.2:out .5:1:sine 1:1
+  circle 12 18.75 2 line
+  dot 19.25 12 2.5
+  key scale 0:1 .46:1 .52:.8:sine .62:1.2:out .72:1:sine 1:1
+
+icon conversion-funnel in=charts tags=leads,sales,marketing,visitors,pipeline
+  motion 2000
+  poly 3.5 9 20.5 9 14.25 15.5 14.25 19 9.75 21.25 9.75 15.5 r=1
+  dot 7 4.75 1.5
+  key y 0:0 .1:0 .3:5:in .31:-2:hold .5:0:out 1:0
+  key fade 0:1 .25:1 .3:0:in .31:0 .4:1 1:1
+  dot 12 4 1.5
+  key y 0:0 .2:0 .4:5:in .41:-2:hold .6:0:out 1:0
+  key fade 0:1 .35:1 .4:0:in .41:0 .5:1 1:1
+  dot 17 4.75 1.5
+  key y 0:0 .3:0 .5:5:in .51:-2:hold .7:0:out 1:0
+  key fade 0:1 .45:1 .5:0:in .51:0 .6:1 1:1
+
+icon chart-plus in=charts tags=add,new,create,graph,report
+  motion 1500
+  use charts-base held
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon chart-check in=charts tags=approved,done,verified,graph,report
+  motion 1500
+  use charts-base held
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon chart-x in=charts tags=delete,failed,remove,graph,report
+  motion 1500
+  use charts-base held
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon chart-lock in=charts tags=private,secure,confidential,graph,report
+  motion 1800
+  use charts-base held
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon chart-alert in=charts tags=warning,threshold,problem,anomaly,graph
+  motion 1800
+  use charts-base held
+  use sign-alert over at=6,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon chart-settings in=charts tags=configure,options,gear,customize,graph
+  motion 2600
+  use charts-base held
+  circle 12 12 6.2 cut full only=filled w=0 at=6,6
+  use sign-gear over at=6,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18,18
+
+icon chart-ai in=charts tags=sparkle,smart,insights,prediction,assistant
+  motion 2000
+  use charts-base held
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon supply-demand in=charts tags=economics,equilibrium,market,price,curves
+  motion 2800
+  use commerce-axes
+  line 7.5 16.25 20 5 line
+  line 7.5 5 20 16.25 line
+  key y 0:0 .25:-2.5 .45:-2.5 .7:0 1:0 ease=sine
+  dot 13.75 10.625 2
+  key x 0:0 .25:1.39 .45:1.39 .7:0 1:0 ease=sine
+  key y 0:0 .25:-1.25 .45:-1.25 .7:0 1:0 ease=sine
+
+icon support-resistance in=charts tags=channel,trading,range,price,technical-analysis
+  motion 2600
+  line 2.75 9.5 21.25 3.5 line
+  line 2.75 20.5 21.25 14.5 line
+  line 4 17 7.5 11 11.5 15.25 16 8 20 11.5 line r=.75
+  key draw 0:0 .65:1 1:1
+  key fade 0:1 .88:1 1:0
+
+icon head-and-shoulders in=charts tags=pattern,trading,reversal,neckline,technical-analysis
+  motion 2600
+  line 2.75 17 6 9.5 8.75 14.5 12 4 15.25 14.5 18 9.5 21.25 17 line r=1
+  key tall 0:1 .2:.6:sine .45:1:back 1:1 about=12,17
+  line 2.75 20.75 21.25 20.75 line
+
+icon market-crash in=charts tags=collapse,recession,plunge,crisis,stocks
+  motion 2400
+  line 2.75 6.5 6.5 3.5 9 7.25 11.75 4.75 15 20.75 line r=.5
+  key draw 0:0 .5:1 1:1
+  key fade 0:1 .88:1 1:0
+  line 11 17.25 15 21 18 16.5 line r=.5
+  key fade 0:0 .4:0 .5:1 .88:1 1:0
+  line 2.75 13 9.75 13 line
+  key turn 0:0 .4:0 .5:7:out .65:0:sine 1:0 about=2.75,13
+  line 17.5 13 21.25 13 line
+  key turn 0:0 .4:0 .5:-10:out .65:0:sine 1:0 about=21.25,13
+
+icon bear-market in=charts tags=falling,pessimism,stocks,downtrend,trading
+  motion 2400
+  path M3.9 9.54A2.3 2.3 0 1 1 7.1 7.23 body mirror=8.75
+  ellipse 8.75 12.5 5.75 5.5
+  dot 6.5 11.25 .9
+  dot 11 11.25 .9
+  ellipse 8.75 14.5 1.5 1.1 full w=0
+  line 19.25 6 19.25 18 line
+  key y 0:0 .14:-1:sine .36:2:out .6:0:sine 1:0
+  line 16.5 15.25 19.25 18 22 15.25 line
+  key y 0:0 .14:-1:sine .36:2:out .6:0:sine 1:0
+
+icon stock-ticker in=charts tags=quotes,exchange,prices,board,trading
+  motion 2400
+  rect 2.75 3.5 18.5 17 2.75
+  poly 7.5 6.25 9.75 9.75 5.25 9.75 full r=.5 w=0
+  key y 0:0 .1:.5:sine .25:-.75:out .4:0:sine 1:0
+  line 13 8.25 17.75 8.25
+  poly 7.5 17.75 9.75 14.25 5.25 14.25 full r=.5 w=0
+  key y 0:0 .3:0 .4:-.5:sine .55:.75:out .7:0:sine 1:0
+  line 13 15.75 16.25 15.75
+
+icon mean in=charts tags=average,x-bar,statistics,symbol,expected-value
+  motion 2200
+  line 6.25 9.5 17.75 20.5
+  line 17.75 9.5 6.25 20.5
+  line 5.5 4.5 18.5 4.5
+  key y 0:0 .15:-1.25:throw .3:0:fall .38:-.4:throw .46:0:fall 1:0
+
+icon tally-marks in=charts tags=count,five,score,tick,frequency
+  motion 2800
+  line 5.25 4 5.25 20
+  line 9.75 4 9.75 20
+  line 14.25 4 14.25 20
+  line 18.75 4 18.75 20
+  line 2.75 16.25 21.25 7.75
+  key draw 0:0 .45:1 1:1
+  key fade 0:1 .88:1 1:0
+
+icon chart-comment in=charts tags=data-story,discuss,feedback,explain,bubble
+  motion 2400
+  path M5.25 3.5H18.75A2.5 2.5 0 0 1 21.25 6V14.5A2.5 2.5 0 0 1 18.75 17H12L7 21.25V17H5.25A2.5 2.5 0 0 1 2.75 14.5V6A2.5 2.5 0 0 1 5.25 3.5z r=.5
+  line 8 13.25 8 11 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 12 13.25 12 7.25 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 16 13.25 16 9.25 w=1.4
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+
+icon map-bubble in=charts tags=data-map,geography,locations,density,region
+  motion 2600
+  path M2.75 7.1a1 1 0 0 1 .65-.95L9 4l6 2.5 4.9-1.9a1 1 0 0 1 1.35.95v11.35a1 1 0 0 1-.65.95L15 20l-6-2.5-4.9 1.9a1 1 0 0 1-1.35-.95z line
+  dot 7.25 13.25 1.5
+  key scale 0:1 .16:.45 .4:1.25:out .52:1 1:1 ease=sine
+  dot 12.25 9.5 2.25
+  key scale 0:1 .16:.45 .4:1.1:out .52:1 1:1 ease=sine delay=.1
+  dot 17 13 1.75
+  key scale 0:1 .16:.45 .4:1.2:out .52:1 1:1 ease=sine delay=.2
+
+icon chart-off in=charts tags=no-data,disabled,hidden,unavailable,graph
+  motion 1800
+  use commerce-axes held
+  line 7.25 15.5 13.25 8.75 16 10.75 20.25 4.75 line r=.75 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon roc-curve in=charts tags=auc,classifier,sensitivity,precision-recall,model
+  motion 2800
+  rect 3 3 18 18 2.5 line
+  line 7 17 8.5 15.5 line held
+  line 11.25 12.75 12.75 11.25 line held
+  line 15.5 8.5 17 7 line held
+  path M3 18.5C3 9 7 4.75 17.5 3 line
+  key scale 0:1 .2:.82 .45:1 1:1 ease=sine about=3,3
+
+icon breakout in=charts tags=resistance,trading,surge,price,through
+  motion 2400
+  line 2.75 11.5 9 11.5 line
+  line 16 13 21.25 13 line
+  line 3 20 6.25 15.5 9 19.5 17 4 line r=.75
+  key draw 0:0 .6:1 1:1
+  key fade 0:1 .88:1 1:0
+  line 11.5 5.25 17.25 3.5 19 9.25 line r=.5
+  key fade 0:0 .5:0 .6:1 .88:1 1:0
+
+icon bull-market in=charts tags=rising,optimism,stocks,uptrend,trading
+  motion 2400
+  path M5.5 7.75C3 7.75 1.75 6 2.5 3.25 line
+  path M12 7.75C14.5 7.75 15.75 6 15 3.25 line
+  path M5.5 7.75H12C13.5 7.75 13.75 9 13.25 10.5L11.75 14.25C12.5 15 12.75 16 12.75 17A3.25 3.25 0 0 1 9.5 20.25H8A3.25 3.25 0 0 1 4.75 17C4.75 16 5 15 5.75 14.25L4.25 10.5C3.75 9 4 7.75 5.5 7.75z
+  dot 7 11 .9
+  dot 10.5 11 .9
+  line 7.75 17 9.75 17
+  line 19.25 20 19.25 10 line
+  key y 0:0 .14:1:sine .36:-2:out .6:0:sine 1:0
+  line 16.5 12.75 19.25 10 22 12.75 line
+  key y 0:0 .14:1:sine .36:-2:out .6:0:sine 1:0
