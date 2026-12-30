@@ -34,35 +34,33 @@ icon blood-transfusion in=health tags=exchange,donor,dialysis
   key turn 0:0 .12:-10 .75:180 1:180 about=12,12
   key scale 0:1 .12:.88 .65:.88 .8:1 1:1 about=12,12
 
-icon blood-cells in=health tags=hematology,red,platelet
+icon blood-cells in=health tags=hematology,red,platelet fit=auto
   motion 4200
-  circle 8.25 8.25 5.5
-  key wide 0:1 .25:.4 .5:1 1:1 ease=sine about=8.25,8.25
-  circle 8.25 8.25 1.9 full w=0
-  key wide 0:1 .25:.4 .5:1 1:1 ease=sine about=8.25,8.25
-  circle 16 16 5.25 over
-  key wide 0:1 .4:1 .65:.4 .9:1 1:1 ease=sine about=16,16
-  circle 16 16 1.9 full w=0
-  key wide 0:1 .4:1 .65:.4 .9:1 1:1 ease=sine about=16,16
-  circle 18.25 6.25 2.5
-  key x 0:0 .3:-.7 .7:.6 1:0 ease=sine
-  key y 0:0 .5:-1 1:0 ease=sine
-  circle 5.75 18.25 2.5
+  ellipse 7.75 7.5 5.75 4.5 turn=-20
+  key y 0:0 .5:-.8 1:0 ease=sine
+  ellipse 7.75 7.5 2.4 1.5 full w=0 turn=-20
+  key y 0:0 .5:-.8 1:0 ease=sine
+  ellipse 15.75 16 5.75 4.5 turn=20
+  key y 0:0 .4:.8 1:0 ease=sine
+  ellipse 15.75 16 2.4 1.5 full w=0 turn=20
+  key y 0:0 .4:.8 1:0 ease=sine
+  path M17 7.75C16.25 5 17.5 3 19 3.75 20 4.25 19.5 5.75 20 7S22 9 21.25 10.25C20.5 11.5 17.75 10.5 17 7.75z full r=.5 w=.5
+  key turn 0:0 .5:12 1:0 ease=sine about=19,7
+  dot 5.25 17.25 1.75
   key x 0:0 .5:.9 1:0 ease=sine
-  key y 0:0 .35:.6 .75:-.6 1:0 ease=sine
 
-icon blood-vessel in=health tags=artery,vein,circulation
-  motion 2200
-  path M6 6h12a3.25 6 0 0 1 0 12H6a3.25 6 0 0 1 0-12z
-  path M6 6a3.25 6 0 0 1 0 12 only=outline
-  path M6 6a3.25 6 0 0 1 0 12 only=duo
-  ellipse 6.25 12 1.5 4 hole only=filled w=0
-  dot 13 9.75 1.4
-  key x 0:0 .5:5 .51:-5:hold 1:0 ease=linear
-  key fade 0:1 .4:1 .48:0 .66:0 .76:1 1:1
-  dot 16.5 14 1.4
-  key x 0:0 .25:2.5 .26:-7.5:hold 1:0 ease=linear
-  key fade 0:1 .15:1 .23:0 .32:0 .42:1 1:1
+icon blood-vessel in=health tags=artery,vein,circulation fit=auto
+  motion 2600
+  path M5 4.5C10 4.5 11 8 16 7 18 6.5 20 5.5 22 5.5 line w=1.4 held
+  path M5 18.5C10 18.5 11 21.5 16 20.5 18 20 20 19 22 19 line w=1.4 held
+  ellipse 5 11.5 2.75 7 held
+  ellipse 11 11 2.2 1.5 full w=0 turn=25
+  key y 0:0 .5:1 1:0 ease=sine
+  ellipse 15 15.75 2.2 1.5 full w=0 turn=-20
+  key y 0:0 .5:-1 1:0 ease=sine
+  ellipse 19.5 11.25 2.2 1.5 full w=0 turn=15
+  key y 0:0 .5:1 1:0 ease=sine
+  ellipse 5 11.5 1 2 full w=0
 
 icon blood-pressure in=health tags=gauge,hypertension,cuff
   motion 3400
@@ -696,13 +694,19 @@ icon magnet in=science tags=attract,physics,horseshoe
   line 3.75 8 8.75 8 mirror=12
 
 icon magnetic-field in=science tags=physics,poles,flux
-  motion 2200
-  rect 9.25 7 5.5 10 1.25
-  line 9.25 12 14.75 12
-  path M10.5 4C7 1.5 2.75 5 2.75 12s4.25 10.5 7.75 8 mirror=12
-  play radiate about=12,12 delay=.14
-  path M6.25 9c-.65 1.75-.65 4.25 0 6 mirror=12
-  play radiate about=12,12
+  motion 2600
+  rect 3 8.75 18 6.5 1 held
+  path M12 8.75V15.25 held
+  path M6 13.5V10.5L8.75 13.5V10.5 w=.8 held
+  path M18 10.6C17 10 15.3 10.2 15.4 11.2 15.5 12.3 18 11.7 18 12.9 18 13.9 16 14 15.2 13.3 w=.8 held
+  path M8 6.25C9 3.75 15 3.75 16 6.25 line
+  key draw 0:0 .4:1 .88:1 1:2:in
+  path M8 17.75C9 20.25 15 20.25 16 17.75 line
+  key draw 0:0 .4:1 .88:1 1:2:in
+  path M3.5 6.25C5.5.25 18.5.25 20.5 6.25 line
+  key draw 0:0 .1:0 .5:1 .88:1 1:2:in
+  path M3.5 17.75C5.5 23.75 18.5 23.75 20.5 17.75 line
+  key draw 0:0 .1:0 .5:1 .88:1 1:2:in
 
 icon prism in=science tags=optics,refraction,rainbow
   motion 2800
@@ -828,15 +832,23 @@ icon circuit in=science tags=electric,lamp,battery
   line 10.5 14.25 10.5 21.25
   line 13.5 16 13.5 19.5
 
-icon lens in=science tags=optics,focus,refraction
+icon lens in=science tags=optics,focus,refraction fit=auto
   motion 2600
-  line 2.75 7.5 9.5 7.5 20 12
-  key draw 0:0 .4:1 .75:1 1:2 ease=linear
-  line 2.75 16.5 9.5 16.5 20 12
-  key draw 0:0 .4:1 .75:1 1:2 ease=linear
-  path M9.5 2.75c3.5 5.25 3.5 13.25 0 18.5-3.5-5.25-3.5-13.25 0-18.5z over
-  dot 20 12 1.6
-  key scale 0:.4 .36:.4 .46:1.3:out .55:1 .85:1 1:.4 ease=sine about=20,12
+  path M8.5 2C12.5 7 12.5 17 8.5 22 4.5 17 4.5 7 8.5 2z held
+  path M1 6.75H6.25 line
+  key draw 0:0 .15:1 .8:1 .95:2 1:2 ease=linear
+  line 1 12 5.5 12 line
+  key draw 0:0 .15:1 .8:1 .95:2 1:2 ease=linear
+  path M1 17.25H6.25 line
+  key draw 0:0 .15:1 .8:1 .95:2 1:2 ease=linear
+  path M10.75 6.75L20.5 12 line
+  key draw 0:0 .15:0 .45:1 .85:1 1:2 ease=linear
+  line 11.5 12 20.5 12 line
+  key draw 0:0 .15:0 .45:1 .85:1 1:2 ease=linear
+  path M10.75 17.25L20.5 12 line
+  key draw 0:0 .15:0 .45:1 .85:1 1:2 ease=linear
+  dot 20.75 12 1.9
+  key scale 0:.4 .42:.4 .52:1.25:out .6:1 .88:1 1:.4 ease=sine
 
 icon wavelength in=science tags=wave,frequency,physics
   motion 2200
@@ -867,19 +879,19 @@ icon element in=science tags=periodic,chemistry,hydrogen
   dot 7 7
   key x 0:0 .3:11 .4:11 .75:0 1:0 ease=sine
 
-icon periodic-table in=science tags=chemistry,elements,mendeleev
+icon periodic-table in=science tags=chemistry,elements,mendeleev fit=auto
   motion 2800
-  path M2.75 4.5h4.625V8.5h9.25v-4h4.625V16.5H2.75z only=outline r=.75
-  path M2.75 4.5h4.625V8.5h9.25v-4h4.625V16.5H2.75z only=duo r=.75
-  line 2.75 12.5 21.25 12.5 only=outline
-  line 2.75 12.5 21.25 12.5 only=duo
-  line 7.375 8.5 7.375 16.5 only=outline repeat=3 step=4.625,0
-  line 7.375 8.5 7.375 16.5 only=duo repeat=3 step=4.625,0
-  rect 2 3.75 4.2 4 .8 full only=filled w=0 mirror=12
-  rect 2 9 4.2 3.5 .8 full only=filled w=0 repeat=4 step=5.27,0
-  rect 2 13.75 4.2 3.5 .8 full only=filled w=0 repeat=4 step=5.27,0
-  line 7.375 20.25 16.625 20.25 inside=0,16.5,24,24
-  key y 0:0 .1:0 .3:-3.75 .42:-3.75 .7:0 1:0 ease=sine
+  rect 7.5 1.5 9 10 1.25
+  key scale 0:1 .3:1 .42:1.08:out .6:1:sine 1:1
+  path M10.25 4.25V8.75M13.75 4.25V8.75M10.25 6.5H13.75
+  key scale 0:1 .3:1 .42:1.08:out .6:1:sine 1:1 about=12,6.5
+  rect 1.5 4 2.5 2.5 .4 full w=0 held
+  rect 20 4 2.5 2.5 .4 full w=0 held
+  rect 1.5 7.6 2.5 2.5 .4 full w=0 held
+  rect 20 7.6 2.5 2.5 .4 full w=0 held
+  rect 1.5 13.25 2.5 2.5 .4 full w=0 repeat=6 step=3.7,0 held
+  rect 1.5 16.85 2.5 2.5 .4 full w=0 repeat=6 step=3.7,0 held
+  rect 1.5 20.45 2.5 2.5 .4 full w=0 repeat=6 step=3.7,0 held
 
 icon sigma in=science tags=sum,math,total
   motion 2000
@@ -1125,14 +1137,13 @@ icon blood-donor in=health tags=give,heart,transfusion
   key scale 0:1 .5:1 .6:.15:hold .95:1:out 1:1 about=12,9.5
   key fade 0:1 .4:1 .5:0 .62:0 .68:1 1:1
 
-icon hearing-aid in=health tags=ear,deaf,hearing,audio,accessibility
+icon hearing-aid in=health tags=ear,deaf,hearing,audio,accessibility fit=auto
   motion 2000
-  path M13.5 2.75c4.5 0 7.75 3.75 7.75 8.75 0 5.25-2.5 9.75-5.5 9.75-1.75 0-2.75-1.25-2.75-2.75 0-2.25 1.5-4 1.5-6.5 0-2-1-3-2.25-3.75C11 7.5 10.5 6.75 10.5 5.75c0-1.75 1.25-3 3-3z
-  path M10.5 5.5C7.5 5.5 5.5 7.25 5.5 10.25V13 line
-  path M5.5 12.5c2 0 2.75 1.5 2.75 3s-1 2.5-2.75 2.5-2.75-1-2.75-2.5.75-3 2.75-3z full
-  key scale 0:1 .3:1 .38:1.15 .46:1 .54:1.15 .62:1 1:1 ease=sine about=5.5,12.5
-  line 17.75 10 17.6 13
-  key y 0:0 .15:-1.2 .3:0 1:0 ease=sine
+  path M7 10.25a6.75 6.75 0 0 1 13.5 0c0 3.25-1.5 4.75-3 6.25-1 1-1.4 2-1.6 3.4a4.1 4.1 0 0 1-8.1-.4C7.55 16.75 7 13.5 7 10.25z held
+  path M8 3C4 3 1.25 6.25 1.25 11 1.25 14.75 2 17.25 3.6 17.25S5 15 5 11.5C5 8.75 6.25 7 9 6z full over r=.75 w=0 held
+  path M8 4.25C13.5 3 17 6.5 13.75 11 line over held
+  circle 13 12 2 full w=0
+  play pulse by=.7
 
 icon crutches in=health tags=injury,walking,support,pair
   motion 2200
@@ -1170,17 +1181,17 @@ icon sundial in=science tags=time,shadow,ancient,garden,clock
   key turn 0:0 .4:90 .85:0 1:0 ease=sine about=6,5.5
 
 icon microbe in=science tags=amoeba,cell,microorganism,germ fit=auto
-  motion 3600
-  key wide 0:1 .25:1.05 .75:.92 1:1 ease=sine about=12,12
-  key tall 0:1 .25:.92 .75:1.05 1:1 ease=sine about=12,12
-  star 12 12 10 6.5 5 r=3 turn=-10
-  circle 11 12.5 2.5
-  key x 0:0 .3:1 .8:-.8 1:0 ease=sine
-  key y 0:0 .5:-.8 1:0 ease=sine
-  dot 15.75 9 .9
-  key y 0:0 .4:.8 .85:-.5 1:0 ease=sine
-  dot 14.5 16.25 .8
-  key x 0:0 .5:-1 1:0 ease=sine
+  motion 3000
+  circle 10 10 8 held
+  line 15.75 15.75 21.5 21.5 line w=1.7 held
+  rect 5.5 5.5 6.5 3 1.5 full w=0 turn=-30 about=8.75,7
+  key x 0:0 .4:.8:sine .8:-.4:sine 1:0:sine
+  circle 12.75 12 1.75 full w=0
+  play wobble by=.12
+  path M12.75 9.25V14.75M10.4 10.6L15.1 13.4M10.4 13.4L15.1 10.6 w=.7
+  play wobble by=.12
+  dot 7.5 13 1.1
+  key y 0:0 .5:-.9 1:0 ease=sine
 
 icon medicine-case in=health tags=pills,organizer,pharmacy,capsule fit=auto
   motion 2000
