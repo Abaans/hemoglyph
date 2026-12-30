@@ -29,9 +29,9 @@ icon half-note in=music tags=minim,notation,two-beats,note
 
 icon whole-note in=music tags=semibreve,notation,four-beats,note
   motion 3200
-  line 2.75 12 6 12 line held mirror=12
-  path M5.75 12a6.25 4.5 0 0 1 12.5 0a6.25 4.5 0 0 1-12.5 0zM14.22 14.84A3.6 1.9 52 0 0 9.78 9.16A3.6 1.9 52 0 0 14.22 14.84z full w=0
-  key turn 0:0 .2:0 .4:-16:sine .6:10:sine .75:0:sine 1:0 about=12,12
+  line 2.25 4 21.75 4 w=.8 repeat=5 step=0,4 held
+  path M6.5 14a5.5 3.75 0 0 1 11 0a5.5 3.75 0 0 1-11 0zM14 16.4A3.1 1.6 52 0 0 10 11.6A3.1 1.6 52 0 0 14 16.4z full over w=0
+  key turn 0:0 .2:0 .4:-14:sine .6:9:sine .75:0:sine 1:0 about=12,14
 
 icon eighth-note in=music tags=quaver,flag,notation,song,note
   motion 1400
@@ -100,19 +100,16 @@ icon tied-notes in=music tags=tie,sustain,held,notation,duration
   path M5.5 18.5C8 21.75 16 21.75 18.5 18.5
   key draw 0:1 .12:2:in .13:0:hold .6:1:out 1:1
 
-icon chord in=music tags=harmony,triad,stacked,notation,three-notes fit=auto
-  motion 1500
-  use audio-notation-small-head at=-2.5,7
-  play vibrate by=.7
-  use audio-notation-small-head at=-2.5,2.5
-  play vibrate by=.7 delay=.04
-  use audio-notation-small-head at=-2.5,-2
-  play vibrate by=.7 delay=.08
-  line 11.4 18.7 11.4 3 line
-  path M15 7.5C17 10 17 14 15 16.5
-  play radiate about=9.5,12 delay=.05
-  path M18.25 5.25C21.25 9.25 21.25 14.75 18.25 18.75
-  play radiate about=9.5,12 delay=.17
+icon chord in=music tags=harmony,triad,stacked,notation,three-notes
+  motion 1600
+  line 4 19 20 19 w=.8 repeat=3 step=0,-5 held
+  ellipse 11.5 19 3.6 1.8 body full w=0 turn=-20 about=11.5,19
+  play vibrate by=.6
+  ellipse 11.5 14 3.6 1.8 body full w=0 turn=-20 about=11.5,14
+  play vibrate by=.6 delay=.04
+  ellipse 11.5 9 3.6 1.8 body full w=0 turn=-20 about=11.5,9
+  play vibrate by=.6 delay=.08
+  line 14.4 17.75 14.4 2.5 line held
 
 icon tremolo-note in=music tags=trembling,slashes,repeat,notation,strings
   motion 900
@@ -234,11 +231,12 @@ icon alto-clef in=music tags=c-clef,viola,tenor,notation,score
   key y 0:0 .2:1.25:sine .4:0:in .5:.4:out .6:0:sine 1:0
 
 icon time-signature in=music tags=four-four,meter,beat,bar,notation
-  motion 2000
-  path M14 10.25V3L7.75 8.5H16.5
-  key y 0:0 .08:-.9:out .18:0:in .3:0 .38:-.9:out .48:0:in 1:0
-  path M14 21.25V14L7.75 19.5H16.5
-  key y 0:0 .15:0 .23:-.9:out .33:0:in .45:0 .53:-.9:out .63:0:in 1:0
+  motion 2200
+  line 2 4 22 4 w=.6 repeat=5 step=0,4 held
+  path M13.25 11.5V3.25L6.75 9H16 over w=1.2
+  key y 0:0 .08:-.75:out .18:0:in .3:0 .38:-.75:out .48:0:in 1:0
+  path M13.25 21.5V13L6.75 18.9H16 over w=1.2
+  key y 0:0 .15:0 .23:-.75:out .33:0:in .45:0 .53:-.75:out .63:0:in 1:0
 
 icon common-time in=music tags=c-meter,four-four,beat,notation
   motion 2000
@@ -259,15 +257,12 @@ icon grand-staff in=music tags=brace,piano-score,great-stave,notation,system
   line 9 15 21.25 15 repeat=3 step=0,3 held
 
 icon tablature in=music tags=guitar-tab,frets,strings,notation,tabs
-  motion 1600
-  path M3.25 4.4a1.75 1.75 0 0 1 3.4.6C6.65 6.25 3.25 7.5 3.25 8.75H6.9 held
-  path M3.25 15.25H6.75L5 17.25a1.75 1.75 0 1 1-1.75 2.6 held
-  ellipse 16 12 1.75 2.5 line held
-  line 10 6 21.25 6
-  key y 0:0 .1:0 .14:.8:out .2:-.7:sine .26:.5:sine .32:-.3:sine .4:0:sine 1:0
-  line 3.25 12 11 12 held
-  line 10 18 21.25 18
-  key y 0:0 .4:0 .44:.8:out .5:-.7:sine .56:.5:sine .62:-.3:sine .7:0:sine 1:0
+  motion 1800
+  path M2 3.25H22M9.5 6.75H22M2 10.25H13.75M2 13.75H8.25M15.25 13.75H22M2 17.25H22M2 20.75H22 w=.8 held
+  path M3 5.6A1.6 1.6 0 1 1 5.75 6.6L3 9H6.25 held
+  ellipse 11.75 13.75 1.5 2.1 line
+  key y 0:0 .1:0 .14:.5:out .2:-.5:sine .26:.35:sine .32:0:sine 1:0
+  path M17 8.5H20L18.4 10.25A1.6 1.6 0 1 1 16.9 12.1 r=.2 held
 
 icon repeat-sign in=music tags=repeat-bars,play-again,notation,barline,loop
   motion 1800
@@ -312,17 +307,18 @@ icon first-ending in=music tags=volta,bracket,repeat,notation,prima-volta
   line 2.75 20.5 21.25 20.5 held
 
 icon gregorian-chant in=music tags=neumes,plainsong,church,medieval,square-notes
-  motion 3200
-  line 2.75 5 21.25 5 held
-  line 2.75 12 21.25 12 line held
-  line 2.75 19 21.25 19 held
-  rect 3.5 10.25 3.5 3.5 .5 full w=0
-  key y 0:0 .08:-1:out .18:0:sine 1:0
-  rect 10 6.75 3.5 3.5 .5 full w=0
-  key y 0:0 .2:0 .28:-1:out .38:0:sine 1:0
-  line 13 8.5 13 14 held
-  rect 16.5 13.75 3.5 3.5 .5 full w=0
-  key y 0:0 .4:0 .48:-1:out .58:0:sine 1:0
+  motion 2600
+  path M8 1.5C3.75 1.75 2.25 5 2.25 9C2.25 11.5 2 13 1.5 15V22.25H14.5V15C14 13 13.75 11.5 13.75 9C13.75 5 12.25 1.75 8 1.5z full r=.6 w=0 held
+  ellipse 8 8.5 3.5 4.25 hole held
+  ellipse 8 9.75 1.2 1.5 body full w=0
+  key tall 0:1 .2:.5:sine .4:1.1:sine .6:.5:sine .8:1:sine 1:1 about=8,9.75
+  path M4 17.5L8 18.5L12 17.5M8 18.5V22.25 cut w=.8 held
+  path M18 10.5V4.5M22 8V2 line w=.7
+  key y 0:0 .25:-.5:sine .5:.5:sine .75:-.25:sine 1:0:sine
+  rect 15.5 8.5 3 3 full w=0
+  key y 0:0 .25:-.5:sine .5:.5:sine .75:-.25:sine 1:0:sine
+  rect 19.5 6 3 3 full w=0
+  key y 0:0 .25:-.5:sine .5:.5:sine .75:-.25:sine 1:0:sine
 
 icon octave-up in=music tags=ottava,8va,higher,notation,transpose
   motion 1800
@@ -363,11 +359,13 @@ icon forte in=music tags=loud,dynamics,strong,notation,f
   dot 6 19.25 1.5
 
 icon piano-dynamic in=music tags=soft,quiet,dynamics,notation,p
-  motion 2600
-  key scale 0:1 .3:.88:sine .55:.88 .85:1:sine 1:1 about=12,18
-  path M8 8.5L10.75 7 6.75 20.5 w=1.2
-  line 4.5 20.5 10 20.5
-  path M9.75 11C11.5 7.25 17.75 5.75 17.75 10 17.75 13.75 12 17 8.5 14.5
+  motion 2400
+  path M3.5 9.25L5 8.5L2.75 18M1.5 18H4.5M4.75 10C6 8.25 8.5 8.25 8.25 11C8 13.5 5.5 15 3.75 13.75
+  key scale 0:1 .15:.88:sine .4:1:sine 1:1 about=5,13
+  path M16 8L10.5 11.75L16 15.5 r=.3
+  key wide 0:1 .15:.3:sine .55:1:out 1:1 about=10.5,11.75
+  path M22.5 5.25C20.75 4 19.75 5.75 19.5 8L18.5 15.5C18.25 17.75 17.5 18.75 16 18M17.75 9.25H21.75
+  key scale 0:1 .4:1 .6:1.12:out .8:1:sine 1:1 about=19.5,11.75
 
 icon sforzando in=music tags=sfz,sudden-accent,dynamics,forced,notation
   motion 1500
@@ -515,16 +513,24 @@ icon circle-of-fifths in=music tags=keys,theory,harmony,tonality,wheel
   key turn 0:0 .15:30 .35:30 .5:60 .7:60 .95:0 1:0 about=12,12
 
 icon musical-scale in=music tags=do-re-mi,solfege,ascending,steps,notes
-  motion 2000
-  line 2.75 20.5 21.25 20.5 held
-  ellipse 5 16.5 2.25 1.75 full w=0 turn=-20 about=5,16.5
-  key y 0:0 .08:-1.5:throw .16:0:fall 1:0
-  ellipse 9.7 12.75 2.25 1.75 full w=0 turn=-20 about=9.7,12.75
-  key y 0:0 .12:0 .2:-1.5:throw .28:0:fall 1:0
-  ellipse 14.3 9 2.25 1.75 full w=0 turn=-20 about=14.3,9
-  key y 0:0 .24:0 .32:-1.5:throw .4:0:fall 1:0
-  ellipse 19 5.25 2.25 1.75 full w=0 turn=-20 about=19,5.25
-  key y 0:0 .36:0 .44:-1.5:throw .52:0:fall 1:0
+  motion 2200
+  line 2 5.5 22.75 5.5 w=.6 repeat=5 step=0,3.75 held
+  ellipse 4.75 20.5 2.2 1.7 full w=0 turn=-20 about=4.75,20.5
+  key y 0:0 .08:-1.25:throw .16:0:fall 1:0
+  line 6.5 20 6.5 13.5
+  key y 0:0 .08:-1.25:throw .16:0:fall 1:0
+  ellipse 9.75 16.75 2.2 1.7 full w=0 turn=-20 about=9.75,16.75
+  key y 0:0 .12:0 .2:-1.25:throw .28:0:fall 1:0
+  line 11.5 16.25 11.5 9.75
+  key y 0:0 .12:0 .2:-1.25:throw .28:0:fall 1:0
+  ellipse 14.75 13 2.2 1.7 full w=0 turn=-20 about=14.75,13
+  key y 0:0 .24:0 .32:-1.25:throw .4:0:fall 1:0
+  line 16.5 12.5 16.5 6
+  key y 0:0 .24:0 .32:-1.25:throw .4:0:fall 1:0
+  ellipse 19 9.25 2.2 1.7 full w=0 turn=-20 about=19,9.25
+  key y 0:0 .36:0 .44:-1.25:throw .52:0:fall 1:0
+  line 20.75 8.75 20.75 2.25
+  key y 0:0 .36:0 .44:-1.25:throw .52:0:fall 1:0
 
 icon music-scroll in=music tags=manuscript,parchment,ancient-score,hymn,old-song
   motion 2800
@@ -659,10 +665,10 @@ icon music-search in=music tags=find-song,identify,discover,magnifier,note
 
 icon music-off in=music tags=no-music,mute,silence,song,note
   motion 1800
-  circle 8.75 17.25 3.5 held
-  line 12.25 17.25 12.25 3.25 line held
-  poly 12.25 3.25 18.5 5.25 18.5 9.25 12.25 7.25 full held
-  use slash over
+  ellipse 5.9 18 2.9 2.4 full w=0 turn=-20 about=5.9,18 held
+  ellipse 18 13 2.9 2.4 full w=0 turn=-20 about=18,13 held
+  path M8.25 17.5V6L20.5 3.5V12.5 line r=.4 held
+  use slash over at=-1.5,1.5
   key draw 0:0 .5:1 .88:1 1:2:in
 
 icon music-plus in=music tags=add-song,new-track,upload,note
@@ -756,19 +762,12 @@ icon lyrics in=music tags=words,sing-along,karaoke,verse,song-text
 
 icon channel-fader in=music tags=slider,level,mixer,volume,control
   motion 2600
-  line 12 2.75 12 21.25 held
-  line 3.75 4.5 6 4.5 held
-  line 3.75 9.5 6 9.5 held
-  line 3.75 14.5 6 14.5 held
-  line 3.75 19.5 6 19.5 held
-  line 18 4.5 20.25 4.5 held
-  line 18 9.5 20.25 9.5 held
-  line 18 14.5 20.25 14.5 held
-  line 18 19.5 20.25 19.5 held
-  rect 8.75 9.75 6.5 6.5 1.5 over apart
-  key y 0:0 .15:0 .35:-4.5:sine .5:-4.5 .7:2:sine .88:0:sine 1:0
-  line 8.75 13 15.25 13
-  key y 0:0 .15:0 .35:-4.5:sine .5:-4.5 .7:2:sine .88:0:sine 1:0
+  line 14 2 14 22 held
+  rect 8 8.75 12 7 1.25 over
+  key y 0:0 .15:0 .35:-4.25:sine .5:-4.25 .7:2:sine .88:0:sine 1:0
+  line 8 12.25 20 12.25
+  key y 0:0 .15:0 .35:-4.25:sine .5:-4.25 .7:2:sine .88:0:sine 1:0
+  path M2.5 3H5.5M3.5 6H5.5M2.5 9H5.5M3.5 12H5.5M2.5 15H5.5M3.5 18H5.5M2.5 21H5.5 w=.8 held
 
 icon mixing-console in=music tags=soundboard,desk,studio,sound-engineer,faders
   motion 2800
@@ -1001,18 +1000,18 @@ icon audio-tracks in=music tags=multitrack,timeline,daw,arrangement,clips
 
 icon decibel-meter in=music tags=sound-level,noise,loudness,measure,spl
   motion 1800
-  rect 6.5 2.25 5 6.5 2.25 full w=0 held
-  rect 3.5 8.5 11 12.75 2.25 held
-  line 6.25 17.75 6.25 16 cut
-  key tall 0:1 .15:.4 .3:1.1 .5:.5 .7:1 1:1 ease=sine about=6.25,17.75
-  line 9 17.75 9 14 cut
-  key tall 0:1 .15:1.2 .3:.5 .5:1.1 .7:1 1:1 ease=sine about=9,17.75
-  line 11.75 17.75 11.75 12 cut
-  key tall 0:1 .15:.5 .3:1.1 .5:.4 .7:1 1:1 ease=sine about=11.75,17.75
-  arc 9 4.75 6.5 -28 18
-  play radiate about=9,4.75
-  arc 9 4.75 10 -24 24
-  play radiate about=9,4.75 delay=.12
+  circle 9.5 4 2.25 full
+  rect 2.25 8.5 14.5 13.75 2.5
+  line 9.5 6.25 9.5 8.5
+  circle 6.5 15.4 1.6 w=.75
+  line 8.1 11.25 8.1 15.4 w=.75
+  path M11 11H12.5A1.5 1.5 0 0 1 12.5 14H11zM11 14H12.7A1.5 1.5 0 0 1 12.7 17H11z w=.75
+  line 6 19.75 13 19.75
+  key wide 0:1 .15:.4 .3:1:sine .5:.6:sine .7:1:sine 1:1 about=6,19.75
+  arc 9.5 4 5.25 -30 20
+  play radiate about=9.5,4
+  arc 9.5 4 8.5 -25 25
+  play radiate about=9.5,4 delay=.12
 
 icon reel-to-reel in=music tags=tape-recorder,vintage,analog,studio,open-reel
   motion 2600
@@ -1054,15 +1053,16 @@ icon record-player in=music tags=turntable,tonearm,vinyl,deck,side-view fit=auto
   line 9.5 17 12 17
 
 icon record-needle in=music tags=stylus,cartridge,groove,vinyl,tonearm
-  motion 900
-  path M2.75 19c1.55-2.5 3.1-2.5 4.6 0s3.1 2.5 4.65 0 3.05-2.5 4.6 0 3.1 2.5 4.65 0
-  key tall 0:1 .25:-1:sine .5:1:sine .75:-1:sine 1:1:sine about=12,19
-  poly 5 7.5 14.75 3.75 16.75 9 7 12.75 r=1
-  key y 0:0 .25:-.8:sine .5:0:sine .75:-.8:sine 1:0:sine
-  line 15.75 6.4 21.25 4.25 line
-  key y 0:0 .25:-.8:sine .5:0:sine .75:-.8:sine 1:0:sine
-  line 10.5 11.4 9.25 14.75 line
-  key y 0:0 .25:-.8:sine .5:0:sine .75:-.8:sine 1:0:sine
+  motion 2400
+  circle 9.75 13.25 8 held
+  circle 9.75 13.25 2 full w=0 held
+  path M5.25 13.25A4.5 4.5 0 0 1 9.75 8.75 w=.8
+  play spin about=9.75,13.25
+  path M20.5 3.5V11.5L16 15.5 line over
+  key turn 0:0 .15:-8:sine .45:0:sine 1:0 about=20.5,3.5
+  dot 20.5 3.5 2.25
+  line 16 15.5 13.5 17.5 line w=2.2
+  key turn 0:0 .15:-8:sine .45:0:sine 1:0 about=20.5,3.5
 
 icon record-adapter in=music tags=forty-five,spindle-adapter,single,insert,jukebox
   motion 3000
@@ -1083,23 +1083,28 @@ icon broken-record in=music tags=cracked-vinyl,smashed,stuck,damaged,lp
   key x 0:0 .1:-.9:in .16:.5:out .3:0:sine 1:0
 
 icon gold-record in=music tags=platinum,award,plaque,hit-single,framed
-  motion 2800
-  play swing by=4 about=12,2.75
-  line 6.5 7.25 12 2.75 17.5 7.25 line
-  rect 4 7.25 16 14 2
-  circle 12 14.25 4.25
-  star 12 14.4 2.4 1.15 5 full r=.3 w=0
+  motion 3000
+  rect 3 1.75 18 20.5 2
+  circle 12 9.5 5.25
+  circle 12 9.5 1.6 full w=0
+  arc 12 9.5 3.4 -80 -10 w=.7
+  play spin about=12,9.5
+  arc 12 9.5 3.4 100 170 w=.7
+  play spin about=12,9.5
+  rect 8 17 8 2.5 .6 full w=0
 
 icon jukebox in=music tags=diner,records,coin-operated,fifties,retro
-  motion 2200
-  path M4 21.25V10.75a8 8 0 0 1 16 0V21.25z r=1
-  path M7.5 12.25V10.75a4.5 4.5 0 0 1 9 0v1.5z r=.5
-  line 9 15.25 9 18.25
-  play blink
-  line 12 15.25 12 18.25
-  play blink delay=.33
-  line 15 15.25 15 18.25
-  play blink delay=.66
+  motion 2400
+  path M3.75 22V10A8.25 8.25 0 0 1 20.25 10V22z r=1
+  line 3.75 14 20.25 14
+  ellipse 9.75 10.75 1.7 1.4 full w=0
+  key y 0:0 .1:-1:throw .2:0:fall .3:-1:throw .4:0:fall 1:0
+  path M11 10.75V5.75L14.5 6.75V8.25L11 7.25z full r=.2 w=.5
+  key y 0:0 .1:-1:throw .2:0:fall .3:-1:throw .4:0:fall 1:0
+  rect 7 16.75 2.25 2.5 .5 full w=0
+  key y 0:0 .02:.75:out .1:0 1:0
+  rect 10.9 16.75 2.25 2.5 .5 full w=0
+  rect 14.75 16.75 2.25 2.5 .5 full w=0
 
 icon music-player in=music tags=mp3,portable,digital,songs,pocket
   motion 2400
@@ -1137,14 +1142,15 @@ icon line-array in=music tags=concert-speakers,festival,hanging,sound-system,rig
   play radiate about=10,12 delay=.13
 
 icon stage-monitor in=music tags=wedge,floor-monitor,foldback,concert,speaker
-  motion 1500
-  poly 2.75 20 2.75 14.5 14.75 7 21.25 20 r=1.5
-  line 6 15.5 13.75 10.75
-  play vibrate by=.7
-  path M4.5 9C5 7.25 6.75 5.75 8.75 5.75
-  play radiate about=11.5,13.5
-  path M2.25 6.5C3.25 4 5.5 2.5 8.25 2.5
-  play radiate about=11.5,13.5 delay=.13
+  motion 1900
+  path M1.75 21.75L4.75 12.5L13 16.75V21.75z r=.8 held
+  circle 7.25 17.75 1.75 full w=0
+  play pulse
+  path M8.5 10.75C10.25 11 11.5 11.75 12.5 13M9.75 6.75C12 7.5 13.75 8.75 15 10.5 w=.8
+  play blink
+  line 19.5 7 19.5 21.75 held
+  line 17 21.75 22 21.75 held
+  rect 17.25 1.75 4.5 6.5 2.25 full w=0 held
 
 icon woofer in=music tags=speaker-driver,bass,cone,subwoofer,loudspeaker
   motion 800
@@ -1176,22 +1182,23 @@ icon microphone-retro in=music tags=vintage-mic,fifties,crooner,jazz,ribbon
   line 8 21.25 16 21.25 held
 
 icon windscreen-microphone in=music tags=boom-mic,fur-cover,dead-cat,film-sound,wind-noise
-  motion 1900
-  line 9.5 12.25 6 21.25 line w=1.2 held
-  poly 21.39 5.91 19.7 6.89 21.1 7.79 18.98 8.25 19.72 9.66 17.44 9.54 17.43 11.27 15.31 10.59 14.54 12.41 12.86 11.25 11.44 12.92 10.44 11.44 8.55 12.73 8.36 11.14 6.27 11.87 6.9 10.37 4.89 10.45 6.27 9.25 4.61 8.67 6.55 7.93 5.46 6.76 7.7 6.58 7.33 4.99 9.57 5.4 9.97 3.59 11.89 4.52 13.01 2.75 14.37 4.09 16.05 2.59 16.67 4.15 18.69 3.12 18.46 4.69 20.55 4.28 19.52 5.65 r=.4
-  play wobble by=.06 about=9.5,12.25
+  motion 2200
+  star 12 6.5 6.75 5.2 18 r=.4 turn=35 about=12,12
+  play wobble by=.06 about=9.5,13
+  rect 9 12.5 6 2.75 .75 full w=0 turn=35 about=12,12 held
+  path M10 15.25H14V21.5A1.5 1.5 0 0 1 12.5 23H11.5A1.5 1.5 0 0 1 10 21.5z r=.3 turn=35 about=12,12 held
+  path M5.75 21C8 22.5 11 22.25 13 20.5S18 18.75 21 20.5 line held
 
 icon pop-filter in=music tags=pop-shield,vocal-recording,studio,plosives,screen
-  motion 1800
-  circle 8.5 9 5.75
-  play vibrate by=.6
-  line 6 6.75 11 6.75
-  play vibrate by=.6
-  line 5.5 11.25 11.5 11.25
-  play vibrate by=.6
-  path M8.5 14.75C8.5 19 11 21 14 21H17.25 line held apart
-  rect 17.25 3 4 9.5 2 full w=0 held
-  line 19.25 12.5 19.25 21.25 line held
+  motion 2000
+  rect 2.5 2 7.5 12.5 3.75
+  line 2.5 8.75 10 8.75
+  path M6.25 14.5V21.5M3 21.5H9.5
+  ellipse 17.5 8.25 4.25 6.25
+  play vibrate by=.4
+  path M17.5 2V14.5M13.25 8.25H21.75 w=.7
+  play vibrate by=.4
+  path M17.5 14.5C17.5 18 14 18.5 6.25 18.5 line
 
 icon shock-mount in=music tags=spider,cradle,condenser-mic,studio,suspension
   motion 1500
@@ -1207,14 +1214,18 @@ icon shock-mount in=music tags=spider,cradle,condenser-mic,studio,suspension
   line 8 21.25 16 21.25 held
 
 icon gooseneck-microphone in=music tags=conference-mic,podium,lectern,desk-mic,meeting,conference-microphone
-  motion 2600
-  rect 4 17.25 13 4 1.5
-  path M9 17.25V11C9 6.5 11.5 5 14.75 5 line
-  key turn 0:0 .2:5:sine .45:-3:sine .7:0:sine 1:0 about=9,17.25
-  rect 14 2.75 7 4.5 2.25 full w=0
-  key turn 0:0 .2:5:sine .45:-3:sine .7:0:sine 1:0 about=9,17.25
-  dot 13.5 19.25 .9
-  play blink
+  motion 2800
+  path M9 21.25C9 19.25 10 18.25 11.75 18.25H18.25C20 18.25 21 19.25 21 21.25z r=.5
+  path M15 18.25C15 14.5 17 13 15.5 10.5C15 9.75 14.5 9.5 13.75 9 line
+  key turn 0:0 .2:3:sine .45:-3:sine .7:0:sine 1:0 about=15,18.25
+  rect 9.5 1.5 5 7.75 2.5 full turn=-25 about=12,5.25
+  key turn 0:0 .2:3:sine .45:-3:sine .7:0:sine 1:0 about=15,18.25
+  line 9.5 6 14.5 6 cut turn=-25 about=12,5.25
+  key turn 0:0 .2:3:sine .45:-3:sine .7:0:sine 1:0 about=15,18.25
+  arc 12 5.5 6 150 205
+  play radiate about=12,5.5
+  arc 12 5.5 9.25 150 205
+  play radiate about=12,5.5 delay=.13
 
 icon microphone-stand in=music tags=stage,singer,open-mic,performance,vocalist
   motion 2200
@@ -1233,38 +1244,41 @@ icon wireless-microphone in=music tags=radio-mic,handheld,cordless,transmitter,s
   play radiate about=8.5,6.75 delay=.13
 
 icon press-microphones in=music tags=interview,press-conference,news,statement,media
-  motion 2400
-  poly 10.25 10.25 13.75 10.25 13 20.5 11 20.5 full r=.5 w=0 turn=-28 about=12,24
-  key turn 0:0 .05:0 .13:4:out .3:0:sine 1:0 about=12,24
-  rect 9.5 3 5 6 2.5 full w=0 turn=-28 about=12,24
-  key turn 0:0 .05:0 .13:4:out .3:0:sine 1:0 about=12,24
-  poly 10.25 10.25 13.75 10.25 13 20.5 11 20.5 full r=.5 w=0 about=12,24
-  key turn 0:0 .2:0 .28:-3:out .45:0:sine 1:0 about=12,24
-  rect 9.5 3 5 6 2.5 full w=0 about=12,24
-  key turn 0:0 .2:0 .28:-3:out .45:0:sine 1:0 about=12,24
-  poly 10.25 10.25 13.75 10.25 13 20.5 11 20.5 full r=.5 w=0 turn=28 about=12,24
-  key turn 0:0 .35:0 .43:-4:out .6:0:sine 1:0 about=12,24
-  rect 9.5 3 5 6 2.5 full w=0 turn=28 about=12,24
-  key turn 0:0 .35:0 .43:-4:out .6:0:sine 1:0 about=12,24
+  motion 2600
+  path M10.25 10H13.75L13.25 22H10.75z body full r=.4 w=0
+  circle 12 5.25 3.4 full w=0
+  key y 0:0 .1:-.75:out .25:0:sine 1:0
+  path M12 1.75V8.75M8.5 5.25H15.5 cut w=.6
+  key y 0:0 .1:-.75:out .25:0:sine 1:0
+  path M10.25 10H13.75L13.25 22H10.75z body full r=.4 w=0 turn=-36 about=12,23
+  circle 12 5.25 3.4 full w=0 turn=-36 about=12,23
+  key y 0:0 .15:0 .25:-.75:out .4:0:sine 1:0
+  path M12 1.75V8.75M8.5 5.25H15.5 cut w=.6 turn=-36 about=12,23
+  key y 0:0 .15:0 .25:-.75:out .4:0:sine 1:0
+  path M10.25 10H13.75L13.25 22H10.75z body full r=.4 w=0 turn=36 about=12,23
+  circle 12 5.25 3.4 full w=0 turn=36 about=12,23
+  key y 0:0 .3:0 .4:-.75:out .55:0:sine 1:0
+  path M12 1.75V8.75M8.5 5.25H15.5 cut w=.6 turn=36 about=12,23
+  key y 0:0 .3:0 .4:-.75:out .55:0:sine 1:0
 
 icon interview-microphone in=music tags=reporter,news-mic,flag-cube,journalist,broadcast,news-microphone
   motion 2400
-  key turn 0:0 .2:-10:sine .45:-10 .7:0:sine 1:0 about=12,21.25
-  path M7.5 9V7a4.5 4.5 0 0 1 9 0v2z
-  line 9.75 6 14.25 6
-  rect 6.25 9 11.5 6 1
-  line 6.25 9 17.75 9 cut only=filled
-  line 9.75 12 14.25 12
-  path M9.75 15h4.5l-.6 5.1a1.25 1.25 0 0 1-1.25 1.15h-.8a1.25 1.25 0 0 1-1.25-1.15z
-  line 9 15 15 15 cut only=filled
+  key turn 0:0 .2:6:sine .45:6 .7:0:sine 1:0 about=6,21
+  circle 12 5.25 4 turn=35 about=12,12
+  path M8 5.25H16M12 1.25V9.25 w=.7 turn=35 about=12,12
+  rect 8 9.25 8 5.5 .75 full turn=35 about=12,12
+  path M10.25 14.75H13.75L13.25 23H10.75z full r=.5 turn=35 about=12,12
 
 icon voice-recorder in=music tags=dictaphone,memo,dictation,digital,record
   motion 1800
-  rect 6.75 2.75 10.5 18.5 2.5
-  rect 9.25 5.75 5.5 4.25 .75 full w=0
-  key wide 0:1 .15:.35 .3:.8:sine .45:.5:sine .65:1:sine 1:1 about=9.25,7.9
-  circle 12 15.5 2.1 full w=0
+  rect 5 1.75 14 20.5 2.75
+  line 9 4.75 15 4.75
+  path M8.5 9.5V11M10.85 8V12.5M13.2 9V11.5M15.5 7.75V12.75
+  key tall 0:1 .15:.4 .3:1.1:sine .45:.5:sine .65:1:sine 1:1 about=12,10.25
+  dot 12 17.5 2.1
   play blink
+  dot 8 17.5 .8
+  dot 16 17.5 .8
 
 icon karaoke-machine in=music tags=sing-along,party,lyrics-screen,microphone,singing
   motion 2600
@@ -1297,27 +1311,28 @@ icon transistor-radio in=music tags=pocket-radio,am-fm,sixties,portable,tuner
   dot 8.5 18 1 repeat=3 step=3.25,0 held
 
 icon cathedral-radio in=music tags=antique,wireless-set,wooden,thirties,tabletop
-  motion 900
-  path M4 21.25V12.5C4 6.5 7.5 2.75 12 2.75S20 6.5 20 12.5V21.25z r=1
-  line 8.25 9 8.25 13.25
-  play vibrate by=.5
-  line 12 6.5 12 13.25
-  play vibrate by=.5
-  line 15.75 9 15.75 13.25
-  play vibrate by=.5
-  dot 8.25 17.5 1.3 held
-  dot 15.75 17.5 1.3 held
+  motion 2400
+  path M3 22V11C3 6 7 3 12 1.5C17 3 21 6 21 11V22z r=1 held
+  path M8 11V8M12 11V5.5M16 11V8 held
+  line 3 14 21 14 cut held
+  dot 6.75 18 1.4 held
+  dot 17.25 18 1.4
+  key turn 0:0 1:0
+  rect 10 16.25 4 3.5 .5 full w=0
+  play blink
 
 icon ham-radio in=music tags=amateur-radio,transceiver,cb,two-way,call-sign
   motion 2400
-  rect 2.75 3 18.5 9.5 2.25
-  circle 16.5 7.75 2 full w=0
-  line 6.25 6.25 11 6.25
-  key draw 0:1 .1:.3:sine .25:1:sine .4:.5:sine .6:1:sine 1:1
-  line 6.25 9.25 8.25 9.25
-  path M17 12.5C17 20.5 13 14.5 11.5 18.25 line held
-  rect 4.5 15.75 7 5.5 1.5 full w=0
-  play press by=.5
+  rect 2 5.25 20 9.75 2
+  rect 4.75 7.75 6 2.5 .5 full w=0
+  circle 16.75 10.1 2.5
+  line 16.75 10.1 16.75 7.6
+  key turn 0:0 .15:-50:sine .35:60:sine .6:0:sine 1:0 about=16.75,10.1
+  dot 5.75 12.5 .8 repeat=2 step=3,0
+  line 19.25 5.25 19.25 1.75
+  path M6 15V17L4.5 17.75L7.5 18.75L6 19.75C6 21.5 9 21.75 10.75 20 line r=.3 w=.8
+  rect 10.75 17 8 5 1.5 full w=0
+  line 13.25 18.6 13.25 20.4 cut w=.8 repeat=2 step=3,0
 
 icon radio-tuner in=music tags=dial,frequency,station,fm,scale
   motion 3000
