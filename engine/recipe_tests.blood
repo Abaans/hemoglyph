@@ -1,5 +1,5 @@
 /// What recipes mean: reading, writing, roles, looks, motion, exports, import and checks.
-namespace glyphemia
+namespace hemoglyph
 
 priv const SAMPLE: str = "# Shared rules.\nlibrary test author=me license=MIT\n  grid 24\n  live 20\n  size 0\n  weights light=1.25 regular=1.5 bold=2\n  detail 1\n  corners round\n  radius 1\n  bends plain\n  cut 1\n  gap 1.5\n  dot .8\n  digits 2\n\npart plus\n  line 12 9 12 15\n  line 9 12 15 12\n\n# A note.\nicon camera in=media tags=photo,picture\n  motion 1200 once\n  play pulse\n  path M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\n  circle 12 13 3.75\n  key turn 0:0 1:90 ease=out about=12,13\n  dot 18 9.5\n  line 2 22 22 2 invert w=.75\n  use plus at=2,-1 scale=.5 turn=45 mirror=12\n  star 12 12 9 4 5 full over only=filled r=1 repeat=3 step=1,0\n"
 

@@ -1,4 +1,4 @@
-namespace glyphemia.cli
+namespace hemoglyph.cli
 
 /// Remove a test folder, whatever happened inside it.
 priv fn sweep(move dir: std.r#test.TempDir) needs { std.sys.Fs } { let _ = try dir.close() }
@@ -120,14 +120,14 @@ test "odd SVG input is imported with a warning or refused" {
 test "the built-in guide is docs/guide.md, and its recipes are clean" {
     provide { std.sys.SystemFs, std.tasks.PoolTasks } {
         let guide = std.sys.Fs.read_text("docs/guide.md")?
-        // When this fails, run: blood run glyphemia.cli.guide.main
+        // When this fails, run: blood run hemoglyph.cli.guide.main
         assert GUIDE == guide
         let recipes = ""
         let inside = false
         for line in guide.split("\n") {
             if line == "```gly" { inside = true } else if line == "```" { inside = false } else if inside { recipes = "$recipes$line\n" }
         }
-        let got = glyphemia.store.read(recipes)
+        let got = hemoglyph.store.read(recipes)
         assert std.text.join(["${f.code} line ${f.line}: ${f.message}" for f in got.findings], "\n") == ""
         assert got.library.icons.len() >= 10
     }

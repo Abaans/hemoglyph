@@ -1,5 +1,5 @@
 /// The window: runs the event loop, keeps pictures fresh, and does what the app asks of the disk.
-namespace glyphemia.studio
+namespace hemoglyph.studio
 
 const WIDE: f32 = 1280.0
 const HIGH: f32 = 820.0
@@ -63,13 +63,13 @@ priv fn asked() -> Ask needs { std.sys.Env } {
 
 priv fn start() -> u8 needs { ui.WindowHost, ui.desktop.Host, std.sys.Env, std.sys.Fs, std.tasks.Tasks } {
     let ask = asked()
-    let app = App.of(glyphemia.store.Project { root: "" })
+    let app = App.of(hemoglyph.store.Project { root: "" })
     app.welcome = true
     app.dark = !ask.light
     if ask.path is .Some(p) {
-        try { app = opened(p, app.dark)? } catch { glyphemia.store.Refused { why } => app.say(why, true) }
+        try { app = opened(p, app.dark)? } catch { hemoglyph.store.Refused { why } => app.say(why, true) }
     }
-    let sh = ui.Window.open(ask.w, ask.h, "Glyphemia", theme(app.dark), ui.SurfaceMode.Standard { min_w_pt: 1060.0, min_h_pt: 660.0, unified_toolbar: false, start_hidden: ask.shot is .Some(_) })
+    let sh = ui.Window.open(ask.w, ask.h, "Hemoglyph", theme(app.dark), ui.SurfaceMode.Standard { min_w_pt: 1060.0, min_h_pt: 660.0, unified_toolbar: false, start_hidden: ask.shot is .Some(_) })
     if !sh.is_open() { return 2 }
     let k = Loop {}
     if sh.window_display() is .Some(m) { k.scale = std.f64.max(m.scale.to_f64(), 1.0) }
@@ -127,10 +127,10 @@ priv fn hear(mut d: Desk, move msg: Msg, move cmds: ui.Cmds<Msg>) -> ui.Cmds<Msg
     cmds
 }
 
-priv fn opened(path: str, dark: bool) -> App needs { std.sys.Fs } fails { glyphemia.store.Refused } {
-    if !((try std.sys.Fs.exists(path)).ok() ?? true) { fail glyphemia.store.Refused { why: "There is nothing called ${last_part(path)} there any more." } }
-    let p = glyphemia.store.open(path)?
-    if p.library.icons.is_empty() { fail glyphemia.store.Refused { why: "${last_part(path)} holds no icons." } }
+priv fn opened(path: str, dark: bool) -> App needs { std.sys.Fs } fails { hemoglyph.store.Refused } {
+    if !((try std.sys.Fs.exists(path)).ok() ?? true) { fail hemoglyph.store.Refused { why: "There is nothing called ${last_part(path)} there any more." } }
+    let p = hemoglyph.store.open(path)?
+    if p.library.icons.is_empty() { fail hemoglyph.store.Refused { why: "${last_part(path)} holds no icons." } }
     let broken: Option<str> = .None
     for f in p.findings { if broken is .None && f.level is .Error { broken = .Some("Line ${f.line}: ${f.message}") } }
     let a = App.of(move p)
@@ -211,7 +211,7 @@ priv fn keep_fresh(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: 
 /// The studio's own icons and mark, in the colours of the theme.
 priv fn dress(mut sh: ui.Window, mut d: Desk, scale: f64) needs { ui.WindowHost } {
     let s = skin(d.app.dark)
-    let lib = glyphemia.parse(CHROME).library
+    let lib = hemoglyph.parse(CHROME).library
     let side = (20.0 * scale).to_u64()
     for icon in lib.icons {
         let set = d.shelf.chrome.lookup(icon.name) ?? [ui.ImageId.none(), ui.ImageId.none(), ui.ImageId.none()]
@@ -226,9 +226,9 @@ priv fn dress(mut sh: ui.Window, mut d: Desk, scale: f64) needs { ui.WindowHost 
     d.shelf.mark = sh.replace_image(d.shelf.mark, c.px.view_of(), c.w, c.h)
 }
 
-/// The app mark on nothing: a drop that is also a pen nib.
-pub fn mark(side: u64, s: Skin) -> glyphemia.Canvas {
-    let lib = glyphemia.parse(MARK).library
+/// The app mark on nothing: a heart, half solid and half drawn.
+pub fn mark(side: u64, s: Skin) -> hemoglyph.Canvas {
+    let lib = hemoglyph.parse(MARK).library
     let style = lib.family.style(.Filled, 1.5)
     lib.draw(lib.icons[0], style).cover(side, .None).canvas(s.blood)
 }
@@ -245,7 +245,7 @@ priv fn small(mut sh: ui.Window, mut d: Desk, scale: f64, all: bool) needs { ui.
     }
     if !all { return }
     let at: u64 = 0
-    for look in [glyphemia.Look.Outline, glyphemia.Look.Filled, glyphemia.Look.Duo] {
+    for look in [hemoglyph.Look.Outline, hemoglyph.Look.Filled, hemoglyph.Look.Duo] {
         for weight in lib.family.weights {
             let c = plain(lib, d.app.icon, look, weight.width, (32.0 * scale).to_u64(), .None, s.ink)
             if at >= d.shelf.variants.len() { d.shelf.variants.push(ui.ImageId.none()) }
@@ -318,7 +318,7 @@ priv fn fill_shelf(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: 
     k.held = move kept
 }
 
-priv fn thumb(a: App, i: u64, scale: f64) -> glyphemia.Canvas {
+priv fn thumb(a: App, i: u64, scale: f64) -> hemoglyph.Canvas {
     let lib = a.project.library
     plain(lib, lib.icons[i], a.look, a.width(), (28.0 * scale).to_u64(), .None, skin(a.dark).ink)
 }
@@ -340,7 +340,7 @@ priv fn shoot(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: Loop,
         sh.read_pixels(mut dst)
     }
     if got != total { return false }
-    let c = glyphemia.Canvas { w: size.w.to_u64(), h: size.h.to_u64(), px: Vec.with_capacity<u8>(total) }
+    let c = hemoglyph.Canvas { w: size.w.to_u64(), h: size.h.to_u64(), px: Vec.with_capacity<u8>(total) }
     for i in 0..total / 4 {
         c.px.push(bgra.get(i * 4 + 2))
         c.px.push(bgra.get(i * 4 + 1))

@@ -1,4 +1,4 @@
-namespace glyphemia.store
+namespace hemoglyph.store
 
 const PAIR: str = "library pair\n\nicon still in=a tags=x,y\n  circle 12 12 9\n\nicon moving in=b tags=z\n  motion 800\n  play spin\n  rect 5 5 14 14\n"
 

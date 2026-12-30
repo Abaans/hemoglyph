@@ -1,5 +1,5 @@
 /// What a new library begins with: the rules of its family and the signs its icons share.
-namespace glyphemia
+namespace hemoglyph
 
 /// The shared signs, as recipes. `library/library.gly` holds the same ones.
 priv const SIGNS: str = r##"# A state in the corner of another icon. Place it with `use badge-plus over at=6.5,6`.

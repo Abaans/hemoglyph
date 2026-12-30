@@ -1,5 +1,5 @@
 /// Points, transforms, cubic segments and paths.
-namespace glyphemia
+namespace hemoglyph
 
 /// A point or vector in icon units. `y` grows downward, as in SVG.
 @derive(Copy, Eq)

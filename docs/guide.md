@@ -1,19 +1,19 @@
-# Glyphemia guide
+# Hemoglyph guide
 
-Glyphemia draws icons from recipes. A recipe is plain text: one icon, one shape per line. You describe the drawing once, as lines on a 24 unit canvas. The engine derives the outline, filled and duo looks, every weight, the motion and the exports. No command here asks a question or opens a window.
+Hemoglyph draws icons from recipes. A recipe is plain text: one icon, one shape per line. You describe the drawing once, as lines on a 24 unit canvas. The engine derives the outline, filled and duo looks, every weight, the motion and the exports. No command here asks a question or opens a window.
 
 ## The loop
 
 ```sh
-glyphemia new icons.gly --name acme
-glyphemia apply icons.gly --strict --json <<'GLY'
+hemoglyph new icons.gly --name acme
+hemoglyph apply icons.gly --strict --json <<'GLY'
 icon bell in=communication tags=notification,alert
   path M6.25 9a5.75 5.75 0 0 1 11.5 0c0 5 2 6 2 7.25H4.25c0-1.25 2-2.25 2-7.25z
   path M10 19.25a2.2 2.2 0 0 0 4 0
 GLY
-glyphemia check icons.gly --json
-glyphemia sheet icons.gly -o sheet.png
-glyphemia build icons.gly -o dist --weights all
+hemoglyph check icons.gly --json
+hemoglyph sheet icons.gly -o sheet.png
+hemoglyph build icons.gly -o dist --weights all
 ```
 
 1. `apply` adds or replaces icons by name. Run `list icons.gly bell` first to see whether the name, or the thing under another name, is already there. It checks what you sent, and saves only when it finds no errors. With `--strict` it saves only when there are no warnings either, so nothing that breaks a family rule gets in. Use it for every icon that is meant to last.
@@ -361,7 +361,7 @@ icon rain in=weather tags=cloud,shower
   play stream by=-1.5,3.5 delay=.7
 ```
 
-**Then let it be felt.** `glyphemia feel icons.gly --only rain,` takes about a millisecond and draws nothing. It follows points on every shape at 60 frames a second, and answers with what a person would see:
+**Then let it be felt.** `hemoglyph feel icons.gly --only rain,` takes about a millisecond and draws nothing. It follows points on every shape at 60 frames a second, and answers with what a person would see:
 
 ```text
 rain, 900 ms
@@ -372,7 +372,7 @@ Read each line against the sentence you began with. A part that is missing stand
 
 It knows forces, joints, teeth, timing and a few things by name, such as rain, steam, bells and clocks. It does not know what the drawing shows, so a wing that beats like a door passes. For that, look once.
 
-**Then watch it.** `glyphemia sheet icons.gly --only rain, --moments 12 --looks outline -o strip.png` draws the icon at rest and then twelve moments of its motion. Follow each part from left to right. Does it come from somewhere and go somewhere? Does the pivot stay put? Do joined parts stay joined, and do parts stay clear of each other? Would a stranger say what is happening?
+**Then watch it.** `hemoglyph sheet icons.gly --only rain, --moments 12 --looks outline -o strip.png` draws the icon at rest and then twelve moments of its motion. Follow each part from left to right. Does it come from somewhere and go somewhere? Does the pivot stay put? Do joined parts stay joined, and do parts stay clear of each other? Would a stranger say what is happening?
 
 ## Findings
 
@@ -447,7 +447,7 @@ A file with lines that cannot be read is never rewritten, because saving would d
 | `fmt LIB [--check]` | Rewrites files in their canonical form. |
 | `bench LIB [--runs N] [--out DIR] [--markdown]` | Times each stage. |
 
-Every verb takes `--json`, and `glyphemia VERB --help` lists its options.
+Every verb takes `--json`, and `hemoglyph VERB --help` lists its options.
 
 ### render
 
@@ -456,9 +456,9 @@ Every verb takes `--json`, and `glyphemia VERB --help` lists its options.
 A plain SVG keeps live strokes where it can, so its `stroke-width` can still be changed. `--expand` folds them into one filled path. `--format path` prints that path's data alone.
 
 ```sh
-glyphemia render icons.gly bell > bell.svg
-glyphemia render icons.gly bell --look filled --weight bold --expand -o bell-filled.svg
-glyphemia render icons.gly bell --format png --size 256 --color ff0055 -o bell.png
+hemoglyph render icons.gly bell > bell.svg
+hemoglyph render icons.gly bell --look filled --weight bold --expand -o bell-filled.svg
+hemoglyph render icons.gly bell --format png --size 256 --color ff0055 -o bell.png
 ```
 
 ### build

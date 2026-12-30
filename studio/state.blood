@@ -1,5 +1,5 @@
 /// Everything the studio knows, and what each action does to it. No window and no disk here.
-namespace glyphemia.studio
+namespace hemoglyph.studio
 
 @derive(Copy, Eq, Show)
 pub enum Tool { Select, Pen, Line, Rect, Circle, Dot }
@@ -42,9 +42,9 @@ pub enum Msg {
     Pick { icon: u64 }
     Query { change: ui.FieldChange }
     ClearQuery
-    LookTo { look: glyphemia.Look }
+    LookTo { look: hemoglyph.Look }
     WeightTo { index: u64 }
-    Variant { look: glyphemia.Look, index: u64 }
+    Variant { look: hemoglyph.Look, index: u64 }
     Theme
     Guides
     ToolTo { tool: Tool }
@@ -57,7 +57,7 @@ pub enum Msg {
     LayerShift { up: bool }
     LayerCopy
     Erase
-    RoleTo { role: glyphemia.Role }
+    RoleTo { role: hemoglyph.Role }
     Over
     Full
     Mirror
@@ -95,24 +95,24 @@ pub enum Msg {
 pub struct Step {
     pub source: u64
     pub at: u64
-    pub before: Option<glyphemia.Icon>
-    pub after: Option<glyphemia.Icon>
+    pub before: Option<hemoglyph.Icon>
+    pub after: Option<hemoglyph.Icon>
     pub tag: str
 }
 
 pub enum Grab {
     Idle
     /// Moving a layer. `root` and `base` are as they were when the button went down.
-    Layer { layer: u64, from: glyphemia.Pt, root: glyphemia.Affine, base: glyphemia.Icon }
-    Handle { layer: u64, handle: u64, back: glyphemia.Affine, base: glyphemia.Icon }
+    Layer { layer: u64, from: hemoglyph.Pt, root: hemoglyph.Affine, base: hemoglyph.Icon }
+    Handle { layer: u64, handle: u64, back: hemoglyph.Affine, base: hemoglyph.Icon }
     /// Drawing a new shape out of `from`.
-    Shape { tool: Tool, from: glyphemia.Pt, base: glyphemia.Icon }
+    Shape { tool: Tool, from: hemoglyph.Pt, base: hemoglyph.Icon }
     /// Pulling a curve out of the pen's newest point.
     Bend
 }
 
 @derive(Copy, Eq)
-pub struct Nib { pub at: glyphemia.Pt, pub out: glyphemia.Pt }
+pub struct Nib { pub at: hemoglyph.Pt, pub out: hemoglyph.Pt }
 
 /// One line of the library list: a group's name, or a run of its icons.
 pub enum Row { Head { name: str, count: u64 }, Icons { from: u64, to: u64 } }
@@ -122,7 +122,7 @@ pub const HEAD: f32 = 34.0
 pub const CELL: f32 = 48.0
 
 pub struct App {
-    pub project: glyphemia.store.Project
+    pub project: hemoglyph.store.Project
     /// The library that ships with the app: a save asks where to put a copy.
     pub borrowed: bool = false
     pub welcome: bool = false
@@ -130,7 +130,7 @@ pub struct App {
     /// Index of the open icon in the merged library.
     pub picked: u64 = 0
     /// The open icon as it is being edited.
-    pub icon: glyphemia.Icon = glyphemia.Icon { name: "" }
+    pub icon: hemoglyph.Icon = hemoglyph.Icon { name: "" }
     pub layer: Option<u64> = .None
     pub handle: Option<u64> = .None
     pub hover: Option<u64> = .None
@@ -139,8 +139,8 @@ pub struct App {
     pub grab: Grab = .Idle
     pub nibs: Vec<Nib> = []
     /// The icon the pen started from.
-    pub pen_base: Option<glyphemia.Icon> = .None
-    pub look: glyphemia.Look = .Outline
+    pub pen_base: Option<hemoglyph.Icon> = .None
+    pub look: hemoglyph.Look = .Outline
     pub weight: u64 = 1
     pub dark: bool = true
     pub guides: bool = true
@@ -166,7 +166,7 @@ pub struct App {
     pub export_all: bool = true
     pub export_looks: bool = true
     pub export_weights: bool = false
-    pub findings: Vec<glyphemia.Finding> = []
+    pub findings: Vec<hemoglyph.Finding> = []
     pub toast: str = ""
     pub toast_bad: bool = false
     pub toast_rev: u64 = 0
@@ -179,7 +179,7 @@ pub struct App {
     pub stale: Vec<u64> = []
 }
 
-pub fn App.of(move project: glyphemia.store.Project) -> App {
+pub fn App.of(move project: hemoglyph.store.Project) -> App {
     let n = project.sources.len()
     let a = App { project: move project, dirty: Vec.filled<bool>(n, false) }
     a.weight = std.num.min(1, a.project.library.family.weights.len().saturating_sub(1))
@@ -205,7 +205,7 @@ pub fn App.is_dirty(a: App) -> bool {
 }
 
 pub fn App.search(mut a: App) {
-    a.hits = glyphemia.store.search(a.project.library, a.query.value)
+    a.hits = hemoglyph.store.search(a.project.library, a.query.value)
     a.rows = []
     let from: u64 = 0
     if !a.query.value.is_empty() {
@@ -305,7 +305,7 @@ pub fn App.commit(mut a: App, tag: str) {
 }
 
 /// Writes an icon over the one at a source position, in the source and the merged library.
-priv fn App.put(mut a: App, source: u64, at: u64, icon: glyphemia.Icon) {
+priv fn App.put(mut a: App, source: u64, at: u64, icon: hemoglyph.Icon) {
     let was: str = a.project.sources[source].library.icons[at].name.clone()
     a.project.sources[source].library.icons[at] = icon.clone()
     a.dirty[source] = true
@@ -326,7 +326,7 @@ priv fn App.apply(mut a: App, s: Step, back: bool) {
         return
     }
     let list = a.project.sources[s.source].library.icons.clone()
-    let next: Vec<glyphemia.Icon> = []
+    let next: Vec<hemoglyph.Icon> = []
     for i in 0..=list.len() {
         if to is .Some(icon) && i == s.at { next.push(icon.clone()) }
         if i < list.len() && !(to is .None && i == s.at) { next.push(list[i].clone()) }
@@ -341,7 +341,7 @@ priv fn App.apply(mut a: App, s: Step, back: bool) {
 pub fn App.open_named(mut a: App, name: str) { if a.project.library.find(name) is .Some(i) { a.pick(i) } }
 
 /// Puts new icons in the open icon's file and opens the last of them.
-pub fn App.take_in(mut a: App, icons: Vec<glyphemia.Icon>) {
+pub fn App.take_in(mut a: App, icons: Vec<hemoglyph.Icon>) {
     for icon in icons {
         let spot = a.project.locate(a.icon.name) ?? (0u64, 0u64)
         let fresh = icon.clone()
@@ -362,29 +362,29 @@ pub fn App.free_name(a: App, want: str) -> str {
 }
 
 /// The chosen layer's own coordinates to canvas units.
-pub fn App.layer_map(a: App, layer: u64) -> glyphemia.Affine {
+pub fn App.layer_map(a: App, layer: u64) -> hemoglyph.Affine {
     let lib = a.project.library
     let own = a.icon.layers[layer].placements(lib.family.center())
     lib.root(a.icon, a.width()).after(own[0])
 }
 
-priv fn snap(p: glyphemia.Pt, free: bool) -> glyphemia.Pt {
+priv fn snap(p: hemoglyph.Pt, free: bool) -> hemoglyph.Pt {
     let k = if free { 20.0 } else { 4.0 }
-    glyphemia.pt((p.x * k).round() / k, (p.y * k).round() / k)
+    hemoglyph.pt((p.x * k).round() / k, (p.y * k).round() / k)
 }
 
-priv fn drawn_shape(tool: Tool, a: glyphemia.Pt, b: glyphemia.Pt) -> glyphemia.Shape {
+priv fn drawn_shape(tool: Tool, a: hemoglyph.Pt, b: hemoglyph.Pt) -> hemoglyph.Shape {
     match tool {
-        .Line => glyphemia.Shape.Line { pts: [a, b] }
-        .Rect => glyphemia.Shape.Rect { x: std.f64.min(a.x, b.x), y: std.f64.min(a.y, b.y), w: std.f64.max((a.x - b.x).abs(), 0.5), h: std.f64.max((a.y - b.y).abs(), 0.5), r: 2.0 }
-        .Dot => glyphemia.Shape.Dot { c: b, r: 0.0 }
-        _ => glyphemia.Shape.Circle { c: a, r: std.f64.max((a.dist(b) * 4.0).round() / 4.0, 0.5) }
+        .Line => hemoglyph.Shape.Line { pts: [a, b] }
+        .Rect => hemoglyph.Shape.Rect { x: std.f64.min(a.x, b.x), y: std.f64.min(a.y, b.y), w: std.f64.max((a.x - b.x).abs(), 0.5), h: std.f64.max((a.y - b.y).abs(), 0.5), r: 2.0 }
+        .Dot => hemoglyph.Shape.Dot { c: b, r: 0.0 }
+        _ => hemoglyph.Shape.Circle { c: a, r: std.f64.max((a.dist(b) * 4.0).round() / 4.0, 0.5) }
     }
 }
 
 /// The pen's points as a path.
-priv fn inked(nibs: Vec<Nib>, closed: bool) -> glyphemia.Shape {
-    let p = glyphemia.Pen {}
+priv fn inked(nibs: Vec<Nib>, closed: bool) -> hemoglyph.Shape {
+    let p = hemoglyph.Pen {}
     p.move_to(nibs[0].at)
     let n = nibs.len()
     let ends = if closed { n + 1 } else { n }
@@ -394,12 +394,12 @@ priv fn inked(nibs: Vec<Nib>, closed: bool) -> glyphemia.Shape {
         if a.out == a.at && b.out == b.at { p.line_to(b.at) } else { p.cubic_to(a.out, b.at.mul(2.0).sub(b.out), b.at) }
     }
     if closed { p.close() }
-    glyphemia.Shape.of_path(glyphemia.Pen.into_path(move p), 3)
+    hemoglyph.Shape.of_path(hemoglyph.Pen.into_path(move p), 3)
 }
 
-priv fn App.with_layer(mut a: App, base: glyphemia.Icon, shape: glyphemia.Shape) {
+priv fn App.with_layer(mut a: App, base: hemoglyph.Icon, shape: hemoglyph.Shape) {
     a.icon = base.clone()
-    a.icon.layers.push(glyphemia.Layer { shape: shape.clone() })
+    a.icon.layers.push(hemoglyph.Layer { shape: shape.clone() })
     a.layer = .Some(a.icon.layers.len() - 1)
     a.changed()
 }
@@ -432,7 +432,7 @@ priv fn App.pen_ends(mut a: App, closed: bool) {
     a.tool = .Select
 }
 
-priv fn App.press(mut a: App, at: glyphemia.Pt, clicks: u32, free: bool) {
+priv fn App.press(mut a: App, at: hemoglyph.Pt, clicks: u32, free: bool) {
     a.playing = false
     a.t = 0.0
     a.typing = .None
@@ -490,7 +490,7 @@ priv fn App.press(mut a: App, at: glyphemia.Pt, clicks: u32, free: bool) {
     a.changed()
 }
 
-priv fn App.drag(mut a: App, at: glyphemia.Pt, free: bool) {
+priv fn App.drag(mut a: App, at: hemoglyph.Pt, free: bool) {
     let held = std.mem.replace(mut a.grab, Grab.Idle)
     match held {
         .Idle => {
@@ -563,7 +563,7 @@ priv fn App.erase(mut a: App) {
     a.commit("")
 }
 
-priv fn App.edit_layer(mut a: App, tag: str, change: |mut glyphemia.Layer| -> ()) {
+priv fn App.edit_layer(mut a: App, tag: str, change: |mut hemoglyph.Layer| -> ()) {
     let .Some(l) = a.layer else { return }
     if l >= a.icon.layers.len() { return }
     change(mut a.icon.layers[l])
@@ -586,7 +586,7 @@ pub fn App.read(a: App, slot: Slot) -> str {
 
 /// A number for people. Recipes drop the zero before the point; people expect it.
 pub fn spelled(x: f64) -> str {
-    let n: str = glyphemia.short(x, 2)
+    let n: str = hemoglyph.short(x, 2)
     if n.starts_with(".") { "0$n" } else if n.starts_with("-.") { "-0${n[1..]}" } else { n }
 }
 
@@ -617,13 +617,13 @@ priv fn App.set_number(mut a: App, slot: Slot, v: f64, tag: str) {
     let now = a.measure(slot)
     a.edit_layer(tag) { mut l =>
         match slot {
-            .X => l = l.slide(glyphemia.pt(v - now, 0.0))
-            .Y => l = l.slide(glyphemia.pt(0.0, v - now))
-            .W => if now > 0.0 && v > 0.1 { l.scale = glyphemia.pt(l.scale.x * v / now, l.scale.y) }
-            .H => if now > 0.0 && v > 0.1 { l.scale = glyphemia.pt(l.scale.x, l.scale.y * v / now) }
+            .X => l = l.slide(hemoglyph.pt(v - now, 0.0))
+            .Y => l = l.slide(hemoglyph.pt(0.0, v - now))
+            .W => if now > 0.0 && v > 0.1 { l.scale = hemoglyph.pt(l.scale.x * v / now, l.scale.y) }
+            .H => if now > 0.0 && v > 0.1 { l.scale = hemoglyph.pt(l.scale.x, l.scale.y * v / now) }
             .Round => {
                 let r = std.f64.clamp(v, 0.0, 12.0)
-                if l.shape is .Rect { x, y, w, h, .. } { l.shape = glyphemia.Shape.Rect { x, y, w, h, r: std.f64.min(r, std.f64.min(w, h) * 0.5) } } else { l.round = r }
+                if l.shape is .Rect { x, y, w, h, .. } { l.shape = hemoglyph.Shape.Rect { x, y, w, h, r: std.f64.min(r, std.f64.min(w, h) * 0.5) } } else { l.round = r }
             }
             .Width => l.width = std.f64.clamp(v, 0.0, 6.0)
             .Turn => l.turn = v
@@ -638,12 +638,12 @@ priv fn App.typed(mut a: App, slot: Slot, text: str) {
     let tag = "type-$slot"
     match slot {
         .Name => {
-            if !glyphemia.good_name(text) || (text != a.project.library.icons[a.picked].name && a.project.library.find(text) is .Some(_)) { return }
+            if !hemoglyph.good_name(text) || (text != a.project.library.icons[a.picked].name && a.project.library.find(text) is .Some(_)) { return }
             a.icon.name = text.clone()
             a.commit(tag)
         }
         .Group => {
-            if !text.is_empty() && !glyphemia.good_name(text) { return }
+            if !text.is_empty() && !hemoglyph.good_name(text) { return }
             a.icon.group = text.clone()
             a.commit(tag)
         }
@@ -651,7 +651,7 @@ priv fn App.typed(mut a: App, slot: Slot, text: str) {
             let out: Vec<str> = []
             for w in text.split(",") {
                 let word: str = w.trim().lower()
-                if glyphemia.good_name(word) && !out.contains(word) { out.push(word) }
+                if hemoglyph.good_name(word) && !out.contains(word) { out.push(word) }
             }
             a.icon.tags = move out
             a.commit(tag)
@@ -676,12 +676,12 @@ priv fn App.align(mut a: App, edge: Edge) {
     for _ in 0..4u64 {
         let b = lib.layer_box(trial, l, a.width())
         let by = match edge {
-            .Left => glyphemia.pt(lo - b.x0, 0.0)
-            .Center => glyphemia.pt(mid - b.center().x, 0.0)
-            .Right => glyphemia.pt(hi - b.x1, 0.0)
-            .Top => glyphemia.pt(0.0, lo - b.y0)
-            .Middle => glyphemia.pt(0.0, mid - b.center().y)
-            .Bottom => glyphemia.pt(0.0, hi - b.y1)
+            .Left => hemoglyph.pt(lo - b.x0, 0.0)
+            .Center => hemoglyph.pt(mid - b.center().x, 0.0)
+            .Right => hemoglyph.pt(hi - b.x1, 0.0)
+            .Top => hemoglyph.pt(0.0, lo - b.y0)
+            .Middle => hemoglyph.pt(0.0, mid - b.center().y)
+            .Bottom => hemoglyph.pt(0.0, hi - b.y1)
         }
         if by.len() < 0.002 { break }
         trial.layers[l] = trial.layers[l].slide(by.mul(1.0 / lib.root(trial, a.width()).a))
@@ -691,13 +691,13 @@ priv fn App.align(mut a: App, edge: Edge) {
 }
 
 /// The tracks a preset or a timeline row belongs to.
-pub fn App.tracks(a: App, owner: Option<u64>) -> Vec<glyphemia.Track> {
+pub fn App.tracks(a: App, owner: Option<u64>) -> Vec<hemoglyph.Track> {
     match owner { .Some(l) => a.icon.layers[l].tracks.clone(), .None => a.icon.tracks.clone() }
 }
 
 pub fn App.owner(a: App) -> Option<u64> { if a.whole { .None } else { a.layer } }
 
-priv fn App.set_tracks(mut a: App, owner: Option<u64>, tracks: Vec<glyphemia.Track>) {
+priv fn App.set_tracks(mut a: App, owner: Option<u64>, tracks: Vec<hemoglyph.Track>) {
     match owner { .Some(l) => a.icon.layers[l].tracks = tracks.clone(), .None => a.icon.tracks = tracks.clone() }
     a.changed()
 }
@@ -752,8 +752,8 @@ pub fn App.on(mut a: App, move msg: Msg) {
             a.changed()
         }
         .TabTo { tab } => a.tab = tab
-        .Down { x, y, clicks, free } => a.press(glyphemia.pt(x, y), clicks, free)
-        .Move { x, y, free } => a.drag(glyphemia.pt(x, y), free)
+        .Down { x, y, clicks, free } => a.press(hemoglyph.pt(x, y), clicks, free)
+        .Move { x, y, free } => a.drag(hemoglyph.pt(x, y), free)
         .Up => a.release()
         .Leave => if a.hover is .Some(_) {
             a.hover = .None
@@ -778,7 +778,7 @@ pub fn App.on(mut a: App, move msg: Msg) {
         }
         .LayerCopy => {
             let .Some(l) = a.layer else { return }
-            a.icon.layers.push(a.icon.layers[l].slide(glyphemia.pt(1.0, 1.0)))
+            a.icon.layers.push(a.icon.layers[l].slide(hemoglyph.pt(1.0, 1.0)))
             a.layer = .Some(a.icon.layers.len() - 1)
             a.changed()
             a.commit("")
@@ -791,7 +791,7 @@ pub fn App.on(mut a: App, move msg: Msg) {
             let mid = a.project.library.family.grid * 0.5
             a.edit_layer("") { mut l => l.mirror = if l.mirror is .Some(_) { .None } else { .Some(mid) } }
         }
-        .Nudge { x, y } => if a.layer is .None { a.browse(if x != 0.0 { if x > 0.0 { 1 } else { -1 } } else if y > 0.0 { 5 } else { -5 }) } else { a.edit_layer("nudge") { mut l => l = l.slide(glyphemia.pt(x, y)) } }
+        .Nudge { x, y } => if a.layer is .None { a.browse(if x != 0.0 { if x > 0.0 { 1 } else { -1 } } else if y > 0.0 { 5 } else { -5 }) } else { a.edit_layer("nudge") { mut l => l = l.slide(hemoglyph.pt(x, y)) } }
         .Typed { slot, text } => a.typed(slot, text)
         .Bump { slot, by } => a.set_number(slot, (if slot == .Millis { a.icon.motion_ms.to_f64() } else { a.measure(slot) }) + by, "bump-$slot")
         .AlignTo { edge } => a.align(edge)
@@ -815,7 +815,7 @@ pub fn App.on(mut a: App, move msg: Msg) {
         .KeyDown { owner, track, key } => a.key_held = .Some((owner, track, key))
         .Motion { name } => {
             let owner = a.owner()
-            a.set_tracks(owner, glyphemia.preset(name, .None))
+            a.set_tracks(owner, hemoglyph.preset(name, .None))
             a.commit("")
             a.t = 0.0
             a.playing = true
@@ -848,7 +848,7 @@ pub fn App.on(mut a: App, move msg: Msg) {
             a.commit("")
         }
         .NewIcon => {
-            let fresh = glyphemia.Icon { name: "untitled", group: a.icon.group.clone(), tags: [], layers: [glyphemia.Layer { shape: glyphemia.Shape.Circle { c: a.project.library.family.center(), r: 8.0 } }] }
+            let fresh = hemoglyph.Icon { name: "untitled", group: a.icon.group.clone(), tags: [], layers: [hemoglyph.Layer { shape: hemoglyph.Shape.Circle { c: a.project.library.family.center(), r: 8.0 } }] }
             // A new icon would be hidden by whatever was searched for.
             a.query = ui.TextField {}
             a.search()

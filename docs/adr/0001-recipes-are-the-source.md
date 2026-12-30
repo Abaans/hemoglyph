@@ -6,4 +6,4 @@ An icon could be stored as SVG, as a document format of our own, or as code. We 
 
 Agents write text well, and people can read a difference in review. Looks and weights come from the same lines, so they cannot drift apart.
 
-The cost is a new language to learn. `glyphemia guide` teaches it in one read, and `import` brings SVG in.
+The cost is a new language to learn. `hemoglyph guide` teaches it in one read, and `import` brings SVG in.

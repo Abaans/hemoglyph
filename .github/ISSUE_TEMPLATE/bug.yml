@@ -8,8 +8,8 @@ body:
     validations: { required: true }
   - type: textarea
     id: recipe
-    attributes: { label: Recipe, description: "The output of `glyphemia show <library> <icon>`, if an icon is involved.", render: text }
+    attributes: { label: Recipe, description: "The output of `hemoglyph show <library> <icon>`, if an icon is involved.", render: text }
   - type: input
     id: version
-    attributes: { label: Version and system, placeholder: "glyphemia --version, macOS 15" }
+    attributes: { label: Version and system, placeholder: "hemoglyph --version, macOS 15" }
     validations: { required: true }

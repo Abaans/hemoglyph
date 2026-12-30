@@ -1,8 +1,8 @@
-/// The Glyphemia engine: recipes, geometry, styles, motion, exports and checks.
+/// The Hemoglyph engine: recipes, geometry, styles, motion, exports and checks.
 /// It never touches the host. The CLI and the studio both call this package.
 Package {
-    name: "glyphemia"
-    version: "0.2.0"
+    name: "hemoglyph"
+    version: "0.3.0"
     caps: []
     deps: [
         Dep { name: "xml", source: .Blood, caps: [] }

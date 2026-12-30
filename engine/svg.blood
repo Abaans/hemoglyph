@@ -1,5 +1,5 @@
 /// SVG out: the shortest path data at a fixed precision, and CSS motion.
-namespace glyphemia
+namespace hemoglyph
 
 /// Path data as it is written. Positions are whole steps of the precision, so rounding never drifts.
 priv struct Quill {

@@ -1,5 +1,5 @@
 /// What only the disk, the clipboard and the system dialogs can do for the app.
-namespace glyphemia.studio
+namespace hemoglyph.studio
 
 priv const RECIPE: str = "gly"
 
@@ -17,7 +17,7 @@ priv fn grant(mut sh: ui.Window, mut a: App, mut k: Loop, wish: Wish) needs { ui
             }
             .Browse => {
                 let .Some(path) = bundled() else {
-                    a.say("The Glyphemia set is not next to this app.", true)
+                    a.say("The Hemoglyph set is not next to this app.", true)
                     return
                 }
                 swap(mut a, mut k, path, true)?
@@ -27,7 +27,7 @@ priv fn grant(mut sh: ui.Window, mut a: App, mut k: Loop, wish: Wish) needs { ui
                 let got = ui.desktop.save_file(ui.desktop.SaveFileOptions { title: .Some("Start a library"), default_name: .Some("icons.gly") })?
                 let .Some(typed) = got else { return }
                 let path = as_recipe(typed)?
-                glyphemia.store.write_whole(path, "${glyphemia.starter(name_of(path))}\nicon first in=basics tags=circle,start\n  circle 12 12 9.25\n")?
+                hemoglyph.store.write_whole(path, "${hemoglyph.starter(name_of(path))}\nicon first in=basics tags=circle,start\n  circle 12 12 9.25\n")?
                 swap(mut a, mut k, path, false)?
             }
             .Save => if a.borrowed { save_as(mut a, mut k)? } else { save(mut a, mut k)? }
@@ -46,7 +46,7 @@ priv fn grant(mut sh: ui.Window, mut a: App, mut k: Loop, wish: Wish) needs { ui
             }
             .CopySvg => {
                 let lib = a.project.library
-                let svg = lib.draw(a.icon, lib.family.style(a.look, a.width())).svg(a.icon, a.look, glyphemia.SvgOptions {})
+                let svg = lib.draw(a.icon, lib.family.style(a.look, a.width())).svg(a.icon, a.look, hemoglyph.SvgOptions {})
                 told(mut a, sh.clipboard_write(svg), "Copied the SVG.")
             }
             .CopyRecipe => told(mut a, sh.clipboard_write(a.icon.text()), "Copied the recipe.")
@@ -57,7 +57,7 @@ priv fn grant(mut sh: ui.Window, mut a: App, mut k: Loop, wish: Wish) needs { ui
             .Reveal { path } => ui.desktop.reveal_file(path)?
         }
     } catch {
-        glyphemia.store.Refused { why } => a.say(why, true)
+        hemoglyph.store.Refused { why } => a.say(why, true)
         ui.desktop.Error.Failed { message } => a.say(message, true)
         ui.desktop.Error.InvalidInput { message } => a.say(message, true)
         _ => a.say("This system cannot do that.", true)
@@ -108,7 +108,7 @@ pub fn answered(mut sh: ui.Window, mut a: App, mut k: Loop, how: Answer) -> bool
     }
 }
 
-priv fn swap(mut a: App, mut k: Loop, path: str, borrowed: bool) needs { std.sys.Fs } fails { glyphemia.store.Refused } {
+priv fn swap(mut a: App, mut k: Loop, path: str, borrowed: bool) needs { std.sys.Fs } fails { hemoglyph.store.Refused } {
     let next = opened(path, a.dark)?
     // Revisions only ever go up, so the loop sees the new library as a change.
     next.rev = a.rev + 1
@@ -153,24 +153,24 @@ priv fn name_of(path: str) -> str {
 }
 
 /// Stops the first save that would drop lines the reader could not use. A second save goes ahead.
-priv fn hold_unread(a: App, mut k: Loop, touched: Vec<u64>) fails { glyphemia.store.Refused } {
+priv fn hold_unread(a: App, mut k: Loop, touched: Vec<u64>) fails { hemoglyph.store.Refused } {
     let lost = a.project.unread(touched, [])
     if lost.is_empty() || k.warned { return }
     k.warned = true
     let what: str = if lost.len() == 1 { "line ${lost[0].line}" } else { "${lost.len()} lines" }
-    fail glyphemia.store.Refused { why: "Saving would delete $what of ${last_part(lost[0].file)} that cannot be read. Save again to go ahead." }
+    fail hemoglyph.store.Refused { why: "Saving would delete $what of ${last_part(lost[0].file)} that cannot be read. Save again to go ahead." }
 }
 
 /// Adds `.gly` to a name typed without it. The dialog only asked about the name as typed, so a
 /// file already there under the longer name is left alone.
-priv fn as_recipe(typed: str) -> str needs { std.sys.Fs } fails { glyphemia.store.Refused } {
+priv fn as_recipe(typed: str) -> str needs { std.sys.Fs } fails { hemoglyph.store.Refused } {
     if typed.ends_with(".$RECIPE") { return typed.clone() }
     let path = "$typed.$RECIPE"
-    if (try std.sys.Fs.exists(path)).ok() ?? false { fail glyphemia.store.Refused { why: "${last_part(path)} is already there. Choose another name." } }
+    if (try std.sys.Fs.exists(path)).ok() ?? false { fail hemoglyph.store.Refused { why: "${last_part(path)} is already there. Choose another name." } }
     path
 }
 
-priv fn save(mut a: App, mut k: Loop) needs { std.sys.Fs } fails { glyphemia.store.Refused } {
+priv fn save(mut a: App, mut k: Loop) needs { std.sys.Fs } fails { hemoglyph.store.Refused } {
     hold_unread(a, mut k, [i for i in 0..a.dirty.len() if a.dirty[i]])?
     let n: u64 = 0
     for i in 0..a.dirty.len() {
@@ -190,7 +190,7 @@ priv fn save(mut a: App, mut k: Loop) needs { std.sys.Fs } fails { glyphemia.sto
 }
 
 /// Writes the whole library somewhere new and carries on from there.
-priv fn save_as(mut a: App, mut k: Loop) needs { ui.desktop.Host, std.sys.Fs } fails { glyphemia.store.Refused, ui.desktop.Error } {
+priv fn save_as(mut a: App, mut k: Loop) needs { ui.desktop.Host, std.sys.Fs } fails { hemoglyph.store.Refused, ui.desktop.Error } {
     hold_unread(a, mut k, [i for i in 0..a.project.sources.len()])?
     let one = a.project.sources.len() == 1
     let name: str = a.project.library.family.name.clone()
@@ -200,7 +200,7 @@ priv fn save_as(mut a: App, mut k: Loop) needs { ui.desktop.Host, std.sys.Fs } f
     if one {
         a.project.sources[0].path = path.clone()
     } else {
-        try { std.sys.Fs.make_dir_all(path)? } catch { std.sys.IoError { kind, .. } => fail glyphemia.store.Refused { why: "cannot make `$path`: $kind" } }
+        try { std.sys.Fs.make_dir_all(path)? } catch { std.sys.IoError { kind, .. } => fail hemoglyph.store.Refused { why: "cannot make `$path`: $kind" } }
         for i in 0..a.project.sources.len() { a.project.sources[i].path = "$path/${last_part(a.project.sources[i].path)}" }
     }
     a.project.root = path.clone()
@@ -209,11 +209,11 @@ priv fn save_as(mut a: App, mut k: Loop) needs { ui.desktop.Host, std.sys.Fs } f
     save(mut a, mut k)?
 }
 
-priv fn import(mut a: App, paths: Vec<str>) needs { std.sys.Fs } fails { glyphemia.store.Refused } {
-    let icons: Vec<glyphemia.Icon> = []
+priv fn import(mut a: App, paths: Vec<str>) needs { std.sys.Fs } fails { hemoglyph.store.Refused } {
+    let icons: Vec<hemoglyph.Icon> = []
     let trouble: str = ""
     for p in paths {
-        let text = try { std.sys.Fs.read_text(p)? } catch { _ => fail glyphemia.store.Refused { why: "cannot read `$p` as text" } }
+        let text = try { std.sys.Fs.read_text(p)? } catch { _ => fail hemoglyph.store.Refused { why: "cannot read `$p` as text" } }
         let got = a.project.library.import_svg(name_of(p), text)
         if got.icon.layers.is_empty() {
             trouble = if got.findings.is_empty() { "${last_part(p)} has nothing to draw." } else { "${last_part(p)}: ${got.findings[0].message}" }
@@ -231,7 +231,7 @@ priv fn import(mut a: App, paths: Vec<str>) needs { std.sys.Fs } fails { glyphem
 
 /// Takes recipe text in. A name that exists is replaced when it is the open icon, else added.
 priv fn paste(mut a: App, text: str) {
-    let read = glyphemia.parse(text)
+    let read = hemoglyph.parse(text)
     for f in read.findings {
         if f.level is .Error {
             a.say("Line ${f.line}: ${f.message}", true)
@@ -255,9 +255,9 @@ priv fn paste(mut a: App, text: str) {
     a.say(if n == 1 { "Added ${a.icon.name}." } else { "Added $n icons." }, false)
 }
 
-priv fn export(mut a: App, folder: str) needs { ui.desktop.Host, std.sys.Fs, std.tasks.Tasks } fails { glyphemia.store.Refused, ui.desktop.Error } {
+priv fn export(mut a: App, folder: str) needs { ui.desktop.Host, std.sys.Fs, std.tasks.Tasks } fails { hemoglyph.store.Refused, ui.desktop.Error } {
     let fam = a.project.library.family
-    let plan = glyphemia.store.Plan { out: "$folder/${fam.name}-export" }
+    let plan = hemoglyph.store.Plan { out: "$folder/${fam.name}-export" }
     plan.looks = if a.export_looks { [.Outline, .Filled, .Duo] } else { [a.look] }
     if a.export_weights { plan.weights = [w.name.clone() for w in fam.weights] } else if a.weight < fam.weights.len() { plan.weights = [fam.weights[a.weight].name.clone()] }
     plan.formats = []
@@ -265,7 +265,7 @@ priv fn export(mut a: App, folder: str) needs { ui.desktop.Host, std.sys.Fs, std
         plan.formats.push(match f { .Svg => "svg", .Motion => "motion", .Png => "png", .Apng => "apng", .Lottie => "lottie", .Sprite => "sprite" })
     }
     let only: Vec<u64> = if a.export_all { [i for i in 0..a.project.library.icons.len()] } else { [a.picked] }
-    let b = glyphemia.store.build(a.project.library, only, plan)?
+    let b = hemoglyph.store.build(a.project.library, only, plan)?
     a.exporting = false
     if !b.failed.is_empty() {
         a.say("${b.failed.len()} files could not be written: ${b.failed[0]}", true)
@@ -275,7 +275,7 @@ priv fn export(mut a: App, folder: str) needs { ui.desktop.Host, std.sys.Fs, std
     ui.desktop.reveal_file(plan.out)?
 }
 
-priv fn stamps(p: glyphemia.store.Project) -> Vec<str> needs { std.sys.Fs } {
+priv fn stamps(p: hemoglyph.store.Project) -> Vec<str> needs { std.sys.Fs } {
     let out: Vec<str> = []
     out.push(stamp(p.root))
     for s in p.sources { out.push(stamp(s.path)) }

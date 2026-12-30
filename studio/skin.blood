@@ -1,22 +1,22 @@
 /// The studio's colours: bone, oxblood and one arterial red.
-namespace glyphemia.studio
+namespace hemoglyph.studio
 
 pub struct Skin {
     pub dark: bool
-    pub ground: glyphemia.Ink
-    pub panel: glyphemia.Ink
-    pub raised: glyphemia.Ink
-    pub edge: glyphemia.Ink
-    pub ink: glyphemia.Ink
-    pub soft: glyphemia.Ink
-    pub faint: glyphemia.Ink
-    pub blood: glyphemia.Ink
-    pub warn: glyphemia.Ink
-    pub stage: glyphemia.Ink
-    pub rule: glyphemia.Ink
+    pub ground: hemoglyph.Ink
+    pub panel: hemoglyph.Ink
+    pub raised: hemoglyph.Ink
+    pub edge: hemoglyph.Ink
+    pub ink: hemoglyph.Ink
+    pub soft: hemoglyph.Ink
+    pub faint: hemoglyph.Ink
+    pub blood: hemoglyph.Ink
+    pub warn: hemoglyph.Ink
+    pub stage: hemoglyph.Ink
+    pub rule: hemoglyph.Ink
 }
 
-priv fn hex(v: u32) -> glyphemia.Ink { glyphemia.Ink { r: ((v >> 16) & 255).to_u8(), g: ((v >> 8) & 255).to_u8(), b: (v & 255).to_u8() } }
+priv fn hex(v: u32) -> hemoglyph.Ink { hemoglyph.Ink { r: ((v >> 16) & 255).to_u8(), g: ((v >> 8) & 255).to_u8(), b: (v & 255).to_u8() } }
 
 pub fn skin(dark: bool) -> Skin {
     if dark {
@@ -25,8 +25,8 @@ pub fn skin(dark: bool) -> Skin {
     Skin { dark, ground: hex(0xEFE8DE), panel: hex(0xF8F3EB), raised: hex(0xE9DFD2), edge: hex(0xDCCFC0), ink: hex(0x2A0D10), soft: hex(0x6F5752), faint: hex(0x967F78), blood: hex(0xC9202A), warn: hex(0x9A5B00), stage: hex(0xFFFDF9), rule: hex(0xEDE2D5) }
 }
 
-pub fn shade(i: glyphemia.Ink, a: f32) -> ui.Color { ui.Color.srgb(i.r, i.g, i.b, a) }
-pub fn solid(i: glyphemia.Ink) -> Option<ui.Color> { .Some(shade(i, 1.0)) }
+pub fn shade(i: hemoglyph.Ink, a: f32) -> ui.Color { ui.Color.srgb(i.r, i.g, i.b, a) }
+pub fn solid(i: hemoglyph.Ink) -> Option<ui.Color> { .Some(shade(i, 1.0)) }
 
 /// The studio's own icons, drawn by the engine it edits with.
 pub const CHROME: str = "library chrome

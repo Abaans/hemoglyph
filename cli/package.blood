@@ -1,11 +1,11 @@
-/// The `glyphemia` command: files, threads and exit codes around the engine.
+/// The `hemoglyph` command: files, threads and exit codes around the engine.
 Package {
-    name: "glyphemia.cli"
-    version: "0.2.0"
-    entry: "glyphemia.cli.main"
+    name: "hemoglyph.cli"
+    version: "0.3.0"
+    entry: "hemoglyph.cli.main"
     caps: [.Env, .Fs, .Stdio, .Scheduler]
     deps: [
-        Dep { name: "glyphemia", caps: [] }
-        Dep { name: "glyphemia.store", caps: [.Fs, .Scheduler] }
+        Dep { name: "hemoglyph", caps: [] }
+        Dep { name: "hemoglyph.store", caps: [.Fs, .Scheduler] }
     ]
 }

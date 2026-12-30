@@ -1,4 +1,4 @@
-library first author=Glyphemia license=CC0-1.0
+library first author=Hemoglyph license=CC0-1.0
   grid 24
   live 20
   weights light=1.25 regular=1.5 bold=2

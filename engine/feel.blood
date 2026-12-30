@@ -2,7 +2,7 @@
 ///
 /// Every mark is followed through the loop at the rate a screen shows it. What comes out is a short
 /// account of what a person would see, and a finding where it breaks a law of motion or a limit of sight.
-namespace glyphemia
+namespace hemoglyph
 
 /// What one icon looks like in motion.
 pub struct Felt {

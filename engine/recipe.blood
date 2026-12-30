@@ -1,5 +1,5 @@
 /// The recipe: what an icon is, before any style is applied to it.
-namespace glyphemia
+namespace hemoglyph
 
 /// What a layer does in the filled style. The outline style draws every layer as a line.
 @derive(Copy, Eq, Show)

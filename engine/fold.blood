@@ -5,7 +5,7 @@
 /// crosses. From there every question has an exact answer: which side of a run holds ink, and which
 /// run follows which. Runs remember the cubic they came from, so the result is made of the original
 /// curves rather than of the flattened pieces.
-namespace glyphemia
+namespace hemoglyph
 
 @derive(Copy, Eq, Show)
 pub enum Mode { Add, Cut, Invert }

@@ -4,4 +4,4 @@
 
 **How you checked it**
 
-For icons, add a picture from `glyphemia sheet --looks outline,filled,duo`.
+For icons, add a picture from `hemoglyph sheet --looks outline,filled,duo`.

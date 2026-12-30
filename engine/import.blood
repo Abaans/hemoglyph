@@ -1,5 +1,5 @@
 /// SVG in: basic shapes, paths, groups and transforms become editable layers.
-namespace glyphemia
+namespace hemoglyph
 
 priv struct Brush {
     m: Affine = Affine {}

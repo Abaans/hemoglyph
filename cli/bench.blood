@@ -1,5 +1,5 @@
 /// Times the engine a stage at a time, and keeps what was authored apart from what was derived.
-namespace glyphemia.cli
+namespace hemoglyph.cli
 
 /// What people and agents wrote.
 @derive(std.Json)
@@ -37,10 +37,10 @@ priv fn timing(v: Vec<f64>) -> TimingOut {
     TimingOut { median: mid / 1000000.0, low: s[0].to_f64() / 1000000.0, high: s[n - 1].to_f64() / 1000000.0 }
 }
 
-const ALL_LOOKS: Vec<glyphemia.Look> = [.Outline, .Filled, .Duo]
+const ALL_LOOKS: Vec<hemoglyph.Look> = [.Outline, .Filled, .Duo]
 
 /// Every parallel stage once, on whatever workers the caller provides.
-priv fn pass(l: glyphemia.Library, out: Option<str>) -> Pass needs { std.sys.Fs, std.tasks.Tasks } fails { glyphemia.store.Refused } {
+priv fn pass(l: hemoglyph.Library, out: Option<str>) -> Pass needs { std.sys.Fs, std.tasks.Tasks } fails { hemoglyph.store.Refused } {
     let r = Pass {}
     let all = [i for i in 0..l.icons.len()]
     let widths = [w.width for w in l.family.weights]
@@ -49,7 +49,7 @@ priv fn pass(l: glyphemia.Library, out: Option<str>) -> Pass needs { std.sys.Fs,
     let t = std.perf.now_ns()
     let _ = std.tasks.par_map_dynamic(all.view_of(), 4, |i: u64| -> u64 {
         let n: u64 = 0
-        for k in looks { for w in widths { n += glyphemia.fold_all(l.draw(l.icons[i], l.family.style(k, w)).ink_plies(.None)).path.contours.len() } }
+        for k in looks { for w in widths { n += hemoglyph.fold_all(l.draw(l.icons[i], l.family.style(k, w)).ink_plies(.None)).path.contours.len() } }
         n
     })
     r.ms.push(since(t))
@@ -57,22 +57,22 @@ priv fn pass(l: glyphemia.Library, out: Option<str>) -> Pass needs { std.sys.Fs,
     t = std.perf.now_ns()
     let sizes = std.tasks.par_map_dynamic(all.view_of(), 4, |i: u64| -> u64 {
         let n: u64 = 0
-        for k in looks { for w in widths { n += l.draw(l.icons[i], l.family.style(k, w)).svg(l.icons[i], k, glyphemia.SvgOptions { expand: true, digits: l.family.digits }).len() } }
+        for k in looks { for w in widths { n += l.draw(l.icons[i], l.family.style(k, w)).svg(l.icons[i], k, hemoglyph.SvgOptions { expand: true, digits: l.family.digits }).len() } }
         n
     })
     r.ms.push(since(t))
     for b in sizes { r.svg_bytes += b }
 
     t = std.perf.now_ns()
-    let _ = std.tasks.par_map_dynamic(all.view_of(), 4, |i: u64| -> u64 { l.draw(l.icons[i], l.family.style(.Outline, l.family.drawn())).cover(96, .None).canvas(glyphemia.Ink {}).png().len() })
+    let _ = std.tasks.par_map_dynamic(all.view_of(), 4, |i: u64| -> u64 { l.draw(l.icons[i], l.family.style(.Outline, l.family.drawn())).cover(96, .None).canvas(hemoglyph.Ink {}).png().len() })
     r.ms.push(since(t))
 
     t = std.perf.now_ns()
-    let _ = glyphemia.store.inspect(l, all)
+    let _ = hemoglyph.store.inspect(l, all)
     r.ms.push(since(t))
 
     if out is .Some(dir) {
-        let b = glyphemia.store.build(l, all, glyphemia.store.Plan { out: dir.clone(), weights: [w.name.clone() for w in l.family.weights], expand: true })?
+        let b = hemoglyph.store.build(l, all, hemoglyph.store.Plan { out: dir.clone(), weights: [w.name.clone() for w in l.family.weights], expand: true })?
         if !b.failed.is_empty() { fail refuse(b.failed[0].clone()) }
         r.ms.push(b.ms)
         r.files = b.files
@@ -81,9 +81,9 @@ priv fn pass(l: glyphemia.Library, out: Option<str>) -> Pass needs { std.sys.Fs,
     r
 }
 
-priv fn bench(o: BenchOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { glyphemia.store.Refused, Faulty } {
+priv fn bench(o: BenchOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { hemoglyph.store.Refused, Faulty } {
     if o.runs == 0 || o.runs > 1000 { fail refuse("runs must be from 1 to 1000") }
-    let p = glyphemia.store.open(o.library)?
+    let p = hemoglyph.store.open(o.library)?
     let l = p.library
     let bad = [f.clone() for f in p.findings if f.level is .Error]
     if !bad.is_empty() { fail Faulty { why: "nothing timed; fix the recipe errors first", findings: bad } }
@@ -102,9 +102,9 @@ priv fn bench(o: BenchOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
     for t in texts { authored.bytes += t.len() }
     authored.groups = groups.len()
 
-    let reports = glyphemia.store.inspect(l, [i for i in 0..l.icons.len()])
+    let reports = hemoglyph.store.inspect(l, [i for i in 0..l.icons.len()])
     let concepts = ConceptsOut { distinct: 0, exact_copies: 0, near_pairs: 0, filled_differs: 0 }
-    for f in glyphemia.copies(reports) { if f.code == "duplicate.exact" { concepts.exact_copies += 1 } else { concepts.near_pairs += 1 } }
+    for f in hemoglyph.copies(reports) { if f.code == "duplicate.exact" { concepts.exact_copies += 1 } else { concepts.near_pairs += 1 } }
     for x in reports { if x.fills { concepts.filled_differs += 1 } }
     concepts.distinct = l.icons.len() - concepts.exact_copies
 
@@ -117,11 +117,11 @@ priv fn bench(o: BenchOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
     for round in 0..=o.runs {
         let t = std.perf.now_ns()
         let n: u64 = 0
-        for x in texts { n += glyphemia.parse(x).library.icons.len() }
+        for x in texts { n += hemoglyph.parse(x).library.icons.len() }
         let parsed = since(t)
         if n != l.icons.len() { fail refuse("parsing gave $n icons, not ${l.icons.len()}") }
         t = std.perf.now_ns()
-        let _ = glyphemia.copies(reports)
+        let _ = hemoglyph.copies(reports)
         let compared = since(t)
         let a = provide { std.tasks.Tasks.Deterministic } { pass(l, o.out)? }
         let b = pass(l, o.out)?
@@ -154,7 +154,7 @@ priv fn bench(o: BenchOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
 }
 
 priv fn ms(v: f64) -> str {
-    let s = glyphemia.short(v, 2)
+    let s = hemoglyph.short(v, 2)
     if s.starts_with(".") { "0$s" } else { s }
 }
 

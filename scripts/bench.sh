@@ -1,5 +1,5 @@
 #!/bin/bash
-# Measures Glyphemia on this Mac and prints finished Markdown for docs/benchmark.md.
+# Measures Hemoglyph on this Mac and prints finished Markdown for docs/benchmark.md.
 # usage: scripts/bench.sh [library] [runs] > results.md
 # SAMPLE sets how many icons the renderer comparison uses, 200 unless given.
 set -eu
@@ -14,8 +14,8 @@ trap 'exit 130' INT TERM
 load=$(sysctl -n vm.loadavg | tr -d '{}' | awk '{print $1}')
 
 echo "building" >&2
-blood build glyphemia.cli.main --opt 1 --lto thin -o "$tmp/glyphemia" >&2
-g=$tmp/glyphemia
+blood build hemoglyph.cli.main --opt 1 --lto thin -o "$tmp/hemoglyph" >&2
+g=$tmp/hemoglyph
 
 # Peak memory of one command, in MiB.
 peak() {
@@ -38,7 +38,7 @@ echo "| Memory | $(($(sysctl -n hw.memsize) / 1073741824)) GiB |"
 echo "| System | macOS $(sw_vers -productVersion) |"
 echo "| Compiler | $(blood --version | head -1) |"
 echo "| Load average before the run | $load |"
-echo "| Size of the \`glyphemia\` binary | $(mib "$(stat -f %z "$g")") |"
+echo "| Size of the \`hemoglyph\` binary | $(mib "$(stat -f %z "$g")") |"
 echo "| Peak memory, \`check\` | $check_peak |"
 echo "| Peak memory, \`build\` of every drawing as SVG | $build_peak |"
 echo
@@ -95,8 +95,8 @@ echo "| --- | --- | ---: |"
 row '`rsvg-convert ICON.svg`' 'one process per icon: start, read an SVG, draw, write a PNG' rsvg
 row '`rsvg-convert` on an empty SVG' 'one process per icon: start, write a blank PNG' rsvg_empty
 if command -v resvg > /dev/null; then row '`resvg ICON.svg`' 'one process per icon: start, read an SVG, draw, write a PNG' resvg_all; fi
-row '`glyphemia render`' 'one process per icon: start, read a recipe, derive the drawing, draw, write a PNG' ours
-row '`glyphemia --version`' 'one process per icon: start only' ours_start
-row '`glyphemia build --formats png`' "all $n icons in one process, on every core" batch
+row '`hemoglyph render`' 'one process per icon: start, read a recipe, derive the drawing, draw, write a PNG' ours
+row '`hemoglyph --version`' 'one process per icon: start only' ours_start
+row '`hemoglyph build --formats png`' "all $n icons in one process, on every core" batch
 echo
 echo "Drawn with $(rsvg-convert --version | head -1)."

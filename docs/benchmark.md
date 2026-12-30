@@ -1,6 +1,6 @@
 # Benchmark
 
-This page says how long Glyphemia takes, how it was measured, and what the numbers do not show.
+This page says how long Hemoglyph takes, how it was measured, and what the numbers do not show.
 
 Run it again with:
 
@@ -8,7 +8,7 @@ Run it again with:
 scripts/bench.sh > results.md
 ```
 
-The script builds the command, times it on `library/`, and prints the tables under [Results](#results). It takes about two minutes. `glyphemia bench library --json` gives the stage timings alone, for programs.
+The script builds the command, times it on `library/`, and prints the tables under [Results](#results). It takes about two minutes. `hemoglyph bench library --json` gives the stage timings alone, for programs.
 
 ## What is counted
 
@@ -38,7 +38,7 @@ The script builds the command, times it on `library/`, and prints the tables und
 | System | macOS 27.2.1 |
 | Compiler | blood 0.0.26 (#26b18274, store vintage #33f2e756) |
 | Load average before the run | 6.40 |
-| Size of the `glyphemia` binary | 1.99 MiB |
+| Size of the `hemoglyph` binary | 1.99 MiB |
 | Peak memory, `check` | 63.0 MiB |
 | Peak memory, `build` of every drawing as SVG | 34.5 MiB |
 
@@ -75,22 +75,22 @@ Milliseconds: median (fastest to slowest) of 7 runs after one warm-up.
 | --- | --- | ---: |
 | `rsvg-convert ICON.svg` | one process per icon: start, read an SVG, draw, write a PNG | 12.74 (12.60 to 13.29) |
 | `rsvg-convert` on an empty SVG | one process per icon: start, write a blank PNG | 12.66 (12.30 to 13.23) |
-| `glyphemia render` | one process per icon: start, read a recipe, derive the drawing, draw, write a PNG | 2.92 (2.86 to 2.99) |
-| `glyphemia --version` | one process per icon: start only | 2.62 (2.47 to 2.69) |
-| `glyphemia build --formats png` | all 200 icons in one process, on every core | 0.08 (0.07 to 0.09) |
+| `hemoglyph render` | one process per icon: start, read a recipe, derive the drawing, draw, write a PNG | 2.92 (2.86 to 2.99) |
+| `hemoglyph --version` | one process per icon: start only | 2.62 (2.47 to 2.69) |
+| `hemoglyph build --formats png` | all 200 icons in one process, on every core | 0.08 (0.07 to 0.09) |
 
 Drawn with rsvg-convert version 2.62.4.
 
 ## Reading the comparison
 
-The last table puts `glyphemia render` beside `rsvg-convert`, a general SVG renderer. Each row that says "one process per icon" starts the program again for every icon, one after another, the way a simple shell loop would.
+The last table puts `hemoglyph render` beside `rsvg-convert`, a general SVG renderer. Each row that says "one process per icon" starts the program again for every icon, one after another, the way a simple shell loop would.
 
 What is comparable: the same icons, the outline look, 96 px PNG output, the same machine, the same loop.
 
 What is not:
 
-- The inputs differ. `rsvg-convert` reads the SVG that Glyphemia exported. Glyphemia reads the recipe and works out the drawing first.
-- The jobs differ. `rsvg-convert` handles most of SVG, with text, filters and styles. Glyphemia draws only its own shapes.
+- The inputs differ. `rsvg-convert` reads the SVG that Hemoglyph exported. Hemoglyph reads the recipe and works out the drawing first.
+- The jobs differ. `rsvg-convert` handles most of SVG, with text, filters and styles. Hemoglyph draws only its own shapes.
 - Starting the program is most of the time in both. The rows for an empty SVG and for `--version` show how much. The gap between the two programs is mainly the libraries each one loads, not how fast it draws.
 - The PNG files are encoded differently, and their pixels are not compared here.
 - The `build` row uses one process and every core. It shows what a batch saves. It is not a comparison with `rsvg-convert`.

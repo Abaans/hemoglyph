@@ -1,28 +1,28 @@
 ---
-name: glyphemia
-description: Draw, edit, check and export icons with the glyphemia command. Use when asked to make an icon or an icon set, add to or change a .gly library, turn SVG icons into editable recipes, or export icons as SVG, PNG, animated SVG, animated PNG, Lottie or a sprite.
+name: hemoglyph
+description: Draw, edit, check and export icons with the hemoglyph command. Use when asked to make an icon or an icon set, add to or change a .gly library, turn SVG icons into editable recipes, or export icons as SVG, PNG, animated SVG, animated PNG, Lottie or a sprite.
 ---
 
-# Glyphemia
+# Hemoglyph
 
-Glyphemia makes icons from recipes, which are plain text with one shape per line. You draw each icon once, as lines on a 24 unit canvas. The engine derives the outline, filled and duo looks, every weight, the motion and the exports.
+Hemoglyph makes icons from recipes, which are plain text with one shape per line. You draw each icon once, as lines on a 24 unit canvas. The engine derives the outline, filled and duo looks, every weight, the motion and the exports.
 
-Run `glyphemia guide` first and read all of it. It holds the shapes, modifiers, finding codes and options. This page does not repeat them.
+Run `hemoglyph guide` first and read all of it. It holds the shapes, modifiers, finding codes and options. This page does not repeat them.
 
-If the command is missing and you are in the Glyphemia repository, build it:
+If the command is missing and you are in the Hemoglyph repository, build it:
 
 ```sh
-blood build glyphemia.cli.main --opt 1 --lto thin -o build/glyphemia
+blood build hemoglyph.cli.main --opt 1 --lto thin -o build/hemoglyph
 ```
 
 ## The loop
 
-1. **Find the library.** It is a `.gly` file or a folder of them. For a new one: `glyphemia new icons.gly --name acme`.
-2. **Learn the family.** Read the `library` block, run `glyphemia list LIB WORDS` to see whether the icon exists, and `glyphemia show LIB ICON` on two or three neighbours. Match how they are drawn.
+1. **Find the library.** It is a `.gly` file or a folder of them. For a new one: `hemoglyph new icons.gly --name acme`.
+2. **Learn the family.** Read the `library` block, run `hemoglyph list LIB WORDS` to see whether the icon exists, and `hemoglyph show LIB ICON` on two or three neighbours. Match how they are drawn.
 3. **Apply.** Send recipes on stdin. With `--strict`, nothing is saved while they hold an error or break a family rule.
 
    ```sh
-   glyphemia apply icons.gly --strict --json <<'GLY'
+   hemoglyph apply icons.gly --strict --json <<'GLY'
    icon drawer in=objects tags=storage,cabinet
      rect 3.75 3.75 16.5 16.5 2.5
      line 3.75 12 20.25 12
@@ -31,11 +31,11 @@ blood build glyphemia.cli.main --opt 1 --lto thin -o build/glyphemia
    GLY
    ```
 
-4. **Check.** `glyphemia check LIB --json`. Each finding names a file, a line and a fix. Clear every error and warning: a family is held together by `check --strict`.
-5. **Draw a sheet.** `glyphemia sheet LIB --only WORDS -o sheet.png`.
+4. **Check.** `hemoglyph check LIB --json`. Each finding names a file, a line and a fix. Clear every error and warning: a family is held together by `check --strict`.
+5. **Draw a sheet.** `hemoglyph sheet LIB --only WORDS -o sheet.png`.
 6. **Look.** Open the PNG and view it. Ask of each icon: would somebody name it without the label? Does it weigh the same as its neighbours? Does the filled look still show the details? If not, go back to step 3.
-7. **Move it as the thing moves.** Only when the thing has a motion of its own. Read "Moving well" in the guide. Say in one sentence what happens and why, then give every shape its part: held, driven, following or given off. Then run `glyphemia feel LIB --only NAME,`: it says in words what a person would see move, in about a millisecond and without a picture. Compare that with your sentence, change the recipe, and run it again until they agree and no finding is left. Last, draw `glyphemia sheet LIB --only NAME, --moments 12 --looks outline -o strip.png`, view it, and follow each part from left to right.
-8. **Build.** `glyphemia build LIB -o dist --weights all`. For one file, use `glyphemia render`.
+7. **Move it as the thing moves.** Only when the thing has a motion of its own. Read "Moving well" in the guide. Say in one sentence what happens and why, then give every shape its part: held, driven, following or given off. Then run `hemoglyph feel LIB --only NAME,`: it says in words what a person would see move, in about a millisecond and without a picture. Compare that with your sentence, change the recipe, and run it again until they agree and no finding is left. Last, draw `hemoglyph sheet LIB --only NAME, --moments 12 --looks outline -o strip.png`, view it, and follow each part from left to right.
+8. **Build.** `hemoglyph build LIB -o dist --weights all`. For one file, use `hemoglyph render`.
 
 A passing check does not mean the drawing is right. Never call an icon finished before you have looked at it.
 

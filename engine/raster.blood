@@ -1,5 +1,5 @@
 /// Exact-area coverage, for previews, checks and PNGs.
-namespace glyphemia
+namespace hemoglyph
 
 /// Coverage from 0 to 1 on a `w` by `h` pixel grid.
 pub struct Cover {

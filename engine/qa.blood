@@ -1,5 +1,5 @@
 /// Measures drawn icons and says what is wrong, where, and what to do about it.
-namespace glyphemia
+namespace hemoglyph
 
 /// How finely checks look: pixels per canvas side.
 const QA_SIZE: u64 = 96

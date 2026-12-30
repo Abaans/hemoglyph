@@ -1,9 +1,9 @@
-namespace glyphemia.studio
+namespace hemoglyph.studio
 
 priv fn desk() -> App {
     let text = "library demo\nicon box in=a tags=x\n  rect 4 4 16 16 2\n  circle 12 12 4\nicon ring in=b tags=y\n  circle 12 12 8\n"
-    let read = glyphemia.parse(text)
-    let p = glyphemia.store.Project { root: "demo.gly", sources: [glyphemia.store.Source { path: "demo.gly", library: read.library, leads: true }] }
+    let read = hemoglyph.parse(text)
+    let p = hemoglyph.store.Project { root: "demo.gly", sources: [hemoglyph.store.Source { path: "demo.gly", library: read.library, leads: true }] }
     p.refresh()
     App.of(move p)
 }

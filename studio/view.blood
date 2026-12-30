@@ -1,5 +1,5 @@
 /// The window's layout. Reads the app, never changes it.
-namespace glyphemia.studio
+namespace hemoglyph.studio
 
 /// Where the pictures live on the GPU.
 pub struct Shelf {
@@ -39,7 +39,7 @@ pub fn stage_side(w: f32, h: f32) -> f32 {
 priv fn face(size: f32, f: u8) -> ui.Font { ui.Font { size_pt: size, face: f } }
 priv fn px(v: f32) -> ui.Sizing { ui.Sizing.Fixed { pt: v } }
 
-priv fn say(mut v: ui.View<Msg>, key: str, s: str, size: f32, f: u8, ink: glyphemia.Ink) {
+priv fn say(mut v: ui.View<Msg>, key: str, s: str, size: f32, f: u8, ink: hemoglyph.Ink) {
     v.text(key, s, v.style(ui.Style { font: face(size, f), color: solid(ink) }))
 }
 
@@ -171,10 +171,10 @@ priv fn welcome(d: Desk, mut v: ui.View<Msg>) {
     let k = skin(d.app.dark)
     v.col("hello", ui.Box { w: .Fill, h: .Fill, align: .Center, justify: .Center, gap: 14.0 }) { mut v =>
         v.image("mark", ui.Size { w: 104.0, h: 104.0 }, d.shelf.mark)
-        say(mut v, "name", "Glyphemia", 34.0, ui.FACE_SEMIBOLD, k.ink)
+        say(mut v, "name", "Hemoglyph", 34.0, ui.FACE_SEMIBOLD, k.ink)
         say(mut v, "line", "Icons drawn from one set of rules, by hand or by an agent.", 14.0, ui.FACE_REGULAR, k.soft)
         v.row("go", ui.Box { w: .Hug, h: .Hug, gap: 10.0, pad: ui.Insets { top: 14.0 } }) { mut v =>
-            push(mut v, d, "browse", "Browse the Glyphemia set", true, .Hug, .Ask { wish: .Browse })
+            push(mut v, d, "browse", "Browse the Hemoglyph set", true, .Hug, .Ask { wish: .Browse })
             push(mut v, d, "open", "Open a library", false, .Hug, .Ask { wish: .Open })
             push(mut v, d, "new", "Start a new one", false, .Hug, .Ask { wish: .Fresh })
         }
@@ -280,7 +280,7 @@ priv fn middle(d: Desk, mut v: ui.View<Msg>, side: f32) {
                 v.button_box("bad", if bad == 1 { "1 finding" } else { "$bad findings" }, .Hug, px(22.0), st, .TabTo { tab: .Check })
             }
             v.space()
-            for l in [glyphemia.Look.Outline, glyphemia.Look.Filled, glyphemia.Look.Duo] { chip(mut v, d, l.name(), title(l.name()), a.look == l, .Hug, .LookTo { look: l }) }
+            for l in [hemoglyph.Look.Outline, hemoglyph.Look.Filled, hemoglyph.Look.Duo] { chip(mut v, d, l.name(), title(l.name()), a.look == l, .Hug, .LookTo { look: l }) }
             v.rect("bar", ui.Box { w: px(1.0), h: px(16.0), style: v.style(ui.Style { bg: solid(k.edge) }) })
             for i in 0..a.project.library.family.weights.len() {
                 let w = a.project.library.family.weights[i]
@@ -412,7 +412,7 @@ priv fn rail_canvas(d: Desk, mut v: ui.View<Msg>, rail: f32, h: f32, owner: Opti
     let a = d.app
     let span = rail - 12.0
     let head = 6.0 + a.t.to_f32() * span
-    let keys: Vec<glyphemia.Key> = if track == 0 { [] } else { a.tracks(owner)[track - 1].keys.clone() }
+    let keys: Vec<hemoglyph.Key> = if track == 0 { [] } else { a.tracks(owner)[track - 1].keys.clone() }
     v.canvas("rail", ui.Size { w: rail, h }) { mut c, _ =>
         let thin = ui.canvas.StrokeStyle { width: 1.0, ink: shade(k.edge, 1.0) }
         if track == 0 {
@@ -436,7 +436,7 @@ priv fn rail_canvas(d: Desk, mut v: ui.View<Msg>, rail: f32, h: f32, owner: Opti
     }
 }
 
-pub fn kind(s: glyphemia.Shape) -> str {
+pub fn kind(s: hemoglyph.Shape) -> str {
     match s { .Line(_) => "Line", .Poly(_) => "Polygon", .Rect => "Rectangle", .Circle => "Circle", .Ellipse => "Ellipse", .Arc => "Arc", .Dot => "Dot", .Star => "Star", .Ngon => "Ngon", .Gear => "Gear", .Path => "Path", .Use(p) => p.clone() }
 }
 
@@ -487,7 +487,7 @@ priv fn design(d: Desk, mut v: ui.View<Msg>) {
     }
     hush(mut v, "h-var", "Every look and weight", k)
     v.col("variants", ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
-        let looks = [glyphemia.Look.Outline, glyphemia.Look.Filled, glyphemia.Look.Duo]
+        let looks = [hemoglyph.Look.Outline, hemoglyph.Look.Filled, hemoglyph.Look.Duo]
         for r in 0..3u64 {
             v.row_ix(r, ui.Box { w: .Fill, h: px(52.0), gap: 4.0 }) { mut v =>
                 for c in 0..fam.weights.len() {
@@ -558,7 +558,7 @@ priv fn design(d: Desk, mut v: ui.View<Msg>) {
         knob(mut v, d, "bottom", "Align bottom", false, true, .AlignTo { edge: .Bottom })
     }
     hush(mut v, "h-role", "In the filled look", k)
-    let roles = [glyphemia.Role.Auto, glyphemia.Role.Body, glyphemia.Role.Hole, glyphemia.Role.Cut, glyphemia.Role.Line, glyphemia.Role.Invert]
+    let roles = [hemoglyph.Role.Auto, hemoglyph.Role.Body, hemoglyph.Role.Hole, hemoglyph.Role.Cut, hemoglyph.Role.Line, hemoglyph.Role.Invert]
     for r in 0..2u64 {
         v.row_at("roles", r, ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
             for c in 0..3u64 {
@@ -585,14 +585,14 @@ priv fn motion_page(d: Desk, mut v: ui.View<Msg>) {
     if a.layer is .None { say(mut v, "tip", "Pick a layer on the drawing to move it alone.", 12.0, ui.FACE_REGULAR, k.soft) }
     hush(mut v, "h-how", "How", k)
     let now = a.tracks(a.owner())
-    let names: Vec<str> = [n.clone() for n in glyphemia.PRESETS.split(" ")]
+    let names: Vec<str> = [n.clone() for n in hemoglyph.PRESETS.split(" ")]
     let r: u64 = 0
     while r * 2 < names.len() {
         v.row_at("how", r, ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
             for c in 0..2u64 {
                 let i = r * 2 + c
                 if i < names.len() {
-                    let p = glyphemia.preset(names[i], .None)
+                    let p = hemoglyph.preset(names[i], .None)
                     let on = !now.is_empty() && p.len() == now.len() && p[0].text() == now[0].text()
                     pick(mut v, d, names[i], title(names[i].replace("-", " ")), on, .Motion { name: names[i].clone() })
                 }

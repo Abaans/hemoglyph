@@ -1,5 +1,5 @@
 /// Writes a library back as recipe text. One library has one spelling.
-namespace glyphemia
+namespace hemoglyph
 
 priv fn n(v: f64) -> str { short(v, 4) }
 priv fn at(p: Pt) -> str { "${n(p.x)},${n(p.y)}" }

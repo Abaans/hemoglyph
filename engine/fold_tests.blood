@@ -1,4 +1,4 @@
-namespace glyphemia
+namespace hemoglyph
 
 /// Recipes that once folded wrongly, each found while drawing the library.
 priv const HARD: str = "part people-palm

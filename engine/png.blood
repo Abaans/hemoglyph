@@ -1,5 +1,5 @@
 /// PNG stills, animated PNGs and labelled contact sheets.
-namespace glyphemia
+namespace hemoglyph
 
 @derive(Copy)
 pub struct Ink { pub r: u8 = 0, pub g: u8 = 0, pub b: u8 = 0 }

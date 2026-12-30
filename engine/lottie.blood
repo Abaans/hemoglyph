@@ -1,5 +1,5 @@
 /// Lottie JSON. Cutouts become inverted mattes, so they stay real holes in motion.
-namespace glyphemia
+namespace hemoglyph
 
 const LOTTIE_FPS: f64 = 60.0
 

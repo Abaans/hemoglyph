@@ -1,5 +1,5 @@
 /// The `import` verb: SVG files in, recipes out.
-namespace glyphemia.cli
+namespace hemoglyph.cli
 
 /// `Some/Path/Arrow Up.svg` to `arrow-up`.
 priv fn name_from(path: str) -> str {
@@ -29,7 +29,7 @@ priv fn has_far_number(s: str) -> bool {
             continue
         }
         let from = i
-        if glyphemia.read_number(b, mut i) is .Some(v) && v > 1000000000.0 && (!word || path) { return true }
+        if hemoglyph.read_number(b, mut i) is .Some(v) && v > 1000000000.0 && (!word || path) { return true }
         if i == from { i += 1 }
     }
     false
@@ -57,11 +57,11 @@ priv fn odd_length(s: str) -> Option<str> {
     .None
 }
 
-priv fn doubt(name: str, file: str, move message: str, move fix: str) -> glyphemia.Finding { glyphemia.Finding { level: .Warning, code: "import.unsupported", icon: name.clone(), file: file.clone(), message, fix } }
+priv fn doubt(name: str, file: str, move message: str, move fix: str) -> hemoglyph.Finding { hemoglyph.Finding { level: .Warning, code: "import.unsupported", icon: name.clone(), file: file.clone(), message, fix } }
 
 /// What an SVG holds that the reader passes over. Silence would leave a wrong drawing unexplained.
-priv fn doubts(name: str, file: str, svg: str) -> Vec<glyphemia.Finding> {
-    let out: Vec<glyphemia.Finding> = []
+priv fn doubts(name: str, file: str, svg: str) -> Vec<hemoglyph.Finding> {
+    let out: Vec<hemoglyph.Finding> = []
     // Lengths on the outer <svg> only size the page.
     let open = svg.find("<svg") ?? 0
     let from = (try svg.find_from(">", open)).ok() ?? svg.len()
@@ -75,24 +75,24 @@ priv fn doubts(name: str, file: str, svg: str) -> Vec<glyphemia.Finding> {
     out
 }
 
-priv fn import(o: ImportOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused, Faulty } {
-    let p = glyphemia.store.open(o.library)?
-    if o.files.is_empty() { fail refuse("name at least one SVG file, as in `glyphemia import ${o.library} bell.svg`") }
+priv fn import(o: ImportOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { hemoglyph.store.Refused, Faulty } {
+    let p = hemoglyph.store.open(o.library)?
+    if o.files.is_empty() { fail refuse("name at least one SVG file, as in `hemoglyph import ${o.library} bell.svg`") }
     if o.group is .Some(g) && !one_word(g) { fail refuse("`$g` is not a group; use one word, as in `arrows`") }
-    let extra = glyphemia.Library {}
-    let found: Vec<glyphemia.Finding> = []
+    let extra = hemoglyph.Library {}
+    let found: Vec<hemoglyph.Finding> = []
     let taken: Map<str, str> = Map.new()
     for f in o.files {
         let text = try { std.sys.Fs.read_text(f)? } catch {
-            std.sys.IoError { kind, .. } => fail glyphemia.store.cannot("read", f, kind)
+            std.sys.IoError { kind, .. } => fail hemoglyph.store.cannot("read", f, kind)
             _ => fail refuse("`$f` is not UTF-8 text; export it as a plain, uncompressed SVG")
         }
         let name = name_from(f)
-        if !glyphemia.good_name(name) { fail refuse("`$f` gives no icon name; rename the file with letters, digits and dashes") }
+        if !hemoglyph.good_name(name) { fail refuse("`$f` gives no icon name; rename the file with letters, digits and dashes") }
         if taken.lookup(name) is .Some(first) { fail refuse("`$first` and `$f` would both be `$name`; rename one file") }
         taken.insert(name.clone(), f.clone())
         if has_far_number(text) {
-            found.push(glyphemia.Finding { level: .Error, code: "import.range", icon: name.clone(), file: f.clone(), message: "a number in this file is too large to draw", fix: "check its coordinates and viewBox" })
+            found.push(hemoglyph.Finding { level: .Error, code: "import.range", icon: name.clone(), file: f.clone(), message: "a number in this file is too large to draw", fix: "check its coordinates and viewBox" })
             continue
         }
         let got = p.library.import_svg(name, text)

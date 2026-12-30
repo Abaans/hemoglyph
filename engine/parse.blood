@@ -1,5 +1,5 @@
 /// Reads recipe text. A bad statement is reported and skipped; the rest still loads.
-namespace glyphemia
+namespace hemoglyph
 
 @derive(Copy)
 priv struct Tok { from: u64, to: u64 }

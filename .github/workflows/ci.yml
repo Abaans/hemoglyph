@@ -16,12 +16,12 @@ jobs:
       - run: blood test engine
       - run: blood test store
       - run: blood test cli
-      - run: blood build glyphemia.cli.main --opt 1 --lto thin -o build/glyphemia
-      - run: build/glyphemia check library --strict
-      - run: build/glyphemia fmt library --check
-      - run: build/glyphemia build library -o build/set --formats svg,motion,png,lottie,sprite --json
+      - run: blood build hemoglyph.cli.main --opt 1 --lto thin -o build/hemoglyph
+      - run: build/hemoglyph check library --strict
+      - run: build/hemoglyph fmt library --check
+      - run: build/hemoglyph build library -o build/set --formats svg,motion,png,lottie,sprite --json
       - uses: actions/upload-artifact@v4
-        with: { name: glyphemia-linux-x86_64, path: build/glyphemia }
+        with: { name: hemoglyph-linux-x86_64, path: build/hemoglyph }
 
   # One job for everything on the Mac, because Mac runners can take long to arrive.
   mac:
@@ -33,4 +33,4 @@ jobs:
       - run: blood check .
       - run: for p in engine store cli studio; do blood test "$p"; done
       - run: scripts/app.sh "$RUNNER_TEMP/app"
-      - run: $RUNNER_TEMP/app/Glyphemia.app/Contents/MacOS/glyphemia check library --strict
+      - run: $RUNNER_TEMP/app/Hemoglyph.app/Contents/MacOS/hemoglyph check library --strict

@@ -1,4 +1,4 @@
-namespace glyphemia
+namespace hemoglyph
 
 /// The distance from `p` to the nearest point of `path`.
 priv fn distance(path: Path, p: Pt) -> f64 {

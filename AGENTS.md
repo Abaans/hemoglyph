@@ -1,12 +1,12 @@
 # Working in this repository
 
-Glyphemia is written in [Blood](https://blood-lang.org), version 0.0.26. Product code is Blood only: no other language, web view or icon library.
+Hemoglyph is written in [Blood](https://blood-lang.org), version 0.0.26. Product code is Blood only: no other language, web view or icon library.
 
 ## Drawing icons
 
-Run `glyphemia guide` or read [docs/guide.md](docs/guide.md). It holds the recipe language, the workflow and every finding code. The set lives in `library/`, one file per group of subjects.
+Run `hemoglyph guide` or read [docs/guide.md](docs/guide.md). It holds the recipe language, the workflow and every finding code. The set lives in `library/`, one file per group of subjects.
 
-After changing icons, run `glyphemia check library --strict` and look at a `glyphemia sheet`. A passing check does not mean the drawing reads as its name.
+After changing icons, run `hemoglyph check library --strict` and look at a `hemoglyph sheet`. A passing check does not mean the drawing reads as its name.
 
 ## Where things are
 
@@ -14,7 +14,7 @@ After changing icons, run `glyphemia check library --strict` and look at a `glyp
 | --- | --- | --- |
 | `engine/` | Recipes, geometry, looks, motion, exports, checks | Nothing outside memory |
 | `store/` | Libraries on disk, builds | Files, threads |
-| `cli/` | The `glyphemia` command | Files, threads, stdio |
+| `cli/` | The `hemoglyph` command | Files, threads, stdio |
 | `studio/` | The window: `state` decides, `view` draws, `desk` talks to the system, `main` runs the loop | All of the above and the window |
 | `library/` | The icon set | |
 
@@ -25,9 +25,9 @@ After changing icons, run `glyphemia check library --strict` and look at a `glyp
 ```sh
 blood check .
 blood test engine && blood test store && blood test cli && blood test studio
-blood build glyphemia.cli.main --opt 1 --lto thin -o build/glyphemia
-build/glyphemia check library --strict
-build/glyphemia fmt library --check
+blood build hemoglyph.cli.main --opt 1 --lto thin -o build/hemoglyph
+build/hemoglyph check library --strict
+build/hemoglyph fmt library --check
 ```
 
 - Fix the cause, not the finding. Do not loosen a check to make an icon pass.

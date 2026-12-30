@@ -1,9 +1,9 @@
 /// Renders a whole library to files, one icon per worker.
-namespace glyphemia.store
+namespace hemoglyph.store
 
 pub struct Plan {
     pub out: str
-    pub looks: Vec<glyphemia.Look> = [.Outline, .Filled, .Duo]
+    pub looks: Vec<hemoglyph.Look> = [.Outline, .Filled, .Duo]
     /// Weight names. Empty means the drawn weight only.
     pub weights: Vec<str> = []
     /// Any of svg, png, motion, lottie, apng, sprite.
@@ -40,8 +40,8 @@ pub struct ManifestIcon { pub name: str, pub group: str, pub tags: Vec<str>, pub
 pub struct Manifest { pub library: str, pub author: str, pub license: str, pub grid: f64, pub count: u64, pub variants: Vec<str>, pub icons: Vec<ManifestIcon> }
 
 /// The look and weight pairs a plan asks for, with their folder names.
-priv fn variants(l: glyphemia.Library, p: Plan) -> Vec<(glyphemia.Look, f64, str)> fails { Refused } {
-    let out: Vec<(glyphemia.Look, f64, str)> = []
+priv fn variants(l: hemoglyph.Library, p: Plan) -> Vec<(hemoglyph.Look, f64, str)> fails { Refused } {
+    let out: Vec<(hemoglyph.Look, f64, str)> = []
     for look in p.looks {
         if p.weights.is_empty() {
             out.push((look, l.family.drawn(), look.name()))
@@ -56,7 +56,7 @@ priv fn variants(l: glyphemia.Library, p: Plan) -> Vec<(glyphemia.Look, f64, str
 }
 
 /// Builds every icon the plan covers. Files that could not be written are listed, not fatal.
-pub fn build(l: glyphemia.Library, only: Vec<u64>, p: Plan) -> Built needs { std.sys.Fs, std.tasks.Tasks } fails { Refused } {
+pub fn build(l: hemoglyph.Library, only: Vec<u64>, p: Plan) -> Built needs { std.sys.Fs, std.tasks.Tasks } fails { Refused } {
     let start = std.perf.now_ns()
     let kinds = variants(l, p)?
     if kinds.is_empty() { fail Refused { why: "no look was asked for; use outline, filled or duo" } }
@@ -100,21 +100,21 @@ pub fn build(l: glyphemia.Library, only: Vec<u64>, p: Plan) -> Built needs { std
     b
 }
 
-priv fn one(l: glyphemia.Library, icon: glyphemia.Icon, kinds: Vec<(glyphemia.Look, f64, str)>, p: Plan) -> Done needs { std.sys.Fs } {
+priv fn one(l: hemoglyph.Library, icon: hemoglyph.Icon, kinds: Vec<(hemoglyph.Look, f64, str)>, p: Plan) -> Done needs { std.sys.Fs } {
     let d = Done {}
-    let ink = glyphemia.Ink {}
+    let ink = hemoglyph.Ink {}
     for k in kinds {
         let (look, width, dir) = k
         let drawing = l.draw(icon, l.family.style(look, width))
         for f in p.formats {
             match f {
-                "svg" => put(mut d, "${p.out}/svg/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, glyphemia.SvgOptions { expand: p.expand, digits: l.family.digits })))
+                "svg" => put(mut d, "${p.out}/svg/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, hemoglyph.SvgOptions { expand: p.expand, digits: l.family.digits })))
                 "png" => for s in p.sizes { put(mut d, "${p.out}/png/$dir-$s/${icon.name}.png", drawing.cover(s, .None).canvas(ink).png()) }
-                "motion" if icon.moves() => put(mut d, "${p.out}/motion/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, glyphemia.SvgOptions { motion: true, digits: l.family.digits })))
+                "motion" if icon.moves() => put(mut d, "${p.out}/motion/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, hemoglyph.SvgOptions { motion: true, digits: l.family.digits })))
                 "lottie" if icon.moves() => put(mut d, "${p.out}/lottie/$dir/${icon.name}.json", std.bytes.of_str(drawing.lottie(icon, 240)))
                 "apng" if icon.moves() => for s in p.sizes { put(mut d, "${p.out}/apng/$dir-$s/${icon.name}.png", drawing.apng(icon, s, p.fps, ink)) }
                 "sprite" => {
-                    let s = drawing.svg(icon, look, glyphemia.SvgOptions { expand: p.expand, digits: l.family.digits })
+                    let s = drawing.svg(icon, look, hemoglyph.SvgOptions { expand: p.expand, digits: l.family.digits })
                     let from = s.find("viewBox") ?? 0
                     let to = s.find("</svg>") ?? s.len()
                     d.symbols.push("<symbol id=\"${icon.name}\" ${s[from..to]}</symbol>\n")
@@ -127,27 +127,27 @@ priv fn one(l: glyphemia.Library, icon: glyphemia.Icon, kinds: Vec<(glyphemia.Lo
 }
 
 /// Inspects icons in parallel, then compares them with each other.
-pub fn inspect(l: glyphemia.Library, only: Vec<u64>) -> Vec<glyphemia.Report> needs { std.tasks.Tasks } {
-    std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> glyphemia.Report { l.inspect(l.icons[i]) })
+pub fn inspect(l: hemoglyph.Library, only: Vec<u64>) -> Vec<hemoglyph.Report> needs { std.tasks.Tasks } {
+    std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> hemoglyph.Report { l.inspect(l.icons[i]) })
 }
 
 /// Follows the motion of many icons at once.
-pub fn feel(l: glyphemia.Library, only: Vec<u64>) -> Vec<glyphemia.Felt> needs { std.tasks.Tasks } {
-    std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> glyphemia.Felt { l.feel(l.icons[i]) })
+pub fn feel(l: hemoglyph.Library, only: Vec<u64>) -> Vec<hemoglyph.Felt> needs { std.tasks.Tasks } {
+    std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> hemoglyph.Felt { l.feel(l.icons[i]) })
 }
 
 /// A labelled grid of icons, for looking at many at once. With `moments`, each look is drawn at rest and then that many times through its motion.
-pub fn sheet(l: glyphemia.Library, only: Vec<u64>, looks: Vec<glyphemia.Look>, width: f64, size: u64, columns: u64, dark: bool, moments: u64) -> glyphemia.Canvas needs { std.tasks.Tasks } {
-    let paper = if dark { glyphemia.Ink { r: 17, g: 14, b: 15 } } else { glyphemia.Ink { r: 255, g: 255, b: 255 } }
-    let ink = if dark { glyphemia.Ink { r: 245, g: 240, b: 238 } } else { glyphemia.Ink { r: 20, g: 16, b: 17 } }
-    let faint = if dark { glyphemia.Ink { r: 150, g: 138, b: 138 } } else { glyphemia.Ink { r: 120, g: 110, b: 112 } }
+pub fn sheet(l: hemoglyph.Library, only: Vec<u64>, looks: Vec<hemoglyph.Look>, width: f64, size: u64, columns: u64, dark: bool, moments: u64) -> hemoglyph.Canvas needs { std.tasks.Tasks } {
+    let paper = if dark { hemoglyph.Ink { r: 17, g: 14, b: 15 } } else { hemoglyph.Ink { r: 255, g: 255, b: 255 } }
+    let ink = if dark { hemoglyph.Ink { r: 245, g: 240, b: 238 } } else { hemoglyph.Ink { r: 20, g: 16, b: 17 } }
+    let faint = if dark { hemoglyph.Ink { r: 150, g: 138, b: 138 } } else { hemoglyph.Ink { r: 120, g: 110, b: 112 } }
     let n = looks.len() * (moments + 1)
     let cell_w = size * n + 12 * (n - 1) + 28
     let cell_h = size + 34
     let cols = std.num.max(std.num.min(columns, only.len()), 1)
     let rows = (only.len() + cols - 1) / cols
-    let c = glyphemia.Canvas.filled(cell_w * cols, cell_h * rows, paper)
-    let covers = std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> Vec<glyphemia.Cover> { film(l, i, looks, width, size, moments) })
+    let c = hemoglyph.Canvas.filled(cell_w * cols, cell_h * rows, paper)
+    let covers = std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> Vec<hemoglyph.Cover> { film(l, i, looks, width, size, moments) })
     for i in 0..only.len() {
         let x = (i % cols) * cell_w + 14
         let y = (i / cols) * cell_h + 10
@@ -158,8 +158,8 @@ pub fn sheet(l: glyphemia.Library, only: Vec<u64>, looks: Vec<glyphemia.Look>, w
 }
 
 /// One icon in every look, at rest or at evenly spaced moments of its motion.
-priv fn film(l: glyphemia.Library, i: u64, looks: Vec<glyphemia.Look>, width: f64, size: u64, moments: u64) -> Vec<glyphemia.Cover> {
-    let out: Vec<glyphemia.Cover> = []
+priv fn film(l: hemoglyph.Library, i: u64, looks: Vec<hemoglyph.Look>, width: f64, size: u64, moments: u64) -> Vec<hemoglyph.Cover> {
+    let out: Vec<hemoglyph.Cover> = []
     for k in looks {
         let d = l.draw(l.icons[i], l.family.style(k, width))
         out.push(d.cover(size, .None))

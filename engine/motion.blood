@@ -1,5 +1,5 @@
 /// Motion: the moves things make, easing, and where a track is at a moment.
-namespace glyphemia
+namespace hemoglyph
 
 pub const PRESETS: str = "draw flow spin tick swing ring sway shake vibrate wobble bounce float strike press stream drip drift rise flicker burst radiate twinkle flash blink wink pulse beat breathe flap pop nudge-up nudge-down nudge-left nudge-right"
 

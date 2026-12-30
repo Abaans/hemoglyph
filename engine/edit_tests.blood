@@ -1,4 +1,4 @@
-namespace glyphemia
+namespace hemoglyph
 
 priv fn shape_of(line: str) -> Shape {
     let l = parse("icon x in=g tags=t\n  $line\n").library

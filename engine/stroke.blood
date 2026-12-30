@@ -1,5 +1,5 @@
 /// Turns a stroked path into the outline of its ink.
-namespace glyphemia
+namespace hemoglyph
 
 @derive(Copy, Eq, Show)
 pub enum Corners { Round, Sharp }

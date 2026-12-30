@@ -1,27 +1,27 @@
 /// Pictures for the window: the stage, library thumbnails and the studio's own icons.
-namespace glyphemia.studio
+namespace hemoglyph.studio
 
 /// Lays a path given in pixels over `to`, touching only the pixels it reaches.
-priv fn lay(mut to: glyphemia.Canvas, p: glyphemia.Path, ink: glyphemia.Ink, alpha: f64) {
-    let (x, y, w, h) = p.reach(glyphemia.Affine {}, to.w, to.h)
+priv fn lay(mut to: hemoglyph.Canvas, p: hemoglyph.Path, ink: hemoglyph.Ink, alpha: f64) {
+    let (x, y, w, h) = p.reach(hemoglyph.Affine {}, to.w, to.h)
     if w == 0 || h == 0 { return }
-    let c = p.cover(glyphemia.Affine.move_by(0.0 - x.to_f64(), 0.0 - y.to_f64()), w, h)
+    let c = p.cover(hemoglyph.Affine.move_by(0.0 - x.to_f64(), 0.0 - y.to_f64()), w, h)
     if alpha < 1.0 { for i in 0..c.px.len() { c.px[i] = c.px[i] * alpha.to_f32() } }
     to.paint(c, x, y, ink)
 }
 
-priv fn line(mut to: glyphemia.Canvas, a: glyphemia.Pt, b: glyphemia.Pt, width: f64, ink: glyphemia.Ink, alpha: f64) {
-    let p = glyphemia.Pen {}
+priv fn line(mut to: hemoglyph.Canvas, a: hemoglyph.Pt, b: hemoglyph.Pt, width: f64, ink: hemoglyph.Ink, alpha: f64) {
+    let p = hemoglyph.Pen {}
     p.move_to(a)
     p.line_to(b)
-    lay(mut to, glyphemia.Pen.into_path(move p).ink(glyphemia.Nib { width }), ink, alpha)
+    lay(mut to, hemoglyph.Pen.into_path(move p).ink(hemoglyph.Nib { width }), ink, alpha)
 }
 
-priv fn block(cx: f64, cy: f64, r: f64) -> glyphemia.Path { glyphemia.Shape.Rect { x: cx - r, y: cy - r, w: r * 2.0, h: r * 2.0, r: r * 0.3 }.path(0.0) }
-priv fn disc(cx: f64, cy: f64, r: f64) -> glyphemia.Path { glyphemia.Shape.Circle { c: glyphemia.pt(cx, cy), r }.path(0.0) }
+priv fn block(cx: f64, cy: f64, r: f64) -> hemoglyph.Path { hemoglyph.Shape.Rect { x: cx - r, y: cy - r, w: r * 2.0, h: r * 2.0, r: r * 0.3 }.path(0.0) }
+priv fn disc(cx: f64, cy: f64, r: f64) -> hemoglyph.Path { hemoglyph.Shape.Circle { c: hemoglyph.pt(cx, cy), r }.path(0.0) }
 
 /// Horizontal and vertical hairlines, one device pixel or two.
-priv fn rules(mut to: glyphemia.Canvas, k: f64, grid: f64, s: Skin) {
+priv fn rules(mut to: hemoglyph.Canvas, k: f64, grid: f64, s: Skin) {
     let n = grid.to_u64()
     for i in 1..n {
         let at = (i.to_f64() * k).to_u64()
@@ -34,7 +34,7 @@ priv fn rules(mut to: glyphemia.Canvas, k: f64, grid: f64, s: Skin) {
     }
 }
 
-priv fn glyphemia.Canvas.set(mut c: glyphemia.Canvas, x: u64, y: u64, i: glyphemia.Ink) {
+priv fn hemoglyph.Canvas.set(mut c: hemoglyph.Canvas, x: u64, y: u64, i: hemoglyph.Ink) {
     let at = (y * c.w + x) * 4
     if at + 3 >= c.px.len() { return }
     c.px[at] = i.r
@@ -43,20 +43,20 @@ priv fn glyphemia.Canvas.set(mut c: glyphemia.Canvas, x: u64, y: u64, i: glyphem
 }
 
 /// The open icon at `side` pixels, with the guides, the chosen layer and its handles.
-pub fn App.stage(a: App, side: u64, scale: f64) -> glyphemia.Canvas {
+pub fn App.stage(a: App, side: u64, scale: f64) -> hemoglyph.Canvas {
     let s = skin(a.dark)
     let lib = a.project.library
     let fam = lib.family
-    let out = glyphemia.Canvas.filled(side, side, s.stage)
+    let out = hemoglyph.Canvas.filled(side, side, s.stage)
     let k = side.to_f64() / fam.grid
-    let to_px = glyphemia.Affine { a: k, d: k }
+    let to_px = hemoglyph.Affine { a: k, d: k }
     let editing = !a.playing && a.t == 0.0
     if a.guides && editing {
         rules(mut out, k, fam.grid, s)
         let lo = (fam.grid - fam.live) * 0.5 * k
-        let live = glyphemia.Shape.Rect { x: lo, y: lo, w: fam.live * k, h: fam.live * k, r: 0.0 }.path(0.0)
-        lay(mut out, live.ink(glyphemia.Nib { width: scale }), s.faint, 0.55)
-        lay(mut out, glyphemia.Shape.Circle { c: glyphemia.pt(side.to_f64() * 0.5, side.to_f64() * 0.5), r: (if fam.size == 0.0 { fam.live } else { fam.size }) * k * 0.5 }.path(0.0).ink(glyphemia.Nib { width: scale }), s.faint, 0.4)
+        let live = hemoglyph.Shape.Rect { x: lo, y: lo, w: fam.live * k, h: fam.live * k, r: 0.0 }.path(0.0)
+        lay(mut out, live.ink(hemoglyph.Nib { width: scale }), s.faint, 0.55)
+        lay(mut out, hemoglyph.Shape.Circle { c: hemoglyph.pt(side.to_f64() * 0.5, side.to_f64() * 0.5), r: (if fam.size == 0.0 { fam.live } else { fam.size }) * k * 0.5 }.path(0.0).ink(hemoglyph.Nib { width: scale }), s.faint, 0.4)
     }
     let d = lib.draw(a.icon, fam.style(a.look, a.width()))
     out.paint(d.cover(side, if editing { .None } else { .Some(a.t) }), 0, 0, s.ink)
@@ -66,7 +66,7 @@ pub fn App.stage(a: App, side: u64, scale: f64) -> glyphemia.Canvas {
         if m.halo { continue }
         let chosen = a.layer == .Some(m.layer)
         if !chosen && a.hover != .Some(m.layer) { continue }
-        lay(mut out, m.path.map(to_px).ink(glyphemia.Nib { width: 1.5 * scale }), s.blood, if chosen { 1.0 } else { 0.6 })
+        lay(mut out, m.path.map(to_px).ink(hemoglyph.Nib { width: 1.5 * scale }), s.blood, if chosen { 1.0 } else { 0.6 })
     }
     if a.layer is .Some(l) && l < a.icon.layers.len() {
         let map = to_px.after(a.layer_map(l))
@@ -102,6 +102,6 @@ pub fn App.stage(a: App, side: u64, scale: f64) -> glyphemia.Canvas {
 }
 
 /// One icon as ink on nothing.
-pub fn plain(lib: glyphemia.Library, icon: glyphemia.Icon, look: glyphemia.Look, width: f64, side: u64, t: Option<f64>, ink: glyphemia.Ink) -> glyphemia.Canvas {
+pub fn plain(lib: hemoglyph.Library, icon: hemoglyph.Icon, look: hemoglyph.Look, width: f64, side: u64, t: Option<f64>, ink: hemoglyph.Ink) -> hemoglyph.Canvas {
     lib.draw(icon, lib.family.style(look, width)).cover(side, t).canvas(ink)
 }

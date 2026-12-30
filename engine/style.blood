@@ -1,5 +1,5 @@
 /// Turns a recipe into the plies of one look at one weight, at rest or mid-motion.
-namespace glyphemia
+namespace hemoglyph
 
 /// One layer in place: the centerline in canvas units, with nothing left to look up.
 pub struct Mark {

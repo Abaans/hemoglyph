@@ -1,5 +1,5 @@
 /// Changing a recipe by hand: handles, hit tests, moves and node edits, all in recipe units.
-namespace glyphemia
+namespace hemoglyph
 
 /// Something to pull on a shape.
 @derive(Copy, Eq)

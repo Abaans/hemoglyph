@@ -1,4 +1,4 @@
-library glyphemia author=Glyphemia license=MIT
+library hemoglyph author=Hemoglyph license=MIT
   grid 24
   live 23
   size 19

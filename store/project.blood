@@ -1,5 +1,5 @@
 /// A library on disk: one `.gly` file, or a folder of them read as one library.
-namespace glyphemia.store
+namespace hemoglyph.store
 
 /// Something the disk or the request made impossible, in words for the person who asked.
 pub struct Refused { pub why: str }
@@ -7,7 +7,7 @@ pub struct Refused { pub why: str }
 pub struct Source {
     pub path: str
     /// What this file alone holds. Only the first file with a `library` block sets the family.
-    pub library: glyphemia.Library
+    pub library: hemoglyph.Library
     pub leads: bool = false
 }
 
@@ -15,8 +15,8 @@ pub struct Project {
     pub root: str
     pub sources: Vec<Source> = []
     /// Every file together. Edits go through the sources; `refresh` brings this up to date.
-    pub library: glyphemia.Library = glyphemia.Library {}
-    pub findings: Vec<glyphemia.Finding> = []
+    pub library: hemoglyph.Library = hemoglyph.Library {}
+    pub findings: Vec<hemoglyph.Finding> = []
 }
 
 /// A failed file operation with what to do about it.
@@ -58,16 +58,16 @@ pub fn family_line(text: str) -> u32 {
 const FAR: f64 = 100000.0
 
 priv fn is_near(v: f64) -> bool { v.abs() <= FAR }
-priv fn is_near_pt(p: glyphemia.Pt) -> bool { is_near(p.x) && is_near(p.y) }
+priv fn is_near_pt(p: hemoglyph.Pt) -> bool { is_near(p.x) && is_near(p.y) }
 
-priv fn is_near_track(t: glyphemia.Track) -> bool {
+priv fn is_near_track(t: hemoglyph.Track) -> bool {
     for k in t.keys { if !is_near(k.v) { return false } }
-    is_near_pt(t.about ?? glyphemia.Pt {})
+    is_near_pt(t.about ?? hemoglyph.Pt {})
 }
 
-priv fn is_near_layer(l: glyphemia.Layer) -> bool {
+priv fn is_near_layer(l: hemoglyph.Layer) -> bool {
     if l.shape is .Arc { from, to, .. } { if !is_near(from) || !is_near(to) { return false } }
-    let zero = glyphemia.Pt {}
+    let zero = hemoglyph.Pt {}
     if !is_near_pt(l.at) || !is_near_pt(l.scale) || !is_near_pt(l.about ?? zero) || !is_near_pt(l.step ?? zero) { return false }
     if !is_near(l.turn) || !is_near(l.round) || !is_near(l.mirror ?? 0.0) { return false }
     let b = l.shape.path(0.0).bounds()
@@ -77,17 +77,17 @@ priv fn is_near_layer(l: glyphemia.Layer) -> bool {
 }
 
 /// Takes out layers with numbers too large to draw, and says so.
-priv fn drop_far(mut icons: Vec<glyphemia.Icon>, mut out: Vec<glyphemia.Finding>) {
+priv fn drop_far(mut icons: Vec<hemoglyph.Icon>, mut out: Vec<hemoglyph.Finding>) {
     for i in 0..icons.len() {
-        let kept: Vec<glyphemia.Layer> = []
+        let kept: Vec<hemoglyph.Layer> = []
         let all = std.mem.take(mut icons[i].layers)
         for l in all {
-            if is_near_layer(l) { kept.push(l.clone()) } else { out.push(glyphemia.Finding { level: .Error, code: "shape.range", icon: icons[i].name.clone(), line: l.line, message: "a number here is too large to draw", fix: "keep numbers between -100000 and 100000" }) }
+            if is_near_layer(l) { kept.push(l.clone()) } else { out.push(hemoglyph.Finding { level: .Error, code: "shape.range", icon: icons[i].name.clone(), line: l.line, message: "a number here is too large to draw", fix: "keep numbers between -100000 and 100000" }) }
         }
         icons[i].layers = move kept
         for t in icons[i].tracks {
             if !is_near_track(t) {
-                out.push(glyphemia.Finding { level: .Error, code: "motion.range", icon: icons[i].name.clone(), line: icons[i].line, message: "a motion key is too large to draw", fix: "keep numbers between -100000 and 100000" })
+                out.push(hemoglyph.Finding { level: .Error, code: "motion.range", icon: icons[i].name.clone(), line: icons[i].line, message: "a motion key is too large to draw", fix: "keep numbers between -100000 and 100000" })
                 icons[i].tracks = []
                 break
             }
@@ -96,8 +96,8 @@ priv fn drop_far(mut icons: Vec<glyphemia.Icon>, mut out: Vec<glyphemia.Finding>
 }
 
 /// Reads recipe text, and refuses numbers no drawing can use.
-pub fn read(text: str) -> glyphemia.Parsed {
-    let p = glyphemia.parse(text)
+pub fn read(text: str) -> hemoglyph.Parsed {
+    let p = hemoglyph.parse(text)
     drop_far(mut p.library.icons, mut p.findings)
     drop_far(mut p.library.parts, mut p.findings)
     p
@@ -107,13 +107,13 @@ pub fn read(text: str) -> glyphemia.Parsed {
 pub fn open(path: str) -> Project needs { std.sys.Fs } fails { Refused } {
     let files: Vec<str> = []
     let start = if path.ends_with(".gly") { path.clone() } else if path.ends_with("/") { "${path}icons.gly" } else { "$path/icons.gly" }
-    if !((try std.sys.Fs.exists(path)).ok() ?? false) { fail Refused { why: "`$path` does not exist; `glyphemia new $start` starts one" } }
+    if !((try std.sys.Fs.exists(path)).ok() ?? false) { fail Refused { why: "`$path` does not exist; `hemoglyph new $start` starts one" } }
     try {
         if std.sys.Fs.stat(path)?.kind is .Dir { gather(path, mut files)? } else { files.push(path.clone()) }
     } catch {
         std.sys.IoError { kind, path: at } => fail cannot("read", if at.is_empty() { path } else { at }, kind)
     }
-    if files.is_empty() { fail Refused { why: "`$path` holds no .gly files; `glyphemia new $start` starts one" } }
+    if files.is_empty() { fail Refused { why: "`$path` holds no .gly files; `hemoglyph new $start` starts one" } }
     let p = Project { root: path.clone() }
     let led = false
     for f in files {
@@ -129,7 +129,7 @@ pub fn open(path: str) -> Project needs { std.sys.Fs } fails { Refused } {
         }
         let line = family_line(text)
         let leads = !led && line > 0
-        if led && line > 0 { p.findings.push(glyphemia.Finding { level: .Error, code: "family.shared", file: f.clone(), line, message: "another file already has the `library` block", fix: "keep one `library` block and remove this one" }) }
+        if led && line > 0 { p.findings.push(hemoglyph.Finding { level: .Error, code: "family.shared", file: f.clone(), line, message: "another file already has the `library` block", fix: "keep one `library` block and remove this one" }) }
         if leads { led = true }
         p.sources.push(Source { path: f.clone(), library: got.library, leads })
     }
@@ -138,13 +138,13 @@ pub fn open(path: str) -> Project needs { std.sys.Fs } fails { Refused } {
 }
 
 /// One name, defined by two files.
-priv fn shared(name: str, first: str, second: str, line: u32) -> glyphemia.Finding {
-    glyphemia.Finding { level: .Error, code: "name.shared", icon: name.clone(), file: second.clone(), line, message: "`$name` is already in $first", fix: "rename or remove one; name its file as the library to change only that one" }
+priv fn shared(name: str, first: str, second: str, line: u32) -> hemoglyph.Finding {
+    hemoglyph.Finding { level: .Error, code: "name.shared", icon: name.clone(), file: second.clone(), line, message: "`$name` is already in $first", fix: "rename or remove one; name its file as the library to change only that one" }
 }
 
 /// Rebuilds the merged library from the sources.
 pub fn Project.refresh(mut p: Project) {
-    let all = glyphemia.Library {}
+    let all = hemoglyph.Library {}
     let icons: Map<str, u64> = Map.new()
     let parts: Map<str, u64> = Map.new()
     p.findings = [f.clone() for f in p.findings if f.code != "name.shared" && !f.code.starts_with("use.")]
@@ -185,7 +185,7 @@ priv fn Project.place_uses(mut p: Project, from: u64) {
     }
 }
 
-priv fn uses_of(i: glyphemia.Icon, path: str, mut out: Vec<(str, str, u32, str)>) {
+priv fn uses_of(i: hemoglyph.Icon, path: str, mut out: Vec<(str, str, u32, str)>) {
     for y in i.layers { if y.shape is .Use(part) { out.push((i.name.clone(), part.clone(), y.line, path.clone())) } }
 }
 
@@ -223,7 +223,7 @@ pub fn Project.holders(p: Project, name: str) -> Vec<str> {
 }
 
 /// Follows icons through their motion, with every finding placed in its file.
-pub fn Project.feel(p: Project, only: Vec<u64>) -> Vec<glyphemia.Felt> needs { std.tasks.Tasks } {
+pub fn Project.feel(p: Project, only: Vec<u64>) -> Vec<hemoglyph.Felt> needs { std.tasks.Tasks } {
     let out = feel(p.library, only)
     for k in 0..only.len() {
         let (s, _) = p.home_of(only[k])
@@ -233,8 +233,8 @@ pub fn Project.feel(p: Project, only: Vec<u64>) -> Vec<glyphemia.Felt> needs { s
 }
 
 /// Measures icons and places every finding in the file its icon came from, even when files share a name.
-pub fn Project.inspect(p: Project, only: Vec<u64>) -> Vec<glyphemia.Finding> needs { std.tasks.Tasks } {
-    let out: Vec<glyphemia.Finding> = []
+pub fn Project.inspect(p: Project, only: Vec<u64>) -> Vec<hemoglyph.Finding> needs { std.tasks.Tasks } {
+    let out: Vec<hemoglyph.Finding> = []
     let reports = inspect(p.library, only)
     let seen: Map<str, u64> = Map.new()
     for i in only { seen.insert(p.library.icons[i].name.clone(), (seen.lookup(p.library.icons[i].name) ?? 0) + 1) }
@@ -251,7 +251,7 @@ pub fn Project.inspect(p: Project, only: Vec<u64>) -> Vec<glyphemia.Finding> nee
         if (seen.lookup(name) ?? 0) > 1 { reports[k].name = "$name in ${p.sources[s].path}" }
         whose.insert(reports[k].name.clone(), only[k])
     }
-    for f in glyphemia.copies(reports) {
+    for f in hemoglyph.copies(reports) {
         let g = f.clone()
         if whose.lookup(f.icon) is .Some(i) {
             g.icon = p.library.icons[i].name.clone()
@@ -264,8 +264,8 @@ pub fn Project.inspect(p: Project, only: Vec<u64>) -> Vec<glyphemia.Finding> nee
 }
 
 /// Lines a save would drop, because the reader could not use them. `except` names drawings being replaced or removed.
-pub fn Project.unread(p: Project, touched: Vec<u64>, except: Vec<str>) -> Vec<glyphemia.Finding> {
-    let out: Vec<glyphemia.Finding> = []
+pub fn Project.unread(p: Project, touched: Vec<u64>, except: Vec<str>) -> Vec<hemoglyph.Finding> {
+    let out: Vec<hemoglyph.Finding> = []
     for f in p.findings {
         if !(f.level is .Error) || f.code.starts_with("name.") || f.code.starts_with("use.") { continue }
         if !f.icon.is_empty() && except.contains(f.icon) { continue }
@@ -343,7 +343,7 @@ priv fn Project.new_file(p: Project, path: str) -> str fails { Refused } {
 
 /// Adds icons and parts, replacing those whose names exist. New ones go to `into`,
 /// or beside the icons they came with when those all live in one file, or to the last file.
-pub fn Project.upsert(mut p: Project, extra: glyphemia.Library, into: Option<str>) -> Change fails { Refused } {
+pub fn Project.upsert(mut p: Project, extra: hemoglyph.Library, into: Option<str>) -> Change fails { Refused } {
     let c = Change {}
     let home = p.sources.len() - 1
     let beside: Vec<u64> = []
@@ -358,7 +358,7 @@ pub fn Project.upsert(mut p: Project, extra: glyphemia.Library, into: Option<str
             }
         }
         if !hit {
-            p.sources.push(Source { path: p.new_file(path)?, library: glyphemia.Library {} })
+            p.sources.push(Source { path: p.new_file(path)?, library: hemoglyph.Library {} })
             home = p.sources.len() - 1
         }
     }
@@ -397,7 +397,7 @@ priv fn Project.forget(mut p: Project, name: str, source: u64) {
 }
 
 /// Names whose words match every word of `query`, best first. An empty query lists everything.
-pub fn search(l: glyphemia.Library, query: str) -> Vec<u64> {
+pub fn search(l: hemoglyph.Library, query: str) -> Vec<u64> {
     let low: str = query.lower()
     let words: Vec<str> = []
     for w in low.split(" ") { if !w.is_empty() { words.push(w.clone()) } }

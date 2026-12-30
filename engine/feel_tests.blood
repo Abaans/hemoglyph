@@ -1,5 +1,5 @@
 /// The watcher has to catch what is wrong, and to say nothing about what is right.
-namespace glyphemia
+namespace hemoglyph
 
 priv fn sensed(name: str, body: str) -> Vec<str> {
     let l = only("icon $name in=x tags=y,z\n$body")
