@@ -498,22 +498,29 @@ pub fn copies(reports: Vec<Report>) -> Vec<Finding> {
             first.insert(whole, i)
         }
     }
+    // In order of ink, each icon meets only the few after it that hold nearly as much.
     let ink = [mass(r.signature) for r in reports]
-    let rough = [coarse(r.signature) for r in reports]
-    for i in 0..reports.len() {
-        if ink[i] == 0.0 { continue }
-        for j in (i + 1)..reports.len() {
+    let line = [i for i in 0..reports.len() if ink[i] > 0.0]
+    line.sort_by { a, b => if ink[a] < ink[b] { .Less } else if ink[a] > ink[b] { .Greater } else { a.cmp(b) } }
+    let rough = [coarse(reports[i].signature) for i in line]
+    let near: Vec<(u64, u64, f32)> = []
+    for x in 0..line.len() {
+        let i = line[x]
+        for y in (x + 1)..line.len() {
+            let j = line[y]
             // Overlap can only be high when the amounts of ink are close.
-            if ink[j] < ink[i] * 0.88 || ink[i] < ink[j] * 0.88 { continue }
+            if ink[i] < ink[j] * 0.91 { break }
             // No more ink can be shared than the coarser picture allows.
             let most: f32 = 0.0
-            for k in 0..COARSE * COARSE { most += std.f32.min(rough[i][k], rough[j][k]) }
+            for k in 0..COARSE * COARSE { most += std.f32.min(rough[x][k], rough[y][k]) }
             if most < (ink[i] + ink[j] - most) * 0.91 { continue }
             if (reports[i].path == reports[j].path && reports[i].solid == reports[j].solid) || (reports[i].signed && reports[j].signed) { continue }
             let s = overlap(reports[i].signature, reports[j].signature)
-            if s > 0.92 { out.push(Finding { level: .Warning, code: "duplicate.near", icon: reports[j].name.clone(), message: "covers ${short(s.to_f64() * 100.0, 1)}% of the same ink as `${reports[i].name}`", fix: "make the difference easier to see" }) }
+            if s > 0.92 { near.push((std.num.min(i, j), std.num.max(i, j), s)) }
         }
     }
+    near.sort_by { a, b => if a.0 != b.0 { a.0.cmp(b.0) } else { a.1.cmp(b.1) } }
+    for (i, j, s) in near { out.push(Finding { level: .Warning, code: "duplicate.near", icon: reports[j].name.clone(), message: "covers ${short(s.to_f64() * 100.0, 1)}% of the same ink as `${reports[i].name}`", fix: "make the difference easier to see" }) }
     out
 }
 
