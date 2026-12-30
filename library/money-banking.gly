@@ -316,7 +316,7 @@ icon donation-box in=finance tags=charity,give,collection,heart,contribute
   path M12 19C9.75 17.4 8.75 16.4 8.75 15.1A1.7 1.7 0 0 1 12 14.4A1.7 1.7 0 0 1 15.25 15.1C15.25 16.4 14.25 17.4 12 19z full w=0
   key scale 0:1 .38:1 .46:1.2:out .6:1:sine 1:1 about=12,16.5
 
-icon card-swipe in=finance tags=magstripe,reader,payment,credit-card,checkout
+icon card-swipe in=finance tags=magstripe,reader,payment,credit-card,checkout,swipe-card
   motion 2200
   path M4.75 13.5V5a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v8.5 body
   key x 0:0 .15:-2:sine .3:-2 .55:2 .68:2 .9:0:sine 1:0

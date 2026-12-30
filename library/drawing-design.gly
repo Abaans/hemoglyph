@@ -32,7 +32,7 @@ icon path-join in=editing tags=vector,connect,endpoints,merge,nodes fit=auto
   circle 15.5 7.75 2 full w=0 apart
   key x 0:0 .1:0 .3:-1.6:in .5:-1.6 .7:0:sine 1:0
 
-icon cut-line in=editing tags=scissors,coupon,dashed,trim,snip
+icon cut-line in=editing tags=scissors,coupon,dashed,trim,snip,cut-here
   motion 1400
   circle 5 16.25 2.25
   key turn 0:0 .25:-14:sine .5:0:in .75:-14:sine 1:0:in about=10,11.8
@@ -915,7 +915,7 @@ icon art-portfolio in=editing tags=folder,case,carry,artwork,student
   line 2.75 12.25 7.25 7 cut
   line 21.25 12.25 16.75 7 cut
 
-icon color-pencils in=editing tags=colored,coloring,set,art,school
+icon color-pencils in=editing tags=colored,coloring,set,art,school,colored-pencils
   motion 2400
   path M2.5 21V9.5L4.75 5L7 9.5V21z r=.6
   key y 0:0 .05:0 .14:-1.75:throw .23:0:fall 1:0
@@ -1055,16 +1055,6 @@ icon cmyk in=editing tags=print,process-color,inks,cyan,four-color
   circle 15.5 15.5 5.75 line
   key x 0:0 .08:0 .28:1.25:sine .4:1.25 .6:0:sine 1:0
   key y 0:0 .08:0 .28:1.25:sine .4:1.25 .6:0:sine 1:0
-
-icon gate-fold in=editing tags=brochure,leaflet,pamphlet,panels,flyer
-  motion 2800
-  rect 8 5 8 14 .5
-  path M8 5L2.75 2.75V21.25L8 19z r=.75
-  key wide 0:1 .1:1 .35:-.9 .5:-.9 .8:1 1:1 about=8,12
-  path M16 5L21.25 2.75V21.25L16 19z r=.75
-  key wide 0:1 .1:1 .35:-.9 .5:-.9 .8:1 1:1 about=16,12
-  dot 12 9.5 1.5
-  line 10.75 14.5 13.25 14.5
 
 icon saddle-stitch in=editing tags=booklet,staples,binding,zine,brochure
   motion 2200

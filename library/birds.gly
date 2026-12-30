@@ -987,7 +987,7 @@ icon birdcage in=animals tags=cage,canary,pet-bird,trapped,wire
   line 12 3.5 12 18 only=duo
   line 15.75 4.7 15.75 18 cut
 
-icon birdbath in=places tags=garden,basin,water,stone,splash
+icon birdbath in=places tags=garden,basin,water,stone,splash,bird-bath
   motion 1800
   use birds-tiny at=-.25,-4.75 scale=.85
   key turn 0:0 .08:10:sine .16:-10:sine .24:10:sine .32:-10:sine .4:8:sine .5:0:sine 1:0 about=12,10

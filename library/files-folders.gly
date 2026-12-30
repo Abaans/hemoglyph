@@ -369,7 +369,7 @@ icon folder-image in=files tags=pictures,photos,gallery,album,directory
   dot 16.25 10.5 1.4 inside=0,0,24,14.75
   key y 0:0 .1:0 .32:6:in .42:6 .72:0:out 1:0
 
-icon folder-music in=files tags=songs,audio,playlist,library,directory
+icon folder-music in=files tags=songs,audio,playlist,library,directory,music-folder
   motion 1700
   use office-folder
   ellipse 9.25 15.75 1.75 1.5 full w=0
@@ -830,16 +830,6 @@ icon hole-punched-paper in=files tags=loose-leaf,punched,binder-paper,two-holes,
   line 12 12.25 16 12.25 held
   line 12 15.25 14.5 15.25 held
 
-icon trifold-leaflet in=files tags=brochure,pamphlet,folded-paper,flyer,letter-fold
-  motion 2600
-  path M9 4.75H15V21.25H9z r=.25
-  path M9 4.75L3.25 2.75V19.25L9 21.25z r=.5
-  key wide 0:1 .1:1 .36:.3:sine .52:.3 .8:1:sine 1:1 about=9,12
-  path M15 4.75L20.75 2.75V19.25L15 21.25z r=.5
-  key wide 0:1 .1:1 .36:.3:sine .52:.3 .8:1:sine 1:1 about=15,12
-  line 9 4.75 9 21.25 cut only=filled
-  line 15 4.75 15 21.25 cut only=filled
-
 icon page-size in=files tags=dimensions,a4,letter,format,measure
   motion 2300
   path M9.75 7H14.5L20.75 13.25V19.25A2 2 0 0 1 18.75 21.25H9.75A2 2 0 0 1 7.75 19.25V9A2 2 0 0 1 9.75 7z r=.5
@@ -977,13 +967,6 @@ icon project-folder in=files tags=board,plan,kanban,tasks,directory
   key x 0:0 .1:0 .34:3.5:sine .6:3.5 .84:0:sine 1:0
   key y 0:0 .1:0 .34:4:sine .6:4 .84:0:sine 1:0
   rect 14.25 10 2.5 3 .5 full w=0 held
-
-icon downloads-folder in=files tags=download,saved-files,incoming,directory,received
-  motion 1900
-  use office-folder
-  path M12 9.5V14M9.75 12L12 14.25L14.25 12
-  key y 0:0 .1:0 .24:-1:sine .42:.4:in .54:0:sine 1:0
-  path M8 14.5V15.25A1.5 1.5 0 0 0 9.5 16.75H14.5A1.5 1.5 0 0 0 16 15.25V14.5
 
 icon desktop-folder in=files tags=computer,monitor,screen,workspace,directory
   motion 2400

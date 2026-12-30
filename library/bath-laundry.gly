@@ -240,7 +240,7 @@ icon clean-shirt in=home tags=fresh-laundry,washed,spotless,t-shirt fit=auto
   use sign-sparkle over at=6,5.5 scale=.8
   play twinkle
 
-icon dirty-shirt in=home tags=stained,laundry,spill,messy,t-shirt fit=auto
+icon dirty-shirt in=home tags=stained,laundry,spill,messy,t-shirt,stained-shirt fit=auto
   motion 2000
   use t-shirt held
   path M10 10.5c1.25-1.25 2.25.25 3.5 0s2.25 1.25 1.25 2.5.25 2-1 3-2-.5-3.25 0-1.75-1-1.5-2.25-.25-2 1-3.25z full w=0

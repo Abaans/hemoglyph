@@ -834,7 +834,7 @@ icon shield-bolt in=security tags=instant,power,ddos,protection,security
   use sign-bolt
   key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
 
-icon shield-bug in=security tags=virus,malware,threat,protection,security
+icon shield-bug in=security tags=virus,malware,threat,protection,security,insect-shield
   motion 1500
   use technology-shield
   use sign-bug at=0,-.25

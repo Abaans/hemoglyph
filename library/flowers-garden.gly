@@ -426,7 +426,7 @@ icon flower-shop in=garden tags=florist,store,stall,market,blooms fit=auto
   use flowers-garden-mini at=0,3 scale=.8
   play sway by=8 about=12,21.25
 
-icon flower-bulb in=garden tags=bulb,tulip,daffodil,planting,autumn fit=auto
+icon flower-bulb in=garden tags=bulb,tulip,daffodil,planting,autumn,sprouting-bulb fit=auto
   motion 3200
   path M12 8.5C13 10.75 18.25 11.5 18.25 15C18.25 17.5 15.5 19 12 19S5.75 17.5 5.75 15C5.75 11.5 11 10.75 12 8.5z r=.8
   path M12 12C10.25 13.5 9.75 15.75 10.25 19M12 12C13.75 13.5 14.25 15.75 13.75 19
@@ -529,24 +529,6 @@ icon flower-pot in=garden tags=potted,bloom,terracotta,windowsill,plant fit=auto
   play sway by=4 about=12,14.25 delay=.06
   path M12 14C12.5 11.5 14.5 10.25 17.5 10.5C17 13 15 14.25 12 14z full w=0
   play sway by=4 about=12,14.25 delay=.06
-
-icon pollination in=garden tags=bee,flower,nectar,pollinator,spring fit=auto
-  motion 2400
-  use flower at=-3.5,4.5 scale=.7 held
-  ellipse 18 6.75 3.5 2.5 full w=0
-  key x 0:0 .25:-1.25:sine .5:-1.75:sine .75:-.5:sine 1:0:sine
-  key y 0:0 .25:1:sine .5:2:sine .75:.25:sine 1:0:sine
-  line 18.5 3.5 18.5 9.5 cut
-  key x 0:0 .25:-1.25:sine .5:-1.75:sine .75:-.5:sine 1:0:sine
-  key y 0:0 .25:1:sine .5:2:sine .75:.25:sine 1:0:sine
-  path M17 4C14.75 4 14 2.5 14.5 1C16.5 1 17.5 2.25 17 4z full w=0 at=.25,.25
-  key x 0:0 .25:-1.25:sine .5:-1.75:sine .75:-.5:sine 1:0:sine
-  key y 0:0 .25:1:sine .5:2:sine .75:.25:sine 1:0:sine
-  play flap times=6 about=17.25,4.25
-  path M17.75 4C17.75 2 19.25 1 21 1.5C21.25 3.25 19.75 4.5 17.75 4z full w=0 at=.25,.25
-  key x 0:0 .25:-1.25:sine .5:-1.75:sine .75:-.5:sine 1:0:sine
-  key y 0:0 .25:1:sine .5:2:sine .75:.25:sine 1:0:sine
-  play flap times=6 about=18,4.25
 
 icon lily in=garden tags=flower,trumpet,easter,madonna,bloom fit=auto
   motion 3000
@@ -1130,7 +1112,7 @@ icon polytunnel in=garden tags=hoop-house,greenhouse,tunnel,growing,nursery fit=
   path M9 17.25C7 17.25 6 16 6 14C8 14 9 15.25 9 17.25zM9 16C9 14 10 12.75 12 12.75C12 14.75 11 16 9 16z full w=.4
   key scale 0:.4 .1:.4 .5:1.08:out .6:1:sine .9:1 1:.4:in about=9,20.5
 
-icon seed-tray in=garden tags=propagator,seedlings,cells,starting,nursery fit=auto
+icon seed-tray in=garden tags=propagator,seedlings,cells,starting,nursery,seedling-tray fit=auto
   motion 3000
   path M2.75 13h18.5l-1 6.25a2 2 0 0 1-2 1.75H5.75a2 2 0 0 1-2-1.75z r=.8
   path M9 13V21M15 13V21
@@ -1156,18 +1138,6 @@ icon garden-gnome in=garden tags=gnome,dwarf,ornament,hat,yard fit=auto
   path M7 10.5C7.75 7.25 9.5 5 14.75 2.5C14.25 5.25 16.5 7.5 17 10.5z over r=.6
   play ring by=5 about=12,10.5
   circle 12 11.75 1.75 full over w=0
-
-icon bird-bath in=garden tags=water,basin,pedestal,wildlife,yard fit=auto
-  motion 2000
-  path M3 9.5h18C20.5 12.5 17.5 14.25 13.75 14.25h-3.5C6.5 14.25 3.5 12.5 3 9.5z r=.8
-  path M10.5 14.25h3L14.25 19h-4.5z full r=.3 w=.6
-  line 7.5 20.75 16.5 20.75 line w=1.5
-  dot 12 6 1
-  play burst by=0,1
-  dot 8.5 5 .9
-  play burst by=-1.75,2 delay=.35
-  dot 15.5 5 .9
-  play burst by=1.75,2 delay=.65
 
 icon garden-pond in=garden tags=water,cattail,reeds,pool,lily fit=auto
   motion 3200

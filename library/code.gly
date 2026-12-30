@@ -269,12 +269,6 @@ icon hexadecimal in=development tags=hex,base-16,number,address,prefix
   line 21.25 10.5 14 19
   key y 0:0 .26:0 .36:-2.25:throw .46:0:fall 1:0
 
-icon null in=development tags=empty,nothing,none,undefined,void
-  motion 2200
-  circle 12 12 7.75 line
-  line 20.25 3.75 3.75 20.25
-  key draw 0:0 .1:0 .42:1 .9:1 1:2
-
 icon boolean in=development tags=true,false,logic,data-type
   motion 2200
   rect 2.75 5.75 18.5 12.5 3

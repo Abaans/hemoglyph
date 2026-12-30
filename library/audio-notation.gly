@@ -696,12 +696,6 @@ icon music-cloud in=music tags=streaming,online-music,library,note
   use audio-notation-mini-cut at=0,1.25 scale=.95
   key turn 0:0 .25:-9:sine .5:0:sine .75:9:sine 1:0:sine about=10.5,16
 
-icon music-folder in=music tags=songs,directory,tracks,sound-library
-  motion 1800
-  use office-folder held
-  use audio-notation-mini-cut at=-.5,1.5 scale=.95
-  key turn 0:0 .25:-9:sine .5:0:sine .75:9:sine 1:0:sine about=10,16.5
-
 icon music-video in=music tags=clip,film,song,screen,visual
   motion 1600
   rect 2.75 4.25 18.5 15.5 2.5
@@ -1203,7 +1197,7 @@ icon shock-mount in=music tags=spider,cradle,condenser-mic,studio,suspension
   line 12 17.25 12 21.25 line held apart
   line 8 21.25 16 21.25 held
 
-icon gooseneck-microphone in=music tags=conference-mic,podium,lectern,desk-mic,meeting
+icon gooseneck-microphone in=music tags=conference-mic,podium,lectern,desk-mic,meeting,conference-microphone
   motion 2600
   rect 4 17.25 13 4 1.5
   path M9 17.25V11C9 6.5 11.5 5 14.75 5 line
@@ -1244,7 +1238,7 @@ icon press-microphones in=music tags=interview,press-conference,news,statement,m
   rect 9.5 3 5 6 2.5 full w=0 turn=28 about=12,24
   key turn 0:0 .35:0 .43:-4:out .6:0:sine 1:0 about=12,24
 
-icon interview-microphone in=music tags=reporter,news-mic,flag-cube,journalist,broadcast
+icon interview-microphone in=music tags=reporter,news-mic,flag-cube,journalist,broadcast,news-microphone
   motion 2400
   key turn 0:0 .2:-10:sine .45:-10 .7:0:sine 1:0 about=12,21.25
   path M7.5 9V7a4.5 4.5 0 0 1 9 0v2z

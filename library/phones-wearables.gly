@@ -939,14 +939,6 @@ icon vr-face in=devices tags=virtual-reality,wearing-headset,player,goggles,meta
   key x 0:0 .2:-1.5:sine .5:6:sine .75:0:sine 1:0
   path M9 16.75a4.5 4.5 0 0 0 6 0 held
 
-icon eye-tracking in=devices tags=gaze,look,focus,pupil,vr
-  motion 2800
-  path M2.75 7V5A2.25 2.25 0 0 1 5 2.75H7 held mirror=12
-  path M2.75 17V19A2.25 2.25 0 0 0 5 21.25H7 held mirror=12
-  path M4 12C6 8.75 8.75 7.25 12 7.25S18 8.75 20 12C18 15.25 15.25 16.75 12 16.75S6 15.25 4 12z
-  dot 12 12 2
-  key x 0:0 .15:0 .22:-2.5:out .42:-2.5 .5:2.5:out .7:2.5 .78:0:out 1:0
-
 icon remote-signal in=devices tags=infrared,ir,control,tv,point
   motion 1700
   rect 5.5 7.25 7 14 2.25 turn=35 about=9,14.25

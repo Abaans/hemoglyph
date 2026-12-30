@@ -656,7 +656,7 @@ icon signpost in=travel tags=directions,sign,guide,way
   line 12 10 12 12.75 line
   line 12 17.25 12 21.25 line
 
-icon tent in=travel tags=camping,camp,outdoor,shelter
+icon tent in=travel tags=camping,camp,outdoor,shelter,tipi
   motion 2800
   path M12 5.75L19.75 20.25H4.25z body
   line 10.5 2.95 19.75 20.25 line

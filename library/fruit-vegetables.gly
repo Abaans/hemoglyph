@@ -1108,7 +1108,7 @@ icon oyster-mushroom in=food tags=fungus,cluster,shelf,vegan,asian fit=auto
   path M9.25 15V10.5M6.25 10.25 5.75 8.75
   play sway by=4 about=9.5,21
 
-icon porcini in=food tags=mushroom,boletus,cep,fungus,forest fit=auto
+icon porcini in=food tags=mushroom,boletus,cep,fungus,forest,boletus fit=auto
   motion 1900
   path M9.25 9.75c-.25 2.5-3 4-3 7.25 0 2.75 2.25 4.25 5.75 4.25s5.75-1.5 5.75-4.25c0-3.25-2.75-4.75-3-7.25 body
   key wide 0:1 .22:1.08:sine .4:.96:out .55:1.02:sine .68:1:sine 1:1 about=12,21.25
@@ -1145,14 +1145,6 @@ icon fruit-skewer in=food tags=kebab,stick,fruit-salad,party,snack fit=auto
   rect 5.25 14.25 5 5 1 over at=-.25,-.25 turn=-45 about=7.75,16.75
   key x 0:0 .4:0 .55:1 .75:0:out 1:0
   key y 0:0 .4:0 .55:-1 .75:0:out 1:0
-
-icon apple-worm in=food tags=maggot,wormy,rotten,fruit,pest fit=auto
-  motion 2400
-  path M10.5 7.75c-1.2-.8-2.3-1.25-3.5-1.25-2.75 0-4.25 2.4-4.25 5.6 0 4.6 2.35 9.15 5.1 9.15 1.15 0 1.75-.7 2.65-.7s1.5.7 2.65.7c2.75 0 5.1-4.55 5.1-9.15 0-3.2-1.5-5.6-4.25-5.6-1.2 0-2.3.45-3.5 1.25z
-  path M10.5 7.75c0-2.25.75-4 2.25-5 line
-  dot 11.25 13.75 1.75
-  path M11.25 13.75c1.75 2 4 2 5.25 0s3.25-2.25 4.75-1.25 line over w=1.8
-  key wide 0:1 .2:.75:sine .45:1.06:out .6:.98:sine .72:1:sine 1:1 about=11.25,13.75
 
 icon endive in=food tags=chicory,salad,leaf,witloof,vegetable fit=auto
   motion 2400

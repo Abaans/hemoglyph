@@ -244,7 +244,7 @@ icon folder-user in=files tags=personal,owner,home-directory,directory,storage
   circle 12 8.9 2.25 full over w=0 at=7.75,6
   key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
 
-icon folder-download in=files tags=save,get,arrow-down,directory,storage
+icon folder-download in=files tags=save,get,arrow-down,directory,storage,downloads-folder
   motion 1500
   use office-folder
   path M12 9.75V17M8.25 13.75L12 17.5L15.75 13.75 inside=3.5,8.5,20.5,18.5

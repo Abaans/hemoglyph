@@ -246,22 +246,6 @@ icon body-scanner in=security tags=airport-security,full-body,arms-up,screening,
   path M12 14.5L10.25 18 cut w=1.2 held
   path M12 14.5L13.75 18 cut w=1.2 held
 
-icon swipe-card in=security tags=magstripe,card-reader,access,pay,slot
-  motion 2200
-  path M4.75 16V5.25a2 2 0 0 1 2-2H17.25a2 2 0 0 1 2 2V16 body
-  key x 0:0 .1:0 .25:-1.75:sine .5:1.75:in .65:1.75 .9:0:sine 1:0
-  rect 4.75 6.25 14.5 2.75 full only=outline w=0
-  key x 0:0 .1:0 .25:-1.75:sine .5:1.75:in .65:1.75 .9:0:sine 1:0
-  rect 4.75 6.25 14.5 2.75 full only=duo w=0
-  key x 0:0 .1:0 .25:-1.75:sine .5:1.75:in .65:1.75 .9:0:sine 1:0
-  line 4.75 7.75 19.25 7.75 cut only=filled w=1.4
-  key x 0:0 .1:0 .25:-1.75:sine .5:1.75:in .65:1.75 .9:0:sine 1:0
-  line 8 11.75 11 11.75
-  key x 0:0 .1:0 .25:-1.75:sine .5:1.75:in .65:1.75 .9:0:sine 1:0
-  rect 2 16 20 5.25 1.75 over
-  dot 18.25 18.6 1.1
-  key scale 0:1 .5:1 .56:1.6:out .72:1:sine 1:1
-
 icon badge-reader in=security tags=access-control,tap-in,door-entry,proximity,employee
   motion 2400
   rect 2.75 3.75 6.5 16.5 2.25
@@ -300,17 +284,6 @@ icon bollard in=security tags=posts,rising,street,traffic-barrier,pedestrian
   line 17.5 11.75 21 11.75 inside=0,0,24,20
   key y 0:0 .1:0 .35:9 .55:9 .85:0 1:0
   line 1.25 20 22.75 20
-
-icon velvet-rope in=security tags=stanchion,vip,queue,red-carpet,exclusive
-  motion 2600
-  line 4.75 6 4.75 20.25
-  line 19.25 6 19.25 20.25
-  dot 4.75 4.75 1.9
-  dot 19.25 4.75 1.9
-  line 2.25 20.25 7.25 20.25
-  line 16.75 20.25 21.75 20.25
-  path M4.75 8.5C7 16 17 16 19.25 8.5 line w=1.5
-  key tall 0:1 .12:.8:sine .28:1.12:sine .44:.93:sine .6:1.03:sine .72:1:sine 1:1 about=12,8.5
 
 icon guard-booth in=security tags=gatehouse,checkpoint,sentry-box,parking,entry
   motion 3000
@@ -499,18 +472,6 @@ icon authenticator in=security tags=two-step,verification-app,time-code,mfa,logi
   dot 12 16.75 1
   dot 15 16.75 1
 
-icon one-time-code in=security tags=otp,verification-code,pin,sms-code,confirm
-  motion 2600
-  rect 1.75 7.25 5 9.5 1.5
-  rect 9.5 7.25 5 9.5 1.5
-  rect 17.25 7.25 5 9.5 1.5
-  dot 4.25 12 1.1
-  key scale 0:0 .1:0 .18:1.15:out .24:1 .9:1 1:0:in
-  dot 12 12 1.1
-  key scale 0:0 .28:0 .36:1.15:out .42:1 .9:1 1:0:in
-  line 19.75 10.5 19.75 13.5
-  play blink times=3
-
 icon token-fob in=security tags=otp-token,keychain,passcode-generator,bank,login
   motion 2800
   circle 4.5 12 2.75 line
@@ -533,7 +494,7 @@ icon password-reset in=security tags=forgot-password,recover,change,new-password
   dot 12 12 1.3
   dot 16 12 1.3
 
-icon iris-scan in=security tags=eye-scan,retina,biometric,recognition,identity
+icon iris-scan in=security tags=eye-scan,retina,biometric,recognition,identity,eye-tracking
   motion 2600
   path M3 7.5V5A2 2 0 0 1 5 3H7.5 line held
   path M16.5 3H19A2 2 0 0 1 21 5V7.5 line held
@@ -687,7 +648,7 @@ icon account-owner in=security tags=admin,crown,super-user,leader,role
   circle 12 10.75 3
   path M4.75 20C4.75 17.5 7.5 16 12 16S19.25 17.5 19.25 20A1.5 1.5 0 0 1 17.75 21.5H6.25A1.5 1.5 0 0 1 4.75 20z
 
-icon age-restriction in=security tags=18-plus,adults-only,minors,age-gate,rating
+icon age-restriction in=security tags=18-plus,adults-only,minors,age-gate,rating,eighteen-plus
   motion 2400
   circle 12 12 9.25
   path M7 9.75L9 8.25V16 cut held
@@ -935,14 +896,6 @@ icon impostor in=security tags=impersonation,identity-theft,mask,fake,two-faced
   key x 0:0 .12:0 .35:-6:sine .6:-6 .85:0:sine 1:0
   key y 0:0 .12:0 .35:-4.5:sine .6:-4.5 .85:0:sine 1:0
 
-icon panic-button in=security tags=emergency,alarm,help,mushroom-button,duress fit=auto
-  motion 1800
-  rect 2.75 15 18.5 6.25 1.75
-  path M9 15V11H15V15 line inside=0,0,24,15 apart
-  key y 0:0 .1:0 .22:2:in .4:2 .55:-.2:out .65:0:sine 1:0
-  path M4.5 11C4.5 7 7.5 4.25 12 4.25S19.5 7 19.5 11z full r=.75 w=0
-  key y 0:0 .1:0 .22:2:in .4:2 .55:-.2:out .65:0:sine 1:0
-
 icon fire-alarm in=security tags=pull-station,pull-handle,evacuate,emergency,building
   motion 2400
   rect 4 2.75 16 18.5 2.5
@@ -1044,14 +997,6 @@ icon security-audit in=security tags=assessment,compliance,inspection,review,pen
   path M12 10.25l3.75 1.35v3c0 2.2-1.5 3.6-3.75 4.5c-2.25-.9-3.75-2.3-3.75-4.5v-3z full r=.5 w=0
   path M10.4 14.6L11.6 15.75L13.7 13.25
   key draw 0:0 .12:0 .4:1 .88:1 1:2:in
-
-icon shush in=security tags=quiet,secret,hush,finger-on-lips,silence
-  motion 2400
-  circle 12 11 8.25
-  dot 8.5 8.5
-  dot 15.5 8.5
-  path M10.4 22V14.25a1.6 1.6 0 0 1 3.2 0V22 body over inside=0,0,24,22.75
-  key y 0:3 .15:3 .35:0:out .85:0 1:3:sine
 
 icon burn-after-reading in=security tags=self-destruct,burning-letter,destroy-evidence,disappearing-message,secret
   motion 1300
@@ -1184,15 +1129,6 @@ icon undercover in=security tags=spy,newspaper,stakeout,hiding,surveillance
   key x 0:0 .28:0 .36:-.9:sine .46:-.9 .56:.9:sine .66:.9 .76:0:sine 1:0
   line 5.5 17.75 8.75 17.75
   line 15.25 17.75 18.5 17.75
-
-icon disguise in=security tags=fake-nose,mustache,glasses,costume,incognito
-  motion 2400
-  key y 0:0 .1:.5:sine .22:-.5:sine .34:.5:sine .46:-.25:sine .58:0:sine 1:0
-  circle 6.5 8 3.75
-  circle 17.5 8 3.75
-  path M10.25 7.75C11 6.75 13 6.75 13.75 7.75 line
-  path M11 9.5H13C13 11.5 14.75 12.5 14.5 14C14.25 15.25 9.75 15.25 9.5 14C9.25 12.5 11 11.5 11 9.5z full r=.5 w=0
-  path M12 17C10.5 15.75 8 15.75 6.5 17.5C5.75 18.25 4.75 18.5 3.75 18C5 20.5 9.75 21 12 18.75C14.25 21 19 20.5 20.25 18C19.25 18.5 18.25 18.25 17.5 17.5C16 15.75 13.5 15.75 12 17z full r=.4 w=0
 
 icon ball-and-chain in=security tags=prisoner,shackled,burden,captive,iron-ball
   motion 2200

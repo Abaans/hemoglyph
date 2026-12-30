@@ -772,12 +772,6 @@ icon fuse in=home tags=cartridge,blown,electrical,protection,circuit fit=auto
   path M6.75 12h2.5l1.25-1.75 3 3.5L14.75 12h2.5
   key fade 0:1 .2:1 .24:.1:hold .28:1:hold .32:0:hold .8:0 .9:1 1:1
 
-icon power-outage in=home tags=blackout,no-electricity,power-cut,bolt-off,dark fit=auto
-  motion 1800
-  poly 13.75 2.75 5 13.5 11 13.5 10.25 21.25 19 10.5 13 10.5 r=1
-  use slash over
-  key draw 0:0 .5:1 .88:1 1:2:in
-
 icon home-battery in=home tags=storage,backup,powerwall,solar,energy fit=auto
   motion 3200
   rect 5 2.75 14 18.5 3
@@ -990,7 +984,7 @@ icon co-alarm in=home tags=carbon-monoxide,gas,detector,poison,safety fit=auto
   dot 12 6.4 1
   key fade 0:1 .1:.1:hold .2:1:hold .3:.1:hold .4:1:hold .5:.1:hold .6:1:hold 1:1
 
-icon temperature-humidity in=home tags=climate,sensor,moisture,thermometer,hygrometer fit=auto
+icon temperature-humidity in=home tags=climate,sensor,moisture,thermometer,hygrometer,dew-point fit=auto
   motion 2600
   use nature-thermometer at=-5,0
   path M17.25 8.75c2.4 2.6 3.75 4.4 3.75 6.25a3.75 3.75 0 0 1-7.5 0c0-1.85 1.35-3.65 3.75-6.25z

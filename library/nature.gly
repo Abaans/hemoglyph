@@ -1009,7 +1009,7 @@ icon cave in=nature tags=cavern,grotto,mountain,explore
   rect 8 17 8 5 1 hole only=filled w=0
   key scale 0:1 .35:1.22:sine .55:1.22 .85:1:sine 1:1 about=12,20.25
 
-icon honeycomb in=nature tags=hexagon,bee,honey,cells
+icon honeycomb in=nature tags=hexagon,bee,honey,cells,hexagon-grid
   motion 3000
   ngon 12 7 4 6 r=.75
   ngon 12 15.44 4 6 r=.75 at=-4.88,0

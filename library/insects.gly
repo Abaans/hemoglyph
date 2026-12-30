@@ -605,7 +605,7 @@ icon queen-bee in=animals tags=crown,hive,royal,leader,colony
   path M8.25 7.25L7.5 2.75L10.25 4.5L12 2.25L13.75 4.5L16.5 2.75L15.75 7.25z full r=.4 w=0
   key y 0:0 .1:0 .2:-1.25:throw .32:0:fall .4:-.4:throw .48:0:fall 1:0
 
-icon bee-flower in=animals tags=pollination,nectar,garden,honey,bloom
+icon bee-flower in=animals tags=pollination,nectar,garden,honey,bloom,pollination
   motion 2400
   path M9 11.5C7.25 8 12.75 8 11 11.5C14 9 16.5 13.5 12.75 14.25C16.5 15 14 19.5 11 17C12.75 20.5 7.25 20.5 9 17C6 19.5 3.5 15 7.25 14.25C3.5 13.5 6 9 9 11.5z
   dot 10 14.25 1.5
@@ -1176,7 +1176,7 @@ icon millipede in=animals tags=many-legs,thousand-legs,myriapod,crawl,garden
   key turn 0:0 .25:16:sine .75:-16:sine 1:0:sine about=17,17 delay=.8
   path M18.5 9.5C18.5 7.5 19.25 6 21 5.25 line
 
-icon woodlouse in=animals tags=pill-bug,sowbug,roly-poly,isopod,damp
+icon woodlouse in=animals tags=pill-bug,sowbug,roly-poly,isopod,damp,isopod
   motion 1400
   path M12 4C15.5 4 17.25 7.5 17.25 12S15.5 20 12 20S6.75 16.5 6.75 12S8.5 4 12 4z
   path M7.6 7.75C10 9 14 9 16.4 7.75
@@ -1196,7 +1196,7 @@ icon earthworm in=animals tags=worm,soil,garden,compost,bait
   path M3 9.5C5 6.25 9 6.5 9.5 11C10 15.5 11 18.25 14 18C17.5 17.75 16.5 11.5 21 11.75 line w=2
   line 9.6 11.5 10.4 15.2 line w=3
 
-icon worm-apple in=animals tags=worm,wormy,fruit,maggot,rotten
+icon worm-apple in=animals tags=worm,wormy,fruit,maggot,rotten,apple-worm
   motion 2800
   path M10.5 8.25C8 6.5 2.75 7 2.75 13C2.75 17.25 5.5 21.25 8 21.25C9.25 21.25 9.5 20.75 10.5 20.75S11.75 21.25 13 21.25C15.5 21.25 18.25 17.25 18.25 13C18.25 7 13 6.5 10.5 8.25z body
   path M10.5 8.25C10.5 6 9.75 4.5 8.5 3.25 line
@@ -1298,12 +1298,6 @@ icon clothes-moth in=animals tags=moth-hole,sweater,wool,damage,closet
   dot 9.25 15 1.1
   use insects-butterfly over at=4.25,1.75
   play flap by=.6 times=4 during=.1,.6
-
-icon insect-shield in=animals tags=repellent,bug-protection,pest-control,guard,mosquito
-  motion 2200
-  path M12 2.75L19.5 5.5V11.5C19.5 16.5 16.5 19.75 12 21.25C7.5 19.75 4.5 16.5 4.5 11.5V5.5z r=1.5
-  use sign-bug cut at=0,-.75 scale=.95
-  play shake by=.8 during=.1,.6
 
 icon fly-soup in=animals tags=waiter,fly-in-soup,bowl,gross,restaurant
   motion 2200

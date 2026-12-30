@@ -496,7 +496,7 @@ icon product-sign in=symbols tags=capital-pi,multiply-all,series,math
   path M17 4V20
   key turn 0:0 .15:7:sine .32:-5:sine .48:2.5:sine .6:0:sine 1:0 about=17,4
 
-icon empty-set in=symbols tags=null-set,nothing,zero,void,math
+icon empty-set in=symbols tags=null-set,nothing,zero,void,math,null
   motion 2300
   circle 12 12 7.75 line
   line 19.75 3.5 4.25 20.5
@@ -577,13 +577,6 @@ icon floor-function in=symbols tags=round-down,integer-part,brackets,math
   path M9 7.5L15 14.5M15 7.5L9 14.5
   key y 0:0 .1:0 .24:-1.75:throw .4:1.5:fall .5:.4:throw .6:1.5:fall .78:1.5 .92:0:sine 1:0
 
-icon one-half in=symbols tags=half,fraction,50-percent,math,portion
-  motion 2300
-  line 17.5 4 6.5 20
-  key draw 0:0 .3:1:sine .85:1 1:2:in
-  line 3.75 5.25 6.25 3.25 6.25 11 r=.25 held
-  path M14.75 14.75C15.25 12.5 19.75 12.4 19.75 15.1C19.75 17 17.25 18.25 14.75 20.75H20.25
-
 icon logarithm in=symbols tags=log,exponent,inverse,math,function
   motion 2600
   line 2.75 4 2.75 17
@@ -657,7 +650,7 @@ icon theta in=symbols tags=greek-letter,angle,temperature,trigonometry,math
   line 5.5 12 18.5 12
   key turn 0:0 .1:0 .3:-14:sine .5:9:sine .66:-4:sine .78:0:sine 1:0 about=12,12
 
-icon omega in=symbols tags=greek-letter,ohm,last,resistance,math
+icon omega in=symbols tags=greek-letter,ohm,last,resistance,math,greek-letter
   motion 2300
   path M3.5 19.75H9.25V18.25A7.75 7.75 0 1 1 14.75 18.25V19.75H20.5
   key tall 0:1 .15:.88:sine .35:1.05:sine .5:.98:sine .62:1:sine 1:1 about=12,19.75
@@ -679,7 +672,7 @@ icon mu in=symbols tags=greek-letter,micro,mean,friction,math
   path M6 21L7.25 4.5M6.6 13C6.4 19.25 14.5 18.25 16 11.5L17.25 4.5M16 11.5C15.25 15.5 15.75 17.25 17.5 17.25C18.25 17.25 19 17 19.5 16.25
   key turn 0:0 .15:7:sine .35:-5:sine .52:2.5:sine .66:0:sine 1:0 about=6,21
 
-icon aleph in=symbols tags=hebrew-letter,cardinality,infinite-set,first,math
+icon aleph in=symbols tags=hebrew-letter,cardinality,infinite-set,first,math,hebrew-letter
   motion 2500
   path M5.5 4C6 7.5 8 9 11 11.25S18 16.25 18.5 20
   path M17.5 4C18.5 7 17.5 10.25 14.25 13.4
@@ -737,14 +730,14 @@ icon fleur-de-lis in=symbols tags=lily,heraldry,royal,scouting,french
   line 7 14.25 17 14.25
   path M10.25 16.75H13.75C13.75 18.75 13 20 12 21.5C11 20 10.25 18.75 10.25 16.75z full w=0
 
-icon male in=symbols tags=mars,man,gender,sex,masculine
+icon male in=symbols tags=mars,man,gender,sex,masculine,male-sign
   motion 2200
   key x 0:0 .1:0 .28:-1.2:sine .46:.9:out .6:0:sine 1:0
   key y 0:0 .1:0 .28:1.2:sine .46:-.9:out .6:0:sine 1:0
   circle 9.75 14.25 6.5
   path M14.35 9.65L20.75 3.25M15 3.25H20.75V9
 
-icon female in=symbols tags=venus,woman,gender,sex,feminine
+icon female in=symbols tags=venus,woman,gender,sex,feminine,female-sign
   motion 2400
   key turn 0:0 .15:-9:sine .35:6:sine .52:-3:sine .66:0:sine 1:0 about=12,21
   circle 12 8.75 6
@@ -857,7 +850,7 @@ icon ellipse-foci in=symbols tags=focus,focal-points,oval,eccentricity,geometry
   dot 18.4 12 1.6
   key x 0:0 .1:0 .4:-3.4:sine .55:-3.4 .85:0:sine 1:0
 
-icon coordinate-plane in=symbols tags=cartesian,x-y-axes,quadrants,graph,point
+icon coordinate-plane in=symbols tags=cartesian,x-y-axes,quadrants,graph,point,cartesian-plane
   motion 3200
   line 12 2.75 12 21.25
   line 2.75 12 21.25 12

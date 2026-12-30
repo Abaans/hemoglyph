@@ -446,17 +446,6 @@ icon trick-or-treat in=celebration tags=candy-bucket,halloween,pumpkin-pail,swee
   key y 0:0 .2:7.25:fall .22:-4.75:hold .5:0:sine 1:0
   key fade 0:1 .2:1 .21:0:hold .22:0 .3:1 1:1
 
-icon spooky-eyes in=celebration tags=evil,halloween,staring,dark,creepy fit=auto
-  motion 2600
-  path M2.75 7.5C6 8.25 9 10 10.5 13.75C9.25 16.25 7 17 5 16C3 14.75 2.25 11 2.75 7.5z r=.6
-  play wink about=6.5,12.5 during=.5,.72
-  path M21.25 7.5C18 8.25 15 10 13.5 13.75C14.75 16.25 17 17 19 16C21 14.75 21.75 11 21.25 7.5z r=.6
-  play wink about=17.5,12.5 during=.5,.72
-  dot 6.75 12.75 1.35
-  key x 0:0 .1:-.9:sine .25:-.9 .35:.6:sine .45:0:sine 1:0
-  dot 17.25 12.75 1.35
-  key x 0:0 .1:-.9:sine .25:-.9 .35:.6:sine .45:0:sine 1:0
-
 icon crystal-ball in=celebration tags=fortune-teller,psychic,magic,future,prediction fit=auto
   motion 3000
   circle 12 10 7.5
@@ -703,14 +692,6 @@ icon sparkler in=celebration tags=firework,hand-held,new-year,sparks,diwali fit=
   dot 14.5 5.25 .7 turn=22.5 about=14.5,9.25 repeat=8
   play burst by=.7 about=14.5,9.25 delay=.4
 
-icon party-invitation in=celebration tags=invite,envelope,event,celebration,rsvp fit=auto
-  motion 2600
-  path M6 12V5A2 2 0 0 1 8 3H16A2 2 0 0 1 18 5V12 body inside=0,0,24,15.5
-  key y 0:0 .12:8.5:sine .3:8.5 .55:-.5:out .65:0:sine 1:0
-  star 12 7.75 2.75 1.3 5 full w=0 inside=0,0,24,15.5
-  key y 0:0 .12:8.5:sine .3:8.5 .55:-.5:out .65:0:sine 1:0
-  path M3 9.5L12 15.5L21 9.5V19.25A2 2 0 0 1 19 21.25H5A2 2 0 0 1 3 19.25z over r=.6
-
 icon disco-ball in=celebration tags=mirrorball,party,dance,nightclub,glitter fit=auto
   motion 2000
   line 12 1.75 12 5.5 line
@@ -951,14 +932,6 @@ icon wedding-car in=celebration tags=just-married,getaway,cans,honeymoon,newlywe
   key turn 0:0 .25:10 .5:-10 .75:7 1:0 ease=sine about=12,17
   rect 10.6 19.5 2.75 2.75 .4 full w=0
   key turn 0:0 .25:10 .5:-10 .75:7 1:0 ease=sine about=12,17
-
-icon wedding-invitation in=celebration tags=save-the-date,letter,rsvp,heart,seal fit=auto
-  motion 2600
-  rect 2.75 5 18.5 14 2.5
-  path M3.5 5.75L10.25 12
-  path M20.5 5.75L13.75 12
-  use people-heart-solid over at=0,1 scale=.9
-  play beat
 
 icon ring-pillow in=celebration tags=wedding,ring-bearer,cushion,ceremony fit=auto
   motion 2400

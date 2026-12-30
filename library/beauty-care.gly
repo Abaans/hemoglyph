@@ -1012,14 +1012,6 @@ icon skincare in=beauty tags=skin-care,cream,lotion,routine,products fit=auto
   rect 13.75 11.25 7.5 2.75 .75 full w=0 held
   path M14.25 14h6.5V19a2.25 2.25 0 0 1-2.25 2.25h-2A2.25 2.25 0 0 1 14.25 19z held
 
-icon cream-sachet in=beauty tags=sample,packet,skincare,tester,travel-size fit=auto
-  motion 2200
-  path M5.5 7.25H18.5V18.75A2.5 2.5 0 0 1 16 21.25H8A2.5 2.5 0 0 1 5.5 18.75z r=.5 held
-  path M5.5 7.25V3.5H18.5V7.25 body r=.5 apart
-  key turn 0:0 .15:0 .35:-7:out .6:-7 .8:0:sine 1:0 about=5.5,7.25
-  line 5.5 7.25 18.5 7.25 cut only=filled held
-  path M12 10.5C13.75 12.75 14.75 14 14.75 15.5a2.75 2.75 0 0 1-5.5 0C9.25 14 10.25 12.75 12 10.5z full w=0 held
-
 icon trifold-mirror in=beauty tags=vanity,three-way-mirror,fitting,makeup,dressing fit=auto
   motion 2600
   path M7.75 5.25h8.5V18.75h-8.5z r=.5 held

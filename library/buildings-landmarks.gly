@@ -899,13 +899,6 @@ icon advertising-column in=places tags=morris-column,poster-pillar,street-furnit
   path M10 10.25h4V14.5h-4z full w=0 inside=7.75,0,16.25,24
   key x 0:0 .1:0 .4:7:in .41:-7:hold .75:0:out 1:0
 
-icon half-mast in=places tags=flag,mourning,memorial,remembrance,tribute fit=auto
-  motion 4000
-  path M6 2.75V20.25M3 20.25H9
-  dot 6 2.75 1.1
-  path M6 8.75H18.25L16 12l2.25 3.25H6z body r=.4
-  key y 0:0 .1:0 .4:-4:sine .55:-4 .9:0:sine 1:0
-
 icon street-clock in=places tags=post-clock,town-clock,time,public-clock,station fit=auto
   motion 3000
   circle 12 8 5.25
@@ -1126,18 +1119,6 @@ icon floor-plan in=places tags=layout,apartment-plan,blueprint,rooms,architectur
   line 11.75 11 15 11 line
   path M8.5 20.5V14.75A5.75 5.75 0 0 1 14.25 20.5 line
   key draw 0:0 .5:1 .88:1 1:2:in
-
-icon dollhouse in=home tags=cutaway,cross-section,rooms,house-interior,levels fit=auto
-  motion 3600
-  path M3.75 20.5V9.75L12 3.25l8.25 6.5V20.5z r=.75
-  line 3.75 10.75 20.25 10.75
-  line 12 10.75 12 20.5
-  dot 12 7.5 1.1
-  key fade 0:1 .1:.12 .4:.12 .46:1 1:1 delay=.36
-  dot 7.9 14 1.1
-  key fade 0:1 .1:.12 .4:.12 .46:1 1:1
-  dot 16.1 14 1.1
-  key fade 0:1 .1:.12 .4:.12 .46:1 1:1 delay=.18
 
 icon fire-escape in=places tags=emergency-stairs,ladder,evacuation,apartment,exit fit=auto
   motion 3200

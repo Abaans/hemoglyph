@@ -157,12 +157,6 @@ icon chat-smile in=communication tags=emoji,happy,friendly,message,feedback
   path M7.75 10.5h8.5c0 2.6-1.75 4.25-4.25 4.25s-4.25-1.65-4.25-4.25z full r=.5 w=0
   key tall 0:1 .22:1:sine .38:.55:out .5:1.1:out .62:.75:sine .76:1:sine 1:1 about=12,10.5
 
-icon chat-star in=communication tags=review,favorite,rating,testimonial,message
-  motion 2000
-  use people-bubble
-  star 12 11 4.75 2.2 5 full r=.5 w=0
-  key turn 0:0 .14:-14:sine .5:80:out .64:72:sine 1:72 about=12,11
-
 icon chat-video in=communication tags=clip,play,message,watch
   motion 1700
   use people-bubble
@@ -218,7 +212,7 @@ icon chat-info in=communication tags=help,details,about,message,support
   key y 0:0 .14:-1:throw .28:0:fall .36:-.4:throw .44:0:fall 1:0
   path M10.5 10H12v4.25M10.25 14.25h3.5
 
-icon chat-thumb-up in=communication tags=like,approve,feedback,positive,message
+icon chat-thumb-up in=communication tags=like,approve,feedback,positive,message,rate-response
   motion 1700
   use people-bubble
   path M8.75 10.75L10.9 4.4a2 2 0 0 1 1.7-1.15 2.35 2.35 0 0 1 2.3 2.85L14.1 9.75h4.9a2.45 2.45 0 0 1 2.4 3l-1.35 5.7a2.4 2.4 0 0 1-2.35 1.8H8.75z full w=0 at=0,-1.5 scale=.58
@@ -478,7 +472,7 @@ icon greeting-card in=communication tags=birthday,valentine,wish,congratulations
   path M7.5 15.6C5.5 14.3 4.8 13.3 4.8 12.2a1.4 1.4 0 0 1 2.7-.6 1.4 1.4 0 0 1 2.7.6c0 1.1-.7 2.1-2.7 3.4z full w=0
   key wide 0:1 .24:.55:sine .42:.55 .7:1:sine 1:1 about=12,13
 
-icon invitation in=communication tags=rsvp,event,party,card,envelope
+icon invitation in=communication tags=rsvp,event,party,card,envelope,party-invitation
   motion 2600
   path M2.75 11.25l8.1 4.5a2.3 2.3 0 0 0 2.3 0l8.1-4.5v7.5a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5z
   path M5.75 12.9V4.75a2 2 0 0 1 2-2h8.5a2 2 0 0 1 2 2V12.9 inside=0,0,24,13
@@ -692,7 +686,7 @@ icon contact-card in=communication tags=vcard,business-card,details,phone,person
   use communication-mail-handset at=4.4,0 scale=.36
   play ring by=16 about=16.5,12
 
-icon i-love-you-hand in=communication tags=sign-language,asl,ily,love,gesture fit=auto
+icon i-love-you-hand in=communication tags=sign-language,asl,ily,love,gesture,love-you-hand fit=auto
   motion 1900
   key turn 0:0 .14:-8 .3:8 .46:-7 .6:5 .72:0 1:0 ease=sine about=13,21
   path M7.5 13V4.35a1.6 1.6 0 0 1 3.2 0V9.5a1.6 1.6 0 0 1 3.2 0a1.6 1.6 0 0 1 3.2 0V6a1.6 1.6 0 0 1 3.2 0v9a6.25 6.25 0 0 1-6.25 6.25h-.6c-1.7 0-3-.4-4-1.45L3 13.25a1.6 1.6 0 0 1 2.3-2.25z
@@ -842,7 +836,7 @@ icon internet-call in=communication tags=voip,online,web-phone,global,calling
   key wide 0:1 .06:1 .36:.2 .66:1 1:1 ease=sine about=17,7
   line 12.25 7 21.75 7 w=.7
 
-icon call-agent in=communication tags=support,customer-service,operator,headset,helpdesk
+icon call-agent in=communication tags=support,customer-service,operator,headset,helpdesk,call-center-agent
   motion 2400
   circle 12 9.5 3.5
   key y 0:0 .12:.6:sine .26:-.2:sine .4:.5:sine .54:0:sine 1:0
@@ -961,19 +955,7 @@ icon pa-speakers in=communication tags=public-address,loudspeaker,horn,pole,anno
   path M21.25 5a4.5 4.5 0 0 1 0 4 line
   play radiate by=.7 about=16,7
 
-icon news-microphone in=communication tags=interview,reporter,press,journalist,station
-  motion 2000
-  play sway by=7 about=12,21.5
-  path M8 9.25V6.75a4 4 0 0 1 8 0v2.5z
-  line 8 6 16 6 only=outline
-  line 8 6 16 6 only=duo
-  line 8 7.9 16 7.9 cut only=filled
-  rect 6 9.25 12 5.25 1.25
-  dot 12 11.9 1.1
-  path M10.25 14.5h3.5v5.25a1.5 1.5 0 0 1-1.5 1.5h-.5a1.5 1.5 0 0 1-1.5-1.5z
-  line 10.25 15.9 13.75 15.9 cut only=filled
-
-icon livestream in=communication tags=live-video,streaming,play,broadcast,webcast fit=drawn
+icon livestream in=communication tags=live-video,streaming,play,broadcast,webcast,live-stream fit=drawn
   motion 1700
   poly 10 8.5 15 12 10 15.5 full r=1
   key scale 0:1 .1:1.12:out .35:1:sine 1:1 about=12,12

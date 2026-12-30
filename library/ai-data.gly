@@ -355,7 +355,7 @@ icon text-to-speech in=development tags=tts,read-aloud,narration,voice-over,spea
   arc 11.5 12.5 8.5 -40 40
   play radiate by=.7 about=9,12.5 delay=.14
 
-icon speech-to-text in=development tags=dictation,transcription,voice-typing,stt,captions
+icon speech-to-text in=development tags=dictation,transcription,voice-typing,stt,captions,dictation
   motion 2600
   rect 4.75 2.75 5.5 10.25 2.75 held
   path M2.25 10.75a5.25 5.25 0 0 0 10.5 0 line held
@@ -436,13 +436,6 @@ icon quick-replies in=development tags=suggested-replies,smart-reply,chips,choic
   key scale 0:1 .1:0:hold .32:0 .46:1.06:out .56:1:sine .7:1 .76:.88 .86:1:out 1:1
   rect 2.75 16.75 6.5 4.5 2.25 full
   key scale 0:1 .1:0:hold .2:0 .34:1.06:out .44:1:sine 1:1
-
-icon rate-response in=development tags=feedback,helpful,thumbs-up,good-answer,bubble
-  motion 2200
-  use people-bubble
-  rect 7.25 9.75 2 4.5 .5 full w=0
-  path M10.75 9.75L12.25 6.6a1.35 1.35 0 0 1 1.5 1.4V9.25H15.5a1.2 1.2 0 0 1 1.2 1.5l-.6 2.3a1.4 1.4 0 0 1-1.35 1H10.75z full r=.3 w=.4
-  key turn 0:0 .12:8:sine .34:-14:sine .5:4:sine .62:0:sine 1:0 about=10.75,14
 
 icon chat-history in=development tags=past-conversations,recent,previous-chats,clock,log
   motion 3600
@@ -803,7 +796,7 @@ icon face-mesh in=development tags=landmarks,face-tracking,facial-keypoints,avat
   dot 12 14.5 1.35
   key scale 0:1 .32:1 .4:1.35:out .52:1:sine 1:1
 
-icon ocr in=development tags=text-recognition,scan-text,letter,document-ai,read-image
+icon ocr in=development tags=text-recognition,scan-text,letter,document-ai,read-image,text-recognition
   motion 2800
   path M2.75 7.25V5.25a2.5 2.5 0 0 1 2.5-2.5h2 about=12,12 repeat=4 held
   line 8.5 14 12 5.75 15.5 14 r=.5 held

@@ -65,7 +65,7 @@ icon tag-input in=interface tags=chips,tokens,labels,form,multiselect
   line 17.75 9.5 17.75 14.5
   key x 0:0 .06:0 .24:-10.5:sine .4:-10.5 .58:0:sine 1:0
 
-icon otp-input in=interface tags=code,verification,pin,one-time,digits
+icon otp-input in=interface tags=code,verification,pin,one-time,digits,one-time-code
   motion 2600
   rect 2.75 7.25 4.5 9.5 1.5
   dot 5 12 1.1
@@ -610,18 +610,6 @@ icon menu-unread in=interface tags=navigation,dot,notification,hamburger,update
   dot 18.5 5.5 2.75
   key scale 0:1 .1:1 .2:0:in .32:0 .44:1.2:out .54:.92:sine .64:1:sine 1:1
 
-icon menu-search in=interface tags=find,navigation,list,filter,magnifier
-  motion 2400
-  line 3 5 20.25 5
-  line 3 11.5 8 11.5
-  line 3 18 8 18
-  circle 15.25 14.5 3.75
-  key x 0:0 .15:-.75:sine .38:.75:sine .6:0:sine 1:0
-  key y 0:0 .15:.5:sine .38:.5:sine .6:0:sine 1:0
-  line 17.9 17.15 21 20.25 line
-  key x 0:0 .15:-.75:sine .38:.75:sine .6:0:sine 1:0
-  key y 0:0 .15:.5:sine .38:.5:sine .6:0:sine 1:0
-
 icon disclosure-list in=interface tags=menu,chevron,rows,settings,navigate
   motion 2200
   line 3 5 13.5 5
@@ -931,15 +919,6 @@ icon skeleton-loading in=interface tags=placeholder,shimmer,content,ghost,wait
   key fade 0:1 .16:1 .31:.3 .56:1 1:1 ease=sine
   rect 2.75 13.25 18.5 7.75 2 full w=0
   key fade 0:1 .24:1 .39:.3 .64:1 1:1 ease=sine
-
-icon percent-loading in=interface tags=progress,ring,circle,percentage,status
-  motion 2800
-  circle 12 12 9 line w=.7
-  arc 12 12 9 -90 180 line w=1.7
-  key draw 0:1 .1:1 .2:2:in .22:0:hold .7:1:sine 1:1
-  line 9.25 14.75 14.75 9.25 held
-  dot 9.25 9.25 1.2
-  dot 14.75 14.75 1.2
 
 icon loading-orbit in=interface tags=spinner,wait,rotate,chase,busy
   motion 1300

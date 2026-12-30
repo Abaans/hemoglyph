@@ -1333,7 +1333,7 @@ icon investment in=finance tags=growth,plant,returns,portfolio
   ellipse 12 15.25 7.25 2.5 over
   path M4.75 15.25v3.25c0 1.4 3.25 2.5 7.25 2.5s7.25-1.1 7.25-2.5v-3.25 line
 
-icon payday in=finance tags=salary,calendar,wage
+icon payday in=finance tags=salary,calendar,wage,calendar-dollar
   motion 1800
   rect 3.5 4.75 17 16 2.5
   line 8 2.75 8 6.75

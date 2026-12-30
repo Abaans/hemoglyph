@@ -452,7 +452,7 @@ icon handball-player in=sport tags=throw,jump-shot,team-handball,shooter,attack 
   key fade 0:1 .44:1 .56:0 .78:0 .9:1 1:1
   key turn 0:0 .18:-4:sine .38:70:in .58:70 .6:0:hold 1:0 about=10.2,9.2
 
-icon water-polo-player in=sport tags=water-polo,pool,swim,throw,aquatics fit=auto
+icon water-polo-player in=sport tags=water-polo,pool,swim,throw,aquatics,water-polo fit=auto
   motion 2200
   circle 9.4 7 1.9 full w=0
   key y 0:0 .2:.8:sine .42:-.8:out .7:.3:sine 1:0:sine
@@ -1330,20 +1330,7 @@ icon hurling-stick in=sport tags=hurley,camogie,sliotar,caman,gaelic fit=auto
   key x 0:0 .39:0 .6:2.6:out .62:0:hold 1:0
   key fade 0:1 .42:1 .59:0 .7:0 .85:1 1:1
 
-icon frisbee in=sport tags=flying-disc,ultimate,disc,throw,park fit=auto
-  motion 2000
-  path M3.5 9.5c0 3 4.6 6 10 6s8.75-3 8.75-6 body turn=-10
-  key y 0:0 .3:-1.2:sine .7:.6:sine 1:0:sine
-  ellipse 12.9 9.5 9.35 3.5 body turn=-10
-  key y 0:0 .3:-1.2:sine .7:.6:sine 1:0:sine
-  ellipse 12.9 9.5 5 1.4 cut turn=-10
-  key y 0:0 .3:-1.2:sine .7:.6:sine 1:0:sine
-  line 3.5 19 9.5 18.5 line
-  play flow
-  line 7.5 22 12 21.5 line
-  play flow delay=.2
-
-icon disc-golf-basket in=sport tags=frisbee-golf,chains,target,disc,course fit=auto
+icon disc-golf-basket in=sport tags=frisbee-golf,chains,target,disc,course,disc-golf fit=auto
   motion 2100
   line 12 3 12 21.5 line held
   line 7 21.5 17 21.5 line held

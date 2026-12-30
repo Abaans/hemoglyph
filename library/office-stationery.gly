@@ -91,13 +91,6 @@ icon crank-sharpener in=office tags=desktop,sharpen,handle,pencil
   line 18 4.5 20.75 4.5 line w=1.8
   key y 0:0 .2:5:sine .4:10:sine .6:5:sine .8:0:sine 1:0
 
-icon broken-pencil in=office tags=snapped,writers-block,frustration,mistake
-  motion 2000
-  use office-stationery-pencil-top at=1.25,-1.25 turn=45
-  key turn 0:0 .1:0 .22:-10:in .4:-10:hold .5:-10 .78:0 1:0 about=14,10
-  path M9 14L11.5 12L13 13.75L15 12V18.5L12.6 23.4A.65 .65 0 0 1 11.4 23.4L9 18.5z r=.4 at=-.5,.5 turn=45
-  key turn 0:0 .1:0 .22:10:in .4:10:hold .5:10 .78:0 1:0 about=10,14
-
 icon pencil-case in=office tags=pouch,zipper,school,storage
   motion 2200
   rect 2.75 6.5 18.5 12.5 3.5
@@ -243,7 +236,7 @@ icon label-sheet in=office tags=address-labels,stickers,print,mailing
   key turn 0:0 .1:0 .28:-16:out .42:-16 .58:0:in 1:0 about=13,18.25
   key y 0:0 .1:0 .28:-.5:out .42:-.5 .58:0:in 1:0
 
-icon brochure in=office tags=leaflet,trifold,pamphlet,flyer
+icon brochure in=office tags=leaflet,trifold,pamphlet,flyer,trifold-leaflet,gate-fold
   motion 2600
   rect 7.75 4.5 8.5 15 .75
   poly 7.75 4.5 2.75 2.75 2.75 21.25 7.75 19.5 r=.75
@@ -352,23 +345,6 @@ icon memo-holder in=office tags=photo-clip,card-stand,note-clip,desk
   play sway by=6 about=12,17
   line 8 9.25 12.5 9.25
   play sway by=6 about=12,17
-
-icon cut-here in=office tags=cut-line,scissors,dotted-line,coupon
-  motion 2000
-  circle 4.75 8 2.25 line
-  key x 0:0 .1:0 .6:4 .85:0 1:0
-  key turn 0:0 .1:0 .2:-10 .3:0 .4:-10 .5:0 .6:-10 .75:0 1:0 about=10.25,12
-  line 6.6 9.3 14.25 14.8 line
-  key x 0:0 .1:0 .6:4 .85:0 1:0
-  key turn 0:0 .1:0 .2:-10 .3:0 .4:-10 .5:0 .6:-10 .75:0 1:0 about=10.25,12
-  circle 4.75 16 2.25 line
-  key x 0:0 .1:0 .6:4 .85:0 1:0
-  key turn 0:0 .1:0 .2:10 .3:0 .4:10 .5:0 .6:10 .75:0 1:0 about=10.25,12
-  line 6.6 14.7 14.25 9.2 line
-  key x 0:0 .1:0 .6:4 .85:0 1:0
-  key turn 0:0 .1:0 .2:10 .3:0 .4:10 .5:0 .6:10 .75:0 1:0 about=10.25,12
-  line 15.75 12 17 12 line held
-  line 20 12 21.25 12 line held
 
 icon whiteboard in=office tags=dry-erase,board,meeting,sketch
   motion 2600
@@ -806,7 +782,7 @@ icon attache-case in=office tags=hard-case,briefcase,executive,latches
   rect 15.75 10.25 2.5 4 .75 full over w=0
   key y 0:0 .24:0 .32:-1.5:out .6:-1.5 .68:0:in 1:0
 
-icon work-from-home in=office tags=remote-work,home-office,laptop,telecommute
+icon work-from-home in=office tags=remote-work,home-office,laptop,telecommute,remote-worker
   motion 2400
   path M12 2.75L21 10.25V18.75A2.25 2.25 0 0 1 18.75 21H5.25A2.25 2.25 0 0 1 3 18.75V10.25z r=1.25
   rect 8.5 10 7 4.75 1 full w=0 apart
@@ -925,16 +901,6 @@ icon year-planner in=office tags=annual,twelve-months,calendar,overview
   key scale 0:1 .28:1 .34:.6 .44:1:out 1:1
   rect 2.75 18 3.5 3.25 .75 full w=0 repeat=4 step=5,0 stagger=.05
   key scale 0:1 .48:1 .54:.6 .64:1:out 1:1
-
-icon slide-deck in=office tags=slides,slideshow,presentation,keynote
-  motion 2200
-  line 6.5 3 17.5 3 line
-  key y 0:0 .1:0 .28:3.25:in .4:3.25 .6:0:out 1:0
-  line 4.75 6.25 19.25 6.25 line
-  key y 0:0 .1:0 .24:1.5:in .4:1.5 .56:0:out 1:0
-  rect 2.75 9.5 18.5 11.5 2
-  poly 10.25 12.5 15 15.25 10.25 18 full r=.5 w=0
-  key x 0:0 .3:0 .42:1:out .56:0:sine 1:0
 
 icon speaker-notes in=office tags=presenter-notes,slide,script,talk
   motion 2600
@@ -1177,14 +1143,6 @@ icon fit-to-page in=office tags=print-scale,resize,shrink,page-fit
   path M11.5 17H8.25V13.75M8.25 17L11 14.25 cut
   key x 0:0 .1:0 .3:1.5 .45:1.5 .65:0 1:0
   key y 0:0 .1:0 .3:-1.5 .45:-1.5 .65:0 1:0
-
-icon conference-microphone in=office tags=gooseneck,delegate,speak,desk-mic
-  motion 2000
-  path M4.5 21.25V19.5A2.75 2.75 0 0 1 7.25 16.75H14.75A2.75 2.75 0 0 1 17.5 19.5V21.25z r=.5
-  path M11 16.75V11.5C11 8.25 12.5 7 15 6.25 line
-  line 15.25 6.2 19 5 line w=2.6
-  dot 14 19 .9
-  play blink
 
 icon desk-cluster in=office tags=open-plan,workstations,seating-plan,bullpen
   motion 2600
