@@ -175,21 +175,26 @@ icon banknote-fan in=finance tags=cash,money,fanned,bills,spread
   circle 12 10.25 1.75 held
 
 icon cash-roll in=finance tags=money-roll,bankroll,rolled-notes,wad,rubber-band
-  motion 2600
-  path M8.5 6.25H18c1.8 0 3.25 2.6 3.25 5.75s-1.45 5.75-3.25 5.75H8.5 body
-  circle 8.5 12 5.75 over
-  path M11.5 12a3 3 0 1 1-3-3
-  play spin
-  line 17.5 6.25 17.5 17.75
+  motion 3000
+  path M8.5 5.5H22.25V18.5H8.5 line r=.8 held
+  circle 15.25 12 3 full w=0
+  key scale 0:1 .15:1.15:out .3:1:sine 1:1
+  path M1.75 5V19.5C1.75 20.6 3.2 21.5 5.1 21.5S8.5 20.6 8.5 19.5V5 line held
+  ellipse 5.1 4.75 3.35 2.25 line held
+  dot 5.1 4.75 .7
+  key x 0:0 .25:.8:sine .5:-.8:sine .75:0:sine 1:0
+  dot 19.75 15.75 .8 held
+  dot 19.75 8.25 .8 held
 
 icon cash-bundle in=finance tags=strapped-notes,banknotes,wad,brick,stack-of-cash
-  motion 2200
-  rect 2.75 5 18.5 9.5 2
-  path M2.75 13v3a2.25 2.25 0 0 0 2.25 2.25h14a2.25 2.25 0 0 0 2.25-2.25v-3 line
-  dot 6 9.75 1
-  dot 18 9.75 1
-  rect 9.25 4 5.5 15.25 .75 full over w=0
-  key y 0:0 .2:-1.5:sine .4:0:fall .47:-.4:throw .54:0:fall 1:0
+  motion 2800
+  rect 1.75 3.5 20.5 11.5 1.5
+  key y 0:0 .2:-1:out .4:0:in .5:0 .65:-.4:out .8:0:in 1:0
+  path M7 3.5V15M17 3.5V15
+  key y 0:0 .2:-1:out .4:0:in .5:0 .65:-.4:out .8:0:in 1:0
+  use money-banking-s at=0,-2.75
+  key y 0:0 .2:-1:out .4:0:in .5:0 .65:-.4:out .8:0:in 1:0
+  path M2.5 18.25H21.5M2.5 21.5H21.5 line held
 
 icon flying-money in=finance tags=spending,money-with-wings,expense,cash,loss
   motion 1200
@@ -229,26 +234,34 @@ icon money-tree in=finance tags=wealth,growth,riches,income,dollar
   line 7.5 21.25 16.5 21.25 line
 
 icon money-counter in=finance tags=bill-counter,counting-machine,cash,banknotes,bank
-  motion 1600
-  path M7 10V4.5a1.25 1.25 0 0 1 1.25-1.25h7.5A1.25 1.25 0 0 1 17 4.5V10 body inside=0,0,24,10
-  key y 0:0 .1:0 .5:7:in .51:-1:hold .7:0:out 1:0
-  key fade 0:1 .5:1 .51:0:hold .7:1 1:1
-  path M5.25 10h13.5a2.5 2.5 0 0 1 2.5 2.5v6.25a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5V12.5a2.5 2.5 0 0 1 2.5-2.5z
-  line 7 10 17 10 cut only=filled
-  rect 6 13 6.5 2.75 .5 full w=0
-  dot 17 14.4 1.1
-  line 7 18.5 17 18.5
+  motion 2600
+  rect 4.5 1.5 15 10 1 line
+  key y 0:0 .3:1:sine .5:0:sine .75:1:sine 1:0:sine
+  path M13.75 9.9C13.4 9.4 12.8 9.1 12 9.1C10.8 9.1 10 9.7 10 10.5C10 12.4 14 11.6 14 13.5C14 14.3 13.2 14.9 12 14.9C11.2 14.9 10.6 14.6 10.25 14.1 w=.85 at=0,-6
+  key y 0:0 .3:1:sine .5:0:sine .75:1:sine 1:0:sine
+  dot 7.25 6 .7
+  key y 0:0 .3:1:sine .5:0:sine .75:1:sine 1:0:sine
+  dot 16.75 6 .7
+  key y 0:0 .3:1:sine .5:0:sine .75:1:sine 1:0:sine
+  rect 1.75 11.5 20.5 7 1.5 full w=0 held
+  path M7.5 13.5V16.5M10.5 13.5H13V16.5H10.5zM15.75 13.5H18.25V16.5H15.75z cut w=.6 held
+  path M4.5 20.25V22.25H19.5V20.25 line held
 
 icon counterfeit-check in=finance tags=fake-money,magnifier,verify,forgery,banknote
-  motion 2600
-  path M21.25 9.5V6.25A2.25 2.25 0 0 0 19 4H5A2.25 2.25 0 0 0 2.75 6.25V13A2.25 2.25 0 0 0 5 15.25h3 line only=outline
-  path M21.25 9.5V6.25A2.25 2.25 0 0 0 19 4H5A2.25 2.25 0 0 0 2.75 6.25V13A2.25 2.25 0 0 0 5 15.25h3 line only=duo
-  rect 2.75 4 18.5 11.25 2.25 only=filled
-  dot 6.25 9.6 1
-  circle 14 12.75 4.25 line over
-  key x 0:0 .2:-2:sine .5:1:sine .72:0:sine 1:0
-  line 17 15.75 21 19.75 line
-  key x 0:0 .2:-2:sine .5:1:sine .72:0:sine 1:0
+  motion 3000
+  rect 1.25 2.75 21.5 12.5 1.5 full w=0 held
+  circle 8.5 9 4 cut full w=0 held
+  dot 8.5 7.75 1.4 body held
+  path M6 11.5C6.25 9.75 7.25 9.5 8.5 9.5S10.75 9.75 11 11.5z body full w=0 held
+  path M18.25 5.5H20.5M3.25 5.5V5.6 cut w=.8 held
+  circle 16.5 15.75 4.5 line over
+  key x 0:0 .2:-1.5:sine .4:0:sine 1:0
+  key y 0:0 .2:-1:sine .4:0:sine 1:0
+  line 19.75 19 22.5 21.75 line
+  key x 0:0 .2:-1.5:sine .4:0:sine 1:0
+  key y 0:0 .2:-1:sine .4:0:sine 1:0
+  path M15 14.25L18 17.25M18 14.25L15 17.25 line w=.9
+  key scale 0:1 .4:1 .5:1.25:out .65:1:sine 1:1 about=16.5,15.75
 
 icon hand-cash in=finance tags=pay,give-money,banknote,cash-payment,tip
   motion 1900
@@ -528,12 +541,16 @@ icon savings-growth in=finance tags=compound-interest,coin-stacks,wealth,increas
   line 12.75 3.5 17.5 3.5 17.5 8.25
 
 icon bond in=finance tags=coupon,fixed-income,treasury,debt-security,certificate
-  motion 2400
-  path M14.5 5H5A2.25 2.25 0 0 0 2.75 7.25v9.5A2.25 2.25 0 0 0 5 19h9.5z body r=.3
-  use money-banking-s at=-3.4,0
-  path M17.25 5H19a2.25 2.25 0 0 1 2.25 2.25v9.5A2.25 2.25 0 0 1 19 19h-1.75z full r=.3 w=.6
-  key x 0:0 .15:0 .35:.6:out .6:.6 .8:0:sine 1:0
-  key turn 0:0 .15:0 .35:3:out .6:3 .8:0:sine 1:0 about=17.25,19
+  motion 3000
+  rect 1.75 3 20.5 14.5 1.75 held
+  path M8.7 7.75C8.3 7.2 7.6 6.9 6.8 6.9C5.5 6.9 4.7 7.6 4.7 8.5C4.7 10.6 9 9.8 9 11.9C9 12.8 8.1 13.5 6.8 13.5C5.9 13.5 5.2 13.2 4.8 12.6M6.8 5.6V6.9M6.8 13.5V14.8 w=.9 held
+  path M12 7H18.75 w=.9 held
+  path M14.5 15.5V22.25L17.25 20.25L20 22.25V15.5z full over w=0
+  key scale 0:1 .15:1 .3:1.18:out .45:.95:sine .6:1:sine 1:1 about=17.25,14
+  circle 17.25 14 3.25 full over w=0
+  key scale 0:1 .15:1 .3:1.18:out .45:.95:sine .6:1:sine 1:1 about=17.25,14
+  dot 17.25 14 1.1 cut
+  key scale 0:1 .15:1 .3:1.18:out .45:.95:sine .6:1:sine 1:1 about=17.25,14
 
 icon portfolio in=finance tags=investments,assets,holdings,briefcase,performance
   motion 2400
@@ -576,15 +593,14 @@ icon crowdfunding in=finance tags=backers,pledge,campaign,raise-money,community
   path M16.5 20.75a2.75 2.75 0 0 1 5.5 0z full r=.4 w=.6
 
 icon gold-bar in=finance tags=ingot,bullion,precious-metal,reserve,shine
-  motion 2200
-  path M7.25 9h9.5a2 2 0 0 1 1.95 1.5l2 7.25a2 2 0 0 1-1.95 2.5H5.25a2 2 0 0 1-1.95-2.5l2-7.25A2 2 0 0 1 7.25 9z
-  line 9 14.75 15 14.75
-  line 12 2.75 12 5.75 line
-  play radiate by=.6 about=12,9
-  line 5 4 6.75 6.25 line
-  play radiate by=.6 about=9,9
-  line 19 4 17.25 6.25 line
-  play radiate by=.6 about=15,9
+  motion 3000
+  path M1.5 20.75L4.25 13H14.25L17 20.75z r=.6 held
+  path M4.25 13L8.75 8.5H18L14.25 13M18 8.5L22.5 15.5L17 20.75 line r=.6 held
+  line 7.5 17 11 17 held
+  star 5 5 3.5 1.2 4 full w=0
+  play twinkle
+  star 14 3.5 2.25 .8 4 full w=0
+  play twinkle delay=.3
 
 icon asset-allocation in=finance tags=diversify,portfolio,fund,donut,investing
   motion 2600
@@ -677,13 +693,14 @@ icon loan-shark in=finance tags=usury,predatory-lending,fin,debt,danger
   key x 0:0 .25:.75:sine .75:-.75:sine 1:0:sine
 
 icon debt in=finance tags=ball-and-chain,owed,burden,loan,liability
-  motion 2400
-  circle 9 14.5 6.5
-  use money-banking-s at=-3,2.75
-  key turn 0:0 .15:-12:sine .35:9:sine .55:-4:sine .7:0:sine 1:0 about=9,14.5
-  line 13.6 9.9 16 7.5 line
-  circle 18 5.5 2.75 line
-  key turn 0:0 .15:14:sine .35:-10:sine .55:5:sine .7:0:sine 1:0 about=16,7.5
+  motion 3000
+  path M5.5 1.75H16L18.5 12.25H3z full r=.8 w=0
+  key y 0:0 .3:.5:sine .5:.5 .8:0:sine 1:0
+  path M13.75 9.9C13.4 9.4 12.8 9.1 12 9.1C10.8 9.1 10 9.7 10 10.5C10 12.4 14 11.6 14 13.5C14 14.3 13.2 14.9 12 14.9C11.2 14.9 10.6 14.6 10.25 14.1 cut at=-1.25,-4.75
+  key y 0:0 .3:.5:sine .5:.5 .8:0:sine 1:0
+  dot 20 14.5 2
+  key y 0:0 .3:.5:sine .5:.5 .8:0:sine 1:0
+  path M4.75 15L16 15.25M4.75 15L8.5 18.25L4.5 21.75M4.75 15L3 18.5L1.75 22M15.75 15.25L17.5 19.5 line
 
 icon empty-wallet in=finance tags=broke,no-money,poor,moth,out-of-cash
   motion 1600
@@ -708,12 +725,12 @@ icon bankruptcy in=finance tags=bank-failure,insolvent,collapse,crisis,cracked
   line 3 20.25 21 20.25
 
 icon home-savings in=finance tags=down-payment,house-deposit,first-home,mortgage,piggy
-  motion 2400
-  use money-banking-coin at=0,-5.75 inside=-5,-20,30,9.5
-  key y 0:0 .1:-.5:sine .36:8:in .7:8 .71:-7:hold .92:0:out 1:0
-  key fade 0:1 .37:1 .38:0 .76:0 .82:1 1:1
-  path M7.5 9.5h9l4 4.25a1 1 0 0 1-.7 1.7H18.5V19.5a1.75 1.75 0 0 1-1.75 1.75h-9.5A1.75 1.75 0 0 1 5.5 19.5V15.45H4.2a1 1 0 0 1-.7-1.7z body over r=.6
-  rect 10.25 14 3.5 3.5 .5 full w=0
+  motion 3000
+  path M1.75 11.5L12 2.75L22.25 11.5 line held
+  path M7.75 19.25A5.25 4.4 0 0 1 11 11.75H13C13.6 10.9 14.5 10.25 15.5 10.25V12.75c.6.5 1 1.1 1.3 1.75h1.45V17.5H16.5a4 4 0 0 1-1.5 1.5v2.25H12.75V20.25H10.75v1H8.5z body
+  key turn 0:0 .1:-6:sine .22:5:sine .34:-4:sine .46:2:sine .58:0:sine 1:0 about=12,21
+  line 10.75 14 13 14
+  key turn 0:0 .1:-6:sine .22:5:sine .34:-4:sine .46:2:sine .58:0:sine 1:0 about=12,21
 
 icon rent in=finance tags=for-rent,lease,landlord,tenant,sign
   motion 2200
@@ -745,10 +762,17 @@ icon credit-score in=finance tags=credit-rating,gauge,report,creditworthy,fico
   line 7.5 18.4 12 18.4
 
 icon pawnshop in=finance tags=pawnbroker,three-balls,loan,collateral,sign
-  motion 2600
-  line 3 3.5 21 3.5 line
-  use money-banking-pawn
-  play ring by=7 about=12,3.5
+  motion 3000
+  line 2 2 2 21 line held
+  path M2 3.75H21.5M2 13C6 12.25 8.25 8.5 8.75 3.75 line held
+  path M15 3.75V14.5M10.75 10.5V7H19.25V10.5 line
+  play swing by=5 about=15,3.75
+  dot 10.75 12 2.9
+  play swing by=5 about=15,3.75
+  dot 19.25 12 2.9
+  play swing by=5 about=15,3.75
+  dot 15 18.25 2.9
+  play swing by=5 about=15,3.75
 
 icon debt-snowball in=finance tags=payoff,snowball-effect,rolling,growing-debt,repay
   motion 2000
@@ -919,27 +943,33 @@ icon central-bank in=finance tags=federal,reserve,treasury,dome,monetary-policy
   line 2.75 21.25 21.25 21.25
 
 icon vault-door in=finance tags=bank-vault,round-door,wheel,strongroom,heist
-  motion 2800
-  circle 13 12 8.5
-  rect 1.75 6.25 3.25 3.5 .5 full over w=0
-  rect 1.75 14.25 3.25 3.5 .5 full over w=0
-  line 13 12 13 7.75 about=13,12 repeat=3
-  key turn 0:0 .12:-12:sine .55:130 .66:120:sine 1:120 about=13,12
-  dot 13 7.5 1.25 about=13,12 repeat=3
-  key turn 0:0 .12:-12:sine .55:130 .66:120:sine 1:120 about=13,12
-  dot 13 12 2
+  motion 3600
+  rect 1.75 1.75 20.5 20.5 2.5 held
+  circle 13 12 6.5 held
+  circle 13 12 1.4 full w=0
+  path M13 12V8.25M13 12L9.75 13.9M13 12L16.25 13.9
+  key turn 0:0 .3:120:sine .5:120 .8:0:sine 1:0 about=13,12
+  rect 3.25 7.25 2.75 2.75 .5 full w=0 held
+  rect 3.25 14 2.75 2.75 .5 full w=0 held
 
 icon chained-pen in=finance tags=bank-pen,desk-pen,counter,ball-chain,signature
-  motion 2200
-  path M13 14L18.75 3.75 21 5l-5.75 10.25-2.6 1.5z over r=.5
-  key turn 0:0 .15:-5:sine .32:4:sine .48:-3:sine .62:0:sine 1:0 about=13,16.5
-  rect 9.5 18 9 3 1 full w=0
-  dot 7 19.75 .9
-  dot 4.25 18.25 .9
-  dot 3.25 15.25 .9
-  dot 4.5 12.25 .9
-  dot 7.25 10.75 .9
-  dot 10.25 10.25 .9
+  motion 3000
+  path M3.25 18L4.25 13.25L12 2.75A1.9 1.9 0 0 1 15.1 5L7.5 15.5z full r=.3 w=.4
+  key turn 0:0 .2:4:sine .45:-4:sine .7:0:sine 1:0 about=3.75,17.5
+  path M9.25 6L12.75 8.5 cut w=.7
+  key turn 0:0 .2:4:sine .45:-4:sine .7:0:sine 1:0 about=3.75,17.5
+  path M2 21.5C4 19.75 5.5 22.5 7.5 21.25S10.5 21 12 21.25 line w=.8 held
+  rect 16 18.25 6.5 4 1 full w=0 held
+  dot 16.6 3.1 1.1 held
+  dot 19.2 4.4 1.1
+  key x 0:0 .25:.4:sine .5:-.4:sine .75:0:sine 1:0
+  dot 20.8 7 1.1
+  key x 0:0 .25:.7:sine .5:-.7:sine .75:0:sine 1:0
+  dot 21 10 1.1
+  key x 0:0 .25:.8:sine .5:-.8:sine .75:0:sine 1:0
+  dot 20.4 13 1.1
+  key x 0:0 .25:.6:sine .5:-.6:sine .75:0:sine 1:0
+  dot 19.5 16 1.1 held
 
 icon cash-machine in=finance tags=atm,withdraw,cashpoint,dispenser,kiosk
   motion 2600
@@ -1011,20 +1041,15 @@ icon ledger in=finance tags=accounting,bookkeeping,accounts,journal,columns
   line 15.25 15.75 17.25 15.75 held
 
 icon double-entry in=finance tags=t-account,debit,credit,bookkeeping,accounting
-  motion 2600
-  path M2.75 3.25H21.25M12 3.25V21.25 line held
-  path M7 7V12.5M4.25 9.75H9.75 line
-  key scale 0:1 .1:1 .22:1.25:out .4:1:sine 1:1
-  line 14.25 9.75 19.75 9.75 line
-  key scale 0:1 .1:1 .22:1.25:out .4:1:sine 1:1
-  line 4 17 9 17 line
-  key draw 0:1 .4:1 .42:.2 .62:1:out 1:1
-  line 4 20.25 9 20.25 line
-  key draw 0:1 .4:1 .42:.2 .62:1:out 1:1
-  line 15 17 20 17 line
-  key draw 0:1 .4:1 .42:.2 .62:1:out 1:1
-  line 15 20.25 20 20.25 line
-  key draw 0:1 .4:1 .42:.2 .62:1:out 1:1
+  motion 3000
+  path M2 4V20.25A2 2 0 0 0 4 22.25H20A2 2 0 0 0 22 20.25V4A2 2 0 0 0 20 2H4A2 2 0 0 0 2 4z held
+  path M2 7.75H22M12 7.75V22.25 held
+  path M9 4.75H15 w=.7 held
+  path M7 10.5V14.5M5 12.5H9
+  key scale 0:1 .15:1.2:out .3:1:sine 1:1 about=7,12.5
+  path M15 12.5H19
+  key scale 0:1 .35:1 .5:1.2:out .65:1:sine 1:1 about=17,12.5
+  path M5 17.5H9M15 17.5H19 held
 
 icon adding-machine in=finance tags=vintage-calculator,crank,paper-roll,bookkeeping,office
   motion 2200
@@ -1139,24 +1164,25 @@ icon green-investment in=finance tags=sustainable,eco-fund,climate-finance,leaf,
   play sway by=5 about=3.25,20.75
 
 icon pocket-money in=finance tags=allowance,spending-money,jeans,cash,change
-  motion 2200
-  path M7.25 9V4.5a1.5 1.5 0 0 1 1.5-1.5h6.5a1.5 1.5 0 0 1 1.5 1.5V9 body inside=0,-20,24,9
-  key y 0:0 .15:3:in .28:3 .5:-.4:out .6:0:sine 1:0
-  dot 12 6 1.1 inside=0,-20,24,9
-  key y 0:0 .15:3:in .28:3 .5:-.4:out .6:0:sine 1:0
-  path M3.75 9h16.5v8L12 21.25L3.75 17z r=2.5
-  line 7.25 9 16.75 9 cut only=filled
-  line 7 12.75 17 12.75
+  motion 2800
+  circle 12 6.25 4.75
+  key y 0:0 .3:2.25:sine .5:2.25 .85:0:sine 1:0
+  path M13.75 9.9C13.4 9.4 12.8 9.1 12 9.1C10.8 9.1 10 9.7 10 10.5C10 12.4 14 11.6 14 13.5C14 14.3 13.2 14.9 12 14.9C11.2 14.9 10.6 14.6 10.25 14.1 w=.8 at=0,-5.9
+  key y 0:0 .3:2.25:sine .5:2.25 .85:0:sine 1:0
+  path M3.75 10.5H20.25V18L12 22L3.75 18z over r=.9 held
+  path M3.75 13.75H20.25 held
+  path M7 16V16.5L12 18.75L17 16.5V16 w=.7 held
 
 icon money-magnet in=finance tags=attract-wealth,horseshoe,lead,earn,income
-  motion 2200
-  path M3.75 13.5V11a8.25 8.25 0 0 1 16.5 0v2.5h-5V11a3.25 3.25 0 0 0-6.5 0v2.5z body r=.6
-  line 3.75 10.25 8.75 10.25
-  line 15.25 10.25 20.25 10.25
-  circle 6.25 19 2 full w=0
-  key y 0:0 .1:0 .3:-2.25:in .55:-2.25 .75:0:in 1:0
-  circle 17.75 19 2 full w=0
-  key y 0:0 .18:0 .38:-2.25:in .6:-2.25 .8:0:in 1:0
+  motion 2800
+  path M1.75 13V8A6.25 6.25 0 0 1 14.25 8V13H10.25V8A2.25 2.25 0 0 0 5.75 8V13z turn=-45 about=8,8.5 held
+  path M1.75 10H5.75M10.25 10H14.25 turn=-45 about=8,8.5 held
+  circle 16.75 16.75 5.25
+  key x 0:0 .2:1:sine .45:-1:in .6:0:sine 1:0
+  key y 0:0 .2:1:sine .45:-1:in .6:0:sine 1:0
+  path M13.75 9.9C13.4 9.4 12.8 9.1 12 9.1C10.8 9.1 10 9.7 10 10.5C10 12.4 14 11.6 14 13.5C14 14.3 13.2 14.9 12 14.9C11.2 14.9 10.6 14.6 10.25 14.1 w=.8 at=4.75,4.75
+  key x 0:0 .2:1:sine .45:-1:in .6:0:sine 1:0
+  key y 0:0 .2:1:sine .45:-1:in .6:0:sine 1:0
 
 icon savings-goal in=finance tags=target,flag,milestone,coin-stack,plan
   motion 2200
@@ -1187,20 +1213,15 @@ icon global-finance in=finance tags=world-economy,international,globe,foreign-tr
   use money-banking-coin over at=5.75,5.75
 
 icon coin-press in=finance tags=mint,minting,stamping,strike,coinage
-  motion 2200
-  line 4.25 3.5 19.75 3.5 line
-  key wide 0:1 .15:-1:sine .3:1:sine .6:1 .75:-1:sine .9:1:sine 1:1 about=12,3.5
-  dot 4.25 3.5 1.75
-  key x 0:0 .15:15.5:sine .3:0:sine .6:0 .75:15.5:sine .9:0:sine 1:0
-  dot 19.75 3.5 1.75
-  key x 0:0 .15:-15.5:sine .3:0:sine .6:0 .75:-15.5:sine .9:0:sine 1:0
-  path M4.5 20.75V9.25A2.25 2.25 0 0 1 6.75 7H17.25A2.25 2.25 0 0 1 19.5 9.25V20.75 line held
-  line 12 3.5 12 9.5 line
-  rect 8.75 8.75 6.5 2.75 .75 full w=0
-  key y 0:0 .3:1.25:sine .6:1.25 .9:0:sine 1:0
-  circle 12 16.75 4 full w=0 held
-  line 12 16 12 17.5 cut held
-  line 2.75 20.75 21.25 20.75 line held
+  motion 2600
+  path M6.5 1.75H17.5M12 1.75V5 line
+  key y 0:-.6 .3:.4:in .42:.4 .7:-.6:sine 1:-.6
+  rect 6 4.75 12 3 .75 full w=0
+  key y 0:-.6 .3:.4:in .42:.4 .7:-.6:sine 1:-.6
+  circle 12 13.5 5 full w=0 held
+  path M13.75 9.9C13.4 9.4 12.8 9.1 12 9.1C10.8 9.1 10 9.7 10 10.5C10 12.4 14 11.6 14 13.5C14 14.3 13.2 14.9 12 14.9C11.2 14.9 10.6 14.6 10.25 14.1 cut w=.85 at=0,1.5 held
+  rect 6 19.5 12 2.75 .5 full w=0 held
+  path M2.5 4.75V22M21.5 4.75V22 line held
 
 icon broken-piggy-bank in=finance tags=cracked,withdraw-savings,no-savings,emergency,spend
   motion 2200
@@ -1252,15 +1273,15 @@ icon currency-pair in=finance tags=forex,dollar-euro,exchange-rate,trading,fx
   key wide 0:1 .18:.06:in .36:1:out .54:.06:in .72:1:out 1:1 about=15.5,15.25
 
 icon bifold-wallet in=finance tags=open-wallet,billfold,cards,cash,leather
-  motion 2400
-  path M5.75 8V4.75a1.5 1.5 0 0 1 1.5-1.5h9.5a1.5 1.5 0 0 1 1.5 1.5V8 body inside=0,-20,24,8
-  key y 0:0 .15:3:in .28:3 .5:-.4:out .6:0:sine 1:0
-  rect 2.75 8 18.5 12.5 2.25
-  line 5.75 8 18.25 8 cut only=filled
-  line 12 8 12 20.5
-  line 5.75 12.5 9 12.5
-  line 5.75 16.25 9 16.25
-  line 15 12.5 18.25 12.5
+  motion 3000
+  path M3.75 9V5.25L17 1.75L18.75 9 line r=.6
+  key y 0:0 .3:-1:sine .55:-1 .85:0:sine 1:0
+  dot 11.25 6 1.3
+  key y 0:0 .3:-1:sine .55:-1 .85:0:sine 1:0
+  rect 1.25 9 21.5 12.5 2.25 held
+  line 12 9 12 21.5 held
+  path M1.25 13H8.5L9.5 14M1.25 17H8.5L9.5 18 w=.8 held
+  path M22.75 13H17.5A2.25 2.25 0 0 0 17.5 17.5H22.75 held
 
 icon medical-bill in=finance tags=hospital-bill,healthcare-cost,copay,invoice,treatment
   motion 2200

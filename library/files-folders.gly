@@ -216,15 +216,12 @@ icon file-size in=files tags=weight,scale,megabytes,large,how-big
   key turn 0:0 .24:-60:sine .4:-60 .52:30:out .64:-15:sine .74:8:sine .84:0:sine 1:0 about=12,16.5
 
 icon rename-file in=files tags=file-name,edit-name,title,text-field,cursor
-  motion 2600
-  path M7.25 2.75H12.9L19 8.85V16H5V5A2.25 2.25 0 0 1 7.25 2.75z r=.5
-  path M12.75 3V7.25A1.75 1.75 0 0 0 14.5 9H18.75 cut
-  rect 2.75 12.75 18.5 8 2 over
-  line 6 16.75 10.5 16.75
-  key draw 0:1 .1:1 .22:0 .3:0 .6:1 1:1
-  key fade 0:1 .2:1 .22:0:hold .3:0 .32:1:hold 1:1
-  line 13.5 15 13.5 18.5
-  key x 0:0 .1:0 .22:-6.75 .3:-6.75 .6:0 1:0
+  motion 2400
+  path M7.5 1.75H12.75L17.75 6.5V12.25A1.75 1.75 0 0 1 16 14H7.5A1.75 1.75 0 0 1 5.75 12.25V3.5A1.75 1.75 0 0 1 7.5 1.75z r=.4 held
+  path M12.5 2V5.25A1.5 1.5 0 0 0 14 6.75H17.5 cut held
+  line 2 19.75 13.5 19.75 line w=1.4
+  key draw 0:0 .4:1:sine .88:1 1:0:in
+  path M16.5 17H20.5M18.5 17V22.5M16.5 22.5H20.5 line held
 
 icon file-type in=files tags=extension,format,suffix,mime,kind
   motion 1900
@@ -548,29 +545,28 @@ icon elastic-folder in=files tags=portfolio,strap,document-case,band,school-fold
   rect 7.75 6.75 4.5 3 .75 full w=0
 
 icon ring-binder in=files tags=binder,open-binder,loose-leaf,folder,school
-  motion 2300
-  path M9.75 4.25H4.5A1.75 1.75 0 0 0 2.75 6V18A1.75 1.75 0 0 0 4.5 19.75H9.75z
-  path M14.25 4.25H19.5A1.75 1.75 0 0 1 21.25 6V18A1.75 1.75 0 0 1 19.5 19.75H14.25z
-  line 6.5 8.75 12 8.75 cut apart
-  key x 0:0 .1:0 .3:-1.75:out .48:-1.75 .58:0:in 1:0
-  line 12 8.75 17.5 8.75 cut apart
-  key x 0:0 .1:0 .3:1.75:out .48:1.75 .58:0:in 1:0
-  line 6.5 15.25 12 15.25 cut apart
-  key x 0:0 .1:0 .3:-1.75:out .48:-1.75 .58:0:in 1:0
-  line 12 15.25 17.5 15.25 cut apart
-  key x 0:0 .1:0 .3:1.75:out .48:1.75 .58:0:in 1:0
+  motion 2800
+  rect 1.75 1.75 7 20.5 1 held
+  rect 3.9 5 2.7 5 .5 full w=0 held
+  circle 5.25 16.75 1.25 full w=0 held
+  rect 8.75 1.75 7 20.5 1
+  key y 0:0 .3:-1:sine .5:-1 .8:0:sine 1:0
+  rect 10.9 5 2.7 5 .5 full w=0
+  key y 0:0 .3:-1:sine .5:-1 .8:0:sine 1:0
+  circle 12.25 16.75 1.25 full w=0
+  key y 0:0 .3:-1:sine .5:-1 .8:0:sine 1:0
+  path M15.75 5.5L19 4.75L22.5 20.75L19 21.5L15.75 7.5 line r=.4 held
 
 icon pocket-folder in=files tags=presentation-folder,brochure,handout,press-kit,sleeve
-  motion 2500
-  path M12 4.25H4.75A2 2 0 0 0 2.75 6.25V17.75A2 2 0 0 0 4.75 19.75H12z
-  path M12 4.25H19.25A2 2 0 0 1 21.25 6.25V17.75A2 2 0 0 1 19.25 19.75H12z
-  line 12 4.25 12 19.75 cut only=filled
-  line 2.75 12 12 15.5 cut
-  line 12 15.5 21.25 12 cut
-  poly 5.25 7.5 9.25 7.5 9.25 12 5.25 10.5 full r=.5 w=0
-  key y 0:0 .1:0 .3:-1.25:out .42:-1.25 .58:0:in 1:0
-  poly 14.75 8 18.75 8 18.75 10.5 14.75 12 full r=.5 w=0
-  key y 0:0 .3:0 .48:-1.25:out .6:-1.25 .76:0:in 1:0
+  motion 2800
+  path M2.25 11V2.75H8L10.25 5V11 line r=.5
+  key y 0:0 .3:-1:sine .5:-1 .8:0:sine 1:0
+  path M13.75 11V2.75H19.5L21.75 5V11 line r=.5
+  key y 0:0 .4:-1:sine .6:-1 .85:0:sine 1:0
+  path M5 6H8M16 6H19 line w=.8
+  path M1.25 9.5L12 12.75V21.5H3.25A2 2 0 0 1 1.25 19.5z over r=.5 held
+  path M22.75 9.5L12 12.75V21.5H20.75A2 2 0 0 0 22.75 19.5z over r=.5 held
+  path M15.25 17.75H19.5 held
 
 icon mobile-pedestal in=files tags=under-desk-drawers,castors,rolling-cabinet,office-drawers,file-drawer
   motion 2800
@@ -699,16 +695,13 @@ icon nearby-share in=files tags=wireless-send,proximity,waves,transfer,beam
   play radiate about=11.75,14 delay=.24
 
 icon co-editing in=files tags=collaborate,real-time,multiplayer,two-cursors,together
-  motion 2800
-  path M8 2.75H14.65L20.75 8.85V9.5M8 2.75A2.25 2.25 0 0 0 5.75 5V19A2.25 2.25 0 0 0 8 21.25H11 line only=outline r=.5
-  path M8 2.75H14.65L20.75 8.85V9.5M8 2.75A2.25 2.25 0 0 0 5.75 5V19A2.25 2.25 0 0 0 8 21.25H11 line only=duo r=.5
-  path M8 2.75H14.65L20.75 8.85V19A2.25 2.25 0 0 1 18.5 21.25H8A2.25 2.25 0 0 1 5.75 19V5A2.25 2.25 0 0 1 8 2.75z only=filled r=.5
-  use interface-cursor over at=-.5,3 scale=.75 about=0,0
-  key x 0:0 .1:0 .26:2:sine .46:2 .62:0:sine 1:0
-  key y 0:0 .1:0 .26:-1.25:sine .46:-1.25 .62:0:sine 1:0
-  use interface-cursor over at=13,12.75 scale=.95 about=0,0
-  key x 0:0 .3:0 .48:-1.5:sine .68:-1.5 .84:0:sine 1:0
-  key y 0:0 .3:0 .48:1:sine .68:1 .84:0:sine 1:0
+  motion 3200
+  path M3.5 1.75H9.75L15 7V19.25A1.75 1.75 0 0 1 13.25 21H3.5A1.75 1.75 0 0 1 1.75 19.25V3.5A1.75 1.75 0 0 1 3.5 1.75z r=.4 held
+  path M5 7H8M5 11H9 held
+  use interface-cursor over at=11,11.5
+  key x 0:0 .15:0 .35:-2:sine .6:0:sine 1:0
+  poly 17.25 2.25 22.75 4.4 20.2 5.2 19.4 7.75 full r=.4 w=.3
+  key x 0:0 .5:0 .7:-.75:sine .95:0:sine 1:0
 
 icon send-file in=files tags=transfer,fast,deliver,on-its-way,forward
   motion 1200
@@ -742,12 +735,12 @@ icon overhead-scanner in=files tags=document-camera,book-scanner,visualizer,digi
   line 14.25 17 14.25 21.75 cut held
 
 icon phone-scan in=files tags=scan-document,mobile-scanner,capture,photo-of-page,digitize
-  motion 2400
-  rect 5.5 2 13 20 2.75
-  rect 9 6.75 6 8.5 .75
-  line 9 11 15 11 line
-  key y 0:0 .25:-2:sine .7:2:sine 1:0:sine
-  line 11 18.75 13 18.75
+  motion 2600
+  rect 5.5 1.5 13 21 2.5 held
+  path M8.75 8.5V6.5H10.75M15.25 8.5V6.5H13.25M8.75 13.5V15.5H10.75M15.25 13.5V15.5H13.25 w=.8 held
+  path M2.25 11H21.75 line over
+  key y 0:-2 .25:-2 .5:2:sine .75:2 1:-2:sine
+  line 11 19.25 13 19.25 held
 
 icon straighten-page in=files tags=deskew,align-scan,rotate,crooked,perspective
   motion 2600
@@ -908,11 +901,14 @@ icon restore-from-trash in=files tags=undelete,recover,put-back,recycle-bin,undo
   key y 0:0 .1:0 .26:1.25:sine .46:-.75:out .6:0:sine 1:0
 
 icon delete-file in=files tags=trash-file,discard,throw-away,remove-document,bin
-  motion 2200
-  path M9.25 1.75H13.25L16.5 5V9.5H7.75V3.25A1.5 1.5 0 0 1 9.25 1.75z full r=.5 w=0 inside=0,0,24,9.5
-  key y 0:0 .1:0 .22:-.75:throw .46:8.5:fall .5:8.5 .54:-8.5:hold .76:0:out 1:0
-  path M5.75 11.75L6.6 19.4A2.1 2.1 0 0 0 8.7 21.25H15.3A2.1 2.1 0 0 0 17.4 19.4L18.25 11.75z
-  line 4 11.75 20 11.75
+  motion 2600
+  path M7.25 10.5V3.25A1.5 1.5 0 0 1 8.75 1.75H13.25L17 5.5V10.5 line r=.4
+  key y 0:0 .2:0 .5:5:in .6:5 .9:0:sine 1:0
+  path M10 5.25H11.5M10 8.25H14 line w=.8
+  key y 0:0 .2:0 .5:5:in .6:5 .9:0:sine 1:0
+  path M4 11.5H20L18.5 20.5A2 2 0 0 1 16.5 22.25H7.5A2 2 0 0 1 5.5 20.5z over held
+  line 2 11.5 22 11.5 line held
+  path M10 15V18.75M14 15V18.75 held
 
 icon empty-trash in=files tags=clear-bin,tip-out,purge,delete-all,recycle-bin
   motion 2300
@@ -1115,12 +1111,11 @@ icon patch-file in=files tags=hotfix,bandage,repair,fix,update
   key scale 0:1 .1:1 .28:1.25:out .42:.92:fall .54:1:out 1:1 about=12,15
 
 icon floor-plan-file in=files tags=blueprint,architecture,rooms,layout,house-plan
-  motion 2600
-  use office-page held
-  line 5 12.75 8.25 12.75 cut held
-  path M12.5 21.25V12.75H19 cut held
-  path M8.25 12.75A4.25 4.25 0 0 0 12.5 17 cut
-  key draw 0:0 .5:1 .88:1 1:2:in
+  motion 2800
+  path M4.75 1.5H14.5L20.75 7.5V20.5A2 2 0 0 1 18.75 22.5H5.25A2 2 0 0 1 3.25 20.5V3A1.5 1.5 0 0 1 4.75 1.5z r=.4 held
+  path M7 19V7.25H12M7 19H17V10.5M7 13H10.5M13.25 13H17M12 19V16.5 w=.9 held
+  path M12 7.25V10.25 w=.9
+  key draw 0:1 .1:1 .4:.1:sine .7:1:sine 1:1
 
 icon legal-file in=files tags=lawsuit,justice,scales,contract,court
   motion 2600

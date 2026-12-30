@@ -54,16 +54,15 @@ icon phone-field in=interface tags=input,telephone,number,form,contact
   key draw 0:1 .5:1 .6:2:in .62:0:hold .82:1:linear 1:1
 
 icon tag-input in=interface tags=chips,tokens,labels,form,multiselect
-  motion 2400
-  rect 2.75 5.75 18.5 12.5 2.75
-  rect 5.75 8.75 9 6.5 2 full w=0
-  key scale 0:1 .1:1 .2:0:in .42:0 .54:1.08:out .64:1:sine 1:1
-  line 9 10.75 11.5 13.25
-  key scale 0:1 .1:1 .2:0:in .42:0 .54:1.08:out .64:1:sine 1:1 about=10.25,12
-  line 11.5 10.75 9 13.25
-  key scale 0:1 .1:1 .2:0:in .42:0 .54:1.08:out .64:1:sine 1:1 about=10.25,12
-  line 17.75 9.5 17.75 14.5
-  key x 0:0 .06:0 .24:-10.5:sine .4:-10.5 .58:0:sine 1:0
+  motion 2800
+  rect 1.25 5 21.5 14 2 held
+  path M3.75 12L6.75 8.25H15V15.75H6.75z full r=.6 w=0 held
+  dot 7 12 .9 cut only=outline,duo held
+  path M10.25 10.75L12.75 13.25M12.75 10.75L10.25 13.25 cut only=outline,duo w=.8 held
+  dot 7 12 .9 body only=filled held
+  path M10.25 10.75L12.75 13.25M12.75 10.75L10.25 13.25 body only=filled w=.8 held
+  path M18.75 9V15
+  play blink
 
 icon otp-input in=interface tags=code,verification,pin,one-time,digits,one-time-code
   motion 2600
@@ -180,17 +179,17 @@ icon search-suggestions in=interface tags=autocomplete,find,results,query,list
   key x 0:0 .26:0 .36:1.5:out .52:0:sine 1:0
 
 icon range-slider in=interface tags=min,max,price,between,filter
-  motion 2400
-  line 4 9.5 4 12.5
-  line 8 6 8 12.5
-  line 12 3.5 12 12.5
-  line 16 7 16 12.5
-  line 20 10 20 12.5
-  line 2.75 18.75 21.25 18.75
-  circle 8 18.75 2.25 over
-  key x 0:0 .1:0 .32:-1 .46:-1 .72:0 1:0
-  circle 16 18.75 2.25 over
-  key x 0:0 .1:0 .32:1 .46:1 .72:0 1:0
+  motion 2800
+  rect 1.5 2.5 21 19 2.25 line held
+  line 5 8.5 19 8.5 line w=.6 held
+  line 8.5 8.5 15.5 8.5 line w=1.3 held
+  dot 8.5 8.5 2.25
+  key x 0:0 .3:1.5:sine .6:0:sine 1:0
+  dot 15.5 8.5 2.25
+  key x 0:0 .3:0 .6:-1.5:sine .9:0:sine 1:0
+  rect 4.75 14 5.25 3.75 .75 full w=0 held
+  rect 14 14 5.25 3.75 .75 full w=0 held
+  line 11.6 15.9 12.4 15.9 line w=.8 held
 
 icon level-slider in=interface tags=vertical,volume,brightness,fill,amount
   motion 2400
@@ -299,14 +298,17 @@ icon time-picker in=interface tags=clock,hour,choose,schedule,dial
   dot 12 12 1.1
 
 icon date-picker in=interface tags=calendar,day,choose,field,booking
-  motion 2600
-  rect 2.75 2.75 18.5 5.75 2
-  line 6 5.6 10.25 5.6
-  rect 2.75 11.25 18.5 10 2.25
-  dot 6.75 14.5 1 repeat=2 step=4.5,0
-  dot 6.75 18 1 repeat=2 step=4.5,0
-  dot 16.75 16.25 2.25
-  key scale 0:1 .1:1 .22:.4:in .34:.4 .5:1.2:out .6:1:sine 1:1
+  motion 2800
+  path M18.75 11V5.75A2 2 0 0 0 16.75 3.75H3.75A2 2 0 0 0 1.75 5.75V17.75A2 2 0 0 0 3.75 19.75H10 line held
+  path M6 1.75V5.5M14.5 1.75V5.5 line held
+  line 1.75 8.75 18.75 8.75 line held
+  dot 5.75 12.25 1 held
+  dot 10 16.25 .9 held
+  dot 5.75 16 1 held
+  dot 10 12.25 1.9
+  key scale 0:1 .3:1 .4:.75:in .55:1.08:out .7:1:sine 1:1
+  use interface-cursor over at=13.5,13.25
+  key y 0:0 .2:1:sine .38:-.4:in .55:0:sine 1:0
 
 icon add-reaction in=interface tags=emoji,smile,plus,respond,feeling
   motion 1500
@@ -420,11 +422,14 @@ icon checkbox-tree in=interface tags=nested,parent,children,select,hierarchy
   line 14 6.375 20.75 6.375
 
 icon push-button in=interface tags=press,big,launch,buzzer,start
-  motion 1700
-  path M6 15.5V11a6 6 0 0 1 12 0V15.5 body inside=0,0,24,15.5 apart
-  key y 0:0 .14:0 .26:3:in .38:3 .54:-.4:out .64:0:sine 1:0
-  rect 2.75 15.5 18.5 5 1.75
-  line 2.75 15.5 21.25 15.5 cut only=filled held
+  motion 2200
+  path M7.5 2H17A2 2 0 0 1 19 4V7A2 2 0 0 1 17 9H12.75V12.25A1.9 1.9 0 0 1 8.95 12.25V8.5L6 7.5V3.5A1.5 1.5 0 0 1 7.5 2z
+  key y 0:-.5 .3:.75:in .45:.75 .75:-.5:sine 1:-.5
+  path M13 5.5V8.75M16 5.5V8.75 w=.8
+  key y 0:-.5 .3:.75:in .45:.75 .75:-.5:sine 1:-.5
+  path M5 18.5V17.5C5 16.25 8 16 12 16S19 16.25 19 17.5V18.5z full w=.3
+  key tall 0:1 .2:1 .3:.6:in .45:.6 .6:1:sine 1:1 about=12,19
+  rect 1.75 18.75 20.5 3.5 .75 full w=0 held
 
 icon theme-auto in=interface tags=automatic,dark,light,mode,sun,moon
   motion 3600
@@ -593,16 +598,16 @@ icon more-vertical in=interface tags=kebab,options,overflow,dots,ellipsis
   key x 0:0 .2:0 .3:-1.75:sine .44:1.25:sine .56:0:sine 1:0
 
 icon menu-bar in=interface tags=desktop,application,file,edit,view
-  motion 2400
-  line 3 4 4.5 4
-  line 8.5 4 13.5 4
-  line 17.5 4 21 4
-  rect 6 8 10.5 13 2.25
-  key tall 0:1 .1:1 .24:.3:in .32:.3 .54:1:out 1:1 about=11.25,8
-  line 9.25 12.25 13.25 12.25
-  key fade 0:1 .1:1 .16:0 .42:0 .5:1 1:1
-  line 9.25 16.5 11.75 16.5
-  key fade 0:1 .1:1 .16:0 .5:0 .58:1 1:1
+  motion 2800
+  rect 1.5 2.5 21 19 2 line held
+  line 1.5 8 22.5 8 line held
+  rect 3.75 4.25 4.5 2.25 .5 full w=0 held
+  path M11 5.4H13.25M16.75 5.4H19 line w=.9 held
+  path M3.75 8H12.5V18.25H3.75z full w=0
+  key tall 0:1 .1:1 .25:.1:in .5:1:out 1:1 about=8,8
+  path M6 11.25H10.25M6 14.75H8.75 cut w=.9
+  key tall 0:1 .1:1 .25:.1:in .5:1:out 1:1 about=8,8
+  use interface-cursor over at=12,12.5 scale=.8
 
 icon menu-unread in=interface tags=navigation,dot,notification,hamburger,update
   motion 1900
