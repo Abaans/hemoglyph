@@ -57,6 +57,7 @@ library acme author=Acme license=MIT
   gap 1.25
   dot 0.8
   digits 2
+  motion some
 ```
 
 | Rule | Meaning |
@@ -73,6 +74,7 @@ library acme author=Acme license=MIT
 | `gap` | Clear space around `over` layers, in units. |
 | `dot` | Dot radius as a multiple of the line width. |
 | `digits` | Decimal places in exports, 0 to 4. |
+| `motion` | `every` makes `check` warn about an icon that stands still. `some` leaves it to you. |
 
 Every rule is optional and has the value shown above. `new` also writes the signs that states share, listed under [Parts](#parts). `apply` never changes the `library` block. Edit it in the file, then run `check`, because a rule changes every icon.
 
@@ -330,7 +332,7 @@ Draw your own. Do not copy another set's path data, and leave out logos.
 
 People know how things move before they know what they are looking at. A drawing that slides or fades where the real thing would swing or fall looks broken, however smooth it is. So work it out from the thing, and never start with a list of moves.
 
-**Say what happens, in one sentence, with its cause.** "Someone struck the bell, so it swings on its hook, the clapper follows late, and the sound spreads." "Drops fall out of the cloud." If you cannot name the cause, ask what the thing is for, and show that. An icon that has no motion of its own is better still.
+**Say what happens, in one sentence, with its cause.** "Someone struck the bell, so it swings on its hook, the clapper follows late, and the sound spreads." "Drops fall out of the cloud." If you cannot name the cause, ask what the thing is for, and show that. A thing with no motion of its own shows what happens when somebody uses it: a lid lifts, a button goes down, a page turns. A plain sign shows its meaning once and rests: an arrow goes a little way in its direction, lines of text are set one after another. A thing that only stands there shows what happens in it: lights go on in the windows, smoke leaves the chimney. The same state, such as a plus in the corner, moves the same way in every icon.
 
 **Go through every shape and give it a part:**
 
@@ -401,6 +403,7 @@ It knows forces, joints, teeth, timing and a few things by name, such as rain, s
 | `size.drift` | `fit=drawn` leaves the icon much larger or smaller than the others. |
 | `motion.left` | Rain, sound, sparks or steam stands still while the rest moves. |
 | `motion.none` | A `motion` line, and nothing that moves. |
+| `motion.still` | The icon stands still in a library that says `motion every`. |
 | `motion.jump` | The loop does not end where it began. |
 | `motion.clip` | The motion leaves the canvas. |
 | `feel.still` | It moves too little to be seen. |

@@ -353,10 +353,19 @@ priv fn family_rule(words: Vec<str>, col: u64, mut r: Reader) {
             }
             return
         }
+        "motion" => {
+            let w = if words.len() > 1 { words[1].clone() } else { "" }
+            match w {
+                "every" => r.out.family.all_move = true
+                "some" => r.out.family.all_move = false
+                _ => r.say(.Error, "family.motion", col, "cannot read `$w`", "write `motion every` or `motion some`")
+            }
+            return
+        }
         _ => {}
     }
     let .Some(n) = v else {
-        r.say(.Error, "family.rule", col, "`${words[0]}` needs a number", did_you_mean(words[0], "grid live size weights detail cut gap dot corners radius bends digits"))
+        r.say(.Error, "family.rule", col, "`${words[0]}` needs a number", did_you_mean(words[0], "grid live size weights detail cut gap dot corners radius bends digits motion"))
         return
     }
     match words[0] {
@@ -369,7 +378,7 @@ priv fn family_rule(words: Vec<str>, col: u64, mut r: Reader) {
         "gap" if n >= 0.0 && n < 8.0 => r.out.family.gap = n
         "dot" if n > 0.0 && n < 8.0 => r.out.family.dot = n
         "digits" if n >= 0.0 && n <= 4.0 => r.out.family.digits = n.to_u64()
-        w => r.say(.Error, "family.rule", col, "`$w ${words[1]}` is not a family rule", did_you_mean(w, "grid live size weights detail cut gap dot corners radius bends digits"))
+        w => r.say(.Error, "family.rule", col, "`$w ${words[1]}` is not a family rule", did_you_mean(w, "grid live size weights detail cut gap dot corners radius bends digits motion"))
     }
 }
 

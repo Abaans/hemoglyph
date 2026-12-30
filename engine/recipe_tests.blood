@@ -608,6 +608,17 @@ test "copies can take turns, and a move can keep to its share of the loop" {
     assert codes(checked("icon a in=x tags=y,z\n  motion 900\n  circle 12 12 9\n")).contains("motion.none")
 }
 
+test "a library can ask every icon to move" {
+    let still = "icon a in=x tags=y,z\n  circle 12 12 9\n"
+    let moves = "$still  play beat\n"
+    assert codes(checked("library t\n  motion every\n$still")).contains("motion.still")
+    assert !codes(checked("library t\n  motion every\n$moves")).contains("motion.still")
+    assert !codes(checked("library t\n$still")).contains("motion.still")
+    let text = parse("library t\n  motion every\n").library.family.text()
+    assert text.contains("  motion every\n") && parse(text).library.family.all_move
+    assert !parse("library t\n").library.family.text().contains("motion")
+}
+
 test "toast rises out of the slot, and shows nothing below it" {
     let text = "icon a in=x tags=y,z\n  motion 900\n  line 4 12 20 12\n  rect 8 5 8 7 1 inside=2,2,22,12\n  key y 0:0 .5:7 1:0\n"
     let l = only(text)

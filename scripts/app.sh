@@ -1,6 +1,9 @@
 #!/bin/sh
-# Builds Hemoglyph.app with the icon library inside, signs it ad hoc, and zips it into dist.
+# Builds Hemoglyph.app with the icon library inside, signs it, and zips it into dist.
 # usage: scripts/app.sh [folder for the unzipped app]
+# Without the two variables the app is signed ad hoc, and macOS blocks downloaded copies.
+#   SIGN_AS="Developer ID Application: Name (TEAM)"   sign for other Macs
+#   NOTARY_PROFILE=name   notarize too, with a profile saved by `xcrun notarytool store-credentials`
 set -eu
 cd "$(dirname "$0")/.."
 export PATH="$HOME/.blood/bin:$PATH"
@@ -33,12 +36,18 @@ cat > "$app/Contents/Info.plist" <<PLIST
 </dict></plist>
 PLIST
 xattr -cr "$app"
-codesign --force --sign - "$app/Contents/MacOS/hemoglyph"
-codesign --force --sign - "$app"
+if [ -n "${SIGN_AS:-}" ]; then set -- --options runtime --timestamp --sign "$SIGN_AS"; else set -- --sign -; fi
+codesign --force "$@" "$app/Contents/MacOS/hemoglyph"
+codesign --force "$@" "$app"
 codesign --verify --strict "$app"
 zip=dist/Hemoglyph-$version-macos-$(uname -m).zip
 mkdir -p dist
-rm -f "$zip"
-ditto -c -k --norsrc --noextattr --keepParent "$app" "$zip"
+pack() { rm -f "$zip"; ditto -c -k --norsrc --noextattr --keepParent "$app" "$zip"; }
+pack
+if [ -n "${SIGN_AS:-}" ] && [ -n "${NOTARY_PROFILE:-}" ]; then
+  xcrun notarytool submit "$zip" --keychain-profile "$NOTARY_PROFILE" --wait
+  xcrun stapler staple "$app"
+  pack
+fi
 echo "$zip $(du -h "$zip" | cut -f1)"
 echo "$app $(du -sh "$app" | cut -f1)"

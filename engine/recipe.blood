@@ -160,6 +160,8 @@ pub struct Family {
     pub corners: Corners = .Round
     /// Decimal places in exports.
     pub digits: u64 = 2
+    /// Every icon has to move.
+    pub all_move: bool = false
     pub notes: Vec<str> = []
 }
 

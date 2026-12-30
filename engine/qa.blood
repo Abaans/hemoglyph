@@ -391,6 +391,8 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
         for x in l.feel(icon).findings { r.findings.push(x.clone()) }
     } else if icon.motion_ms != 1000 || icon.once {
         note(mut r, icon, .Warning, "motion.none", "has a `motion` line, and nothing in it moves", "add `play` or `key` lines, or take the `motion` line out")
+    } else if f.all_move {
+        note(mut r, icon, .Warning, "motion.still", "stands still, and this library says `motion every`", "show what the thing does, or what happens when somebody uses it")
     }
     let c = main.cover(QA_SIZE, .None)
     let unit = QA_SIZE.to_f64() / f.grid

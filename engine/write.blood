@@ -115,7 +115,7 @@ pub fn Family.text(f: Family) -> str {
     if !f.license.is_empty() { out = "$out license=${f.license}" }
     let weights = std.text.join(["${w.name}=${n(w.width)}" for w in f.weights], " ")
     let corners = match f.corners { .Round => "round", .Sharp => "sharp" }
-    "$out\n  grid ${n(f.grid)}\n  live ${n(f.live)}\n  size ${n(f.size)}\n  weights $weights\n  detail ${n(f.detail)}\n  corners $corners\n  radius ${n(f.radius)}\n  bends ${if f.smooth { "smooth" } else { "plain" }}\n  cut ${n(f.cut)}\n  gap ${n(f.gap)}\n  dot ${n(f.dot)}\n  digits ${f.digits}\n"
+    "$out\n  grid ${n(f.grid)}\n  live ${n(f.live)}\n  size ${n(f.size)}\n  weights $weights\n  detail ${n(f.detail)}\n  corners $corners\n  radius ${n(f.radius)}\n  bends ${if f.smooth { "smooth" } else { "plain" }}\n  cut ${n(f.cut)}\n  gap ${n(f.gap)}\n  dot ${n(f.dot)}\n  digits ${f.digits}\n${if f.all_move { "  motion every\n" } else { "" }}"
 }
 
 /// The whole library as recipe text.
