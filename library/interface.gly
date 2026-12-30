@@ -796,5 +796,5 @@ icon tap-screen in=interface tags=touch,touchscreen,press,gesture
   use interface-hand over at=.25,3.25 scale=.7
 
 icon bookmark-off in=interface tags=unsave,remove,disabled
-  use bookmark at=-2,0
+  use bookmark at=-3,0
   use slash over

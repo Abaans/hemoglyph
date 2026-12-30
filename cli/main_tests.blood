@@ -63,6 +63,22 @@ test "apply reads stdin, and a broken recipe changes nothing" {
     }
 }
 
+test "apply --strict keeps out an icon that breaks a family rule" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.sys.Stdio.Capture, std.tasks.PoolTasks } {
+        let dir = std.r#test.TempDir.with_prefix("gly")?
+        defer sweep(move dir)
+        let at = dir.path().clone()
+        fill(at)?
+        let loose = "icon door in=home tags=entry\n  rect 4 4 16 16 2\n  line 4.75 12 16 12\n"
+        std.sys.Stdio.Capture.feed_text(loose)
+        assert type_in(at, "apply @/ok.gly --strict") == 1
+        assert std.sys.Fs.read_text("$at/ok.gly")? == BELL
+        std.sys.Stdio.Capture.feed_text(loose)
+        assert type_in(at, "apply @/ok.gly") == 0
+        assert std.sys.Fs.read_text("$at/ok.gly")?.contains("icon door")
+    }
+}
+
 test "apply with nothing on stdin is refused" {
     provide { std.sys.SystemEnv, std.sys.SystemFs, std.sys.Stdio.Capture, std.tasks.PoolTasks } {
         let dir = std.r#test.TempDir.with_prefix("gly")?

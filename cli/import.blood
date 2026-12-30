@@ -109,5 +109,5 @@ priv fn import(o: ImportOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { 
     }
     let c = p.upsert(extra, o.into)?
     keep_unread(p, c.touched, [])?
-    finish(p, c, [], found, !extra.icons.is_empty(), o.json)?
+    finish(p, c, [], found, !extra.icons.is_empty(), false, o.json)?
 }

@@ -6,7 +6,7 @@ Glyphemia draws icons from recipes. A recipe is plain text: one icon, one shape 
 
 ```sh
 glyphemia new icons.gly --name acme
-glyphemia apply icons.gly --json <<'GLY'
+glyphemia apply icons.gly --strict --json <<'GLY'
 icon bell in=communication tags=notification,alert
   path M6.25 9a5.75 5.75 0 0 1 11.5 0c0 5 2 6 2 7.25H4.25c0-1.25 2-2.25 2-7.25z
   path M10 19.25a2.2 2.2 0 0 0 4 0
@@ -16,7 +16,7 @@ glyphemia sheet icons.gly -o sheet.png
 glyphemia build icons.gly -o dist --weights all
 ```
 
-1. `apply` adds or replaces icons by name. Run `list icons.gly bell` first to see whether the name, or the thing under another name, is already there. It checks what you sent, and saves only when it finds no errors.
+1. `apply` adds or replaces icons by name. Run `list icons.gly bell` first to see whether the name, or the thing under another name, is already there. It checks what you sent, and saves only when it finds no errors. With `--strict` it saves only when there are no warnings either, so nothing that breaks a family rule gets in. Use it for every icon that is meant to last.
 2. `check` measures the whole library and compares every icon with every other. Each finding has a `code`, a `file` and `line`, a `message` and a `fix`. A place in a message is in recipe units, after `at=`, `turn=` and `scale=` have moved the shape. For icons just sent to `apply`, `file` is `stdin` and lines count from the top of what you sent.
 3. `sheet` draws icons with labels on one PNG. Look at both looks: `--looks outline,filled`. Checks measure. They do not see whether a drawing reads as a bell.
 4. Repeat until the sheet is right, then `build`.
@@ -30,7 +30,7 @@ To change an icon, print its recipe with `show`, edit the text, and send it back
 | Exit | Means | Read |
 | --- | --- | --- |
 | 0 | Done. | |
-| 1 | The recipes have errors. With `check --strict`, or warnings. With `fmt --check`, or a file would change. | `findings` |
+| 1 | The recipes have errors. With `check --strict` or `apply --strict`, or warnings. With `fmt --check`, or a file would change. | `findings` |
 | 2 | It could not run: a wrong argument, a missing file, a folder it cannot write. | `error` |
 
 With `--json`, stdout is one JSON object whatever happens. `ok` is true when the exit code is 0. A command that stopped gives `error`, which names the problem and the fix, and `findings`. Without `--json`, problems with the command go to stderr. Notes, the mildest findings, are only listed in JSON.
@@ -324,7 +324,7 @@ A file with lines that cannot be read is never rewritten, because saving would d
 | `check LIB [--only WORDS] [--strict] [--fast]` | Reads and measures. `--fast` only reads. |
 | `list LIB [WORDS]` | Lists icons, or those whose name, tags or group match every word, best first. |
 | `show LIB ICON` | Prints the recipe of an icon or part. `--json` adds the file and the SVG. |
-| `apply LIB [--into FILE] [--dry-run] [--force]` | Adds or replaces icons and parts from stdin. |
+| `apply LIB [--into FILE] [--strict] [--dry-run] [--force]` | Adds or replaces icons and parts from stdin. `--strict` turns away warnings too. |
 | `remove LIB ICON...` | Removes icons or parts nothing else uses. |
 | `rename LIB FROM TO` | Renames an icon or part, and updates every `use`. |
 | `render LIB ICON [-o FILE] [--format] [--look] [--weight] [--size] [--color] [--fps] [--expand]` | Writes one file, or text to stdout. |

@@ -12,7 +12,7 @@ Glyphemia draws icons from short text recipes. You draw an icon once, as lines o
 
 There is a native Mac app for people and a command for agents. Both use the same engine and the same files, so you can fix by hand what an agent drew, and the other way round.
 
-It comes with **1,475 icons**, 281 of them animated. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 2.5 MB download.
+It comes with **1,618 icons**, 287 of them animated. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 2.5 MB download.
 
 ![One recipe drawn in three looks and three weights](docs/images/looks.svg)
 
@@ -35,7 +35,7 @@ It comes with **1,475 icons**, 281 of them animated. All of it is written in [Bl
 ```sh
 glyphemia new icons.gly --name acme
 
-glyphemia apply icons.gly --json <<'GLY'
+glyphemia apply icons.gly --strict --json <<'GLY'
 icon bell in=communication tags=notification,alert
   path M6.25 9a5.75 5.75 0 0 1 11.5 0c0 5 2 6 2 7.25H4.25c0-1.25 2-2.25 2-7.25z
   path M10 19.25a2.2 2.2 0 0 0 4 0
@@ -46,7 +46,7 @@ glyphemia sheet icons.gly -o sheet.png
 glyphemia build icons.gly -o dist --weights all
 ```
 
-- `apply` saves nothing while a recipe holds errors.
+- `apply --strict` saves nothing while a recipe holds an error or breaks a rule of the family.
 - `check` measures every icon: live area, gaps, line weight, balance, copies, and whether the folded path matches its layers. Each finding names a file, a line and a fix.
 - `sheet` draws a labelled contact sheet, so an agent can look at its work.
 - Every verb takes `--json` and answers with one object.
@@ -93,16 +93,16 @@ Measured on an Apple M5 Pro with 18 cores. Median of 7 runs.
 
 | Work | Time |
 | --- | ---: |
-| Check all 1,475 icons, and compare each with every other | 67 ms |
-| Work out 13,275 drawings, three looks in three weights | 121 ms |
-| The same, written to disk as 13,275 SVG files | 678 ms |
-| Draw 1,475 PNG files in memory at 96 px | 14 ms |
+| Check all 1,618 icons, and compare each with every other | 120 ms |
+| Work out 14,562 drawings, three looks in three weights | 157 ms |
+| The same, written to disk as 14,562 SVG files | 703 ms |
+| Draw 1,618 PNG files in memory at 96 px | 18 ms |
 
-The 1,475 icons are different drawings. Looks and weights are never counted as icons. The first drafts came from ten agents working at the same time for 13 minutes. Review and redrawing took longer. [The benchmark](docs/benchmark.md) has the method, the spread and the limits.
+The 1,618 icons are different drawings. Looks and weights are never counted as icons. [The benchmark](docs/benchmark.md) has the method, the spread and the limits.
 
 ## Limits
 
-- This is version 0.1. The recipe language may still change.
+- This is version 0.2. The recipe language may still change.
 - SVG import skips style sheets, masks and gradients, and says so.
 - The library leaves out logos and brand marks.
 - Some drawings are weaker than others. [Tell us which](https://github.com/Abaans/glyphemia/issues/new?template=icon.yml).

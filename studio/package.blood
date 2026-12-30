@@ -1,7 +1,7 @@
 /// Glyphemia Studio: the visual editor, a native window over the same engine and files.
 Package {
     name: "glyphemia.studio"
-    version: "0.1.1"
+    version: "0.2.0"
     entry: "glyphemia.studio.main"
     caps: [.Env, .Fs, .Scheduler]
     deps: [

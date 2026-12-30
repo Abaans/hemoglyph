@@ -37,35 +37,35 @@ The script builds the command, times it on `library/`, and prints the tables und
 | Memory | 48 GiB |
 | System | macOS 27.2.1 |
 | Compiler | blood 0.0.26 (#26b18274, store vintage #33f2e756) |
-| Load average before the run | 2.70 |
-| Size of the `glyphemia` binary | 1.79 MiB |
-| Peak memory, `check` | 47.2 MiB |
-| Peak memory, `build` of every drawing as SVG | 30.9 MiB |
+| Load average before the run | 3.53 |
+| Size of the `glyphemia` binary | 1.83 MiB |
+| Peak memory, `check` | 58.5 MiB |
+| Peak memory, `build` of every drawing as SVG | 34.7 MiB |
 
 ### Stages
 
 | What | Amount |
 | --- | --- |
-| Authored: recipe files | 11, 343.73 KiB |
-| Authored: icons | 1475 in 27 groups, 281 with motion |
-| Authored: parts | 39 |
-| Authored: layers | 5963 |
-| Distinct concepts | 1475; 0 exact copies, 0 near-duplicate pairs |
-| Derived: drawings | 13275 (1475 icons x 3 looks x 3 weights) |
-| Derived: SVG text | 12741.41 KiB |
-| Derived: files on disk | 13276, 12927.26 KiB |
+| Authored: recipe files | 11, 414.99 KiB |
+| Authored: icons | 1618 in 27 groups, 287 with motion |
+| Authored: parts | 58 |
+| Authored: layers | 6951 |
+| Distinct concepts | 1618; 0 exact copies, 0 near-duplicate pairs |
+| Derived: drawings | 14562 (1618 icons x 3 looks x 3 weights) |
+| Derived: SVG text | 17183.26 KiB |
+| Derived: files on disk | 14563, 17388.06 KiB |
 
 Milliseconds: median (fastest to slowest) of 7 runs after one warm-up.
 
 | Stage | Covers | Items | 1 worker | 18 workers |
 | --- | --- | ---: | ---: | ---: |
-| parse | recipe text to a library in memory | 1475 | 3.49 (3.43 to 3.52) | runs on one |
-| draw+fold | every drawing resolved and folded into one path | 13275 | 1255.34 (1225.34 to 1269.99) | 120.72 (118.29 to 122.28) |
-| svg | draw+fold again, then SVG text, in memory | 13275 | 1447.46 (1396.46 to 1458.73) | 134.22 (130.2 to 139.08) |
-| png | one 96 px outline PNG per icon, encoded, in memory | 1475 | 162.68 (156.09 to 163.67) | 14.22 (13.78 to 14.74) |
-| validate | every measurement `check` makes of an icon | 1475 | 779.88 (732.92 to 785.18) | 59.54 (57.34 to 63.79) |
-| build | every drawing as an SVG file on disk, and a manifest | 13275 | 2298.31 (2237.92 to 2335.95) | 678.09 (630.26 to 741.36) |
-| compare | every icon against every other, for copies | 1475 | 7.06 (6.93 to 7.09) | runs on one |
+| parse | recipe text to a library in memory | 1618 | 4.24 (4.18 to 4.28) | runs on one |
+| draw+fold | every drawing resolved and folded into one path | 14562 | 1848 (1772.24 to 1855.02) | 156.57 (149.87 to 158.06) |
+| svg | draw+fold again, then SVG text, in memory | 14562 | 2078.58 (2001.09 to 2087.99) | 173.51 (166.13 to 176.88) |
+| png | one 96 px outline PNG per icon, encoded, in memory | 1618 | 228.77 (218.65 to 229.37) | 18.33 (17.46 to 19.77) |
+| validate | every measurement `check` makes of an icon | 1618 | 1435.89 (1358.53 to 1441.8) | 109.62 (104.21 to 110.44) |
+| build | every drawing as an SVG file on disk, and a manifest | 14562 | 2937.79 (2889.1 to 3009.83) | 703.23 (644.4 to 824.04) |
+| compare | every icon against every other, for copies | 1618 | 9.92 (9.84 to 10.04) | runs on one |
 
 ### Beside another renderer
 
@@ -73,11 +73,11 @@ Milliseconds: median (fastest to slowest) of 7 runs after one warm-up.
 
 | Command | Work | ms per icon |
 | --- | --- | ---: |
-| `rsvg-convert ICON.svg` | one process per icon: start, read an SVG, draw, write a PNG | 11.94 (11.90 to 12.21) |
-| `rsvg-convert` on an empty SVG | one process per icon: start, write a blank PNG | 11.72 (11.62 to 11.76) |
-| `glyphemia render` | one process per icon: start, read a recipe, derive the drawing, draw, write a PNG | 2.65 (2.64 to 2.67) |
-| `glyphemia --version` | one process per icon: start only | 2.37 (2.35 to 2.38) |
-| `glyphemia build --formats png` | all 200 icons in one process, on every core | 0.08 (0.07 to 0.08) |
+| `rsvg-convert ICON.svg` | one process per icon: start, read an SVG, draw, write a PNG | 11.70 (11.54 to 11.86) |
+| `rsvg-convert` on an empty SVG | one process per icon: start, write a blank PNG | 11.81 (11.69 to 11.85) |
+| `glyphemia render` | one process per icon: start, read a recipe, derive the drawing, draw, write a PNG | 2.82 (2.81 to 2.88) |
+| `glyphemia --version` | one process per icon: start only | 2.48 (2.44 to 2.49) |
+| `glyphemia build --formats png` | all 200 icons in one process, on every core | 0.08 (0.07 to 0.39) |
 
 Drawn with rsvg-convert version 2.62.4.
 
@@ -100,7 +100,7 @@ So the table supports one statement: for this loop, on this machine, one command
 ## Limits
 
 - One machine, one library. Icons with more layers take longer.
-- Other programs were running. The load average before the run is in the first table.
+- Other programs were running, one of them on four cores. The load average before the run is in the first table.
 - Times depend on heat, power settings and the file system. Compare two versions only when both were measured on the same machine on the same day.
 - The comparison leaves out icons that use another icon, because each recipe has to stand in a file of its own. It takes the first 200 of the rest by name.
 - Animated PNG and Lottie are not timed.

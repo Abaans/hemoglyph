@@ -19,10 +19,10 @@ blood build glyphemia.cli.main --opt 1 --lto thin -o build/glyphemia
 
 1. **Find the library.** It is a `.gly` file or a folder of them. For a new one: `glyphemia new icons.gly --name acme`.
 2. **Learn the family.** Read the `library` block, run `glyphemia list LIB WORDS` to see whether the icon exists, and `glyphemia show LIB ICON` on two or three neighbours. Match how they are drawn.
-3. **Apply.** Send recipes on stdin. Nothing is saved while they hold errors.
+3. **Apply.** Send recipes on stdin. With `--strict`, nothing is saved while they hold an error or break a family rule.
 
    ```sh
-   glyphemia apply icons.gly --json <<'GLY'
+   glyphemia apply icons.gly --strict --json <<'GLY'
    icon drawer in=objects tags=storage,cabinet
      rect 3.75 3.75 16.5 16.5 2.5
      line 3.75 12 20.25 12

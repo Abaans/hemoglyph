@@ -1482,9 +1482,10 @@ icon campsite in=travel tags=camping,tent,tree,outdoors
   line 1.75 20.25 22.25 20.25 line
 
 icon car-horn in=travel tags=honk,beep,klaxon,sound
-  circle 5.5 12 2.75 full
-  path M7.75 10.25C11.5 10.25 14 8.75 16 5.75V18.25C14 15.25 11.5 13.75 7.75 13.75z body r=.5
-  path M19.25 9.25a5 5 0 0 1 0 5.5
+  line 2.75 9.5 2.75 14.5
+  line 2.75 12 9 12
+  path M8 12C11.5 12 14.5 10 17 6.25V17.75C14.5 14 11.5 12 8 12z full
+  path M20.25 9.25a5 5 0 0 1 0 5.5 line
 
 icon accelerator-pedal in=travel tags=gas,throttle,brake,speed,car
   path M16 7.5h3.5a1.5 1.5 0 0 1 1.5 1.4l.6 10.35a1.9 1.9 0 0 1-1.9 2H15.8a1.9 1.9 0 0 1-1.9-2L14.5 8.9A1.5 1.5 0 0 1 16 7.5z
@@ -1559,15 +1560,6 @@ icon golfer in=sport tags=golf,putt,swing,player fit=auto
   path M8.8 8.6L12.8 13 line r=.5 w=1.4
   path M12.8 13L15.6 21H17.25 line
   dot 20.4 20.6 1.2
-
-icon climbing in=sport tags=climber,bouldering,wall,rope fit=auto
-  circle 8.6 4.9 1.9 full w=0
-  path M7.85 10.05L7.45 13.55 line w=2
-  path M7.9 9.6L11.8 8.8 15.4 5.4 line r=.5 w=1.4
-  path M7.4 14L11.2 14.6 14 17.6 line r=.5 w=1.4
-  path M7.4 14L7 17.9 4.4 21 line r=.5 w=1.4
-  path M7.9 9.6L4.8 11 4 14.2 line r=.5 w=1.4
-  path M20.5 2.75L17.5 6.25 19.25 11.5 16.75 16 18.5 21.25 line
 
 icon cyclist in=sport tags=cycling,bike,rider,bicycle fit=auto
   circle 15.6 3.9 1.9 full w=0

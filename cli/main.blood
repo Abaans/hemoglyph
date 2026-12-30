@@ -2,7 +2,7 @@
 /// and exits 0 when it did the work, 1 when the recipes have errors, 2 when it could not run.
 namespace glyphemia.cli
 
-pub const VERSION: str = "0.1.1"
+pub const VERSION: str = "0.2.0"
 
 /// Make, check and export icon libraries.
 @derive(cli.Command)
@@ -87,6 +87,8 @@ pub struct ApplyOpts {
     library: str,
     @cli.Command(value_name: "FILE", help: "Put new icons in this file of the library")
     into: Option<str>,
+    @cli.Command(help: "Save nothing while a check gives a warning, either")
+    strict: bool = false,
     @cli.Command(help: "Save even when the checks find errors")
     force: bool = false,
     @cli.Command(help: "Check and report without saving")
@@ -520,15 +522,15 @@ priv fn show(o: OneOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyph
     0
 }
 
-priv fn finish(p: glyphemia.store.Project, c: glyphemia.store.Change, removed: Vec<str>, found: Vec<glyphemia.Finding>, save: bool, json: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
+priv fn finish(p: glyphemia.store.Project, c: glyphemia.store.Change, removed: Vec<str>, found: Vec<glyphemia.Finding>, save: bool, strict: bool, json: bool) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {
     if save { p.save_all(c.touched)? }
-    let ok = count(found, .Error) == 0
+    let ok = count(found, .Error) == 0 && (!strict || count(found, .Warning) == 0)
     if json {
         say_json(ChangeOut { ok, saved: save, added: c.added.clone(), replaced: c.replaced.clone(), removed: removed.clone(), findings: rows(found) })
     } else {
         for f in found { if !(f.level is .Note) { say(line_of(f)) } }
         let counts = "${c.added.len()} added, ${c.replaced.len()} replaced, ${removed.len()} removed"
-        say(if save { "$counts\n" } else { "nothing saved${if ok { "" } else { ", because of the errors above" }}; it would be $counts\n" })
+        say(if save { "$counts\n" } else { "nothing saved${if ok { "" } else { ", because of the ${if strict { "findings" } else { "errors" }} above" }}; it would be $counts\n" })
     }
     if ok { 0 } else { 1 }
 }
@@ -556,8 +558,8 @@ priv fn apply(o: ApplyOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
     for f in p.inspect(only) { found.push(f.clone()) }
     // Lines of icons that were just sent count from the top of stdin.
     for i in 0..found.len() { if names.contains(found[i].icon) { found[i].file = "stdin" } }
-    let bad = count(found, .Error) > 0
-    finish(p, c, [], found, !o.dry_run && (!bad || o.force), o.json)?
+    let bad = count(found, .Error) > 0 || (o.strict && count(found, .Warning) > 0)
+    finish(p, c, [], found, !o.dry_run && (!bad || o.force), o.strict, o.json)?
 }
 
 /// Refuses to guess between several drawings of one name.
@@ -594,7 +596,7 @@ priv fn remove(o: RemoveOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { 
         }
     }
     keep_unread(p, c.touched, names)?
-    finish(p, c, names, [], true, o.json)?
+    finish(p, c, names, [], true, false, o.json)?
 }
 
 /// Points every `use` of one name at another.
@@ -634,7 +636,7 @@ priv fn rename(o: RenameOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { 
         }
     }
     keep_unread(p, c.touched, [])?
-    finish(p, c, [o.from.clone()], [], true, o.json)?
+    finish(p, c, [o.from.clone()], [], true, false, o.json)?
 }
 
 /// Six hex digits, with or without `#`.
