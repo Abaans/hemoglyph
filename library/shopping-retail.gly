@@ -1,0 +1,1275 @@
+part shopping-retail-shop
+  path M4.5 11V21.25h15V11
+  path M5.75 3h12.5l3 5.25a2.31 2.31 0 0 1-4.62 0 2.31 2.31 0 0 1-4.63 0 2.31 2.31 0 0 1-4.63 0 2.31 2.31 0 0 1-4.62 0z over r=.6
+
+part shopping-retail-bag
+  path M9.1 10.25h5.8a.8.8 0 0 1 .8.7l.55 5a1 1 0 0 1-1 1.1h-6.5a1 1 0 0 1-1-1.1l.55-5a.8.8 0 0 1 .8-.7z full w=0
+  path M10.25 10.25V8.75a1.75 1.75 0 0 1 3.5 0V10.25 w=.8
+
+part shopping-retail-percent
+  line 14.75 9 9.25 15
+  dot 9.25 9.4 1.2
+  dot 14.75 14.6 1.2
+
+part shopping-retail-burst
+  star 12 12 9.75 7.9 12 r=1.25
+
+part shopping-retail-parcel
+  rect 7.25 2.75 9.5 9 1.75
+  line 12 2.75 12 6
+
+part shopping-retail-carrier
+  use commerce-bag
+  path M8.25 7.5V6.5a3.75 3.75 0 0 1 7.5 0V7.5 line
+
+part shopping-retail-hat
+  path M6.3 15.45L7.5 7.25C7.9 5 9.35 4.1 10.75 4.75c.85.35 1.65.35 2.5 0 1.4-.65 2.85.25 3.25 2.5L17.7 15.45 body
+  path M6.85 11.75c3.25.9 7.05.9 10.3 0
+  path M3.4 14.25C5.75 15.75 8.75 16.25 12 16.25s6.25-.5 8.6-2c1.1 1.25.75 2.75-.6 3.6-2.1 1.3-4.75 1.9-8 1.9s-5.9-.6-8-1.9c-1.35-.85-1.7-2.35-.6-3.6z body r=.5
+  path M3.4 13.9C5.75 15.25 8.75 15.75 12 15.75s6.25-.5 8.6-1.85 cut only=filled
+
+part shopping-retail-heel
+  path M4 5.25c2.5 5 7 8.25 11.5 8.75 3.25.35 5.5 1.75 5.75 4.75h-6.5C10.75 18.75 9.75 13.5 4.75 12.25 2.5 10 2.75 7.5 4 5.25z
+  path M4.3 11.9l1.05 6.85c.15-2.75.4-4.15 1.4-5.35z full
+
+icon market-stall in=commerce tags=bazaar,vendor,booth,produce,street-market fit=auto
+  motion 2800
+  line 4.75 9 4.75 15.5 line mirror=12
+  path M6.75 15.5a2.5 2.5 0 0 1 5 0z full w=0
+  path M12.75 15.5a2.25 2.25 0 0 1 4.5 0z full w=0
+  rect 2.75 15.5 18.5 5.75 1.5
+  line 7.5 18.4 16.5 18.4
+  line 2.75 15.5 21.25 15.5 cut only=filled
+  path M5.75 2.75h12.5l3 5a2.31 2.31 0 0 1-4.62 0 2.31 2.31 0 0 1-4.63 0 2.31 2.31 0 0 1-4.63 0 2.31 2.31 0 0 1-4.62 0z over r=.6
+  key tall 0:1 .14:.8:sine .28:1.06:sine .42:.9:sine .56:1.02:sine .68:1:sine 1:1 about=12,2.75
+
+icon kiosk in=commerce tags=newsstand,booth,vendor,ticket-booth,street fit=auto
+  motion 3200
+  line 12 2 12 4 line
+  path M3.5 9C4.25 5.5 7.75 3.75 12 3.75s7.75 1.75 8.5 5.25z
+  path M5.5 9V21.25h13V9
+  rect 8 11.5 8 5.5 .75 hole only=filled w=0
+  circle 12 13.25 1.35 full w=0 inside=0,0,24,17
+  key y 0:0 .1:0 .22:5.5:in .4:5.5 .6:0:out 1:0
+  path M9.5 17a2.5 2.1 0 0 1 5 0z full w=0 inside=0,0,24,17
+  key y 0:0 .1:0 .22:5.5:in .4:5.5 .6:0:out 1:0
+  line 7.5 17 16.5 17 line
+
+icon pop-up-tent in=commerce tags=canopy,gazebo,booth,fair,market fit=auto
+  motion 2600
+  path M4.5 11.5V21.25 line mirror=12
+  line 4.5 16.75 19.5 16.75 line
+  path M12 2.75C13.25 6 17.25 8 21.25 8.75H2.75C6.75 8 10.75 6 12 2.75z body
+  path M2.75 8.75H21.25V12L18.17 10.75L15.08 12L12 10.75L8.92 12L5.83 10.75L2.75 12z body r=.5
+  key tall 0:1 .14:.6:sine .28:1.12:sine .42:.8:sine .56:1.05:sine .68:1:sine 1:1 about=12,8.75
+
+icon shopping-mall in=commerce tags=shopping-center,department-store,retail,building fit=auto
+  motion 3000
+  path M2.75 20.25V11.5a1.5 1.5 0 0 1 1.5-1.5H6.5V5.25a1.5 1.5 0 0 1 1.5-1.5h8a1.5 1.5 0 0 1 1.5 1.5V10h2.25a1.5 1.5 0 0 1 1.5 1.5v8.75z body
+  use shopping-retail-bag at=0,-5 scale=.75
+  path M8.5 20.25V15a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v5.25 cut held
+  line 12 14 12 20.25 cut
+  key x 0:0 .1:0 .32:-2.9 .55:-2.9 .8:0 1:0
+  line 12 14 12 20.25 cut
+  key x 0:0 .1:0 .32:2.9 .55:2.9 .8:0 1:0
+
+icon boutique in=commerce tags=clothing-store,fashion,dress-shop,shop-window fit=auto
+  motion 3000
+  use shopping-retail-shop
+  path M10.5 11.75L10.75 13.75L10 15.25L8.5 18.75H15.5L14 15.25L13.25 13.75L13.5 11.75z full r=.5 w=0
+  key wide 0:1 .15:1 .35:0:in .55:-1:out .75:0:in .95:1:out 1:1 about=12,15
+  line 12 18.75 12 21.25 line
+
+icon closed-sign in=commerce tags=shop-closed,hours,door,not-open fit=auto
+  motion 2400
+  path M6.25 9.5L12 4.25L17.75 9.5 line r=.75
+  play flip about=12,12
+  dot 12 3.75 1.1 held
+  rect 2.75 9.5 18.5 10.75 2.5
+  play flip about=12,12
+  line 9.75 12.6 14.25 17.1
+  play flip about=12,12
+  line 14.25 12.6 9.75 17.1
+  play flip about=12,12
+
+icon opening-hours in=commerce tags=business-hours,shop-hours,schedule,open,clock-sign fit=auto
+  motion 3000
+  path M7.25 8.75L12 3.5L16.75 8.75 line r=.75
+  dot 12 3 1.1
+  circle 12 14.25 7.25
+  line 12 14.25 12 10.25
+  key turn 0:0 .7:360 1:360 about=12,14.25
+  line 12 14.25 14.75 15.75
+  key turn 0:0 .7:30 .8:30 1:0 about=12,14.25
+
+icon revolving-door in=commerce tags=entrance,turnstile,lobby,rotating fit=auto
+  motion 4200
+  arc 12 12 9.25 -52 52
+  arc 12 12 9.25 128 232
+  line 12 5 12 19
+  play spin
+  line 5 12 19 12
+  play spin
+  dot 15.25 8.75 1.4
+  play spin about=12,12
+
+icon automatic-doors in=commerce tags=sliding-doors,entrance,sensor,supermarket fit=auto
+  motion 3000
+  rect 2.75 2.75 18.5 3.25 1 full w=0
+  path M3.75 6V21.25 line mirror=12
+  rect 5 6 7 15.25 .5 inside=3.75,0,20.25,24
+  key x 0:0 .12:0 .36:-4.5 .6:-4.5 .86:0 1:0
+  rect 12 6 7 15.25 .5 inside=3.75,0,20.25,24
+  key x 0:0 .12:0 .36:4.5 .6:4.5 .86:0 1:0
+  path M9.25 11.5L7.25 13.5L9.25 15.5 inside=3.75,0,20.25,24
+  key x 0:0 .12:0 .36:-4.5 .6:-4.5 .86:0 1:0
+  path M14.75 11.5L16.75 13.5L14.75 15.5 inside=3.75,0,20.25,24
+  key x 0:0 .12:0 .36:4.5 .6:4.5 .86:0 1:0
+  line 12 8.5 12 18.75 cut only=filled held
+
+icon shop-bell in=commerce tags=door-chime,entrance,visitor,jingle fit=auto
+  motion 1900
+  line 3.75 3 3.75 12 line
+  path M3.75 7.5C5.5 4 14.5 0.5 14.5 8.25 line
+  path M8.75 17.75C10 16.5 10.75 14.5 10.75 12a3.75 3.75 0 0 1 7.5 0c0 2.5.75 4.5 2 5.75z body r=.5
+  play ring by=14 about=14.5,8.25
+  dot 14.5 20.1 1.25
+  play ring by=22 about=14.5,8.25 delay=.05
+
+icon sandwich-board in=commerce tags=a-frame-sign,sidewalk-sign,menu-board,pavement fit=auto
+  motion 2800
+  path M7.5 2.75h9a1 1 0 0 1 1 .85L19.25 17.5H4.75L6.5 3.6a1 1 0 0 1 1-.85z body
+  key turn 0:0 .15:-3:sine .3:2:sine .45:-1.2:sine .58:.5:sine .68:0:sine 1:0 about=12,21
+  path M4.75 17.5L4.25 21.25 line mirror=12
+  key turn 0:0 .15:-3:sine .3:2:sine .45:-1.2:sine .58:.5:sine .68:0:sine 1:0 about=12,21
+  line 9.75 6.75 14.25 6.75
+  key turn 0:0 .15:-3:sine .3:2:sine .45:-1.2:sine .58:.5:sine .68:0:sine 1:0 about=12,21
+  path M9 13H15M12.75 10.5L15.25 13L12.75 15.25
+  key turn 0:0 .15:-3:sine .3:2:sine .45:-1.2:sine .58:.5:sine .68:0:sine 1:0 about=12,21
+
+icon shop-sign in=commerce tags=hanging-sign,signboard,storefront,bracket fit=auto
+  motion 2600
+  line 3.75 2.75 3.75 12 line held
+  line 3.75 5 20.5 5 line held
+  path M3.75 10a5 5 0 0 0 5-5 line held
+  path M11.75 5V9.25M18.25 5V9.25 line
+  play ring by=8 about=15,5
+  rect 9 9.25 12 12 2
+  play ring by=8 about=15,5
+  use shopping-retail-bag at=3,2.75 scale=.9
+  play ring by=8 about=15,5
+
+icon open-24-hours in=commerce tags=all-day,around-the-clock,always-open,24-7 fit=auto
+  motion 3000
+  arc 12 12 9.25 0 318
+  play spin during=0,.6
+  path M19 3.25V6H16.25
+  play spin about=12,12 during=0,.6
+  path M6.9 10.5a2.1 2.1 0 0 1 4.2.15C11.1 12.25 6.9 13.5 6.9 15.25H11.25
+  path M13.75 8.5L13.25 13H17.5M16.5 10.75V15.25
+
+icon store-locator in=commerce tags=shop-location,find-store,nearby,branch,map-pin fit=auto
+  motion 2000
+  key y 0:0 .22:-1:throw .4:0:fall .48:-.3:throw .56:0:fall 1:0
+  path M12 21.25C7 17 4.25 13.75 4.25 10.25a7.75 7.75 0 0 1 15.5 0C19.75 13.75 17 17 12 21.25z body
+  use shopping-retail-bag at=0,-2.25
+  play wobble by=.12 about=12,14.75 during=.35,.9
+
+icon coffee-shop in=commerce tags=cafe,barista,espresso-bar,storefront fit=auto
+  motion 2600
+  use shopping-retail-shop
+  path M7.75 14.5H14.25V16.5a2.75 2.75 0 0 1-2.75 2.75h-1a2.75 2.75 0 0 1-2.75-2.75z full r=.4 w=0
+  path M14.25 15.25h.75a1.35 1.35 0 0 1 0 2.7h-.75 line w=.8
+  line 11 13 11 11.75 line
+  play rise by=1.5
+
+icon pharmacy in=commerce tags=chemist,drugstore,medicine-shop,storefront fit=auto
+  motion 2400
+  use shopping-retail-shop
+  path M12 12.25V19.25M8.5 15.75H15.5 line w=1.5
+  play blink
+
+icon bookstore in=commerce tags=bookshop,books,reading,storefront fit=auto
+  motion 2600
+  use shopping-retail-shop
+  rect 7.25 13 2.5 8.25 .4 full w=0
+  rect 10.75 14.5 2.5 6.75 .4 full w=0
+  key y 0:0 .15:-1.25:sine .3:-1.25 .42:0:fall 1:0
+  rect 14.25 13.5 2.4 7.6 .4 full w=0 turn=-12 about=16.65,21.1
+
+icon bakery in=commerce tags=bread-shop,baker,patisserie,storefront fit=auto
+  motion 2400
+  use shopping-retail-shop
+  path M7 15.5a2.75 2.75 0 0 1 2.75-2.75h4.5a2.75 2.75 0 0 1 2.75 2.75v2.25a1.25 1.25 0 0 1-1.25 1.25h-7.5a1.25 1.25 0 0 1-1.25-1.25z full r=.6 w=0
+  play wobble by=.1 about=bottom
+  line 10.75 14.75 10 16.75 cut w=.8 repeat=2 step=3.25,0
+  play wobble by=.1 about=12,19
+
+icon pet-shop in=commerce tags=pet-store,animals,paw,storefront fit=auto
+  motion 2200
+  use shopping-retail-shop
+  path M12 15.5c1.6 0 3 1.6 3 3a1.2 1.2 0 0 1-1.6 1.1c-.9-.35-1.9-.35-2.8 0A1.2 1.2 0 0 1 9 18.5c0-1.4 1.4-3 3-3z full w=0
+  dot 8.4 14.75 1.05
+  key scale 0:1 .1:.6:out .25:1:sine 1:1
+  dot 10.75 12.75 1.05
+  key scale 0:1 .1:.6:out .25:1:sine 1:1 delay=.08
+  dot 13.25 12.75 1.05
+  key scale 0:1 .1:.6:out .25:1:sine 1:1 delay=.16
+  dot 15.6 14.75 1.05
+  key scale 0:1 .1:.6:out .25:1:sine 1:1 delay=.24
+
+icon self-checkout in=commerce tags=self-service,kiosk,scan,pay,till fit=auto
+  motion 2800
+  rect 2.75 2.75 11 8.5 2
+  path M5.75 7L7.5 8.75L10.75 5.25
+  key draw 0:0 .4:0 .6:1:out .92:1 1:2:in
+  line 8.25 11.25 8.25 14.75 line
+  rect 2.75 14.75 18.5 6.5 1.75
+  line 6.75 18 11.25 18
+  line 2.75 14.5 21.25 14.5 cut only=filled w=1.4
+  path M16 8.25H20.5L21.25 14.75H15.25z full r=.4 w=0
+  key y 0:0 .1:-3:sine .2:-3 .32:0:fall .38:-.4:throw .44:0:fall 1:0
+  path M17 8.5V7.25a1.25 1.25 0 0 1 2.5 0V8.5 line w=.8
+  key y 0:0 .1:-3:sine .2:-3 .32:0:fall .38:-.4:throw .44:0:fall 1:0
+
+icon cashier in=commerce tags=checkout,till,clerk,sales-assistant,register fit=auto
+  motion 2400
+  circle 8 5.75 2.75
+  key y 0:0 .15:.6:sine .35:0:sine 1:0
+  path M3.25 14.75V14a3.5 3.5 0 0 1 3.5-3.5h2.5a3.5 3.5 0 0 1 3.5 3.5v.75 body
+  rect 2.75 14.75 18.5 6.5 1.5
+  line 2.75 14.5 21.25 14.5 cut only=filled w=1.4
+  rect 15 6.5 6.25 4.5 1 full w=0
+  rect 17.25 10.5 1.75 4.25 .1 full w=0
+  path M9.75 18H14.25
+
+icon checkout-lane in=commerce tags=conveyor-belt,till,supermarket,groceries fit=auto
+  motion 2600
+  path M2.75 15a1.5 1.5 0 0 1 1.5-1.5H19.75a1.5 1.5 0 0 1 1.5 1.5v6.25H2.75z body
+  line 6 17.25 18 17.25
+  line 2.75 13.25 21.25 13.25 cut only=filled w=1.4
+  path M4.75 12.25V7.75c0-1 .9-1.25.9-2.25V3h1.7V5.5c0 1 .9 1.25.9 2.25V13.5z full r=.3 w=0 inside=2.75,0,21.25,24
+  key x 0:0 .15:0 .5:17 .51:-15:hold .85:0 1:0
+  rect 10.25 7.25 5.5 6.25 1 full w=0 inside=2.75,0,21.25,24
+  key x 0:0 .15:0 .5:17 .51:-15:hold .85:0 1:0
+  circle 19 11.75 1.75 full w=0 inside=2.75,0,21.25,24
+  key x 0:0 .15:0 .5:17 .51:-15:hold .85:0 1:0
+
+icon receipt-printer in=commerce tags=thermal-printer,till-roll,bill,pos fit=auto
+  motion 2600
+  path M7 12.75V3.25L8.67 4.5L10.33 3.25L12 4.5L13.67 3.25L15.33 4.5L17 3.25V12.75 body inside=0,0,24,12.75
+  key y 0:0 .05:9:hold .15:9 .3:6:out .38:6 .5:3:out .58:3 .7:0:out 1:0
+  line 10 8 14 8 inside=0,0,24,12.75
+  key y 0:0 .05:9:hold .15:9 .3:6:out .38:6 .5:3:out .58:3 .7:0:out 1:0
+  path M5.25 12.75h13.5a2 2 0 0 1 2 2v4.5a2 2 0 0 1-2 2H5.25a2 2 0 0 1-2-2v-4.5a2 2 0 0 1 2-2z body
+  line 3.25 12.75 20.75 12.75 cut only=filled
+  dot 17 17 1
+
+icon cash-drawer in=commerce tags=till-tray,coins,notes,money,register fit=auto
+  motion 2600
+  rect 2.75 8.75 18.5 12.5 2
+  key y 0:0 .1:0 .25:-2.5:in .38:-2.5 .55:.4:out .65:0:sine 1:0
+  line 8.9 8.75 8.9 15 repeat=2 step=6.2,0
+  key y 0:0 .1:0 .25:-2.5:in .38:-2.5 .55:.4:out .65:0:sine 1:0
+  line 2.75 15 21.25 15
+  key y 0:0 .1:0 .25:-2.5:in .38:-2.5 .55:.4:out .65:0:sine 1:0
+  dot 6 18.1 1.2 repeat=3 step=6,0
+  key y 0:0 .1:0 .25:-2.5:in .38:-2.5 .55:.4:out .65:0:sine 1:0
+  rect 2.75 2.75 18.5 3 1 full w=0
+
+icon take-a-number in=commerce tags=queue-ticket,waiting,dispenser,now-serving,deli fit=auto
+  motion 2600
+  path M12 2.75a6.5 6.5 0 0 1 6.5 6.5V11.75a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V9.25a6.5 6.5 0 0 1 6.5-6.5z body
+  circle 12 8.25 1.75
+  path M8 12.75V21.25h8V12.75 line only=outline inside=0,12.75,24,24
+  key y 0:0 .1:-9:hold .25:-9 .45:-4:out .55:-4 .75:0:out 1:0
+  path M8 12.75V21.25h8V12.75 line only=duo inside=0,12.75,24,24
+  key y 0:0 .1:-9:hold .25:-9 .45:-4:out .55:-4 .75:0:out 1:0
+  rect 7.25 14.75 9.5 7.25 .8 full only=filled w=0 inside=0,14.75,24,24
+  key y 0:0 .1:-9:hold .25:-9 .45:-4:out .55:-4 .75:0:out 1:0
+  path M10.5 16.5h3l-1.75 3.25 inside=0,12.75,24,24
+  key y 0:0 .1:-9:hold .25:-9 .45:-4:out .55:-4 .75:0:out 1:0
+
+icon queue-barrier in=commerce tags=stanchion,velvet-rope,line,crowd-control,vip fit=auto
+  motion 2600
+  line 5 6 5 20.5 line mirror=12
+  dot 5 4.25 1.75 mirror=12
+  path M2.75 21.25a2.25 1.75 0 0 1 4.5 0z full w=.6 mirror=12
+  path M5 8.25C6.5 15.75 17.5 15.75 19 8.25 line w=1.5
+  key tall 0:1 .15:1.15:sine .35:.88:sine .55:1.08:sine .72:.97:sine .85:1:sine 1:1 about=12,8.25
+
+icon shopping-list in=commerce tags=groceries,checklist,to-buy,errands fit=auto
+  motion 2600
+  rect 4.25 2.75 15.5 18.5 2.5
+  use shopping-retail-bag at=0,-4.75 scale=.65
+  path M7.5 13.5L8.5 14.5L10.5 12.5
+  key draw 0:1 .06:0:hold .12:0 .3:1:out 1:1
+  line 13.5 13.5 16.5 13.5
+  path M7.5 17.5L8.5 18.5L10.5 16.5
+  key draw 0:1 .06:0:hold .4:0 .58:1:out 1:1
+  line 13.5 17.5 16.5 17.5
+
+icon tip-jar in=commerce tags=gratuity,coins,thanks,barista,donation fit=auto
+  motion 2200
+  circle 12 3.75 2 full w=0
+  key y 0:0 .1:0 .4:14:fall .41:14 .42:-4:hold .75:0:out 1:0
+  key fade 0:1 .3:1 .38:0 .5:0 .7:1 1:1
+  path M7 8.5h10M7.75 8.5v1.25c0 1-2.5 1.5-2.5 3.75v5.25a2.5 2.5 0 0 0 2.5 2.5h8.5a2.5 2.5 0 0 0 2.5-2.5V13.5c0-2.25-2.5-2.75-2.5-3.75V8.5 body
+  path M12 18.25C9.8 16.75 8.9 15.75 8.9 14.5A1.65 1.65 0 0 1 12 13.6A1.65 1.65 0 0 1 15.1 14.5C15.1 15.75 14.2 16.75 12 18.25z full w=0
+  play beat by=.85 during=.4,1
+
+icon split-bill in=commerce tags=share-check,go-dutch,divide,receipt,restaurant fit=auto
+  motion 2400
+  path M10 3.75H5.25a1.5 1.5 0 0 0-1.5 1.5V20.25l2.1-1.5l2.1 1.5l2.05-1.5V15.25L8.25 12.75L10 10.25L8.25 7.75z body r=.4
+  key x 0:0 .2:1.5:sine .3:1.5 .42:-.5:out .52:0:sine 1:0
+  path M14 3.75h4.75a1.5 1.5 0 0 1 1.5 1.5V20.25l-2.1-1.5l-2.1 1.5l-2.05-1.5V15.25L12.25 12.75L14 10.25L12.25 7.75z body r=.4
+  key x 0:0 .2:-1.5:sine .3:-1.5 .42:.5:out .52:0:sine 1:0
+
+icon basket-stack in=commerce tags=shopping-baskets,supermarket,entrance,nested fit=auto
+  motion 2200
+  path M7.5 6.5V4.25a1.5 1.5 0 0 1 1.5-1.5h6a1.5 1.5 0 0 1 1.5 1.5V6.5 line
+  key y 0:0 .15:-1:sine .25:-1 .36:0:fall 1:0
+  rect 3 5.75 18 2.25 .9 full w=0
+  key y 0:0 .15:-1:sine .25:-1 .36:0:fall 1:0
+  rect 3 9.25 18 2.25 .9 full w=0
+  path M3.75 13.5H20.25L18.9 19.75a2 2 0 0 1-2 1.5H7.1a2 2 0 0 1-2-1.5z body r=.7
+  line 9 16.25 9.25 18.5
+  line 12 16.25 12 18.5
+  line 15 16.25 14.75 18.5
+
+icon nested-carts in=commerce tags=trolleys,cart-return,row,supermarket fit=auto
+  motion 2600
+  path M2.75 4.25H4.5L6.75 15.5H15.5a1.5 1.5 0 0 0 1.45-1.1L18.25 8.5H5.35 line r=1 held
+  path M18.25 8.5H21.25L19.75 15.5 line
+  key x 0:0 .15:0 .4:1.25:sine .52:1.25 .64:0:in 1:0
+  dot 8.5 19.5 1.5 held
+  dot 14.75 19.5 1.5 held
+
+icon platform-cart in=commerce tags=flatbed-trolley,moving,warehouse,cash-and-carry fit=auto
+  motion 2400
+  path M2.75 3.75H3.75a1.25 1.25 0 0 1 1.25 1.25V16.25H21.25 line r=1
+  rect 9 6.75 9.5 9.5 1.75
+  key y 0:0 .15:-2:sine .28:-2 .4:0:fall .47:-.4:throw .54:0:fall 1:0
+  line 13.75 6.75 13.75 10
+  key y 0:0 .15:-2:sine .28:-2 .4:0:fall .47:-.4:throw .54:0:fall 1:0
+  dot 7.75 19.75 1.5
+  dot 18.25 19.75 1.5
+
+icon mesh-bag in=commerce tags=net-bag,string-bag,oranges,produce,reusable fit=auto
+  motion 2600
+  play ring by=6 about=12,2.75
+  path M6 9.5C6 5 9 2.75 12 2.75S18 5 18 9.5 line
+  path M4.75 9.5H19.25C21 13 20.5 21.25 12 21.25S3 13 4.75 9.5z body
+  path M8 9.5C8 14 11 18 16.5 20M16 9.5C16 14 13 18 7.5 20M3.75 14.75C8 14.5 16 14.5 20.25 14.75
+
+icon plastic-bag in=commerce tags=carrier-bag,t-shirt-bag,grocery,single-use fit=auto
+  motion 2600
+  play ring by=7 about=12,3
+  path M6.5 2.75H8.75V6.5a3.25 3.25 0 0 0 6.5 0V2.75H17.5V8.5C17.5 11 19.25 12.5 19.25 15.5V19.75a1.5 1.5 0 0 1-1.5 1.5H6.25a1.5 1.5 0 0 1-1.5-1.5V15.5C4.75 12.5 6.5 11 6.5 8.5z body r=.6
+  line 9 17.25 15 17.25
+
+icon no-plastic-bag in=commerce tags=plastic-free,ban,eco,single-use,zero-waste fit=auto
+  motion 1800
+  path M6.5 2.75H8.75V6.5a3.25 3.25 0 0 0 6.5 0V2.75H17.5V8.5C17.5 11 19.25 12.5 19.25 15.5V19.75a1.5 1.5 0 0 1-1.5 1.5H6.25a1.5 1.5 0 0 1-1.5-1.5V15.5C4.75 12.5 6.5 11 6.5 8.5z body r=.6 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon shopping-trolley-bag in=commerce tags=wheeled-bag,granny-cart,pull-along,groceries fit=auto
+  motion 2600
+  path M4 2.75H6.5a1 1 0 0 1 1 .8L10 18.75 line r=.8
+  key turn 0:0 .2:-7:sine .55:-7 .75:0:in 1:0 about=10,19
+  path M8.5 7.5H18.25a1.5 1.5 0 0 1 1.5 1.4l.6 8.25a1.5 1.5 0 0 1-1.5 1.6H10.35z body r=.8
+  key turn 0:0 .2:-7:sine .55:-7 .75:0:in 1:0 about=10,19
+  path M8.9 10.75H20
+  key turn 0:0 .2:-7:sine .55:-7 .75:0:in 1:0 about=10,19
+  line 18.5 18.75 18.5 21.25 line
+  key turn 0:0 .2:-7:sine .55:-7 .75:0:in 1:0 about=10,19
+  circle 10 19 2.25 over held
+
+icon paper-bag in=commerce tags=takeaway,lunch-bag,kraft,to-go,sealed fit=auto
+  motion 2200
+  path M6.25 2.75h11.5a1 1 0 0 1 1 1V19.25a2 2 0 0 1-2 2H7.25a2 2 0 0 1-2-2V3.75a1 1 0 0 1 1-1z body
+  line 5.25 7.5 18.75 7.5
+  circle 12 9 2.75 full over w=0
+  key scale 0:1 .12:0:in .25:0 .42:.9:in .5:1.05:out .6:1:sine 1:1
+  line 9.5 17 14.5 17
+
+icon pos-tablet in=commerce tags=point-of-sale,register,counter,payment,stand fit=auto
+  motion 2600
+  rect 3.25 3.25 17.5 12 2
+  line 12 15.25 12 20.75 line
+  line 7.25 20.75 16.75 20.75 line
+  rect 6.25 6.25 4.5 3 .8 full w=0
+  rect 13.25 6.25 4.5 3 .8 full w=0
+  key scale 0:1 .2:.75:out .35:1:sine 1:1
+  line 6.75 12 10.25 12
+  line 13.75 12 17.25 12
+
+icon anti-theft-gate in=commerce tags=security-gate,shoplifting,alarm,pedestals,exit fit=auto
+  motion 2000
+  rect 2.75 4.75 4 16.5 1.5
+  rect 17.25 4.75 4 16.5 1.5
+  path M9.75 9.75a4 4 0 0 1 0 4.5 line
+  play radiate by=.6 about=5,12
+  path M14.25 9.75a4 4 0 0 0 0 4.5 line
+  play radiate by=.6 about=19,12 delay=.1
+
+icon price-gun in=commerce tags=label-gun,pricing,sticker,labeller,retail fit=auto
+  motion 2000
+  circle 14.25 6.5 3.75
+  dot 14.25 6.5 1
+  path M8.5 9h9.75a3 3 0 0 1 2.9 3.75L19 20.1a1.5 1.5 0 0 1-1.45 1.15h-2.6a1.25 1.25 0 0 1-1.2-1.6L15.25 14.5H8.5A1.75 1.75 0 0 1 6.75 12.75v-2A1.75 1.75 0 0 1 8.5 9z over r=.5
+  path M12.5 14.5V17.5 line
+  key turn 0:0 .12:-24:out .24:0:out 1:0 about=12.5,14.5
+  rect 2.25 16.25 6.25 4.5 1 full w=0
+  key y 0:0 .1:0 .11:-3:hold .24:0:fall 1:0
+  key fade 0:1 .1:1 .11:0:hold .16:1 1:1
+
+icon shelf-label in=commerce tags=price-label,shelf-edge,supermarket,display fit=auto
+  motion 2200
+  path M5 10.25V6.5a2 2 0 0 1 2-2h1.5a2 2 0 0 1 2 2v3.75 body
+  path M13.5 10.25V4.25a1 1 0 0 1 1-1H18a1 1 0 0 1 1 1v6 body
+  line 2.75 10.25 21.25 10.25
+  rect 6 13.25 12 8 1.5
+  play flip about=12,17
+  line 9 17.25 15 17.25
+  play flip about=12,17
+
+icon label-roll in=commerce tags=stickers,sticker-roll,price-labels,printer fit=auto
+  motion 2600
+  circle 9.75 10.5 7
+  circle 9.75 10.5 2.25
+  path M9.75 17.5H19.5 line
+  rect 14 14.75 7.25 5 1 full over w=0
+  key x 0:0 .1:0 .3:3:in .31:-6:hold .6:0:out 1:0
+  key fade 0:1 .1:1 .3:0 .35:0 .5:1 1:1
+
+icon qr-code in=commerce tags=scan,barcode,link,payment,matrix-code fit=auto
+  motion 2600
+  rect 3.25 3.25 7 7 1.75
+  rect 13.75 3.25 7 7 1.75
+  rect 3.25 13.75 7 7 1.75
+  rect 5.75 5.75 2 2 .3 full w=0
+  rect 16.25 5.75 2 2 .3 full w=0
+  rect 5.75 16.25 2 2 .3 full w=0
+  rect 13 13 2.75 2.75 .4 full w=0
+  key scale 0:1 .1:.3:out .3:1:back 1:1
+  rect 18.75 13 2.75 2.75 .4 full w=0
+  key scale 0:1 .1:.3:out .3:1:back 1:1 delay=.08
+  rect 15.9 15.9 2.75 2.75 .4 full w=0
+  key scale 0:1 .1:.3:out .3:1:back 1:1 delay=.16
+  rect 13 18.75 2.75 2.75 .4 full w=0
+  key scale 0:1 .1:.3:out .3:1:back 1:1 delay=.24
+  rect 18.75 18.75 2.75 2.75 .4 full w=0
+  key scale 0:1 .1:.3:out .3:1:back 1:1 delay=.32
+
+icon qr-scan in=commerce tags=scan-code,camera,mobile-pay,viewfinder,qr-reader fit=auto
+  motion 2600
+  path M2.75 7.5V5a2.25 2.25 0 0 1 2.25-2.25H7.5 about=12,12 repeat=4 held
+  rect 6.75 6 4.25 3.75 .8 full w=0 held
+  rect 13 6 4.25 3.75 .8 full w=0 held
+  rect 6.75 14.25 4.25 3.75 .8 full w=0 held
+  rect 13 14.25 4.25 3.75 .8 full w=0 held
+  line 3.5 12 20.5 12 over
+  key y 0:0 .25:-5.5:sine .65:5.5:sine .9:0:sine 1:0
+
+icon discount-badge in=commerce tags=percent,sale,offer,starburst,promo fit=auto
+  motion 2600
+  use shopping-retail-burst
+  play spin by=30 during=0,.6
+  use shopping-retail-percent held
+
+icon buy-one-get-one in=commerce tags=bogo,two-for-one,free-gift,offer,deal fit=auto
+  motion 2400
+  rect 2.25 9.5 6.5 6.75 1.25
+  line 5.5 9.5 5.5 12
+  path M12 11.1V14.6M10.25 12.85H13.75 line
+  key turn 0:0 .1:0 .3:90:out 1:90 about=12,12.85
+  rect 15.25 9.5 6.5 6.75 1.25
+  key scale 0:1 .08:1 .1:0:hold .28:0 .45:1:back 1:1 about=18.5,16.25
+  path M18.5 9.5C17.75 7.75 16.75 6.75 15.75 7M18.5 9.5C19.25 7.75 20.25 6.75 21.25 7 line
+  key scale 0:1 .08:1 .1:0:hold .28:0 .45:1:back 1:1 about=18.5,16.25
+
+icon best-seller in=commerce tags=top-product,crown,popular,number-one fit=auto
+  motion 2000
+  rect 4.75 11.25 14.5 10 2
+  line 9.5 17.75 14.5 17.75
+  path M7 8.25L6.25 3.25L9.25 5.25L12 2.25L14.75 5.25L17.75 3.25L17 8.25z full r=.5 w=0
+  key y 0:0 .2:-1.25:throw .4:0:fall .47:-.3:throw .54:0:fall 1:0
+
+icon countdown-sale in=commerce tags=limited-time,timer,deal,hurry,ending-soon fit=auto
+  motion 1800
+  line 9.75 2.5 14.25 2.5 line
+  play press by=.8 during=0,.3
+  line 12 2.5 12 5 line
+  play press by=.8 during=0,.3
+  line 18.75 5.5 20 6.75 line held
+  circle 12 13.25 8
+  use shopping-retail-percent at=0,1.25
+  play shake by=.7 during=.2,.8
+
+icon price-match in=commerce tags=price-guarantee,compare,equal,same-price fit=auto
+  motion 2600
+  path M5 5.75L7.6 8.1a1.75 1.75 0 0 1 .6 1.3V16.5a1.75 1.75 0 0 1-1.75 1.75H3.55A1.75 1.75 0 0 1 1.8 16.5V9.4a1.75 1.75 0 0 1 .6-1.3z body r=.75
+  key y 0:0 .15:2:sine .3:-1.2:sine .45:.6:sine .58:0:sine 1:0
+  dot 5 10 .9
+  key y 0:0 .15:2:sine .3:-1.2:sine .45:.6:sine .58:0:sine 1:0
+  path M19 5.75L21.6 8.1a1.75 1.75 0 0 1 .6 1.3V16.5a1.75 1.75 0 0 1-1.75 1.75H17.55A1.75 1.75 0 0 1 15.8 16.5V9.4a1.75 1.75 0 0 1 .6-1.3z body r=.75
+  key y 0:0 .15:-2:sine .3:1.2:sine .45:-.6:sine .58:0:sine 1:0
+  dot 19 10 .9
+  key y 0:0 .15:-2:sine .3:1.2:sine .45:-.6:sine .58:0:sine 1:0
+  line 10.75 11.5 13.25 11.5 held
+  line 10.75 14.5 13.25 14.5 held
+
+icon free-delivery in=commerce tags=free-shipping,truck,gift,perk fit=auto
+  motion 2400
+  use road-vehicles-box-truck at=0,1.5
+  key y 0:0 .15:-.5:sine .3:0:sine .45:-.3:sine .6:0:sine 1:0
+  line 8.5 6.5 8.5 15 cut
+  key y 0:0 .15:-.5:sine .3:0:sine .45:-.3:sine .6:0:sine 1:0
+  line 2.75 6.2 14.25 6.2 cut only=filled w=1.4
+  key y 0:0 .15:-.5:sine .3:0:sine .45:-.3:sine .6:0:sine 1:0
+  path M8.5 6.5C7.5 4.25 6.25 2.75 5 2.75a1.6 1.6 0 0 0-1.5 2.25C4 6 6 6.5 8.5 6.5C11 6.5 13 6 13.5 5A1.6 1.6 0 0 0 12 2.75C10.75 2.75 9.5 4.25 8.5 6.5z body r=.5
+  key y 0:0 .15:-.5:sine .3:0:sine .45:-.3:sine .6:0:sine 1:0
+  key tall 0:1 .15:1:sine .27:.75:sine .4:1.12:sine .55:.94:sine .68:1:sine 1:1 about=8.5,6.5
+  use travel-wheel at=-4.75,6.5
+  use travel-wheel at=4.75,6.5
+
+icon size-sticker in=commerce tags=medium,clothing-size,label,garment fit=auto
+  motion 2400
+  circle 12 12 9.25
+  play flip
+  path M8 16V8.25L12 13L16 8.25V16 r=.4
+  play flip about=12,12
+
+icon sticker in=commerce tags=peel,decal,label,seal,adhesive fit=auto
+  motion 2600
+  path M21.25 12A9.25 9.25 0 1 0 12 21.25z body r=1
+  path M12 21.25C12 15 15 12 21.25 12
+  key scale 0:1 .25:.55:sine .4:.55 .65:1.12:sine .8:1:sine 1:1 about=16.63,16.63
+
+icon organic-badge in=commerce tags=eco-label,natural,certified,bio,green fit=auto
+  motion 2600
+  use shopping-retail-burst
+  use sign-leaf at=.25,-.1 scale=.8
+  play sway by=10 about=8.5,16.5
+
+icon raffle-drum in=commerce tags=tombola,lottery,draw,bingo-cage,prize fit=auto
+  motion 3000
+  circle 11 10.25 7.5 held
+  path M6.25 16.25L4 21.25H18L15.75 16.25 line r=.8 held
+  dot 7.75 12.5 1.35
+  play spin about=11,10.25
+  dot 12.25 14 1.35
+  play spin about=11,10.25
+  dot 12.75 7.25 1.35
+  play spin about=11,10.25
+  line 18.5 10.25 21.75 10.25 line held
+  line 21.75 10.25 21.75 6.25 line
+  key tall 0:1 .5:-1 1:1 ease=sine about=21.75,10.25
+
+icon prize-wheel in=commerce tags=spin-to-win,fortune-wheel,lucky-draw,giveaway fit=auto
+  motion 4400
+  circle 12 11.75 8
+  line 12 3.75 12 19.75 about=12,11.75 repeat=4
+  key turn 0:0 .7:360 1:360 about=12,11.75
+  dot 12 11.75 1.75
+  path M9.75 1.5h4.5L12 5.5z full over r=.5 w=0
+  path M8.5 19L7 22.25H17L15.5 19 line
+
+icon scratch-card in=commerce tags=lottery,instant-win,coin,reveal,prize fit=auto
+  motion 2800
+  rect 2.75 5.25 18.5 13.5 2.5
+  path M5.75 15L8.25 9L9.75 15L12.25 9L13.5 13.5 r=.6
+  key draw 0:0 .5:1 .88:1 1:2:in
+  circle 17 16 3.75 over
+  key x 0:-8 .5:0 .8:0 1:-8
+
+icon reward-points in=commerce tags=loyalty,stars,bonus,member,coins fit=auto
+  motion 2400
+  path M15.25 5a7.25 7.25 0 0 1 0 14 line held
+  circle 9.75 12 7
+  play flip
+  star 9.75 12.2 3.8 1.8 5 full r=.4 w=0
+  play flip about=9.75,12
+
+icon cashback in=commerce tags=money-back,refund,reward,rebate fit=auto
+  motion 3600
+  path M3.5 9.5A9 9 0 1 1 4.5 17 line
+  key turn 0:0 .1:12:sine .75:-360 1:-360 about=12,12
+  path M2.75 4.75V9.5H7.5 line
+  key turn 0:0 .1:12:sine .75:-360 1:-360 about=12,12
+  path M14.5 10.1c-.45-.8-1.3-1.2-2.5-1.2-1.5 0-2.5.7-2.5 1.7 0 2.5 5 1.2 5 3.6 0 1.05-1.05 1.75-2.5 1.75-1.2 0-2.1-.45-2.5-1.25
+  line 12 7.4 12 8.9
+  line 12 15.95 12 17.4
+
+icon refer-a-friend in=commerce tags=referral,invite,share,gift,reward fit=auto
+  motion 2800
+  circle 5.5 11.25 2 full w=0
+  circle 18.5 11.25 2 full w=0
+  path M2 20.75V18.25a3.5 3.5 0 0 1 7 0V20.75z full r=.6 w=0
+  path M15 20.75V18.25a3.5 3.5 0 0 1 7 0V20.75z full r=.6 w=0
+  rect 9.5 5.5 5 4.5 .8 full w=0
+  key x 0:0 .15:-4 .3:-4 .6:4 .75:4 .9:0 1:0
+  key y 0:0 .15:.75:in .3:.75 .45:-.75:out .6:.75:in .75:.75 .9:0:out 1:0
+  path M12 5.5C11.25 4 10.25 3 9.5 3.5M12 5.5C12.75 4 13.75 3 14.5 3.5 line
+  key x 0:0 .15:-4 .3:-4 .6:4 .75:4 .9:0 1:0
+  key y 0:0 .15:.75:in .3:.75 .45:-.75:out .6:.75:in .75:.75 .9:0:out 1:0
+
+icon clip-coupon in=commerce tags=cut-out,voucher,scissors,savings,dashed fit=auto
+  motion 2000
+  path M2.75 12V18.75a2.5 2.5 0 0 0 2.5 2.5h13.5a2.5 2.5 0 0 0 2.5-2.5V9 held
+  line 15 7 16.5 7 line held
+  line 19.5 7 21 7 line held
+  use shopping-retail-percent at=1.5,3.5 scale=.75 held
+  circle 5.75 6.5 3 line at=-4.5,-5 scale=.62
+  key turn 0:0 .1:9 .22:-9:in .32:9 .44:-9:in .56:0 1:0 about=7.65,7
+  circle 5.75 17.5 3 line at=-4.5,-5 scale=.62
+  key turn 0:0 .1:-9 .22:9:in .32:-9 .44:9:in .56:0 1:0 about=7.65,7
+  path M8 8.5L12.25 11.25L21.5 17.25C18.75 18.25 16.25 17.5 14 15.25L8 9.25z full w=.75 at=-4.5,-5 scale=.62
+  key turn 0:0 .1:9 .22:-9:in .32:9 .44:-9:in .56:0 1:0 about=7.65,7
+  path M8 15.5L12.25 12.75L21.5 6.75C18.75 5.75 16.25 6.5 14 8.75L8 14.75z full w=.75 at=-4.5,-5 scale=.62
+  key turn 0:0 .1:-9 .22:9:in .32:-9 .44:9:in .56:0 1:0 about=7.65,7
+
+icon promo-code in=commerce tags=coupon-code,voucher,discount,redeem fit=auto
+  motion 2400
+  path M4.75 5.75h14.5a2 2 0 0 1 2 2v1.5a2.75 2.75 0 0 0 0 5.5v1.5a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2v-1.5a2.75 2.75 0 0 0 0-5.5v-1.5a2 2 0 0 1 2-2z body
+  dot 8.75 12 1.1
+  key scale 0:1 .08:0:in .16:0 .24:1:back 1:1
+  dot 12 12 1.1
+  key scale 0:1 .08:0:in .32:0 .4:1:back 1:1
+  line 15.25 9.75 15.25 14.25
+  key fade 0:1 .5:1 .52:.1 .64:.1 .66:1 .8:1 .82:.1 .94:.1 .96:1 1:1
+
+icon display-case in=commerce tags=showcase,glass-cabinet,jewelry,vitrine,museum fit=auto
+  motion 2600
+  path M4.75 12.75V4.75a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v8 line
+  poly 9.75 5.75 14.25 5.75 15.75 7.5 12 11 8.25 7.5 full r=.4 w=0
+  key wide 0:1 .15:1 .35:0:in .55:-1:out .75:0:in .95:1:out 1:1 about=12,9
+  rect 2.75 12.75 18.5 3.5 1 full w=0
+  path M5.25 16.25V21.25H18.75V16.25 body
+
+icon endcap-display in=commerce tags=promo-stand,cardboard-display,point-of-sale,products fit=auto
+  motion 2600
+  rect 3.75 2.75 16.5 4 1.5 full w=0
+  path M5.5 6.75V21.25H18.5V6.75 line
+  line 5.5 13.5 18.5 13.5 line
+  path M8 13.5V9.75h3v3.75z full r=.5 w=0
+  path M13 13.5V9.75h3v3.75z full r=.5 w=0
+  key y 0:0 .15:-1:sine .25:-1 .35:0:fall 1:0
+  path M8 21.25V17h3v4.25z full r=.5 w=0
+  path M13 21.25V17h3v4.25z full r=.5 w=0
+
+icon spinner-rack in=commerce tags=carousel-stand,postcards,sunglasses,rotating-display fit=auto
+  motion 3400
+  line 12 2.75 12 19.5 line held
+  path M7 21.5a5 1.75 0 0 1 10 0z full w=0 held
+  rect 3.75 3.5 5.5 5.5 1
+  key wide 0:1 .1:1 .4:-1 .55:-1 .85:1 1:1 ease=sine about=12,12
+  rect 14.75 3.5 5.5 5.5 1
+  key wide 0:1 .1:1 .4:-1 .55:-1 .85:1 1:1 ease=sine about=12,12
+  rect 3.75 11.25 5.5 5.5 1 full w=0
+  key wide 0:1 .1:1 .4:-1 .55:-1 .85:1 1:1 ease=sine about=12,12
+  rect 14.75 11.25 5.5 5.5 1
+  key wide 0:1 .1:1 .4:-1 .55:-1 .85:1 1:1 ease=sine about=12,12
+
+icon hanging-package in=commerce tags=blister-card,peg-hook,euro-slot,retail-pack fit=auto
+  motion 2200
+  play ring by=8 about=12,5.5
+  rect 5 2.75 14 18.5 2
+  rect 9.5 5 5 1.5 .7 full w=0
+  rect 7.75 10.5 3.25 7.75 .8 full w=0
+  rect 8.6 9.4 1.5 1.5 .3 full w=0
+  rect 13 10.5 3.25 7.75 .8 full w=0
+  rect 13.9 9.4 1.5 1.5 .3 full w=0
+
+icon jewelry-bust in=commerce tags=necklace-stand,display-bust,pearls,showroom fit=auto
+  motion 2200
+  path M9.5 2.75h5V6c0 2.5 5.75 3.5 5.75 9 0 3-1.75 6.25-1.75 6.25H5.5S3.75 18 3.75 15c0-5.5 5.75-6.5 5.75-9z body r=.6
+  path M8.5 9.5C9 12.5 10.25 13.75 12 13.75S15 12.5 15.5 9.5
+  play ring by=6 about=12,9
+  dot 12 15.5 1.75
+  play ring by=8 about=12,9 delay=.04
+
+icon bargain-bin in=commerce tags=sale-bin,clearance,dump-bin,discounts fit=auto
+  motion 2400
+  path M3.25 10.75H20.75L19.25 20a1.5 1.5 0 0 1-1.5 1.25H6.25A1.5 1.5 0 0 1 4.75 20z body
+  use shopping-retail-percent at=0,4 scale=.75 held
+  path M5.75 9.25V7a1.5 1.5 0 0 1 1.5-1.5h1.5a1.5 1.5 0 0 1 1.5 1.5v2.25z full r=.4 w=0
+  key y 0:0 .15:-2:throw .3:0:fall .38:-.4:throw .46:0:fall 1:0
+  path M12.25 9.25a3.25 3.25 0 0 1 6.5 0z full w=0
+  key y 0:0 .15:-2:throw .3:0:fall .38:-.4:throw .46:0:fall 1:0 delay=.12
+
+icon fitting-room in=commerce tags=changing-room,curtain,try-on,dressing-room fit=auto
+  motion 2800
+  line 2.75 3.75 21.25 3.75 line held
+  path M4.75 3.75V15.5H19.25V3.75 body
+  key wide 0:1 .2:.93:sine .4:1:sine .6:.96:sine .8:1:sine 1:1 about=4.75,4
+  line 9.6 3.75 9.6 15.5
+  key wide 0:1 .2:.93:sine .4:1:sine .6:.96:sine .8:1:sine 1:1 about=4.75,4
+  line 14.4 3.75 14.4 15.5
+  key wide 0:1 .2:.93:sine .4:1:sine .6:.96:sine .8:1:sine 1:1 about=4.75,4
+  path M10.5 18.25V21H7.25 line w=1.4 held
+  path M13.5 18.25V21H16.75 line w=1.4
+  key turn 0:0 .15:-14:sine .28:0:fall .43:-14:sine .56:0:fall 1:0 about=13.5,21
+
+icon product-turntable in=commerce tags=rotate-product,360-view,rotating-display,showcase fit=auto
+  motion 3400
+  rect 8 2.75 8 9.5 1.25
+  key wide 0:1 .1:1 .4:-1 .5:-1 .8:1 1:1 ease=sine about=12,8
+  line 13.5 2.75 13.5 6
+  key wide 0:1 .1:1 .4:-1 .5:-1 .8:1 1:1 ease=sine about=12,8
+  path M5 13.5C1 15.75 2.75 20 12 20S23 15.75 19 13.5 line
+  path M22 13L18.75 13.35L19 16.6 line held
+
+icon free-sample in=commerce tags=tasting,try,tester,food-tray,toothpick fit=auto
+  motion 2400
+  path M2.75 16.25H21.25C20.5 19 18.5 20.5 16 20.5H8C5.5 20.5 3.5 19 2.75 16.25z body r=.6
+  rect 5 10.25 5.5 4.5 1 full w=0
+  line 7.75 10.5 7.75 5.5 line
+  dot 7.75 4.25 1.4
+  rect 13.5 10.25 5.5 4.5 1 full w=0
+  key y 0:0 .15:0 .35:-1.5:sine .55:-1.5 .7:0:in 1:0
+  line 16.25 10.5 16.25 5.5 line
+  key y 0:0 .15:0 .35:-1.5:sine .55:-1.5 .7:0:in 1:0
+  dot 16.25 4.25 1.4
+  key y 0:0 .15:0 .35:-1.5:sine .55:-1.5 .7:0:in 1:0
+
+icon product-catalog in=commerce tags=brochure,lookbook,products,magazine fit=auto
+  motion 2600
+  rect 3.75 2.75 16.5 18.5 2.25
+  line 7.25 2.75 7.25 21.25
+  rect 10 6 3 3.5 .8 full w=0
+  key scale 0:1 .08:.5:out .22:1:back 1:1
+  rect 15 6 3 3.5 .8 full w=0
+  key scale 0:1 .08:.5:out .22:1:back 1:1 delay=.1
+  rect 10 13 3 3.5 .8 full w=0
+  key scale 0:1 .08:.5:out .22:1:back 1:1 delay=.2
+  rect 15 13 3 3.5 .8 full w=0
+  key scale 0:1 .08:.5:out .22:1:back 1:1 delay=.3
+
+icon hat-stand in=commerce tags=millinery,hat-display,showroom fit=auto
+  motion 2200
+  line 12 16.5 12 20.75 line held apart
+  line 7 20.75 17 20.75 line held
+  use shopping-retail-hat at=0,-2.75 scale=.95
+  key y 0:0 .2:-.6:sine .45:-.6 .6:0:fall 1:0
+  key turn 0:0 .2:8:sine .45:8 .6:0:fall 1:0 about=18,14
+
+icon shoe-display in=commerce tags=shoe-store,footwear,riser,pedestal fit=auto
+  motion 3000
+  use shopping-retail-heel at=0,-3 scale=.85
+  key wide 0:1 .1:1 .35:-1 .5:-1 .75:1 1:1 ease=sine about=12,9
+  line 2.75 14.4 21.25 14.4 cut only=filled w=1.3 held
+  path M5 14.75H19V17.75H21.25V21.25H2.75V17.75H5z body r=.8
+
+icon bubble-wrap in=commerce tags=cushioning,padding,protective,packaging,pop fit=auto
+  motion 2400
+  path M3 5L5.25 3L7.5 4.5L9.75 3L12 4.5L14.25 3L16.5 4.5L18.75 3L21 5V19L18.75 21L16.5 19.5L14.25 21L12 19.5L9.75 21L7.5 19.5L5.25 21L3 19z body r=.6
+  dot 7.25 8.25 1.6
+  key scale 0:1 .1:1 .16:.4:out .5:.4 .7:1:sine 1:1
+  dot 12 8.25 1.6
+  dot 16.75 8.25 1.6
+  key scale 0:1 .3:1 .36:.4:out .6:.4 .8:1:sine 1:1
+  dot 9.6 12 1.6
+  key scale 0:1 .2:1 .26:.4:out .55:.4 .75:1:sine 1:1
+  dot 14.4 12 1.6
+  dot 7.25 15.75 1.6
+  dot 12 15.75 1.6
+  key scale 0:1 .4:1 .46:.4:out .65:.4 .85:1:sine 1:1
+  dot 16.75 15.75 1.6
+
+icon packing-peanuts in=commerce tags=void-fill,foam,cushioning,box-filler fit=auto
+  motion 2200
+  path M4.25 13V19.25a2 2 0 0 0 2 2h11.5a2 2 0 0 0 2-2V13 body
+  rect 2.75 11.5 18.5 1.75 .8 full w=0
+  path M6 8.75C6 6.75 8 6.75 8 8.25S10 9.5 10 7.5 line w=1.6
+  play bounce by=1.75
+  path M13 8.75C13 6.75 15 6.75 15 8.25S17 9.5 17 7.5 line w=1.6
+  play bounce by=1.75 delay=.12
+  path M9.5 4.75C9.5 2.75 11.5 2.75 11.5 4.25S13.5 5.5 13.5 3.5 line w=1.6
+  play bounce by=1 delay=.25
+
+icon mailing-tube in=commerce tags=poster-tube,cardboard-tube,shipping,cylinder fit=auto
+  motion 2400
+  path M7.75 8H16.25V20.5a1 1 0 0 1-1 1h-6.5a1 1 0 0 1-1-1z body turn=35 about=12,12 held
+  line 10.75 14.5 10.75 17.5 turn=35 about=12,12 held
+  rect 6.75 2 10.5 3.75 1.25 full w=0 turn=35 about=12,12 apart
+  key x 0:0 .2:1:out .45:1 .6:0:in 1:0
+  key y 0:0 .2:-1.4:out .45:-1.4 .6:0:in 1:0
+
+icon padded-envelope in=commerce tags=bubble-mailer,shipping,cushioned,parcel,post fit=auto
+  motion 2200
+  rect 2.75 4.75 18.5 14.5 2
+  path M3.25 5.75L10.75 10a2.5 2.5 0 0 0 2.5 0L20.75 5.75
+  dot 6.5 15.5 1.1
+  key scale 0:1 .1:.4:out .4:1:sine 1:1
+  dot 10.15 15.5 1.1
+  key scale 0:1 .1:.4:out .4:1:sine 1:1 delay=.12
+  dot 13.85 15.5 1.1
+  key scale 0:1 .1:.4:out .4:1:sine 1:1 delay=.24
+  dot 17.5 15.5 1.1
+  key scale 0:1 .1:.4:out .4:1:sine 1:1 delay=.36
+  dot 6.5 11.75 1.1
+  key scale 0:1 .1:.4:out .4:1:sine 1:1 delay=.45
+  dot 17.5 11.75 1.1
+  key scale 0:1 .1:.4:out .4:1:sine 1:1 delay=.55
+
+icon gift-bag in=commerce tags=present,party-bag,gift-wrap,bow fit=auto
+  motion 2200
+  play ring by=7 about=12,2.75
+  path M8 9V6.5a4 4 0 0 1 8 0V9 line
+  path M5.25 9H18.75L19.75 19.6a1.5 1.5 0 0 1-1.5 1.65H5.75a1.5 1.5 0 0 1-1.5-1.65z body r=.8
+  line 12 14 12 21.25
+  path M12 13.5C10.5 11.75 9.25 11.25 8 11.75V15.25C9.25 15.75 10.5 15.25 12 13.5C13.5 15.25 14.75 15.75 16 15.25V11.75C14.75 11.25 13.5 11.75 12 13.5z full r=.4 w=.5
+
+icon gift-wrap in=commerce tags=wrapping-paper,roll,present,wrap,paper fit=auto
+  motion 2800
+  path M5.25 5.5V21.25L7.5 19.5L9.75 21.25L12 19.5L14.25 21.25L16.5 19.5L18.75 21.25V5.5 body inside=0,5.5,24,24
+  key y 0:0 .3:-7 .45:-7 .8:0 1:0
+  star 12 12.75 3.25 1.5 5 full r=.4 w=0 inside=0,7,24,24
+  key y 0:0 .3:-7 .45:-7 .8:0 1:0
+  rect 2.75 2.75 18.5 5 1.75 over held
+
+icon wooden-crate in=commerce tags=shipping-crate,box,freight,cargo,pallet-box fit=auto
+  motion 2000
+  key y 0:0 .2:-1.75:sine .3:-1.75 .42:0:fall .49:-.4:throw .56:0:fall 1:0
+  rect 3.25 3.25 17.5 17.5 1.5
+  line 3.25 7.5 20.75 7.5
+  line 3.25 16.5 20.75 16.5
+  line 3.25 16.5 20.75 7.5
+
+icon measure-box in=commerce tags=dimensions,package-size,width,height,parcel fit=auto
+  motion 2600
+  rect 2.75 9.25 12 12 2
+  line 8.75 9.25 8.75 12.75
+  line 2.75 4.5 14.75 4.5 line
+  key wide 0:1 .15:.417 .45:1:out 1:1 about=8.75,4.5
+  path M5.25 2.25L2.75 4.5L5.25 6.75 line
+  key x 0:0 .15:3.5 .45:0:out 1:0
+  path M12.25 2.25L14.75 4.5L12.25 6.75 line
+  key x 0:0 .15:-3.5 .45:0:out 1:0
+  line 19.5 9.25 19.5 21.25 line
+  key tall 0:1 .4:1 .55:.417 .85:1:out 1:1 about=19.5,15.25
+  path M17.25 11.75L19.5 9.25L21.75 11.75 line
+  key y 0:0 .4:0 .55:3.5 .85:0:out 1:0
+  path M17.25 18.75L19.5 21.25L21.75 18.75 line
+  key y 0:0 .4:0 .55:-3.5 .85:0:out 1:0
+
+icon parcel-scale in=commerce tags=weigh-package,shipping-weight,postage-scale fit=auto
+  motion 2400
+  use shopping-retail-parcel at=0,-.5
+  key y 0:0 .12:-1.75:sine .2:-1.75 .32:.6:fall .42:0:sine 1:0
+  rect 3.75 11.25 16.5 2.5 1 full w=0
+  key y 0:0 .3:0 .33:.6 .42:0:sine 1:0
+  path M5.75 13.75h12.5l1.5 7.5H4.25z body r=1
+  line 9.75 17.6 14.25 17.6
+
+icon keep-dry in=commerce tags=protect-from-rain,umbrella,shipping-mark,packaging-symbol,waterproof fit=auto
+  line 12 1.75 12 3 line held
+  path M2.75 10.75c0-4.75 4-7.75 9.25-7.75s9.25 3 9.25 7.75c-1.75-1.5-4.4-1.5-6.15 0-1.75-1.5-4.45-1.5-6.2 0-1.75-1.5-4.4-1.5-6.15 0z held
+  rect 7.75 13.25 8.5 8 1.5 held
+  line 12 13.25 12 16.25 held
+  line 4.5 13.75 3.75 16.25 line
+  play stream by=-1,3.5
+  line 20.25 13.75 19.5 16.25 line
+  play stream by=-1,3.5 delay=.45
+
+icon do-not-stack in=commerce tags=packaging-symbol,no-stacking,shipping-mark,crush fit=auto
+  motion 1800
+  rect 5.25 13.25 13.5 8 1.5 held
+  rect 7.25 2.75 9.5 7.5 1.5 full w=0 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon keep-frozen in=commerce tags=cold-chain,temperature,shipping-mark,frozen-goods,ice fit=auto
+  motion 3200
+  rect 3.25 3.25 17.5 17.5 2.5
+  line 12 12 12 6.75 repeat=6
+  key turn 0:0 .6:60 1:60 about=12,12
+
+icon handle-with-care in=commerce tags=hand,careful,packaging-symbol,gentle,parcel fit=auto
+  motion 2600
+  use people-open-hand
+  key y 0:0 .5:-.5 1:0 ease=sine
+  use shopping-retail-parcel at=0,-.5 scale=.95
+  key y 0:0 .5:-1 1:0 ease=sine
+
+icon sachet in=commerce tags=packet,ketchup,sauce,single-serve,sugar fit=auto
+  motion 2400
+  path M5.25 3.25L7.5 4.5L9.75 3.25L12 4.5L14.25 3.25L16.5 4.5L18.75 3.25V20.75L16.5 19.5L14.25 20.75L12 19.5L9.75 20.75L7.5 19.5L5.25 20.75z body r=.4
+  line 5.25 8 18.75 8
+  path M12 10.25c1.75 1.9 2.75 3.2 2.75 4.5a2.75 2.75 0 0 1-5.5 0c0-1.3 1-2.6 2.75-4.5z full w=0
+  play wobble by=.15
+
+icon gift-bow in=commerce tags=ribbon,present,gift-topper,decoration fit=auto
+  motion 2200
+  path M12 11C9.5 5.5 6.5 3 4.25 3.5C2 4 2 9 3.25 10.5C4.75 12.25 8.5 12 12 11z body
+  key wide 0:1 .12:.8:in .3:1.05:out .42:1:sine 1:1 about=12,11
+  path M12 11C14.5 5.5 17.5 3 19.75 3.5C22 4 22 9 20.75 10.5C19.25 12.25 15.5 12 12 11z body
+  key wide 0:1 .12:.8:in .3:1.05:out .42:1:sine 1:1 about=12,11
+  path M12 11C11.5 15 9.75 18 6.5 20.75L6 17.75L3.25 17C7 15.75 9.5 13.75 12 11z body r=.4
+  key turn 0:0 .15:6:sine .35:-3:sine .5:0:sine 1:0 about=12,11
+  path M12 11C12.5 15 14.25 18 17.5 20.75L18 17.75L20.75 17C17 15.75 14.5 13.75 12 11z body r=.4
+  key turn 0:0 .15:-6:sine .35:3:sine .5:0:sine 1:0 about=12,11
+  circle 12 11 2.5 full over w=0
+
+icon ribbon-spool in=commerce tags=ribbon-roll,gift-wrap,craft,haberdashery fit=auto
+  motion 2600
+  rect 3.5 2.75 13 3.25 1.25 full w=0
+  rect 3.5 16 13 3.25 1.25 full w=0
+  path M5.5 6V16H14.5V6 body
+  line 5.5 9.3 14.5 9.3
+  line 5.5 12.7 14.5 12.7
+  path M14.5 12.7C19 12.7 16.5 20.75 21.25 20.75 line
+  key draw 0:0 .4:1 .88:1 1:2:in
+
+icon pallet-jack in=commerce tags=pallet-truck,warehouse,hand-pump,logistics fit=auto
+  motion 2600
+  path M3 3.75H5.25L7.75 13.5 line r=.6
+  key turn 0:0 .12:-9:sine .28:3:sine .42:-9:sine .58:0:sine 1:0 about=7.75,13.5
+  path M6 13.5H9.5V17H21.25 line r=.5
+  key y 0:0 .12:0 .28:-.6:sine .42:-.6 .58:-1.2:sine .82:-1.2 1:0:sine
+  dot 7.25 19.5 1.75
+  dot 18.75 19.75 1.25
+  rect 12 6.75 8.25 7.5 1.5
+  key y 0:0 .12:0 .28:-.6:sine .42:-.6 .58:-1.2:sine .82:-1.2 1:0:sine
+  line 16.1 6.75 16.1 10
+  key y 0:0 .12:0 .28:-.6:sine .42:-.6 .58:-1.2:sine .82:-1.2 1:0:sine
+
+icon loading-dock in=commerce tags=truck-rear,unloading,open-truck,cargo,bay fit=auto
+  motion 3000
+  rect 6 2.75 12 14.5 1.25
+  path M6 4.5L2.75 6.25V17.75L6 16 body r=.5
+  path M18 4.5L21.25 6.25V17.75L18 16 body r=.5
+  rect 8.75 11 6.5 6.25 .8 full only=outline w=0
+  key scale 0:1 .3:.72 .5:.72 .8:1 1:1 about=12,17.25
+  rect 8.75 11 6.5 6.25 .8 full only=duo w=0
+  key scale 0:1 .3:.72 .5:.72 .8:1 1:1 about=12,17.25
+  rect 8.75 11 6.5 8 .8 hole only=filled w=0
+  key scale 0:1 .3:.72 .5:.72 .8:1 1:1 about=12,17.25
+  line 6 1 6 19 cut only=filled mirror=12
+  rect 7 18.75 2.75 2.75 .8 full w=0
+  rect 14.25 18.75 2.75 2.75 .8 full w=0
+
+icon stocktaking in=commerce tags=inventory-check,stock-count,audit,clipboard,warehouse fit=auto
+  motion 2600
+  rect 4.25 4.25 15.5 17 2.25
+  rect 8.5 2.5 7 3.5 1 full over w=0
+  rect 7.25 9 4 3.5 .7 full w=0
+  path M14 10.75L15.1 11.85L17 9.75
+  key draw 0:1 .06:0:hold .12:0 .3:1:out 1:1
+  rect 7.25 14.75 4 3.5 .7 full w=0
+  path M14 16.5L15.1 17.6L17 15.5
+  key draw 0:1 .06:0:hold .4:0 .58:1:out 1:1
+
+icon out-of-stock in=commerce tags=sold-out,empty-shelf,unavailable,no-inventory fit=auto
+  motion 2600
+  line 3.75 2.75 3.75 21.25 line held
+  line 20.25 2.75 20.25 21.25 line held
+  line 3.75 17.5 20.25 17.5 line held
+  path M7.5 17.5V16M7.5 12.5V11M7.5 11A1.75 1.75 0 0 1 9.25 9.25H10M14 9.25H14.75A1.75 1.75 0 0 1 16.5 11V12.5M16.5 16V17.5 line
+  play blink
+
+icon parcel-chute in=commerce tags=slide,sorting,conveyor,gravity-roller fit=auto
+  motion 2600
+  path M2.75 8.25L15 17.75H21.25 line r=1.5 held
+  line 6 10.75 6 21.25 line held
+  line 15.5 17.75 15.5 21.25 line held
+  rect 7.75 6.5 7.5 7 1.25 turn=38 about=11.5,10
+  key x 0:0 .12:0 .42:5:in .43:-4.5:hold .75:0:out 1:0
+  key y 0:0 .12:0 .42:3.9:in .43:-3.5:hold .75:0:out 1:0
+  key fade 0:1 .28:1 .4:0 .45:0 .6:1 1:1
+  line 11.5 6.5 11.5 9.25 turn=38 about=11.5,10
+  key x 0:0 .12:0 .42:5:in .43:-4.5:hold .75:0:out 1:0
+  key y 0:0 .12:0 .42:3.9:in .43:-3.5:hold .75:0:out 1:0
+  key fade 0:1 .28:1 .4:0 .45:0 .6:1 1:1
+
+icon parcel-sorting in=commerce tags=distribution,sorting-center,routing,logistics fit=auto
+  motion 2800
+  rect 7.5 2.75 9 7.5 1.5 held
+  line 12 2.75 12 5.75 held
+  path M12 10.25V21.25M9.75 19L12 21.25L14.25 19 line
+  key draw 0:1 .06:1 .16:2:in .17:0:hold .22:0 .45:1:out 1:1
+  path M12 13.5H6.5a2.25 2.25 0 0 0-2.25 2.25V21.25M2 19L4.25 21.25L6.5 19 line
+  key draw 0:1 .06:1 .16:2:in .17:0:hold .36:0 .6:1:out 1:1
+  path M12 13.5H17.5a2.25 2.25 0 0 1 2.25 2.25V21.25M17.5 19L19.75 21.25L22 19 line
+  key draw 0:1 .06:1 .16:2:in .17:0:hold .5:0 .74:1:out 1:1
+
+icon cold-storage in=commerce tags=refrigerated-warehouse,cold-chain,freezer,depot fit=auto
+  motion 3200
+  poly 12 3.25 21.25 7.75 21.25 20.75 2.75 20.75 2.75 7.75 r=1.75
+  line 12 13.5 12 9 about=12,13.5 repeat=6
+  key turn 0:0 .6:60 1:60 about=12,13.5
+
+icon delivery-bag in=commerce tags=insulated-backpack,courier,food-delivery,thermal,hot-food fit=auto
+  motion 2000
+  path M8.75 6V4.25a1.5 1.5 0 0 1 1.5-1.5h3.5a1.5 1.5 0 0 1 1.5 1.5V6 line
+  rect 4 6 16 15.25 2.25
+  line 4 10 20 10
+  use sign-flame at=0,3.4 scale=.72
+  play flicker by=.14
+
+icon doorstep-delivery in=commerce tags=home-delivery,front-door,parcel-drop,porch fit=auto
+  motion 2600
+  path M4 21.25V4.75a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2V21.25z body
+  dot 7.25 12.25 1.1
+  rect 11.25 13 9.5 8.25 1.5 over
+  key y 0:0 .15:-2.25:sine .28:-2.25 .42:0:fall .5:-.4:throw .58:0:fall 1:0
+  line 16 13 16 16
+  key y 0:0 .15:-2.25:sine .28:-2.25 .42:0:fall .5:-.4:throw .58:0:fall 1:0
+
+icon package-tracking in=commerce tags=track-parcel,parcel-location,where-is-my-order,pin fit=auto
+  motion 2200
+  rect 2.75 7.25 14 14 2
+  line 9.75 7.25 9.75 10.75
+  line 6 18 9 18
+  path M17.25 13C14 9.75 12.75 8 12.75 6.25a4.5 4.5 0 0 1 9 0C21.75 8 20.5 9.75 17.25 13z full over w=0
+  key y 0:0 .2:-1:throw .38:0:fall .46:-.3:throw .54:0:fall 1:0
+  dot 17.25 6.25 1.6
+  key y 0:0 .2:-1:throw .38:0:fall .46:-.3:throw .54:0:fall 1:0
+
+icon order-progress in=commerce tags=order-tracking,shipment-status,delivery-steps,in-transit fit=auto
+  motion 3200
+  line 2.75 18.5 21.25 18.5 line held
+  dot 4 18.5 1.75 held
+  dot 12 18.5 1.75 held
+  dot 20 18.5 1.75 held
+  path M5.75 5.75h7.5a.75.75 0 0 1 .75.75V7.5h1.9a1 1 0 0 1 .85.5L18.25 10.25V13H5V6.5a.75.75 0 0 1 .75-.75z full w=0
+  key x 0:0 .15:0 .4:5:in .41:-5:hold .75:0:out 1:0
+  key fade 0:1 .25:1 .38:0 .43:0 .56:1 1:1
+  dot 8.25 13.25 1.5 over
+  key x 0:0 .15:0 .4:5:in .41:-5:hold .75:0:out 1:0
+  key fade 0:1 .25:1 .38:0 .43:0 .56:1 1:1
+  dot 15 13.25 1.5 over
+  key x 0:0 .15:0 .4:5:in .41:-5:hold .75:0:out 1:0
+  key fade 0:1 .25:1 .38:0 .43:0 .56:1 1:1
+
+icon sign-for-delivery in=commerce tags=signature,proof-of-delivery,receive,handheld fit=auto
+  motion 2800
+  rect 4 2.75 16 18.5 2.5
+  rect 9 5.75 6 5.25 1 full w=0
+  path M7.5 16C8.5 13.25 10.25 13.25 9.75 15.25C9.5 16.75 11.5 15.75 12.25 14.5C12.75 16.25 14.25 16 16.5 14.75
+  key draw 0:0 .5:1 .88:1 1:2:in
+  line 7.5 18.5 16.5 18.5 held
+
+icon missed-delivery in=commerce tags=door-hanger,card,sorry-we-missed-you,notice fit=auto
+  motion 2400
+  play ring by=8 about=12,6.75
+  rect 5.25 2.75 13.5 18.5 2.25
+  circle 12 7 2.25
+  rect 8.75 12.25 6.5 5.75 1 full w=0
+
+icon click-and-collect in=commerce tags=store-pickup,buy-online,order-pickup,cursor fit=auto
+  motion 2000
+  path M6.4 7.5h11.2a1.75 1.75 0 0 1 1.74 1.58l.86 9.25a2.5 2.5 0 0 1-2.5 2.92H6.3a2.5 2.5 0 0 1-2.5-2.92l.86-9.25A1.75 1.75 0 0 1 6.4 7.5z
+  play wobble by=.05 during=.25,.8
+  path M8.25 11.25V6.5a3.75 3.75 0 0 1 7.5 0v4.75 invert
+  play wobble by=.05 about=12,21.25 during=.25,.8
+  use interface-cursor over at=12.5,12.5
+  key scale 0:1 .15:1 .25:.8:out .4:1.05:out .5:1:sine 1:1 about=12.5,12.5
+
+icon curbside-pickup in=commerce tags=drive-up,car-trunk,store-pickup,collection fit=auto
+  motion 2600
+  path M5.25 20h-1a1.5 1.5 0 0 1-1.5-1.5v-2.25a2 2 0 0 1 1.6-1.95L7 13.75l2.4-3.7A2.25 2.25 0 0 1 11.3 9h3.6a2.25 2.25 0 0 1 2 1.2l1.85 3.55l.9.2a2 2 0 0 1 1.6 1.95v2.6a1.5 1.5 0 0 1-1.5 1.5h-1 body
+  key y 0:0 .38:0 .44:.5:out .55:0:sine 1:0
+  line 9.25 20 14.75 20
+  key y 0:0 .38:0 .44:.5:out .55:0:sine 1:0
+  line 6.5 13.8 19.25 13.8 only=outline
+  key y 0:0 .38:0 .44:.5:out .55:0:sine 1:0
+  line 6.5 13.8 19.25 13.8 only=duo
+  key y 0:0 .38:0 .44:.5:out .55:0:sine 1:0
+  line 9 13.8 17 13.8 cut only=filled
+  key y 0:0 .38:0 .44:.5:out .55:0:sine 1:0
+  use travel-wheel at=-4.75,8 held
+  use travel-wheel at=4.75,8 held
+  use shopping-retail-bag at=-6.25,-6.75 scale=.75
+  key y 0:0 .1:0 .4:4:fall .41:-3:hold .75:0:out 1:0
+  key fade 0:1 .28:1 .38:0 .45:0 .65:1 1:1
+
+icon worldwide-shipping in=commerce tags=global-delivery,international,export,globe fit=auto
+  motion 4000
+  circle 10.5 10.5 7.75 held
+  ellipse 10.5 10.5 3.25 7.75 only=outline
+  key wide 0:1 .06:1 .36:.3 .66:1 1:1 ease=sine about=10.5,10.5
+  ellipse 10.5 10.5 3.25 7.75 only=duo
+  key wide 0:1 .06:1 .36:.3 .66:1 1:1 ease=sine about=10.5,10.5
+  ellipse 10.5 10.5 3.25 8.1 cut only=filled
+  key wide 0:1 .06:1 .36:.3 .66:1 1:1 ease=sine about=10.5,10.5
+  line 2.75 10.5 18.25 10.5 held
+  rect 12.75 14.25 8.5 7.25 1.5 over held
+  line 17 14.25 17 17 held
+
+icon inspect-package in=commerce tags=customs,quality-check,search-parcel,examine fit=auto
+  motion 2800
+  rect 2.75 2.75 15 15 2
+  line 10.25 2.75 10.25 6.25
+  path M18 18L21.25 21.25 line
+  key x 0:0 .3:-4 .45:-4 .8:0 1:0
+  circle 15.25 15.25 4 over
+  key x 0:0 .3:-4 .45:-4 .8:0 1:0
+
+icon damaged-package in=commerce tags=broken-box,crushed,complaint,crack fit=auto
+  motion 2000
+  play shake by=.8 during=.1,.6
+  path M5.5 3.75H13.5L14.75 7.25L17.25 6.25L17.5 9.5L20.75 10.25V18.5a2.25 2.25 0 0 1-2.25 2.25H5.5A2.25 2.25 0 0 1 3.25 18.5V6A2.25 2.25 0 0 1 5.5 3.75z r=.5
+  path M3.25 12.5L7 11.25L8.5 14.25L12 13L13.25 16
+
+icon return-label in=commerce tags=send-back,returns,shipping-sticker,refund fit=auto
+  motion 2400
+  rect 4 2.75 16 18.5 2.25
+  path M9.75 5.75L7.5 8L9.75 10.25M7.5 8H13.75a2.5 2.5 0 0 1 0 5H11
+  key x 0:0 .15:.75:sine .35:-.75:out .55:0:sine 1:0
+  line 8 16.25 8 18 repeat=4 step=2.67,0
+
+icon product-exchange in=commerce tags=swap-item,replace,returns,trade fit=auto
+  motion 2600
+  rect 2.75 2.75 8 8 1.5
+  key scale 0:1 .3:1 .4:.85:sine .55:1:sine 1:1
+  rect 13.25 13.25 8 8 1.5 full w=0
+  key scale 0:1 .3:1 .4:.85:sine .55:1:sine 1:1 delay=.35
+  path M14 6.25H16.5a2.25 2.25 0 0 1 2.25 2.25V10.25M16.5 8L18.75 10.25L21 8 line
+  key draw 0:1 .06:1 .16:2:in .17:0:hold .22:0 .42:1:out 1:1
+  path M10 17.75H7.5a2.25 2.25 0 0 1-2.25-2.25V13.75M3 16L5.25 13.75L7.5 16 line
+  key draw 0:1 .4:1 .5:2:in .51:0:hold .56:0 .76:1:out 1:1
+
+icon customer-review in=commerce tags=testimonial,feedback,rating,comment,star fit=auto
+  motion 2200
+  use people-bubble held
+  star 12 10.75 4.5 2.1 5 full r=.6 w=0
+  key turn 0:0 .14:-14:sine .5:80:out .64:72:sine 1:72 about=12,10.75
+
+icon write-review in=commerce tags=feedback,rate,pencil,comment fit=auto
+  motion 2000
+  use people-bubble held
+  star 9.25 10 3.5 1.65 5 full r=.5 w=0 held
+  use sign-pencil over at=5.5,4.5 scale=1.15
+  key x 0:0 .12:-1:sine .24:.6:sine .36:-.8:sine .48:.6:sine .62:0:sine 1:0
+
+icon warranty in=commerce tags=guarantee,certificate,protection,coverage fit=auto
+  motion 2600
+  rect 2.75 3.25 18.5 13.5 2
+  line 6.5 7 17.5 7
+  line 6.5 10.25 8 10.25
+  line 16 10.25 17.5 10.25
+  path M12 10.25l4.75 1.65v3.85c0 2.75-1.9 4.6-4.75 5.75c-2.85-1.15-4.75-3-4.75-5.75V11.9z full over r=.5 w=0
+  path M9.9 15.75L11.4 17.25L14.1 14.1
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon mobile-shopping in=commerce tags=shop-on-phone,app,m-commerce,online fit=auto
+  motion 2200
+  rect 5.75 2.75 12.5 18.5 2.75 held
+  line 10.5 18.25 13.5 18.25 held
+  use shopping-retail-bag at=0,-2 scale=.95
+  play ring by=11 about=12,5.5
+
+icon give-gift in=commerce tags=present,hand,donate,surprise fit=auto
+  motion 2600
+  use people-open-hand
+  key y 0:0 .5:-.5 1:0 ease=sine
+  rect 9.75 5.75 9.5 6.75 1.25
+  key y 0:0 .5:-1 1:0 ease=sine
+  line 14.5 5.75 14.5 12.5
+  key y 0:0 .5:-1 1:0 ease=sine
+  path M14.5 5.75C13.75 3.75 12.5 2.5 11.25 3M14.5 5.75C15.25 3.75 16.5 2.5 17.75 3 line
+  key y 0:0 .5:-1 1:0 ease=sine
+
+icon grand-opening in=commerce tags=ribbon-cutting,inauguration,launch,new-store fit=auto
+  motion 2400
+  rect 1.75 4.75 9.25 3.5 .6 full w=0
+  key turn 0:0 .3:0 .5:14:fall .75:14 1:0 about=1.75,6.5
+  rect 13 4.75 9.25 3.5 .6 full w=0
+  key turn 0:0 .3:0 .5:-14:fall .75:-14 1:0 about=22.25,6.5
+  circle 5.75 6.5 3 line at=0,2.75 scale=.72 turn=-90 about=12,12
+  key turn 0:0 .12:9 .3:-9:in .5:0:sine 1:0 about=12,14.57
+  circle 5.75 17.5 3 line at=0,2.75 scale=.72 turn=-90 about=12,12
+  key turn 0:0 .12:-9 .3:9:in .5:0:sine 1:0 about=12,14.57
+  path M8 8.5L12.25 11.25L21.5 17.25C18.75 18.25 16.25 17.5 14 15.25L8 9.25z full w=.75 at=0,2.75 scale=.72 turn=-90 about=12,12
+  key turn 0:0 .12:9 .3:-9:in .5:0:sine 1:0 about=12,14.57
+  path M8 15.5L12.25 12.75L21.5 6.75C18.75 5.75 16.25 6.5 14 8.75L8 14.75z full w=.75 at=0,2.75 scale=.72 turn=-90 about=12,12
+  key turn 0:0 .12:-9 .3:9:in .5:0:sine 1:0 about=12,14.57
+
+icon shopping-bags in=commerce tags=shopping-spree,purchases,retail,boutique fit=auto
+  motion 2200
+  use shopping-retail-carrier at=-3.5,-2 scale=.75
+  play ring by=6 about=8.5,3.1
+  use shopping-retail-carrier over at=3.5,2 scale=.75
+  play ring by=-6 about=15.5,7.1 delay=.06
+
+icon basket-full in=commerce tags=groceries,shopping,market,food fit=auto
+  motion 2200
+  rect 5.5 2.75 3.25 7.5 1.5 full w=0
+  play bounce by=1
+  path M10.5 8.75V6a2.5 2.5 0 0 1 5 0V8.75z full w=0
+  play bounce by=1.5 delay=.1
+  path M16.75 8.75V5.5L18 2.5L19.25 5.5V8.75z full r=.4 w=0
+  play bounce by=1 delay=.2
+  path M3.75 10.25h16.5a1 1 0 0 1 .97 1.25l-1.9 7.9a2.5 2.5 0 0 1-2.42 1.85H7.1a2.5 2.5 0 0 1-2.42-1.85L2.78 11.5a1 1 0 0 1 .97-1.25z over
+  line 8.5 13.75 8.9 17.25 held
+  line 12 13.75 12 17.25 held
+  line 15.5 13.75 15.1 17.25 held
+
+icon hanging-scale in=commerce tags=market-scale,weigh-produce,grocer,spring-scale fit=auto
+  motion 2600
+  line 12 1.75 12 3 line held
+  circle 12 7.75 4.75 held
+  line 12 7.75 12 5.5
+  key turn 0:0 .15:0 .3:110:out .42:80:sine .52:92:sine .75:92 .9:0:sine 1:0 about=12,7.75
+  line 12 12.5 5 17.25 line
+  key y 0:0 .15:0 .3:.9:out .42:.5:sine .52:.7:sine .75:.7 .9:0:sine 1:0
+  line 12 12.5 19 17.25 line
+  key y 0:0 .15:0 .3:.9:out .42:.5:sine .52:.7:sine .75:.7 .9:0:sine 1:0
+  path M3.25 17.25H20.75C20 20 18 21.25 15.5 21.25h-7C6 21.25 4 20 3.25 17.25z body r=.5
+  key y 0:0 .15:0 .3:.9:out .42:.5:sine .52:.7:sine .75:.7 .9:0:sine 1:0
+
+icon jewelry-store in=commerce tags=jeweller,gems,diamonds,storefront fit=auto
+  motion 2600
+  use shopping-retail-shop
+  poly 9 12.75 15 12.75 17 15.25 12 20 7 15.25 full r=.6 w=0
+  key wide 0:1 .15:1 .35:0:in .55:-1:out .75:0:in .95:1:out 1:1 about=12,15
+  line 10.25 15.25 13.75 15.25 cut w=.8
+  key wide 0:1 .15:1 .35:0:in .55:-1:out .75:0:in .95:1:out 1:1 about=12,15
+
+icon grocery-store in=commerce tags=greengrocer,fruit-shop,supermarket,storefront fit=auto
+  motion 2400
+  use shopping-retail-shop
+  path M12 7.75c-1.2-.8-2.5-1.25-3.9-1.25-3 0-4.85 2.4-4.85 5.6 0 4.6 2.6 9.15 5.6 9.15 1.25 0 2-.7 3.15-.7s1.9.7 3.15.7c3 0 5.6-4.55 5.6-9.15 0-3.2-1.85-5.6-4.85-5.6-1.4 0-2.7.45-3.9 1.25z full w=0 at=0,4.6 scale=.42
+  play ring by=9 about=12,20.5
+  line 12 14.75 13 12.75 line
+  play ring by=9 about=12,20.5
+
+icon butcher-shop in=commerce tags=meat,deli,cleaver,storefront fit=auto
+  motion 2000
+  use shopping-retail-shop
+  path M6.75 13.25h7.25v1h3.25a.9.9 0 0 1 0 1.8H14v2.45H7.75a1 1 0 0 1-1-1z full r=.4 w=0
+  play strike by=18 about=17.5,15.25
+  dot 8.75 15 .8
+  play strike by=18 about=17.5,15.25
+
+icon mystery-box in=commerce tags=surprise,question,loot,blind-box fit=auto
+  motion 2000
+  play shake by=.9 during=.1,.6
+  rect 3.25 3.25 17.5 17.5 2.5
+  line 3.25 7.5 20.75 7.5
+  path M9.6 12a2.4 2.4 0 1 1 3.4 2.2c-.65.3-1 .7-1 1.3
+  dot 12 18 1
+
+icon gift-hamper in=commerce tags=gift-basket,present,food-hamper,wicker fit=auto
+  motion 2400
+  path M4.5 13C4.5 7.5 7.5 4 12 4S19.5 7.5 19.5 13 line
+  path M12 4C11 2 9.5 1.25 8 1.75V6.25C9.5 6.75 11 6 12 4C13 6 14.5 6.75 16 6.25V1.75C14.5 1.25 13 2 12 4z full r=.4 w=.4
+  key wide 0:1 .12:.7:in .3:1.1:out .42:1:sine 1:1 about=12,4
+  path M7.25 13a2.5 2.5 0 0 1 5 0z full w=0
+  path M13.25 13V10l.6-1.75h1.8L16.25 10V13z full r=.3 w=0
+  path M3 13H21L19.5 20a1.5 1.5 0 0 1-1.5 1.25H6A1.5 1.5 0 0 1 4.5 20z body r=.7
+  line 3.75 17 20.25 17
+  line 9 17 9 21.25
+  line 15 17 15 21.25
+
+icon bottle-return in=commerce tags=reverse-vending,deposit,recycling-machine,refund fit=auto
+  motion 2600
+  rect 3.75 2.75 16.5 18.5 2.5 held
+  circle 12 10 4.75 held
+  path M11 6.9h2V8.5l1.15 1.5V13H9.85V10l1.15-1.5z full r=.3 w=0
+  key scale 0:1 .1:1 .4:0:in .5:0 .75:1:out 1:1 about=12,10
+  line 8.5 18 15.5 18 held
