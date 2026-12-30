@@ -523,7 +523,7 @@ icon image-pin in=files tags=geotag,location,place,picture,photo
   motion 1700
   use states-files-image
   use sign-pin over at=6.5,6
-  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-0.6:throw .66:0:fall 1:0
+  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-.6:throw .66:0:fall 1:0
 
 icon image-eye in=files tags=preview,view,visible,picture,photo
   motion 2600
@@ -788,7 +788,7 @@ icon book-pin in=files tags=travel-guide,guidebook,places,reading,library
   motion 1700
   use states-files-book
   use sign-pin over at=6.5,6
-  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-0.6:throw .66:0:fall 1:0
+  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-.6:throw .66:0:fall 1:0
 
 icon archive-plus in=files tags=add,new,create,box,storage
   motion 1500

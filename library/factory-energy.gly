@@ -374,7 +374,7 @@ icon battery-9v in=industry tags=nine-volt,block-battery,smoke-alarm-battery,pow
   poly 12.75 11.75 9 16.25 11.5 16.25 11 19.75 15 15 12.5 15 full r=.4 w=0
   play flash
 
-icon button-battery in=industry tags=coin-cell,cr2032,watch-battery,lithium,cell
+icon button-battery in=industry tags=coin-cell,cr2032,watch-battery,lithium,cell,coin-cell
   motion 2600
   path M2.75 9v5.25c0 3 4.15 5.5 9.25 5.5s9.25-2.5 9.25-5.5V9c0-3-4.15-5.25-9.25-5.25S2.75 6 2.75 9z body
   path M2.75 9c0 3 4.15 5.25 9.25 5.25S21.25 12 21.25 9 cut only=outline,duo

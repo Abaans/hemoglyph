@@ -1176,14 +1176,6 @@ icon vacuum-tube in=technology tags=valve,triode,amplifier,vintage,radio-tube fi
   line 12 17 12 21.75
   line 15 17 15 21
 
-icon coin-cell in=technology tags=button-battery,lithium,watch-battery,round,power
-  motion 2200
-  key turn 0:0 .1:0 .2:-6:sine .32:5:sine .43:-3:sine .53:1.5:sine .62:0:sine 1:0 about=12,19.5
-  ellipse 12 9.25 9.25 5.25
-  path M2.75 9.25V14.25C2.75 17.25 6.9 19.5 12 19.5S21.25 17.25 21.25 14.25V9.25
-  line 9.5 9.25 14.5 9.25
-  line 12 7.75 12 10.75
-
 icon lithium-pack in=technology tags=lipo,battery-pack,rechargeable,drone-battery,pouch
   motion 2400
   rect 1.75 5.5 12.5 13 1.75

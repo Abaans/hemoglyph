@@ -994,23 +994,6 @@ icon kendo-mask in=sport tags=men,kendo,bogu,helmet,japan
   path M4.25 4.5C2 6.5 .75 9.75 .75 13.5L3.75 15zM19.75 4.5C22 6.5 23.25 9.75 23.25 13.5L20.25 15z full r=.4 w=0
   path M9.25 17.5H14.75L14 21.75H10z full over r=.4 w=.4
 
-icon nunchucks in=sport tags=nunchaku,martial-arts,chain,sticks,kung-fu
-  motion 2000
-  path M9 3.75C10.5 2 13.5 2 15 3.75 line
-  key turn 0:0 .1:0 .3:-11 .5:9 .68:-5 .84:0 1:0 ease=sine about=9,3.75
-  rect 13.5 5 3 16.25 1.5 turn=-16 about=15,3.75
-  key turn 0:0 .1:0 .3:-11 .5:9 .68:-5 .84:0 1:0 ease=sine about=9,3.75
-  line 13.5 9.5 16.5 9.5 turn=-16 about=15,3.75
-  key turn 0:0 .1:0 .3:-11 .5:9 .68:-5 .84:0 1:0 ease=sine about=9,3.75
-  rect 7.5 5 3 16.25 1.5 turn=16 about=9,3.75
-  line 7.5 9.5 10.5 9.5 turn=16 about=9,3.75
-
-icon throwing-star in=sport tags=shuriken,ninja,blade,martial-arts,spin
-  motion 2400
-  star 12 12 10.5 4.25 4 r=.5
-  key turn 0:0 .7:180 1:180 about=12,12
-  circle 12 12 1.75
-
 icon wooden-dummy in=sport tags=wing-chun,training,martial-arts,post,kung-fu
   motion 1700
   rect 7 2.75 5.5 18.5 2

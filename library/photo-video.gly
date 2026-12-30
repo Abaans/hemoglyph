@@ -1117,7 +1117,7 @@ icon 4k in=media tags=ultra-hd,uhd,resolution,quality
   path M13.750 8.750V15.250M17.750 8.750L13.750 12.500M15.100 11.250L18 15.250
   key scale 0:1 .2:.6:in .35:1.15:out .48:1:sine 1:1
 
-icon glasses-3d in=media tags=cinema,anaglyph,movie,paper-glasses
+icon glasses-3d in=media tags=cinema,anaglyph,movie,paper-glasses,stereo-glasses
   motion 2600
   path M2.750 8.250a1.500 1.500 0 0 1 1.500-1.500h15.500a1.500 1.500 0 0 1 1.500 1.500v7a2 2 0 0 1-2 2H16a2 2 0 0 1-1.700-.95L12 12.750 9.700 16.300a2 2 0 0 1-1.700.95H4.750a2 2 0 0 1-2-2z
   rect 5.5 9.5 4 4.5 .75 full w=0

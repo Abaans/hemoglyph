@@ -1074,7 +1074,7 @@ icon gps-tracker in=security tags=tracking-device,locator,asset-tracking,follow,
   play blink times=2
   line 7.25 17.75 11.5 17.75
   use sign-pin at=0,-5.5 scale=1.1
-  key y 0:0 .1:0 .3:-1.5:throw .5:0:fall .58:-0.36:throw .66:0:fall 1:0
+  key y 0:0 .1:0 .3:-1.5:throw .5:0:fall .58:-.36:throw .66:0:fall 1:0
 
 icon door-chain in=security tags=security-chain,latch,ajar,safety-lock,visitor
   motion 2200

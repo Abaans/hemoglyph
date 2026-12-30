@@ -199,14 +199,6 @@ icon movie-ticket in=culture tags=cinema-ticket,film,admission,show,entry
   line 14.5 6 14.5 18 cut only=filled
   path M7.75 9.5V14.5L11.75 12z full r=.4 w=0
 
-icon stereo-glasses in=culture tags=three-d-glasses,cinema,anaglyph,movie,stereoscopic
-  motion 2600
-  path M2.75 7.25H21.25V15A2 2 0 0 1 19.25 17H15.75A2 2 0 0 1 13.9 15.75L12.9 13.25C12.5 12.4 11.5 12.4 11.1 13.25L10.1 15.75A2 2 0 0 1 8.25 17H4.75A2 2 0 0 1 2.75 15z r=1
-  rect 5.5 10 4 4 .75 full w=0
-  key x 0:0 .15:0 .28:-1:sine .55:-1 .7:0:sine 1:0
-  rect 14.5 10 4 4 .75
-  key x 0:0 .15:0 .28:1:sine .55:1 .7:0:sine 1:0
-
 icon drive-in-theater in=culture tags=drive-in,outdoor-cinema,car,movie,big-screen
   motion 2800
   line 4.75 12.25 4.75 21.25 held
@@ -1418,7 +1410,7 @@ icon wishing-well in=culture tags=fairy-tale,water-well,bucket,wish,village
   path M9.75 10.5H14.25L13.75 13.75H10.25z full r=.3 w=0
   play swing by=7 about=12,7.25
 
-icon shuriken in=culture tags=throwing-star,ninja,japanese,blade,martial-arts
+icon shuriken in=culture tags=throwing-star,ninja,japanese,blade,martial-arts,throwing-star
   motion 2200
   star 12 12 10 3.6 4 r=.4
   key turn 0:0 .1:-12:sine .7:180 1:180
@@ -1469,7 +1461,7 @@ icon ship-in-bottle in=culture tags=model-ship,souvenir,nautical,craft,collector
   key turn 0:0 .25:-5:sine .75:5:sine 1:0:sine about=9,16
   line 3.5 20.5 15 20.5 w=1.5 held
 
-icon nunchaku in=culture tags=nunchucks,martial-arts,kung-fu,ninja,weapon
+icon nunchaku in=culture tags=nunchucks,martial-arts,kung-fu,ninja,weapon,nunchucks
   motion 2000
   line 5.25 20 8.75 7.25 w=2.4
   path M8.75 4.5C10.5 2.5 13.5 2.5 15.25 4.5 line held
