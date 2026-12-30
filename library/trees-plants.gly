@@ -444,12 +444,12 @@ icon palm-leaf in=nature tags=fan-palm,frond,tropical,palmetto
 
 icon aspen-leaf in=nature tags=quaking,poplar,round,trembling,birch
   motion 2000
-  path M12 2.75C13.75 4 19.5 4.5 19.5 9.5C19.5 13 16 15.25 12 15.25C8 15.25 4.5 13 4.5 9.5C4.5 4.5 10.25 4 12 2.75z r=.5
-  key turn 0:0 .08:9:sine .18:-9:sine .28:8:sine .38:-7:sine .48:5:sine .58:-3:sine .68:0:sine 1:0 about=12,21.25
-  path M12 15.25C12 17.5 11.5 19.5 10.25 21.25 line
-  key turn 0:0 .08:4:sine .18:-4:sine .28:4:sine .38:-3:sine .48:2:sine .58:-1:sine .68:0:sine 1:0 about=10.25,21.25
-  line 12 6 12 12.25 cut
-  key turn 0:0 .08:9:sine .18:-9:sine .28:8:sine .38:-7:sine .48:5:sine .58:-3:sine .68:0:sine 1:0 about=12,21.25
+  key turn 0:0 .08:9:sine .18:-9:sine .28:8:sine .38:-7:sine .48:5:sine .58:-3:sine .68:0:sine 1:0 about=10,22.25
+  path M12 1.75L13.75 4.25L15.75 4L16.75 6L18.75 6.25L19 8.5L20.75 9.75L19.5 11.5L19.75 13.5L17.25 14.25L15.5 15.75L12 15.5L8.5 15.75L6.75 14.25L4.25 13.5L4.5 11.5L3.25 9.75L5 8.5L5.25 6.25L7.25 6L8.25 4L10.25 4.25z r=.6
+  path M12 15.5C12 18 11.5 20 10 22.25 line
+  line 12 6.75 12 15.5 only=outline,duo
+  line 12 6.75 12 12.25 cut only=filled
+  path M8.5 9L12 12.25L15.5 9
 
 icon ivy-leaf in=nature tags=climber,vine,hedera,english-ivy
   motion 2800
@@ -1062,12 +1062,11 @@ icon spider-plant in=nature tags=houseplant,chlorophytum,hanging,babies,indoor
 
 icon pitcher-plant in=nature tags=carnivorous,nepenthes,sarracenia,insect-eating,trap
   motion 2800
-  path M7 9.25C7 13 5.75 14.25 6.25 17.25C6.75 20 8.75 21.25 11 21.25S15.25 20 15.75 17.25C16.25 14.25 15 13 15 9.25 body
-  ellipse 11 9.25 4 1.75 over
-  path M15 9C16.5 6.5 15.5 3 11.75 2.75C8.5 2.5 7 4.5 7.25 6.25C10.25 5.25 13 6 15 9z full w=.5
-  key turn 0:0 .45:0 .55:-14:in .8:-14 .95:0:sine 1:0 about=15,9
-  path M15.75 17.25C18.5 17 20.25 14.5 20.5 10.5 line
-  path M9 14.5V17 cut held
+  path M5.5 8.5C6.25 13.5 8.75 16.5 9 22H12.5C12.75 16.5 15.25 13.5 16 8.5 body r=.5 held
+  ellipse 10.75 8.5 5.25 2 over held
+  path M16 8.25C18.75 4 16 .75 11.75 .75C8.75 .75 6.25 2 5.75 4.25C10 3.25 13.5 4.75 16 8.25z full w=.5
+  key turn 0:0 .45:0 .55:-10:in .8:-10 .95:0:sine 1:0 about=16,8.25
+  path M12.5 22C16.75 21.5 19 18.5 19.25 13.5 line held
 
 icon potted-palm in=nature tags=areca,kentia,houseplant,indoor,tropical
   motion 3000
@@ -1117,19 +1116,20 @@ icon repotting in=nature tags=root-ball,transplant,potting,houseplant,care
 
 icon lucky-bamboo in=nature tags=feng-shui,dracaena,vase,stalks,good-luck
   motion 3000
-  path M7 14.25h10v5.25a1.75 1.75 0 0 1-1.75 1.75h-6.5a1.75 1.75 0 0 1-1.75-1.75z r=.5
-  line 8.75 14.25 8.75 9.25 line w=1.4
-  line 12 14.25 12 4.75 line w=1.4
-  line 15.25 14.25 15.25 7.5 line w=1.4
-  line 7 17.5 17 17.5 cut
-  path M8.8 9.5C8.6 7.1 6.4 5.6 3.8 6.1C4.2 8.6 6.5 10.2 8.8 9.5z full w=.4
-  play sway by=7 about=8.75,9.5
-  path M12 5.2C12.6 3.3 11.3 1.5 9.1 1.2C8.7 3.3 10 5.1 12 5.2z full w=.4
-  play sway by=7 about=12,5.25 delay=.05
-  path M12 5.5C14.2 5.9 16.1 4.3 16.2 2C13.8 1.7 11.9 3.3 12 5.5z full w=.4
-  play sway by=7 about=12,5.5 delay=.08
-  path M15.2 9.2C17.4 10.2 19.8 8.9 20.5 6.4C18.1 5.6 15.7 6.9 15.2 9.2z full w=.4
-  play sway by=7 about=15.25,9.25 delay=.12
+  path M4.75 16H19.25L18.25 20a1.75 1.75 0 0 1-1.7 1.25H7.45A1.75 1.75 0 0 1 5.75 20z r=.5 held
+  rect 6.25 11.75 2.5 4.25 .4 full w=0 held
+  rect 6.25 7.5 2.5 3.25 .4 full w=0 held
+  rect 10.75 11.75 2.5 4.25 .4 full w=0 held
+  rect 10.75 7.5 2.5 3.25 .4 full w=0 held
+  rect 10.75 3.25 2.5 3.25 .4 full w=0 held
+  rect 15.25 11.75 2.5 4.25 .4 full w=0 held
+  rect 15.25 9.25 2.5 1.5 .4 full w=0 held
+  path M7 7.25C6.75 4.5 4.75 3 2 3.25C2.25 6 4.25 7.75 7 7.25z full w=0
+  play sway by=7 about=7,7.5
+  path M13 3.5C13.5 1 15.75 -.5 18.5 .25C18 2.75 15.75 4.25 13 3.5z full w=0
+  play sway by=7 about=13,3.5 delay=.05
+  path M16.75 9C16.75 6 19 4 22.25 4.5C22 7.5 19.75 9.5 16.75 9z full w=0
+  play sway by=7 about=16.75,9 delay=.12
 
 icon grow-light in=nature tags=led,indoor-garden,lamp,seedling,hydroponic
   motion 2800
@@ -1424,17 +1424,21 @@ icon marimo in=nature tags=moss-ball,aquarium,jar,algae,japanese
 
 icon tree-avenue in=nature tags=tree-lined-street,boulevard,road,park,allee
   motion 3000
-  path M9.75 9.5L6.5 21.25M14.25 9.5L17.5 21.25
-  line 12 19.25 12 21.25
+  path M10.75 9.5L7 21.25M13.25 9.5L17 21.25 held
+  line 12 18.5 12 21.25
   play stream by=0,2.5
-  line 12 13.75 12 15.25
+  line 12 13.25 12 15
   play stream by=0,2.5 delay=.4
-  ellipse 4.75 9.25 3 4.5
-  play sway by=5 about=4.75,18
-  line 4.75 13.75 4.75 18 line
-  ellipse 19.25 9.25 3 4.5
-  play sway by=5 about=19.25,18 delay=.08
-  line 19.25 13.75 19.25 18 line
+  circle 4 9.5 3.25 full w=0
+  play sway by=5 about=4,18.5
+  line 4 12 4 18.5 line held
+  circle 20 9.5 3.25 full w=0
+  play sway by=5 about=20,18.5 delay=.08
+  line 20 12 20 18.5 line held
+  circle 9 5 1.75 full w=0 held
+  line 9 6 9 9.5 line w=.8 held
+  circle 15 5 1.75 full w=0 held
+  line 15 6 15 9.5 line w=.8 held
 
 icon sprouting-acorn in=nature tags=oak-seedling,germinate,nut,mighty-oak,beginning
   motion 3000

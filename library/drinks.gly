@@ -90,14 +90,17 @@ icon pour-over in=food tags=coffee,dripper,filter,brew,barista fit=auto
 
 icon coffee-siphon in=food tags=vacuum,brewer,globe,coffee,burner fit=auto
   motion 1800
-  path M5 2.75h8v3.5a4 4 0 0 1-8 0z
-  line 9 10.25 9 11.5 line
-  circle 9 15 3.5
-  path M13 6h5.25v15.25 line
-  line 4 21.25 20.25 21.25 line
-  line 12.5 15 18.25 15 line
-  dot 9 15.5 1
+  path M4.5 2H13.5V4C13.5 6.5 11.5 7.75 9 7.75S4.5 6.5 4.5 4z r=.5 held
+  line 9 7.75 9 10.5 line held
+  circle 9 14.25 3.75 held
+  line 12.75 14.25 18.5 14.25 line held
+  path M18.5 5.5V22.5H4 line r=.5 held
+  dot 7.75 15.5 .85
   play rise by=1.75
+  dot 10.25 14.25 .85
+  play rise by=1.5 delay=.4
+  path M9 18.4c.9.8 1.4 1.4 1.4 2.1a1.4 1.4 0 0 1-2.8 0c0-.7.5-1.3 1.4-2.1z full w=0
+  play flicker by=.18
 
 icon coffee-grinder in=food tags=hand-mill,crank,beans,grind fit=auto
   motion 1600
@@ -490,14 +493,17 @@ icon turkish-tea in=food tags=tulip-glass,cay,saucer,black-tea,istanbul fit=auto
 
 icon samovar in=food tags=russian-tea,urn,boiler,hot-water,tap fit=auto
   motion 1700
-  path M10.25 2.75h5.5l1 3.75h-7.5z full r=.5 w=.6
-  path M7.25 8.5h11.5c.25 4-1 6.75-3 9h-5.5c-2-2.25-3.25-5-3-9z
-  line 5.75 8.5 20.25 8.5 line
-  path M10.25 17.5l-1.5 3.75h8.5l-1.5-3.75 body
-  line 8 17.5 18 17.5 cut only=filled
-  path M8.1 13H4v2 line held
-  dot 4 18.25 1
-  play drip by=2
+  path M9.25 6L9.75 3H15.25L15.75 6z full r=.4 w=0 held
+  path M7 6.25H18C18.75 11.5 17.5 15 14.75 17.25H10.25C7.5 15 6.25 11.5 7 6.25z r=.5 held
+  line 6 6 19 6 cut only=filled held
+  path M18.25 8.25H19.5a2 2 0 0 1 2 2V10.5a2 2 0 0 1-2 2H18 line held
+  path M7.25 12H2.75V14.5 line r=.5 held
+  line 4.75 12 4.75 9.5 line
+  key turn 0:0 .1:35:sine .8:35 .95:0:sine 1:0 about=4.75,12
+  path M10.25 17.25L8.75 21.25H16.25L14.75 17.25 body r=.4 held
+  line 8 17.25 17 17.25 cut only=filled held
+  dot 2.75 18
+  play drip by=2.5
 
 icon yerba-mate in=food tags=gourd,bombilla,argentina,herbal,straw fit=auto
   motion 2400
@@ -697,10 +703,13 @@ icon no-drinks in=food tags=forbidden,no-beverages,sign,prohibited fit=auto
 
 icon drinking-straw in=food tags=bendy,paper-straw,sip,striped fit=auto
   motion 1900
-  play ring by=8 about=10,21.25
-  path M8 21.25V8.75L17.5 3l2 3.25L11.75 11v10.25z r=.75
-  line 8 18.75 11.75 16.25
-  line 8 14.5 11.75 12
+  play ring by=8 about=8,24
+  rect 6 15 4.5 9 .5
+  line 6 20.75 10.5 17.75
+  line 5 12.25 11.5 12.25 line
+  line 5.75 9.75 12.25 9.75 line turn=22 about=9,9.75
+  line 7.75 7.5 14.25 7.5 line turn=45 about=11,7.5
+  path M12.5 4.3L20.25 .7L22.15 4.8L14.4 8.4z r=.5
 
 icon cone-cup in=food tags=paper-cup,water,disposable,office fit=auto
   motion 1600
@@ -999,10 +1008,14 @@ icon cocktail-shaker in=food tags=bar,mixology,boston,bartender,metal fit=auto
 
 icon jigger in=food tags=measure,bar,shot,spirit,double fit=auto
   motion 2600
-  key turn 0:0 .3:180:sine .5:180 .8:360:sine 1:360 about=12,12
-  path M7 3.25h10L13.25 12h-2.5z r=.5
-  path M10.75 12h2.5l3 8.75h-8.5z body r=.5
-  line 8 12 16 12 cut only=filled
+  path M5.75 2.75H17.25L13.25 13H9.75z r=.5 turn=30
+  key turn 0:0 .15:0 .35:13:sine .65:13 .85:0:sine 1:0 about=12,12
+  path M9.75 13H13.25L15.5 20.5H7.5z r=.5 turn=30
+  key turn 0:0 .15:0 .35:13:sine .65:13 .85:0:sine 1:0 about=12,12
+  line 8 13 15 13 cut only=filled turn=30
+  key turn 0:0 .15:0 .35:13:sine .65:13 .85:0:sine 1:0 about=12,12
+  path M21.25 12.5c.9 1.25 1.5 2 1.5 2.9a1.5 1.5 0 0 1-3 0c0-.9.6-1.65 1.5-2.9z full w=0
+  play drip by=4 during=.35,.75
 
 icon cocktail-strainer in=food tags=hawthorne,bar,spring,bartender fit=auto
   motion 1500
@@ -1343,14 +1356,12 @@ icon no-alcohol in=food tags=alcohol-free,sober,dry,forbidden,sign fit=auto
 
 icon spilled-drink in=food tags=spill,accident,tipped-glass,puddle,wet fit=auto
   motion 2600
-  path M9 5.5l11.25 3.4a1.75 1.75 0 0 1 1.2 2.15l-1.2 4.1a1.75 1.75 0 0 1-2.15 1.2L5.75 13.25 body
-  line 5.75 13.25 9 5.5 held
-  line 15 21 2.75 21 line w=1.75
-  key draw 0:1 .06:1 .1:0:hold .6:1:out 1:1
-  dot 4.5 17 1.2
-  play drip by=2.5
-  dot 3.25 11 .9
-  play burst by=-1.5,2
+  path M9.5 4L20.5 6.75a1 1 0 0 1 .75 1V14.75a1 1 0 0 1-1 1L9.5 16.5 body held
+  ellipse 9.5 10.25 2 6.25 over held
+  path M10.5 16.5C7.5 16.5 7 18.25 4.5 18.25C1.5 18.25.75 21.5 3.75 21.5H16.5C19 21.5 18.75 18.75 16 18.75C13.5 18.75 13 16.5 10.5 16.5z full over w=0
+  key wide 0:1 .06:1 .1:.3:sine .6:1:out 1:1 about=10,20
+  dot 4 13.5 1.25
+  play drip by=2.5 during=.1,.6
 
 icon wine-box in=food tags=bag-in-box,cask-wine,tap,carton fit=auto
   motion 1700
