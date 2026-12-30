@@ -99,7 +99,7 @@ icon wood-stove in=home tags=fire,burner,log,cast-iron,heating fit=auto
   line 17.75 19 17.75 21.25 line
   line 8 16.25 16 16.25
   use smart-home-flame at=0,-3.1 scale=.62 about=12,17.25
-  play flicker by=.16 about=12,14.15
+  play flicker by=.32 about=12,14.15
 
 icon bladeless-fan in=home tags=air,cooling,modern,breeze,ring fit=auto
   motion 1500
@@ -589,7 +589,7 @@ icon extension-reel in=home tags=cable-drum,cord,garden,power,winder fit=auto
 icon extension-cord in=home tags=cable,lead,socket,plug,power fit=auto
   motion 2800
   path M7.25 5.75h9.5a3.25 3.25 0 0 1 0 6.5H7.25a3 3 0 0 0 0 6h9 line
-  key draw 0:0 .5:1 .88:1 1:2:in
+  key draw 0:1 .1:1 .35:.55:sine .7:1:sine 1:1
   path M2.75 3.25h3.25a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5H2.75z full r=.5
   path M16.25 15.75h2.75a1.5 1.5 0 0 1 1.5 1.5v2a1.5 1.5 0 0 1-1.5 1.5h-2.75z full r=.5
 
@@ -631,75 +631,72 @@ icon socket-us in=home tags=type-b,american,outlet,canada,power fit=auto
   motion 2000
   use smart-home-plate
   line 9 7.5 9 10.75 cut w=1.3
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key fade 0:1 .08:1 .18:.12:sine .6:.12 .68:1:sine 1:1
   line 15 7.75 15 10.5 cut w=1.3
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key fade 0:1 .16:1 .26:.12:sine .6:.12 .76:1:sine 1:1
   path M10 16.75v-1.25a2 2 0 0 1 4 0v1.25z full r=.4 w=0
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key fade 0:1 .24:1 .34:.12:sine .6:.12 .84:1:sine 1:1
 
 icon socket-uk in=home tags=type-g,british,three-pin,outlet,power fit=auto
   motion 2000
   use smart-home-plate
   rect 10.9 6.25 2.2 4.5 .7 full w=0
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key scale 0:1 .08:1 .18:.6:sine .62:.6 .74:1:sine 1:1
   rect 6.25 13.5 4 2.2 .7 full w=0
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key wide 0:1 .2:1 .32:.2:sine .5:.2 .62:1:sine 1:1 about=6.25,14.6
   rect 13.75 13.5 4 2.2 .7 full w=0
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key wide 0:1 .2:1 .32:.2:sine .5:.2 .62:1:sine 1:1 about=17.75,14.6
 
 icon socket-france in=home tags=type-e,french,belgium,earth-pin,outlet fit=auto
   motion 2000
   use smart-home-plate
   circle 12 12 5.75
   dot 9.6 12.75 1.05
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key fade 0:1 .2:1 .3:.12:sine .6:.12 .8:1:sine 1:1
   dot 14.4 12.75 1.05
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key fade 0:1 .2:1 .3:.12:sine .6:.12 .8:1:sine 1:1
   circle 12 9 1 full
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key scale 0:1 .06:1 .16:1.25:out .55:1.25 .7:1:sine 1:1
 
 icon socket-schuko in=home tags=type-f,german,grounded,outlet,europe fit=auto
   motion 2000
   use smart-home-plate
   circle 12 12 5.75
   dot 9.6 12 1.05
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
   dot 14.4 12 1.05
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
   line 12 6.25 12 8
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key tall 0:1 .08:1 .22:1.8:sine .4:1.2:out .55:1.8:sine .72:1:sine 1:1 about=12,6.25
   line 12 17.75 12 16
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key tall 0:1 .08:1 .22:1.8:sine .4:1.2:out .55:1.8:sine .72:1:sine 1:1 about=12,17.75
 
 icon socket-australia in=home tags=type-i,new-zealand,china,outlet,power fit=auto
   motion 2000
   use smart-home-plate
   rect 7.5 7 2 4.75 .7 full w=0 turn=30 about=8.5,9.4
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key fade 0:1 .15:1 .25:.12:sine .6:.12 .75:1:sine 1:1
   rect 14.5 7 2 4.75 .7 full w=0 turn=-30 about=15.5,9.4
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key fade 0:1 .24:1 .34:.12:sine .6:.12 .84:1:sine 1:1
   rect 11 13 2 4.5 .7 full w=0
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key fade 0:1 .06:1 .16:.12:sine .6:.12 .66:1:sine 1:1
 
 icon socket-denmark in=home tags=type-k,danish,smile,outlet,power fit=auto
   motion 2000
   use smart-home-plate
   dot 8.75 9.5 1.4
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
   dot 15.25 9.5 1.4
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key tall 0:1 .25:1 .33:.15:sine .45:.15 .55:1:sine 1:1 about=15.25,9.5
   path M9 14.25h6a3 3 0 0 1-6 0z full r=.3 w=0
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key wide 0:1 .2:1 .33:1.25:sine .5:1.25 .65:1:sine 1:1 about=12,14.25
 
 icon socket-italy in=home tags=type-l,italian,three-hole,outlet,power fit=auto
   motion 2000
   rect 6 2.75 12 18.5 3
   dot 12 7.25 1.25
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key scale 0:1 .06:1 .16:.45:in .3:1.2:out .38:1:sine 1:1
   dot 12 12 1.25
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key scale 0:1 .24:1 .34:.45:in .48:1.2:out .56:1:sine 1:1
   dot 12 16.75 1.25
-  key scale 0:1 .16:.55:in .24:.62:sine .55:.62 .68:1.15:out .78:1:sine 1:1
+  key scale 0:1 .42:1 .52:.45:in .66:1.2:out .74:1:sine 1:1
 
 icon socket-india in=home tags=type-d,south-africa,type-m,outlet,power fit=auto
   motion 2000
@@ -762,7 +759,7 @@ icon gas-meter in=home tags=utility,reading,consumption,pipes,heating fit=auto
   path M16 8V5.5A2 2 0 0 1 18 3.5H22.25 line w=1.9 held
   rect 6.75 10.75 10.5 3 .5 full w=0 held
   use smart-home-flame at=0,5 scale=.55
-  play flicker
+  play flicker by=.32
 
 icon water-meter in=home tags=utility,reading,consumption,pipe,flow fit=auto
   motion 2600
@@ -866,7 +863,7 @@ icon energy-bill in=home tags=electricity,invoice,cost,utility,receipt fit=auto
 icon energy-usage in=home tags=consumption,power,gauge,electricity,meter fit=auto
   motion 3000
   arc 12 12 9.25 135 405
-  key draw 0:0 .55:1:sine .9:1 1:2:in
+  key draw 0:1 .1:1 .35:.35:sine .75:1:sine 1:1
   use smart-home-bolt scale=.95
 
 icon off-peak-power in=home tags=night-rate,tariff,cheap,moon,electricity fit=auto
@@ -976,9 +973,10 @@ icon honeycomb-shade in=home tags=cellular,pleated,window,insulating,blind fit=a
 icon blackout-blind in=home tags=dark,bedroom,night,shade,sleep fit=auto
   motion 3600
   rect 2.75 2.75 18.5 3.25 1.5 full
-  path M4.75 6h14.5V19.25a1.5 1.5 0 0 1-1.5 1.5H6.25a1.5 1.5 0 0 1-1.5-1.5z
-  path M15.75 14.4A4 4 0 1 1 11 9a3.7 3.7 0 0 0 4.75 5.4z full w=0
-  key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=12,13
+  path M4.75 6h14.5V19.25a1.5 1.5 0 0 1-1.5 1.5H6.25a1.5 1.5 0 0 1-1.5-1.5z inside=0,6,24,24
+  key y 0:0 .1:0 .4:-11:sine .55:-11 .88:0:sine 1:0
+  path M15.75 14.4A4 4 0 1 1 11 9a3.7 3.7 0 0 0 4.75 5.4z full w=0 inside=0,6,24,24
+  key y 0:0 .1:0 .4:-11:sine .55:-11 .88:0:sine 1:0
 
 icon motion-detector in=home tags=pir,sensor,presence,movement,alarm fit=auto
   motion 1800
@@ -1105,9 +1103,9 @@ icon home-robot in=home tags=companion,assistant,rolling,butler,helper fit=auto
   path M7 12.5h10l1.25 5.5H5.75z r=1.5
   rect 4.75 3 14.5 9.5 4
   dot 9.25 7.75 1.35
-  key tall 0:1 .4:1 .44:.1:in .48:1:out 1:1 about=9.25,7.75
+  key x 0:0 .1:-1.5:sine .3:-1.5 .45:1.5:sine .65:1.5 .78:0:sine 1:0
   dot 14.75 7.75 1.35
-  key tall 0:1 .4:1 .44:.1:in .48:1:out 1:1 about=14.75,7.75
+  key x 0:0 .1:-1.5:sine .3:-1.5 .45:1.5:sine .65:1.5 .78:0:sine 1:0
   circle 12 19.25 2 full over w=.2
 
 icon doorbell-button in=home tags=ring,chime,press,visitor,door fit=auto
@@ -1166,7 +1164,7 @@ icon peephole in=home tags=door-viewer,spyhole,eye,security,visitor fit=auto
   path M5 21.25V4.75a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16.5 body
   line 2.75 21.25 21.25 21.25 line
   path M8 9.5c2-3 6-3 8 0-2 3-6 3-8 0z full r=.4 w=0
-  key tall 0:1 .4:1 .45:.1:in .5:1:out 1:1 about=12,9.5
+  key tall 0:1 .3:1 .38:.1:in .46:.1 .56:1:out 1:1 about=12,9.5
   dot 16 15 1
 
 icon garage-remote in=home tags=opener,fob,button,gate,transmitter fit=auto
@@ -1385,10 +1383,10 @@ icon double-socket in=home tags=twin,outlet,wall,power,duplex fit=auto
   circle 7.25 12 3 hole
   circle 16.75 12 3 hole
   dot 6.2 12 .75
-  key scale 0:1 .16:.5:in .24:.6:sine .55:.6 .68:1.2:out .78:1:sine 1:1
+  key scale 0:1 .06:1 .16:.3:in .34:.3 .44:1.2:out .52:1:sine 1:1
   dot 8.3 12 .75
-  key scale 0:1 .16:.5:in .24:.6:sine .55:.6 .68:1.2:out .78:1:sine 1:1
+  key scale 0:1 .06:1 .16:.3:in .34:.3 .44:1.2:out .52:1:sine 1:1
   dot 15.7 12 .75
-  key scale 0:1 .16:.5:in .24:.6:sine .55:.6 .68:1.2:out .78:1:sine 1:1
+  key scale 0:1 .4:1 .5:.3:in .68:.3 .78:1.2:out .86:1:sine 1:1
   dot 17.8 12 .75
-  key scale 0:1 .16:.5:in .24:.6:sine .55:.6 .68:1.2:out .78:1:sine 1:1
+  key scale 0:1 .4:1 .5:.3:in .68:.3 .78:1.2:out .86:1:sine 1:1

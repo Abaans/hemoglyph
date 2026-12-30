@@ -493,15 +493,15 @@ icon truck-front in=travel tags=lorry,big-rig,freight,front-view fit=auto
 icon double-decker-bus in=travel tags=london,transit,two-storey,public-transport fit=auto
   motion 3000
   rect 5.25 2.5 13.5 16 2.5
-  key turn 0:0 .1:0 .3:-3.5 .55:3 .75:-1 .86:0 1:0 ease=sine about=12,20.75
+  key turn 0:0 .1:0 .3:-2 .55:1.8 .75:-.6 .86:0 1:0 ease=sine about=12,20.75
   line 5.25 7.75 18.75 7.75
-  key turn 0:0 .1:0 .3:-3.5 .55:3 .75:-1 .86:0 1:0 ease=sine about=12,20.75
+  key turn 0:0 .1:0 .3:-2 .55:1.8 .75:-.6 .86:0 1:0 ease=sine about=12,20.75
   line 5.25 13.25 18.75 13.25
-  key turn 0:0 .1:0 .3:-3.5 .55:3 .75:-1 .86:0 1:0 ease=sine about=12,20.75
+  key turn 0:0 .1:0 .3:-2 .55:1.8 .75:-.6 .86:0 1:0 ease=sine about=12,20.75
   dot 8.25 15.9
-  key turn 0:0 .1:0 .3:-3.5 .55:3 .75:-1 .86:0 1:0 ease=sine about=12,20.75
+  key turn 0:0 .1:0 .3:-2 .55:1.8 .75:-.6 .86:0 1:0 ease=sine about=12,20.75
   dot 15.75 15.9
-  key turn 0:0 .1:0 .3:-3.5 .55:3 .75:-1 .86:0 1:0 ease=sine about=12,20.75
+  key turn 0:0 .1:0 .3:-2 .55:1.8 .75:-.6 .86:0 1:0 ease=sine about=12,20.75
   line 7.5 18.5 7.5 21 line
   line 16.5 18.5 16.5 21 line
 
@@ -736,7 +736,7 @@ icon electric-bicycle in=travel tags=e-bike,pedelec,ebike,assisted,commute fit=a
 
 icon tandem in=travel tags=bicycle,two-seater,couple,bike,cycling fit=auto
   motion 2600
-  key turn 0:0 .1:0 .24:-4:throw .38:0:fall .52:3.5:throw .66:0:fall 1:0 about=12,19
+  key turn 0:0 .1:0 .24:-2.5:throw .38:0:fall .52:2:throw .66:0:fall 1:0 about=12,19
   circle 4 15.75 3 line
   circle 20 15.75 3 line
   path M4 15.75H15L17.75 9H7 line r=.4

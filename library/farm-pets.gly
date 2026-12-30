@@ -483,7 +483,8 @@ icon toad in=animals tags=frog,warts,amphibian,pond,croak
   dot 11.5 12 .7
   dot 14.75 12.75 .7
   circle 6 15 2.75 over
-  key scale 0:.8 .15:1.2:out .3:.8:sine .45:1.2:out .6:.8:sine 1:.8 about=7,13
+  key wide 0:.8 .15:1.2:out .3:.8:sine .45:1.2:out .6:.8:sine 1:.8 about=7,13
+  key tall 0:.8 .15:1.2:out .3:.8:sine .45:1.2:out .6:.8:sine 1:.8 about=7,13
 
 icon tree-frog in=animals tags=red-eyed-frog,amphibian,sucker-toes,rainforest,climbing
   motion 2600
@@ -803,7 +804,7 @@ icon leash in=animals tags=dog-lead,lead,clip,walkies,pet
   motion 2200
   path M1.75 12.5L3.25 14.75H8.75L9.75 11.75L10.75 10L12 11.75H13.5L15.25 13V14.5H13L11.75 16.25V22.25H9.75V18.75H5.5V22.25H3.5V17.25C2.25 16.25 1.5 14.5 1.75 12.5z full r=.4 w=.5
   path M9.75 14.25C9.75 8.5 11 5 14.5 5 line
-  key tall 0:1 .1:1.06:sine .2:.97:sine .3:1.04:sine .4:1:sine 1:1 about=9.75,14.25
+  key tall 0:1 .1:1.12:sine .2:.94:sine .3:1.08:sine .4:1:sine 1:1 about=9.75,14.25
   rect 14 1.75 4.75 6 1.75 full w=0
   rect 17 3 5.5 3.5 .4 full w=0
 
@@ -959,7 +960,7 @@ icon hamster-wheel in=animals tags=exercise-wheel,running,rodent,cage,pet
   path M5.25 21.5L7.5 17.9M18.75 21.5L16.5 17.9 line held
   circle 12 11 8.25 held
   path M12 2.75V5M3.75 11H6M20.25 11H18M6.2 5.2L7.8 6.8M17.8 5.2L16.2 6.8M6.2 16.8L7.8 15.2M17.8 16.8L16.2 15.2
-  key turn 0:0 1:-90:linear about=12,11
+  key turn 0:0 1:90:linear about=12,11
   path M7.75 14.25C7.75 11.25 10 9.75 12.25 10 12.25 8.5 14 8.25 14.5 9.75L16.5 12C16.5 13.25 15.5 13.75 14.25 13.75L13.75 15H8.75z full r=.4 w=0
   key y 0:0 .25:-.6:sine .5:0:sine .75:-.6:sine 1:0:sine
 
@@ -969,7 +970,7 @@ icon hamster-ball in=animals tags=exercise-ball,rodent,rolling,run-about,pet
   path M7.5 14C7.5 11.25 9.75 9.75 12 10 12 8 14.25 7.75 14.75 9.75L16.75 12.25C16.75 13.5 15.75 14 14.5 14L14 15.25H8.5z full r=.4 w=0
   key y 0:0 .08:-.6:sine .17:0:sine .25:-.6:sine .33:0:sine .42:-.6:sine .5:0:sine .58:-.6:sine .67:0:sine .75:-.6:sine .83:0:sine .92:-.6:sine 1:0:sine
   arc 12 12 6.75 -108 -72 repeat=3
-  key turn 0:0 1:-360:linear about=12,12
+  key turn 0:0 1:360:linear about=12,12
 
 icon pet-cage in=animals tags=hamster-cage,rodent,bars,enclosure,habitat
   motion 2400

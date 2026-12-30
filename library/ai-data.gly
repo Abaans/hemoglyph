@@ -150,11 +150,11 @@ icon robot-waiter in=development tags=service-robot,restaurant,serve,butler,tray
   path M2.75 21.25V17.5A2.5 2.5 0 0 1 5.25 15H8.75A2.5 2.5 0 0 1 11.25 17.5V21.25z
   line 11.25 18.25 17.5 18.25 17.5 13 r=1.5
   path M14.25 13a3.25 3.25 0 0 1 6.5 0z body
-  play swing by=4 about=17.5,13
+  play swing by=8 about=17.5,13
   rect 13 12.25 9 1.5 .75 full w=0
-  play swing by=4 about=17.5,13
+  play swing by=8 about=17.5,13
   dot 17.5 8.25 .9
-  play swing by=4 about=17.5,13
+  play swing by=8 about=17.5,13
 
 icon cyborg in=development tags=half-human,android,augmented,implant,machine
   motion 2800
