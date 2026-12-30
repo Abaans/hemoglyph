@@ -584,13 +584,13 @@ icon bee-face in=animals tags=bee,insect,cute,head,honey
   play wink during=.55,.7
   path M10.25 17.25C11.25 18.1 12.75 18.1 13.75 17.25 held
   path M9 7C8.75 5 7.75 4 6.25 3.75 line
-  key turn 0:0 .08:-12:sine .2:9:sine .32:-5:sine .42:0:sine 1:0 about=9,7
+  key turn 0:0 .08:-18:sine .2:17:sine .32:-9:sine .42:0:sine 1:0 about=9,7
   dot 5.5 3.75 1.5
-  key turn 0:0 .08:-12:sine .2:9:sine .32:-5:sine .42:0:sine 1:0 about=9,7
+  key turn 0:0 .08:-18:sine .2:17:sine .32:-9:sine .42:0:sine 1:0 about=9,7
   path M9 7C8.75 5 7.75 4 6.25 3.75 line scale=-1,1
-  key turn 0:0 .08:12:sine .2:-9:sine .32:5:sine .42:0:sine 1:0 about=15,7
+  key turn 0:0 .08:18:sine .2:-17:sine .32:9:sine .42:0:sine 1:0 about=15,7
   dot 18.5 3.75 1.5
-  key turn 0:0 .08:12:sine .2:-9:sine .32:5:sine .42:0:sine 1:0 about=15,7
+  key turn 0:0 .08:18:sine .2:-17:sine .32:9:sine .42:0:sine 1:0 about=15,7
 
 icon hornet-nest in=animals tags=wasp-nest,paper-nest,branch,hanging,danger
   motion 1600

@@ -459,8 +459,7 @@ icon chart-kagi in=charts tags=trading,price,thick-thin,reversal,stocks
   motion 2400
   line 3.5 20.25 3.5 11 9 11 9 16.5 line r=1
   line 9 16.5 14.5 16.5 14.5 3.75 20.5 3.75 20.5 12 line r=1 w=1.8
-  key draw 0:0 .65:1 1:1
-  key fade 0:1 .88:1 1:0
+  key draw 0:1 .1:1 .32:.45:sine .75:1:sine 1:1
 
 icon chart-renko in=charts tags=bricks,trading,price,stairs,stocks
   motion 2600
@@ -817,16 +816,14 @@ icon trend-recovery in=charts tags=rebound,bounce-back,v-shaped,turnaround,comeb
   motion 2400
   line 2.75 5.5 9 17.5 line
   line 9 17.5 19.75 5.5 line
-  key draw 0:0 .55:1 1:1
-  key fade 0:1 .88:1 1:0
+  key draw 0:1 .1:1 .28:.25:sine .36:.25 .58:1:out 1:1
   line 14 5.25 20 5.25 20 11.25 line r=.5
-  key fade 0:0 .45:0 .55:1 .88:1 1:0
+  key fade 0:1 .1:1 .15:0 .48:0 .56:1 1:1
 
 icon percent-ring in=charts tags=completion,progress,circle,share,rate,percent-loading
   motion 2600
   arc 12 12 9.25 -90 180 w=1.3
-  key draw 0:0 .7:1 1:1
-  key fade 0:1 .88:1 1:0
+  key draw 0:1 .1:1 .32:.35:sine .8:1:sine 1:1
   line 15 8.5 9 15.5 held
   dot 9 9.25 1.5 held
   dot 15 14.75 1.5 held
@@ -1210,11 +1207,13 @@ icon org-chart in=charts tags=organization,hierarchy,team,company,reporting
   line 12 10.5 12 13 line
   line 5.5 15 5.5 13 18.5 13 18.5 15 line r=1
   circle 5.5 17.5 1.6 full w=0
-  key y 0:0 .2:0 .3:-.9:out .42:0:sine 1:0
+  key scale 0:1 .1:1 .24:.55:sine .4:1.08:out .5:1:sine 1:1 about=5.5,21.75
   path M2.75 21.75a2.75 2 0 0 1 5.5 0z full r=.4 w=0
+  key scale 0:1 .1:1 .24:.55:sine .4:1.08:out .5:1:sine 1:1 about=5.5,21.75
   circle 18.5 17.5 1.6 full w=0
-  key y 0:0 .36:0 .46:-.9:out .58:0:sine 1:0
+  key scale 0:1 .28:1 .42:.55:sine .58:1.08:out .68:1:sine 1:1 about=18.5,21.75
   path M15.75 21.75a2.75 2 0 0 1 5.5 0z full r=.4 w=0
+  key scale 0:1 .28:1 .42:.55:sine .58:1.08:out .68:1:sine 1:1 about=18.5,21.75
 
 icon decision-tree in=charts tags=yes-no,branch,choice,model,classification
   motion 2800
@@ -1371,10 +1370,9 @@ icon head-and-shoulders in=charts tags=pattern,trading,reversal,neckline,technic
 icon market-crash in=charts tags=collapse,recession,plunge,crisis,stocks
   motion 2400
   line 2.75 6.5 6.5 3.5 9 7.25 11.75 4.75 15 20.75 line r=.5
-  key draw 0:0 .5:1 1:1
-  key fade 0:1 .88:1 1:0
+  key draw 0:1 .1:1 .28:.44:sine .36:.44 .5:1:fall 1:1
   line 11 17.25 15 21 18 16.5 line r=.5
-  key fade 0:0 .4:0 .5:1 .88:1 1:0
+  key fade 0:1 .1:1 .15:0 .44:0 .5:1 1:1
   line 2.75 13 9.75 13 line
   key turn 0:0 .4:0 .5:7:out .65:0:sine 1:0 about=2.75,13
   line 17.5 13 21.25 13 line
@@ -1396,10 +1394,10 @@ icon stock-ticker in=charts tags=quotes,exchange,prices,board,trading
   motion 2400
   rect 2.75 3.5 18.5 17 2.75
   poly 7.5 6.25 9.75 9.75 5.25 9.75 full r=.5 w=0
-  key y 0:0 .1:.5:sine .25:-.75:out .4:0:sine 1:0
+  key y 0:0 .1:.5:sine .25:-1.1:out .4:0:sine 1:0
   line 13 8.25 17.75 8.25
   poly 7.5 17.75 9.75 14.25 5.25 14.25 full r=.5 w=0
-  key y 0:0 .3:0 .4:-.5:sine .55:.75:out .7:0:sine 1:0
+  key y 0:0 .3:0 .4:-.5:sine .55:1.1:out .7:0:sine 1:0
   line 13 15.75 16.25 15.75
 
 icon mean in=charts tags=average,x-bar,statistics,symbol,expected-value
@@ -1460,10 +1458,9 @@ icon breakout in=charts tags=resistance,trading,surge,price,through
   line 2.75 11.5 9 11.5 line
   line 16 13 21.25 13 line
   line 3 20 6.25 15.5 9 19.5 17 4 line r=.75
-  key draw 0:0 .6:1 1:1
-  key fade 0:1 .88:1 1:0
+  key draw 0:1 .1:1 .3:.38:sine .38:.38 .6:1:out 1:1
   line 11.5 5.25 17.25 3.5 19 9.25 line r=.5
-  key fade 0:0 .5:0 .6:1 .88:1 1:0
+  key fade 0:1 .1:1 .15:0 .5:0 .58:1 1:1
 
 icon bull-market in=charts tags=rising,optimism,stocks,uptrend,trading
   motion 2400

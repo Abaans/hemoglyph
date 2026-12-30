@@ -512,11 +512,11 @@ icon toolbar in=interface tags=tools,actions,icons,bar,editor
   motion 2400
   rect 2.75 6.5 18.5 11 2.75
   dot 7 12 1.75
-  key y 0:0 .08:0 .16:1:in .28:0:out 1:0
+  key y 0:0 .08:0 .16:1.75:in .28:0:out 1:0
   rect 10.4 10.4 3.2 3.2 .5 full w=0
-  key y 0:0 .24:0 .32:1:in .44:0:out 1:0
+  key y 0:0 .24:0 .32:1.75:in .44:0:out 1:0
   poly 17 9.75 18.9 13.5 15.1 13.5 full r=.5 w=0
-  key y 0:0 .4:0 .48:1:in .6:0:out 1:0
+  key y 0:0 .4:0 .48:1.75:in .6:0:out 1:0
 
 icon button-loading in=interface tags=busy,pending,submit,wait,processing
   motion 1500
@@ -560,11 +560,11 @@ icon zoom-control in=interface tags=map,plus,minus,buttons,scale
   rect 6.5 2.75 11 18.5 3
   line 6.5 12 17.5 12
   line 12 5 12 9.5
-  key scale 0:1 .08:1 .16:.7:in .28:1.12:out .38:1:sine 1:1 about=12,7.25
+  key scale 0:1 .08:1 .16:.5:in .28:1.12:out .38:1:sine 1:1 about=12,7.25
   line 9.75 7.25 14.25 7.25
-  key scale 0:1 .08:1 .16:.7:in .28:1.12:out .38:1:sine 1:1 about=12,7.25
+  key scale 0:1 .08:1 .16:.5:in .28:1.12:out .38:1:sine 1:1 about=12,7.25
   line 9.75 16.75 14.25 16.75
-  key wide 0:1 .48:1 .56:.6:in .68:1.12:out .78:1:sine 1:1 about=12,16.75
+  key wide 0:1 .48:1 .56:.35:in .68:1.12:out .78:1:sine 1:1 about=12,16.75
 
 icon vote-buttons in=interface tags=upvote,downvote,score,like,rank
   motion 2000
@@ -828,6 +828,7 @@ icon step-indicator in=interface tags=progress,wizard,stages,checkout,steps fit=
   key scale 0:1 .25:.4:sine .5:1.25:out .65:1:sine 1:1
   line 17.5 12 19.5 12 line
   dot 21.25 12 1.75
+  key scale 0:1 .55:1 .7:1.4:out .85:1:sine 1:1
 
 icon satisfaction-slider in=interface tags=feedback,mood,survey,rating,smile
   motion 2800
@@ -1074,15 +1075,15 @@ icon empty-list in=interface tags=nothing,no-items,blank,tasks,placeholder
   circle 5.25 5 2.1 line
   line 11 5 13.5 5
   line 18 5 20.5 5
-  key x 0:0 .1:0 .2:1:sine .32:0:sine 1:0
+  key x 0:0 .1:0 .2:-1.9:sine .32:0:sine 1:0
   circle 5.25 12 2.1 line
   line 11 12 13.5 12
   line 18 12 20.5 12
-  key x 0:0 .22:0 .32:1:sine .44:0:sine 1:0
+  key x 0:0 .22:0 .32:-1.9:sine .44:0:sine 1:0
   circle 5.25 19 2.1 line
   line 11 19 13.5 19
   line 18 19 20.5 19
-  key x 0:0 .34:0 .44:1:sine .56:0:sine 1:0
+  key x 0:0 .34:0 .44:-1.9:sine .56:0:sine 1:0
 
 icon empty-page in=interface tags=nothing,sad,no-content,blank,document
   motion 2600
@@ -1189,9 +1190,9 @@ icon alert-dialog in=interface tags=warning,modal,confirm,attention,popup
   motion 2000
   rect 2.75 2.75 18.5 18.5 2.75
   line 12 6 12 9.5
-  play shake by=.8 during=.08,.55
+  play shake by=1.5 during=.08,.55
   dot 12 12.4 1.05
-  play shake by=.8 during=.08,.55
+  play shake by=1.5 during=.08,.55
   rect 6 15.5 5 3 1 full w=0
   rect 13 15.5 5 3 1 full w=0
 

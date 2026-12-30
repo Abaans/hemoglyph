@@ -45,19 +45,19 @@ icon legal-protection in=society tags=rights,legal-insurance,law,shield,defense
 icon jury in=society tags=court,trial,verdict,panel,jurors
   motion 3400
   circle 8 3.9 1.7 full w=0
-  key y 0:0 .5:0 .58:.6:sine .66:0:sine 1:0
+  key x 0:0 .5:0 .58:1.1:sine .68:1.1 .78:0:sine 1:0
   path M5 8.5a3 2.25 0 0 1 6 0z full w=0 held
   circle 16 3.9 1.7 full w=0
-  key y 0:0 .62:0 .7:.6:sine .78:0:sine 1:0
+  key x 0:0 .56:0 .64:-1.1:sine .72:-1.1 .82:0:sine 1:0
   path M13 8.5a3 2.25 0 0 1 6 0z full w=0 held
   circle 5 11.4 1.7 full w=0
-  key y 0:0 .1:0 .18:.5:sine .26:0:sine 1:0
+  key x 0:0 .06:0 .14:1.1:sine .24:1.1 .34:0:sine 1:0
   path M2.25 16a2.75 2.25 0 0 1 5.5 0z full w=0 held
   circle 12 11.4 1.7 full w=0
-  key y 0:0 .22:0 .3:.5:sine .38:0:sine 1:0
+  key x 0:0 .1:0 .18:-1.1:sine .28:-1.1 .4:1.1:sine .5:1.1 .6:0:sine 1:0
   path M9.25 16a2.75 2.25 0 0 1 5.5 0z full w=0 held
   circle 19 11.4 1.7 full w=0
-  key y 0:0 .34:0 .42:.5:sine .5:0:sine 1:0
+  key x 0:0 .32:0 .4:-1.1:sine .5:-1.1 .6:0:sine 1:0
   path M16.25 16a2.75 2.25 0 0 1 5.5 0z full w=0 held
   rect 1.75 16 20.5 5 1 held
 
@@ -74,14 +74,14 @@ icon witness-stand in=society tags=testimony,court,testify,trial,hearing
 icon courtroom in=society tags=court,trial,hearing,judge,justice
   motion 3400
   circle 12 3.75 1.9 full w=0
-  key y 0:0 .66:0 .74:.6:sine .82:0:sine 1:0
+  key y 0:0 .66:0 .74:.75:sine .82:0:sine 1:0
   path M8.75 9c.25-1.75 1.25-2.5 3.25-2.5s3 .75 3.25 2.5z full w=0 held
   path M6 9h12l-1 4.5h-10z r=1 held
   circle 4.75 16.4 1.6 full w=0
-  key x 0:0 .08:0 .16:.7:sine .24:.2:sine .32:.7:sine .4:0:sine 1:0
+  key x 0:0 .08:0 .16:1.3:sine .24:.4:sine .32:1.3:sine .4:0:sine 1:0
   rect 1.75 19 7 2.75 .75 full w=0 held
   circle 19.25 16.4 1.6 full w=0
-  key x 0:0 .36:0 .44:-.7:sine .52:-.2:sine .6:-.7:sine .68:0:sine 1:0
+  key x 0:0 .36:0 .44:-1.3:sine .52:-.4:sine .6:-1.3:sine .68:0:sine 1:0
   rect 15.25 19 7 2.75 .75 full w=0 held
 
 icon courtroom-oath in=society tags=swear-in,testimony,promise,bible,truth
@@ -306,7 +306,7 @@ icon prison-bus in=society tags=inmate-transport,jail,custody,detention,bus
 icon chalk-outline in=society tags=crime-scene,murder,body,investigation,forensics
   motion 3200
   path M8 6.75a2.75 2.75 0 1 1 4 0l1 2.25 5.25-2.25 1 2.5-5.5 3 .5 3.75 2 5-2.5 1.25L10.5 17l-3.75 4.75-2.5-1.5 2.5-5.25V12L1.5 10.75l.5-2.5 5 .25z line r=.75
-  key draw 0:0 .55:1 .88:1 1:2:in
+  key draw 0:1 .1:1 .38:.74:sine .85:1:sine 1:1
   path M20.25 16.25l2.25 5h-4.5z full r=.3 w=.4 held
 
 icon evidence-marker in=society tags=crime-scene,number,forensics,tent-marker,investigation
@@ -706,7 +706,7 @@ icon embassy in=society tags=consulate,diplomat,foreign-affairs,mission,ambassad
   motion 2600
   line 12 8.5 12 1.75 held
   path M12 1.75h6l-1.25 1.75L18 5.25h-6z full r=.2 w=0
-  key wide 0:1 .25:.75:sine .5:1:sine .75:.8:sine 1:1:sine about=12,3
+  key wide 0:1 .25:.5:sine .5:1:sine .75:.6:sine 1:1:sine about=12,3
   path M12 8l8.5 4.25h-17z r=.75 held
   line 5.5 12.25 5.5 20.75 held
   line 9.75 12.25 9.75 20.75 held
@@ -801,17 +801,17 @@ icon drivers-license in=society tags=driving-licence,permit,identity,car,card
 icon town-hall-meeting in=society tags=public-meeting,assembly,audience,speaker,community
   motion 2600
   circle 12 3.75 1.9 full w=0
-  key x 0:0 .1:0 .2:-.5:sine .3:.4:sine .4:-.4:sine .5:0:sine 1:0
+  key x 0:0 .1:0 .2:-1.1:sine .3:1:sine .4:-.8:sine .5:0:sine 1:0
   path M8.75 9.5c0-2 1-3 3.25-3s3.25 1 3.25 3z full w=0 held
   path M7.75 10.25h8.5l-1 3.75h-6.5z r=.5 held
   circle 4.5 16.5 1.6 full w=0
-  key y 0:0 .5:0 .56:.5:sine .62:0:sine 1:0
+  key y 0:0 .5:0 .56:.85:sine .62:0:sine 1:0
   path M1.75 21.5a2.75 2.5 0 0 1 5.5 0z full w=0 held
   circle 12 16.5 1.6 full w=0
-  key y 0:0 .6:0 .66:.5:sine .72:0:sine 1:0
+  key y 0:0 .6:0 .66:.85:sine .72:0:sine 1:0
   path M9.25 21.5a2.75 2.5 0 0 1 5.5 0z full w=0 held
   circle 19.5 16.5 1.6 full w=0
-  key y 0:0 .55:0 .61:.5:sine .67:0:sine 1:0
+  key y 0:0 .55:0 .61:.85:sine .67:0:sine 1:0
   path M16.75 21.5a2.75 2.5 0 0 1 5.5 0z full w=0 held
 
 icon public-notice in=society tags=notice-board,bulletin,announcement,municipal,information
@@ -850,9 +850,9 @@ icon mayor-chain in=society tags=chain-of-office,ceremonial,regalia,mayor,medall
   dot 4.25 6.75 1.6 held mirror=12
   dot 7.25 11 1.6 held mirror=12
   circle 12 17.5 3.75
-  play ring by=12 about=12,13.75
+  play ring by=22 about=12,13.75
   dot 12 17.5 1.3
-  play ring by=12 about=12,13.75
+  play ring by=22 about=12,13.75
 
 icon inked-finger in=society tags=voted,election,indelible-ink,democracy,fingertip
   motion 2400
@@ -889,18 +889,19 @@ icon summit-table in=society tags=conference,negotiation,delegates,round-table,c
   motion 3000
   circle 12 12 5 held
   circle 12 3.5 1.7 full w=0
-  key y 0:0 .05:0 .12:.7:sine .2:0:sine 1:0
+  key y 0:0 .05:0 .12:.95:sine .2:0:sine 1:0
   circle 19.36 7.75 1.7 full w=0
-  key x 0:0 .17:0 .24:-.6:sine .32:0:sine 1:0
+  key x 0:0 .17:0 .24:-.95:sine .32:0:sine 1:0
   circle 19.36 16.25 1.7 full w=0
-  key x 0:0 .29:0 .36:-.6:sine .44:0:sine 1:0
+  key x 0:0 .29:0 .36:-.95:sine .44:0:sine 1:0
   circle 12 20.5 1.7 full w=0
-  key y 0:0 .41:0 .48:-.7:sine .56:0:sine 1:0
+  key y 0:0 .41:0 .48:-.95:sine .56:0:sine 1:0
   circle 4.64 16.25 1.7 full w=0
-  key x 0:0 .53:0 .6:.6:sine .68:0:sine 1:0
+  key x 0:0 .53:0 .6:.95:sine .68:0:sine 1:0
   circle 4.64 7.75 1.7 full w=0
-  key x 0:0 .65:0 .72:.6:sine .8:0:sine 1:0
-  star 12 12 2.4 1.1 5 full r=.2 w=0 held
+  key x 0:0 .65:0 .72:.95:sine .8:0:sine 1:0
+  star 12 12 2.4 1.1 5 full r=.2 w=0
+  key turn 0:0 .1:0 .8:72:sine 1:72
 
 icon food-bank in=society tags=food-drive,donation,pantry,groceries,charity
   motion 2400
@@ -950,7 +951,7 @@ icon homeless-shelter in=society tags=housing,bed,refuge,overnight,charity
   path M5 17.5h14v3.25 line r=.5 held
   circle 8 14.25 1.5 full w=0 held
   path M10.75 15.75v-.75a1.75 1.75 0 0 1 1.75-1.75h4.75a1.75 1.75 0 0 1 1.75 1.75v.75z full w=0
-  key tall 0:1 .25:1.2:sine .5:1:sine .75:1.2:sine 1:1:sine about=15,15.75
+  key tall 0:1 .25:1.32:sine .5:1:sine .75:1.32:sine 1:1:sine about=15,15.75
 
 icon jail-cell in=society tags=prison,bars,locked-up,incarceration,cell-gate
   motion 2600
@@ -961,7 +962,7 @@ icon jail-cell in=society tags=prison,bars,locked-up,incarceration,cell-gate
   line 15.5 2.75 15.5 21.25 held
   line 20 2.75 20 21.25 held
   circle 12 8 2.1 full w=0
-  key y 0:0 .15:.5:sine .3:0:sine .45:.5:sine .6:0:sine 1:0
+  key y 0:0 .1:0 .35:1.1:sine .65:1.1 .9:0:sine 1:0
   path M10.25 21.25V14A1.75 1.75 0 0 1 13.75 14V21.25z body full w=0 held
   rect 7 12 3 4 1.2 body full w=0 held
   rect 14 12 3 4 1.2 body full w=0 held
@@ -971,7 +972,7 @@ icon sentry-box in=society tags=guardhouse,royal-guard,palace,watch,sentinel
   path M5.75 21.25V8L12 2.75 18.25 8V21.25z r=.75 held
   path M8.25 21.25V10.25h7.5V21.25z held
   rect 10.6 11.75 2.8 2.5 1 full w=0
-  key x 0:0 .2:-.5:sine .4:-.5 .55:.5:sine .75:.5 .9:0:sine 1:0
+  key x 0:0 .2:-.95:sine .4:-.95 .55:.95:sine .75:.95 .9:0:sine 1:0
   path M10 21.25V17a2 1.75 0 0 1 4 0V21.25z full w=0 held
   line 3 21.25 21 21.25 held
 
@@ -983,7 +984,7 @@ icon motorcade in=society tags=state-visit,limousine,escort,diplomat,president
   line 10.75 8 10.75 12 held
   line 19.5 12 19.5 3 line held
   path M19.5 2.5h-5l1 1.6-1 1.6h5z full r=.2 w=0
-  key wide 0:1 .12:.75:sine .25:1:sine .37:.8:sine .5:1:sine .62:.75:sine .75:1:sine .87:.8:sine 1:1:sine about=19.5,4
+  key wide 0:1 .12:.5:sine .25:1:sine .37:.62:sine .5:1:sine .62:.5:sine .75:1:sine .87:.62:sine 1:1:sine about=19.5,4
   use travel-wheel at=-4.75,5.5
   use travel-wheel at=4.75,5.5
 
@@ -1153,7 +1154,7 @@ icon protest-sign in=society tags=placard,picket,demonstration,rally,banner
 icon sit-in in=society tags=protest,occupation,peaceful,civil-disobedience,placard fit=auto
   motion 2600
   circle 7 7.5 1.9 full w=0
-  key turn 0:0 .15:5:sine .35:-5:sine .55:0:sine 1:0 about=7,16
+  key turn 0:0 .15:9:sine .35:-8:sine .55:0:sine 1:0 about=7,16
   path M7 12.15L7 16.3 line w=2 held
   path M7 16.75L11.5 15.25 13 20 line r=.5 w=1.4 held
   path M7 16.9L3 18.25 7.5 20 line r=.5 w=1.4 held
@@ -1238,7 +1239,7 @@ icon breathing-apparatus in=society tags=scba,air-tank,firefighter,oxygen,mask
   path M6.75 2.75c3 0 4.5 1.75 4.5 4.25s-1 5.5-2.75 6.25H5C3.25 12.5 2.25 9.5 2.25 7s1.5-4.25 4.5-4.25z r=.5 held
   path M5 6.5h3.5 held
   dot 6.75 13.25 1.7
-  key scale 0:1 .3:.7:sine .6:1.15:sine .85:1:sine 1:1
+  key scale 0:1 .3:.45:sine .6:1.4:sine .85:1:sine 1:1
   path M6.75 14.5V15a2.5 2.5 0 0 0 2.5 2.5H14.5 line held
 
 icon hose-crew in=society tags=firefighter,fire-hose,spraying,extinguish,fireman fit=auto
@@ -1270,8 +1271,8 @@ icon water-cannon in=society tags=riot-control,police-truck,protest,crowd-contro
   use travel-wheel at=4.75,6.5
 
 icon stretcher in=society tags=gurney,patient,paramedic,emergency,transport fit=auto
-  motion 1800
-  key y 0:0 .1:-.6 .2:0 .35:-.4 .45:0 1:0 ease=sine
+  motion 3200
+  key x 0:0 .15:0 .45:1.25:sine .6:1.25 .9:0:sine 1:0
   circle 5.25 7 1.9 full w=0
   path M8.25 9.25v-1.75a1.5 1.5 0 0 1 1.5-1.5l10 1.75a1.5 1.5 0 0 1 1.25 1.5z full w=0
   line 2.25 11 21.75 11
@@ -1359,11 +1360,11 @@ icon relief-tent in=society tags=humanitarian,field-hospital,aid,emergency-shelt
   path M12 3.25L21.25 20.75H2.75z r=1 held
   path M12 9.25v4M10 11.25h4 cut held
   path M12 16.25l3 5.35h-6z full only=outline r=.4 w=0
-  key wide 0:1 .15:1 .35:.55:sine .55:.75:sine .8:1:sine 1:1 about=12,20
+  key wide 0:1 .15:1 .35:.3:sine .55:.6:sine .8:1:sine 1:1 about=12,20
   path M12 16.25l3 5.35h-6z full only=duo r=.4 w=0
-  key wide 0:1 .15:1 .35:.55:sine .55:.75:sine .8:1:sine 1:1 about=12,20
+  key wide 0:1 .15:1 .35:.3:sine .55:.6:sine .8:1:sine 1:1 about=12,20
   path M12 16.25l4 7.1h-8z hole only=filled r=.4 w=0
-  key wide 0:1 .15:1 .35:.55:sine .55:.75:sine .8:1:sine 1:1 about=12,20
+  key wide 0:1 .15:1 .35:.3:sine .55:.6:sine .8:1:sine 1:1 about=12,20
 
 icon refugee-camp in=society tags=tents,displaced,humanitarian,settlement,shelter
   motion 3000
@@ -1466,11 +1467,11 @@ icon folded-flag in=society tags=memorial-flag,veteran,funeral,remembrance,honor
   motion 3000
   path M12 2L22 15.5H2z r=1.25 held
   star 12 8 1.7 .8 5 full r=.2 w=0
-  key scale 0:1 .1:1 .18:1.3:out .28:1:sine 1:1
+  key scale 0:1 .1:1 .18:1.55:out .28:1:sine 1:1
   star 8.5 12.25 1.7 .8 5 full r=.2 w=0
-  key scale 0:1 .22:1 .3:1.3:out .4:1:sine 1:1
+  key scale 0:1 .22:1 .3:1.55:out .4:1:sine 1:1
   star 15.5 12.25 1.7 .8 5 full r=.2 w=0
-  key scale 0:1 .34:1 .42:1.3:out .52:1:sine 1:1
+  key scale 0:1 .34:1 .42:1.55:out .52:1:sine 1:1
   rect 2 18.25 20 4 1 full held
   line 10 20.25 14 20.25 cut w=.8 held
 
@@ -1482,9 +1483,9 @@ icon war-memorial in=society tags=cenotaph,obelisk,remembrance,monument,wreath
   line 6.5 18.5 6.5 21.25 held
   line 17.5 18.5 17.5 21.25 held
   path M4 14c.4 1.5 1.75 2 1.75 3.4a1.75 1.75 0 0 1-3.5 0c0-.9.4-1.3.75-1.6.15.4.3.6.6.6-.05-.8.05-1.6.4-2.4z full w=0
-  play flicker about=4,19
+  play flicker by=.28 about=4,19
   path M20 14c.4 1.5 1.75 2 1.75 3.4a1.75 1.75 0 0 1-3.5 0c0-.9.4-1.3.75-1.6.15.4.3.6.6.6-.05-.8.05-1.6.4-2.4z full w=0
-  play flicker about=20,19 delay=.4
+  play flicker by=.28 about=20,19 delay=.4
 
 icon war-graves in=society tags=military-cemetery,headstones,remembrance,fallen,memorial
   motion 3200
@@ -1494,9 +1495,9 @@ icon war-graves in=society tags=military-cemetery,headstones,remembrance,fallen,
   path M3 21V15.5A3.75 3.75 0 0 1 10.5 15.5V21z held
   path M13.5 21V15.5A3.75 3.75 0 0 1 21 15.5V21z held
   path M6.75 14V18.5M5.25 15.75H8.25 cut
-  key scale 0:1 .1:1 .3:1.25:sine .5:1:sine 1:1
+  key fade 0:1 .08:1 .28:.4:sine .36:.4 .56:1:sine 1:1
   path M17.25 14V18.5M15.75 15.75H18.75 cut
-  key scale 0:1 .25:1 .45:1.25:sine .65:1:sine 1:1
+  key fade 0:1 .32:1 .52:.4:sine .6:.4 .8:1:sine 1:1
 
 icon naval-mine in=society tags=sea-mine,explosive,hazard,ordnance,underwater
   motion 3200
@@ -1523,8 +1524,9 @@ icon fire-axe in=society tags=firefighter,forcible-entry,pick-axe,emergency,brea
 icon military-tank in=society tags=armored,army,vehicle,defense,turret
   motion 2600
   line 15 8 22 6.7 line w=1.4
-  key x 0:0 .15:0 .2:-1.25:out .45:0:sine 1:0
-  key y 0:0 .15:0 .2:.23:out .45:0:sine 1:0
+  key turn 0:0 .22:-11:sine .62:-11 .85:0:sine 1:0 about=15,8
+  key x 0:0 .34:0 .38:-.85:out .55:0:sine 1:0
+  key y 0:0 .34:0 .38:.15:out .55:0:sine 1:0
   path M6 11.75l1-4.5a1.5 1.5 0 0 1 1.5-1.25h4a2.5 2.5 0 0 1 2.4 1.75l1.1 4z r=.5 held
   rect 2 11.75 18.5 7.5 3.75 held
   dot 6 15.5 1.4 held
@@ -1540,6 +1542,7 @@ icon field-radio in=society tags=military-radio,backpack-radio,signal,communicat
   key turn 0:0 .15:-60:sine .35:50:sine .6:0:sine 1:0 about=8.5,14
   line 5.75 18.75 11.25 18.75
   path M18.25 2.5H20A2 2 0 0 1 22 4.5V11.5A2 2 0 0 1 20 13.5H18.25V10.25H19.25V5.75H18.25z full r=.4 w=0
+  play ring by=9 about=20.25,13.5 during=.3,1
   path M20.25 13.5V14.75L18.5 15.5L21.75 17L18.5 18.5C18.5 20 16.5 20 14.5 19.5 line r=.4 w=.85
 
 icon garrison-cap in=society tags=side-cap,forage-cap,army,uniform,veteran

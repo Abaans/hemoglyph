@@ -50,10 +50,10 @@ icon sphere in=symbols tags=ball,orb,round,3d,solid
 
 icon cylinder in=symbols tags=can,tube,column,3d,solid
   motion 2400
-  key turn 0:0 .06:0 .22:9:out .36:0:in 1:0 about=18.5,20.5
-  key turn 0:0 .36:0 .46:-4:out .56:0:in 1:0 about=5.5,20.5
   path M5 6V18C5 19.8 8.1 21.25 12 21.25S19 19.8 19 18V6
+  key tall 0:1 .08:1 .32:.6:sine .58:1.04:sine .72:1:sine 1:1 about=12,18
   ellipse 12 6 7 3.25
+  key y 0:0 .08:0 .32:4.8:sine .58:-.48:sine .72:0:sine 1:0
 
 icon torus in=symbols tags=donut,ring,3d,topology,tyre
   motion 3200
@@ -64,13 +64,13 @@ icon torus in=symbols tags=donut,ring,3d,topology,tyre
 
 icon tetrahedron in=symbols tags=pyramid,four-faces,polyhedron,3d,d4
   motion 2300
-  key turn 0:0 .08:0 .26:10:out .42:0:in .5:2.5:out .58:0:in 1:0 about=19,16.5
+  key wide 0:1 .1:1 .34:.5:sine .58:1:sine 1:1 about=12,12
   path M12 3L21 16.5 10 21 3 16.5z r=1
   line 12 3.4 10.1 20.6
 
 icon octahedron in=symbols tags=eight-faces,polyhedron,diamond,3d,d8
   motion 2800
-  key turn 0:0 .12:-9:sine .3:7:sine .46:-4:sine .6:2:sine .72:0:sine 1:0 about=12,21
+  key wide 0:1 .1:1 .34:.5:sine .58:1:sine 1:1 about=12,12
   poly 12 2.75 20 12 12 21.25 4 12 r=1.25
   path M4.25 12L10 14.5 19.75 12
   path M12 3.4L10 14.5 12 20.6
@@ -136,12 +136,12 @@ icon shapes in=symbols tags=geometry,forms,circle-square-triangle,figures,basic
 
 icon ellipse in=symbols tags=oval,shape,round,flat-circle
   motion 2600
-  key turn 0:0 .12:-9:sine .3:7:sine .46:-4:sine .6:2:sine .72:0:sine 1:0 about=12,12
+  key tall 0:1 .08:1 .32:.6:sine .58:1.25:sine .8:1:sine 1:1 about=12,12
   ellipse 12 12 9.25 5.75
 
 icon rectangle in=symbols tags=shape,box,oblong,quad
   motion 2100
-  key turn 0:0 .08:0 .28:3.75:out .44:0:in .52:1.25:out .6:0:in 1:0 about=17,18
+  key wide 0:1 .08:1 .3:.76:sine .55:1.05:sine .68:1:sine 1:1 about=12,12
   rect 2.75 6 18.5 12 2.5
 
 icon rhombus in=symbols tags=diamond,lozenge,shape,decision,quad
@@ -213,7 +213,7 @@ icon starburst in=symbols tags=seal,sticker,price-burst,splash,promo
 icon pentagram in=symbols tags=five-point-star,star-polygon,one-stroke,geometry
   motion 2800
   path M12 2.75L17.7 20.25 2.75 9.5H21.25L6.3 20.25z line r=.6
-  key draw 0:0 .5:1:linear .85:1 1:2:in
+  key draw 0:1 .1:1 .35:.42:sine .8:1:sine 1:1
 
 icon quatrefoil in=symbols tags=four-lobes,gothic,ornament,tracery,flower-shape
   motion 2800
@@ -353,7 +353,7 @@ icon spiral in=symbols tags=swirl,coil,hypnosis,whirl,vortex
 icon square-spiral in=symbols tags=rectangular,coil,geometric,meander,inward
   motion 3000
   line 11 12.5 14.1 12.5 14.1 9.4 7.9 9.4 7.9 15.6 17.2 15.6 17.2 6.3 4.8 6.3 r=1
-  key draw 0:0 .5:1:linear .85:1 1:2:in
+  key draw 0:1 .1:1 .4:.5:sine .85:1:sine 1:1
 
 icon triskelion in=symbols tags=triple-spiral,celtic,triskele,three-arms,ornament
   motion 4200
@@ -368,12 +368,12 @@ icon rose-curve in=symbols tags=rhodonea,petals,polar,flower,mathematics
 icon lissajous-curve in=symbols tags=oscilloscope,harmonics,bowditch,frequency,figure
   motion 4000
   path M21.00 12.00C21.00 13.20 20.30 14.39 19.04 15.47C17.78 16.55 15.97 17.51 14.00 18.25C12.03 19.00 9.91 19.53 8.10 19.80C6.28 20.07 4.77 20.07 3.89 19.80C3.02 19.53 2.78 19.00 3.23 18.25C3.68 17.51 4.81 16.55 6.39 15.47C7.97 14.39 9.98 13.20 12.00 12.00C14.02 10.80 16.03 9.61 17.61 8.53C19.19 7.45 20.32 6.49 20.77 5.75C21.22 5.00 20.98 4.47 20.11 4.20C19.23 3.93 17.72 3.93 15.90 4.20C14.09 4.47 11.97 5.00 10.00 5.75C8.03 6.49 6.22 7.45 4.96 8.53C3.70 9.61 3.00 10.80 3.00 12.00C3.00 13.20 3.70 14.39 4.96 15.47C6.22 16.55 8.03 17.51 10.00 18.25C11.97 19.00 14.09 19.53 15.90 19.80C17.72 20.07 19.23 20.07 20.11 19.80C20.98 19.53 21.22 19.00 20.77 18.25C20.32 17.51 19.19 16.55 17.61 15.47C16.03 14.39 14.02 13.20 12.00 12.00C9.98 10.80 7.97 9.61 6.39 8.53C4.81 7.45 3.68 6.49 3.23 5.75C2.78 5.00 3.02 4.47 3.89 4.20C4.77 3.93 6.28 3.93 8.10 4.20C9.91 4.47 12.03 5.00 14.00 5.75C15.97 6.49 17.78 7.45 19.04 8.53C20.30 9.61 21.00 10.80 21.00 12.00z line
-  key wide 0:1 .5:-1:sine 1:1:sine about=12,12
+  key wide 0:1 .5:.4:sine 1:1:sine about=12,12
 
 icon hilbert-curve in=symbols tags=space-filling,fractal,path,maze,recursion
   motion 3600
   line 3.6 20.4 9.2 20.4 9.2 14.8 3.6 14.8 3.6 9.2 3.6 3.6 9.2 3.6 9.2 9.2 14.8 9.2 14.8 3.6 20.4 3.6 20.4 9.2 20.4 14.8 14.8 14.8 14.8 20.4 20.4 20.4 r=1.25
-  key draw 0:0 .5:1:linear .85:1 1:2:in
+  key draw 0:1 .1:1 .38:.45:sine .85:1:sine 1:1
 
 icon spirograph in=symbols tags=hypotrochoid,rosette,pattern,loops,drawing-toy
   motion 4200
@@ -1017,9 +1017,9 @@ icon wave-pattern in=symbols tags=seigaiha,scallops,fish-scales,japanese,sea
 icon greek-key in=symbols tags=meander,border,frieze,ancient,ornament
   motion 3000
   line 1.75 18 11 18 11 5.5 4 5.5 4 14 7.5 14 7.5 9.5 r=.25
-  key draw 0:0 .45:1:linear .87:1 1:2:in
+  key draw 0:1 .08:1 .3:.52:sine .65:1:sine 1:1
   line 11 18 21.75 18 21.75 5.5 14.5 5.5 14.5 14 18.25 14 18.25 9.5 r=.25
-  key draw 0:0 .15:0 .6:1:linear .87:1 1:2:in
+  key draw 0:1 .16:1 .4:.52:sine .8:1:sine 1:1
 
 icon mandala in=symbols tags=rosette,meditation,ornament,symmetry,sacred-circle
   motion 4400

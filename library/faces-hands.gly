@@ -299,13 +299,13 @@ icon fever-face in=people tags=face,sick,temperature,ill,emoji
   key turn 0:0 .15:-5:sine .3:4:sine .45:-3:sine .6:0:sine 1:0 about=12,16.25
 
 icon bandaged-head in=people tags=face,injured,hurt,accident,bandage,head-injury
-  motion 2000
+  motion 3200
+  key turn 0:0 .25:-6:sine .6:5:sine .85:0:sine 1:0 about=12,12
   use people-face
   path M3.1 8.75C8 8.5 13 6.75 16.75 4M2.9 12C9 11.75 15 9.75 19.25 6.25 held
   path M7 14.75c.6 1 2.2 1 2.8 0M14 13.75c.6 1 2.2 1 2.8 0
-  play wink
+  play wink during=.35,.65
   path M10 18.25c.8-.7 2.5-1 4-.6
-  play vibrate by=.35
 
 icon saluting-face in=people tags=salute,respect,yes-sir,soldier,emoji
   motion 2300
@@ -363,7 +363,7 @@ icon yummy-face in=people tags=tasty,delicious,licking-lips,savoring,emoji
   path M6.75 9.75c.6-1.2 2.4-1.2 3 0M14.25 9.75c.6-1.2 2.4-1.2 3 0 held
   path M7.25 13.75c1 2 2.6 3 4.75 3s3.75-1 4.75-3 held
   path M13.25 16.5c1.6-.4 2.75-1.25 3.5-2.6 1.5.4 1.9 2.2.9 3.4-1.1 1.4-3.4 1.2-4.4-.8z full w=0
-  key turn 0:0 .15:14:sine .32:-12:sine .48:10:sine .62:0:sine 1:0 about=14.5,15
+  key turn 0:0 .15:26:sine .32:-22:sine .48:16:sine .62:0:sine 1:0 about=14.5,15
 
 icon halo-face in=people tags=angel,innocent,good,saint,emoji
   motion 2600
@@ -504,9 +504,9 @@ icon speechless in=people tags=face,no-mouth,silent,mute,emoji
   motion 2600
   use people-face
   dot 8.5 11 1.3
-  key tall 0:1 .1:.1:in .2:1:out .3:.1:in .4:1:out 1:1
+  key tall 0:1 .1:1 .16:.1:in .3:.1 .36:1:out .5:1 .55:.1:in .62:1:out 1:1
   dot 15.5 11 1.3
-  key tall 0:1 .1:.1:in .2:1:out .3:.1:in .4:1:out 1:1
+  key tall 0:1 .1:1 .16:.1:in .3:.1 .36:1:out .5:1 .55:.1:in .62:1:out 1:1
 
 icon zany-face in=people tags=crazy,goofy,wild,silly,emoji
   motion 2000
@@ -655,13 +655,17 @@ icon gap-tooth-face in=people tags=missing-tooth,kid,tooth-fairy,grin,emoji
   motion 2200
   use people-face
   dot 8.25 8.75 1.15
-  play wink
+  play wink during=.1,.4
   dot 15.75 8.75 1.15
-  play wink
+  play wink during=.1,.4
   path M6.5 13.25c3.5 1.1 7.5 1.1 11 0c-.25 3-2.25 5-5.5 5s-5.25-2-5.5-5z
+  key tall 0:1 .08:1 .22:.6:sine .46:1.1:sine .6:1:sine 1:1 about=12,13.25
   rect 11 14 2.75 4.25 full only=outline w=0
+  key tall 0:1 .08:1 .22:.6:sine .46:1.1:sine .6:1:sine 1:1 about=12,13.25
   rect 11 14 2.75 4.25 full only=duo w=0
+  key tall 0:1 .08:1 .22:.6:sine .46:1.1:sine .6:1:sine 1:1 about=12,13.25
   rect 11 13 2.75 5.5 body only=filled w=0
+  key tall 0:1 .08:1 .22:.6:sine .46:1.1:sine .6:1:sine 1:1 about=12,13.25
 
 icon woozy-face in=people tags=drunk,tipsy,lightheaded,dazed,emoji
   motion 3000
@@ -822,9 +826,9 @@ icon wavy-hair in=people tags=waves,hairstyle,beach-waves,long-hair,blowout
 icon space-buns in=people tags=hair-buns,double-bun,hairstyle,updo,cute
   motion 1900
   circle 5.5 5.5 3.25 full w=0
-  play ring by=10 about=8,8
+  play ring by=24 about=8,8
   circle 18.5 5.5 3.25 full w=0
-  play ring by=-10 about=16,8
+  play ring by=-24 about=16,8
   path M12 4.25c4.5 0 7.25 3 7.25 7.25v2H4.75v-2C4.75 7.25 7.5 4.25 12 4.25z full over w=0
   path M12 8.75C11 10.75 9 12 7 12.25V15a5 5 0 0 0 10 0V12.25C15 12 13 10.75 12 8.75z over r=.5 held
   use faces-hands-mien held
@@ -843,9 +847,9 @@ icon pigtails in=people tags=bunches,hairstyle,girl,hair-ties,ponytails
   motion 2000
   path M12 3c4.25 0 7 2.75 7 7v3H5v-3c0-4.25 2.75-7 7-7z full w=0
   path M4.75 7.5C2 6.75.9 9.5 1.6 12c.65 2.25.4 3.75-.35 5.5 3 .25 4.75-2.25 4.5-5C5.6 10.75 5.75 9 4.75 7.5z full r=.3 w=0
-  play ring by=9 about=5,7.5
+  key turn 0:0 .15:-17:sine .33:7:sine .5:-9:sine .65:3:sine .78:0:sine 1:0 about=5,7.5
   path M19.25 7.5c2.75-.75 3.85 2 3.15 4.5-.65 2.25-.4 3.75.35 5.5-3 .25-4.75-2.25-4.5-5 .15-1.75 0-3.5 1-5z full r=.3 w=0
-  play ring by=-9 about=19,7.5
+  key turn 0:0 .15:17:sine .33:-7:sine .5:9:sine .65:-3:sine .78:0:sine 1:0 about=19,7.5
   path M7.25 11.5C10 11.25 12.5 10 13.75 7.75 14.25 9.5 15.25 10.75 16.75 11.5V15a4.75 4.75 0 0 1-9.5 0z over r=.5 held
   use faces-hands-mien at=0,-.25 held
 
@@ -902,14 +906,14 @@ icon quiff in=people tags=pompadour,rockabilly,hairstyle,greaser,volume
 icon bowl-cut in=people tags=mushroom-cut,hairstyle,haircut,fringe,retro
   motion 2000
   path M12 2.25c5.25 0 9 3 9 7.5a.75.75 0 0 1-.75.75H3.75A.75.75 0 0 1 3 9.75c0-4.5 3.75-7.5 9-7.5z full w=0
-  key y 0:0 .14:-.8:out .26:.3:in .36:0:out 1:0
+  key tall 0:1 .14:.86:sine .3:1.05:sine .44:.95:sine .56:1:sine 1:1 about=12,10.5
   path M6.25 12.25h11.5V15.5a5.75 5.75 0 0 1-11.5 0z over r=.5 held
   use faces-hands-mien at=0,1.25 held
 
 icon mullet in=people tags=eighties,business-in-front,hairstyle,long-back,retro
   motion 2200
   path M4.75 13C4.75 17 4 19.25 1.75 21.75H8L12 18 16 21.75h6.25C20 19.25 19.25 17 19.25 13z full r=.4 w=0
-  key wide 0:1 .2:1.05:sine .45:.94:sine .7:1:sine 1:1 about=12,13
+  key wide 0:1 .2:1.08:sine .45:.84:sine .7:1:sine 1:1 about=12,13
   use faces-hands-skull over at=0,-1 scale=.92 held
   path M5.9 10.5C5.25 5 7.75 2 12 2s6.75 3 6.1 8.5L16.25 8 13.75 8.75 12 7.5 10 8.75 7.5 8z full only=outline r=.4 w=0 held
   path M5.9 10.5C5.25 5 7.75 2 12 2s6.75 3 6.1 8.5L16.25 8 13.75 8.75 12 7.5 10 8.75 7.5 8z full only=duo r=.4 w=0 held
@@ -955,11 +959,11 @@ icon goatee in=people tags=chin-beard,facial-hair,circle-beard,van-dyke,trim
   dot 9.5 10 1 held
   dot 14.5 10 1 held
   path M12 13.25c2.25 0 3.5 1 3.5 3.25 0 3-1.25 6-3.5 6s-3.5-3-3.5-6c0-2.25 1.25-3.25 3.5-3.25z full only=outline w=0
-  key tall 0:1 .2:1.08:sine .4:.95:sine .58:1:sine 1:1 about=12,13
+  key tall 0:1 .2:.76:sine .4:1.06:sine .58:1:sine 1:1 about=12,13
   path M12 13.25c2.25 0 3.5 1 3.5 3.25 0 3-1.25 6-3.5 6s-3.5-3-3.5-6c0-2.25 1.25-3.25 3.5-3.25z full only=duo w=0
-  key tall 0:1 .2:1.08:sine .4:.95:sine .58:1:sine 1:1 about=12,13
+  key tall 0:1 .2:.76:sine .4:1.06:sine .58:1:sine 1:1 about=12,13
   path M12 13.25c2.25 0 3.5 1 3.5 3.25 0 3-1.25 6-3.5 6s-3.5-3-3.5-6c0-2.25 1.25-3.25 3.5-3.25z body full over only=filled w=0
-  key tall 0:1 .2:1.08:sine .4:.95:sine .58:1:sine 1:1 about=12,13
+  key tall 0:1 .2:.76:sine .4:1.06:sine .58:1:sine 1:1 about=12,13
   line 11 16.5 13 16.5 cut
 
 icon long-beard in=people tags=wizard-beard,facial-hair,old-man,sage,bearded
@@ -1227,9 +1231,9 @@ icon head-profile in=people tags=side-view,face,silhouette,person,side-face
   motion 2800
   use faces-hands-profile held
   dot 15.75 9.75 1.15
-  play wink
+  play wink during=.1,.4
   path M8.75 13.5a2 2 0 1 1 .6-3.6c.8.55.75 1.6 0 2.2
-  key turn 0:0 .5:0 .56:-8:out .62:6 .68:0:sine 1:0 about=8.5,11.5
+  key turn 0:0 .42:0 .54:-20:sine .66:14:sine .78:-7:sine .88:0:sine 1:0 about=8.5,11.5
 
 icon head-question in=people tags=wonder,puzzled,quiz,unknown,mystery,curiosity
   motion 2300
