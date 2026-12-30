@@ -479,7 +479,7 @@ icon credit-card-shield in=finance tags=fraud-protection,secure,safe,payment,deb
 icon credit-card-refresh in=finance tags=renew,replace,autopay,payment,debit
   motion 2300
   use states-commerce-card
-  use sign-reload over at=6.5,5.5
+  use sign-reload over at=6.5,5.5 apart
   key turn 0:0 .14:-18 .75:360 1:360 about=18.5,17.5
 
 icon credit-card-star in=finance tags=rewards,points,premium,payment,debit
