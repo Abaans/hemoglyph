@@ -949,17 +949,6 @@ icon wetsuit in=clothing tags=diving,surfing,neoprene,scuba,triathlon fit=auto
   line 12 9.5 12 2.75
   key draw 0:1 .14:2:in .18:0:hold .58:1:out 1:1
 
-icon modest-swimsuit in=clothing tags=swimwear,muslim,swimsuit,hooded,beach fit=auto
-  motion 2800
-  path M12 .5C16.5 .5 18.25 3.5 18.25 7C18.25 9.5 17.5 10.75 16.75 12C20 12.5 22 14.25 22.5 17.5H1.5C2 14.25 4 12.5 7.25 12C6.5 10.75 5.75 9.5 5.75 7C5.75 3.5 7.5 .5 12 .5z body r=.3 held
-  ellipse 12 7.25 3.25 3.6 held
-  dot 10.75 6.9 .6 only=outline,duo held
-  dot 13.25 6.9 .6 only=outline,duo held
-  path M.75 18.5c1.9-1.5 3.7-1.5 5.6 0s3.7 1.5 5.65 0 3.7-1.5 5.6 0 3.7 1.5 5.65 0 line over
-  key x 0:0 .25:-.8 .75:.8 1:0 ease=sine
-  path M.75 22.5c1.9-1.5 3.7-1.5 5.6 0s3.7 1.5 5.65 0 3.7-1.5 5.6 0 3.7 1.5 5.65 0 line
-  key x 0:0 .25:.8 .75:-.8 1:0 ease=sine
-
 icon kimono in=clothing tags=japanese,robe,obi,traditional,yukata fit=auto
   motion 2400
   path M9 2.75h6l6.75 1.25v9.75H17V21.5H7V13.75H2.25V4z r=.6

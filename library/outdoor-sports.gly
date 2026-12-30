@@ -473,7 +473,7 @@ icon water-skiing in=sport tags=waterski,tow,rope,boat,lake fit=auto
   line 5 20.5 2.5 20.5
   play stream by=-2,0 delay=.45
 
-icon water-scooter in=sport tags=personal-watercraft,water-scooter,rider,sea,speed fit=auto
+icon water-scooter in=sport tags=personal-watercraft,rider,sea,speed fit=auto
   motion 1400
   circle 9.4 2.8 1.9 full w=0
   key turn 0:0 .25:-4 .6:3 1:0 ease=sine about=6,17

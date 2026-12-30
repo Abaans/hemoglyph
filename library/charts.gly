@@ -21,14 +21,6 @@ icon chart-population in=charts tags=age-pyramid,demographics,census,gender,peop
   poly 13.75 3.5 16.5 3.5 16.5 9 19 9 19 14.75 21.25 14.75 21.25 20.5 13.75 20.5 r=1
   key wide 0:1 .2:.7 .46:1:back 1:1 about=13.75,12 delay=.08
 
-icon chart-bullet in=charts tags=goal,target,kpi,progress,bar
-  motion 2400
-  rect 1 6 22 8.5 1 line held
-  rect 1 8.75 13 3 .5 full w=0
-  key wide 0:1 .15:.3 .42:1:out 1:1 about=1,10.25
-  rect 17.25 3.5 2.25 13.5 .75 full w=0 held
-  path M1 20.5V18.5M8.25 20.5V18.5M15.75 20.5V18.5M23 20.5V18.5M1 20.5H23 line w=.9 held
-
 icon chart-dumbbell in=charts tags=gap,before-after,difference,range,dot-plot
   motion 2400
   circle 5.5 5 2.25 line

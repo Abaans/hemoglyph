@@ -429,16 +429,6 @@ icon mitochondria in=science tags=mitochondrion,organelle,atp,energy,powerhouse
   path M5.12 12V10.25a1.375 1.375 0 0 1 2.75 0V14.5a1.375 1.375 0 0 0 2.75 0V9.5a1.375 1.375 0 0 1 2.75 0V14.5a1.375 1.375 0 0 0 2.75 0V9.5a1.375 1.375 0 0 1 2.75 0V12 turn=-20
   key tall 0:1 .25:.7:sine .5:1:sine .7:.85:sine .85:1:sine 1:1 about=12,12
 
-icon chloroplast in=science tags=photosynthesis,thylakoid,grana,organelle,plant fit=auto
-  motion 2800
-  path M1.5 1.5C10 .5 16.5 3 17.5 11.5 9 12.5 2 10 1.5 1.5z line held
-  line 1.5 1.5 9.5 7 line held
-  ellipse 14.75 16.75 9.5 7.25 body over held
-  path M9.25 13.5H12.5M9.25 16.75H12.5M9.25 20H12.5
-  key fade 0:1 .1:1 .2:.35:sine .4:1:sine 1:1
-  path M17 13.5H20.25M17 16.75H20.25M17 20H20.25
-  key fade 0:1 .25:1 .35:.35:sine .55:1:sine 1:1
-
 icon golgi-apparatus in=science tags=golgi-body,organelle,vesicle,secretion,cell
   motion 2800
   path M2.75 4.25C8.25 9.25 15.75 9.25 21.25 4.25 held

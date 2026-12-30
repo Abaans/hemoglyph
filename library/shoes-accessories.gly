@@ -1022,14 +1022,6 @@ icon sewing-needle in=clothing tags=needle,thread,eye,stitch,mending
   path M17.75 6.25C14 2 8 2.75 7 6s3 4 2 6.5-4 1.75-6 .5 line
   key draw 0:1 .1:1 .4:2:in .42:0:hold .74:1:out 1:1
 
-icon safety-pin in=clothing tags=pin,fasten,diaper,punk,clasp fit=auto
-  motion 2200
-  circle 5 17 2.25 line
-  line 6.6 15.4 16.5 5.5 line
-  path M14.9 4.1L17.9 2.6 21.4 6.1 19.9 9.1z full r=1.2 w=.6
-  line 7.2 17.4 20.5 13.75 line
-  key turn 0:0 .15:0 .4:-20:sine .6:-20 .85:0:sine 1:0 about=5,17
-
 icon sewing-pin in=clothing tags=straight-pin,ball-head,dressmaker,needle,hem
   motion 1900
   line 15.5 8 6.5 18.5 line
