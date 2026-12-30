@@ -317,7 +317,7 @@ priv fn Icon.speaks_of(i: Icon, list: str) -> bool {
 pub fn Library.feel(l: Library, icon: Icon) -> Felt {
     let ms = icon.motion_ms.to_f64()
     let out = Felt { name: icon.name.clone(), ms }
-    if !icon.moves() { return out }
+    if !l.moves(icon) { return out }
     let d = l.draw(icon, l.family.style(.Outline, l.family.drawn()))
     let back = l.root(icon, l.family.drawn()).undo()
     let n = std.f64.clamp((ms * RATE / 1000.0).round(), 24.0, 600.0).to_u64()

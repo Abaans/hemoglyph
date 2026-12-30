@@ -99,7 +99,7 @@ test "motion is applied, retimed and taken off" {
     let a = desk()
     a.on(.LayerPick { layer: 1 })
     a.on(.Motion { name: "spin" })
-    assert a.icon.moves() && a.playing
+    assert a.project.library.moves(a.icon) && a.playing
     a.on(.Motion { name: "pulse" })
     let t = a.tracks(.Some(1))
     assert t[0].keys.len() >= 3
@@ -107,7 +107,7 @@ test "motion is applied, retimed and taken off" {
     a.on(.KeyDone)
     assert a.tracks(.Some(1))[0].keys[1].t == 0.7
     a.on(.MotionOff)
-    assert !a.icon.moves()
+    assert !a.project.library.moves(a.icon)
 }
 
 test "searching narrows the shelf" {

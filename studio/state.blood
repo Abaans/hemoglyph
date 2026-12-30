@@ -270,7 +270,7 @@ pub fn App.pick(mut a: App, icon: u64) {
     a.pen_base = .None
     a.typing = .None
     a.t = 0.0
-    if !a.icon.moves() { a.playing = false }
+    if !a.project.library.moves(a.icon) { a.playing = false }
     a.changed()
 }
 
@@ -796,7 +796,7 @@ pub fn App.on(mut a: App, move msg: Msg) {
         .Bump { slot, by } => a.set_number(slot, (if slot == .Millis { a.icon.motion_ms.to_f64() } else { a.measure(slot) }) + by, "bump-$slot")
         .AlignTo { edge } => a.align(edge)
         .Play => {
-            if !a.icon.moves() {
+            if !a.project.library.moves(a.icon) {
                 a.tab = .Motion
                 a.say("Pick a motion first.", false)
                 return
@@ -822,7 +822,7 @@ pub fn App.on(mut a: App, move msg: Msg) {
         }
         .MotionOff => {
             a.set_tracks(a.owner(), [])
-            a.playing = a.playing && a.icon.moves()
+            a.playing = a.playing && a.project.library.moves(a.icon)
             a.t = 0.0
             a.commit("")
         }

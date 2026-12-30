@@ -92,7 +92,7 @@ pub fn build(l: hemoglyph.Library, only: Vec<u64>, p: Plan) -> Built needs { std
     let m = Manifest { library: l.family.name.clone(), author: l.family.author.clone(), license: l.family.license.clone(), grid: l.family.grid, count: only.len(), variants: [k.2.clone() for k in kinds], icons: [] }
     for i in only {
         let x = l.icons[i]
-        m.icons.push(ManifestIcon { name: x.name.clone(), group: x.group.clone(), tags: x.tags.clone(), motion_ms: if x.moves() { x.motion_ms } else { 0 }, looks: [k.name() for k in p.looks] })
+        m.icons.push(ManifestIcon { name: x.name.clone(), group: x.group.clone(), tags: x.tags.clone(), motion_ms: if l.moves(x) { x.motion_ms } else { 0 }, looks: [k.name() for k in p.looks] })
     }
     put(mut last, "${p.out}/manifest.json", std.bytes.of_str(std.json.encode(m)))
     b.files += last.files
@@ -112,9 +112,9 @@ priv fn one(l: hemoglyph.Library, icon: hemoglyph.Icon, kinds: Vec<(hemoglyph.Lo
             match f {
                 "svg" => put(mut d, "${p.out}/svg/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, hemoglyph.SvgOptions { expand: p.expand, digits: l.family.digits })))
                 "png" => for s in p.sizes { put(mut d, "${p.out}/png/$dir-$s/${icon.name}.png", drawing.cover(s, .None).canvas(ink).png()) }
-                "motion" if icon.moves() => put(mut d, "${p.out}/motion/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, hemoglyph.SvgOptions { motion: true, play: p.play, digits: l.family.digits })))
-                "lottie" if icon.moves() => put(mut d, "${p.out}/lottie/$dir/${icon.name}.json", std.bytes.of_str(drawing.lottie(icon, 240)))
-                "apng" if icon.moves() => for s in p.sizes { put(mut d, "${p.out}/apng/$dir-$s/${icon.name}.png", drawing.apng(icon, s, p.fps, ink)) }
+                "motion" if l.moves(icon) => put(mut d, "${p.out}/motion/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, hemoglyph.SvgOptions { motion: true, play: p.play, digits: l.family.digits })))
+                "lottie" if l.moves(icon) => put(mut d, "${p.out}/lottie/$dir/${icon.name}.json", std.bytes.of_str(drawing.lottie(icon, 240)))
+                "apng" if l.moves(icon) => for s in p.sizes { put(mut d, "${p.out}/apng/$dir-$s/${icon.name}.png", drawing.apng(icon, s, p.fps, ink)) }
                 "sprite" => {
                     let s = drawing.svg(icon, look, hemoglyph.SvgOptions { expand: p.expand, digits: l.family.digits })
                     let from = s.find("viewBox") ?? 0

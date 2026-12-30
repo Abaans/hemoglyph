@@ -690,3 +690,11 @@ test "a flat thing that flips shows its far side, and its line stays whole edge 
     for (t, x) in want { assert (pose_at(d.marks[0].tracks, t, pt(12.0, 12.0)).place.apply(pt(4.0, 12.0)).x - x).abs() < 0.05 }
     assert (thickness(body, 0.175, 12.0, 6.0, 18.0) - 1.5).abs() < 0.15
 }
+
+test "an icon that moves only through an icon it uses still moves" {
+    let l = only("icon a in=x tags=y,z\n  motion 900\n  circle 12 12 6\n  play pulse\n\nicon b in=x tags=y,z\n  motion 900\n  use a\n  line 2 22 22 22 held\n")
+    let b = l.icons[1]
+    assert l.moves(b)
+    assert !codes(l.inspect(b).findings).contains("motion.none")
+    assert l.draw(b, l.family.style(.Outline, 1.5)).svg(b, .Outline, SvgOptions { motion: true }).contains("@keyframes")
+}

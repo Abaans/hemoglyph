@@ -424,8 +424,22 @@ pub fn pose_at(tracks: Vec<Track>, t: f64, center: Pt) -> Pose {
     p
 }
 
-pub fn Icon.moves(i: Icon) -> bool {
-    if !i.tracks.is_empty() { return true }
-    for l in i.layers { if !l.tracks.is_empty() { return true } }
+/// Whether anything in the icon moves, itself or through an icon it uses.
+pub fn Library.moves(l: Library, icon: Icon) -> bool { moving(l, icon, 0) }
+
+priv fn moving(l: Library, icon: Icon, depth: u64) -> bool {
+    if depth > 8 { return false }
+    if !icon.tracks.is_empty() { return true }
+    for y in icon.layers {
+        if !y.tracks.is_empty() { return true }
+        if y.shape is .Use(name) {
+            if l.drawing(name) is .Some(used) { if moving(l, used, depth + 1) { return true } }
+        }
+    }
+    false
+}
+
+pub fn Drawing.moves(d: Drawing) -> bool {
+    for m in d.marks { if !m.tracks.is_empty() { return true } }
     false
 }

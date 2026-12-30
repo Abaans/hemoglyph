@@ -203,7 +203,7 @@ pub fn Drawing.svg(d: Drawing, icon: Icon, look: Look, o: SvgOptions) -> str {
     let g = short(d.grid, 2)
     let px = match o.size { .Some(n) => "$n", .None => g.clone() }
     let head = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"$px\" height=\"$px\" viewBox=\"0 0 $g $g\""
-    if o.motion && icon.moves() { 
+    if o.motion && d.moves() {
         let root = match o.play { .Loop => "", _ => " class=\"${motion_id(icon, look)}\"" }
         return "$head$root fill=\"currentColor\">${motion_body(d, icon, look, o)}</svg>\n"
     }

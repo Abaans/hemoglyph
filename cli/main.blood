@@ -456,7 +456,7 @@ pub struct SheetOut { pub ok: bool, pub out: str, pub width: u64, pub height: u6
 @derive(std.Json)
 pub struct FmtOut { pub ok: bool, pub changed: Vec<str> }
 
-priv fn icon_out(i: hemoglyph.Icon) -> IconOut { IconOut { name: i.name.clone(), group: i.group.clone(), tags: i.tags.clone(), layers: i.layers.len(), motion_ms: if i.moves() { i.motion_ms } else { 0 } } }
+priv fn icon_out(l: hemoglyph.Library, i: hemoglyph.Icon) -> IconOut { IconOut { name: i.name.clone(), group: i.group.clone(), tags: i.tags.clone(), layers: i.layers.len(), motion_ms: if l.moves(i) { i.motion_ms } else { 0 } } }
 
 priv fn run(v: Verb) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { hemoglyph.store.Refused, Faulty } {
     match v {
@@ -518,7 +518,7 @@ priv fn check(o: CheckOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
 
 priv fn feel(o: FeelOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { hemoglyph.store.Refused } {
     let p = hemoglyph.store.open(o.library)?
-    let only = [i for i in picked(p, o.only)? if p.library.icons[i].moves()]
+    let only = [i for i in picked(p, o.only)? if p.library.moves(p.library.icons[i])]
     let start = std.perf.now_ns()
     let all = p.feel(only)
     let ms = (std.perf.now_ns() - start).to_f64() / 1000000.0
@@ -542,7 +542,7 @@ priv fn list(o: ListOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { hemo
     let p = hemoglyph.store.open(o.library)?
     let hits = hemoglyph.store.search(p.library, std.text.join(o.words, " "))
     if o.json {
-        say_json(ListOut { ok: true, library: p.library.family.name.clone(), count: hits.len(), icons: [icon_out(p.library.icons[i]) for i in hits], parts: [x.name.clone() for x in p.library.parts] })
+        say_json(ListOut { ok: true, library: p.library.family.name.clone(), count: hits.len(), icons: [icon_out(p.library, p.library.icons[i]) for i in hits], parts: [x.name.clone() for x in p.library.parts] })
     } else {
         for i in hits { say("${p.library.icons[i].name}\t${p.library.icons[i].group}\t${std.text.join(p.library.icons[i].tags, ",")}\n") }
         if hits.is_empty() { std.sys.Stdio.eprintln(if p.library.icons.is_empty() { "`${o.library}` holds no icons yet" } else { "nothing matches; try one shorter word" }) }
@@ -561,7 +561,7 @@ priv fn show(o: OneOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { hemog
     if o.json {
         let d = l.draw(icon, l.family.style(.Outline, l.family.drawn()))
         let file = p.holders(o.icon)[0].clone()
-        say_json(ShowOut { ok: true, kind: if is_icon { "icon" } else { "part" }, file, icon: icon_out(icon), recipe, svg: d.svg(icon, .Outline, hemoglyph.SvgOptions { digits: l.family.digits }) })
+        say_json(ShowOut { ok: true, kind: if is_icon { "icon" } else { "part" }, file, icon: icon_out(p.library, icon), recipe, svg: d.svg(icon, .Outline, hemoglyph.SvgOptions { digits: l.family.digits }) })
     } else {
         say(recipe)
     }
@@ -718,7 +718,7 @@ priv fn render(o: RenderOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { 
     if o.fps == 0 || o.fps > 120 { fail refuse("fps must be from 1 to 120") }
     let bad = faults(p, o.icon)
     if !bad.is_empty() { fail Faulty { why: "`${o.icon}` has recipe errors; fix them first", findings: bad } }
-    if o.format is "motion" | "apng" | "lottie" && !icon.moves() { fail refuse("`${icon.name}` has no motion; add `play pulse` or a `key` line") }
+    if o.format is "motion" | "apng" | "lottie" && !p.library.moves(icon) { fail refuse("`${icon.name}` has no motion; add `play pulse` or a `key` line") }
     let picture = o.format is "png" | "apng"
     if picture && o.out is .None && (o.json || std.sys.Stdio.is_tty(1)) { fail refuse("${o.format} is not text; name a file with -o ${icon.name}.png") }
     let d = l.draw(icon, l.family.style(look, width))
@@ -783,7 +783,7 @@ priv fn build(o: BuildOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
 priv fn sheet(o: SheetOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { hemoglyph.store.Refused } {
     let p = hemoglyph.store.open(o.library)?
     if p.library.icons.is_empty() { fail refuse("`${o.library}` holds no icons; add some with `hemoglyph apply`") }
-    let all = [i for i in picked(p, o.only)? if o.moments == 0 || p.library.icons[i].moves()]
+    let all = [i for i in picked(p, o.only)? if o.moments == 0 || p.library.moves(p.library.icons[i])]
     if all.is_empty() { fail refuse("none of these icons moves; add `play` or `key` lines first") }
     if o.moments > 60 { fail refuse("--moments goes up to 60") }
     let only: Vec<u64> = []

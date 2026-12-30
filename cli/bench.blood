@@ -96,7 +96,7 @@ priv fn bench(o: BenchOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
     for i in l.icons {
         authored.layers += i.layers.len()
         if !i.group.is_empty() { groups.insert(i.group.clone()) }
-        if i.moves() { authored.moving += 1 }
+        if l.moves(i) { authored.moving += 1 }
     }
     for i in l.parts { authored.layers += i.layers.len() }
     for t in texts { authored.bytes += t.len() }
