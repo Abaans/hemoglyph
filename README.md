@@ -12,7 +12,7 @@ Hemoglyph draws icons from short text recipes. You draw an icon once, as lines o
 
 There is a native Mac app for people and a command for agents. Both use the same engine and the same files, so you can fix by hand what an agent drew, and the other way round.
 
-It comes with **1,618 icons**, 349 of them animated. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 2.6 MB download.
+It comes with **1,618 icons**, 349 of them animated. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 2.8 MB download.
 
 ![One recipe drawn in three looks and three weights](docs/images/looks.svg)
 
