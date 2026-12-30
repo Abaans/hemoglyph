@@ -1,0 +1,830 @@
+# A person walking, held still. The same figure as `walking`.
+part signs-maps-walker
+  circle 13.2 4.1 1.9 full w=0
+  path M12.03 9.24L11.47 12.96 line w=2
+  path M11.4 13.4L14.4 16.6 15.3 20.6 line r=.5 w=1.4
+  path M11.4 13.4L10.4 17 7.8 20.6 line r=.5 w=1.4
+  path M12.1 8.8L8.9 9.7 8.1 13.1 line r=.5 w=1.4
+  path M12.1 8.8L14.4 11.3 17.2 12.4 line r=.5 w=1.4
+
+# The bicycle of the set, held still.
+part signs-maps-bicycle
+  circle 6 15.5 3.75 line
+  circle 18.25 15.5 3.75 line
+  path M6 15.5H11.75L15.9 8.5H9.36 line
+  path M8.25 5.25l3.5 10.25 line
+  path M18.25 15.5L14.75 4.5h2.9a1.6 1.6 0 0 1 0 3.2 line
+  line 6.75 5.25 9.75 5.25
+
+# A car from the side, for small sizes. The wheels keep a gap that shrinks with the car.
+part signs-maps-car
+  path M5.25 17h-1a1.5 1.5 0 0 1-1.5-1.5v-2.25a2 2 0 0 1 1.6-1.95L7 10.75l2.4-3.7A2.25 2.25 0 0 1 11.3 6h3.6a2.25 2.25 0 0 1 2 1.2l1.85 3.55l.9.2a2 2 0 0 1 1.6 1.95v2.6a1.5 1.5 0 0 1-1.5 1.5h-1 body
+  line 9.25 17 14.75 17
+  circle 7.25 17 2 line only=outline
+  circle 16.75 17 2 line only=outline
+  circle 7.25 17 2 hole only=duo
+  circle 16.75 17 2 hole only=duo
+  circle 7.25 17.5 4 hole only=filled w=0
+  circle 16.75 17.5 4 hole only=filled w=0
+  circle 7.25 17.25 2.4 body only=filled w=0
+  circle 16.75 17.25 2.4 body only=filled w=0
+
+# The frame of a warning sign, point up.
+part signs-maps-triangle
+  poly 12 1.75 22.75 20.25 1.25 20.25 r=2.25
+
+# The frame of a warning sign, on its corner.
+part signs-maps-diamond
+  poly 12 1.75 22.25 12 12 22.25 1.75 12 r=2
+
+# The ring of a sign that forbids or orders.
+part signs-maps-ring
+  circle 12 12 9.25
+
+# A small car seen from behind.
+part signs-maps-minicar
+  path M10 9.25L9.25 11.5V15.25H10.75V14.5H13.25V15.25H14.75V11.5L14 9.25z full r=.75 w=0
+
+part signs-maps-halt
+  path M8.4 15V8.75a1.1 1.1 0 0 1 1.9-.75V7.25a1.1 1.1 0 0 1 1.9-.4 1.1 1.1 0 0 1 1.9.4V8a1.1 1.1 0 0 1 1.9.75V14.25a3.5 3.5 0 0 1-3.5 3.5H11.75C10.5 17.75 9.6 17.25 9 16.5L6.35 13.1a.95.95 0 0 1 1.45-1.2L8.4 12.5z full w=0
+
+icon yield-sign in=places tags=give-way,road-sign,traffic,triangle,priority
+  motion 2200
+  poly 2.75 2.75 21.25 2.75 12 17.5 r=2
+  key turn 0:0 .06:0 .14:-4:sine .28:3:sine .42:-2:sine .56:1:sine .68:0:sine 1:0 about=12,21.25
+  poly 9 6.25 15 6.25 12 11 full r=.5 w=0
+  key turn 0:0 .06:0 .14:-4:sine .28:3:sine .42:-2:sine .56:1:sine .68:0:sine 1:0 about=12,21.25
+  line 12 17 12 21.25 line
+  key turn 0:0 .06:0 .14:-4:sine .28:3:sine .42:-2:sine .56:1:sine .68:0:sine 1:0 about=12,21.25
+
+icon stop-sign in=places tags=octagon,halt,hand,road-sign,traffic
+  motion 1800
+  poly 8.17 2.75 15.83 2.75 21.25 8.17 21.25 15.83 15.83 21.25 8.17 21.25 2.75 15.83 2.75 8.17 r=1
+  use signs-maps-halt
+  key scale 0:1 .15:.86:sine .3:1.08:out .42:1:sine 1:1 about=12,12
+
+icon no-parking in=places tags=parking-ban,road-sign,forbidden,tow-away,prohibited
+  motion 1800
+  use signs-maps-ring held
+  path M9 17.25V6.75H12.75a3.5 3.5 0 0 1 0 7H9 held
+  line 5.5 5.5 18.5 18.5
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon no-stopping in=places tags=clearway,no-standing,road-sign,forbidden,prohibited
+  motion 2000
+  use signs-maps-ring held
+  line 5.5 5.5 18.5 18.5
+  key draw 0:0 .3:1 .88:1 1:2:in
+  line 18.5 5.5 5.5 18.5
+  key draw 0:0 .3:0 .6:1 .88:1 1:2:in
+
+icon speed-limit in=places tags=maximum-speed,fifty,road-sign,traffic,slow-down
+  motion 2400
+  use signs-maps-ring
+  path M10 8.5H7L6.75 11.75c.5-.4 1.1-.5 1.6-.5a2.1 2.1 0 0 1 0 4.25c-.9 0-1.6-.3-2-.9 cut
+  play tumble during=0,.5
+  rect 13.25 8.5 4.25 7 2.1 cut
+  play tumble during=.12,.62
+
+icon end-of-limit in=places tags=derestriction,no-more-restrictions,road-sign,national-speed-limit,all-clear
+  motion 2200
+  use signs-maps-ring held
+  line 3.7 16.1 16.1 3.7
+  key draw 0:0 .3:1 .88:1 1:2:in
+  line 5.5 18.5 18.5 5.5
+  key draw 0:0 .12:0 .42:1 .88:1 1:2:in
+  line 7.9 20.3 20.3 7.9
+  key draw 0:0 .24:0 .54:1 .88:1 1:2:in
+
+icon no-overtaking in=places tags=no-passing,two-cars,road-sign,forbidden,traffic
+  motion 2600
+  use signs-maps-ring held
+  use signs-maps-minicar at=-3.6,.5
+  key y 0:0 .1:0 .35:-2.5:sine .55:-2.5 .8:0:sine 1:0
+  use signs-maps-minicar at=3.6,.5 held
+
+icon no-u-turn in=places tags=no-turning-back,road-sign,forbidden,hairpin,traffic
+  motion 1800
+  use signs-maps-ring held
+  path M9 16.75V10.25a3 3 0 0 1 6 0V14.5 held
+  line 12.75 12.75 15 15 17.25 12.75 held
+  line 5.5 5.5 18.5 18.5
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon no-left-turn in=places tags=turn-ban,road-sign,forbidden,traffic,direction
+  motion 1800
+  use signs-maps-ring held
+  path M15 17.25V11.75a2.75 2.75 0 0 0-2.75-2.75H7.25 held
+  line 9.25 7 7.25 9 9.25 11 held
+  line 18.5 5.5 5.5 18.5
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon one-way-sign in=places tags=one-way,street,road-sign,arrow,direction
+  motion 2200
+  rect 2.75 3.25 18.5 9.5 2.25
+  path M6.5 8H17.25M14.25 5.5L17.25 8 14.25 10.5 inside=3.25,3.25,20.75,12.75
+  key x 0:0 .1:0 .38:15:in .39:-15:hold .72:0:out 1:0
+  line 12 12.75 12 21.25 line
+
+icon two-way-traffic in=places tags=oncoming-traffic,road-sign,both-directions,arrows,warning
+  motion 2400
+  use signs-maps-diamond
+  path M9.25 8V15.75M7.25 13.75L9.25 15.75 11.25 13.75
+  key y 0:0 .1:-.75:sine .3:1:sine .55:0:sine 1:0
+  path M14.75 16V8.25M12.75 10.25L14.75 8.25 16.75 10.25
+  key y 0:0 .1:.75:sine .3:-1:sine .55:0:sine 1:0
+
+icon priority-road in=places tags=right-of-way,main-road,road-sign,diamond,yellow
+  motion 2400
+  use signs-maps-diamond
+  poly 12 7 17 12 12 17 7 12 full r=1 w=0
+  key scale 0:1 .15:.7:sine .35:1.12:out .5:1:sine 1:1
+
+icon give-way-to-oncoming in=places tags=oncoming-priority,narrow-road,road-sign,yield,arrows
+  motion 2800
+  use signs-maps-ring
+  path M9 7.5V15.75M7 13.75L9 15.75 11 13.75
+  key y 0:0 .1:0 .3:1.25:sine .5:0:sine 1:0
+  poly 15 7 18 11 16.1 11 16.1 16.5 13.9 16.5 13.9 11 12 11 full r=.4 w=0
+  key y 0:0 .5:0 .7:-1.25:sine .9:0:sine 1:0
+
+icon curve-ahead in=places tags=bend,road-sign,warning,turn,dangerous-curve
+  motion 2000
+  use signs-maps-diamond
+  path M9.25 16.5V15.5c0-2.5 4.5-2.5 4.5-5V7.25
+  key draw 0:0 .45:1 .88:1 1:2:in
+  line 11.5 9.5 13.75 7.25 16 9.5
+  key fade 0:0 .38:0 .45:1 .92:1 1:0
+
+icon winding-road-sign in=places tags=series-of-bends,road-sign,warning,curves,twisty
+  motion 2200
+  use signs-maps-triangle
+  path M11 17.5c3-1.25 3-2.5 1-3.5s-2.5-2.5 1-4.25 w=1.3
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon steep-hill in=places tags=steep-descent,gradient,slope,road-sign,downhill fit=auto
+  motion 2600
+  poly 2.75 11.75 21.25 20.75 2.75 20.75 r=1.25
+  use signs-maps-car at=2.2,-2.6 scale=.66 turn=26
+  key x 0:0 .1:-.9:sine .5:1.6:in .8:0:sine 1:0
+  key y 0:0 .1:-.44:sine .5:.78:in .8:0:sine 1:0
+
+icon dead-end in=places tags=no-through-road,cul-de-sac,road-sign,no-exit,blocked
+  motion 2200
+  rect 3.75 3.75 16.5 16.5 3
+  line 12 17 12 11 w=1.4
+  key draw 0:0 .3:1:in .88:1 1:2:in
+  rect 7 6.75 10 3.25 .75 full w=0
+  key y 0:0 .29:0 .35:-.9:out .48:.3:sine .58:0:sine 1:0
+
+icon road-works-sign in=places tags=men-at-work,construction,road-sign,digging,warning
+  motion 2200
+  use signs-maps-triangle
+  circle 11.5 8.4 1.3 full w=0
+  path M10.9 11.6L10 14.2 w=1.5 held
+  line 10 14.2 11.6 17.4 held
+  line 10 14.2 8 17.4 held
+  path M11.1 11.4L12.6 13.2 15.6 16.6 apart
+  key turn 0:0 .1:0 .35:-20:sine .5:-20 .65:5:fall .75:0:sine 1:0 about=11.1,11.4
+  path M14 17.6c.5-1.6 2.75-1.6 3.5 0z full w=0 apart
+
+icon falling-rocks in=places tags=rockfall,landslide,road-sign,cliff,warning
+  motion 2200
+  use signs-maps-triangle
+  path M6 17.6L9.25 11.75 10.5 12.5 9.75 14.5 11.25 17.6z full r=.4 w=0
+  poly 12 9.5 13.75 9.9 13.6 11.6 11.75 11.4 full r=.3 w=0
+  play drip by=1.25,6
+  poly 15.25 13.5 17 14 16.6 15.9 14.8 15.5 full r=.3 w=0
+  play drip by=.75,3 delay=.45
+
+icon speed-bump in=places tags=speed-hump,traffic-calming,sleeping-policeman,slow-down,bumpy-road fit=auto
+  motion 2200
+  use signs-maps-car at=0,-4 scale=.75
+  key y 0:0 .15:0 .3:-1.5:throw .45:0:fall .55:-.6:throw .63:0:fall 1:0
+  key turn 0:0 .15:0 .24:-7:sine .38:6:sine .48:0:sine 1:0 about=12,10
+  path M2.75 20.25H5.5C8 20.25 8.75 17 12 17S16 20.25 18.5 20.25H21.25 line
+
+icon slippery-road in=places tags=skid,slick,road-sign,wet-road,loss-of-control fit=auto
+  motion 2000
+  use road-vehicles-mini-rear at=0,-1
+  play ring by=11 about=12,4
+  path M8 16.5c-2 1-2 2 0 2.75s2 1.75 0 2.75
+  key draw 0:0 .4:1 .88:1 1:2:in
+  path M16 16.5c-2 1-2 2 0 2.75s2 1.75 0 2.75
+  key draw 0:0 .4:1 .88:1 1:2:in
+
+icon children-crossing in=places tags=school-crossing,kids,road-sign,slow-down,warning
+  motion 1200
+  use signs-maps-diamond
+  circle 9.5 7.75 1.3 full w=0
+  key y 0:0 .25:-.5:sine .5:0:sine .75:-.5:sine 1:0:sine
+  line 9.5 11.4 9.5 13 w=1.5
+  key y 0:0 .25:-.5:sine .5:0:sine .75:-.5:sine 1:0:sine
+  path M9.5 13L8 16
+  key turn 0:0 .5:-52:sine 1:0:sine about=9.5,13
+  path M9.5 13L11 16
+  key turn 0:0 .5:52:sine 1:0:sine about=9.5,13
+  circle 14.75 9.5 1.2 full w=0
+  key y 0:0 .25:-.5:sine .5:0:sine .75:-.5:sine 1:0:sine
+  line 14.75 12.75 14.75 14 w=1.4
+  key y 0:0 .25:-.5:sine .5:0:sine .75:-.5:sine 1:0:sine
+  path M14.75 14L13.5 16
+  key turn 0:0 .5:-52:sine 1:0:sine about=14.75,14
+  path M14.75 14L16 16
+  key turn 0:0 .5:52:sine 1:0:sine about=14.75,14
+
+icon crossroads-sign in=places tags=intersection,junction,road-sign,crossing-ahead,warning
+  motion 2000
+  use signs-maps-triangle
+  line 12 8.75 12 17.5 w=1.4
+  key draw 0:0 .35:1 .88:1 1:2:in
+  line 8 13.5 16 13.5 w=1.4
+  key draw 0:0 .25:0 .55:1 .88:1 1:2:in
+
+icon traffic-lights-ahead in=places tags=signals-ahead,road-sign,red-light,warning,junction
+  motion 3000
+  use signs-maps-diamond
+  dot 12 7.25 1.6
+  key fade 0:1 .38:1 .4:.25 .97:.25 1:1
+  dot 12 12 1.6
+  key fade 0:.25 .77:.25 .8:1 .97:1 1:.25
+  dot 12 16.75 1.6
+  key fade 0:.25 .38:.25 .4:1 .77:1 .8:.25 1:.25
+
+icon road-tunnel in=places tags=tunnel-sign,underpass,portal,road-sign,headlights
+  motion 2800
+  path M3 20.75V11.75a9 9 0 0 1 18 0V20.75z r=1.5
+  path M7 20.75V12a5 5 0 0 1 10 0V20.75
+  use signs-maps-minicar at=0,4
+  key scale 0:1 .1:1 .6:.25:out .66:.25 1:1:sine about=12,13.5
+
+icon low-clearance in=places tags=height-limit,headroom,bridge-height,road-sign,overhead
+  motion 2200
+  use signs-maps-ring held
+  poly 9.25 5.5 14.75 5.5 12 9 full r=.5 w=0
+  key y 0:0 .1:0 .3:.9:sine .5:0:sine 1:0
+  line 7.5 12 16.5 12 held
+  poly 9.25 18.5 14.75 18.5 12 15 full r=.5 w=0
+  key y 0:0 .1:0 .3:-.9:sine .5:0:sine 1:0
+
+icon no-trucks in=places tags=no-lorries,no-heavy-vehicles,road-sign,forbidden,weight-ban fit=auto
+  motion 1800
+  use road-vehicles-box-truck at=0,.5 held
+  use travel-wheel at=-4.75,5.5 held
+  use travel-wheel at=4.75,5.5 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon no-bicycles in=places tags=no-cycling,road-sign,forbidden,dismount,prohibited
+  motion 1800
+  use signs-maps-bicycle at=0,.75 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon no-pedestrians in=places tags=no-walking,road-sign,forbidden,keep-out,prohibited
+  motion 1800
+  use signs-maps-walker at=.75,-.5 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon shared-lane in=places tags=sharrow,bike-lane,cycle-route,road-marking,chevrons fit=auto
+  motion 1800
+  line 7 5 12 1.5 17 5
+  key y 0:0 .15:0 .3:-.75:out .5:0:sine 1:0
+  line 7 8.25 12 4.75 17 8.25
+  key y 0:0 .08:0 .23:-.75:out .43:0:sine 1:0
+  circle 6 18 3.25 line held
+  circle 18 18 3.25 line held
+  path M6 18H11.5L15.1 11.25H9L11.5 18 line held
+  path M18 18L14.9 10.25H17 line held
+
+icon keep-right in=places tags=pass-this-side,mandatory,road-sign,arrow,island
+  motion 1900
+  use signs-maps-ring
+  path M7.75 7.75L15.75 15.75M9.5 15.75H15.75V9.5
+  key x 0:0 .15:-.75:sine .35:1.1:out .55:0:sine 1:0
+  key y 0:0 .15:-.75:sine .35:1.1:out .55:0:sine 1:0
+
+icon motorway in=places tags=highway,freeway,expressway,overpass,road-sign
+  motion 1600
+  path M8.75 3.25L4 20.75 line held
+  path M15.25 3.25L20 20.75 line held
+  line 12 12.5 12 14.75 inside=0,10.5,24,21
+  play stream by=0,5
+  line 12 17.5 12 19.75 inside=0,10.5,24,21
+  play stream by=0,5 delay=.5
+  line 2.75 8.25 21.25 8.25 over w=1.4 held
+
+icon route-shield in=places tags=highway-number,road-number,interstate,motorway,badge
+  motion 2400
+  path M5.5 3.25C7.75 4.5 10 4.5 12 3.25c2 1.25 4.25 1.25 6.5 0l2.25 2.75c-1 2-1 3.75-.25 6C21.75 15.75 17 19 12 21 7 19 2.25 15.75 3.5 12c.75-2.25.75-4-.25-6z r=.75
+  path M8.5 9H12.75L9.75 16 cut
+  key draw 0:0 .4:1 .88:1 1:2:in
+  line 15 9 15 16
+  key draw 0:0 .3:0 .55:1 .88:1 1:2:in
+
+icon gantry-sign in=places tags=overhead-sign,highway,motorway,lane-direction,exit
+  motion 2200
+  path M3 20.75V5.25a1.5 1.5 0 0 1 1.5-1.5H19.5a1.5 1.5 0 0 1 1.5 1.5V20.75 line
+  rect 6.5 3.75 11 10.5 1.75 body
+  path M12 6.25V11.5M9.75 9.25L12 11.5 14.25 9.25
+  key y 0:0 .15:-.5:sine .35:.75:out .55:0:sine 1:0
+
+icon detour-sign in=places tags=diversion,alternative-route,bypass,road-sign,roadworks
+  motion 2200
+  rect 2.75 4.25 18.5 15.5 2.5
+  rect 10 12.75 4 4 .75 full w=0
+  path M6.25 16.5V11.5a3 3 0 0 1 3-3H17
+  key draw 0:0 .45:1 .88:1 1:2:in
+  line 14.75 6.25 17 8.5 14.75 10.75
+  key fade 0:0 .38:0 .45:1 .92:1 1:0
+
+icon road-closed in=places tags=barrier,roadblock,no-access,striped-board,construction
+  motion 2400
+  rect 2.75 6.25 18.5 6 1.5
+  line 9 6.25 6 12.25
+  line 14 6.25 11 12.25
+  line 19 6.25 16 12.25
+  line 6.25 12.25 6.25 20.75 line
+  line 17.75 12.25 17.75 20.75 line
+  line 3.75 20.75 8.75 20.75 line
+  line 15.25 20.75 20.25 20.75 line
+  circle 6.25 3.75 1.25 full w=0
+  key fade 0:1 .4:1 .45:.2 .9:.2 1:1
+  circle 17.75 3.75 1.25 full w=0
+  key fade 0:.2 .4:.2 .45:1 .9:1 1:.2
+
+icon chevron-board in=places tags=sharp-bend,curve-marker,road-sign,arrows,deviation
+  motion 1800
+  rect 2.75 6 18.5 12 2
+  poly 5 8.75 7 8.75 9.75 12 7 15.25 5 15.25 7.75 12 full r=.3 w=0
+  key fade 0:1 .1:1 .15:.2 .3:.2 .4:1 1:1
+  poly 10 8.75 12 8.75 14.75 12 12 15.25 10 15.25 12.75 12 full r=.3 w=0
+  key fade 0:1 .1:1 .15:.2 .42:.2 .52:1 1:1
+  poly 15 8.75 17 8.75 19.25 12 17 15.25 15 15.25 17.25 12 full r=.3 w=0
+  key fade 0:1 .1:1 .15:.2 .54:.2 .64:1 1:1
+
+icon blue-zone in=places tags=parking-disc,arrival-time,parking-clock,time-limit
+  motion 2800
+  rect 3.75 2.75 16.5 18.5 2.5
+  path M10.5 10.25V5.5H12.25a1.5 1.5 0 0 1 0 3H10.5 held
+  path M6.75 18.25V17a5.25 4.5 0 0 1 10.5 0V18.25z full r=.5 w=0
+  line 12 17.5 12 14.75 cut w=.9
+  key turn 0:0 .1:0 .4:50:sine .6:50 .85:0:sine 1:0 about=12,17.5
+
+icon street-sign in=places tags=street-name,road-name,crossroads,address,corner
+  motion 2600
+  rect 2.75 3 18.5 6 1.25
+  key wide 0:1 .1:1 .22:.82:sine .34:1.05:sine .46:.96:sine .56:1:sine 1:1 about=12,6
+  line 7 6 17 6
+  key wide 0:1 .1:1 .22:.82:sine .34:1.05:sine .46:.96:sine .56:1:sine 1:1 about=12,6
+  line 12 9 12 11.5 line
+  rect 6.75 11.5 10.5 5.5 1.25 body
+  key wide 0:1 .14:1 .26:1.25:sine .38:.9:sine .5:1.05:sine .6:1:sine 1:1 about=12,14
+  line 12 17 12 21.25 line
+
+icon traffic-mirror in=places tags=convex-mirror,blind-corner,road-safety,driveway,reflection
+  motion 3000
+  circle 12 10 5.75 body
+  use signs-maps-minicar at=0,-2.25 scale=.85
+  key scale 0:1 .05:1 .3:.35:in .4:.35 .75:1:out 1:1 about=12,10
+  line 12 15.75 12 21.25 line
+  path M3.75 9a8.3 8.3 0 0 1 16.5 0 line
+
+icon low-flying-aircraft in=places tags=airport-nearby,planes-overhead,road-sign,runway,warning
+  motion 2600
+  use signs-maps-triangle
+  path M12 7.75c.8 0 1.1 1 1.1 2v2.4l3.9 2.6v1.6l-3.9-1.25v1.5l1.4 1v1H9.5v-1l1.4-1v-1.5L7 16.35v-1.6l3.9-2.6v-2.4c0-1 .3-2 1.1-2z full r=.3 w=0
+  key turn 0:0 .15:-7:sine .4:6:sine .6:0:sine 1:0 about=12,14
+  key y 0:0 .15:.4:sine .4:-.5:sine .6:0:sine 1:0
+
+icon loose-gravel in=places tags=loose-chippings,flying-stones,road-sign,car,gravel-road
+  motion 1400
+  use signs-maps-car at=3,.25 scale=.72
+  play vibrate by=.25
+  line 2.75 20 21.25 20 line held
+  dot 6.5 17 .9
+  play burst by=1 about=9,18.5
+  dot 3.75 14.5 .9
+  play burst by=1 about=9,18.5 delay=.25
+  dot 3 17.25 .9
+  play burst by=1 about=9,18.5 delay=.5
+
+icon stop-paddle in=places tags=traffic-warden,school-crossing-guard,lollipop,flagger,handheld-sign
+  motion 2200
+  key turn 0:0 .2:-10:sine .45:8:sine .7:0:sine 1:0 about=12,21.25
+  circle 12 9 6.25
+  rect 8.25 7.5 7.5 3 .75 full w=0
+  path M11 15L10.5 20a1.5 1.5 0 0 0 3 0L13 15 full
+
+icon pedestrian-zone in=places tags=car-free,adult-and-child,walking-area,road-sign,footpath
+  motion 2200
+  use signs-maps-ring
+  circle 9.75 7.25 1.4 full w=0
+  path M9.75 10.4c1.35 0 2.1.8 2.25 1.9l.35 5.2H7.15l.35-5.2c.15-1.1.9-1.9 2.25-1.9z full w=0
+  circle 15 11.25 1.2 full w=0
+  key y 0:0 .1:0 .22:-1:throw .34:0:fall .46:-1:throw .58:0:fall 1:0
+  path M15 14c1 0 1.5.6 1.6 1.2l.3 2.3h-3.8l.3-2.3c.1-.6.6-1.2 1.6-1.2z full w=0
+  key y 0:0 .1:0 .22:-1:throw .34:0:fall .46:-1:throw .58:0:fall 1:0
+
+icon living-street in=places tags=home-zone,play-street,shared-space,residential,road-sign
+  motion 2000
+  rect 2.75 3.75 18.5 16.5 2.5
+  poly 5.5 11 9.25 7.5 13 11 13 17 5.5 17 full r=.5 w=0
+  circle 16.5 10.25 1.25 full w=0
+  key y 0:0 .1:0 .22:-1:throw .34:0:fall .46:-1:throw .58:0:fall 1:0
+  path M16.5 13c1 0 1.5.6 1.6 1.2l.4 2.8h-4l.4-2.8c.1-.6.6-1.2 1.6-1.2z full w=0
+  key y 0:0 .1:0 .22:-1:throw .34:0:fall .46:-1:throw .58:0:fall 1:0
+
+icon toxic in=places tags=poison,skull,hazard,danger,ghs-label
+  motion 2000
+  use signs-maps-triangle
+  path M12 8.5a4 4 0 0 0-4 4c0 1.3.6 2.25 1.5 2.75v1.75a.75.75 0 0 0 .75.75h3.5a.75.75 0 0 0 .75-.75V15.25c.9-.5 1.5-1.45 1.5-2.75a4 4 0 0 0-4-4z full w=0
+  key turn 0:0 .15:-10:sine .6:-10 .75:0:sine 1:0 about=12,17
+  dot 10.4 12.75 1 cut only=outline
+  dot 13.6 12.75 1 cut only=outline
+  dot 10.4 12.75 1 cut only=duo
+  dot 13.6 12.75 1 cut only=duo
+  dot 10.4 12.75 1 body only=filled
+  dot 13.6 12.75 1 body only=filled
+
+icon explosive in=places tags=explosion,blast,hazard,detonation,ghs-label
+  motion 2000
+  use signs-maps-triangle
+  star 12 14 4.75 2.4 9 full r=.2 w=0
+  key scale 0:1 .08:.25:in .22:1.12:out .34:1:sine 1:1 about=12,14
+  dot 12 14 1 cut only=outline
+  dot 12 14 1 cut only=duo
+  dot 12 14 1 body only=filled
+
+icon corrosive in=places tags=acid,corrosion,chemical,hazard,ghs-label
+  motion 1800
+  use signs-maps-diamond
+  path M8 7.5l4.75-2.25.75 1.6-4.75 2.25a.9.9 0 0 1-.75-1.6z full w=0
+  path M13.25 9.25c.9 1.1 1.25 1.75 1.25 2.3a1.25 1.25 0 0 1-2.5 0c0-.55.35-1.2 1.25-2.3z full w=0
+  play drip by=3
+  path M6.5 14.75H10.75c.25 1.25 1.25 1.75 2.5 1.75s2.25-.5 2.5-1.75H17.5L15.25 17.75H8.75z full r=.3 w=0
+
+icon oxidizer in=places tags=oxidising,flame-over-circle,chemical,hazard,ghs-label
+  use signs-maps-diamond
+  circle 12 15.5 2.5 full w=0
+  dot 12 15.5 1.1 cut only=outline
+  dot 12 15.5 1.1 cut only=duo
+  dot 12 15.5 1.1 body only=filled
+  path M12.4 5.25c.4 1.75 2.35 2.5 2.35 4.5a2.75 2.4 0 0 1-5.5 0c0-1 .4-1.6 1-2.2.2.55.5.85.9 1 0-1.4.35-2.4 1.25-3.3z full w=0
+  play flicker about=12,12
+
+icon compressed-gas in=places tags=gas-cylinder,pressurised,bottle,hazard,ghs-label
+  motion 1800
+  use signs-maps-diamond
+  path M8.25 10.25h5.5a2 2 0 0 1 2 1.25h1.5v2H15.75a2 2 0 0 1-2 1.25H8.25a1 1 0 0 1-1-1v-2.5a1 1 0 0 1 1-1z full w=0 turn=-45 about=12,12
+  play shake by=.5 during=.05,.5
+
+icon health-hazard in=places tags=carcinogen,serious-harm,organ-damage,hazard,ghs-label
+  motion 2200
+  use signs-maps-diamond
+  circle 12 6.75 1.9 full w=0
+  path M12 9.5c3 0 4.5 1.25 4.75 3.25L16 14.5 13.75 17.75H10.25L8 14.5l-.75-1.75C7.5 10.75 9 9.5 12 9.5z full r=.4 w=0
+  line 12 11.25 12 15.25 cut only=outline w=.7 about=12,13.25 repeat=3
+  key scale 0:1 .2:.3:sine .4:1.2:out .55:1:sine 1:1 about=12,13.25
+  key turn 0:0 .2:0 .55:60:out 1:60 about=12,13.25
+  line 12 11.25 12 15.25 cut only=duo w=.7 about=12,13.25 repeat=3
+  key scale 0:1 .2:.3:sine .4:1.2:out .55:1:sine 1:1 about=12,13.25
+  key turn 0:0 .2:0 .55:60:out 1:60 about=12,13.25
+  star 12 13.25 2.6 1.1 6 body full only=filled r=.2 w=0
+  key scale 0:1 .2:.3:sine .4:1.2:out .55:1:sine 1:1 about=12,13.25
+  key turn 0:0 .2:0 .55:60:out 1:60 about=12,13.25
+
+icon environmental-hazard in=places tags=dead-fish,pollution,aquatic-toxicity,hazard,ghs-label
+  motion 2600
+  use signs-maps-diamond
+  path M9.5 15V7.5M9.5 11.5L7 9.25M9.5 10L11.75 7.75
+  path M11 14.5c1.25-1.5 3.25-1.75 5-.25l1.5-1.25V16l-1.5-1c-1.75 1.5-3.75 1.25-5-.5z full r=.2 w=0
+  key turn 0:0 .25:-7:sine .5:6:sine .75:0:sine 1:0 about=14,14.5
+  line 6.75 15.25 9.5 15.25
+
+icon laser-hazard in=places tags=laser-beam,radiation,optical,warning-sign,eye-danger
+  motion 1600
+  use signs-maps-triangle
+  star 10 14 3.75 1.3 8 full r=.15 w=0
+  key scale 0:1 .25:1 .35:1.12:out .5:1:sine 1:1 about=10,14
+  line 10 14 17 14 cut
+  key draw 0:0 .25:1 .88:1 1:2:in
+
+icon magnetic-field-hazard in=places tags=strong-magnet,pacemaker-warning,mri,hazard,warning-sign
+  motion 1600
+  use signs-maps-triangle
+  path M8 12h2.75v2.25a1.25 1.25 0 0 0 2.5 0V12H16v2.25a4 4 0 0 1-8 0z full w=0
+  line 9.4 10.25 9.4 8.75
+  play flash
+  line 14.6 10.25 14.6 8.75
+  play flash
+
+icon tripping-hazard in=places tags=trip,obstacle,low-step,stumble,warning-sign
+  motion 2000
+  use signs-maps-triangle
+  rect 6.75 16 3.25 1.75 .3 full w=0
+  circle 15 9.75 1.4 full w=0
+  key turn 0:0 .15:0 .35:12:in .6:0:sine 1:0 about=11,17
+  path M12.9 11.9L11.6 14 w=1.4
+  key turn 0:0 .15:0 .35:12:in .6:0:sine 1:0 about=11,17
+  path M11.6 14L13.75 15.25 13.5 17.5
+  key turn 0:0 .15:0 .35:12:in .6:0:sine 1:0 about=11,17
+  path M11.6 14L10.5 15
+  key turn 0:0 .15:0 .35:12:in .6:0:sine 1:0 about=11,17
+  path M12.9 11.9L15.75 13
+  key turn 0:0 .15:0 .35:12:in .6:0:sine 1:0 about=11,17
+
+icon fall-hazard in=places tags=drop,sudden-edge,cliff,keep-back,warning-sign
+  motion 2200
+  use signs-maps-triangle
+  path M5.75 17.75V15.25H10.5V17.75z full r=.3 w=0
+  circle 14.6 9.2 1.3 full w=0
+  key turn 0:0 .15:-10:sine .35:14:sine .5:-6:sine .65:0:sine 1:0 about=10,15
+  path M13.1 11.2L12 12.75 w=1.5
+  key turn 0:0 .15:-10:sine .35:14:sine .5:-6:sine .65:0:sine 1:0 about=10,15
+  path M13.1 11.2L15.5 13
+  key turn 0:0 .15:-10:sine .35:14:sine .5:-6:sine .65:0:sine 1:0 about=10,15
+  path M13.1 11.2L10.75 10.5
+  key turn 0:0 .15:-10:sine .35:14:sine .5:-6:sine .65:0:sine 1:0 about=10,15
+  path M12 12.75L9.75 14.6
+  key turn 0:0 .15:-10:sine .35:14:sine .5:-6:sine .65:0:sine 1:0 about=10,15
+  path M12 12.75L12.75 16
+  key turn 0:0 .15:-10:sine .35:14:sine .5:-6:sine .65:0:sine 1:0 about=10,15
+
+icon hot-surface in=places tags=burn-hazard,do-not-touch,heat,stove,warning-sign
+  motion 1800
+  use signs-maps-triangle
+  line 7 17 17 17 w=1.2
+  path M9.25 14.5c-.9-.9.9-1.6 0-2.75
+  play rise by=1.25
+  path M12 14.5c-1-1.25 1-2.75 0-4.75
+  play rise by=1.25 delay=.35
+  path M14.75 14.5c-.9-.9.9-1.6 0-2.75
+  play rise by=1.25 delay=.7
+
+icon low-temperature in=places tags=freezing,cold-hazard,ice,frost,warning-sign
+  motion 3200
+  use signs-maps-triangle
+  line 12 10.5 12 17.5 cut about=12,14 repeat=3
+  key turn 0:0 .4:60:sine 1:60 about=12,14
+  dot 12 9 .7 about=12,14 repeat=6
+  key turn 0:0 .4:60:sine 1:60 about=12,14
+
+icon overhead-load in=places tags=suspended-load,crane,hook,site-safety,warning-sign
+  motion 2800
+  use signs-maps-triangle
+  path M12 6.5V9.5L9 12.5M12 9.5L15 12.5
+  play swing by=8 about=12,6
+  rect 8 12.75 8 4 .75 full w=0
+  play swing by=8 about=12,6
+
+icon shark-warning in=places tags=shark,beach-sign,danger,fin,swimming-hazard
+  motion 2800
+  use signs-maps-diamond
+  path M8 13C9 9.75 11.25 7 15 6.25 14 8.5 14 11 15 13z full r=.4 w=0
+  key x 0:0 .3:-1.25:sine .75:1.25:sine 1:0:sine
+  path M7.5 15.75c1.1-1 1.9-1 3 0s1.9 1 3 0 1.9-1 3 0
+  key x 0:0 .3:.4:sine .75:-.4:sine 1:0:sine
+
+icon beware-of-dog in=places tags=guard-dog,watch-dog,property-sign,bite,warning-sign
+  motion 1300
+  rect 2.75 3.25 18.5 17.5 2.5
+  path M10 6C10.1 3.75 13.5 2.75 15.5 3.75L16.5 5.25 20 6C20.25 8.25 19 9.5 17 9.5H15.75C15.5 11.5 16.5 13 16.5 15.5V20.75H6C5.75 20.75 4.75 18.25 5.75 15.75 6.75 13.25 9.75 12 10 8.75z full r=.7 w=0 at=.75,.25 scale=.62 held
+  path M10 17.1C7.25 17.25 6.25 15.5 6.5 13.5
+  play swing by=14 times=2 about=9.5,17
+
+icon crosswind-sign in=places tags=side-wind,strong-gusts,windsock,road-sign,warning
+  motion 1600
+  use signs-maps-triangle
+  line 9.25 10.25 9.25 17.25
+  path M9.75 10.25L13 10.9V14.1L9.75 14.75z full w=0
+  play sway by=5 about=9.25,12.5
+  path M14.25 11.15L16.5 11.6V13.4L14.25 13.85z full w=0
+  play sway by=5 about=9.25,12.5
+
+icon wear-hard-hat in=places tags=head-protection,helmet,mandatory,ppe,site-safety
+  motion 2200
+  use signs-maps-ring
+  path M8 10.5c.25-2.75 1.75-4.25 4-4.25s3.75 1.5 4 4.25h1.25v1.25H6.75V10.5z full r=.3 w=0
+  key y 0:0 .1:0 .3:-1.25:throw .48:0:fall .55:-.3:throw .62:0:fall 1:0
+  path M8.5 12.75h7v1.25a3.5 3.5 0 0 1-7 0z full w=0
+
+icon wear-goggles in=places tags=eye-protection,safety-glasses,mandatory,ppe,lab-safety
+  motion 2200
+  use signs-maps-ring
+  path M7.5 9.25C7.75 6.75 9.5 5.5 12 5.5s4.25 1.25 4.5 3.75z full w=0
+  rect 6 10.25 5.4 3.75 1.5 full w=0
+  key y 0:0 .1:0 .3:-1:sine .48:0:in 1:0
+  rect 12.6 10.25 5.4 3.75 1.5 full w=0
+  key y 0:0 .1:0 .3:-1:sine .48:0:in 1:0
+  path M8.25 15h7.5c-.5 2-2 3.25-3.75 3.25S8.75 17 8.25 15z full w=0
+
+icon wear-ear-protection in=places tags=hearing-protection,ear-defenders,noise,mandatory,ppe
+  motion 2200
+  use signs-maps-ring
+  path M12 8.5c2.1 0 3.25 1.4 3.25 3.5S14 16.75 12 16.75 8.75 14.1 8.75 12 9.9 8.5 12 8.5z full w=0
+  path M6.75 11c0-3 2-5 5.25-5s5.25 2 5.25 5
+  rect 5.75 10.5 2 4 .9 full w=0
+  key x 0:0 .1:0 .3:-.75:sine .45:0:in 1:0
+  rect 16.25 10.5 2 4 .9 full w=0
+  key x 0:0 .1:0 .3:.75:sine .45:0:in 1:0
+
+icon wear-mask in=places tags=face-covering,respirator,mandatory,ppe,mouth-protection
+  motion 2600
+  use signs-maps-ring
+  path M8 10.5C8 7.5 9.5 5.75 12 5.75S16 7.5 16 10.5z full w=0
+  path M8 12.25h8v2C16 16.75 14.5 18.25 12 18.25S8 16.75 8 14.25z full r=.3 w=0
+  key tall 0:1 .2:1.12:sine .4:.94:sine .6:1.08:sine .8:1:sine 1:1 about=12,12.25
+  path M8.5 13L6.5 11.25M15.5 13L17.5 11.25
+
+icon wear-gloves in=places tags=hand-protection,mandatory,ppe,work-gloves,hygiene
+  motion 2200
+  use signs-maps-ring
+  use signs-maps-halt at=0,-1.25 scale=.86
+  key y 0:0 .1:0 .28:1.4:sine .5:0:out 1:0
+  rect 9 17 5.75 1.75 .5 full w=0
+
+icon wear-safety-boots in=places tags=foot-protection,steel-toe,mandatory,ppe,footwear
+  motion 1800
+  use signs-maps-ring
+  path M8 6.5h4.5v4.25c.75 1.25 2 1.5 3.25 1.9 1.25.4 1.75 1.1 1.75 2.35H8z full r=.4 w=0
+  key y 0:0 .1:0 .28:-1:throw .42:0:fall 1:0
+  rect 7.75 15.9 10 1.6 .4 full w=0
+  key y 0:0 .1:0 .28:-1:throw .42:0:fall 1:0
+
+icon read-manual in=places tags=read-instructions,refer-to-booklet,mandatory,information,before-use
+  motion 2800
+  use signs-maps-ring
+  path M11.25 10c-1.25-1-3-1.35-5-1.25v7c2-.1 3.75.25 5 1.25z full r=.4 w=0
+  path M12.75 10c1.25-1 3-1.35 5-1.25v7c-2-.1-3.75.25-5 1.25z full r=.4 w=0
+  key wide 0:1 .1:1 .3:.4:sine .5:1:sine 1:1 about=12,13
+
+icon keep-distance in=places tags=social-distancing,stay-apart,two-metres,spacing,queue
+  motion 2600
+  circle 4.5 6 2 full w=0
+  path M4.5 9.75c1.7 0 2.35 1 2.5 2.5l.25 8H1.75l.25-8C2.15 10.75 2.8 9.75 4.5 9.75z full r=.4 w=0
+  circle 19.5 6 2 full w=0
+  path M19.5 9.75c1.7 0 2.35 1 2.5 2.5l.25 8h-5.5l.25-8c.15-1.5.8-2.5 2.5-2.5z full r=.4 w=0
+  poly 11.25 10.75 8.75 13 11.25 15.25 full r=.3 w=0
+  key x 0:0 .1:.5:sine .35:-.5:out .6:0:sine 1:0
+  poly 12.75 10.75 15.25 13 12.75 15.25 full r=.3 w=0
+  key x 0:0 .1:-.5:sine .35:.5:out .6:0:sine 1:0
+
+icon assembly-point in=places tags=muster-point,evacuation,gathering,emergency,meeting-point
+  motion 2200
+  rect 2.75 2.75 18.5 18.5 2.5
+  circle 12 9 1.5 full w=0
+  path M12 11.9c1.3 0 2 .7 2.1 2l.1 2.85H9.8l.1-2.85c.1-1.3.8-2 2.1-2z full w=0
+  path M5.75 5.75L8 8M8 5.75V8H5.75
+  key x 0:0 .15:-.6:sine .4:.6:out .65:0:sine 1:0
+  key y 0:0 .15:-.6:sine .4:.6:out .65:0:sine 1:0
+  path M18.25 5.75L16 8M16 5.75V8H18.25
+  key x 0:0 .15:.6:sine .4:-.6:out .65:0:sine 1:0
+  key y 0:0 .15:-.6:sine .4:.6:out .65:0:sine 1:0
+  path M5.75 18.25L8 16M8 18.25V16H5.75
+  key x 0:0 .15:-.6:sine .4:.6:out .65:0:sine 1:0
+  key y 0:0 .15:.6:sine .4:-.6:out .65:0:sine 1:0
+  path M18.25 18.25L16 16M16 18.25V16H18.25
+  key x 0:0 .15:.6:sine .4:-.6:out .65:0:sine 1:0
+  key y 0:0 .15:.6:sine .4:-.6:out .65:0:sine 1:0
+
+icon aed-sign in=places tags=defibrillator,heart,emergency,cardiac-arrest,first-aid
+  motion 1700
+  rect 2.75 2.75 18.5 18.5 2.5
+  path M12 18.5C7.75 15.75 5.5 13.25 5.5 10.25A3.4 3.4 0 0 1 12 8.5a3.4 3.4 0 0 1 6.5 1.75c0 3-2.25 5.5-6.5 8.25z full w=0
+  play beat
+  path M12.75 9.75L11 12.5H13L11.25 15.25 cut only=outline w=.8
+  path M12.75 9.75L11 12.5H13L11.25 15.25 cut only=duo w=.8
+  path M12.75 9.75L11 12.5H13L11.25 15.25 line only=filled w=.8
+
+icon eyewash-station in=places tags=eye-rinse,emergency,laboratory,first-aid,chemical-splash
+  motion 1500
+  rect 2.75 2.75 18.5 18.5 2.5
+  path M5.75 9.5C7.25 7.25 9.5 6.25 12 6.25s4.75 1 6.25 3.25C16.75 11.75 14.5 12.75 12 12.75S7.25 11.75 5.75 9.5z
+  dot 12 9.5 1.5
+  line 8.75 18 8 15.25
+  play flow times=2
+  line 12 18 12 15.25
+  play flow times=2 delay=.15
+  line 15.25 18 16 15.25
+  play flow times=2 delay=.3
+
+icon emergency-shower in=places tags=safety-shower,decontamination,laboratory,first-aid,drench
+  motion 1300
+  rect 2.75 2.75 18.5 18.5 2.5
+  path M8.5 8.75a3.5 3 0 0 1 7 0z full w=0
+  line 12 5.75 12 2.75
+  line 9 10.5 8.25 12.75
+  play stream by=-.5,1.75
+  line 15 10.5 15.75 12.75
+  play stream by=.5,1.75 delay=.45
+  circle 12 12.75 1.3 full w=0
+  path M12 15.5c1.5 0 2.4.7 2.6 2.5H9.4c.2-1.8 1.1-2.5 2.6-2.5z full w=0
+
+icon break-glass in=places tags=manual-call-point,fire-alarm,push-here,emergency,alarm-button
+  motion 2000
+  rect 3.25 3.25 17.5 17.5 2.5
+  dot 12 12 2.75
+  key scale 0:1 .25:1 .33:.75:in .5:1.1:out .6:1:sine 1:1
+  poly 5.75 9.5 8.25 12 5.75 14.5 full r=.2 w=0
+  key x 0:0 .1:-.4:sine .3:.75:in .5:0:out 1:0
+  poly 18.25 9.5 15.75 12 18.25 14.5 full r=.2 w=0
+  key x 0:0 .1:.4:sine .3:-.75:in .5:0:out 1:0
+
+icon fire-hose in=places tags=hose-reel,firefighting,fire-equipment,hydrant,emergency fit=auto
+  motion 3000
+  circle 9.5 9.5 6.75
+  line 9.5 9.5 9.5 6 about=9.5,9.5 repeat=3
+  key turn 0:0 .1:0 .7:240:sine 1:240 about=9.5,9.5
+  path M16.25 9.5V15.25a2.5 2.5 0 0 0 2.5 2.5 line
+  poly 18.5 15.75 22 16.75 22 18.75 18.5 19.75 full r=.4 w=0
+
+icon tsunami-evacuation in=places tags=tsunami,high-ground,wave,escape-route,coastal-hazard
+  motion 2400
+  path M8 20.75L21.25 13.75V20.75z r=.75
+  path M2.75 14c0-4.75 2.75-7.75 6.5-7.75 1.75 0 3 .9 3.25 2.25-2.5-.9-4.25.9-3.25 3 line
+  key x 0:0 .3:-.5:sine .6:.75:sine .85:0:sine 1:0
+  circle 18.25 4.5 1.5 full w=0
+  key x 0:0 .25:.5:sine .5:0:sine .75:.5:sine 1:0:sine
+  key y 0:0 .25:-.3:sine .5:0:sine .75:-.3:sine 1:0:sine
+  path M17 7.75L16.1 10 line w=1.5
+  key x 0:0 .25:.5:sine .5:0:sine .75:.5:sine 1:0:sine
+  key y 0:0 .25:-.3:sine .5:0:sine .75:-.3:sine 1:0:sine
+  path M17 7.75L19.75 9.5 line
+  key x 0:0 .25:.5:sine .5:0:sine .75:.5:sine 1:0:sine
+  key y 0:0 .25:-.3:sine .5:0:sine .75:-.3:sine 1:0:sine
+  path M16.1 10L18.5 12 line
+  key x 0:0 .25:.5:sine .5:0:sine .75:.5:sine 1:0:sine
+  key y 0:0 .25:-.3:sine .5:0:sine .75:-.3:sine 1:0:sine
+  path M16.1 10L13.25 12.25 line
+  key x 0:0 .25:.5:sine .5:0:sine .75:.5:sine 1:0:sine
+  key y 0:0 .25:-.3:sine .5:0:sine .75:-.3:sine 1:0:sine
+
+icon fire-exit in=places tags=emergency-exit,escape-route,way-out,evacuate,running-man
+  motion 1200
+  rect 2.25 4 19.5 16 2.25
+  path M15 16.75V7.25H18.5V16.75 held
+  circle 9.93 8.23 1.3 full w=0
+  key y 0:0 .25:-.4:sine .5:0:sine .75:-.4:sine 1:0:sine
+  path M8.39 10.79L7.75 12.57 w=1.4
+  key y 0:0 .25:-.4:sine .5:0:sine .75:-.4:sine 1:0:sine
+  path M8.49 10.54L6.33 10.18 5.25 11.74 r=.4
+  key y 0:0 .25:-.4:sine .5:0:sine .75:-.4:sine 1:0:sine
+  key turn 0:0 .5:-60 1:0 ease=sine about=8.49,10.54
+  path M8.49 10.54L9.93 12.1 11.97 11.74 r=.4
+  key y 0:0 .25:-.4:sine .5:0:sine .75:-.4:sine 1:0:sine
+  key turn 0:0 .5:50 1:0 ease=sine about=8.49,10.54
+  path M7.65 12.82L9.57 14.26 9.21 16.9 r=.4
+  key y 0:0 .25:-.4:sine .5:0:sine .75:-.4:sine 1:0:sine
+  key turn 0:0 .5:48 1:0 ease=sine about=7.65,12.82
+  path M7.65 12.82L6.81 15.22 4.53 15.46 r=.4
+  key y 0:0 .25:-.4:sine .5:0:sine .75:-.4:sine 1:0:sine
+  key turn 0:0 .5:-44 1:0 ease=sine about=7.65,12.82
+
+icon no-smoking in=places tags=smoke-free,cigarette,forbidden,prohibited,non-smoking fit=auto
+  motion 1800
+  path M2.75 13.75h12.5v3.5H2.75z r=.75 held
+  line 12 13.75 12 17.25 held
+  line 18.25 13.75 18.25 17.25 line held
+  line 21.25 13.75 21.25 17.25 line held
+  path M18.25 10.75c0-2-1.25-2.75-3-2.75-1.5 0-2.25-1-2.25-2.75 line held
+  path M21.25 10.75c0-3.5-1.75-5.25-4.25-5.5 line held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon smoking-area in=places tags=smoking-allowed,cigarette,designated-area,smokers,lounge fit=auto
+  motion 2400
+  path M2.75 14.75h12.5v3.5H2.75z r=.75
+  line 12 14.75 12 18.25
+  line 18.25 14.75 18.25 18.25 line
+  key fade 0:1 .25:.35:sine .5:1:sine .75:.35:sine 1:1:sine
+  line 21.25 14.75 21.25 18.25 line
+  key fade 0:1 .25:.35:sine .5:1:sine .75:.35:sine 1:1:sine
+  path M18.25 11.75c0-2-1.25-2.75-3-2.75-1.5 0-2.25-1-2.25-2.75 line
+  play flow
+  path M21.25 11.75c0-3.5-1.75-5.25-4.25-5.5 line
+  play flow delay=.3
+
+icon no-food in=places tags=no-eating,forbidden,burger,prohibited,do-not-eat
+  motion 1800
+  path M3.75 10.5c0-3.75 3.5-6 8.25-6s8.25 2.25 8.25 6z r=1 held
+  path M3.25 13.75H20.75 line held
+  path M3.75 17H20.25v.5a2.5 2.5 0 0 1-2.5 2.5H6.25a2.5 2.5 0 0 1-2.5-2.5z body held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon no-swimming in=places tags=bathing-prohibited,forbidden,danger-deep-water,beach,pool
+  motion 1800
+  circle 18.5 10 2 full w=0 held
+  path M13.75 11.5L15 6.75 19 5 line r=1 w=1.4 held
+  path M13.25 11.75L5 14.75 line w=1.7 held
+  path M2.75 18.5C4.3 17.25 5.8 17.25 7.4 18.5C9 19.75 10.45 19.75 12 18.5C12.75 17.9 13.75 17.6 14.75 17.75 line held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon no-phones in=places tags=phone-off,switch-off-phone,no-mobiles,no-calls,forbidden,quiet
+  motion 1800
+  use people-handset scale=-1,1 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in

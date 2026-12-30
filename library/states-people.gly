@@ -1,0 +1,1014 @@
+part states-people-user
+  circle 12 7 4.25
+  path M4.25 19c0-3.1 3.2-4.75 7.75-4.75s7.75 1.65 7.75 4.75a2.25 2.25 0 0 1-2.25 2.25h-11A2.25 2.25 0 0 1 4.25 19z
+
+part states-people-users
+  circle 16 8 3
+  path M9 20c0-3.6 2.6-6 6.6-6 3.4 0 5.65 1.9 5.65 4.75A1.25 1.25 0 0 1 20 20z
+  circle 8.5 7.25 3.5 over
+  path M2.75 19c0-3.2 2.2-5.25 5.75-5.25s5.75 2.05 5.75 5.25a1.25 1.25 0 0 1-1.25 1.25H4A1.25 1.25 0 0 1 2.75 19z over
+
+part states-people-mail
+  use people-envelope
+  path M2.75 8L12 14.25 21.25 8 r=2
+
+part states-people-bell
+  use people-bell
+  path M9.75 20.25a3 3 0 0 0 4.5 0
+
+part states-people-call
+  rect 2.75 3.75 18.5 13.5 2.5
+  circle 12 8 1.9
+  path M7.75 14.5c.4-1.75 1.9-2.6 4.25-2.6s3.85.85 4.25 2.6
+  line 8 20.75 16 20.75
+
+part states-people-call-corner
+  rect 2.25 3.75 18 13.5 2.5
+  circle 10 8.25 1.9
+  path M6 14.5c.4-1.75 1.75-2.6 4-2.6s3.6.85 4 2.6
+  line 5.5 20.75 11.5 20.75
+
+part states-people-book
+  rect 5.25 2.75 15 18.5 2.5
+  circle 12 8.5 2.25
+  path M8.25 15.5c.3-2 1.6-3 3.75-3s3.45 1 3.75 3
+  line 3 7.5 5.25 7.5 line
+  line 3 12 5.25 12 line
+  line 3 16.5 5.25 16.5 line
+
+part states-people-chat
+  path M12 3c5.1 0 9.25 3.7 9.25 8.5s-4.15 8.5-9.25 8.5c-1.4 0-2.75-.3-3.95-.8L3.5 20.75l1.2-4.3a8.1 8.1 0 0 1-1.95-4.95c0-4.8 4.15-8.5 9.25-8.5z
+
+part states-people-star
+  star 12 12.4 5.75 2.8 5 full r=.6 w=0
+
+part states-people-coin
+  path M14.5 9.6c-.35-.95-1.2-1.6-2.5-1.6-1.45 0-2.5.7-2.5 1.9 0 2.75 5 1.35 5 4.15 0 1.25-1.05 1.95-2.5 1.95-1.3 0-2.15-.6-2.5-1.55 line
+  line 12 6.25 12 8 line
+  line 12 16 12 17.75 line
+
+part states-people-nodes
+  dot 8.25 12 1.9
+  dot 15.25 8 1.9
+  dot 15.25 16 1.9
+  line 8.25 12 15.25 8 line
+  line 8.25 12 15.25 16 line
+
+part states-people-eye
+  path M5.75 12c1.5-2.9 3.6-4.25 6.25-4.25s4.75 1.35 6.25 4.25c-1.5 2.9-3.6 4.25-6.25 4.25S7.25 14.9 5.75 12z full w=0
+  dot 12 12 1.7
+
+part states-people-flag
+  line 8.25 6.25 8.25 17.5 line
+  path M8.25 6.5H17L15 9.5 17 12.5H8.25z full r=.5 w=0
+
+part states-people-mic
+  rect 10 6 4 7 2 full w=0
+  path M7.5 11.25a4.5 4.5 0 0 0 9 0 line
+  line 12 15.75 12 18 line
+
+part states-people-letter
+  rect 6.75 8 10.5 8 1.5 full w=0
+  line 6.75 9.5 12 13 17.25 9.5 cut
+
+part states-people-person
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full r=.6 w=0
+  circle 12 8.9 2.25 full w=0
+
+part states-people-film
+  rect 5.5 8.25 7.5 7.5 1.75 full w=0
+  poly 14 11 17.25 8.75 17.25 15.25 14 13 full r=.5 w=0
+
+part states-people-minibell
+  path M8.25 10a3.75 3.75 0 0 1 7.5 0c0 2.4.6 3.4 1.5 4.75H6.75c.9-1.35 1.5-2.35 1.5-4.75z full r=.6 w=0
+  path M10.6 17a2 2 0 0 0 2.8 0 line
+
+part states-people-clip
+  path M15 8.75V13.75a3 3 0 0 1-6 0V9a1.75 1.75 0 0 1 3.5 0v4.5 line turn=30
+
+part states-people-pushpin
+  path M9.5 6.25h5v1.5l-.75.5v2.5c1.5.6 2.25 1.5 2.25 2.75H8c0-1.25.75-2.15 2.25-2.75v-2.5l-.75-.5z full r=.5 w=0 turn=30
+  line 12 13.5 12 18 line turn=30
+
+part states-people-trash
+  path M8 10h8l-.65 6.75a1.25 1.25 0 0 1-1.25 1.1H9.9a1.25 1.25 0 0 1-1.25-1.1z full w=0
+
+part states-people-box
+  rect 6.75 7 10.5 2.75 .75 full w=0
+  path M7.5 11h9v5a1.25 1.25 0 0 1-1.25 1.25h-6.5A1.25 1.25 0 0 1 7.5 16z full w=0
+  line 11 13.25 13 13.25 cut
+
+part states-people-reply
+  path M11 7L6.5 11.25 11 15.5V13.1c2.7-.1 4.9.7 6.5 3-.2-4-2.6-6.4-6.5-6.7z full r=.5 w=0
+
+part states-people-ban
+  circle 12 12 3.9 line
+  line 9.25 9.25 14.75 14.75 line
+
+part states-people-speaker
+  path M6.25 10.25h2L11.5 7.5v9l-3.25-2.75h-2z full r=.5 w=0
+
+icon user-minus in=people tags=remove,unfollow,delete,person,account
+  motion 1500
+  use states-people-user
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon user-lock in=people tags=private,locked,secure,person,account
+  motion 1800
+  use states-people-user
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon user-off in=people tags=disabled,inactive,deactivated,person,account
+  motion 1800
+  use states-people-user at=0,1
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon user-alert in=people tags=warning,risk,problem,person,account
+  motion 1800
+  use states-people-user
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon user-settings in=people tags=preferences,manage,gear,person,account
+  motion 2600
+  use states-people-user
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon user-heart in=people tags=favorite,like,follower,person,account
+  motion 1300
+  use states-people-user
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon user-key in=people tags=access,permission,credentials,person,account
+  motion 2400
+  use states-people-user
+  use sign-key over at=6.5,6
+  key wide 0:1 .15:1 .35:.4:sine .45:.4 .65:1:sine 1:1 about=18.5,18
+
+icon user-shield in=people tags=admin,moderator,protected,person,account
+  motion 2200
+  use states-people-user
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon user-refresh in=people tags=sync,update,reset,person,account
+  motion 2300
+  use states-people-user
+  use sign-reload over at=6.5,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon user-clock in=people tags=pending,waiting,timesheet,person,account
+  motion 2400
+  use states-people-user
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon user-edit in=people tags=rename,update,pencil,person,account
+  motion 1800
+  use states-people-user
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon user-star in=people tags=vip,favorite,featured,person,account
+  motion 2200
+  use states-people-user
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  use states-people-star over at=6.5,6
+  key turn 0:0 .1:0 .22:-14:sine .55:72:out 1:72 about=18.5,18.4
+
+icon user-pin in=people tags=location,nearby,find,person,account
+  motion 1700
+  use states-people-user
+  use sign-pin over at=6.5,6
+  play bounce by=2.5
+
+icon user-share in=people tags=refer,recommend,network,person,account
+  motion 1900
+  use states-people-user
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  circle 12 12 5 over only=outline w=0 at=6.5,6
+  use states-people-nodes over at=6.5,6
+  key scale 0:1 .1:1 .28:.86:sine .46:1.08:out .62:1:sine 1:1 about=14.75,18
+
+icon user-link in=people tags=connect,connection,relationship,person,account
+  motion 1900
+  use states-people-user
+  rect 5.25 8.25 13.5 7.5 3.75 cut full only=filled w=0 at=6.5,6
+  path M10.75 9.25H9a2.75 2.75 0 0 0 0 5.5H10.75 line over at=6.5,6
+  key x 0:0 .1:0 .26:-.75:sine .36:-.75 .5:.35:in .62:0:out 1:0
+  path M13.25 9.25H15a2.75 2.75 0 0 1 0 5.5H13.25 line over at=6.5,6
+  key x 0:0 .1:0 .26:.75:sine .36:.75 .5:-.35:in .62:0:out 1:0
+  line 9.5 12 14.5 12 line at=6.5,6
+
+icon user-dollar in=people tags=customer,salary,payroll,person,account
+  motion 2200
+  use states-people-user
+  ellipse 12 12 4.5 7 cut full only=filled w=0 at=6.5,6
+  ellipse 12 12 4 7 over only=outline w=0 at=6.5,6
+  ellipse 12 12 4 7 over only=duo w=0 at=6.5,6
+  use states-people-coin over at=6.5,6
+  play flip about=18.5,18
+
+icon user-sleep in=people tags=away,idle,do-not-disturb,person,account
+  motion 3200
+  use states-people-user
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  circle 12 12 5 over only=outline w=0 at=6.5,6
+  circle 12 12 5 over only=duo w=0 at=6.5,6
+  use sign-moon over at=6.5,6
+  key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=18.5,18
+
+icon user-message in=people tags=comment,direct-message,talk,person,account
+  motion 1500
+  use states-people-user
+  use sign-bubble over at=6.5,6
+  dot 9.6 11 .8 at=6.5,6
+  play bounce by=1 during=.05,.5
+  dot 12 11 .8 at=6.5,6
+  play bounce by=1 during=.17,.62
+  dot 14.4 11 .8 at=6.5,6
+  play bounce by=1 during=.29,.74
+
+icon user-mail in=people tags=email,invite,contact,person,account
+  motion 1800
+  use states-people-user
+  use states-people-letter over at=6.5,6
+  key y 0:0 .1:0 .28:-1.5:throw .44:0:fall .52:-.4:throw .6:0:fall 1:0
+
+icon user-transfer in=people tags=move,assign,hand-over,person,account
+  motion 1500
+  use states-people-user
+  use badge-disc over at=6.5,6
+  path M9.5 12H14.4M12.4 9.9L14.5 12L12.4 14.1 at=6.5,6
+  key x 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon user-promote in=people tags=raise,upgrade,level-up,person,account
+  motion 1500
+  use states-people-user
+  use badge-disc over at=6.5,6
+  path M12 14.5V9.6M9.9 11.6L12 9.5L14.1 11.6 at=6.5,6
+  key y 0:0 .15:.6:sine .35:-.7:in .55:0:sine 1:0
+
+icon user-eye in=people tags=watch,view-profile,visible,person,account
+  motion 2600
+  use states-people-user
+  use states-people-eye over at=6.5,6
+  play wink about=18.5,18 during=.2,.6
+
+icon user-flag in=people tags=report,abuse,mark,person,account
+  motion 1800
+  use states-people-user
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  circle 12 12 5 over only=outline w=0 at=6.5,6
+  circle 12 12 5 over only=duo w=0 at=6.5,6
+  use states-people-flag over at=6.5,6
+  key wide 0:1 .15:.72:sine .3:1.03:sine .45:.85:sine .6:1:sine 1:1 about=14.75,18
+
+icon user-voice in=people tags=speaker,microphone,talk,person,account
+  motion 1800
+  use states-people-user
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  circle 12 12 5 over only=outline w=0 at=6.5,6
+  circle 12 12 5 over only=duo w=0 at=6.5,6
+  use states-people-mic over at=6.5,6
+  key turn 0:0 .15:-10:sine .35:9:sine .52:-5:sine .66:0:sine 1:0 about=18.5,24
+
+icon user-online in=people tags=available,active,presence,person,account
+  motion 1800
+  use states-people-user
+  circle 12 12 3.5 full over w=0 at=6.5,6
+  key scale 0:1 .1:1 .22:1.25:out .36:.9:sine .48:1:sine 1:1
+
+icon users-plus in=people tags=add,invite,new-members,team,group
+  motion 1500
+  use states-people-users
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon users-minus in=people tags=remove,leave,shrink,team,group
+  motion 1500
+  use states-people-users
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon users-check in=people tags=approved,attendance,present,team,group
+  motion 1500
+  use states-people-users
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon users-x in=people tags=remove,disband,reject,team,group
+  motion 1500
+  use states-people-users
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon users-lock in=people tags=private-group,closed,members-only,team,group
+  motion 1800
+  use states-people-users
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon users-settings in=people tags=manage,roles,gear,team,group
+  motion 2600
+  use states-people-users
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon users-search in=people tags=find,recruit,people-search,team,group
+  motion 2600
+  use states-people-users
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon users-heart in=people tags=community,care,family,team,group
+  motion 1300
+  use states-people-users
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon mail-plus in=communication tags=compose,new,add,email,envelope
+  motion 1500
+  use states-people-mail at=-.25,-1.75
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon mail-minus in=communication tags=remove,delete,unsubscribe,email,envelope
+  motion 1500
+  use states-people-mail at=-.25,-1.75
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon mail-check in=communication tags=delivered,verified,sent,email,envelope
+  motion 1500
+  use states-people-mail at=-.25,-1.75
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon mail-x in=communication tags=failed,bounced,rejected,email,envelope
+  motion 1500
+  use states-people-mail at=-.25,-1.75
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon mail-lock in=communication tags=encrypted,private,secure,email,envelope
+  motion 1800
+  use states-people-mail at=-.25,-1.75
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon mail-off in=communication tags=unsubscribe,disabled,no-mail,email,envelope
+  motion 1800
+  use people-envelope
+  path M2.75 8L12 14.25 21.25 8 only=outline r=2
+  path M2.75 8L12 14.25 21.25 8 only=duo r=2
+  line 13 13.6 21.25 8 cut only=filled
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon mail-alert in=communication tags=warning,undelivered,problem,email,envelope
+  motion 1800
+  use states-people-mail at=-.25,-1.75
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon mail-settings in=communication tags=preferences,configure,gear,email,envelope
+  motion 2600
+  use states-people-mail at=-.25,-1.75
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon mail-search in=communication tags=find,look-up,filter,email,envelope
+  motion 2600
+  use states-people-mail at=-.25,-1.75
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon mail-shield in=communication tags=protected,safe,anti-spam,email,envelope
+  motion 2200
+  use states-people-mail at=-.25,-1.75
+  use sign-shield over at=7,6.75
+  line 9.9 12 11.4 13.5 14.1 10.4 at=7,6.75
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon mail-refresh in=communication tags=sync,fetch,resend,email,envelope
+  motion 2300
+  use states-people-mail at=-.25,-1.75
+  use sign-reload over at=6.5,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon mail-clock in=communication tags=scheduled,send-later,pending,email,envelope
+  motion 2400
+  use states-people-mail at=-.25,-1.75
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon mail-edit in=communication tags=draft,write,compose,email,envelope
+  motion 1800
+  use states-people-mail at=-.25,-1.75
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon mail-star in=communication tags=favorite,important,starred,email,envelope
+  motion 2200
+  use states-people-mail at=-.25,-1.75
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  use states-people-star over at=6.5,6
+  key turn 0:0 .1:0 .22:-14:sine .55:72:out 1:72 about=18.5,18.4
+
+icon mail-download in=communication tags=save,receive,fetch,email,envelope
+  motion 1500
+  use states-people-mail at=-.25,-1.75
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon mail-ai in=communication tags=smart-reply,assistant,generate,email,envelope
+  motion 2000
+  use states-people-mail at=-.25,-1.75
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon mail-notification in=communication tags=unread,new-mail,badge,email,envelope
+  motion 1800
+  use states-people-mail at=-.25,-1.75
+  circle 19.25 5.25 3.25 full over w=0
+  key scale 0:1 .1:1 .22:1.25:out .36:.9:sine .48:1:sine 1:1
+
+icon mail-attachment in=communication tags=paperclip,file,attached,email,envelope
+  motion 1900
+  use states-people-mail at=-.25,-1.75
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  circle 12 12 5 over only=outline w=0 at=6.5,6
+  circle 12 12 5 over only=duo w=0 at=6.5,6
+  use states-people-clip over at=6.5,6
+  key x 0:0 .1:0 .28:.6:out .38:.6 .52:-.4:in .64:0:sine 1:0
+  key y 0:0 .1:0 .28:-1:out .38:-1 .52:.7:in .64:0:sine 1:0
+
+icon mail-dollar in=communication tags=invoice,payment,money,email,envelope
+  motion 2200
+  use states-people-mail at=-.25,-1.75
+  ellipse 12 12 4.5 7 cut full only=filled w=0 at=6.75,7
+  ellipse 12 12 4 7 over only=outline w=0 at=6.75,7
+  ellipse 12 12 4 7 over only=duo w=0 at=6.75,7
+  use states-people-coin over at=6.75,7
+  play flip about=18.75,19
+
+icon mail-bug in=communication tags=phishing,virus,malware,email,envelope
+  motion 1500
+  use states-people-mail at=-.25,-1.75
+  use sign-bug over at=7,6.75
+  play shake by=1 during=.1,.65
+
+icon mail-reply in=communication tags=respond,answer,return,email,envelope
+  motion 1500
+  use states-people-mail at=-.25,-1.75
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  use states-people-reply over at=6.5,6
+  key x 0:0 .16:.8:sine .36:-.8:out .62:0:sine 1:0
+
+icon mail-trash in=communication tags=delete,bin,discard,email,envelope
+  motion 1900
+  use states-people-mail at=-.25,-1.75
+  circle 12 12 5 over only=outline w=0 at=6.25,5.75
+  circle 12 12 5 over only=duo w=0 at=6.25,5.75
+  use states-people-trash over at=6.25,5.75
+  path M6.75 8.25H17.25M10.75 6.5H13.25 line over at=6.25,5.75 apart
+  key turn 0:0 .1:0 .28:-22:out .45:-22 .57:0:fall .64:-5:throw .71:0:fall 1:0 about=13,14
+
+icon mail-archive in=communication tags=store,box,keep,email,envelope
+  motion 1900
+  use states-people-mail at=-.25,-1.75
+  use states-people-box over at=6.5,6
+  key y 0:0 .1:0 .28:-1.5:throw .44:0:fall .52:-.4:throw .6:0:fall 1:0
+
+icon bell-plus in=communication tags=add,new,subscribe,notification,reminder
+  motion 1500
+  use states-people-bell at=-.75,0
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon bell-minus in=communication tags=remove,unsubscribe,fewer,notification,reminder
+  motion 1500
+  use states-people-bell at=-.75,0
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon bell-check in=communication tags=subscribed,done,seen,notification,reminder
+  motion 1500
+  use states-people-bell at=-.75,0
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon bell-x in=communication tags=dismiss,clear,delete,notification,reminder
+  motion 1500
+  use states-people-bell at=-.75,0
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon bell-alert in=communication tags=warning,urgent,critical,notification,reminder
+  motion 1800
+  use states-people-bell at=-.75,0
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon bell-settings in=communication tags=preferences,configure,gear,notification,reminder
+  motion 2600
+  use states-people-bell at=-.75,0
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon bell-clock in=communication tags=scheduled,later,timed,notification,reminder
+  motion 2400
+  use states-people-bell at=-.75,0
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon bell-pause in=communication tags=hold,quiet,suspend,notification,reminder
+  motion 1600
+  use states-people-bell at=-.75,0
+  use badge-disc over at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+  line 10.5 10.25 10.5 13.75 at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+  line 13.5 10.25 13.5 13.75 at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+
+icon bell-dollar in=communication tags=price-alert,money,deal,notification,reminder
+  motion 2200
+  use states-people-bell at=-.75,0
+  ellipse 12 12 4.5 7 cut full only=filled w=0 at=6.5,6
+  ellipse 12 12 4 7 over only=outline w=0 at=6.5,6
+  ellipse 12 12 4 7 over only=duo w=0 at=6.5,6
+  use states-people-coin over at=6.5,6
+  play flip about=18.5,18
+
+icon bell-pin in=communication tags=location-alert,geofence,nearby,notification,reminder
+  motion 1700
+  use states-people-bell at=-.75,0
+  use sign-pin over at=6.5,6
+  play bounce by=2.5
+
+icon phone-plus in=communication tags=add-call,new,dial,call,telephone
+  motion 1500
+  use people-handset
+  use badge-plus over at=5.5,-5.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon phone-check in=communication tags=answered,accepted,completed,call,telephone
+  motion 1500
+  use people-handset
+  use badge-check over at=5.5,-5.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon phone-lock in=communication tags=private,secure-line,encrypted,call,telephone
+  motion 1800
+  use people-handset
+  use badge-lock over at=5.5,-5.5
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon phone-alert in=communication tags=warning,problem,failed,call,telephone
+  motion 1800
+  use people-handset
+  use sign-alert over at=5.5,-5.5
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon phone-settings in=communication tags=preferences,configure,gear,call,telephone
+  motion 2600
+  use people-handset
+  circle 12 12 6.2 cut full only=filled w=0 at=5.5,-5.5
+  use sign-gear over at=5.5,-5.5
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=17.5,6.5
+
+icon phone-search in=communication tags=reverse-lookup,find,number,call,telephone
+  motion 2600
+  use people-handset
+  use states-devices-lens over at=5.5,-5.5
+  key x 0:0 .2:-1.5 .42:-1 .62:0 1:0 ease=sine
+  key y 0:0 .2:1.5 .42:0 .62:0 1:0 ease=sine
+
+icon phone-pause in=communication tags=on-hold,wait,suspend,call,telephone
+  motion 1600
+  use people-handset
+  use badge-disc over at=5.5,-5.5
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=17.5,6.5
+  line 10.5 10.25 10.5 13.75 at=5.5,-5.5
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=17.5,6.5
+  line 13.5 10.25 13.5 13.75 at=5.5,-5.5
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=17.5,6.5
+
+icon phone-clock in=communication tags=call-later,history,duration,call,telephone
+  motion 2400
+  use people-handset
+  use badge-disc over at=5.5,-5.5
+  line 12 12 13.75 13 at=5.5,-5.5 held
+  line 12 9.4 12 12 at=5.5,-5.5
+  play tick about=17.5,6.5
+
+icon phone-shield in=communication tags=spam-protection,safe,secure,call,telephone
+  motion 2200
+  use people-handset
+  use sign-shield over at=5.5,-5.5
+  line 9.9 12 11.4 13.5 14.1 10.4 at=5.5,-5.5
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon phone-star in=communication tags=speed-dial,favorite,important,call,telephone
+  motion 2200
+  use people-handset
+  circle 12 12 6 cut full only=filled w=0 at=5.5,-5.5
+  use states-people-star over at=5.5,-5.5
+  key turn 0:0 .1:0 .22:-14:sine .55:72:out 1:72 about=17.5,6.9
+
+icon phone-speaker in=communication tags=loudspeaker,speakerphone,hands-free,call,telephone
+  motion 1500
+  use people-handset
+  use states-people-speaker over at=5.5,-5.5
+  arc 11.25 12 3 -45 45 line at=5.5,-5.5
+  play radiate about=16.5,6.5
+  arc 11.25 12 6 -45 45 line at=5.5,-5.5
+  play radiate about=16.5,6.5 delay=.14
+
+icon phone-ban in=communication tags=blocked-number,no-calls,forbidden,call,telephone
+  motion 1800
+  use people-handset
+  use states-people-ban over at=5.5,-5.5
+  key turn 0:0 .1:0 .28:-30:sine .46:12:out .6:0:sine 1:0 about=17.5,6.5
+
+icon phone-refresh in=communication tags=redial,call-back,retry,call,telephone
+  motion 2300
+  use people-handset
+  use sign-reload over at=5.5,-5.5
+  key turn 0:0 .14:-18 .75:360 1:360 about=17.5,6.5
+
+icon video-call-plus in=communication tags=add,new,start,meeting,conference
+  motion 1500
+  use states-people-call-corner
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon video-call-x in=communication tags=end,leave,cancel,meeting,conference
+  motion 1500
+  use states-people-call-corner
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon video-call-lock in=communication tags=private,secure,encrypted,meeting,conference
+  motion 1800
+  use states-people-call-corner
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon video-call-off in=communication tags=disabled,no-video,unavailable,meeting,conference
+  motion 1800
+  use states-people-call
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon video-call-alert in=communication tags=warning,connection,problem,meeting,conference
+  motion 1800
+  use states-people-call-corner
+  use sign-alert over at=7,6.5
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon video-call-settings in=communication tags=preferences,configure,gear,meeting,conference
+  motion 2600
+  use states-people-call-corner
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon video-call-clock in=communication tags=schedule,upcoming,duration,meeting,conference
+  motion 2400
+  use states-people-call-corner
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon video-call-link in=communication tags=join,invite,url,meeting,conference
+  motion 1900
+  use states-people-call-corner
+  rect 5.25 8.25 13.5 7.5 3.75 cut full only=filled w=0 at=6.25,5.5
+  path M10.75 9.25H9a2.75 2.75 0 0 0 0 5.5H10.75 line over at=6.25,5.5
+  key x 0:0 .1:0 .26:-.5:sine .36:-.5 .5:.35:in .62:0:out 1:0
+  path M13.25 9.25H15a2.75 2.75 0 0 1 0 5.5H13.25 line over at=6.25,5.5
+  key x 0:0 .1:0 .26:.5:sine .36:.5 .5:-.35:in .62:0:out 1:0
+  line 9.5 12 14.5 12 line at=6.25,5.5
+
+icon contact-plus in=people tags=add,new,save,address-book,person
+  motion 1500
+  use states-people-book at=-.75,0
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon contact-minus in=people tags=remove,delete,forget,address-book,person
+  motion 1500
+  use states-people-book at=-.75,0
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon contact-x in=people tags=delete,remove,error,address-book,person
+  motion 1500
+  use states-people-book at=-.75,0
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon contact-edit in=people tags=change,update,pencil,address-book,person
+  motion 1800
+  use states-people-book at=-.75,0
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon contact-search in=people tags=find,look-up,number,address-book,person
+  motion 2600
+  use states-people-book at=-.75,0
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon contact-star in=people tags=favorite,important,vip,address-book,person
+  motion 2200
+  use states-people-book at=-.75,0
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  use states-people-star over at=6.5,6
+  key turn 0:0 .1:0 .22:-14:sine .55:72:out 1:72 about=18.5,18.4
+
+icon contact-share in=people tags=send,vcard,refer,address-book,person
+  motion 1900
+  use states-people-book at=-.75,0
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  circle 12 12 5 over only=outline w=0 at=6.5,6
+  use states-people-nodes over at=6.5,6
+  key scale 0:1 .1:1 .28:.86:sine .46:1.08:out .62:1:sine 1:1 about=14.75,18
+
+icon contact-refresh in=people tags=sync,update,merge,address-book,person
+  motion 2300
+  use states-people-book at=-.75,0
+  use sign-reload over at=6.5,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon contact-download in=people tags=export,save,backup,address-book,person
+  motion 1500
+  use states-people-book at=-.75,0
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon contact-ban in=people tags=blocked,blocklist,forbidden,address-book,person
+  motion 1800
+  use states-people-book at=-.75,0
+  use states-people-ban over at=6.5,6
+  key turn 0:0 .1:0 .28:-30:sine .46:12:out .6:0:sine 1:0 about=18.5,18
+
+icon calendar-minus in=office tags=remove,delete,fewer,date,event
+  motion 1500
+  use office-calendar
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon calendar-lock in=office tags=private,blocked,busy,date,event
+  motion 1800
+  use office-calendar
+  use badge-lock over at=6.5,7
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon calendar-off in=office tags=disabled,no-date,unavailable,date,event
+  motion 1800
+  use office-calendar
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon calendar-alert in=office tags=deadline,overdue,warning,date,event
+  motion 1800
+  use office-calendar
+  use sign-alert over at=6.5,7
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon calendar-settings in=office tags=preferences,configure,gear,date,event
+  motion 2600
+  use office-calendar
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon calendar-search in=office tags=find,look-up,availability,date,event
+  motion 2600
+  use office-calendar
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon calendar-refresh in=office tags=recurring,repeat,sync,date,event
+  motion 2300
+  use office-calendar
+  use sign-reload over at=6,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=18,18
+
+icon calendar-edit in=office tags=reschedule,change,pencil,date,event
+  motion 1800
+  use office-calendar
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon calendar-heart in=office tags=anniversary,wedding,favorite,date,event
+  motion 1300
+  use office-calendar
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon calendar-user in=office tags=appointment,shift,booking,date,event
+  motion 2200
+  use office-calendar
+  circle 12 12 6 cut full only=filled w=0 at=6.5,7
+  use states-people-person over at=6.5,7
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon calendar-pin in=office tags=venue,location,place,date,event
+  motion 1700
+  use office-calendar
+  use sign-pin over at=6.5,7
+  play bounce by=2.5
+
+icon calendar-bell in=office tags=reminder,alarm,notify,date,event
+  motion 1600
+  use office-calendar
+  use states-people-minibell over at=6.5,7
+  play ring about=18.5,13
+
+icon calendar-share in=office tags=invite,send,publish,date,event
+  motion 1900
+  use office-calendar
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  circle 12 12 5 over only=outline w=0 at=6.5,6
+  use states-people-nodes over at=6.5,6
+  key scale 0:1 .1:1 .28:.86:sine .46:1.08:out .62:1:sine 1:1 about=14.75,18
+
+icon calendar-link in=office tags=subscribe,connect,url,date,event
+  motion 1900
+  use office-calendar
+  rect 5.25 8.25 13.5 7.5 3.75 cut full only=filled w=0 at=6.5,6
+  path M10.75 9.25H9a2.75 2.75 0 0 0 0 5.5H10.75 line over at=6.5,6
+  key x 0:0 .1:0 .26:-.75:sine .36:-.75 .5:.35:in .62:0:out 1:0
+  path M13.25 9.25H15a2.75 2.75 0 0 1 0 5.5H13.25 line over at=6.5,6
+  key x 0:0 .1:0 .26:.75:sine .36:.75 .5:-.35:in .62:0:out 1:0
+  line 9.5 12 14.5 12 line at=6.5,6
+
+icon calendar-pause in=office tags=postpone,hold,on-hold,date,event
+  motion 1600
+  use office-calendar
+  use badge-disc over at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+  line 10.5 10.25 10.5 13.75 at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+  line 13.5 10.25 13.5 13.75 at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+
+icon calendar-download in=office tags=export,save,import,date,event
+  motion 1500
+  use office-calendar
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon calendar-video in=office tags=online-meeting,webinar,call,date,event
+  motion 1900
+  use office-calendar
+  use states-people-film over at=6.5,6
+  key turn 0:0 .15:-12:sine .4:8:sine .6:0:sine 1:0 about=18.5,18
+
+icon chat-plus in=communication tags=new,add,start,message,bubble
+  motion 1500
+  use states-people-chat
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon chat-check in=communication tags=resolved,delivered,done,message,bubble
+  motion 1500
+  use states-people-chat
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon chat-x in=communication tags=close,delete,end,message,bubble
+  motion 1500
+  use states-people-chat
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon chat-lock in=communication tags=private,encrypted,secure,message,bubble
+  motion 1800
+  use states-people-chat
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon chat-alert in=communication tags=failed,not-sent,warning,message,bubble
+  motion 1800
+  use states-people-chat
+  use sign-alert over at=7,6.25
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon chat-settings in=communication tags=preferences,configure,gear,message,bubble
+  motion 2600
+  use states-people-chat
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon chat-search in=communication tags=find,look-up,history,message,bubble
+  motion 2600
+  use states-people-chat
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon chat-edit in=communication tags=compose,change,pencil,message,bubble
+  motion 1800
+  use states-people-chat
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon chat-user in=communication tags=direct-message,private,person,message,bubble
+  motion 2200
+  use states-people-chat
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  use states-people-person over at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon chat-shield in=communication tags=moderation,safe,protected,message,bubble
+  motion 2200
+  use states-people-chat
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon chat-reply in=communication tags=respond,answer,quote,message,bubble
+  motion 1500
+  use states-people-chat
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  use states-people-reply over at=6.5,6
+  key x 0:0 .16:.8:sine .36:-.8:out .62:0:sine 1:0
+
+icon chat-pushpin in=communication tags=pinned,keep,stick,message,bubble
+  motion 1700
+  use states-people-chat
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  circle 12 12 5 over only=outline w=0 at=6.5,6
+  circle 12 12 5 over only=duo w=0 at=6.5,6
+  use states-people-pushpin over at=6.5,6
+  key x 0:0 .1:0 .3:1:out .42:0:in 1:0
+  key y 0:0 .1:0 .3:-1.75:out .42:0:in 1:0
+
+icon chat-trash in=communication tags=delete,bin,discard,message,bubble
+  motion 1900
+  use states-people-chat
+  circle 12 12 5 over only=outline w=0 at=6.5,6
+  circle 12 12 5 over only=duo w=0 at=6.5,6
+  use states-people-trash over at=6.5,6
+  path M6.75 8.25H17.25M10.75 6.5H13.25 line over at=6.5,6 apart
+  key turn 0:0 .1:0 .28:-22:out .45:-22 .57:0:fall .64:-5:throw .71:0:fall 1:0 about=13.25,14.25
+
+icon chat-archive in=communication tags=store,box,keep,message,bubble
+  motion 1900
+  use states-people-chat
+  use states-people-box over at=6.5,6
+  key y 0:0 .1:0 .28:-1.5:throw .44:0:fall .52:-.4:throw .6:0:fall 1:0
+
+icon chat-eye in=communication tags=seen,read,visible,message,bubble
+  motion 2600
+  use states-people-chat
+  use states-people-eye over at=6.5,6
+  play wink about=18.5,18 during=.2,.6
+
+icon phone-sms in=communication tags=text,decline-with-text,quick-reply,call,telephone
+  motion 1500
+  use people-handset
+  use sign-bubble over at=5.5,-5.5
+  dot 9.6 11 .8 at=5.5,-5.5
+  play bounce by=1 during=.05,.5
+  dot 12 11 .8 at=5.5,-5.5
+  play bounce by=1 during=.17,.62
+  dot 14.4 11 .8 at=5.5,-5.5
+  play bounce by=1 during=.29,.74
