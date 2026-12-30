@@ -883,7 +883,7 @@ icon center-positive in=technology tags=polarity,adapter,dc-jack,power-supply,sy
   path M19.5 5V8M18 6.5H21 line
   line 3 6.5 6 6.5
 
-icon rca-plug in=technology tags=phono,audio-cable,composite,connector,av fit=auto
+icon phono-plug in=technology tags=phono,audio-cable,composite,connector,av fit=auto
   motion 2000
   line 6 .5 6 4.5 line w=1.75
   key y 0:0 .2:-.75:in .45:-.75 .7:0:sine 1:0
