@@ -1,0 +1,1290 @@
+part phones-wearables-phone
+  rect 6 2.75 12 18.5 2.75
+
+part phones-wearables-signal
+  rect 2.5 15.5 3 4.75 .9 full w=0
+  rect 7 12 3 8.25 .9 full w=0
+
+part phones-wearables-straps
+  path M8 6.25l.5-2.1a1.75 1.75 0 0 1 1.7-1.4h3.6a1.75 1.75 0 0 1 1.7 1.4l.5 2.1 line
+  path M8 17.75l.5 2.1a1.75 1.75 0 0 0 1.7 1.4h3.6a1.75 1.75 0 0 0 1.7-1.4l.5-2.1 line
+
+part phones-wearables-headband
+  path M2.75 17.5V12.25a9.25 9.25 0 0 1 18.5 0V17.5 line
+
+part phones-wearables-cups
+  path M2.75 14.25h2.1a2.25 2.25 0 0 1 2.2 1.8l.55 2.75a2 2 0 0 1-1.95 2.45H5a2.25 2.25 0 0 1-2.25-2.25z mirror=12
+
+part phones-wearables-sim
+  path M12.1 2.75H4.5A2.25 2.25 0 0 0 2.25 5v14a2.25 2.25 0 0 0 2.25 2.25h11a2.25 2.25 0 0 0 2.25-2.25V9.4a2 2 0 0 0-.55-1.4l-3.7-4.6a2 2 0 0 0-1.4-.65z
+  rect 5.5 9.75 5 5 1 full w=0
+
+icon feature-phone in=devices tags=bar-phone,keypad,dumbphone,basic,mobile
+  motion 2000
+  rect 6 2.75 12 18.5 2.75
+  rect 8.75 5.5 6.5 4 .75 full w=0
+  dot 9.25 12.75 .9 repeat=3 step=2.75,0 stagger=.12
+  key scale 0:1 .1:1 .18:.45:out .28:1:sine 1:1
+  dot 9.25 15.25 .9 repeat=3 step=2.75,0
+  dot 9.25 17.75 .9 repeat=3 step=2.75,0 stagger=.12
+  key scale 0:1 .4:1 .48:.45:out .58:1:sine 1:1
+
+icon slider-phone in=devices tags=slide-out,keypad,retro,mobile
+  motion 2600
+  path M7.25 13.25V18.75a2.5 2.5 0 0 0 2.5 2.5h4.5a2.5 2.5 0 0 0 2.5-2.5V13.25z inside=0,13.25,24,24
+  key y 0:0 .3:-6.5:in .5:-6.5 .72:0:out 1:0
+  dot 9.75 16 .8 repeat=3 step=2.25,0 inside=0,13.25,24,24
+  key y 0:0 .3:-6.5:in .5:-6.5 .72:0:out 1:0
+  dot 9.75 18.5 .8 repeat=3 step=2.25,0 inside=0,13.25,24,24
+  key y 0:0 .3:-6.5:in .5:-6.5 .72:0:out 1:0
+  rect 5.5 2.75 13 10.5 2.25 body
+  line 5.5 13.25 18.5 13.25 cut only=filled
+  line 10.75 5.75 13.25 5.75
+
+icon phone-back in=devices tags=rear-camera,dual-camera,lens,mobile,backside
+  motion 2200
+  use phones-wearables-phone
+  rect 8.5 5.25 4.5 7.75 2.25 full w=0
+  dot 10.75 7.5 1.1
+  dot 10.75 10.75 1.1
+  dot 15.25 6.75 .9
+  key scale 0:1 .1:1 .16:1.8:out .3:1:sine .36:1 .42:1.8:out .6:1:sine 1:1
+
+icon phone-home-screen in=devices tags=apps,launcher,app-grid,mobile,widgets
+  motion 2600
+  use phones-wearables-phone
+  rect 8.75 6 2.5 2.5 .75 full w=0 repeat=2 step=4,0 inside=7,0,17,24
+  key x 0:0 .15:0 .35:-10:in .36:10:hold .58:0:out 1:0
+  rect 8.75 10.25 2.5 2.5 .75 full w=0 repeat=2 step=4,0 inside=7,0,17,24
+  key x 0:0 .15:0 .35:-10:in .36:10:hold .58:0:out 1:0
+  line 10 17.5 14 17.5
+
+icon cracked-screen in=devices tags=broken,shattered,damaged,phone,repair
+  motion 2600
+  play shake by=.7 during=0,.2
+  use phones-wearables-phone
+  line 18 5.25 14 8.25 10.25 11 11.5 14.25 6 17.5
+  key draw 0:0 .06:0 .3:1 .9:1 1:2:in
+  line 14 8.25 12.25 2.75
+  key draw 0:0 .1:0 .24:1 .9:1 1:2:in
+  line 10.25 11 6 9.5
+  key draw 0:0 .16:0 .3:1 .9:1 1:2:in
+  line 11.5 14.25 18 15.75
+  key draw 0:0 .2:0 .36:1 .9:1 1:2:in
+
+icon phone-in-hand in=devices tags=holding,mobile,use,scroll,hand
+  motion 2400
+  path M7.5 5.75H6a1.4 1.4 0 0 0 0 2.8H7.5 line repeat=3 step=0,3.5
+  path M17 8.25h.75a2 2 0 0 1 2 2V14c0 3-2.25 4-2.25 7.25 line
+  path M8.5 17.75c.75 1 1 2 1 3.5 line
+  rect 7.5 2.75 9.5 15 2.25
+  line 10.5 7.25 14 7.25 inside=0,4.5,24,15.75
+  key y 0:0 .1:0 .3:-3:sine .45:-3 .6:-6:sine .61:3:hold .8:0:out 1:0
+  line 10.5 10.25 14 10.25 inside=0,4.5,24,15.75
+  key y 0:0 .1:0 .3:-3:sine .45:-3 .6:-6:sine .61:3:hold .8:0:out 1:0
+  line 10.5 13.25 12.5 13.25 inside=0,4.5,24,15.75
+  key y 0:0 .1:0 .3:-3:sine .45:-3 .6:-6:sine .61:3:hold .8:0:out 1:0
+
+icon rotate-phone in=devices tags=orientation,landscape,portrait,turn,auto-rotate
+  motion 2800
+  rect 8.25 5.5 7.5 13 2
+  key turn 0:0 .12:0 .36:90:sine .62:90 .86:0:sine 1:0 about=12,12
+  path M14.75 3.15a9.25 9.25 0 0 1 6.1 6.1M21.5 5.75L20.85 9.25L17.5 8.25
+  key turn 0:0 .12:-6:sine .36:10:out .62:10 .86:0:sine 1:0 about=12,12
+  path M9.25 20.85a9.25 9.25 0 0 1-6.1-6.1M2.5 18.25L3.15 14.75L6.5 15.75
+  key turn 0:0 .12:-6:sine .36:10:out .62:10 .86:0:sine 1:0 about=12,12
+
+icon phone-stand in=devices tags=holder,desk,prop,mount,mobile
+  motion 2400
+  path M3.25 18V21.25H20.5L12.5 11 line r=.75
+  rect 6 2.75 3.75 15.75 1.5 turn=20 about=7.75,18.5 apart
+  key turn 0:0 .1:0 .35:-12:sine .45:-12 .62:0:fall .7:-1.5:throw .78:0:fall 1:0 about=7.75,18.5
+
+icon phone-case in=devices tags=cover,sleeve,protection,bumper,mobile
+  motion 2600
+  path M6.5 11.75V5A2.25 2.25 0 0 1 8.75 2.75H15.25A2.25 2.25 0 0 1 17.5 5V11.75z body inside=0,0,24,11.75
+  key y 0:0 .1:0 .36:6.5:in .56:6.5 .8:0:out 1:0
+  line 10.75 6 13.25 6 inside=0,0,24,11.75
+  key y 0:0 .1:0 .36:6.5:in .56:6.5 .8:0:out 1:0
+  path M4.75 11.75H19.25V18.5A2.75 2.75 0 0 1 16.5 21.25H7.5A2.75 2.75 0 0 1 4.75 18.5z body
+  line 4.75 11.75 19.25 11.75 cut only=filled
+  dot 8.5 15.25 1
+  dot 12 17.5 1
+  dot 15.5 15.25 1
+
+icon screen-protector in=devices tags=tempered-glass,film,phone,shield,cover
+  motion 2800
+  rect 3.75 5.25 10.5 16 2.5
+  rect 9.75 2.75 10.5 16 2.5 body over
+  key x 0:0 .3:-4:sine .55:-4 .8:0:sine 1:0
+  key y 0:0 .3:1.5:sine .55:1.5 .8:0:sine 1:0
+  line 13 9 16.25 5.75
+  key x 0:0 .3:-4:sine .55:-4 .8:0:sine 1:0
+  key y 0:0 .3:1.5:sine .55:1.5 .8:0:sine 1:0
+  line 13 13.25 17 9.25
+  key x 0:0 .3:-4:sine .55:-4 .8:0:sine 1:0
+  key y 0:0 .3:1.5:sine .55:1.5 .8:0:sine 1:0
+
+icon phone-grip in=devices tags=ring-holder,finger-ring,kickstand,phone-back
+  motion 2200
+  use phones-wearables-phone
+  dot 9.5 6.25 1.1
+  rect 10 10 4 2.25 .75 full w=0
+  circle 12 14.5 3 cut
+  key tall 0:1 .15:1 .4:.12:sine .6:.12 .85:1:sine 1:1 about=12,11.5
+
+icon car-phone-mount in=devices tags=holder,suction,dashboard,navigation,driving
+  motion 2400
+  rect 7.25 2.75 9.5 12.75 2.25 apart
+  key y 0:0 .12:0 .36:-1.75:sine .46:-1.75 .58:0:fall .65:-.4:throw .72:0:fall 1:0
+  line 11 5.75 13 5.75
+  key y 0:0 .12:0 .36:-1.75:sine .46:-1.75 .58:0:fall .65:-.4:throw .72:0:fall 1:0
+  rect 3.75 6.5 2 6.5 1 full w=0 mirror=12
+  path M12 15.5c0 2.5-1 3.5-3 3.5 line apart
+  path M3.5 21.5c0-2.5 2-4.25 4.25-4.25S12 19 12 21.5z full r=.5 w=0
+
+icon selfie-stick in=devices tags=pole,monopod,phone,extend,camera fit=auto
+  motion 2400
+  line 12 21 12 10 turn=42
+  rect 10.5 17.75 3 7.75 1.25 full w=0 turn=42
+  rect 8 -1.75 8 12.25 2 over turn=42
+  key x 0:0 .15:0 .35:-2.25:sine .55:-2.25 .75:0:out 1:0
+  key y 0:0 .15:0 .35:2.5:sine .55:2.5 .75:0:out 1:0
+  line 11 7.5 13 7.5 turn=42
+  key x 0:0 .15:0 .35:-2.25:sine .55:-2.25 .75:0:out 1:0
+  key y 0:0 .15:0 .35:2.5:sine .55:2.5 .75:0:out 1:0
+
+icon phone-lanyard in=devices tags=strap,cord,neck,crossbody,hanging
+  motion 2200
+  path M12 11C8.5 9 6.25 7.25 6.25 5.25c0-1.75 1.75-2.75 5.75-2.75s5.75 1 5.75 2.75C17.75 7.25 15.5 9 12 11z line
+  play swing by=8 about=12,2.5
+  rect 7.75 11 8.5 10.5 2
+  play swing by=8 about=12,2.5
+  line 11 18.5 13 18.5
+  play swing by=8 about=12,2.5
+
+icon waterproof-phone in=devices tags=water-resistant,splash,swim,wet,mobile
+  motion 2600
+  rect 7 2.75 10 15.25 2.5
+  key y 0:0 .25:1:sine .75:-1:sine 1:0:sine
+  key turn 0:0 .25:3:sine .75:-3:sine 1:0:sine about=12,18
+  line 11 5.75 13 5.75
+  key y 0:0 .25:1:sine .75:-1:sine 1:0:sine
+  key turn 0:0 .25:3:sine .75:-3:sine 1:0:sine about=12,18
+  path M2.75 15.5q2.3-2 4.62 0t4.63 0t4.62 0t4.63 0 line over
+  path M2.75 19.5q2.3-2 4.62 0t4.63 0t4.62 0t4.63 0 line over
+
+icon phone-in-rice in=devices tags=wet-phone,water-damage,drying,rescue,bowl
+  motion 3000
+  rect 8 2.75 8 13 1.75 turn=14 about=12.5,12
+  key y 0:0 .15:-1:sine .35:1.25:in .75:1.25 .95:0:sine 1:0
+  path M2.75 12.75H21.25a9.25 8.5 0 0 1-18.5 0z body over r=.6
+  dot 4.75 10 .8
+  dot 6.75 8 .8
+  dot 19 10 .8
+
+icon brick-phone in=devices tags=eighties,retro,antenna,old,mobile
+  motion 2200
+  rect 7.75 1.75 3.25 5.75 1 full w=0 inside=0,0,24,7.5
+  key y 0:0 .2:3.5:sine .4:3.5 .6:0:out 1:0
+  rect 6 7.5 12 13.75 2.25
+  rect 9 10 6 2.25 .5 full w=0
+  dot 9.25 15.25 .9 repeat=3 step=2.75,0
+  dot 9.25 18 .9 repeat=3 step=2.75,0
+
+icon satellite-phone in=devices tags=remote,expedition,antenna,off-grid,sat-phone
+  motion 1700
+  rect 3.75 8.75 10 12.5 2.25
+  rect 6.5 11.25 4.5 2.75 .5 full w=0
+  dot 7 17.75 .9 repeat=2 step=3.5,0
+  rect 10.5 2.5 3.25 6.25 1.25 full w=0
+  arc 13.5 5.5 4 -40 40 line
+  play radiate about=13.5,5.5
+  arc 13.5 5.5 7.25 -40 40 line
+  play radiate about=13.5,5.5 delay=.14
+
+icon cordless-phone in=devices tags=home-phone,landline,handset,base,dect
+  motion 1800
+  rect 8 2.75 8 13.75 2
+  play vibrate by=.5 during=0,.5
+  rect 10.5 5.25 3 2.5 .5 full w=0
+  play vibrate by=.5 during=0,.5
+  dot 10.75 11 .8 repeat=2 step=2.5,0
+  play vibrate by=.5 during=0,.5
+  path M5 21.25a1.25 1.25 0 0 1-1.2-1.6l1-3.5a1.25 1.25 0 0 1 1.2-.9H18a1.25 1.25 0 0 1 1.2.9l1 3.5a1.25 1.25 0 0 1-1.2 1.6z body over
+  dot 12 18.25
+
+icon pager in=devices tags=beeper,message,nineties,alert,buzz
+  motion 1900
+  rect 5 6 14 12 2.5
+  play vibrate by=.7 during=0,.6
+  rect 7.75 8.75 8.5 3 .5 full w=0
+  play vibrate by=.7 during=0,.6
+  line 8.75 15 11 15
+  play vibrate by=.7 during=0,.6
+  dot 15 15 1
+  play vibrate by=.7 during=0,.6
+  path M2.25 9.5v5 mirror=12
+  key fade 0:1 .08:.1 .16:1 .24:.1 .32:1 .4:.1 .5:1 1:1
+
+icon pda in=devices tags=organizer,handheld,palmtop,stylus,retro
+  motion 2400
+  rect 4.75 2.75 14.5 18.5 2.5
+  rect 7.75 5.75 8.5 8.25 1
+  path M9.75 11.25c1-2 1.75-2 1.75-.5s1.25 1 2.5-1.5 only=outline
+  key draw 0:0 .5:1 .88:1 1:2:in
+  path M9.75 11.25c1-2 1.75-2 1.75-.5s1.25 1 2.5-1.5 only=duo
+  key draw 0:0 .5:1 .88:1 1:2:in
+  path M9.75 11.25c1-2 1.75-2 1.75-.5s1.25 1 2.5-1.5 line only=filled
+  key draw 0:0 .5:1 .88:1 1:2:in
+  dot 12 17.75 1.25
+  dot 8.5 17.75 .8
+  dot 15.5 17.75 .8
+
+icon payphone in=devices tags=public-phone,coin,call,street,handset
+  motion 2000
+  rect 3.75 2.75 16.5 18.5 2.5
+  path M9.25 6.5H7.5a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1H9.25a.75.75 0 0 0 .75-.75V15a.75.75 0 0 0-.75-.75V9.75A.75.75 0 0 0 10 9V7.25a.75.75 0 0 0-.75-.75z full w=0
+  play shake by=.6 during=.05,.55
+  line 13.25 6.75 17 6.75
+  dot 13.25 11 .9 repeat=2 step=3.5,0
+  dot 13.25 14 .9 repeat=2 step=3.5,0
+  dot 13.25 17 .9 repeat=2 step=3.5,0
+
+icon rugged-phone in=devices tags=tough,shockproof,outdoor,drop-proof,mobile
+  motion 1500
+  play bounce by=1.5 during=.05,.65
+  path M8 2.75H16L18.75 5.5V9L17.75 10V14L18.75 15V18.5L16 21.25H8L5.25 18.5V15L6.25 14V10L5.25 9V5.5z r=.6
+  rect 9 6 6 9.5 .75
+  line 11 18.25 13 18.25
+
+icon phone-keyboard in=devices tags=typing,on-screen-keyboard,text,virtual-keyboard
+  motion 2200
+  rect 5 2.75 14 18.5 2.75
+  line 8.25 7.5 14 7.5
+  key draw 0:0 .55:1 .88:1 1:2:in
+  line 5 11.75 19 11.75
+  dot 8.75 14.75 .9 repeat=3 step=3.25,0 stagger=.14
+  key scale 0:1 .06:.45:out .16:1:sine 1:1
+  dot 8.75 18 .9
+  key scale 0:1 .46:1 .52:.45:out .62:1:sine 1:1
+  dot 15.25 18 .9
+  line 11.25 18 12.75 18
+
+icon pattern-lock in=devices tags=unlock,swipe-pattern,dots,passcode,security
+  motion 2600
+  path M5 19V5L12 12L19 5 line r=.5
+  key draw 0:0 .55:1 .88:1 1:2:in
+  dot 5 5 1.9
+  dot 12 5 1.25
+  dot 19 5 1.9
+  dot 5 12 1.25
+  dot 12 12 1.9
+  dot 19 12 1.25
+  dot 5 19 1.9
+  dot 12 19 1.25
+  dot 19 19 1.25
+
+icon split-screen in=devices tags=multitasking,two-apps,phone,divide,dual-view
+  motion 2600
+  use phones-wearables-phone
+  line 6 12 18 12
+  key y 0:0 .1:0 .3:-2:sine .45:-2 .7:2:sine .8:2 .95:0:sine 1:0
+  rect 9.75 5.75 4.5 2.75 .75 full w=0
+  key tall 0:1 .1:1 .3:.6:sine .45:.6 .7:1.35:sine .8:1.35 .95:1:sine 1:1 about=12,5.75
+  line 9.5 17.75 14.5 17.75
+
+icon screenshot in=devices tags=capture,screen-grab,snapshot,phone,snip
+  motion 2000
+  path M2.75 7V5A2.25 2.25 0 0 1 5 2.75H7
+  key x 0:0 .15:0 .3:1.25:in .5:0:out 1:0
+  key y 0:0 .3:1.25:in .5:0:out 1:0
+  path M21.25 7V5A2.25 2.25 0 0 0 19 2.75H17
+  key x 0:0 .3:-1.25:in .5:0:out 1:0
+  key y 0:0 .3:1.25:in .5:0:out 1:0
+  path M2.75 17V19A2.25 2.25 0 0 0 5 21.25H7
+  key x 0:0 .3:1.25:in .5:0:out 1:0
+  key y 0:0 .3:-1.25:in .5:0:out 1:0
+  path M21.25 17V19A2.25 2.25 0 0 1 19 21.25H17
+  key x 0:0 .3:-1.25:in .5:0:out 1:0
+  key y 0:0 .3:-1.25:in .5:0:out 1:0
+  rect 7.75 5.5 8.5 13 2
+  line 11 15.5 13 15.5
+
+icon screen-record in=devices tags=recording,capture,rec,phone,video
+  motion 1800
+  use phones-wearables-phone
+  circle 12 11.5 3.5
+  dot 12 11.5 1.5
+  play blink
+  line 10.75 18.25 13.25 18.25
+
+icon screen-time in=devices tags=usage,limit,hourglass,digital-wellbeing,phone
+  motion 3000
+  rect 5 2.75 14 18.5 2.75
+  path M9 7.25H15M9 16.75H15M9.75 7.25V9L14.25 15V16.75M14.25 7.25V9L9.75 15V16.75
+  key turn 0:0 .15:0 .5:180:sine 1:180 about=12,12
+
+icon phone-storage in=devices tags=memory,space,full,usage,capacity
+  motion 2400
+  use phones-wearables-phone
+  rect 9 14.75 6 3 .75 full w=0
+  key wide 0:1 .06:0:in .2:1:out 1:1 about=9,16
+  key fade 0:1 .06:0 .08:1 1:1
+  rect 9 10.5 6 3 .75 full w=0
+  key wide 0:1 .06:0:in .2:0 .36:1:out 1:1 about=9,12
+  key fade 0:1 .06:0 .2:0 .22:1 1:1
+  rect 9 6.25 6 3 .75 full w=0
+  key wide 0:1 .06:0:in .36:0 .54:1:out 1:1 about=9,8
+  key fade 0:1 .06:0 .36:0 .38:1 1:1
+
+icon screen-brightness in=devices tags=display-light,sun,dim,bright,phone
+  motion 2600
+  rect 5 2.75 14 18.5 2.75
+  dot 12 12 1.9
+  line 12 7.5 12 8 w=1.1 repeat=8
+  key scale 0:1 .3:.72:sine .45:.72 .75:1:sine 1:1 about=12,12
+
+icon phone-flashlight in=devices tags=torch,light,beam,lamp,mobile
+  motion 1900
+  path M6.5 21.25V12.5A2.25 2.25 0 0 1 8.75 10.25H15.25A2.25 2.25 0 0 1 17.5 12.5V21.25z body r=.5
+  dot 12 14 1.4
+  line 12 7 12 2.75
+  key fade 0:1 .1:0:hold .22:1:hold .3:0:hold .4:1:hold 1:1
+  line 7.5 7.25 5 3.75 mirror=12
+  key fade 0:1 .1:0:hold .22:1:hold .3:0:hold .4:1:hold 1:1
+
+icon smartphone-repair in=devices tags=fix,service,wrench,mobile,phone
+  motion 1800
+  use phones-wearables-phone at=-2,0
+  line 8.75 6 11.25 6
+  use sign-wrench over at=5.5,6
+  key turn 0:0 .2:-22:sine .45:12:sine .6:0:sine 1:0 about=17.5,18
+
+icon smartphone-hot in=devices tags=overheating,temperature,flame,mobile,phone
+  motion 1300
+  use phones-wearables-phone at=-2,0
+  line 8.75 6 11.25 6
+  use sign-flame over at=5.5,6
+  play flicker
+
+icon airplane-mode in=devices tags=flight-mode,offline,travel,phone,no-signal
+  motion 2600
+  rect 5 2.75 14 18.5 2.75
+  path M12 6.5a1 1 0 0 1 1 1V10.5L16.25 12.75V14.25L13 13.25V16L14 17V18L12 17.5L10 18V17L11 16V13.25L7.75 14.25V12.75L11 10.5V7.5a1 1 0 0 1 1-1z full r=.3 w=0 inside=0,4,24,20
+  key y 0:0 .15:.75:sine .4:-15:in .41:15:hold .7:0:out 1:0
+
+icon mobile-hotspot in=devices tags=tethering,personal-hotspot,share-internet,wifi,phone
+  motion 1700
+  rect 7.75 10 8.5 11.25 2
+  line 11 18.25 13 18.25
+  arc 12 10 4 215 325
+  play radiate about=12,11
+  arc 12 10 7.5 215 325
+  play radiate about=12,11 delay=.14
+
+icon mobile-data in=devices tags=cellular-data,internet,traffic,upload,download
+  motion 1900
+  rect 4.75 2.75 14.5 18.5 2.75
+  path M9.5 16V8M7.5 10L9.5 8L11.5 10
+  key y 0:0 .12:.5:sine .3:-1.25:out .5:0:sine 1:0
+  path M14.5 8V16M12.5 14L14.5 16L16.5 14
+  key y 0:0 .3:0 .42:-.5:sine .6:1.25:out .8:0:sine 1:0
+
+icon no-signal in=devices tags=no-service,reception,dead-zone,cellular,offline
+  motion 1800
+  rect 2.5 15.5 3 4.75 .9 full w=0
+  rect 7.25 12 3 8.25 .9 full w=0
+  rect 12 9.5 3 10.75 .9 full w=0
+  rect 17.25 3.5 3 16.75 .9 full w=0
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon roaming in=devices tags=abroad,travel,cellular,international,network
+  motion 2600
+  rect 2.75 16.5 3 4.5 .9 full w=0
+  rect 7.25 13 3 8 .9 full w=0
+  circle 15.5 9 6.25
+  ellipse 15.5 9 2.6 6.25 only=outline
+  key wide 0:1 .06:1 .36:.3 .66:1 1:1 ease=sine about=15.5,9
+  ellipse 15.5 9 2.6 6.25 only=duo
+  key wide 0:1 .06:1 .36:.3 .66:1 1:1 ease=sine about=15.5,9
+  ellipse 15.5 9 2.6 6.5 cut only=filled
+  key wide 0:1 .06:1 .36:.3 .66:1 1:1 ease=sine about=15.5,9
+  line 9.25 9 21.75 9
+
+icon volume-buttons in=devices tags=side-buttons,rocker,louder,phone,keys
+  motion 2200
+  rect 7.5 2.75 12.5 18.5 2.75
+  rect 3.75 5.25 2 5 .75 full w=0
+  key x 0:0 .08:0 .16:1:out .26:0:sine 1:0
+  rect 3.75 12.5 2 5 .75 full w=0
+  key x 0:0 .44:0 .52:1:out .62:0:sine 1:0
+  line 11.5 8 16 8
+  line 13.75 5.75 13.75 10.25
+  line 11.5 15.5 16 15.5
+
+icon find-device in=devices tags=locate,lost-phone,radar,ping,search
+  motion 1900
+  rect 8.5 6.25 7 11.5 1.75
+  line 11.25 15 12.75 15
+  arc 12 12 9.25 -40 40
+  play radiate by=.75 about=12,12
+  arc 12 12 9.25 140 220
+  play radiate by=.75 about=12,12
+
+icon device-pairing in=devices tags=connect,link,phone-to-watch,wireless,pair
+  motion 1900
+  rect 2.75 4.5 8 15 2
+  line 5.75 16.5 7.75 16.5
+  rect 16 8.75 5.5 6.5 1.75
+  path M17 8.75l.4-2.75h2.7l.4 2.75 line
+  path M17 15.25l.4 2.75h2.7l.4-2.75 line
+  dot 13.4 9.5 .8
+  key fade 0:1 .1:.1:hold .2:1:hold 1:1
+  dot 13.4 12 .8
+  key fade 0:1 .1:.1:hold .3:1:hold 1:1
+  dot 13.4 14.5 .8
+  key fade 0:1 .1:.1:hold .4:1:hold 1:1
+
+icon tethering in=devices tags=usb-share,phone-to-laptop,cable,internet,connect
+  motion 2000
+  rect 14.75 2.75 6.5 10.75 1.75
+  line 17.25 10.5 18.75 10.5
+  rect 3.75 9 8 7 1.5
+  line 1.75 19 14.25 19
+  path M18 13.5V16.5A2.5 2.5 0 0 1 15.5 19H14.25 line
+  key draw 0:0 .4:1 .88:1 1:2:in
+
+icon phone-transfer in=devices tags=migrate,move-data,switch-phone,copy,share
+  motion 1900
+  rect 2.5 4.5 7 15 1.75
+  rect 14.5 4.5 7 15 1.75
+  path M7 12H17M14.25 9.25L17 12L14.25 14.75 over
+  key x 0:0 .15:-.75:sine .4:1.5:out .65:0:sine 1:0
+
+icon nfc-tap in=devices tags=tap,contactless,near-field,phone,pay
+  motion 1900
+  rect 3 5.5 8.5 14.5 2 turn=-14 about=7,12
+  key x 0:0 .12:0 .28:1.25:out .5:0:sine 1:0
+  arc 11.5 11 3.75 -45 40
+  play radiate about=11,11 delay=.1
+  arc 11.5 11 7.25 -45 40
+  play radiate about=11,11 delay=.24
+
+icon scan-phone in=devices tags=qr-code,barcode,reader,mobile,scan
+  motion 2400
+  use phones-wearables-phone
+  rect 9 6 2 2 .25 full w=0
+  rect 13 6 2 2 .25 full w=0
+  rect 9 10 2 2 .25 full w=0
+  dot 14 11 .8
+  line 2.75 15 21.25 15 over
+  key y 0:0 .3:-10:sine .7:2:sine 1:0:sine
+
+icon phone-controller in=devices tags=mobile-gaming,gamepad,clip,play,grip
+  motion 1900
+  rect 6.5 6.5 11 11 .5 line only=outline
+  rect 6.5 6.5 11 11 .5 line only=duo
+  rect 8.25 6.5 7.5 11 full only=filled w=0
+  path M6.5 5H5.75a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3H6.5z r=.5 mirror=12
+  dot 4.7 9.5 1
+  dot 19.3 14.25 1
+  key scale 0:1 .1:.5:out .2:1:sine .3:.5:out .42:1:sine 1:1
+
+icon phone-tripod in=devices tags=stand,filming,stable,video,timelapse
+  motion 2600
+  rect 3.25 2.75 17.5 9 2
+  key turn 0:0 .2:-7:sine .5:7:sine .75:0:sine 1:0 about=12,11.75
+  dot 17.5 7.25 .9
+  key turn 0:0 .2:-7:sine .5:7:sine .75:0:sine 1:0 about=12,11.75
+  line 12 11.75 12 21.25
+  path M7 21.25L12 14.75L17 21.25
+
+icon tablet-keyboard in=devices tags=folio,typing,convertible,two-in-one,laptop
+  motion 1900
+  rect 4.5 2.75 15 10.25 2 body
+  path M4.5 15.5H19.5L21.5 19.5a1.1 1.1 0 0 1-1 1.6H3.5a1.1 1.1 0 0 1-1-1.6z body r=.5
+  dot 7.5 18.3 .9 repeat=3 step=4.5,0 stagger=.14
+  key scale 0:1 .1:1 .18:.4:out .3:1:sine 1:1
+
+icon tablet-cover in=devices tags=folio-case,flap,sleeve,protect,smart-cover
+  motion 2800
+  rect 9.5 2.75 11.75 18.5 2
+  dot 15.4 18.25 .9
+  poly 9.5 4 2.75 6.5 2.75 20 9.5 20 body r=.5
+  key wide 0:1 .12:1 .4:.35:sine .55:.35 .82:1:sine 1:1 about=9.5,12
+  line 9.5 4 9.5 20 cut only=filled
+
+icon kids-tablet in=devices tags=children,child,handle,shockproof,learning
+  motion 1700
+  path M8 5.25V4.5a1.75 1.75 0 0 1 1.75-1.75h4.5A1.75 1.75 0 0 1 16 4.5V5.25 line
+  play sway by=4 about=12,21
+  rect 2.75 5.25 18.5 16 3.75
+  play sway by=4 about=12,21
+  rect 6 8.5 12 9.5 1 full w=0
+  play sway by=4 about=12,21
+  dot 10 12 .9 repeat=2 step=4,0
+  play sway by=4 about=12,21
+  path M10 14.5a2.5 2.5 0 0 0 4 0 cut only=outline
+  play sway by=4 about=12,21
+  path M10 14.5a2.5 2.5 0 0 0 4 0 cut only=duo
+  play sway by=4 about=12,21
+  path M10 14.5a2.5 2.5 0 0 0 4 0 line only=filled
+  play sway by=4 about=12,21
+
+icon stylus in=devices tags=digital-pen,tablet-pen,draw,write,smart-pen
+  motion 2400
+  path M10 2.75H14A1 1 0 0 1 15 3.75V16.5L12 22.25L9 16.5V3.75A1 1 0 0 1 10 2.75z r=.6 at=1.5,-1.25 turn=40
+  key x 0:0 .2:-1.5:sine .5:1.5:sine .75:0:sine 1:0
+  line 9 16.5 15 16.5 at=1.5,-1.25 turn=40
+  key x 0:0 .2:-1.5:sine .5:1.5:sine .75:0:sine 1:0
+  line 12 6 12 9.5 at=1.5,-1.25 turn=40
+  key x 0:0 .2:-1.5:sine .5:1.5:sine .75:0:sine 1:0
+  path M12.5 21.25c1.5-2 2.75-2 3.75-.75s2.25 1 4 -.5
+  key draw 0:1 .2:1 .21:0:hold .55:1:sine 1:1
+
+icon smart-display in=devices tags=home-hub,screen-speaker,assistant,kitchen-display,clock
+  motion 2600
+  path M7.5 15.75L6.25 19.25a1.5 1.5 0 0 0 1.4 2h8.7a1.5 1.5 0 0 0 1.4-2L16.5 15.75z body r=.5
+  rect 2.75 3 18.5 12.75 2.5 body
+  dot 7.75 7.75 1.75
+  key y 0:0 .2:0 .4:.75:sine .6:0:sine 1:0
+  line 6.25 12 11.5 12
+  line 13 7.75 17.5 7.75
+
+icon devices in=devices tags=phone-and-tablet,responsive,multi-device,gadgets,sync
+  motion 2400
+  rect 2.75 3 14.5 17.5 2.5
+  line 8 17.25 9.5 17.25
+  rect 12.25 9.25 9 12 2 over
+  key x 0:0 .15:0 .35:-1.25:sine .5:-1.25 .72:0:out 1:0
+  line 16 18.25 17.5 18.25
+  key x 0:0 .15:0 .35:-1.25:sine .5:-1.25 .72:0:out 1:0
+
+icon round-smartwatch in=devices tags=wearable,circular,gps-watch,sport,wrist
+  motion 2400
+  use phones-wearables-straps
+  circle 12 12 6.75 body
+  arc 12 12 3.5 -90 150
+  key draw 0:0 .5:1 .88:1 1:2:in
+  line 20.75 10.75 20.75 13.25
+
+icon activity-rings in=devices tags=fitness,goals,progress,move,exercise
+  motion 2800
+  arc 12 12 9.25 -90 215
+  key draw 0:1 .2:.4:sine .55:1:out 1:1
+  arc 12 12 6 -90 150
+  key draw 0:1 .06:1 .24:.4:sine .62:1:out 1:1
+  arc 12 12 2.75 -90 90
+  key draw 0:1 .12:1 .28:.45:sine .7:1:out 1:1
+
+icon watch-crown in=devices tags=dial,digital-crown,scroll,turn,wheel
+  motion 2200
+  use phones-wearables-straps at=-3.25,0
+  rect 2.75 6.25 12 11.5 3
+  rect 14.75 9.75 2.25 4.5 .5 full w=0
+  path M19.75 16V8M17.75 10L19.75 8L21.75 10
+  key y 0:0 .15:.6:sine .4:-1.25:out .65:0:sine 1:0
+  line 6.25 10.5 11.25 10.5
+  key y 0:0 .15:0 .45:-1:out .7:0:sine 1:0
+  line 6.25 13.5 9.25 13.5
+  key y 0:0 .15:0 .45:-1:out .7:0:sine 1:0
+
+icon watch-strap in=devices tags=watch-band,buckle,bracelet,leather,replace
+  motion 2600
+  path M4 21.25V6a3.25 3.25 0 0 1 6.5 0V21.25z r=.5
+  key y 0:0 .12:0 .38:-1:sine .5:-1 .75:0:sine 1:0
+  dot 7.25 7 .9 repeat=3 step=0,3.25
+  key y 0:0 .12:0 .38:-1:sine .5:-1 .75:0:sine 1:0
+  path M14 21.25V7.75H19.5V21.25z body r=.5
+  rect 13 2.75 7.5 5 1.25 line
+  line 16.75 2.75 16.75 7.75 line
+  key turn 0:0 .12:0 .38:-22:sine .5:-22 .7:0:fall 1:0 about=16.75,7.75
+
+icon digital-watch in=devices tags=lcd,retro,eighties,wristwatch,time
+  motion 2000
+  path M7.75 5.75l.4-1.6a1.75 1.75 0 0 1 1.7-1.4h4.3a1.75 1.75 0 0 1 1.7 1.4l.4 1.6 line
+  path M7.75 18.25l.4 1.6a1.75 1.75 0 0 0 1.7 1.4h4.3a1.75 1.75 0 0 0 1.7-1.4l.4-1.6 line
+  poly 6.5 5.75 17.5 5.75 20 8.25 20 15.75 17.5 18.25 6.5 18.25 4 15.75 4 8.25 body r=.75
+  rect 7 9 3.25 6 .5 full w=0
+  rect 13.75 9 3.25 6 .5 full w=0
+  dot 12 10.5 .8
+  play blink
+  dot 12 13.5 .8
+  play blink
+
+icon step-counter in=devices tags=pedometer,walking,footsteps,fitness,watch
+  motion 1700
+  use phones-wearables-straps
+  rect 4.5 6.25 15 11.5 3
+  ellipse 9.25 11.25 1.6 2.4 full w=0
+  key scale 0:1 .08:.5:in .2:1:out 1:1 about=9.25,13
+  dot 9.25 15.3 .9
+  key scale 0:1 .08:.5:in .2:1:out 1:1 about=9.25,13
+  ellipse 14.75 9.9 1.6 2.4 full w=0
+  key scale 0:1 .08:.5:in .4:.5 .52:1:out 1:1 about=14.75,11.5
+  dot 14.75 13.95 .9
+  key scale 0:1 .08:.5:in .4:.5 .52:1:out 1:1 about=14.75,11.5
+
+icon smart-ring in=devices tags=wearable,health-ring,sleep-tracker,jewelry,sensor
+  motion 2200
+  circle 12 12 9.25
+  circle 12 12 5.75
+  dot 12 16.6 1.25
+  key fade 0:1 .1:.15:hold .25:1:hold 1:1
+  dot 8.4 14.9 1.1
+  key fade 0:1 .1:.15:hold .38:1:hold 1:1
+  dot 15.6 14.9 1.1
+  key fade 0:1 .1:.15:hold .51:1:hold 1:1
+
+icon chest-strap in=devices tags=heart-rate,monitor,training,pulse,sensor
+  motion 1300
+  use sign-heart at=0,-6
+  play beat about=12,6
+  path M2.75 12.5c1.5 1.25 3 1.75 5 1.75M2.75 17.5c1.5 1.25 3 1.75 5 1.75
+  path M21.25 12.5c-1.5 1.25-3 1.75-5 1.75M21.25 17.5c-1.5 1.25-3 1.75-5 1.75
+  rect 7.75 12.75 8.5 8 2.25
+  dot 12 16.75 1.1
+
+icon sos-pendant in=devices tags=medical-alert,panic-button,elderly,emergency,necklace
+  motion 1800
+  path M5.25 2.75L9 9.5M18.75 2.75L15 9.5 held
+  circle 12 15 6.25
+  circle 12 15 2.75 full w=0
+  key scale 0:1 .1:1 .2:.7:out .3:.7 .44:1.1:out .54:1:sine .6:1 .7:.7:out .78:.7 .9:1:out 1:1
+
+icon tracker-tag in=devices tags=key-finder,item-tracker,locate,lost,beacon
+  motion 1800
+  circle 12 5 2.25 line
+  circle 12 14 6.75
+  circle 12 14 2.5
+  arc 12 14 10 -28 28
+  play radiate about=12,14
+  arc 12 14 10 152 208
+  play radiate about=12,14
+
+icon body-camera in=devices tags=bodycam,wearable-camera,police,record,clip
+  motion 1800
+  path M9 5.75V4.25a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5v1.5 line
+  rect 5.75 5.75 12.5 15.5 2.75
+  circle 12 11.5 3
+  dot 15.25 18 1
+  play blink
+  line 9 18 11.5 18
+
+icon sensor-patch in=devices tags=glucose,health-monitor,skin,adhesive,cgm
+  motion 1900
+  rect 2.75 6.5 13 13 4.5
+  circle 9.25 13 3
+  dot 9.25 13 .9
+  arc 14.25 8 3 -80 10
+  play radiate about=13,9
+  arc 14.25 8 6.25 -80 10
+  play radiate about=13,9 delay=.14
+
+icon watch-back in=devices tags=heart-sensor,optical,led,underside,smartwatch
+  motion 1900
+  use phones-wearables-straps
+  rect 4.75 6.25 14.5 11.5 3
+  circle 12 12 3.25
+  dot 12 12 1.1
+  key scale 0:1 .1:.5 .2:1.3 .3:.5 .4:1.3 .55:1 1:1 ease=sine
+
+icon watch-apps in=devices tags=app-launcher,honeycomb,wearable,menu,smartwatch
+  motion 2200
+  use phones-wearables-straps
+  rect 4.75 6.25 14.5 11.5 3
+  dot 12 12 1.2
+  key scale 0:1 .1:1 .22:1.3:out .4:1:sine 1:1
+  dot 15.4 12 .95 about=12,12 repeat=6
+  key scale 0:1 .18:1 .34:1.2:out .55:1:sine 1:1 about=12,12
+
+icon earbud in=devices tags=single,wireless,earphone,listen,sound
+  motion 1700
+  path M4 8a5.25 5.25 0 0 1 5.25-5.25h1.5a4.75 4.75 0 0 1 4.75 4.75v1.25a4.75 4.75 0 0 1-4.75 4.75H8.5v5.75a2.25 2.25 0 0 1-4.5 0z body
+  rect 15.5 4.75 2.75 6.75 1.25 full w=0
+  line 7.75 8 10.25 8
+  arc 15.5 8.1 6.25 -40 40 line
+  play radiate about=14,8
+
+icon earbud-case in=devices tags=charging-case,earphones,wireless,storage,box
+  motion 2600
+  path M3.5 7.25V6.5a3.75 3.75 0 0 1 3.75-3.75h9.5A3.75 3.75 0 0 1 20.5 6.5V7.25z body r=.5 apart
+  key tall 0:1 .55:1 .7:1 1:1 about=12,7.25
+  path M6.25 13.25V11.5a2.25 2.25 0 0 1 4.5 0V13.25z full w=0 inside=0,0,24,13.25
+  key y 0:0 .12:0 .35:3.75:in .55:3.75 .8:0:out 1:0
+  path M13.25 13.25V11.5a2.25 2.25 0 0 1 4.5 0V13.25z full w=0 inside=0,0,24,13.25
+  key y 0:0 .18:0 .41:3.75:in .61:3.75 .86:0:out 1:0
+  path M3.5 13.25H20.5V16.25a5 5 0 0 1-5 5h-7a5 5 0 0 1-5-5z body r=.5
+  dot 12 17.25 .9
+
+icon wired-earphones in=devices tags=earphones,cord,cable,in-ear,music
+  motion 2200
+  play swing by=6 about=12,2.75
+  path M4.75 2.75H7a2.25 2.25 0 0 1 0 5.25H4.75a1 1 0 0 1-1-1V3.75a1 1 0 0 1 1-1z full w=0
+  path M19.25 2.75H17a2.25 2.25 0 0 0 0 5.25h2.25a1 1 0 0 0 1-1V3.75a1 1 0 0 0-1-1z full w=0
+  path M5.5 7.5V9.5c0 3 6.5 2.5 6.5 6 0-3.5 6.5-3 6.5-6V7.5 line
+  line 12 15.5 12 18
+  rect 10.75 17.25 2.5 4 .75 full w=0
+
+icon neckband-earphones in=devices tags=wireless,sport,collar,in-ear,bluetooth
+  motion 2200
+  path M4.25 13V12a7.75 9.25 0 0 1 15.5 0V13 line
+  rect 2.75 12 3.25 7 1.25 full w=0
+  rect 18 12 3.25 7 1.25 full w=0
+  path M4.5 18.5c0 3.5 5 3.5 5-.5V15 line
+  key wide 0:1 .25:.8:sine .5:1.05:sine .7:1:sine 1:1 about=4.5,18
+  path M19.5 18.5c0 3.5-5 3.5-5-.5V15 line
+  key wide 0:1 .25:.8:sine .5:1.05:sine .7:1:sine 1:1 about=19.5,18
+  dot 9.5 13.75 1.6
+  key x 0:0 .25:-1:sine .5:.25:sine .7:0:sine 1:0
+  dot 14.5 13.75 1.6
+  key x 0:0 .25:1:sine .5:-.25:sine .7:0:sine 1:0
+
+icon sport-earbud in=devices tags=ear-hook,running,workout,wireless,earphone
+  motion 1500
+  key y 0:0 .1:.5:sine .25:-1:throw .4:.5:fall .5:-.4:throw .6:0:fall 1:0
+  path M15.25 11.25V8a5.25 5.25 0 0 0-10.5 0v5.5c0 2.75.75 4.75 2 6.25 line
+  circle 13.75 15.75 4.75
+  dot 13.75 15.75 1.4
+
+icon headphone-stand in=devices tags=holder,desk,hanger,headset,display
+  motion 2200
+  path M5 13V11.25a7 7 0 0 1 14 0V13 line
+  play swing by=6 about=12,4.25
+  rect 3.25 11.25 3.75 6 1.5 full w=0
+  play swing by=6 about=12,4.25
+  rect 17 11.25 3.75 6 1.5 full w=0
+  play swing by=6 about=12,4.25
+  line 12 4.25 12 21.25 held
+  line 7.5 21.25 16.5 21.25
+
+icon noise-cancelling in=devices tags=anc,quiet,silence,headphones,sound
+  motion 2800
+  use phones-wearables-headband
+  use phones-wearables-cups
+  line 12 9 12 16 line
+  key tall 0:1 .15:.7:sine .3:1:sine .5:.05:out .75:.05 .92:1:sine 1:1 about=12,12.5
+  line 9 11 9 14 line
+  key tall 0:1 .15:1.3:sine .3:.8:sine .5:.05:out .75:.05 .92:1:sine 1:1 about=9,12.5
+  line 15 11 15 14 line
+  key tall 0:1 .15:1.3:sine .3:.8:sine .5:.05:out .75:.05 .92:1:sine 1:1 about=15,12.5
+
+icon spatial-audio in=devices tags=surround,immersive,three-d-sound,head-tracking,360
+  motion 3200
+  circle 12 12 4 full w=0
+  rect 5.75 9.75 1.75 4.5 .75 full w=0
+  rect 16.5 9.75 1.75 4.5 .75 full w=0
+  arc 12 12 9.25 -65 245
+  dot 12 2.75 1.75
+  play spin about=12,12
+
+icon cat-headphones in=devices tags=cat-ears,cute,gaming,streamer,headset
+  motion 2000
+  path M2.75 17.5V13a9.25 9.25 0 0 1 18.5 0V17.5 line
+  use phones-wearables-cups
+  poly 3.5 9 3.75 1.75 9.75 4.25 full r=.75 w=0
+  key turn 0:0 .1:-14:out .2:0:sine .3:-14:out .42:0:sine 1:0 about=6.75,6
+  poly 20.5 9 20.25 1.75 14.25 4.25 full r=.75 w=0
+  key turn 0:0 .4:0 .5:14:out .62:0:sine 1:0 about=17.25,6
+
+icon headphone-adapter in=devices tags=dongle,aux,usb-c,converter,cable
+  motion 2200
+  rect 4 2.75 6 6.75 1.5 body
+  rect 5.25 .75 3.5 2 .5 full w=0
+  path M7 9.5V14a5 5 0 0 0 10 0V12 line
+  key draw 0:1 .16:2:in .17:0:hold .6:1 1:1
+  rect 14.5 5 5 7 1.25 body
+  dot 17 8.25 .9
+
+icon headphone-splitter in=devices tags=y-cable,two-listeners,share,aux,adapter
+  motion 2000
+  rect 3.5 2.75 5 6 1.25
+  rect 15.5 2.75 5 6 1.25
+  path M12 15.25c0-4.25-6-2.75-6-6.5 line
+  key draw 0:1 .16:2:in .17:0:hold .55:1 1:1
+  path M12 15.25c0-4.25 6-2.75 6-6.5 line
+  key draw 0:1 .16:2:in .17:0:hold .55:1 1:1
+  rect 10.25 15.25 3.5 3.5 .75 full w=0
+  line 12 18.5 12 21.5
+
+icon headphones-off in=devices tags=muted,disconnected,no-audio,disabled,silent
+  motion 1800
+  use phones-wearables-headband
+  use phones-wearables-cups
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon headphones-music in=devices tags=listening,song,now-playing,audio,note
+  motion 1600
+  use phones-wearables-headband
+  use phones-wearables-cups
+  ellipse 11 15.5 1.9 1.5 full w=0
+  play sway by=9 about=12.5,8
+  line 12.5 15.25 12.5 8.75 15 10.25 line
+  play sway by=9 about=12.5,8
+
+icon bluetooth-speaker in=devices tags=portable,wireless,travel-speaker,party,sound
+  motion 900
+  path M7 6.5V5.75a3 3 0 0 1 3-3h4a3 3 0 0 1 3 3V6.5 line
+  rect 2.75 6.5 18.5 12 5
+  circle 8.25 12.5 2.5
+  play beat by=.8
+  circle 15.75 12.5 2.5
+  play beat by=.8
+
+icon party-speaker in=devices tags=loudspeaker,karaoke,handle,disco,event
+  motion 900
+  path M8.5 5.25V4.25a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5V5.25 line
+  rect 5 5.25 14 14 2.25
+  circle 12 13.75 3
+  play beat by=.8
+  dot 8.5 8.25 .9
+  play blink
+  dot 15.5 8.25 .9
+  play blink delay=.5
+  rect 6.5 19.25 3 2.25 .5 full w=0
+  rect 14.5 19.25 3 2.25 .5 full w=0
+
+icon subwoofer in=devices tags=bass,woofer,low-frequency,sound,home-theater
+  rect 2.75 2.75 18.5 16.5 2.5
+  circle 12 11 5.25
+  dot 12 11 2.25
+  play beat by=.7
+  rect 5 19.25 3 2.25 .5 full w=0
+  rect 16 19.25 3 2.25 .5 full w=0
+
+icon floor-speaker in=devices tags=tower,hifi,standing,stereo,loudspeaker
+  motion 900
+  rect 7.25 2.75 9.5 16 1.75
+  line 5.25 21.25 18.75 21.25
+  line 12 18.75 12 21.25
+  dot 12 6 1
+  play beat by=.7 delay=.5
+  dot 12 10 1.75
+  play beat by=.75
+  dot 12 14.75 1.75
+  play beat by=.75
+
+icon surround-sound in=devices tags=home-cinema,speakers,five-one,theater,audio
+  motion 2200
+  path M8.5 15.5V13a1.5 1.5 0 0 1 1.5-1.5h4a1.5 1.5 0 0 1 1.5 1.5v2.5z full r=.5 w=0
+  rect 9.25 3 5.5 2.5 .75 full w=0
+  key scale 0:1 .06:1.25:out .18:1:sine 1:1
+  rect 2.75 5 2.5 5 .75 full w=0
+  key scale 0:1 .6:1 .66:1.25:out .78:1:sine 1:1
+  rect 18.75 5 2.5 5 .75 full w=0
+  key scale 0:1 .14:1 .2:1.25:out .32:1:sine 1:1
+  rect 3.5 17 4 4 .75 full w=0
+  key scale 0:1 .44:1 .5:1.25:out .62:1:sine 1:1
+  rect 16.5 17 4 4 .75 full w=0
+  key scale 0:1 .28:1 .34:1.25:out .46:1:sine 1:1
+
+icon ceiling-speaker in=devices tags=in-ceiling,round,grille,background-music,built-in
+  motion 1500
+  circle 12 12 9.25
+  dot 12 12 1.4
+  key scale 0:1 .12:1.4:out .35:1:sine 1:1
+  dot 16.5 12 1.3 repeat=6
+  key scale 0:1 .1:1 .24:1.18:out .48:1:sine 1:1 about=12,12
+
+icon speaker-stand in=devices tags=tripod,pa-speaker,stage,event,loudspeaker
+  motion 900
+  poly 6 2.75 18 2.75 16.75 14.25 7.25 14.25 body r=2
+  dot 12 10 1.75
+  play beat by=.75
+  dot 12 5.9 .9
+  play beat by=.7 delay=.5
+  line 12 14.25 12 21.25
+  path M7 21.25L12 16.25L17 21.25
+
+icon mini-speaker in=devices tags=puck,smart-speaker,compact,assistant,table
+  motion 1700
+  path M2.75 17c0-2.5 4-4 9.25-4s9.25 1.5 9.25 4c0 2.75-2.5 4.25-5 4.25h-8.5c-2.5 0-5-1.5-5-4.25z
+  dot 9 17 .9 repeat=3 step=3,0
+  arc 12 12.5 4 215 325
+  play radiate about=12,14
+  arc 12 12.5 8 215 325
+  play radiate about=12,14 delay=.14
+
+icon vr-controller in=devices tags=motion-controller,virtual-reality,grip,tracking-ring,gaming fit=auto
+  motion 2400
+  key turn 0:0 .2:-9:sine .5:9:sine .75:0:sine 1:0 about=12,17
+  ellipse 12 8 9.25 5.25 line
+  path M7.5 10.5a4.5 4.5 0 0 1 9 0c0 2-1.5 2.75-1.75 4.5l-.5 5a2.25 2.25 0 0 1-4.5 0l-.5-5C9 13.25 7.5 12.5 7.5 10.5z body over
+  dot 12 10.5 1.4
+
+icon cardboard-viewer in=devices tags=vr,virtual-reality,phone-headset,lenses,goggles
+  motion 2600
+  path M6 7V5a2.25 2.25 0 0 1 2.25-2.25h7.5A2.25 2.25 0 0 1 18 5V7 line inside=0,0,24,7
+  key y 0:0 .12:0 .36:4.3:in .56:4.3 .8:0:out 1:0
+  path M2.75 7H21.25V19.25H15.5L12 15.75L8.5 19.25H2.75z body r=2
+  circle 7.5 12 2
+  circle 16.5 12 2
+
+icon augmented-reality in=devices tags=ar,phone,cube,overlay,three-d
+  motion 3000
+  rect 6 2.75 12 18.5 2.75
+  path M12 5.75L17.5 8.75V14.75L12 17.75L6.5 14.75V8.75z body over r=.5
+  key y 0:0 .25:-1:sine .5:0:sine .75:1:sine 1:0:sine
+  path M6.5 8.75L12 11.75L17.5 8.75M12 11.75V17.75 cut
+  key y 0:0 .25:-1:sine .5:0:sine .75:1:sine 1:0:sine
+
+icon vr-face in=devices tags=virtual-reality,wearing-headset,player,goggles,metaverse
+  motion 2600
+  circle 12 12 9.25
+  rect 1.75 7 20.5 6.75 2.5 full over w=0
+  line 7.5 10.4 11 10.4
+  key x 0:0 .2:-1.5:sine .5:6:sine .75:0:sine 1:0
+  path M9 16.75a4.5 4.5 0 0 0 6 0 held
+
+icon eye-tracking in=devices tags=gaze,look,focus,pupil,vr
+  motion 2800
+  path M2.75 7V5A2.25 2.25 0 0 1 5 2.75H7 held mirror=12
+  path M2.75 17V19A2.25 2.25 0 0 0 5 21.25H7 held mirror=12
+  path M4 12C6 8.75 8.75 7.25 12 7.25S18 8.75 20 12C18 15.25 15.25 16.75 12 16.75S6 15.25 4 12z
+  dot 12 12 2
+  key x 0:0 .15:0 .22:-2.5:out .42:-2.5 .5:2.5:out .7:2.5 .78:0:out 1:0
+
+icon remote-signal in=devices tags=infrared,ir,control,tv,point
+  motion 1700
+  rect 5.5 7.25 7 14 2.25 turn=35 about=9,14.25
+  dot 11.1 11.25 1.2
+  key scale 0:1 .08:.6:out .2:1:sine 1:1
+  line 7.35 16.6 8 15.7 held
+  arc 14 7.25 4 -95 -15
+  play radiate about=13,8.75
+  arc 14 7.25 7.25 -88 -22
+  play radiate about=13,8.75 delay=.14
+
+icon presentation-clicker in=devices tags=laser-pointer,presenter,slides,remote,beam fit=auto
+  motion 2400
+  rect 2.5 13.75 11.5 5.25 2.25 turn=-35 about=9,16
+  line 8.4 16.75 10.2 15.5 held
+  dot 5.7 18.7 .9
+  line 16 11 18 9.6
+  key fade 0:1 .06:0 .14:1 1:1
+  dot 20.75 6.75 1.6
+  key fade 0:1 .06:0 .16:1 1:1
+  key x 0:0 .3:0 .45:-1:sine .6:.5:sine .75:0:sine 1:0
+
+icon air-conditioner-remote in=devices tags=climate,temperature,cooling,ac,control
+  motion 2600
+  rect 5 2.75 14 18.5 2.75
+  rect 7.75 5.5 8.5 7.5 1 full w=0
+  line 12 7.25 12 11.25 cut only=outline w=.8 about=12,9.25 repeat=3
+  play spin by=60 about=12,9.25
+  line 12 7.25 12 11.25 cut only=duo w=.8 about=12,9.25 repeat=3
+  play spin by=60 about=12,9.25
+  line 12 7.25 12 11.25 line only=filled w=.9 about=12,9.25 repeat=3
+  play spin by=60 about=12,9.25
+  path M8 17.75L9.5 16L11 17.75
+  key y 0:0 .1:-.75:out .25:0:sine 1:0
+  path M13 16L14.5 17.75L16 16 held
+
+icon remote-batteries in=devices tags=battery-compartment,replace,aaa,back,change
+  motion 2800
+  rect 6 2.75 12 18.5 2.75
+  rect 9 8.5 2.25 8.5 .75 full w=0 apart
+  key y 0:0 .1:0 .24:-1.75:out .4:-1.75 .52:0:fall 1:0
+  rect 9.5 7 1.25 2 .3 full w=0 apart
+  key y 0:0 .1:0 .24:-1.75:out .4:-1.75 .52:0:fall 1:0
+  rect 12.75 7 2.25 8.5 .75 full w=0 apart
+  key y 0:0 .2:0 .34:1.75:out .5:1.75 .62:0:in 1:0
+  rect 13.25 15 1.25 2 .3 full w=0 apart
+  key y 0:0 .2:0 .34:1.75:out .5:1.75 .62:0:in 1:0
+
+icon streaming-stick in=devices tags=tv-stick,hdmi-dongle,media-player,cast,plug
+  motion 2200
+  key x 0:0 .15:-.5:sine .35:.75:in .55:.75 .75:0:sine 1:0
+  rect 3 7.25 13 9.5 2.5
+  poly 8 10.25 11.25 12 8 13.75 full r=.4 w=0
+  rect 16 9 5 6 .75
+  line 18.5 11.25 18.5 12.75
+
+icon wall-charger in=devices tags=power-adapter,usb-brick,plug,fast-charger,phone
+  motion 1900
+  key y 0:0 .1:.75:sine .32:-.75:in .5:-.75 .7:0:sine 1:0
+  line 9 7.75 9 3 line
+  line 15 7.75 15 3 line
+  rect 4.5 7.75 15 13.5 3
+  rect 9 14 6 2.75 1.3 full w=0
+
+icon charging-pad in=devices tags=wireless-charger,qi,phone,desk,inductive
+  motion 2600
+  rect 3.25 18 17.5 3.25 1.5 full w=0
+  rect 4.5 11.5 15 3.5 1.5 apart
+  key y 0:0 .12:0 .32:-1.5:sine .5:1:in .75:1 .92:0:sine 1:0
+  use sign-bolt at=0,-6.25 scale=.85
+  key fade 0:1 .1:.15:in .5:.15 .56:1:hold .64:.15:hold .72:1:hold 1:1
+
+icon charging-dock in=devices tags=cradle,phone-stand,station,power,desk
+  motion 1900
+  rect 7 2.75 10 14.5 2.25
+  poly 12.75 5.5 9.5 10.25 11.75 10.25 11.25 13.5 14.5 8.75 12.25 8.75 full r=.4 w=0
+  key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
+  path M4.75 16H19.25l1.5 4.25a.75.75 0 0 1-.7 1H3.95a.75.75 0 0 1-.7-1z full over r=.75 w=0
+  dot 12 18.6 .8
+
+icon charger-trio in=devices tags=three-in-one,charging-station,phone-watch-earbuds,stand,wireless
+  motion 2800
+  rect 2.25 18.5 19.5 2.75 1.25 full w=0
+  rect 2.75 5 6.25 11.25 1.5 apart
+  key y 0:0 .08:-1.5:out .16:-1.5 .26:0:fall 1:0
+  circle 13 12.75 2.25 full w=0 apart
+  key y 0:0 .1:0 .2:-1.5:out .3:-1.5 .4:0:fall 1:0
+  path M11.9 10L12.1 7.75H13.9L14.1 10zM11.9 15.5L12.1 16.75H13.9L14.1 15.5z full w=0 apart
+  key y 0:0 .1:0 .2:-1.5:out .3:-1.5 .4:0:fall 1:0
+  rect 17 12 4.5 4.5 1.5 full w=0 apart
+  key y 0:0 .24:0 .34:-1.5:out .44:-1.5 .54:0:fall 1:0
+
+icon car-charger in=devices tags=cigarette-lighter,usb-adapter,twelve-volt,vehicle,plug
+  motion 2000
+  key y 0:0 .1:-.75:sine .32:.75:in .5:.75 .7:0:sine 1:0
+  path M5 2.75H19V6.5H17V15.5A3 3 0 0 1 14 18.5H10A3 3 0 0 1 7 15.5V6.5H5z body r=.75
+  line 7 6.5 17 6.5 cut
+  poly 12.6 8.75 9.5 13 11.75 13 11.25 16 14.5 11.75 12.25 11.75 full r=.4 w=0
+  rect 10.5 18.5 3 2.75 .75 full w=0
+  line 4.25 10.5 4.25 13.5 mirror=12
+
+icon solar-charger in=devices tags=solar-power-bank,sun,outdoor,portable,panel
+  motion 2800
+  rect 2.75 9.5 11 11.75 2
+  line 8.25 9.5 8.25 21.25
+  line 2.75 13.4 13.75 13.4
+  line 2.75 17.3 13.75 17.3
+  dot 17.75 6 1.9
+  line 17.75 1.9 17.75 2.15 about=17.75,6 repeat=8
+  play spin by=45 about=17.75,6
+
+icon retractable-cable in=devices tags=reel,cord,travel,wind-up,usb
+  motion 2600
+  circle 12 12 5.25
+  circle 12 12 1.75 full w=0
+  path M17.25 12H19.5 line
+  key x 0:0 .2:-1:sine .45:.5:out .7:0:sine 1:0
+  rect 19.25 10 3 4 .75 full w=0
+  key x 0:0 .2:-1:sine .45:.5:out .7:0:sine 1:0
+  path M6.75 12H4.5 line
+  key x 0:0 .2:1:sine .45:-.5:out .7:0:sine 1:0
+  rect 1.75 10 3 4 .75 full w=0
+  key x 0:0 .2:1:sine .45:-.5:out .7:0:sine 1:0
+
+icon crank-charger in=devices tags=hand-crank,emergency,dynamo,survival,power fit=auto
+  motion 2200
+  rect 2.75 6.5 12.5 13 2.5
+  use sign-bolt at=-3,1 scale=.9
+  line 15.25 13 18 13 18 7.5 line r=.6
+  key tall 0:1 .25:0:sine .5:-1:sine .75:0:sine 1:1:sine about=18,13
+  dot 19.5 7.5 1.75
+  key y 0:0 .25:5.5:sine .5:11:sine .75:5.5:sine 1:0:sine
+
+icon magnetic-charger in=devices tags=puck,watch-charger,snap,wireless,cable
+  motion 2200
+  circle 12 8.75 6
+  use sign-bolt at=0,-3.25 scale=.7
+  key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
+  path M12 14.75V16.5c0 3.25 7.75 1 7.75 4.75 line
+
+icon phone-plugged-in in=devices tags=charging,cable,connect,cord,mobile
+  motion 2200
+  rect 6.75 2 10.5 13 2.25
+  poly 12.6 3.75 9.25 8.75 11.5 8.75 11 12.25 14.5 7.25 12.25 7.25 full r=.4 w=0
+  key fade 0:1 .1:0:hold .42:1:hold .5:.15:hold .58:1:hold 1:1
+  rect 10 15 4 3.25 .75 full w=0
+  key y 0:0 .1:1.5:out .24:1.5 .4:0:in 1:0
+  line 12 18 12 21.25 line
+  key tall 0:1 .1:.54:out .24:.54 .4:1:in 1:1 about=12,21.25
+
+icon esim in=devices tags=digital-sim,embedded,carrier,cellular,virtual
+  motion 2400
+  path M9 2.75H6.5A2.25 2.25 0 0 0 4.25 5V7.5M4.25 11V14M4.25 17V19A2.25 2.25 0 0 0 6.5 21.25H9M12 21.25H12.5M15.5 21.25H17.5A2.25 2.25 0 0 0 19.75 19V16.5M19.75 13V10.5M18.25 7L15.25 3.5
+  key draw 0:1 .15:2:in .16:0:hold .6:1 1:1
+  rect 8 9.5 8 7.25 1.5 full w=0
+  line 12 9.5 12 16.75 cut w=.8
+
+icon sim-tray in=devices tags=slot,insert,remove,card,phone-side
+  motion 2600
+  path M2.75 2.75H7A2.25 2.25 0 0 1 9.25 5V19A2.25 2.25 0 0 1 7 21.25H2.75z body r=.5
+  rect 9.25 7 11.5 10 1.75 inside=9.25,0,24,24
+  key x 0:0 .12:0 .36:-9:in .55:-9 .82:0:out 1:0
+  path M12.25 9.75H15.75L17.75 11.75V14.25H12.25z full r=.4 w=0 inside=9.25,0,24,24
+  key x 0:0 .12:0 .36:-9:in .55:-9 .82:0:out 1:0
+
+icon sim-ejector in=devices tags=pin,eject-tool,needle,paperclip,tray
+  motion 2000
+  key x 0:0 .15:.75:sine .32:-1:in .48:-1 .7:0:sine 1:0
+  key y 0:0 .15:-.75:sine .32:1:in .48:1 .7:0:sine 1:0
+  path M12 11.5c-3-1.25-4.75-3-4.75-5.25a4.75 4.75 0 0 1 9.5 0c0 2.25-1.75 4-4.75 5.25z body turn=45
+  circle 12 6.25 1.6 cut turn=45
+  line 12 11.5 12 24 line turn=45
+
+icon dual-sim in=devices tags=two-cards,second-line,carrier,cellular,dual-standby
+  motion 2400
+  path M10.5 2.75H4.75a2 2 0 0 0-2 2V15.5a2 2 0 0 0 2 2H12.5a2 2 0 0 0 2-2V7.25z body r=.75
+  path M17 6.5H11.25a2 2 0 0 0-2 2V19.25a2 2 0 0 0 2 2H19.25a2 2 0 0 0 2-2V11z body over r=.75
+  key x 0:0 .15:0 .32:1:out .5:-.75:sine .68:0:sine 1:0
+  key y 0:0 .15:0 .32:1:out .5:-.75:sine .68:0:sine 1:0
+  rect 12.25 13 6 4.75 1 full w=0
+  key x 0:0 .15:0 .32:1:out .5:-.75:sine .68:0:sine 1:0
+  key y 0:0 .15:0 .32:1:out .5:-.75:sine .68:0:sine 1:0
+
+icon nano-sim in=devices tags=micro-sim,adapter,cut-out,small,card
+  motion 2400
+  path M14.1 2.75H6.5A2.25 2.25 0 0 0 4.25 5v14a2.25 2.25 0 0 0 2.25 2.25h11a2.25 2.25 0 0 0 2.25-2.25V9.4a2 2 0 0 0-.55-1.4l-3.7-4.6a2 2 0 0 0-1.4-.65z
+  path M8 9.25H13.5L16 12V18H8z full r=1 w=0
+  key y 0:0 .12:0 .3:-1.75:out .5:-1.75 .62:0:fall 1:0
+  key scale 0:1 .12:1 .3:1.12:out .5:1.12 .62:1:fall 1:1 about=12,13.6
+
+icon sim-card-lock in=devices tags=pin-code,locked,carrier-lock,secure,cellular
+  motion 1800
+  use phones-wearables-sim
+  use badge-lock over at=5.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon sim-card-off in=devices tags=no-sim,missing,removed,disabled,cellular
+  motion 1800
+  path M14.1 2.75H6.5A2.25 2.25 0 0 0 4.25 5v14a2.25 2.25 0 0 0 2.25 2.25h11a2.25 2.25 0 0 0 2.25-2.25V9.4a2 2 0 0 0-.55-1.4l-3.7-4.6a2 2 0 0 0-1.4-.65z
+  rect 8 11 8 6 1
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon sim-card-alert in=devices tags=sim-error,warning,problem,invalid,cellular
+  motion 1800
+  use phones-wearables-sim
+  use sign-alert over at=5.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon sim-card-check in=devices tags=activated,ready,registered,valid,cellular
+  motion 1500
+  use phones-wearables-sim
+  use badge-check over at=5.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon sim-card-plus in=devices tags=add-line,new-sim,insert,carrier,cellular
+  motion 1500
+  use phones-wearables-sim
+  use badge-plus over at=5.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon double-tap in=devices tags=gesture,touch,twice,finger,click
+  motion 1900
+  use interface-hand at=0,1.25 scale=.88
+  key y 0:0 .08:-1:sine .16:.75:in .26:-.75:out .34:.75:in .5:0:out 1:0
+  arc 10.4 6 3.5 165 375
+  key scale 0:1 .15:.6 .4:1:out 1:1 about=10.4,6
+  key fade 0:1 .15:0:hold .22:1 1:1
+  arc 10.4 6 6.5 180 360
+  key scale 0:1 .33:.7 .56:1:out 1:1 about=10.4,6
+  key fade 0:1 .15:0:hold .33:0 .4:1 1:1
+
+icon long-press in=devices tags=hold,touch-and-hold,gesture,press,finger
+  motion 2600
+  use interface-hand at=0,2.75 scale=.8
+  key y 0:0 .1:-.75:sine .2:.75:in .72:.75 .86:0:out 1:0
+  arc 10.4 7.75 6 -230 50
+  key draw 0:1 .1:1 .18:2:in .2:0:hold .7:1:linear 1:1
+
+icon pinch-in in=devices tags=zoom-out,gesture,two-fingers,squeeze,touch
+  motion 2000
+  dot 19 5 2.5
+  key x 0:0 .15:.75:sine .45:-.9:sine .6:-.9 .82:0:sine 1:0
+  key y 0:0 .15:-.75:sine .45:.9:sine .6:.9 .82:0:sine 1:0
+  path M15.75 8.25L13.25 10.75M17.5 10.75H13.25V6.5
+  key x 0:0 .15:.75:sine .45:-.5:sine .6:-.5 .82:0:sine 1:0
+  key y 0:0 .15:-.75:sine .45:.5:sine .6:.5 .82:0:sine 1:0
+  dot 5 19 2.5
+  key x 0:0 .15:-.75:sine .45:.9:sine .6:.9 .82:0:sine 1:0
+  key y 0:0 .15:.75:sine .45:-.9:sine .6:-.9 .82:0:sine 1:0
+  path M8.25 15.75L10.75 13.25M6.5 13.25H10.75V17.5
+  key x 0:0 .15:-.75:sine .45:.5:sine .6:.5 .82:0:sine 1:0
+  key y 0:0 .15:.75:sine .45:-.5:sine .6:-.5 .82:0:sine 1:0
+
+icon pinch-out in=devices tags=zoom-in,gesture,two-fingers,spread,touch
+  motion 2000
+  dot 14.5 9.5 2.25
+  key x 0:0 .15:-.75:sine .45:.75:sine .6:.75 .82:0:sine 1:0
+  key y 0:0 .15:.75:sine .45:-.75:sine .6:-.75 .82:0:sine 1:0
+  path M17.25 6.75L21.25 2.75M16.25 2.75H21.25V7.75
+  key x 0:0 .15:-1:sine .45:.75:sine .6:.75 .82:0:sine 1:0
+  key y 0:0 .15:1:sine .45:-.75:sine .6:-.75 .82:0:sine 1:0
+  dot 9.5 14.5 2.25
+  key x 0:0 .15:.75:sine .45:-.75:sine .6:-.75 .82:0:sine 1:0
+  key y 0:0 .15:-.75:sine .45:.75:sine .6:.75 .82:0:sine 1:0
+  path M6.75 17.25L2.75 21.25M7.75 21.25H2.75V16.25
+  key x 0:0 .15:1:sine .45:-.75:sine .6:-.75 .82:0:sine 1:0
+  key y 0:0 .15:-1:sine .45:.75:sine .6:.75 .82:0:sine 1:0
+
+icon rotate-gesture in=devices tags=twist,two-fingers,turn,touch,multi-touch
+  motion 2400
+  key turn 0:0 .1:-15:sine .45:45:sine .6:45 .88:0:sine 1:0 about=12,12
+  dot 4.5 17.25 2.4
+  dot 19.5 6.75 2.4
+  path M3.25 12.75a8.75 8.75 0 0 1 11.25-9.1M11.5 1.75L14.75 3.7L12.9 7
+  path M20.75 11.25a8.75 8.75 0 0 1-11.25 9.1M12.5 22.25L9.25 20.3L11.1 17
+
+icon two-finger-scroll in=devices tags=scroll,gesture,trackpad,multi-touch,vertical
+  motion 2200
+  dot 8.25 12 2.5
+  key y 0:0 .2:2.5:sine .5:-2.5:sine .78:0:sine 1:0
+  dot 15.75 12 2.5
+  key y 0:0 .2:2.5:sine .5:-2.5:sine .78:0:sine 1:0
+  path M8.75 5.75L12 2.5L15.25 5.75
+  key y 0:0 .3:0 .5:-.75:sine .7:0:sine 1:0
+  path M8.75 18.25L12 21.5L15.25 18.25
+  key y 0:0 .2:.75:sine .4:0:sine 1:0
+
+icon three-finger-swipe in=devices tags=gesture,multi-touch,trackpad,switch-apps,slide
+  motion 2000
+  dot 4.5 5.5 2.25
+  key x 0:0 .12:-.75:sine .4:3:out .55:3 .8:0:sine 1:0
+  dot 6.5 12 2.25
+  key x 0:0 .12:-.75:sine .4:3:out .55:3 .8:0:sine 1:0
+  dot 4.5 18.5 2.25
+  key x 0:0 .12:-.75:sine .4:3:out .55:3 .8:0:sine 1:0
+  path M13 12H21.5M17.5 8L21.5 12L17.5 16
+  key x 0:0 .12:-.5:sine .4:.75:out .55:.75 .8:0:sine 1:0
+
+icon swipe-up in=devices tags=gesture,scroll-up,unlock,finger,touch
+  motion 1900
+  use interface-hand at=-2.75,1.25 scale=.88
+  key y 0:0 .15:1.5:sine .42:-2:out .55:-2 .8:0:sine 1:0
+  path M20 12.5V3M16.75 6.25L20 3L23.25 6.25 at=-.5,0
+  key y 0:0 .15:.75:sine .42:-1:out .55:-1 .8:0:sine 1:0
+
+icon drag-gesture in=devices tags=drag-and-drop,move,touch,finger,slide
+  motion 2400
+  rect 2.75 2.75 10 10 2
+  key x 0:0 .15:-.5:sine .45:2.5:sine .6:2.5 .85:0:sine 1:0
+  key y 0:0 .15:-.5:sine .45:1.5:sine .6:1.5 .85:0:sine 1:0
+  use interface-hand over at=2.25,3 scale=.75
+  key x 0:0 .15:-.5:sine .45:2.5:sine .6:2.5 .85:0:sine 1:0
+  key y 0:0 .15:-.5:sine .45:1.5:sine .6:1.5 .85:0:sine 1:0
+
+icon pull-to-refresh in=devices tags=reload,update,feed,swipe-down,phone
+  motion 2600
+  rect 4.75 2.75 14.5 18.5 2.75
+  arc 12 9.5 3.25 0 270
+  key turn 0:0 .12:0 .6:360:sine 1:360 about=12,9.5
+  poly 12 4.25 15 6.25 12 8.25 full r=.3 w=0
+  key turn 0:0 .12:0 .6:360:sine 1:360 about=12,9.5
+  line 8.75 17.25 15.25 17.25
+  key y 0:0 .12:-1:sine .3:.75:out .6:.75 .75:0:sine 1:0
+
+icon draw-gesture in=devices tags=squiggle,finger-drawing,signature,shape,touch
+  motion 2600
+  use interface-hand at=2.5,2.5 scale=.8
+  key x 0:0 .12:-2:sine .3:-3.5:sine .5:0:sine 1:0
+  key y 0:0 .12:-1:sine .3:.5:sine .5:0:sine 1:0
+  path M2.75 9.5C3 5 6 2 7.5 3.25S4.5 9 6.75 9.5C8.5 10 9 6.5 11 6 line
+  key draw 0:1 .06:1 .1:2:in .11:0:hold .55:1:sine 1:1
+
+icon shake-phone in=devices tags=shake-to-undo,gesture,jiggle,motion,mobile
+  motion 1700
+  rect 7 4 10 16 2.25 turn=16
+  key turn 0:0 .08:-20 .18:8 .28:-20 .38:8 .5:-6 .6:0 1:0 ease=sine about=12,16
+  path M4.5 4.75a9.5 9.5 0 0 0-1.75 4.5
+  key fade 0:1 .08:.2 .18:1 .28:.2 .38:1 1:1
+  path M19.5 19.25a9.5 9.5 0 0 0 1.75-4.5
+  key fade 0:1 .1:1 .18:.2 .28:1 .38:.2 .5:1 1:1
