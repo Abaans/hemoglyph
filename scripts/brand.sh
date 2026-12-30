@@ -13,8 +13,9 @@ mark '#E3262B' > brand/mark.svg
 mark '#F6EEE6' > brand/mark-bone.svg
 
 letters=$("$bin" render brand/wordmark.gly letters --look filled --format path)
-half=$("$bin" render brand/wordmark.gly half --look filled --format path)
-word() { printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 23 148 31"><title>hemoglyph</title><path fill="%s" fill-rule="evenodd" d="%s"/><path fill="%s" d="%s"/></svg>\n' "$1" "$letters" "$2" "$half"; }
+drawn=$("$bin" render brand/wordmark.gly drawn --look filled --format path)
+solid=$("$bin" render brand/wordmark.gly solid --look filled --format path)
+word() { printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 23 150 31"><title>hemoglyph</title><path fill="%s" fill-rule="evenodd" d="%s"/><path fill="%s" fill-rule="evenodd" d="%s"/><path fill="%s" fill-rule="evenodd" d="%s"/></svg>\n' "$1" "$letters" "$1" "$drawn" "$2" "$solid"; }
 word '#F6EEE6' '#FF4238' > brand/wordmark-dark.svg
 word '#2A0D10' '#C9202A' > brand/wordmark-light.svg
 
