@@ -185,7 +185,7 @@ icon cake in=food tags=birthday,party,dessert,celebration fit=auto
   line 2.75 20.25 21.25 20.25 line
   line 12 11.25 12 7.75 line
   path M12 2.75c1 1 1.5 1.6 1.5 2.35a1.5 1.5 0 0 1-3 0c0-.75.5-1.35 1.5-2.35z full w=.6
-  play flicker about=12,6.6
+  play flicker by=.22 about=12,6.6
 
 icon cake-slice in=food tags=dessert,pastry,sweet,piece fit=auto
   path M2.75 11.5 14.5 4.25a6.75 6.75 0 0 1 6.75 6.75v7a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2z
@@ -945,7 +945,7 @@ icon spray-bottle in=home tags=cleaner,disinfect,clean fit=auto
 
 icon trash in=home tags=bin,garbage,delete,waste fit=auto
   motion 1700
-  path M5.25 7l1 12.25a2.15 2.15 0 0 0 2.15 2h7.2a2.15 2.15 0 0 0 2.15-2l1-12.25z
+  path M5.25 7l1 12.25a2.15 2.15 0 0 0 2.15 2h7.2a2.15 2.15 0 0 0 2.15-2l1-12.25z apart
   line 10 11 10.25 17
   line 14 11 13.75 17
   path M3.5 7h17M8.75 7V4.5A1.75 1.75 0 0 1 10.5 2.75h3a1.75 1.75 0 0 1 1.75 1.75V7 line

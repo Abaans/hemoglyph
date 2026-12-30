@@ -48,6 +48,7 @@ glyphemia build icons.gly -o dist --weights all
 
 - `apply --strict` saves nothing while a recipe holds an error or breaks a rule of the family.
 - `check` measures every icon: live area, gaps, line weight, balance, copies, and whether the folded path matches its layers. Each finding names a file, a line and a fix.
+- `feel` follows an animation without drawing it, and says in words what a person would see and which laws of motion it breaks.
 - `sheet` draws a labelled contact sheet, so an agent can look at its work.
 - Every verb takes `--json` and answers with one object.
 
@@ -57,7 +58,16 @@ glyphemia build icons.gly -o dist --weights all
 
 ![Twenty animated icons](docs/images/motion.svg)
 
-Motion is part of the recipe, and each move has the timing of the real thing: a struck bell swings, its clapper lags and the sound spreads, a dropped ball keeps half its speed, paper comes out of the slot. `glyphemia check` warns when rain, sound or steam stands still beside something that moves. The picture above is one SVG file made from the engine's own exports. It respects the reduced motion setting.
+Motion is part of the recipe, and each move has the timing of the real thing: a struck bell swings, its clapper lags and the sound spreads, a dropped ball keeps half its speed, paper comes out of the slot. `glyphemia check` warns when rain, sound or steam stands still beside something that moves.
+
+An agent does not need a screen recording to check its work. `glyphemia feel` follows points on every shape at 60 frames a second, straight from the recipe, and tests them against forces and the limits of the eye:
+
+```text
+rain: `line 8.5 17.25 7` goes back up by 2 units while it shows, and this is a thing that falls
+gift: `path M4.75 11.75V18.5a2.5 …` is fixed to `rect 2.75 7.5 18.5` at rest and comes 2 units away from it at 483 ms
+```
+
+It catches broken motion. It does not know taste, and it does not know what a drawing shows. The picture above is one SVG file made from the engine's own exports. It respects the reduced motion setting.
 
 | Export | What you get |
 | --- | --- |
@@ -93,10 +103,10 @@ Measured on an Apple M5 Pro with 18 cores. Median of 7 runs.
 
 | Work | Time |
 | --- | ---: |
-| Check all 1,618 icons, and compare each with every other | 127 ms |
-| Work out 14,562 drawings, three looks in three weights | 161 ms |
-| The same, written to disk as 14,562 SVG files | 674 ms |
-| Draw 1,618 PNG files in memory at 96 px | 19 ms |
+| Check all 1,618 icons, and compare each with every other | 134 ms |
+| Work out 14,562 drawings, three looks in three weights | 166 ms |
+| The same, written to disk as 14,562 SVG files | 813 ms |
+| Draw 1,618 PNG files in memory at 96 px | 20 ms |
 
 The 1,618 icons are different drawings. Looks and weights are never counted as icons. [The benchmark](docs/benchmark.md) has the method, the spread and the limits.
 

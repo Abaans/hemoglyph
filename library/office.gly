@@ -641,9 +641,10 @@ icon stapler in=office tags=staple,fasten,desk
   path M5 14V17.5a2 2 0 0 0 2 2H21.25 line
 
 icon binder-clip in=office tags=bulldog,fasten,paper
-  path M9.75 11.5C9.75 9.5 7.25 8.75 7.25 6.25A3.5 3.5 0 0 1 10.75 2.75H13.25A3.5 3.5 0 0 1 16.75 6.25C16.75 8.75 14.25 9.5 14.25 11.5 line
-  poly 6.25 11.5 17.75 11.5 21 20.75 3 20.75 r=1.25
-  line 4.05 17.75 19.95 17.75 cut
+  rect 4 10.75 16 10.5 2
+  line 8 17.25 16 17.25 cut
+  path M10.5 8C10.5 6.75 9 6.25 9 4.75A2 2 0 0 1 11 2.75H13A2 2 0 0 1 15 4.75C15 6.25 13.5 6.75 13.5 8 line
+  poly 9 8 15 8 17 13 7 13 full over r=.5
 
 icon color-mix in=editing tags=rgb,blend,channels
   circle 12 9 6 line

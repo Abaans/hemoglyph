@@ -14,6 +14,8 @@ pub enum Verb {
     New { opts: NewOpts },
     @cli.Command(help: "Check recipes and measure every icon")
     Check { opts: CheckOpts },
+    @cli.Command(help: "Say what a person would see move, and what looks wrong about it")
+    Feel { opts: FeelOpts },
     @cli.Command(help: "List or search icons")
     List { opts: ListOpts },
     @cli.Command(help: "Print the recipe of one icon or part")
@@ -60,6 +62,17 @@ pub struct CheckOpts {
     strict: bool = false,
     @cli.Command(help: "Read the recipes without measuring the drawings")
     fast: bool = false,
+    json: bool = false,
+}
+
+@derive(cli.Command)
+pub struct FeelOpts {
+    @cli.Command(positional: true, value_name: "LIBRARY")
+    library: str,
+    @cli.Command(value_name: "WORDS", help: "Only icons that match")
+    only: Option<str>,
+    @cli.Command(help: "Leave out the account and print the findings alone")
+    brief: bool = false,
     json: bool = false,
 }
 
@@ -419,6 +432,10 @@ pub struct NewOut { pub ok: bool, pub file: str }
 @derive(std.Json)
 pub struct CheckOut { pub ok: bool, pub icons: u64, pub errors: u64, pub warnings: u64, pub notes: u64, pub ms: f64, pub findings: Vec<glyphemia.FindingRow> }
 @derive(std.Json)
+pub struct FeltOut { pub icon: str, pub ms: f64, pub story: Vec<str>, pub findings: Vec<glyphemia.FindingRow> }
+@derive(std.Json)
+pub struct FeelOut { pub ok: bool, pub icons: u64, pub warnings: u64, pub ms: f64, pub felt: Vec<FeltOut> }
+@derive(std.Json)
 pub struct ChangeOut { pub ok: bool, pub saved: bool, pub added: Vec<str>, pub replaced: Vec<str>, pub removed: Vec<str>, pub findings: Vec<glyphemia.FindingRow> }
 @derive(std.Json)
 pub struct IconOut { pub name: str, pub group: str, pub tags: Vec<str>, pub layers: u64, pub motion_ms: u32 }
@@ -445,6 +462,7 @@ priv fn run(v: Verb) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } 
         }
         .New { opts } => start(opts)?
         .Check { opts } => check(opts)?
+        .Feel { opts } => feel(opts)?
         .List { opts } => list(opts)?
         .Show { opts } => show(opts)?
         .Apply { opts } => apply(opts)?
@@ -492,6 +510,28 @@ priv fn check(o: CheckOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
         say("${only.len()} icons, $errors errors, $warnings warnings, ${count(found, .Note)} notes in ${glyphemia.short(ms, 0)} ms\n")
     }
     if ok { 0 } else { 1 }
+}
+
+priv fn feel(o: FeelOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { glyphemia.store.Refused } {
+    let p = glyphemia.store.open(o.library)?
+    let only = [i for i in picked(p, o.only)? if p.library.icons[i].moves()]
+    let start = std.perf.now_ns()
+    let all = p.feel(only)
+    let ms = (std.perf.now_ns() - start).to_f64() / 1000000.0
+    let warnings: u64 = 0
+    let out: Vec<FeltOut> = []
+    for f in all {
+        warnings += f.findings.len()
+        if o.json { out.push(FeltOut { icon: f.name.clone(), ms: f.ms, story: f.story.clone(), findings: rows(f.findings) }); continue }
+        if o.brief && f.findings.is_empty() { continue }
+        if !o.brief {
+            say("${f.name}, ${glyphemia.short(f.ms, 0)} ms\n")
+            for s in f.story { say("  $s\n") }
+        }
+        for x in f.findings { say("${if o.brief { "" } else { "  " }}${line_of(x)}") }
+    }
+    if o.json { say_json(FeelOut { ok: warnings == 0, icons: only.len(), warnings, ms, felt: out }) } else { say("${only.len()} icons that move, $warnings warnings in ${glyphemia.short(ms, 1)} ms\n") }
+    if warnings == 0 { 0 } else { 1 }
 }
 
 priv fn list(o: ListOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { glyphemia.store.Refused } {

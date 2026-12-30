@@ -1,0 +1,83 @@
+/// The watcher has to catch what is wrong, and to say nothing about what is right.
+namespace glyphemia
+
+priv fn sensed(name: str, body: str) -> Vec<str> {
+    let l = only("icon $name in=x tags=y,z\n$body")
+    [f.code.clone() for f in l.feel(l.icons[0]).findings]
+}
+
+priv fn spoked(ms: u64) -> str { "  motion $ms\n  line 12 4 12 9 about=12,12 repeat=8\n  play spin about=12,12\n" }
+priv fn meshed_pair(by: str) -> str { "  motion 9000\n  gear 9 14.75 6.25 4.75 8 r=.75\n  key turn 0:0 1:360 ease=linear about=9,14.75\n  gear 17.25 6.75 4.25 2.9 6 r=.4\n  key turn 0:0 1:$by ease=linear about=17.25,6.75\n" }
+priv fn two_drops(move_by: str) -> str { "  motion 900\n  line 4 4 20 4\n  line 8 9 7 13\n  play $move_by\n  line 16 9 15 13\n  play $move_by delay=.4\n" }
+
+const HOUSE: str = "  rect 6 8 12 12 1\n  line 9 12 15 12\n"
+
+test "the eye's limits are kept" {
+    assert sensed("a", "  motion 1200\n  play float by=.1\n$HOUSE").contains("feel.still")
+    assert sensed("a", "  motion 2000\n  key x 0:0 .3:0 .5:3:hold .8:0:sine 1:0\n$HOUSE").contains("feel.teleport")
+    assert sensed("a", "  motion 700\n  key x 0:0 .1:10:linear .5:0:sine 1:0\n$HOUSE").contains("feel.blur")
+    assert sensed("a", "  motion 1500\n  key fade 0:1 .3:1 .35:0 .75:0 .8:1 1:1\n$HOUSE").contains("feel.gone")
+    assert sensed("a", "  motion 1000\n  play blink times=6\n$HOUSE").contains("feel.flash")
+}
+
+test "a turning circle is not seen to turn, until it has a spoke" {
+    let wheel = "  motion 1500\n  line 4 21 20 21\n  play float\n  circle 12 11 6\n  play spin about=12,11\n"
+    assert sensed("a", wheel).contains("feel.unseen")
+    assert !sensed("a", "$wheel  line 12 5 12 11\n  play spin about=12,11\n").contains("feel.unseen")
+}
+
+test "a wheel that turns nearly a spoke a frame seems to stand still" {
+    assert sensed("a", spoked(150)).contains("feel.strobe")
+    assert sensed("a", spoked(3000)).is_empty()
+}
+
+test "what goes back and forth slows down at its ends, unless it hits something" {
+    assert sensed("a", "  motion 1500\n  key y 0:0 .5:-2 1:0 ease=linear\n$HOUSE").contains("feel.bounce-off-air")
+    assert sensed("a", "  motion 1500\n  key y 0:0 .5:-2 1:0 ease=sine\n$HOUSE").is_empty()
+    assert sensed("a", "  motion 1500\n  play bounce\n$HOUSE").is_empty()
+}
+
+test "gravity sets how long a bounce lasts, and how it slows toward the top" {
+    assert sensed("a", "  motion 1500\n  key y 0:0 .15:-3:throw .3:0:fall .6:-.7:throw .9:0:fall 1:0\n$HOUSE").contains("feel.odd-bounce")
+    assert sensed("a", "  motion 1200\n  key y 0:0 .3:-3:linear .6:0:linear 1:0\n$HOUSE").contains("feel.weightless")
+}
+
+test "a thing that hangs keeps its beat and hangs from above" {
+    assert sensed("a", "  motion 2000\n  key turn 0:0 .08:9 .16:-8 .42:7 .5:-6 .85:5 1:0 ease=sine about=12,2\n$HOUSE").contains("feel.uneven-swing")
+    assert sensed("bell", "  motion 1600\n  play ring by=6 about=12,2\n$HOUSE").is_empty()
+    assert sensed("bell", "  motion 1600\n  play ring by=6 about=12,22\n$HOUSE").contains("feel.upside-down")
+}
+
+test "a joint holds, unless the thing comes off in real life" {
+    let pan = "  motion 1500\n  rect 4 12 16 8 1\n  line 12 12 12 6"
+    assert sensed("a", "$pan\n  key y 0:0 .5:-3 1:0 ease=sine\n").contains("feel.loose")
+    assert sensed("a", "$pan apart\n  key y 0:0 .5:-3 1:0 ease=sine\n").is_empty()
+    assert sensed("a", "$pan\n  play swing by=8 about=12,12\n").is_empty()
+}
+
+test "teeth decide which way a gear turns, and how far" {
+    assert sensed("a", meshed_pair("480")).contains("feel.gears")
+    assert sensed("a", meshed_pair("-360")).contains("feel.gears")
+    assert !sensed("a", meshed_pair("-480")).contains("feel.gears")
+}
+
+test "rain falls, steam rises and clocks run forward" {
+    assert sensed("rain", two_drops("stream by=0,4")).is_empty()
+    assert sensed("rain", two_drops("stream by=0,-4")).contains("feel.falls-up")
+    // The rain of the first release bobbed up and down.
+    assert sensed("rain", two_drops("nudge-down")).contains("feel.falls-up")
+    assert sensed("steam", two_drops("stream by=0,4")).contains("feel.sinks")
+    assert sensed("clock", "  motion 4000\n  circle 12 12 9\n  line 12 12 12 6\n  play spin by=-360 about=12,12\n").contains("feel.backwards")
+}
+
+test "drops that fall as one are on a string" {
+    let drops = "  motion 900\n  line 6 9 6 12\n  play stream\n  line 12 9 12 12\n  play stream\n  line 18 9 18 12\n  play stream"
+    assert sensed("rain", "$drops\n").contains("feel.lockstep")
+    assert !sensed("rain", "$drops delay=.4\n").contains("feel.lockstep")
+}
+
+test "the account says who does what, where to and when" {
+    let l = only("icon a in=x tags=y,z\n  motion 1000\n  line 4 20 20 20\n  rect 9 6 6 6 1\n  play swing about=12,4\n")
+    let f = l.feel(l.icons[0])
+    assert f.story.len() == 1 && f.story[0].contains("swings") && f.story[0].contains("about 12 4")
+}

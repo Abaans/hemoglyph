@@ -388,6 +388,7 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
     joints(main, icon, f.drawn(), back, mut r)
     if icon.moves() {
         movement(main, icon, f.drawn(), back, mut r)
+        for x in l.feel(icon).findings { r.findings.push(x.clone()) }
     } else if icon.motion_ms != 1000 || icon.once {
         note(mut r, icon, .Warning, "motion.none", "has a `motion` line, and nothing in it moves", "add `play` or `key` lines, or take the `motion` line out")
     }

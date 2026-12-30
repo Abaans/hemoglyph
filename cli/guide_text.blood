@@ -22,7 +22,7 @@ glyphemia build icons.gly -o dist --weights all
 1. `apply` adds or replaces icons by name. Run `list icons.gly bell` first to see whether the name, or the thing under another name, is already there. It checks what you sent, and saves only when it finds no errors. With `--strict` it saves only when there are no warnings either, so nothing that breaks a family rule gets in. Use it for every icon that is meant to last.
 2. `check` measures the whole library and compares every icon with every other. Each finding has a `code`, a `file` and `line`, a `message` and a `fix`. A place in a message is in recipe units, after `at=`, `turn=` and `scale=` have moved the shape. For icons just sent to `apply`, `file` is `stdin` and lines count from the top of what you sent.
 3. `sheet` draws icons with labels on one PNG. Look at both looks: `--looks outline,filled`. Checks measure. They do not see whether a drawing reads as a bell.
-4. When it moves, look at the motion too: `sheet --moments 12` draws each moving icon at twelve moments. See [Moving well](#moving-well).
+4. When it moves, run `feel`. It follows every part through the loop and tells you in words what a person would see, with no picture to look at. Then look at the motion once: `sheet --moments 12` draws each moving icon at twelve moments. See [Moving well](#moving-well).
 5. Repeat until the sheet is right, then `build`.
 
 `--only` takes words that every icon must match, or a list of names with commas: `--only bell,lock,`. `sheet`, `check` and `build` all take it.
@@ -185,6 +185,7 @@ icon drawer in=objects tags=storage,cabinet
 | `repeat=3 step=4,0 stagger=.3` | Each copy moves this much later in the loop than the one before. |
 | `inside=0,0,24,12` | While it moves, the layer shows only inside this box, given as left, top, right, bottom. |
 | `held` | Stands still on purpose while the rest moves. It turns off `motion.left` for this layer. |
+| `apart` | Comes off what it touches in real life, as a lid or a pressed key does. It turns off `feel.loose` for this layer. |
 | `mirror=12` | Adds a reflection across the vertical line at x. |
 
 Placement runs in one fixed order, however you write it: `scale`, `turn`, `at`, `repeat`, then `mirror`. So `mirror` reflects the shape after it was turned:
@@ -363,6 +364,17 @@ icon rain in=weather tags=cloud,shower
   play stream by=-1.5,3.5 delay=.7
 ```
 
+**Then let it be felt.** `glyphemia feel icons.gly --only rain,` takes about a millisecond and draws nothing. It follows points on every shape at 60 frames a second, and answers with what a person would see:
+
+```text
+rain, 900 ms
+  `line 8.5 17.25 7` travels 2.9 units down and left; shows for 80% of the loop, there from 100 ms, gone at 817 ms
+```
+
+Read each line against the sentence you began with. A part that is missing stands still. A wrong direction, pivot or order is there in words. The findings under it are laws of motion and limits of sight that the icon breaks. `check` gives the same findings. Change the recipe and run it again until the account is the sentence you meant.
+
+It knows forces, joints, teeth, timing and a few things by name, such as rain, steam, bells and clocks. It does not know what the drawing shows, so a wing that beats like a door passes. For that, look once.
+
 **Then watch it.** `glyphemia sheet icons.gly --only rain, --moments 12 --looks outline -o strip.png` draws the icon at rest and then twelve moments of its motion. Follow each part from left to right. Does it come from somewhere and go somewhere? Does the pivot stay put? Do joined parts stay joined, and do parts stay clear of each other? Would a stranger say what is happening?
 
 ## Findings
@@ -391,6 +403,23 @@ icon rain in=weather tags=cloud,shower
 | `motion.none` | A `motion` line, and nothing that moves. |
 | `motion.jump` | The loop does not end where it began. |
 | `motion.clip` | The motion leaves the canvas. |
+| `feel.still` | It moves too little to be seen. |
+| `feel.unseen` | A plain circle turns, which looks like standing still. |
+| `feel.teleport` | A part jumps between two frames while it shows. |
+| `feel.blur` | A part crosses a third of the canvas in a tenth of a second. |
+| `feel.strobe` | A wheel turns so fast for its spokes that it seems to run backwards. |
+| `feel.flash` | Most of the icon flashes more than three times a second. |
+| `feel.gone` | Nothing is left to see for a quarter of the loop. |
+| `feel.bounce-off-air` | Something turns back at full speed at both ends, with nothing there to hit. |
+| `feel.uneven-swing` | A thing that hangs does not keep its beat. |
+| `feel.weightless` | A throw climbs at one speed. Real ones slow down toward the top. |
+| `feel.odd-bounce` | A low bounce lasts too long, or a high one too short. |
+| `feel.loose` | A line that is fixed to a shape comes away from it. |
+| `feel.gears` | Meshed wheels turn the same way, or not as their teeth allow. |
+| `feel.falls-up` `feel.sinks` | Rain rises, or steam sinks. |
+| `feel.upside-down` | A bell or a lamp swings about a point below it. |
+| `feel.backwards` | A hand of a clock runs backwards. |
+| `feel.lockstep` | Drops or sparks move as one. |
 | `fold.mismatch` | The combined path does not match its layers. |
 | `filled.sliver` | A cut leaves a crumb, a thin bridge, a long needle or a hairline of ink in the filled look. |
 | `duo.lost` | The duo look leaves out lines that the outline draws. Copy the `only=outline` layer with `only=duo`. |
@@ -408,6 +437,7 @@ A file with lines that cannot be read is never rewritten, because saving would d
 | `guide` | Prints this. |
 | `new FILE [--name WORD]` | Starts a library, and its folder when there is none. |
 | `check LIB [--only WORDS] [--strict] [--fast]` | Reads and measures. `--fast` only reads. |
+| `feel LIB [--only WORDS] [--brief]` | Says what a person would see move, and what looks wrong about it. `--brief` leaves out the account. |
 | `list LIB [WORDS]` | Lists icons, or those whose name, tags or group match every word, best first. |
 | `show LIB ICON` | Prints the recipe of an icon or part. `--json` adds the file and the SVG. |
 | `apply LIB [--into FILE] [--strict] [--dry-run] [--force]` | Adds or replaces icons and parts from stdin. `--strict` turns away warnings too. |

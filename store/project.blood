@@ -222,6 +222,16 @@ pub fn Project.holders(p: Project, name: str) -> Vec<str> {
     out
 }
 
+/// Follows icons through their motion, with every finding placed in its file.
+pub fn Project.feel(p: Project, only: Vec<u64>) -> Vec<glyphemia.Felt> needs { std.tasks.Tasks } {
+    let out = feel(p.library, only)
+    for k in 0..only.len() {
+        let (s, _) = p.home_of(only[k])
+        for i in 0..out[k].findings.len() { out[k].findings[i].file = p.sources[s].path.clone() }
+    }
+    out
+}
+
 /// Measures icons and places every finding in the file its icon came from, even when files share a name.
 pub fn Project.inspect(p: Project, only: Vec<u64>) -> Vec<glyphemia.Finding> needs { std.tasks.Tasks } {
     let out: Vec<glyphemia.Finding> = []

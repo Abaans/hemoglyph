@@ -23,6 +23,8 @@ pub struct Mark {
     pub carried: u64 = 0
     /// Stands still on purpose.
     pub held: bool = false
+    /// Comes off what it touches on purpose.
+    pub apart: bool = false
     /// Index of the icon layer this came from.
     pub layer: u64 = 0
 }
@@ -332,6 +334,7 @@ priv struct Frame {
     window: Path = Path {}
     carried: u64 = 0
     held: bool = false
+    apart: bool = false
     role: Role = .Auto
     only: Option<Look> = .None
     width: f64 = 1.0
@@ -350,6 +353,7 @@ priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut front
         let only = if l.only is .None { frame.only } else { l.only }
         let spots = l.placements(mid)
         let held = l.held || frame.held
+        let apart = l.apart || frame.apart
         let window = if l.inside is .Some(b) { opening(b).map(frame.m) } else { frame.window.clone() }
         let carried = if l.inside is .Some(_) { frame.tracks.len() } else { frame.carried }
         if l.shape is .Use(name) {
@@ -361,7 +365,7 @@ priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut front
                 let box = if sided(l.tracks) || sided(part.tracks) { drawn_box(lib, part, m, width) } else { Box2 {} }
                 carry(later(l.tracks, l.stagger * (i % l.copies).to_f64()), frame.m, m.apply(mid), box, mut tracks)
                 carry(part.tracks, m, m.apply(mid), box, mut tracks)
-                marks_into(lib, part, Frame { m, tracks, window: window.clone(), carried, held, role, only, width: frame.width * l.width, layer: .Some(layer), depth: frame.depth + 1 }, width, mut fronts, mut group)
+                marks_into(lib, part, Frame { m, tracks, window: window.clone(), carried, held, apart, role, only, width: frame.width * l.width, layer: .Some(layer), depth: frame.depth + 1 }, width, mut fronts, mut group)
             }
             if l.over {
                 fronts += 1
@@ -395,7 +399,7 @@ priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut front
             let tracks = frame.tracks.clone()
             // A layer turns and grows about its own middle unless told otherwise.
             carry(later(l.tracks, l.stagger * turn.to_f64()), frame.m, path.bounds().center(), path.bounds(), mut tracks)
-            let mark = Mark { path, role, dot, full: l.full, over: l.over, front, only, width: frame.width * l.width, tracks, window: window.clone(), carried, held, layer }
+            let mark = Mark { path, role, dot, full: l.full, over: l.over, front, only, width: frame.width * l.width, tracks, window: window.clone(), carried, held, apart, layer }
             if l.over { out.push(Mark { path: mark.path.clone(), role, dot, full: l.full, halo: true, front, only, width: mark.width, tracks: mark.tracks.clone(), window: window.clone(), carried, layer }) }
             out.push(move mark)
         }

@@ -46,6 +46,7 @@ pub fn Layer.text(l: Layer) -> str {
     if l.stagger != 0.0 { out = "$out stagger=${n(l.stagger)}" }
     if l.inside is .Some(b) { out = "$out inside=${n(b.x0)},${n(b.y0)},${n(b.x1)},${n(b.y1)}" }
     if l.held { out = "$out held" }
+    if l.apart { out = "$out apart" }
     if l.mirror is .Some(x) { out = "$out mirror=${n(x)}" }
     out
 }

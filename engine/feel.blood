@@ -1,0 +1,764 @@
+/// Watches a motion the way an eye does, without drawing a pixel.
+///
+/// Every mark is followed through the loop at the rate a screen shows it. What comes out is a short
+/// account of what a person would see, and a finding where it breaks a law of motion or a limit of sight.
+namespace glyphemia
+
+/// What one icon looks like in motion.
+pub struct Felt {
+    pub name: str
+    pub ms: f64 = 0.0
+    /// One line for each thing that moves, in plain words.
+    pub story: Vec<str> = []
+    pub findings: Vec<Finding> = []
+}
+
+/// Frames a second, as most screens show them.
+const RATE: f64 = 60.0
+/// Points followed on every mark.
+const SPOTS: u64 = 13
+
+/// One mark, frame by frame. Numbers are canvas units, degrees and shares.
+priv struct Trail {
+    mark: u64
+    layer: u64
+    /// The outline at rest as chains of points.
+    lines: Vec<Vec<Pt>>
+    spots: Vec<Pt>
+    ends: Vec<Pt>
+    long: f64
+    pose: Vec<Affine> = []
+    back: Vec<Affine> = []
+    /// How much of it can be seen, from 0 to 1.
+    show: Vec<f64> = []
+    turn: Vec<f64> = []
+    mid: Vec<Pt> = []
+    draw: Vec<f64> = []
+    wide: Vec<f64> = []
+    tall: Vec<f64> = []
+    /// The point it turns about, when it turns.
+    pivot: Option<Pt> = .None
+    /// Farthest point from the pivot.
+    reach: f64 = 0.0
+    turns: bool = false
+    draws: bool = false
+    windowed: bool = false
+    /// How many times it looks the same in one turn. Zero for a circle.
+    fold: u64 = 1
+}
+
+priv fn chains(p: Path) -> Vec<Vec<Pt>> {
+    let out: Vec<Vec<Pt>> = []
+    for c in p.contours {
+        if c.segs.is_empty() { continue }
+        let pts: Vec<Pt> = [c.segs[0].a]
+        for s in c.segs {
+            let n = s.pieces(0.01)
+            for i in 1..=n { pts.push(s.at(i.to_f64() / n.to_f64())) }
+        }
+        if c.closed && pts[0].dist(pts[pts.len() - 1]) > 0.0001 { let first = pts[0]; pts.push(first) }
+        out.push(move pts)
+    }
+    out
+}
+
+/// How far `p` lies from the line itself.
+priv fn off_line(lines: Vec<Vec<Pt>>, p: Pt) -> f64 {
+    let best: f64 = 1000000.0
+    for pts in lines {
+        for i in 1..pts.len() {
+            let a = pts[i - 1]
+            let v = pts[i].sub(a)
+            let t = std.f64.clamp(p.sub(a).dot(v) / std.f64.max(v.dot(v), 0.000000000001), 0.0, 1.0)
+            let w = p.sub(a.add(v.mul(t)))
+            best = std.f64.min(best, w.dot(w))
+        }
+    }
+    best.sqrt()
+}
+
+/// Points spread evenly along all of a shape.
+priv fn spread(lines: Vec<Vec<Pt>>, count: u64) -> (Vec<Pt>, f64) {
+    let long: f64 = 0.0
+    for pts in lines { for i in 1..pts.len() { long += pts[i].dist(pts[i - 1]) } }
+    let out: Vec<Pt> = []
+    if long < 0.0001 {
+        for pts in lines { out.push(pts[0]) }
+        return (out, long)
+    }
+    let step = long / count.to_f64()
+    let due = step * 0.5
+    let gone: f64 = 0.0
+    for pts in lines {
+        for i in 1..pts.len() {
+            let d = pts[i].dist(pts[i - 1])
+            while due <= gone + d && d > 0.0 {
+                out.push(pts[i - 1].mix(pts[i], (due - gone) / d))
+                due += step
+            }
+            gone += d
+        }
+    }
+    (out, long)
+}
+
+priv fn same_at(lines: Vec<Vec<Pt>>, spots: Vec<Pt>, c: Pt, deg: f64) -> bool {
+    let m = Affine.turn_at(deg, c)
+    !spots.any(|p| off_line(lines, m.apply(p)) > 0.07)
+}
+
+/// How many times a shape looks the same in one turn about `c`. Zero when every angle looks the same.
+priv fn folds(lines: Vec<Vec<Pt>>, c: Pt) -> u64 {
+    // A prime number of points, or they could all sit at the same place on every tooth.
+    let (spots, _) = spread(lines, 37)
+    if same_at(lines, spots, c, 17.0) && same_at(lines, spots, c, 41.0) { return 0 }
+    let n: u64 = 24
+    while n > 1 {
+        if same_at(lines, spots, c, 360.0 / n.to_f64()) { return n }
+        n -= 1
+    }
+    1
+}
+
+priv fn follow(m: Mark, at: u64, n: u64, center: Pt) -> Trail {
+    let lines = chains(m.path)
+    let (spots, long) = spread(lines, SPOTS)
+    let ends: Vec<Pt> = []
+    for c in m.path.contours {
+        if c.closed || c.segs.is_empty() || m.dot { continue }
+        ends.push(c.segs[0].a)
+        ends.push(c.segs[c.segs.len() - 1].d)
+    }
+    let t = Trail { mark: at, layer: m.layer, lines, spots, ends, long, windowed: !m.window.is_empty() }
+    let middle = Pt {}
+    for p in t.spots { middle = middle.add(p.mul(1.0 / t.spots.len().to_f64())) }
+    let most: f64 = 0.0
+    for tr in m.tracks {
+        if tr.prop is .Draw { t.draws = true }
+        if tr.prop is .Turn {
+            t.turns = true
+            let lo: f64 = 1000000.0
+            let hi: f64 = -1000000.0
+            for k in tr.keys { lo = std.f64.min(lo, k.v); hi = std.f64.max(hi, k.v) }
+            // The innermost of the largest turns is the one the eye reads.
+            if hi - lo >= most { most = hi - lo; t.pivot = .Some(tr.about ?? center) }
+        }
+    }
+    if t.pivot is .Some(c) {
+        for p in t.spots { t.reach = std.f64.max(t.reach, p.dist(c)) }
+        t.fold = folds(t.lines, c)
+    }
+    let wall = m.window.bounds()
+    let outer = [m.tracks[i].clone() for i in 0..m.carried]
+    for k in 0..=n {
+        let when = k.to_f64() / n.to_f64()
+        let p = pose_at(m.tracks, when, center)
+        let deg: f64 = 0.0
+        for tr in m.tracks { if tr.prop is .Turn { deg += tr.at(when) } }
+        let seen = p.fade
+        if p.draw < 1.0 { seen *= drawn_part(p.draw) } else if p.draw > 1.0 { seen *= 1.0 - gone_part(p.draw) }
+        if t.windowed && seen > 0.0 {
+            // The window rides with whatever carries it, so look back from there.
+            let from = if outer.is_empty() { Affine {} } else { pose_at(outer, when, center).place.undo() }
+            let through: u64 = 0
+            for q in t.spots {
+                let z = from.apply(p.place.apply(q))
+                if z.x >= wall.x0 && z.x <= wall.x1 && z.y >= wall.y0 && z.y <= wall.y1 { through += 1 }
+            }
+            seen *= through.to_f64() / t.spots.len().to_f64()
+        }
+        // Squeezed to nothing is as good as gone.
+        let flat = std.f64.min(p.place.apply(pt(1.0, 0.0)).dist(p.place.apply(Pt {})), p.place.apply(pt(0.0, 1.0)).dist(p.place.apply(Pt {})))
+        seen *= std.f64.clamp(flat * 6.0, 0.0, 1.0)
+        t.pose.push(p.place)
+        t.back.push(p.place.undo())
+        t.show.push(seen)
+        t.turn.push(deg)
+        t.draw.push(p.draw)
+        t.mid.push(p.place.apply(middle))
+        t.wide.push(p.place.apply(pt(1.0, 0.0)).dist(p.place.apply(Pt {})))
+        t.tall.push(p.place.apply(pt(0.0, 1.0)).dist(p.place.apply(Pt {})))
+    }
+    t
+}
+
+/// How far the ink moves from one frame to another. A circle that spins has not moved, and neither
+/// have two dashes that swap places: the eye sees ink, not names.
+priv fn Watch.shift(w: Watch, t: Trail, i: u64, j: u64) -> f64 {
+    let far: f64 = 0.0
+    for p in t.spots {
+        let q = t.pose[j].apply(p)
+        let best = off_line(t.lines, t.back[i].apply(q))
+        for o in w.all {
+            if best <= far { break }
+            if o.mark != t.mark && o.seen(i) { best = std.f64.min(best, off_line(o.lines, o.back[i].apply(q))) }
+        }
+        far = std.f64.max(far, best)
+    }
+    far
+}
+
+/// The farthest any followed point goes between two frames.
+priv fn Trail.hop(t: Trail, i: u64, j: u64) -> f64 {
+    let far: f64 = 0.0
+    for p in t.spots { far = std.f64.max(far, t.pose[i].apply(p).dist(t.pose[j].apply(p))) }
+    far
+}
+
+priv fn Trail.seen(t: Trail, i: u64) -> bool { t.show[i] > 0.3 }
+
+/// Which way it goes while it can be seen. A line that is drawn goes the way it is written.
+priv fn Trail.flow(t: Trail, m: Mark) -> Pt {
+    let sum = Pt {}
+    for k in 1..t.mid.len() {
+        let seen = std.f64.min(t.show[k], t.show[k - 1])
+        let d = t.mid[k].sub(t.mid[k - 1])
+        if d.len() < 2.5 { sum = sum.add(d.mul(seen)) }
+    }
+    if t.draws {
+        let gone: f64 = 0.0
+        for k in 1..t.draw.len() { let d = t.draw[k] - t.draw[k - 1]; if d.abs() < 0.5 { gone += d } }
+        let way = Pt {}
+        for c in m.path.contours {
+            let w = c.as_written()
+            if !w.segs.is_empty() { way = way.add(w.segs[w.segs.len() - 1].d.sub(w.segs[0].a).mul(1.0 / m.path.contours.len().to_f64())) }
+        }
+        sum = sum.add(way.mul(gone * 0.5))
+    }
+    sum
+}
+
+/// A place where a value turns back.
+@derive(Copy)
+priv struct Peak { at: u64, v: f64, top: bool, hard: bool }
+
+/// Where a value turns back, and whether it does so at full speed, as only a hit can make it.
+priv fn peaks(s: Vec<f64>, show: Vec<f64>, least: f64) -> Vec<Peak> {
+    let out: Vec<Peak> = []
+    let n = s.len() - 1
+    let top: f64 = 0.0
+    for k in 0..n { let v = (s[k + 1] - s[k]).abs(); if show[k] > 0.3 && show[k + 1] > 0.3 { top = std.f64.max(top, v) } }
+    if top == 0.0 { return out }
+    let last: i64 = 0
+    let from: u64 = 0
+    for k in 0..n {
+        let v = s[k + 1] - s[k]
+        let way: i64 = if v > top * 0.001 { 1 } else if v < top * -0.001 { -1 } else { 0 }
+        if way == 0 { continue }
+        if last != 0 && way != last && show[k] > 0.3 {
+            // One frame may straddle the turn, so look one further out on both sides.
+            let before = std.f64.max((s[from + 1] - s[from]).abs(), if from > 0 { (s[from] - s[from - 1]).abs() } else { 0.0 })
+            let after = std.f64.max(v.abs(), if k + 2 <= n { (s[k + 2] - s[k + 1]).abs() } else { 0.0 })
+            // A turn exactly between two frames leaves one frame that stands still.
+            let rest = k - from > 2
+            out.push(Peak { at: k, v: s[k], top: last > 0, hard: !rest && std.f64.min(before, after) > top * 0.55 })
+        }
+        last = way
+        from = k
+    }
+    // Ripples too small to see are not turns.
+    let kept: Vec<Peak> = []
+    for i in 0..out.len() {
+        let near = if i > 0 { (out[i].v - out[i - 1].v).abs() } else { (out[i].v - s[0]).abs() }
+        let next = if i + 1 < out.len() { (out[i].v - out[i + 1].v).abs() } else { (out[i].v - s[n]).abs() }
+        if std.f64.max(near, next) >= least { kept.push(out[i]) }
+    }
+    kept
+}
+
+priv fn span_of(s: Vec<f64>) -> (f64, f64) {
+    let lo: f64 = 1000000.0
+    let hi: f64 = -1000000.0
+    for v in s { lo = std.f64.min(lo, v); hi = std.f64.max(hi, v) }
+    (lo, hi)
+}
+
+/// Whether a value only ever goes one way, leaving out the jump back to the start.
+priv fn one_way(s: Vec<f64>) -> i64 {
+    let up: f64 = 0.0
+    let down: f64 = 0.0
+    let (lo, hi) = span_of(s)
+    for k in 1..s.len() {
+        let v = s[k] - s[k - 1]
+        if v.abs() > (hi - lo) * 0.45 { continue }
+        if v > 0.0 { up += v } else { down -= v }
+    }
+    if up > down * 20.0 { 1 } else if down > up * 20.0 { -1 } else { 0 }
+}
+
+priv fn common(a: u64, b: u64) -> u64 { if b == 0 { a } else { common(b, a % b) } }
+
+/// Words that say which way nature sends a thing.
+const FALLS: str = "rain drizzle raindrops snow snowfall hail sleet shower waterfall drip leak leaking"
+const RISES: str = "steam smoke bubbles fire flame campfire bonfire torch"
+const HANGS: str = "bell pendulum chandelier lantern swing windchime chime"
+const CLOCKS: str = "clock watch stopwatch"
+
+priv fn Icon.speaks_of(i: Icon, list: str) -> bool {
+    let words = i.name.split("-")
+    let known = list.split(" ")
+    for w in words { if known.contains(w) { return true } }
+    false
+}
+
+/// Follows an icon through its motion and says what a person would see.
+pub fn Library.feel(l: Library, icon: Icon) -> Felt {
+    let ms = icon.motion_ms.to_f64()
+    let out = Felt { name: icon.name.clone(), ms }
+    if !icon.moves() { return out }
+    let d = l.draw(icon, l.family.style(.Outline, l.family.drawn()))
+    let back = l.root(icon, l.family.drawn()).undo()
+    let n = std.f64.clamp((ms * RATE / 1000.0).round(), 24.0, 600.0).to_u64()
+    let mid = pt(d.grid * 0.5, d.grid * 0.5)
+    let all: Vec<Trail> = []
+    for i in 0..d.marks.len() {
+        let m = d.marks[i]
+        if m.halo || m.path.is_empty() { continue }
+        all.push(follow(m, i, n, mid))
+    }
+    let w = Watch { icon: icon.clone(), marks: d.marks.clone(), all, n, frame: ms / n.to_f64(), back }
+    w.sight(mut out)
+    w.law(mut out)
+    w.nature(mut out)
+    w.tell(mut out)
+    out
+}
+
+priv struct Watch {
+    icon: Icon
+    marks: Vec<Mark>
+    all: Vec<Trail>
+    n: u64
+    /// Milliseconds each frame lasts.
+    frame: f64
+    back: Affine
+}
+
+priv fn Watch.say(w: Watch, mut out: Felt, layer: u64, code: str, move message: str, move fix: str) {
+    for f in out.findings { if f.code == "feel.$code" { return } }
+    let line = if layer < w.icon.layers.len() { w.icon.layers[layer].line } else { w.icon.line }
+    out.findings.push(Finding { level: .Warning, code: "feel.$code", icon: w.icon.name.clone(), line, message, fix })
+}
+
+priv fn Watch.when(w: Watch, k: u64) -> str { "${short(k.to_f64() * w.frame, 0)} ms" }
+
+/// The layer a trail belongs to, as a person would point at it.
+priv fn Watch.name(w: Watch, t: Trail) -> str {
+    if t.layer >= w.icon.layers.len() { return "shape" }
+    let l = w.icon.layers[t.layer]
+    let words = l.shape.text().split(" ")
+    let out = words[0].clone()
+    for i in 1..std.num.min(words.len(), 4) { out = "$out ${words[i]}" }
+    if out.len() > 26 { out = "${out[0..26]}…" }
+    "`$out`"
+}
+
+/// The limits of the eye: what is too small, too fast, too sudden or gone.
+priv fn Watch.sight(w: Watch, mut out: Felt) {
+    let n = w.n
+    let total: f64 = 0.0
+    for t in w.all { total += t.long + 1.0 }
+    let ink = Vec.filled<f64>(n + 1, 0.0)
+    let moved: f64 = 0.0
+    for t in w.all {
+        for k in 0..=n { ink[k] += t.show[k] * (t.long + 1.0) / total }
+        let (lo, hi) = span_of(t.show)
+        moved = std.f64.max(moved, (hi - lo) * 3.0)
+        // The golden ratio never falls into step with anything that repeats.
+        for i in 1..=34u64 { if moved < 0.6 { let g = i.to_f64() * 0.6180339887; moved = std.f64.max(moved, w.shift(t, 0, ((g - g.floor()) * n.to_f64()).to_u64())) } }
+    }
+    if moved < 0.3 {
+        w.say(mut out, 1000, "still", "nothing moves by more than ${short(moved, 2)} units, which nobody will see", "give it more with `by=`, or leave the icon still")
+        return
+    }
+    for t in w.all {
+        // A jump: one step far longer than the steps beside it.
+        for k in 1..=n {
+            if !t.seen(k) || !t.seen(k - 1) { continue }
+            let step = t.hop(k - 1, k)
+            if step < 1.8 { continue }
+            let near = std.f64.max(if k > 1 { t.hop(k - 2, k - 1) } else { 0.0 }, if k < n { t.hop(k, k + 1) } else { 0.0 })
+            if step > near * 3.0 && w.shift(t, k - 1, k) > 1.2 {
+                w.say(mut out, t.layer, "teleport", "${w.name(t)} jumps ${short(step, 1)} units between two frames at ${w.when(k)}, in plain sight", "let it travel there, or fade it out before the jump")
+                break
+            }
+        }
+        // What takes less than a tenth of a second is seen as no time at all.
+        let tenth = std.num.max((100.0 / w.frame).round().to_u64(), 1)
+        if t.turns && (t.fold == 0 || t.fold > 2) { continue }
+        for k in tenth..=n {
+            let far = t.hop(k - tenth, k)
+            if far < 8.5 { continue }
+            let whole = true
+            let most: f64 = 0.0
+            for i in k - tenth..=k { if !t.seen(i) { whole = false }; if i > k - tenth { most = std.f64.max(most, t.hop(i - 1, i)) } }
+            if !whole || most > far * 0.7 || w.shift(t, k - tenth, k) < 2.0 { continue }
+            w.say(mut out, t.layer, "blur", "${w.name(t)} crosses ${short(far, 0)} units in a tenth of a second near ${w.when(k)}, too fast to follow", "give the loop more time with `motion`, or move less far")
+            break
+        }
+    }
+    // Turning that cannot be seen, and wheels that seem to run backwards.
+    for t in w.all {
+        let .Some(c) = t.pivot else { continue }
+        let (lo, hi) = span_of(t.turn)
+        if hi - lo < 10.0 { continue }
+        let fold: u64 = 0
+        for o in w.all {
+            let .Some(q) = o.pivot else { continue }
+            if q.dist(c) < 0.05 && (o.turn[n / 3] - t.turn[n / 3]).abs() < 0.01 && (o.turn[n / 2] - t.turn[n / 2]).abs() < 0.01 { fold = common(o.fold, fold) }
+        }
+        if fold == 0 {
+            if t.reach > 1.2 { w.say(mut out, t.layer, "unseen", "${w.name(t)} turns, but a circle looks the same at every angle", "add a spoke, a dot or a notch that turns with it, or move it another way") }
+            continue
+        }
+        let step: f64 = 0.0
+        for k in 1..=n { let v = (t.turn[k] - t.turn[k - 1]).abs(); if v < (hi - lo) * 0.45 { step = std.f64.max(step, v) } }
+        // A short loop is followed in finer steps than a screen can show.
+        step = step * std.f64.max(1000.0 / RATE / w.frame, 1.0)
+        let same = 360.0 / fold.to_f64()
+        if fold > 1 && one_way(t.turn) != 0 && step > same * 0.4 {
+            w.say(mut out, t.layer, "strobe", "${w.name(t)} looks the same every ${short(same, 0)} degrees and turns ${short(step, 0)} in one frame, so it seems to stand still or run backwards", "turn it slower: under ${short(same * 0.25, 0)} degrees a frame")
+        }
+    }
+    // An empty stage.
+    if !w.icon.once {
+        let gone: u64 = 0
+        for k in 0..n { if ink[k] < 0.1 { gone += 1 } }
+        if gone * 4 > n { w.say(mut out, 1000, "gone", "nothing is left to see for ${short(gone.to_f64() * w.frame, 0)} ms of every loop", "bring the parts back sooner, or keep one of them in place") }
+    }
+    // Three flashes a second are the most that is safe to look at.
+    let flips: Vec<u64> = []
+    let low = ink[0]
+    let high = ink[0]
+    let down = false
+    for k in 0..=n {
+        if down {
+            low = std.f64.min(low, ink[k])
+            if ink[k] > low + 0.35 { down = false; high = ink[k] }
+        } else {
+            high = std.f64.max(high, ink[k])
+            if ink[k] < high - 0.35 { down = true; low = ink[k]; flips.push(k) }
+        }
+    }
+    for i in 3..flips.len() {
+        if (flips[i] - flips[i - 3]).to_f64() * w.frame < 1000.0 {
+            w.say(mut out, 1000, "flash", "most of the icon flashes more than three times in one second, which can harm some people", "flash three times a second at most, or only a small part")
+            break
+        }
+    }
+}
+
+/// What force and matter allow: joints hold, swings keep time, throws slow down at the top, teeth mesh.
+priv fn Watch.law(w: Watch, mut out: Felt) {
+    let n = w.n
+    for t in w.all {
+        // Something that goes back and forth has to slow down at both ends.
+        let x = [p.x for p in t.mid]
+        let y = [p.y for p in t.mid]
+        let kinds: Vec<(Vec<f64>, f64, str)> = [(x, 1.0, "sideways"), (y.clone(), 1.0, "up and down")]
+        if t.turns { kinds.push(([v * t.reach / 57.29578 for v in t.turn], 1.0, "around its pivot")) }
+        for (s, least, way) in kinds {
+            // The loop goes round, so the turn at its seam counts like any other.
+            let run = s.clone()
+            let show = t.show.clone()
+            if !w.icon.once && (s[n] - s[0]).abs() < 0.01 { for k in 1..=n / 2 { run.push(s[k]); show.push(t.show[k]) } }
+            let ps = peaks(run, show, least)
+            let tops: u64 = 0
+            let ends: u64 = 0
+            let quick = false
+            // A rattle on top of a slower move is meant to be rough.
+            let small = peaks(run, show, 0.05)
+            for i in 1..small.len() { if (small[i].at - small[i - 1].at).to_f64() * w.frame < 130.0 { quick = true } }
+            for i in 0..ps.len() {
+                if ps[i].hard { if ps[i].top { tops += 1 } else { ends += 1 } }
+                if i > 0 && (ps[i].at - ps[i - 1].at).to_f64() * w.frame < 260.0 { quick = true }
+            }
+            if tops > 0 && ends > 0 && !quick {
+                w.say(mut out, t.layer, "bounce-off-air", "${w.name(t)} goes $way and turns back at full speed at both ends, as if it hit two walls", "use `ease=sine` for a swing, or `throw` up and `fall` down for a jump")
+            }
+        }
+        w.swings(t, mut out)
+        // Only what is sent up by itself is thrown. What rides on a pivot is held.
+        if w.marks[t.mark].tracks.any(|r| r.prop is .Y) { w.throws(t, y, mut out) }
+    }
+    w.joints(mut out)
+    w.teeth(mut out)
+}
+
+/// A thing that hangs takes as long for a small swing as for a wide one.
+priv fn Watch.swings(w: Watch, t: Trail, mut out: Felt) {
+    let .Some(c) = t.pivot else { return }
+    let rest = Pt {}
+    for p in t.spots { rest = rest.add(p.mul(1.0 / t.spots.len().to_f64())) }
+    if rest.y < c.y + t.reach * 0.3 || one_way(t.turn) != 0 { return }
+    let ps = peaks(t.turn, t.show, 2.0)
+    let widest: f64 = 0.0
+    for p in ps { widest = std.f64.max(widest, p.v.abs()) }
+    let beats: Vec<f64> = []
+    for i in 1..ps.len() {
+        if (ps[i].v - ps[i - 1].v).abs() < widest * 0.3 { continue }
+        beats.push((ps[i].at - ps[i - 1].at).to_f64())
+    }
+    if beats.len() < 3 { return }
+    let (lo, hi) = span_of(beats)
+    if hi > lo * 1.7 && hi - lo > 4.0 {
+        w.say(mut out, t.layer, "uneven-swing", "one swing of ${w.name(t)} takes ${short(lo * w.frame, 0)} ms and another ${short(hi * w.frame, 0)} ms; a thing that hangs keeps its beat", "space the keys evenly and let only the angle die down, or use `play ring`")
+    }
+}
+
+/// A thing in the air slows down on its way up, hangs at the top and speeds up on its way down.
+priv fn Watch.throws(w: Watch, t: Trail, y: Vec<f64>, mut out: Felt) {
+    let (lo, hi) = span_of(y)
+    if hi - lo < 1.2 { return }
+    let top: f64 = 0.0
+    for k in 1..=w.n { if t.seen(k) && t.seen(k - 1) { top = std.f64.max(top, (y[k] - y[k - 1]).abs()) } }
+    // A landing reaches the lowest place with speed. A float eases down to it.
+    let lands: Vec<u64> = []
+    let hit = false
+    if y[0] > hi - (hi - lo) * 0.08 { lands.push(0) }
+    for k in 2..=w.n {
+        let low = y[k] > hi - (hi - lo) * 0.08 && y[k] >= y[k - 1] && (k == w.n || y[k] >= y[k + 1])
+        if !low || std.f64.max(y[k] - y[k - 1], y[k - 1] - y[k - 2]) < top * 0.3 { continue }
+        lands.push(k)
+        hit = true
+    }
+    if !hit { return }
+    if !lands.contains(w.n) && y[w.n] > hi - (hi - lo) * 0.08 { lands.push(w.n) }
+    let arcs: Vec<(f64, f64)> = []
+    for i in 1..lands.len() {
+        let a = lands[i - 1]
+        let b = lands[i]
+        // Time spent lying on the ground is not time in the air.
+        let floor = y[a]
+        while a < b && (y[a + 1] - floor).abs() < 0.02 { a += 1 }
+        while b > a && (y[b - 1] - floor).abs() < 0.02 { b -= 1 }
+        if b < a + 4 { continue }
+        let hidden = false
+        for k in a..=b { if !t.seen(k) { hidden = true } }
+        if hidden { continue }
+        let top = y[a]
+        for k in a..=b { top = std.f64.min(top, y[k]) }
+        let high = y[a] - top
+        if high < 0.35 { continue }
+        let quarter = (y[a] - y[a + (b - a) / 4] + y[a] - y[a + (b - a) * 3 / 4]) * 0.5
+        // Half a parabola is three quarters of the way up after half the climb.
+        if high > 1.0 && quarter < high * 0.62 {
+            w.say(mut out, t.layer, "weightless", "${w.name(t)} leaves the ground and climbs at one speed; a real throw is fast at the ground and hangs at the top", "write the way up as `throw` and the way down as `fall`, or use `play bounce`")
+        }
+        arcs.push((high, (b - a).to_f64()))
+    }
+    for i in 1..arcs.len() {
+        let want = (arcs[i].0 / arcs[i - 1].0).sqrt()
+        let have = arcs[i].1 / arcs[i - 1].1
+        if have > want * 1.5 || have < want * 0.62 {
+            w.say(mut out, t.layer, "odd-bounce", "a bounce ${short(arcs[i].0 / arcs[i - 1].0 * 100.0, 0)}% as high takes ${short(have * 100.0, 0)}% as long; under gravity it takes ${short(want * 100.0, 0)}%", "a quarter of the height lasts half the time")
+        }
+    }
+}
+
+/// A line that ends on another shape is fixed to it, and stays so.
+priv fn Watch.joints(w: Watch, mut out: Felt) {
+    for t in w.all {
+        if t.draws || t.windowed || w.marks[t.mark].apart { continue }
+        for p in t.ends {
+            let holds: Vec<u64> = []
+            for j in 0..w.all.len() {
+                let o = w.all[j]
+                if o.mark == t.mark || w.marks[o.mark].dot || w.marks[o.mark].apart { continue }
+                if off_line(o.lines, p) < 0.25 { holds.push(j) }
+            }
+            // Another end of the same kind of line right there is a drawing trick, not a joint.
+            if holds.is_empty() || holds.any(|j| w.all[j].draws || w.all[j].windowed) { continue }
+            let worst: f64 = 0.0
+            let when: u64 = 0
+            let other: u64 = 0
+            for k in 0..=w.n {
+                if !t.seen(k) { continue }
+                let q = t.pose[k].apply(p)
+                let gap: f64 = 1000.0
+                let who: u64 = 0
+                for j in holds {
+                    let o = w.all[j]
+                    // Gone, folded flat, or hiding the end behind its own solid.
+                    if !o.seen(k) || std.f64.min(o.wide[k], o.tall[k]) < 0.05 || std.f64.min(t.wide[k], t.tall[k]) < 0.05 { gap = 0.0; continue }
+                    if w.marks[o.mark].full && winding(o.lines, o.back[k].apply(q)) != 0 { gap = 0.0; continue }
+                    let g = off_line(o.lines, o.back[k].apply(q)) * std.f64.min(o.wide[k], o.tall[k])
+                    if g < gap { gap = g; who = j }
+                }
+                if gap > worst { worst = gap; when = k; other = who }
+            }
+            if worst > 1.4 {
+                w.say(mut out, t.layer, "loose", "${w.name(t)} is fixed to ${w.name(w.all[other])} at rest and comes ${short(worst, 1)} units away from it at ${w.when(when)}", "give both the same move about the same pivot, or put them in one `part`. If it comes off in real life, as a lid does, write `apart`")
+                return
+            }
+        }
+    }
+}
+
+/// Wheels whose teeth reach into each other turn against each other, each as fast as its teeth allow.
+priv fn Watch.teeth(w: Watch, mut out: Felt) {
+    for i in 0..w.all.len() {
+        let a = w.all[i]
+        let .Some(p) = a.pivot else { continue }
+        if a.fold < 5 || a.reach < 1.5 || !w.marks[a.mark].path.is_closed() || one_way(a.turn) == 0 { continue }
+        for j in i + 1..w.all.len() {
+            let b = w.all[j]
+            let .Some(q) = b.pivot else { continue }
+            if b.fold < 5 || b.reach < 1.5 || !w.marks[b.mark].path.is_closed() || one_way(b.turn) == 0 { continue }
+            if p.dist(q) > a.reach + b.reach + 1.2 || p.dist(q) < std.f64.max(a.reach, b.reach) { continue }
+            let (alo, ahi) = span_of(a.turn)
+            let (blo, bhi) = span_of(b.turn)
+            if one_way(a.turn) == one_way(b.turn) {
+                w.say(mut out, b.layer, "gears", "two wheels whose teeth meet turn the same way, which would break them", "turn one of them the other way with `by=-…`")
+            } else {
+                let want = a.fold.to_f64() / b.fold.to_f64()
+                let have = (bhi - blo) / std.f64.max(ahi - alo, 0.001)
+                if (have / want - 1.0).abs() > 0.06 { w.say(mut out, b.layer, "gears", "the wheels have ${a.fold} and ${b.fold} teeth, so the second turns ${short(want, 2)} times as far as the first, not ${short(have, 2)}", "a turn times its number of teeth is the same for both") }
+            }
+        }
+    }
+}
+
+/// What everybody knows about the thing itself: rain falls, steam rises, a bell hangs.
+priv fn Watch.nature(w: Watch, mut out: Felt) {
+    let falls = w.icon.speaks_of(FALLS) && !w.icon.speaks_of("chart")
+    let rises = w.icon.speaks_of(RISES) && !falls
+    let hangs = w.icon.speaks_of(HANGS) && !w.icon.speaks_of("reception desk service")
+    let clock = w.icon.speaks_of(CLOCKS)
+    let loose: Vec<u64> = []
+    for i in 0..w.all.len() {
+        let t = w.all[i]
+        let m = w.marks[t.mark]
+        let way = t.flow(m)
+        let ups: f64 = 0.0
+        let downs: f64 = 0.0
+        for k in 1..=w.n { let v = (t.mid[k].y - t.mid[k - 1].y) * std.f64.min(t.show[k], t.show[k - 1]); if v.abs() < 2.5 { if v < 0.0 { ups -= v } else { downs += v } } }
+        if falls && way.y > -1.0 && ups > 0.8 && ups > downs * 0.6 && !t.draws { w.say(mut out, t.layer, "falls-up", "${w.name(t)} goes back up by ${short(ups, 1)} units while it shows, and this is a thing that falls", "let it fall, fade out and begin again at the top: `play stream`, `drip` or `drift`") }
+        if falls && way.y < -1.0 { w.say(mut out, t.layer, "falls-up", "${w.name(t)} goes up by ${short(-way.y, 1)} units while it shows, and this is a thing that falls", "send it down: a plus in `by=0,4` is down") }
+        if rises && way.y > 1.0 { w.say(mut out, t.layer, "sinks", "${w.name(t)} goes down by ${short(way.y, 1)} units while it shows, and this is a thing that rises", "send it up: a minus in `by=0,-4` is up") }
+        if way.len() > 1.0 && t.long < 14.0 { loose.push(i) }
+        if t.pivot is .Some(c) {
+            let (lo, hi) = span_of(t.turn)
+            let rest = Pt {}
+            for p in t.spots { rest = rest.add(p.mul(1.0 / t.spots.len().to_f64())) }
+            if hangs && hi - lo > 4.0 && one_way(t.turn) == 0 && c.y > rest.y + 1.5 { w.say(mut out, t.layer, "upside-down", "${w.name(t)} swings about a point below it, and this is a thing that hangs", "put the pivot where it hangs, with `about=top`") }
+            if clock && one_way(t.turn) < 0 && hi - lo > 20.0 { w.say(mut out, t.layer, "backwards", "a hand of the clock runs backwards", "turn it by a plus: clockwise") }
+        }
+    }
+    // Many small things that move as one are read as one thing.
+    if loose.len() < 3 || !(falls || rises) { return }
+    let first = w.all[loose[0]]
+    for i in loose {
+        let t = w.all[i]
+        for k in 0..=w.n {
+            if (t.show[k] - first.show[k]).abs() > 0.08 { return }
+            if t.mid[k].sub(t.mid[0]).dist(first.mid[k].sub(first.mid[0])) > 0.2 { return }
+        }
+    }
+    w.say(mut out, first.layer, "lockstep", "${loose.len()} pieces move at the same moment, so they look like one thing on a string", "give each a `delay=` of its own, uneven ones, as in 0, .4 and .7")
+}
+
+/// The account, one line for each thing that moves by itself.
+priv fn Watch.tell(w: Watch, mut out: Felt) {
+    let said: Vec<str> = []
+    let who: Vec<str> = []
+    for t in w.all {
+        let line = w.account(t)
+        if line.is_empty() { continue }
+        let known = false
+        for i in 0..said.len() { if said[i] == line { known = true; if !who[i].contains(w.name(t)) { who[i] = "${who[i]} and ${w.name(t)}" } } }
+        if !known { said.push(line); who.push(w.name(t)) }
+    }
+    for i in 0..said.len() { out.story.push("${who[i]} ${said[i]}") }
+}
+
+/// What one mark does, in words. Empty when it stands still.
+priv fn Watch.account(w: Watch, t: Trail) -> str {
+    let n = w.n
+    let bits: Vec<str> = []
+    let (tlo, thi) = span_of(t.turn)
+    if t.pivot is .Some(c) && (thi - tlo) * t.reach / 57.29578 > 0.15 {
+        let q = w.back.apply(c)
+        let at = "${short(q.x, 1)} ${short(q.y, 1)}"
+        let way = one_way(t.turn)
+        if way != 0 {
+            bits.push("turns ${if way > 0 { "clockwise" } else { "counterclockwise" }} by ${short(thi - tlo, 0)} degrees about $at${w.pace(t.turn)}")
+        } else {
+            let ps = peaks(t.turn, t.show, (thi - tlo) * 0.08)
+            let big: u64 = 0
+            for i in 0..ps.len() { if ps[i].v.abs() > ps[big].v.abs() { big = i } }
+            if ps.is_empty() { bits.push("leans ${short(thi - tlo, 0)} degrees about $at") } else {
+                let dies = ps.len() > 2 && ps[ps.len() - 1].v.abs() < ps[big].v.abs() * 0.5
+                bits.push("swings ${short(ps[big].v, 0)} degrees about $at at ${w.when(ps[big].at)}, turning back ${counted(ps.len(), "time", "times")}${if dies { " and dying out" } else { "" }}${if ps.any(|p| p.hard) { ", with a hit at ${w.when(hard_one(ps))}" } else { "" }}")
+            }
+        }
+    }
+    let flow = Pt {}
+    let far: f64 = 0.0
+    let when: u64 = 0
+    for k in 0..=n {
+        if t.show[k] < 0.05 { continue }
+        let g = t.mid[k].dist(t.mid[0])
+        if g > far { far = g; when = k }
+    }
+    flow = t.flow(w.marks[t.mark])
+    if !t.turns || flow.len() > 1.0 {
+        if t.draws && flow.len() > 0.5 {
+            bits.push("runs along its line ${heading(flow)}")
+        } else if flow.len() > 0.8 {
+            bits.push("travels ${short(flow.len(), 1)} units ${heading(flow)}${w.pace(if flow.x.abs() > flow.y.abs() { [p.x for p in t.mid] } else { [p.y for p in t.mid] })}")
+        } else if far > 0.12 {
+            let y = [p.y for p in t.mid]
+            let hits = peaks(y, t.show, 0.12)
+            let lands: Vec<str> = []
+            for p in hits { if p.top && p.hard { lands.push(w.when(p.at)) } }
+            bits.push("goes ${short(far, 1)} units ${heading(t.mid[when].sub(t.mid[0]))} by ${w.when(when)} and comes back${if lands.is_empty() { "" } else { ", landing at ${std.text.join(lands, ", ")}" }}")
+        }
+    }
+    let (wlo, whi) = span_of(t.wide)
+    let (hlo, hhi) = span_of(t.tall)
+    if std.f64.max(whi - wlo, hhi - hlo) > 0.03 {
+        let even = (whi - hhi).abs() < 0.02 && (wlo - hlo).abs() < 0.02
+        bits.push(if even { "goes between ${short(wlo * 100.0, 0)}% and ${short(whi * 100.0, 0)}% of its size" } else if whi - wlo > hhi - hlo { "narrows to ${short(wlo * 100.0, 0)}% of its width" } else { "flattens to ${short(hlo * 100.0, 0)}% of its height" })
+    }
+    let (slo, shi) = span_of(t.show)
+    if shi - slo > 0.15 {
+        let from: Option<u64> = .None
+        let gone: Option<u64> = .None
+        for k in 1..=n {
+            if t.show[k] >= 0.5 && t.show[k - 1] < 0.5 && from is .None { from = .Some(k) }
+            if t.show[k] < 0.5 && t.show[k - 1] >= 0.5 { gone = .Some(k) }
+        }
+        let shown: u64 = 0
+        for k in 0..n { if t.show[k] >= 0.5 { shown += 1 } }
+        let into = if from is .Some(k) { ", there from ${w.when(k)}" } else { "" }
+        let away = if gone is .Some(k) { ", gone at ${w.when(k)}" } else { "" }
+        bits.push("shows for ${short(shown.to_f64() * 100.0 / n.to_f64(), 0)}% of the loop$into$away")
+    }
+    if bits.is_empty() { return "" }
+    std.text.join(bits, "; ")
+}
+
+priv fn hard_one(ps: Vec<Peak>) -> u64 {
+    for p in ps { if p.hard { return p.at } }
+    0
+}
+
+/// Whether something that goes one way gains or loses speed on it.
+priv fn Watch.pace(w: Watch, s: Vec<f64>) -> str {
+    let (lo, hi) = span_of(s)
+    let v: Vec<f64> = []
+    for k in 1..s.len() { let d = (s[k] - s[k - 1]).abs(); if d > (hi - lo) * 0.0005 && d < (hi - lo) * 0.45 { v.push(d) } }
+    if v.len() < 6 { return "" }
+    let third = v.len() / 3
+    let a: f64 = 0.0
+    let b: f64 = 0.0
+    for i in 0..third { a += v[i]; b += v[v.len() - 1 - i] }
+    if b > a * 1.6 { " and gains speed" } else if a > b * 1.6 { " and slows down" } else { "" }
+}
+
+priv fn heading(v: Pt) -> str {
+    let up = if v.y < 0.0 { "up" } else { "down" }
+    let side = if v.x < 0.0 { "left" } else { "right" }
+    if v.x.abs() > v.y.abs() * 2.4 { side } else if v.y.abs() > v.x.abs() * 2.4 { up } else { "$up and $side" }
+}

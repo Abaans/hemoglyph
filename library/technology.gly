@@ -593,7 +593,7 @@ icon password in=security tags=secret,pin,credential,login
   key scale 0:.4 .28:.4 .34:1:back .94:1 1:.4
   line 15.5 9.75 15.5 14.25
   key x 0:-8.5 .14:-4.5:hold .28:0:hold .88:0 .96:-8.5 1:-8.5
-  key fade 0:1 .4:0:hold .52:1:hold .64:0:hold .76:1:hold 1:1
+  key fade 0:1 .1:0:hold .15:1:hold .24:0:hold .29:1:hold .4:0:hold .52:1:hold .64:0:hold .76:1:hold 1:1
 
 icon keypad in=security tags=pin,code,entry,access
   rect 4 2.75 16 18.5 2.5

@@ -92,6 +92,8 @@ pub struct Layer {
     pub inside: Option<Box2> = .None
     /// Stands still on purpose while the rest moves.
     pub held: bool = false
+    /// Comes off what it touches in real life, as a lid does.
+    pub apart: bool = false
     /// Adds a reflected copy across the vertical line at this x.
     pub mirror: Option<f64> = .None
     /// Line width as a multiple of the style's. Zero leaves only the surface.

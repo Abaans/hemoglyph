@@ -131,6 +131,11 @@ pub fn inspect(l: glyphemia.Library, only: Vec<u64>) -> Vec<glyphemia.Report> ne
     std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> glyphemia.Report { l.inspect(l.icons[i]) })
 }
 
+/// Follows the motion of many icons at once.
+pub fn feel(l: glyphemia.Library, only: Vec<u64>) -> Vec<glyphemia.Felt> needs { std.tasks.Tasks } {
+    std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> glyphemia.Felt { l.feel(l.icons[i]) })
+}
+
 /// A labelled grid of icons, for looking at many at once. With `moments`, each look is drawn at rest and then that many times through its motion.
 pub fn sheet(l: glyphemia.Library, only: Vec<u64>, looks: Vec<glyphemia.Look>, width: f64, size: u64, columns: u64, dark: bool, moments: u64) -> glyphemia.Canvas needs { std.tasks.Tasks } {
     let paper = if dark { glyphemia.Ink { r: 17, g: 14, b: 15 } } else { glyphemia.Ink { r: 255, g: 255, b: 255 } }
