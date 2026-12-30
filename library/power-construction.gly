@@ -1,0 +1,1582 @@
+part power-construction-track
+  rect 2.75 16.5 12.5 4.75 2.35
+  dot 5.5 18.9 .9
+  dot 12.5 18.9 .9
+
+part power-construction-big-wheel
+  circle 12 12 3.25 line only=outline
+  circle 12 12 3.25 hole only=duo
+  circle 12 12 3.85 full over only=filled w=0
+  dot 12 12 1
+
+part power-construction-rebar
+  line 1.5 12 22.5 12 line w=1.7
+  line 4.75 14 6.25 10 line
+  line 8.5 14 10 10 line
+  line 12.25 14 13.75 10 line
+  line 16 14 17.5 10 line
+
+part power-construction-drop
+  path M12 9.5c1.1 1.35 2 2.4 2 3.5a2 2 0 0 1-4 0c0-1.1.9-2.15 2-3.5z full w=0
+
+icon circular-saw in=construction tags=power-tool,cut,wood,skill-saw,carpentry fit=auto
+  motion 1600
+  star 13.5 15 6.25 4.75 14 r=.3
+  play spin by=-360
+  path M5.5 15.5a8 8 0 0 1 16 0z body over
+  line 2.25 15.5 22 15.5
+  path M7 11L4.5 8.5a2.1 2.1 0 0 1 1.5-3.6h7.25a2.25 2.25 0 0 1 2.25 2.25V7.75 line w=1.3
+  dot 13.5 12.25 1.25
+
+icon jigsaw in=construction tags=power-tool,cut,curve,wood,blade fit=auto
+  path M15.5 15.5v6.25l2.75-1.25-1-1 1-1-1-1 1-1v-1z full w=0
+  key tall 0:1 .1:.75 .2:1 .3:.75 .4:1 .5:.75 .6:1 .7:.75 .8:1 1:1 ease=sine about=16.5,15.5
+  path M3.5 15.5V8.25a3.75 3.75 0 0 1 3.75-3.75H14.5a6 6 0 0 1 6 6v5z body
+  rect 6.75 7.75 7.5 4 2
+  line 2 15.5 22 15.5
+
+icon angle-grinder in=construction tags=power-tool,cut,metal,sparks,disc fit=auto
+  motion 1400
+  rect 1.5 6.5 14 5.5 2 turn=35 about=8.5,9.25
+  circle 15.25 14 6 over
+  dot 15.25 14 1.25
+  line 15.25 10.75 15.25 10.25 about=15.25,14 repeat=3
+  play spin about=15.25,14
+  line 7 16 3.75 15.25
+  play burst by=1.5
+  line 8.25 19 5 20.25
+  play burst by=1.5 delay=.35
+
+icon rotary-hammer in=construction tags=hammer-drill,power-tool,masonry,concrete,sds fit=auto
+  motion 1300
+  path M8 5.5H15.75l2.25 1.25v3.5L15.75 11.5H11v3.5a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2V7.5a2 2 0 0 1 2-2z
+  play vibrate by=.35,0 times=8 during=.1,.7
+  path M5.75 8.25h2.5v5.5h-2.5z r=.75
+  play vibrate by=.35,0 times=8 during=.1,.7
+  line 18 8.5 21 8.5
+  play vibrate by=.75,0 times=8 during=.1,.7
+  line 13.75 11.5 13.75 16.75 line w=1.5
+  play vibrate by=.35,0 times=8 during=.1,.7
+
+icon jackhammer in=construction tags=pneumatic-drill,breaker,demolition,road,concrete fit=auto
+  motion 1400
+  path M8.75 4.5h6.5V8l-1 5.25h-4.5L8.75 8z
+  key y 0:0 .05:-1:throw .1:0:fall .15:-1:throw .2:0:fall .25:-1:throw .3:0:fall .35:-1:throw .4:0:fall .45:-1:throw .5:0:fall .55:-1:throw .6:0:fall 1:0
+  line 5 4.5 19 4.5 line w=1.5
+  key y 0:0 .05:-1:throw .1:0:fall .15:-1:throw .2:0:fall .25:-1:throw .3:0:fall .35:-1:throw .4:0:fall .45:-1:throw .5:0:fall .55:-1:throw .6:0:fall 1:0
+  line 12 13.25 12 18.5
+  key y 0:0 .05:-1:throw .1:0:fall .15:-1:throw .2:0:fall .25:-1:throw .3:0:fall .35:-1:throw .4:0:fall .45:-1:throw .5:0:fall .55:-1:throw .6:0:fall 1:0
+  path M2.75 21.25L7 18.5l2.75 1.25L12 18.5l2.25 1.25L17 18.5l4.25 2.75 r=.4
+  line 7.5 16 6 14
+  play burst by=1.5
+  line 16.5 16 18 14
+  play burst by=1.5 delay=.35
+
+icon belt-sander in=construction tags=power-tool,sanding,wood,smooth fit=auto
+  motion 1600
+  line 2 21 22 21 held
+  path M6.5 12L4.25 7.75A2.25 2.25 0 0 1 6.25 4.5h4.5a2.75 2.75 0 0 1 2.5 1.75L14.5 9 line w=1.3
+  key x 0:0 .2:1.25 .45:-1.25 .7:1.25 .85:0 1:0 ease=sine
+  path M9.5 12V9h8a3 3 0 0 1 3 3z body
+  key x 0:0 .2:1.25 .45:-1.25 .7:1.25 .85:0 1:0 ease=sine
+  rect 2.75 12 18.5 5.75 2.8
+  key x 0:0 .2:1.25 .45:-1.25 .7:1.25 .85:0 1:0 ease=sine
+  dot 6 14.9 1.1
+  key x 0:0 .2:1.25 .45:-1.25 .7:1.25 .85:0 1:0 ease=sine
+  dot 18 14.9 1.1
+  key x 0:0 .2:1.25 .45:-1.25 .7:1.25 .85:0 1:0 ease=sine
+
+icon orbital-sander in=construction tags=palm-sander,power-tool,sanding,polish,dust fit=auto
+  motion 1500
+  path M6.5 8.25c0-3 2.25-5 5.5-5s5.5 2 5.5 5c0 1.75-1.25 2.25-1.25 3.75L18 16.5H6L7.75 12c0-1.5-1.25-2-1.25-3.75z
+  play vibrate by=.4,0 times=8 during=0,.75
+  line 3.75 16.5 20.25 16.5 line w=1.6
+  play vibrate by=.8,0 times=8 during=0,.75
+  line 9.75 7.5 14.25 7.5
+  play vibrate by=.4,0 times=8 during=0,.75
+  line 2.75 20.75 21.25 20.75 held
+
+icon chainsaw in=construction tags=power-tool,cut,tree,logging,lumberjack fit=auto
+  motion 1300
+  path M11 9.75h8.75a2.5 2.5 0 0 1 0 5H11
+  play vibrate by=.3 times=8 during=0,.75
+  line 13.25 7 13.25 7.5 repeat=3 step=3.25,0
+  play vibrate by=.6,0 times=8 during=0,.75
+  line 13.25 17 13.25 17.5 repeat=3 step=3.25,0
+  play vibrate by=.6,0 times=8 during=0,.75
+  path M4.5 8.25V6a2 2 0 0 1 2-2h2.75V8.25 line r=.75
+  play vibrate by=.3 times=8 during=0,.75
+  rect 2.75 8.25 8.25 9 2
+  play vibrate by=.3 times=8 during=0,.75
+  line 5.75 12.75 8 12.75
+  play vibrate by=.3 times=8 during=0,.75
+
+icon nail-gun in=construction tags=nailer,power-tool,pneumatic,framing,fasten fit=auto
+  motion 1500
+  path M20 5.25V12l-1.5 2.5h-3L14 12V8.75H5.5A1.75 1.75 0 0 1 3.75 7a1.75 1.75 0 0 1 1.75-1.75H14A2.5 2.5 0 0 1 16.5 2.75h1A2.5 2.5 0 0 1 20 5.25z
+  key y 0:0 .2:0 .25:-1.25:out .45:0:sine 1:0
+  path M5 8.75V12.25L15 14.5 line r=.5
+  key y 0:0 .2:0 .25:-1.25:out .45:0:sine 1:0
+  line 17 17 17 21.25
+  key y 0:0 .17:-3.5 .25:0:in 1:0
+  key fade 0:1 .1:1 .15:0 .17:0 .2:1 1:1
+  line 15.5 17 18.5 17
+  key y 0:0 .17:-3.5 .25:0:in 1:0
+  key fade 0:1 .1:1 .15:0 .17:0 .2:1 1:1
+
+icon heat-gun in=construction tags=hot-air,power-tool,paint-stripper,shrink fit=auto
+  motion 1500
+  path M3.25 7A3 3 0 0 1 6.25 4H12.5l3.25 1.75v3L12.5 10.5H9.75V18.75a1.75 1.75 0 0 1-1.75 1.75H5a1.75 1.75 0 0 1-1.75-1.75z
+  line 12.5 4 12.5 10.5
+  path M18.5 4.5c.75-.75 1.75-.75 2.5 0
+  play stream by=2,0
+  path M18.5 7.25c.75-.75 1.75-.75 2.5 0
+  play stream by=2,0 delay=.3
+  path M18.5 10c.75-.75 1.75-.75 2.5 0
+  play stream by=2,0 delay=.6
+
+icon table-saw in=construction tags=power-tool,rip,wood,workshop,bench-saw fit=auto
+  motion 1600
+  star 12 10.5 5.9 4.5 14 r=.3
+  play spin
+  rect 2.75 10.75 18.5 5 1 over
+  line 6 15.75 4.75 21.25 mirror=12
+  dot 12 13.25
+
+icon miter-saw in=construction tags=chop-saw,power-tool,cut,angle,crosscut fit=auto
+  motion 2200
+  star 9 9 6.25 4.75 13 r=.3
+  key turn 0:0 .15:0 .4:-14 .55:-14 .8:0:out 1:0 about=20,13.5
+  play spin about=9,9
+  path M9 9L20 13.5V17 line over w=1.5
+  key turn 0:0 .15:0 .4:-14 .55:-14 .8:0:out 1:0 about=20,13.5
+  dot 9 9 1.75
+  key turn 0:0 .15:0 .4:-14 .55:-14 .8:0:out 1:0 about=20,13.5
+  rect 2.75 17.75 18.5 3.5 1.25
+
+icon band-saw in=construction tags=power-tool,cut,workshop,curve,wood fit=auto
+  motion 2200
+  path M5.75 2.75h10.5a2 2 0 0 1 2 2V7.25h-8.5v9.5h9.75v4.5h-15.5V4.75a2 2 0 0 1 2-2z r=.75
+  line 15 7.25 15 16.75
+  line 12.5 13.25 21.25 13.25
+  rect 17 9.5 3.75 3.75 .5 full w=0
+  key x 0:0 .15:1 .7:-1:sine .85:0 1:0
+
+icon reciprocating-saw in=construction tags=power-tool,demolition,cut,sabre-saw fit=auto
+  motion 1200
+  path M14.5 9h8l-1.25 3.5-1.5-1.25-1.5 1.25-1.5-1.25-1.5 1.25z full w=0
+  play vibrate by=1,0 times=6 during=0,.8
+  path M9 7h4.25a1.75 1.75 0 0 1 1.75 1.75v4a1.75 1.75 0 0 1-1.75 1.75H9.75V16.5a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2z
+  play vibrate by=.25,0 times=6 during=0,.8
+  rect 4.5 10 2.5 5.5 .75
+  play vibrate by=.25,0 times=6 during=0,.8
+
+icon impact-wrench in=construction tags=power-tool,pneumatic,socket,lug-nut,torque fit=auto
+  motion 1500
+  path M4.75 4.75h9.5a2 2 0 0 1 2 2v3.5a2 2 0 0 1-2 2H9.5l1 6.75a1.25 1.25 0 0 1-1.25 1.5H5.75a1.25 1.25 0 0 1-1.25-1.1L3 6.75a1.75 1.75 0 0 1 1.75-2z
+  play vibrate by=.35 times=10 during=0,.7
+  rect 16.25 5.75 5.25 5.5 1
+  play vibrate by=.35 times=10 during=0,.7
+  line 18.75 8.5 19 8.5
+  key y 0:0 .08:1:linear .09:-1:hold .16:0:linear .24:1:linear .25:-1:hold .32:0:linear .4:1:linear .41:-1:hold .48:0:linear .56:1:linear .57:-1:hold .66:0:out 1:0
+  key fade 0:1 .07:0 .1:0 .16:1 .23:0 .26:0 .32:1 .39:0 .42:0 .48:1 .55:0 .58:0 .66:1 1:1
+
+icon drill-press in=construction tags=power-tool,pillar-drill,workshop,bore,machine fit=auto
+  motion 2600
+  path M4.5 5.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2V9.5h-15z
+  line 16.5 9.5 16.5 15.5
+  key y 0:-1 .15:-1 .5:1.25:sine .7:1.25 .9:-1:sine 1:-1
+  line 7 9.5 7 21.25
+  line 7 17.25 20.5 17.25
+  line 3.75 21.25 14 21.25 line w=1.4
+  line 11.5 6.5 15.25 6.5
+  key turn 0:0 .15:0 .5:80:sine .7:80 .9:0:sine 1:0 about=11.5,6.5
+
+icon bench-grinder in=construction tags=grinding-wheel,sharpen,workshop,metal,power-tool fit=auto
+  motion 1500
+  rect 7.75 6.75 8.5 5.5 1
+  path M10 12.25h4l1.75 7.5h-7.5z body
+  line 5.5 20.5 18.5 20.5 line w=1.4
+  circle 5.75 9.5 3.75 over
+  circle 18.25 9.5 3.75 over
+  line 5.75 8 5.75 11
+  play spin
+  line 18.25 8 18.25 11
+  play spin
+  line 2.75 16 2 18.5
+  play burst by=1.5
+  line 5.5 16 5.5 17.5
+  play burst by=1.5 delay=.4
+
+icon air-compressor in=construction tags=pneumatic,tank,pressure,pump,workshop fit=auto
+  motion 2600
+  rect 2.75 10.25 18.5 7.5 3.75
+  path M5.75 10.25V6.25a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V10.25 body
+  line 16.5 10.25 16.5 8
+  circle 16.5 5.25 3
+  line 16.5 5.25 16.5 4.6
+  key turn 0:-70 .15:-70 .6:70:sine .75:70 .95:-70:sine 1:-70 about=16.5,5.25
+  dot 7 19.75 1.75
+  line 17 17.75 17 21.25
+
+icon shop-vacuum in=construction tags=wet-dry-vac,dust-extractor,cleaner,workshop fit=auto
+  motion 1600
+  path M3.75 11h10.5v6.75a1.5 1.5 0 0 1-1.5 1.5h-7.5a1.5 1.5 0 0 1-1.5-1.5z
+  path M4.75 11V8.5a3 3 0 0 1 3-3h2.5a3 3 0 0 1 3 3V11 body
+  dot 5.75 20.75 1.25
+  dot 12.25 20.75 1.25
+  path M13.25 8.5h1.25a3.5 3.5 0 0 1 3.5 3.5V18.5 line
+  path M16 18.5h4l1 2.5h-6z full w=0
+  dot 21.5 14.5 1
+  key y 0:0 .5:4.5:in 1:4.5
+  key x 0:0 .5:-1.5:in 1:-1.5
+  key fade 0:0 .1:1 .4:1 .5:0 1:0
+
+icon tool-battery in=construction tags=power-tool,cordless,pack,lithium,charge fit=auto
+  motion 2600
+  path M8.5 9V6.75H6.5v-3h11v3h-2V9 body r=.5
+  rect 2.75 9 18.5 11.25 2.25
+  line 8 12.75 8 16.5
+  key fade 0:0 .08:0 .12:1 .92:1 1:0
+  line 12 12.75 12 16.5
+  key fade 0:0 .28:0 .32:1 .92:1 1:0
+  line 16 12.75 16 16.5
+  key fade 0:0 .48:0 .52:1 .92:1 1:0
+
+icon rotary-tool in=construction tags=power-tool,engraver,hobby,grind,polish fit=auto
+  motion 1300
+  path M9.75 1h4.5A1.5 1.5 0 0 1 15.75 2.5V11l-1.75 4.5h-4L8.25 11V2.5A1.5 1.5 0 0 1 9.75 1z turn=45
+  line 8.25 11 15.75 11 turn=45
+  line 12 15.5 12 19 turn=45
+  rect 10.25 18.5 3.5 3.5 .75 full w=0 turn=45
+  play vibrate by=.45 times=10 during=0,.8
+  line 2.75 13.5 2.75 10.75
+  play burst by=1.25
+  line 10.5 21.25 13.25 21.25
+  play burst by=1.25 delay=.4
+  line 12 4.5 12 7 turn=45 held
+
+icon tile-cutter in=construction tags=ceramic,snap,score,tiling,rail fit=auto
+  motion 3000
+  rect 2.75 15 18.5 5 1
+  line 4 9.5 20 9.5
+  line 4.25 9.5 4.25 15
+  line 19.75 9.5 19.75 15
+  rect 6 8 4.5 4 1 full w=0
+  key x 0:0 .12:0 .55:7.5:sine .7:7.5 .95:0 1:0
+  line 8.25 9 4.75 3.25 line w=1.5
+  key x 0:0 .12:0 .55:7.5:sine .7:7.5 .95:0 1:0
+
+icon cut-off-saw in=construction tags=concrete-saw,disc-cutter,demolition,power-tool,sparks fit=auto
+  motion 1400
+  path M11.5 9.5H4.25a1.5 1.5 0 0 0-1.5 1.5v5a1.5 1.5 0 0 0 1.5 1.5h7.25z body
+  path M4.75 9.5V6.5a2 2 0 0 1 2-2h2.5a2 2 0 0 1 2 2v3 line
+  circle 16 13.5 5.75 over
+  line 16 10.25 16 9.75 about=16,13.5 repeat=4
+  play spin about=16,13.5
+  dot 16 13.5 1.25
+  dot 6 13.5 1
+
+icon pressure-washer in=construction tags=jet-wash,power-washer,clean,spray,water fit=auto
+  motion 1100
+  path M2 8.25A1.25 1.25 0 0 1 3.25 7H9.5v3H6.75L6 14.75H2.75a.75.75 0 0 1-.75-.75z
+  line 9.5 8.5 15.5 8.5 line w=1.4
+  line 18.25 8.5 21.75 8.5
+  play stream by=1.5,0
+  line 18 5.75 21.5 4.25
+  play stream by=2,-.85 delay=.35
+  line 18 11.25 21.5 12.75
+  play stream by=2,.85 delay=.65
+  path M4.25 14.75c0 3.25 2 5 5 5s3-3 5.75-3 3.25 2.25 6 2.25 line
+
+icon stud-finder in=construction tags=wall-scanner,detector,sensor,drywall,joist fit=auto
+  motion 2800
+  line 16.5 2.75 16.5 21.25 held
+  line 20.5 2.75 20.5 21.25 held
+  rect 3 6 8 12 2 over
+  key x 0:0 .1:0 .4:7:sine .75:7 .95:0:sine 1:0
+  dot 7 10 1.5
+  key x 0:0 .1:0 .4:7:sine .75:7 .95:0:sine 1:0
+  line 5.75 14.5 8.25 14.5
+  key x 0:0 .1:0 .4:7:sine .75:7 .95:0:sine 1:0
+
+icon work-light in=construction tags=floodlight,lamp,led,job-site,portable fit=auto
+  motion 2600
+  rect 5.75 8.25 12.5 6.75 1.5
+  path M2.75 11.5v5a1.5 1.5 0 0 0 1.5 1.5h15.5a1.5 1.5 0 0 0 1.5-1.5v-5 line
+  line 8 21.25 16 21.25 line w=1.4
+  line 12 18 12 21.25
+  line 9.25 11.6 14.75 11.6
+  line 12 5.25 12 2.75
+  key draw 0:0 .15:0 .3:1 .88:1 1:2:in
+  line 6.5 5.25 5 3.25
+  key draw 0:0 .15:0 .3:1 .88:1 1:2:in
+  line 17.5 5.25 19 3.25
+  key draw 0:0 .15:0 .3:1 .88:1 1:2:in
+
+icon excavator in=construction tags=digger,digging,earthmoving,machine,bucket fit=auto
+  motion 4000
+  line 9 13.5 9 16.5
+  path M3.5 13.5v-3a1.25 1.25 0 0 1 1.25-1.25H7.25V5.25A1.25 1.25 0 0 1 8.5 4H10.9a1.25 1.25 0 0 1 1.2.9L13.5 9.25V13.5z body
+  line 7.25 9.25 13.5 9.25 only=outline
+  line 7.25 9.25 13.5 9.25 only=duo
+  path M9 6h1.5l1.1 3.5H9z hole only=filled r=.4
+  line 13.5 11 16.25 3.5 20.75 8 line r=1 w=1.3
+  key turn 0:0 .12:0 .35:13:sine .5:9 .7:-6:sine .88:0:sine 1:0 about=13.5,11
+  path M20.75 8V12.5 line w=1.3
+  key turn 0:0 .12:0 .35:13:sine .5:9 .7:-6:sine .88:0:sine 1:0 about=13.5,11
+  key turn 0:0 .12:0 .35:-10:sine .55:28:sine .7:28 .88:0:sine 1:0 about=20.75,8
+  path M22 11.75c.75 3.75-.75 5.75-5 6l1.5-5.25z full w=0
+  key turn 0:0 .12:0 .35:13:sine .5:9 .7:-6:sine .88:0:sine 1:0 about=13.5,11
+  key turn 0:0 .12:0 .35:-10:sine .55:28:sine .7:28 .88:0:sine 1:0 about=20.75,8
+  key turn 0:0 .35:0 .55:25:sine .72:25 .88:0:sine 1:0 about=21,12.5
+  use power-construction-track
+
+icon bulldozer in=construction tags=dozer,earthmoving,push,blade,machine fit=auto
+  motion 3200
+  path M3.75 13.75V10.5a1 1 0 0 1 1-1H6V5.75a1.25 1.25 0 0 1 1.25-1.25h3.5A1.25 1.25 0 0 1 12 5.75V9.5h3.5a1 1 0 0 1 1 1v3.25z body
+  key x 0:-.75 .15:-.75 .55:1:sine .75:1 1:-.75:sine
+  line 6 9.5 12 9.5 only=outline
+  key x 0:-.75 .15:-.75 .55:1:sine .75:1 1:-.75:sine
+  line 6 9.5 12 9.5 only=duo
+  key x 0:-.75 .15:-.75 .55:1:sine .75:1 1:-.75:sine
+  rect 7.75 6.5 2.5 3.5 .4 hole only=filled
+  key x 0:-.75 .15:-.75 .55:1:sine .75:1 1:-.75:sine
+  line 14.5 9.5 14.5 6.75
+  key x 0:-.75 .15:-.75 .55:1:sine .75:1 1:-.75:sine
+  rect 2.75 13.75 13.75 6.5 3.2
+  key x 0:-.75 .15:-.75 .55:1:sine .75:1 1:-.75:sine
+  line 4 13.75 15.5 13.75 cut only=filled
+  key x 0:-.75 .15:-.75 .55:1:sine .75:1 1:-.75:sine
+  dot 6 17 1.1
+  key x 0:-.75 .15:-.75 .55:1:sine .75:1 1:-.75:sine
+  dot 13.25 17 1.1
+  key x 0:-.75 .15:-.75 .55:1:sine .75:1 1:-.75:sine
+  line 16.5 17 19.2 17
+  key x 0:-.75 .15:-.75 .55:1:sine .75:1 1:-.75:sine
+  path M20.75 10.25C18.5 13.25 18.5 17.25 21.75 20.25 line w=1.4
+  key x 0:-.75 .15:-.75 .55:1:sine .75:1 1:-.75:sine
+
+icon wheel-loader in=construction tags=front-loader,payloader,bucket,earthmoving,machine fit=auto
+  motion 3600
+  path M3.6 16.5H1.25V10.75H6V4.5H11.75L14.5 10.75V14.15 body r=1.1
+  line 9.95 16.5 12.3 16.5
+  line 6 10.75 14.5 10.75 only=outline
+  line 6 10.75 14.5 10.75 only=duo
+  path M8 6.5h2.75l1.75 4H8z hole only=filled r=.4
+  use power-construction-big-wheel at=-5.25,5.25
+  use power-construction-big-wheel at=3.5,5.25
+  line 14.5 10.75 19.25 12.75 line
+  key turn 0:0 .15:0 .45:-28:sine .7:-28 .9:0:sine 1:0 about=14.25,12.5
+  path M19 10.5V15.5H23.5L21 10.5z full r=.5 w=0
+  key turn 0:0 .15:0 .45:-28:sine .7:-28 .9:0:sine 1:0 about=14.25,12.5
+
+icon backhoe-loader in=construction tags=digger,tractor-loader,earthmoving,trench,machine fit=auto
+  motion 3600
+  path M8.25 14.1V5.25h5l1.5 5h2.5a1 1 0 0 1 1 1V18 body
+  line 8.25 10.25 14.75 10.25 only=outline
+  line 8.25 10.25 14.75 10.25 only=duo
+  path M10 7h2l1 3.25h-3z hole only=filled r=.4
+  line 12.2 16.75 15.3 16.75
+  use power-construction-big-wheel at=-3,5.25
+  use travel-wheel at=4.25,6.5
+  line 8.25 11.5 4.75 4.5 1.75 9.5 line r=.75
+  key turn 0:0 .15:0 .45:-8:sine .7:-8 .9:0:sine 1:0 about=8,12
+  path M.25 9L3 10C3.75 12.5 3 14 .25 14.25z full w=0
+  key turn 0:0 .15:0 .45:-8:sine .7:-8 .9:0:sine 1:0 about=8,12
+  line 18.25 12 20 13 line
+  path M19.75 10.75V16.25H23.75L21.5 10.75z full r=.5 w=0
+
+icon dump-truck in=construction tags=tipper,haul,gravel,earthmoving,lorry fit=auto
+  motion 3400
+  path M3 7H13.5V12.5H5z body r=.75
+  key turn 0:0 .15:0 .42:-20:sine .65:-20 .85:0:sine 1:0 about=5,12.5
+  use road-vehicles-flatbed at=0,.5
+  line 1 12 13 12 cut only=filled
+  use travel-wheel at=-5.5,5.5
+  use travel-wheel at=5.25,5.5
+
+icon concrete-mixer-truck in=construction tags=cement-truck,ready-mix,drum,lorry fit=auto
+  motion 1800
+  path M2.5 4.5L9.5 2.75l3.75 3.5V9.5L10.75 13H6L2.5 8.5z body r=.75
+  line 6.75 5 9 11.25
+  key x 0:0 .3:2:linear .31:-2.5:hold .7:0:linear 1:0
+  key fade 0:1 .25:0 .37:0 .55:1 1:1
+  use road-vehicles-flatbed at=0,.5
+  use travel-wheel at=-5.5,5.5
+  use travel-wheel at=5.25,5.5
+
+icon concrete-mixer in=construction tags=cement-mixer,drum,mortar,portable,mix fit=auto
+  motion 1800
+  path M8.25 2.75l9.5 4.5-3.1 7a4.75 4.75 0 0 1-6.4 2.35A4.75 4.75 0 0 1 5.5 10.75z body r=.75
+  line 6.9 6.7 15.95 11
+  line 10.75 11.75 10 13.75
+  key x 0:0 .3:2.1:linear .31:-2.1:hold .6:0:linear 1:0
+  key y 0:0 .3:1:linear .31:-1:hold .6:0:linear 1:0
+  key fade 0:1 .25:0 .36:0 .5:1 1:1
+  line 10 17 5.5 21.25 line
+  line 10 17 17 19 line
+  dot 17 19 2.25
+
+icon concrete-pump-truck in=construction tags=boom-pump,pour,lorry,placing fit=auto
+  motion 3800
+  line 9 13 5 4.5 line
+  line 5 4.5 19.5 3.5 line
+  key turn 0:0 .15:0 .45:9:sine .65:9 .9:0:sine 1:0 about=5,4.5
+  line 19.5 3.5 21.5 6.5 line
+  key turn 0:0 .15:0 .45:9:sine .65:9 .9:0:sine 1:0 about=5,4.5
+  key turn 0:0 .15:0 .32:5 .48:-14 .6:-5 .7:-10 .85:4 1:0 ease=sine about=19.5,3.5
+  use road-vehicles-flatbed at=0,.5
+  use travel-wheel at=-5.5,5.5
+  use travel-wheel at=5.25,5.5
+
+icon mobile-crane in=construction tags=truck-crane,lift,hoist,telescopic,lorry fit=auto
+  motion 3800
+  use road-vehicles-flatbed at=0,.5
+  use travel-wheel at=-5.5,5.5
+  use travel-wheel at=5.25,5.5
+  path M4.25 13V10.25h5.5V13 body
+  line 7 10.25 19.5 3.25 line w=1.6
+  key turn 0:0 .15:0 .45:6:sine .65:6 .9:0:sine 1:0 about=7,10.25
+  line 19.5 3.25 19.5 5.75 line
+  key turn 0:0 .15:0 .45:6:sine .65:6 .9:0:sine 1:0 about=7,10.25
+  key turn 0:0 .15:0 .45:-6:sine .65:-6 .9:0:sine 1:0 about=19.5,3.25
+
+icon crawler-crane in=construction tags=lattice-boom,lift,hoist,tracks,heavy fit=auto
+  motion 4200
+  use power-construction-track
+  line 9 13.5 9 16.5
+  path M3.5 13.5V9.25a1 1 0 0 1 1-1h5l2.5 3v2.25z body
+  line 10.5 9.5 17.5 2.75 line w=1.3
+  line 5 8.25 17.5 2.75 line
+  line 17.5 2.75 17.5 9
+  key tall 0:1 .1:1 .4:.65:sine .6:.65 .9:1:sine 1:1 about=17.5,2.75
+  path M17.5 9v1.25a1.9 1.9 0 1 1-1.9 1.9
+  key y 0:0 .1:0 .4:-2.19:sine .6:-2.19 .9:0:sine 1:0
+
+icon gantry-crane in=construction tags=portal-crane,lift,container,port,rail fit=auto
+  motion 4400
+  line 2.75 5 21.25 5 line w=1.6
+  line 5.5 5 4.25 20.75 line
+  line 18.5 5 19.75 20.75 line
+  line 2.5 20.75 6 20.75 line w=1.4
+  line 18 20.75 21.5 20.75 line w=1.4
+  rect 10 3 4 4 .5 full w=0
+  key x 0:0 .08:0 .32:3 .42:3 .75:-3 .85:-3 1:0 ease=sine
+  line 12 6.5 12 11
+  key x 0:0 .08:0 .32:3 .42:3 .75:-3 .85:-3 1:0 ease=sine
+  rect 9 11 6 4.5 1
+  key x 0:0 .08:0 .32:3 .42:3 .75:-3 .85:-3 1:0 ease=sine
+
+icon road-roller in=construction tags=steamroller,asphalt,compactor,paving,machine fit=auto
+  motion 3400
+  circle 6.5 16.5 4.25
+  key x 0:0 .1:0 .4:1.25 .5:1.25 .85:-1 1:0 ease=sine
+  line 6.5 14.75 6.5 14.25
+  key x 0:0 .1:0 .4:1.25 .5:1.25 .85:-1 1:0 ease=sine
+  key turn 0:0 .1:0 .4:17 .5:17 .85:-13.5 1:0 ease=sine about=6.5,16.5
+  line 10.75 16.5 14.5 16.5
+  key x 0:0 .1:0 .4:1.25 .5:1.25 .85:-1 1:0 ease=sine
+  path M13 16.5V4.75h5.5V10.5h1.5a1.25 1.25 0 0 1 1.25 1.25V16.5 body
+  key x 0:0 .1:0 .4:1.25 .5:1.25 .85:-1 1:0 ease=sine
+  line 13 10.5 18.5 10.5 only=outline
+  key x 0:0 .1:0 .4:1.25 .5:1.25 .85:-1 1:0 ease=sine
+  line 13 10.5 18.5 10.5 only=duo
+  key x 0:0 .1:0 .4:1.25 .5:1.25 .85:-1 1:0 ease=sine
+  rect 14.5 6.5 2.25 4 .4 hole only=filled
+  key x 0:0 .1:0 .4:1.25 .5:1.25 .85:-1 1:0 ease=sine
+  circle 18 17.5 3.25 over
+  key x 0:0 .1:0 .4:1.25 .5:1.25 .85:-1 1:0 ease=sine
+
+icon road-grader in=construction tags=motor-grader,blade,levelling,earthmoving fit=auto
+  motion 3200
+  path M12 13.5V5.5h4.25l1 4h2.75a1 1 0 0 1 1 1V14 body
+  key x 0:.4 .15:.4 .6:-.4:sine .8:-.4 1:.4:sine
+  line 12 9.5 17.25 9.5 only=outline
+  key x 0:.4 .15:.4 .6:-.4:sine .8:-.4 1:.4:sine
+  line 12 9.5 17.25 9.5 only=duo
+  key x 0:.4 .15:.4 .6:-.4:sine .8:-.4 1:.4:sine
+  path M13.75 7.25h1.25l.75 2.75h-2z hole only=filled r=.4
+  key x 0:.4 .15:.4 .6:-.4:sine .8:-.4 1:.4:sine
+  line 12 9.75 3.5 13 3.5 15.5 line w=1.3
+  key x 0:.4 .15:.4 .6:-.4:sine .8:-.4 1:.4:sine
+  use travel-wheel at=-8.5,5.5
+  key x 0:.4 .15:.4 .6:-.4:sine .8:-.4 1:.4:sine
+  use travel-wheel at=1.75,5.5
+  key x 0:.4 .15:.4 .6:-.4:sine .8:-.4 1:.4:sine
+  use travel-wheel at=7.5,5.5
+  key x 0:.4 .15:.4 .6:-.4:sine .8:-.4 1:.4:sine
+  line 7.75 11.5 9 19.25 line w=1.6
+  key x 0:.4 .15:.4 .6:-.4:sine .8:-.4 1:.4:sine
+
+icon asphalt-paver in=construction tags=paving,road,tarmac,laying,machine fit=auto
+  motion 3400
+  use power-construction-track at=3.5,0
+  key x 0:0 .08:0 .7:1:linear .8:1 1:0:sine
+  path M14.5 8.5H21.25L19.75 13.5H7.5V10.5h6z body
+  key x 0:0 .08:0 .7:1:linear .8:1 1:0:sine
+  line 12.5 13.5 12.5 16.5
+  key x 0:0 .08:0 .7:1:linear .8:1 1:0:sine
+  line 10.25 10.5 10.25 5.25
+  key x 0:0 .08:0 .7:1:linear .8:1 1:0:sine
+  line 7 5.25 15 5.25
+  key x 0:0 .08:0 .7:1:linear .8:1 1:0:sine
+  line 7.5 12 4.5 17
+  key x 0:0 .08:0 .7:1:linear .8:1 1:0:sine
+  line 2 20.5 4.25 20.5 line w=1.6
+  key wide 0:1 .08:1 .7:1.44:linear .8:1.44 1:1:sine about=2,20.5
+
+icon skid-steer in=construction tags=skid-loader,compact-loader,bucket,machine fit=auto
+  motion 3400
+  path M4.7 16.5H3V9H4.75V4.5H11.5L14.25 11V15.75 body r=1
+  use travel-wheel at=-5.5,5.5
+  use travel-wheel at=1.25,5.5
+  line 8.5 17.5 11 17.5
+  rect 6.75 6.5 3 3 .4 hole only=filled
+  line 4.75 9 15.5 9 18 14.5 line r=1 w=1.3
+  key turn 0:0 .15:0 .45:-9:sine .7:-9 .9:0:sine 1:0 about=3.75,9
+  path M17.25 13V18H22L19.5 13z full r=.5 w=0
+  key turn 0:0 .15:0 .45:-9:sine .7:-9 .9:0:sine 1:0 about=3.75,9
+
+icon scissor-lift in=construction tags=aerial-platform,access,lift,height,work fit=auto
+  motion 3600
+  path M4 10V5.5h16V10 line
+  key y 0:1.5 .1:1.5 .45:-1.25:sine .7:-1.25 1:1.5:sine
+  line 12 5.5 12 10
+  key y 0:1.5 .1:1.5 .45:-1.25:sine .7:-1.25 1:1.5:sine
+  rect 3 9.5 18 2 .5 full w=0
+  key y 0:1.5 .1:1.5 .45:-1.25:sine .7:-1.25 1:1.5:sine
+  line 6 11 18 18
+  key tall 0:.79 .1:.79 .45:1.18:sine .7:1.18 1:.79:sine about=12,18
+  line 18 11 6 18
+  key tall 0:.79 .1:.79 .45:1.18:sine .7:1.18 1:.79:sine about=12,18
+  rect 3 17.75 18 2 .5 full w=0
+  dot 6.5 20.75 1.6
+  dot 17.5 20.75 1.6
+
+icon boom-lift in=construction tags=cherry-picker,aerial-platform,access,height fit=auto
+  motion 3600
+  rect 3.25 13 11.5 4.75 1.25
+  dot 6 19.5 2
+  dot 12 19.5 2
+  line 9.5 13 4 8 line w=1.3
+  line 4 8 17 5.25 line w=1.3
+  key turn 0:0 .15:0 .45:-8:sine .7:-8 .95:0:sine 1:0 about=4,8
+  path M17 2.5V8H22.25V2.5M17 5.25H22.25 line
+  key turn 0:0 .15:0 .45:-8:sine .7:-8 .95:0:sine 1:0 about=4,8
+  key turn 0:0 .15:0 .45:8:sine .7:8 .95:0:sine 1:0 about=17,5.25
+
+icon telehandler in=construction tags=telescopic-forklift,lift,pallet,farm fit=auto
+  motion 3600
+  path M3.1 17.25H2V9.75H8V6.5h4.5l1.5 5.25h7.5v5.5H20.9 body r=1
+  line 9.2 17.25 14.5 17.25
+  use power-construction-big-wheel at=-6,5.5
+  use power-construction-big-wheel at=5.75,5.5
+  line 4.5 9.75 19 3.5 line w=1.6
+  key turn 0:0 .15:0 .45:9:sine .7:9 .95:0:sine 1:0 about=4.5,9.75
+  line 19 3.5 19 7.25 23 7.25 line
+  key turn 0:0 .15:0 .45:9:sine .7:9 .95:0:sine 1:0 about=4.5,9.75
+  key turn 0:0 .15:0 .45:-9:sine .7:-9 .95:0:sine 1:0 about=19,3.5
+
+icon pile-driver in=construction tags=piling,foundation,hammer,rig,ram fit=auto
+  motion 2600
+  line 8 2.75 16 2.75 line w=1.3
+  line 8 2.75 4.25 17
+  line 16 2.75 19.75 17
+  rect 9.5 5.5 5 4.5 .75 full w=0
+  key y 0:0 .1:0 .4:-3:sine .5:0:fall .55:-.5:throw .6:0:fall 1:0
+  path M10.25 12h3.5v7L12 21.75 10.25 19z full r=.3 w=0
+  key y 0:0 .5:0 .55:.6:out .9:.6 1:0:sine
+  line 2.25 17 8 17
+  line 16 17 21.75 17
+
+icon drilling-rig in=construction tags=piling-rig,auger,borehole,foundation,kelly fit=auto
+  motion 2600
+  use power-construction-track at=-1.25,0
+  line 8.5 13.5 8.5 16.5
+  path M3 13.5V9.5a1 1 0 0 1 1-1h7.5v5z body
+  line 11.5 10 17.5 5
+  line 17.5 2.5 17.5 21.5
+  line 15.25 12 19.75 10.5
+  play stream by=0,-1.5
+  line 15.25 15.5 19.75 14
+  play stream by=0,-1.5 delay=.35
+  line 15.25 19 19.75 17.5
+  play stream by=0,-1.5 delay=.7
+
+icon plate-compactor in=construction tags=vibrating-plate,wacker,paving,soil,tamp fit=auto
+  motion 1400
+  path M5 17h13.5l2 1.75-1.5 1.75H5.5L3 18.75z full r=.5
+  play vibrate by=.4 times=9 during=0,.75
+  rect 9 10.5 7.5 6 1.25
+  play vibrate by=.4 times=9 during=0,.75
+  path M9 13L4 4H2 line r=1.5
+  play vibrate by=.3 times=9 during=0,.75
+  line 12.75 13 12.75 13.5
+
+icon tamping-rammer in=construction tags=trench-rammer,jumping-jack,compactor,soil fit=auto
+  motion 1500
+  path M9.75 9H16.25L15 15H11z body
+  key y 0:0 .1:-1.25:throw .2:0:fall .3:-1.25:throw .4:0:fall .5:-1.25:throw .6:0:fall 1:0
+  line 10.5 12 15.6 12
+  key y 0:0 .1:-1.25:throw .2:0:fall .3:-1.25:throw .4:0:fall .5:-1.25:throw .6:0:fall 1:0
+  rect 8.5 3.25 8.75 5.75 1.25
+  key y 0:0 .1:-1.25:throw .2:0:fall .3:-1.25:throw .4:0:fall .5:-1.25:throw .6:0:fall 1:0
+  line 8.5 5.5 3.75 5.5 line w=1.4
+  key y 0:0 .1:-1.25:throw .2:0:fall .3:-1.25:throw .4:0:fall .5:-1.25:throw .6:0:fall 1:0
+  path M8.25 15h9.5l1 3.25H7.25z full r=.5
+  key y 0:0 .1:-1.25:throw .2:0:fall .3:-1.25:throw .4:0:fall .5:-1.25:throw .6:0:fall 1:0
+  line 2.75 21.25 21.25 21.25 held
+
+icon wrecking-ball in=construction tags=demolition,destroy,crane,knock-down fit=auto
+  motion 2600
+  line 3 21.25 3 3.75 14.5 3.75 r=.75
+  line 3 9 8 3.75
+  line 14.5 3.75 14.5 12
+  key turn 0:-10 .5:14 1:-10 ease=sine about=14.5,3.75
+  dot 14.5 15.25 3.75
+  key turn 0:-10 .5:14 1:-10 ease=sine about=14.5,3.75
+
+icon excavator-bucket in=construction tags=digger-bucket,scoop,teeth,earthmoving fit=auto
+  motion 3000
+  path M10.25 7.5L11.5 3h3.5l1.5 4.5 body r=.75
+  key turn 0:0 .12:0 .45:13:sine .65:13 .9:0:sine 1:0 about=13.25,3.5
+  path M7 7.5H19C20.5 14 16.5 18.75 10 18.75L4.5 15.5z body r=1
+  key turn 0:0 .12:0 .45:13:sine .65:13 .9:0:sine 1:0 about=13.25,3.5
+  line 7.5 11.5 13 14.5
+  key turn 0:0 .12:0 .45:13:sine .65:13 .9:0:sine 1:0 about=13.25,3.5
+  path M5.25 13.5L1.75 13.75L4 17z full r=.3 w=0
+  key turn 0:0 .12:0 .45:13:sine .65:13 .9:0:sine 1:0 about=13.25,3.5
+
+icon grapple in=construction tags=claw,grab,scrap,crane,orange-peel fit=auto
+  motion 2800
+  line 12 1.5 12 5
+  rect 8.5 5 7 4.5 1
+  path M9.5 9.5C4.5 11.5 4 17 8.5 21 line w=1.6
+  key turn 0:0 .2:-14:sine .55:12:sine .75:12 1:0:sine about=9.5,9.5
+  path M14.5 9.5C19.5 11.5 20 17 15.5 21 line w=1.6
+  key turn 0:0 .2:14:sine .55:-12:sine .75:-12 1:0:sine about=14.5,9.5
+
+icon hydraulic-breaker in=construction tags=rock-breaker,hammer,demolition,excavator-attachment fit=auto
+  motion 1500
+  path M8.25 2.75h7.5v9.5h-7.5z body r=1.25
+  path M10.5 12.25h3V17L12 19.5 10.5 17z full r=.3
+  key y 0:0 .08:.75:in .16:0 .24:.75:in .32:0 .4:.75:in .48:0 .56:.75:in .64:0 1:0
+  line 12 5.75 12 9
+  path M2.75 21.25H8.5L10 18.5M21.25 21.25H15.5L14 18.5
+  line 6.75 17 5.25 15.25
+  play burst by=1.5
+  line 17.25 17 18.75 15.25
+  play burst by=1.5 delay=.35
+
+icon site-dumper in=construction tags=mini-dumper,skip,haul,soil,machine fit=auto
+  motion 3400
+  path M3.5 17.3V11.25a1 1 0 0 1 1-1H12V16.5H12.9 body
+  line 7.55 17.5 13.1 17.5
+  line 6.5 10.25 5.25 5 8 5
+  path M11 7.5H22.75L20.75 14.5H13.5z body over r=.75
+  key turn 0:0 .15:0 .42:11:sine .65:11 .88:0:sine 1:0 about=20.75,14.5
+  use power-construction-big-wheel at=4.25,5.5
+  use travel-wheel at=-6.5,6.5
+
+icon construction-hoist in=construction tags=material-lift,elevator,building-site,rack fit=auto
+  motion 3800
+  line 5 2.75 5 21.25 held
+  line 9.5 2.75 9.5 21.25 held
+  line 5 7 9.5 4 held
+  line 5 12 9.5 9 held
+  line 5 17 9.5 14 held
+  rect 11.25 12 8 7.5 1 full w=0
+  key y 0:0 .1:0 .45:-5:sine .65:-5 .95:0:sine 1:0
+  line 9.5 15.75 11.5 15.75 line
+  key y 0:0 .1:0 .45:-5:sine .65:-5 .95:0:sine 1:0
+  line 14 15.75 16.5 15.75
+  key y 0:0 .1:0 .45:-5:sine .65:-5 .95:0:sine 1:0
+
+icon debris-chute in=construction tags=rubble,skip,demolition,waste,building fit=auto
+  motion 1400
+  path M7.5 2.25h9l-1.75 4.75h-5.5z r=.5
+  path M7.5 7h9l-1.75 4.75h-5.5z r=.5
+  path M3 15.5l1.75 5.75h14.5L21 15.5 line r=.75
+  dot 12 14.5 1.25
+  key y 0:-1.5 .4:4.25:fall 1:4.25
+  key fade 0:0 .08:1 .75:1 .9:0 1:0
+  dot 9.25 18.25 1.1
+  key y 0:-4.5 .3:-4.5 .7:0:fall 1:0
+  key fade 0:0 .33:0 .4:1 .9:1 1:0
+  dot 15 18.25 1.1
+  key y 0:0 .1:0 1:0
+
+icon light-tower in=construction tags=site-lighting,floodlight,mast,night-work fit=auto
+  motion 2800
+  rect 3.5 14.5 13.5 4.25 1
+  dot 10.25 20.5 1.75
+  line 17 17 21 17
+  line 10.25 14.5 10.25 4.5
+  line 6 4.5 14.5 4.5
+  rect 3 2.75 4.5 3.5 .75 full w=0
+  rect 13 2.75 4.5 3.5 .75 full w=0
+  line 5 8.75 4.5 11
+  key draw 0:0 .15:0 .3:1 .88:1 1:2:in
+  line 15.5 8.75 16 11
+  key draw 0:0 .15:0 .3:1 .88:1 1:2:in
+
+icon scaffolding in=construction tags=staging,access,building-site,frame,planks fit=auto
+  motion 3000
+  line 4.5 2.75 4.5 21.25
+  line 19.5 2.75 19.5 21.25
+  line 2.75 8 21.25 8 line w=1.6
+  line 2.75 15.25 21.25 15.25 line w=1.6
+  line 4.5 14.5 19.5 8.75
+  key draw 0:0 .2:0 .55:1 .88:1 1:2:in
+  line 4.5 21.25 19.5 16
+  key draw 0:0 .4:1 .88:1 1:2:in
+
+icon scaffold-tower in=construction tags=mobile-scaffold,rolling,access,platform fit=auto
+  motion 3000
+  path M7 2.75V18.5M17 2.75V18.5
+  key x 0:0 .15:0 .45:1.25:sine .55:1.25 .9:0:sine 1:0
+  line 5 7.25 19 7.25 line w=1.6
+  key x 0:0 .15:0 .45:1.25:sine .55:1.25 .9:0:sine 1:0
+  line 7 11 17 11
+  key x 0:0 .15:0 .45:1.25:sine .55:1.25 .9:0:sine 1:0
+  line 7 14.75 17 14.75
+  key x 0:0 .15:0 .45:1.25:sine .55:1.25 .9:0:sine 1:0
+  dot 7 19.75 1.6
+  key x 0:0 .15:0 .45:1.25:sine .55:1.25 .9:0:sine 1:0
+  dot 17 19.75 1.6
+  key x 0:0 .15:0 .45:1.25:sine .55:1.25 .9:0:sine 1:0
+
+icon steel-beam in=construction tags=i-beam,girder,h-beam,structural,metal fit=auto
+  motion 3200
+  path M12 1.5L6 7.5M12 1.5L18 7.5
+  key turn 0:0 .15:-5 .35:4 .5:-2.5 .65:1 .75:0 1:0 ease=sine about=12,1
+  path M4 7.5h16v4H14.25V16H20v4H4v-4H9.75v-4.5H4z r=.75
+  key turn 0:0 .15:-5 .35:4 .5:-2.5 .65:1 .75:0 1:0 ease=sine about=12,1
+
+icon steel-frame in=construction tags=structure,skeleton,columns,beams,building fit=auto
+  motion 3400
+  line 4 21.25 4 3.5 20 3.5 20 21.25 r=.5
+  line 12 3.5 12 21.25
+  key draw 0:0 .4:1 .88:1 1:2:in
+  line 4 9.5 20 9.5
+  key draw 0:0 .2:0 .55:1 .88:1 1:2:in
+  line 4 15.5 20 15.5
+  key draw 0:0 .35:0 .7:1 .88:1 1:2:in
+  line 2.25 21.25 21.75 21.25 line w=1.4
+
+icon rebar in=construction tags=reinforcement,steel-rod,concrete,ribbed,bars fit=auto
+  motion 3000
+  use power-construction-rebar at=0,-4 turn=-25
+  key x 0:0 .12:0 .4:-1.8:sine .6:-1.8 .85:0:sine 1:0
+  key y 0:0 .12:0 .4:.84:sine .6:.84 .85:0:sine 1:0
+  use power-construction-rebar at=0,4 turn=-25 held
+
+icon roof-truss in=construction tags=rafters,timber,frame,gable,joists fit=auto
+  motion 3200
+  poly 2.75 17.25 12 5.5 21.25 17.25 line r=.75
+  line 12 6 12 17.25
+  key draw 0:0 .4:1 .88:1 1:2:in
+  line 12 17.25 7.4 11.4
+  key draw 0:0 .2:0 .55:1 .88:1 1:2:in
+  line 12 17.25 16.6 11.4
+  key draw 0:0 .2:0 .55:1 .88:1 1:2:in
+
+icon timber-frame in=construction tags=house-frame,framing,studs,wood,new-build fit=auto
+  motion 3400
+  path M4.5 20.5V10L12 3.5 19.5 10V20.5z line r=.5
+  line 4.5 10 19.5 10
+  key draw 0:0 .4:1 .88:1 1:2:in
+  line 9.5 10 9.5 20.5
+  key draw 0:0 .2:0 .55:1 .88:1 1:2:in
+  line 14.5 10 14.5 20.5
+  key draw 0:0 .35:0 .7:1 .88:1 1:2:in
+
+icon concrete-column in=construction tags=pillar,rebar,reinforced,structure,casting fit=auto
+  motion 2600
+  path M6.5 11h11V20.5h-11z body r=.75
+  line 8.5 11 8.5 2.75
+  line 12 11 12 2.75
+  line 15.5 11 15.5 2.75
+  line 6.5 7 17.5 7
+  key y 0:-3 .08:-3 .35:0:fall .42:-.4:throw .49:0:fall .9:0 1:-3:sine
+  line 3.75 20.75 20.25 20.75 line w=1.4
+
+icon support-prop in=construction tags=acrow,steel-post,jack,shoring,adjustable fit=auto
+  motion 2800
+  line 3 4.25 21 4.25 line w=1.6
+  key y 0:0 .15:0 .45:-1.25:sine .7:-1.25 1:0:sine
+  path M8.5 4.5H15.5L13.75 7.25H10.25z full r=.3 w=0
+  key y 0:0 .15:0 .45:-1.25:sine .7:-1.25 1:0:sine
+  line 12 6.5 12 11 line
+  key y 0:0 .15:0 .45:-1.25:sine .7:-1.25 1:0:sine
+  rect 9.75 11 4.5 9.75 .5
+  line 7 13.75 17 13.75 line w=1.3
+  line 7.5 21 16.5 21 line w=1.6
+
+icon formwork in=construction tags=shuttering,concrete,mould,pour,casting fit=auto
+  motion 3200
+  rect 7 10.25 10 10.25 .5 body
+  key tall 0:.25 .1:.25 .6:1:linear .88:1 1:.25:sine about=12,20.5
+  line 7 4.75 7 20.5 line w=1.4
+  line 17 4.75 17 20.5 line w=1.4
+  line 7 9 2.5 20.5 line
+  line 17 9 21.5 20.5 line
+  line 2.5 20.5 21.5 20.5 line
+  line 12 2.75 12 7
+  key draw 0:0 .08:0 .16:1 .55:1 .65:2 1:2
+
+icon building-foundation in=construction tags=footing,base,groundwork,concrete,slab fit=auto
+  motion 3000
+  rect 4 14.5 16 6 1
+  rect 8.75 3.5 6.5 11 1 body
+  key tall 0:.3 .1:.3 .5:1:sine .88:1 1:.3:sine about=12,14.5
+  line 1.75 10 6 10
+  line 18 10 22.25 10
+
+icon house-scaffold in=construction tags=renovation,new-build,facade,building-site,repair fit=auto
+  motion 3000
+  path M2.75 21V11L8.25 5.75 13 10.3V21z r=.75
+  path M6 21V15.5H9.75V21
+  line 15.5 3 15.5 21 line
+  line 21.5 3 21.5 21 line
+  line 15.5 8 21.5 8 line w=1.4
+  line 15.5 14.5 21.5 14.5 line w=1.4
+  line 15.5 21 21.5 15
+  key draw 0:0 .4:1 .88:1 1:2:in
+  line 15.5 14 21.5 8.5
+  key draw 0:0 .2:0 .55:1 .88:1 1:2:in
+
+icon building-site in=construction tags=under-construction,crane,new-build,development fit=auto
+  motion 3800
+  rect 2.5 12.25 10 9 1
+  line 5.75 15.5 9.25 15.5
+  line 5.75 18.5 9.25 18.5
+  line 18 21.25 18 1.5
+  line 5.5 5 21.5 5
+  rect 19.25 5 3 3 .3 full w=0
+  line 15 21.25 21 21.25 line w=1.4
+  line 7.5 5 7.5 8
+  key tall 0:.5 .1:.5 .5:1.35:sine .75:1.35 1:.5:sine about=7.5,5
+  rect 5.5 7.25 4 2 .3 full w=0
+  key y 0:-1.5 .1:-1.5 .5:1.05:sine .75:1.05 1:-1.5:sine
+
+icon bridge-construction in=construction tags=span,girder,crane,infrastructure,deck fit=auto
+  motion 3600
+  path M1.75 13.5H7v3.25H1.75z full r=.3
+  path M17 13.5h5.25v3.25H17z full r=.3
+  line 5 16.5 5 21.25
+  line 19 16.5 19 21.25
+  rect 8.75 9.5 6.5 3.25 .3 full w=0
+  key y 0:-2.5 .1:-2.5 .55:4:sine .85:4 1:-2.5:sine
+  path M12 5L9.5 9.75M12 5L14.5 9.75
+  key y 0:-2.5 .1:-2.5 .55:4:sine .85:4 1:-2.5:sine
+
+icon trench in=construction tags=ditch,excavation,dig,pipe,groundwork fit=auto
+  motion 3400
+  path M2 8H6.5V20.25H17.5V8h4.5 line r=.75
+  circle 12 14.25 3
+  key y 0:-1.25 .1:-1.25 .55:2.25:sine .85:2.25 1:-1.25:sine
+  line 12 3 12 11.25
+  key y 0:-1.25 .1:-1.25 .55:2.25:sine .85:2.25 1:-1.25:sine
+
+icon brick in=construction tags=block,masonry,clay,wall,building fit=auto
+  motion 2000
+  path M2.75 9.5L8.5 6H21.25V14L15.5 18.5H2.75z body r=.75
+  key y 0:0 .1:0 .3:-2:throw .46:0:fall .52:-.3:throw .58:0:fall 1:0
+  path M2.75 9.5H15.5V18.5M15.5 9.5L21.25 6
+  key y 0:0 .1:0 .3:-2:throw .46:0:fall .52:-.3:throw .58:0:fall 1:0
+  dot 6.5 14 1.1
+  key y 0:0 .1:0 .3:-2:throw .46:0:fall .52:-.3:throw .58:0:fall 1:0
+  dot 11.5 14 1.1
+  key y 0:0 .1:0 .3:-2:throw .46:0:fall .52:-.3:throw .58:0:fall 1:0
+
+icon cinder-block in=construction tags=concrete-block,masonry,hollow,wall fit=auto
+  motion 2000
+  path M2.75 11.25L7.25 3.75H21.25V12.5L16.5 20H2.75z body r=.75
+  key y 0:0 .1:0 .3:-2:throw .46:0:fall .52:-.3:throw .58:0:fall 1:0
+  path M2.75 11.25H16.5V20M16.5 11.25L21.25 3.75
+  key y 0:0 .1:0 .3:-2:throw .46:0:fall .52:-.3:throw .58:0:fall 1:0
+  poly 7 9.25 9 5.75 12 5.75 10 9.25 full r=.4 w=0
+  key y 0:0 .1:0 .3:-2:throw .46:0:fall .52:-.3:throw .58:0:fall 1:0
+  poly 12.25 9.25 14.25 5.75 17.25 5.75 15.25 9.25 full r=.4 w=0
+  key y 0:0 .1:0 .3:-2:throw .46:0:fall .52:-.3:throw .58:0:fall 1:0
+
+icon bricklaying in=construction tags=masonry,bricks,wall,mortar,stacking fit=auto
+  motion 2600
+  rect 2.75 15.5 8.25 5 .75
+  rect 13 15.5 8.25 5 .75
+  rect 7.75 8.5 8.5 5 .75
+  key y 0:-3.4 .05:-3.4 .3:0:fall .37:-.5:throw .44:0:fall .88:0 1:-3.4:sine
+  line 3 13.5 5 13.5
+  line 19 13.5 21 13.5
+
+icon cement-bag in=construction tags=concrete,sack,powder,mortar,plaster fit=auto
+  motion 2200
+  path M6 2.75h12l-1 3c1.5 4.25 1.75 8.25 1.25 13.5H5.75C5.25 14 5.5 10 7 5.75z r=.75
+  key y 0:-2.5 .06:-2.5 .24:0:fall .3:-.3:throw .36:0:fall .9:0 1:-2.5:sine
+  line 7 5.75 17 5.75
+  key y 0:-2.5 .06:-2.5 .24:0:fall .3:-.3:throw .36:0:fall .9:0 1:-2.5:sine
+  rect 8.75 10 6.5 4.75 .75
+  key y 0:-2.5 .06:-2.5 .24:0:fall .3:-.3:throw .36:0:fall .9:0 1:-2.5:sine
+  line 4 21 2 19.5
+  play burst by=.75 during=.23,.55
+  line 20 21 22 19.5
+  play burst by=.75 during=.23,.55
+
+icon concrete-pour in=construction tags=cement,casting,slab,chute,wet fit=auto
+  motion 2200
+  path M2.75 2.75h5.5L15 8.5l-3 3.25z body r=.75
+  path M14.75 11.5C16 12.75 16.25 13.75 16.25 16
+  key draw 0:0 .1:0 .3:1 .65:1 .85:2 1:2
+  path M2.75 21.25c2-3 5-2.5 7-2.75 2.5-.25 4-2.5 6.5-2.5s4 1.75 5 5.25z full w=0
+  key tall 0:.6 .3:.6 .8:1:sine .92:1 1:.6:sine about=12,21.25
+
+icon drywall in=construction tags=plasterboard,gypsum,sheet,wall,screws fit=auto
+  motion 2600
+  rect 3.75 2.75 16.5 18.5 1
+  line 12 2.75 12 21.25
+  dot 7.9 7 1
+  key scale 0:0 .1:0 .16:1.2:out .22:1 .92:1 1:0
+  dot 7.9 17 1
+  key scale 0:0 .22:0 .28:1.2:out .34:1 .92:1 1:0
+  dot 16.1 7 1
+  key scale 0:0 .34:0 .4:1.2:out .46:1 .92:1 1:0
+  dot 16.1 17 1
+  key scale 0:0 .46:0 .52:1.2:out .58:1 .92:1 1:0
+
+icon insulation-roll in=construction tags=wool,batting,thermal,attic,glass-wool fit=auto
+  motion 2800
+  circle 8 11.5 6
+  path M8.25 11.75a1.75 1.75 0 0 1 2 1.75 2.9 2.9 0 0 1-5.5-1.25 4 4 0 0 1 2-3.25 line only=outline r=.2
+  play spin by=360 about=8,11.5 during=0,.7
+  path M8.25 11.75a1.75 1.75 0 0 1 2 1.75 2.9 2.9 0 0 1-5.5-1.25 4 4 0 0 1 2-3.25 cut only=filled
+  play spin by=360 about=8,11.5 during=0,.7
+  path M8.25 11.75a1.75 1.75 0 0 1 2 1.75 2.9 2.9 0 0 1-5.5-1.25 4 4 0 0 1 2-3.25 line only=duo
+  play spin by=360 about=8,11.5 during=0,.7
+  rect 8 17.5 13.5 3.75 .75
+
+icon gravel-pile in=construction tags=sand,aggregate,stones,heap,rubble fit=auto
+  motion 2000
+  path M2.75 20.5L9.5 11a3 3 0 0 1 5 0L21.25 20.5z r=1
+  dot 9.25 17 1
+  dot 14.25 17.25 1
+  dot 12 13.5 1
+  dot 10.25 3.75 1.2
+  key y 0:-1.5 .4:5:fall 1:5
+  key fade 0:0 .1:1 .32:1 .4:0 1:0
+  dot 14 5.5 1.2
+  key y 0:-3.5 .25:-3.5 .65:3:fall 1:3
+  key fade 0:0 .25:0 .35:1 .57:1 .65:0 1:0
+
+icon paving-stones in=construction tags=pavers,patio,path,cobble,driveway fit=auto
+  motion 2600
+  rect 2.5 2.5 10.5 5 1
+  rect 16.5 2.5 5 10.5 1
+  rect 11 16.5 10.5 5 1
+  rect 2.5 11 5 10.5 1
+  rect 10.6 10.6 2.8 2.8 .5 full w=0
+  key scale 0:1.6 .08:1.6 .3:1:fall .36:1.1:throw .42:1:fall .9:1 1:1.6:sine
+
+icon corrugated-sheet in=construction tags=metal-roofing,tin,iron,wavy,panel fit=auto
+  motion 2200
+  path M2.75 6.5c1.55-2.25 3.1-2.25 4.65 0s3.1 2.25 4.6 0 3.1-2.25 4.65 0 3.1 2.25 4.6 0V17.5c-1.55 2.25-3.1 2.25-4.6 0s-3.1-2.25-4.65 0-3.1 2.25-4.6 0-3.1-2.25-4.65 0z
+  play shake by=.8
+  line 7.4 6.5 7.4 17.5
+  play shake by=.8
+  line 12 6.5 12 17.5
+  play shake by=.8
+  line 16.65 6.5 16.65 17.5
+  play shake by=.8
+
+icon mortar-bucket in=construction tags=pail,cement,plaster,mix,trowel fit=auto
+  motion 2400
+  path M3.75 9.5h12.5l-1.25 11.75h-10z r=1
+  line 2.5 9.5 17.5 9.5
+  line 10 9.5 14.5 5 line
+  key turn 0:0 .2:-5 .45:14 .7:-4 .9:0 1:0 ease=sine about=10,9.5
+  line 15 4.5 17.75 1.75 line w=2
+  key turn 0:0 .2:-5 .45:14 .7:-4 .9:0 1:0 ease=sine about=10,9.5
+  line 4.25 13.5 15.75 13.5
+
+icon stone-wall in=construction tags=dry-stone,masonry,rocks,rubble,cobble fit=auto
+  motion 3000
+  rect 2.75 4 18.5 16 2.5
+  path M2.75 10L8 9 13.5 10.5 21.25 9.25 r=1
+  key draw 0:0 .35:0 .55:1 .88:1 1:2
+  path M2.75 14.75L10 15.5 15.5 14.25 21.25 15.5 r=1
+  key draw 0:0 .08:0 .28:1 .88:1 1:2
+  line 9.5 4 9 9.25
+  key draw 0:0 .55:0 .65:1 .88:1 1:2
+  line 13.75 10.5 13 15
+  key draw 0:0 .28:0 .4:1 .88:1 1:2
+  line 8 15.25 8.75 20
+  key draw 0:0 .1:1 .88:1 1:2
+
+icon tiling in=construction tags=floor-tile,ceramic,bathroom,grout,laying fit=auto
+  motion 2800
+  rect 2.5 2.5 7.5 7.5 1
+  rect 13 2.5 7.5 7.5 1
+  rect 2.5 13 7.5 7.5 1
+  rect 14 14 7.5 7.5 1 full w=0 turn=15 about=17.25,17.25
+  key x 0:0 .1:0 .4:-1.45:sine .85:-1.45 1:0:sine
+  key y 0:0 .1:0 .4:-1.45:sine .85:-1.45 1:0:sine
+  key turn 0:0 .1:0 .4:-15:sine .85:-15 1:0:sine about=17.25,17.25
+
+icon wall-layers in=construction tags=cross-section,insulation,plaster,cladding,build-up fit=auto
+  motion 3000
+  path M2.75 3h5.5v18h-5.5z r=.75
+  line 2.75 9 8.25 9
+  line 2.75 15 8.25 15
+  path M11 3L15 6 11 9 15 12 11 15 15 18 11 21 r=.75
+  key draw 0:0 .15:0 .6:1 .88:1 1:2:in
+  rect 17.5 2.75 3.75 18.5 .75 full w=0
+
+icon safety-vest in=construction tags=hi-vis,reflective,high-visibility,ppe,worker fit=auto
+  motion 2600
+  path M8 2.75L12 9 16 2.75 19.25 4.25V9.5L20.25 12V21.25H3.75V12L4.75 9.5V4.25z r=1
+  line 12 9 12 21.25
+  line 3.75 14 20.25 14
+  key fade 0:1 .1:1 .2:.15 .3:1 .4:.15 .5:1 1:1
+  line 3.75 17.5 20.25 17.5
+  key fade 0:1 .1:1 .2:.15 .3:1 .4:.15 .5:1 1:1
+
+icon ear-defenders in=construction tags=ear-protection,ear-muffs,noise,ppe,hearing fit=auto
+  motion 2000
+  path M7.25 11.5V10.25a4.75 4.75 0 0 1 9.5 0V11.5 line w=1.3
+  rect 5 11 4 8 1.9 full w=0
+  rect 15 11 4 8 1.9 full w=0
+  line 2.25 13.25 2.25 16.75
+  play vibrate by=.45,0 times=6 during=0,.65
+  line 21.75 13.25 21.75 16.75
+  play vibrate by=.45,0 times=6 during=0,.65
+
+icon respirator in=construction tags=gas-mask,dust,filter,ppe,breathing fit=auto
+  motion 3000
+  path M12 4.5C14 4.5 15.5 7 17 9.5V16c0 2.5-2 4.25-5 4.25S7 18.5 7 16V9.5C8.5 7 10 4.5 12 4.5z
+  circle 5.25 15 3.25 over
+  play breathe by=.86
+  circle 18.75 15 3.25 over
+  play breathe by=.86
+  line 10.5 15.5 13.5 15.5
+
+icon dust-mask in=construction tags=n95,ffp2,particles,ppe,breathing fit=auto
+  motion 3000
+  path M12 4.75c2 0 3 2.25 6 4.25v4.25c0 3.25-2.75 6-6 6s-6-2.75-6-6V9c3-2 4-4.25 6-4.25z
+  path M6 9.75C3.5 8.5 2.25 9.75 2.25 11.5S3.75 14.5 6 14
+  path M18 9.75C20.5 8.5 21.75 9.75 21.75 11.5S20.25 14.5 18 14
+  dot 12 13.5 2
+  play breathe by=.7
+  line 10.75 8.5 13.25 8.5
+
+icon work-gloves in=construction tags=ppe,hand-protection,leather,safety,grip fit=auto
+  motion 2200
+  path M7.5 12V5.25a1.75 1.75 0 0 1 3.5 0 1.75 1.75 0 0 1 3.5 0 1.75 1.75 0 0 1 3.5 0V15L16.5 17.5H8.5L3.75 12.25a1.4 1.4 0 0 1 2-2z
+  play ring by=8 about=12.5,20
+  line 11 5.25 11 9.5
+  play ring by=8 about=12.5,20
+  line 14.5 5.25 14.5 9.5
+  play ring by=8 about=12.5,20
+  rect 7.25 17.5 10.5 3.75 1 full w=0
+  play ring by=8 about=12.5,20
+
+icon safety-harness in=construction tags=fall-protection,climbing,lanyard,ppe,height fit=auto
+  motion 2600
+  path M8 2.75C8 6 7 9 6.5 12.5
+  play swing by=3 about=12,2
+  path M16 2.75C16 6 17 9 17.5 12.5
+  play swing by=3 about=12,2
+  line 7.6 7.25 16.4 7.25
+  play swing by=3 about=12,2
+  line 6 12.75 18 12.75 line w=1.8
+  play swing by=3 about=12,2
+  path M6.5 12.75C5.75 18 6.5 21 9 21S11.75 17.5 12 12.75
+  play swing by=3 about=12,2
+  path M12 12.75C12.25 17.5 12.5 21 15 21S18.25 18 17.5 12.75
+  play swing by=3 about=12,2
+
+icon safety-boot in=construction tags=steel-toe,work-boot,ppe,footwear,protective fit=auto
+  motion 2600
+  path M3.75 5.5h7v5.25c1.5 1.75 5.25 1.75 7.75 3.75 1 .8 1.5 2 1.5 3.25H3.75z r=1
+  rect 2.75 17.75 18.25 3.25 1 full w=0
+  path M14.25 12.5C13.5 14 13.25 16 13.25 17.75
+  rect 15 2.5 4.75 4 .75 full w=0
+  key y 0:0 .08:0 .3:6.5:fall .44:3.75:throw .58:6.5:fall .68:6.5 1:0:sine
+
+icon face-shield in=construction tags=visor,ppe,grinding,protective,splash fit=auto
+  motion 2800
+  path M6 9a6 5.75 0 0 1 12 0 line
+  path M5 10.5h14v5.75c0 2.75-3 5-7 5s-7-2.25-7-5z
+  key tall 0:1 .15:1 .4:.45:sine .6:.45 .85:1:sine 1:1 about=12,10.5
+  line 8.5 17 13 12.75
+  key tall 0:1 .15:1 .4:.45:sine .6:.45 .85:1:sine 1:1 about=12,10.5
+  rect 3.5 7.75 17 3 1 full w=0
+
+icon helmet-lamp in=construction tags=headlamp,miner,hard-hat,light,caving fit=circle
+  motion 2600
+  path M2.75 19v-4.5a6.75 6.75 0 0 1 13.5 0V19z body
+  line 2.75 19 18 19 line w=1.6
+  rect 11.5 9.5 5.25 4.25 1 full over w=0
+  line 19 11.6 21.25 11.6
+  key draw 0:0 .15:0 .32:1 .88:1 1:2:in
+  line 18.5 8 20.5 6.5
+  key draw 0:0 .15:0 .32:1 .88:1 1:2:in
+  line 18.5 15.25 20.5 16.75
+  key draw 0:0 .15:0 .32:1 .88:1 1:2:in
+
+icon safety-net in=construction tags=fall-protection,catch,debris,mesh,height fit=auto
+  motion 2600
+  line 3 4.5 3 21.25
+  line 21 4.5 21 21.25
+  path M3 9C7.5 13 16.5 13 21 9
+  key tall 0:1 .27:1 .33:1.22:out .5:1:sine .74:1 .8:1.12:out .88:1:sine 1:1 about=12,9
+  path M3 14.5C7.5 19 16.5 19 21 14.5
+  key tall 0:1 .27:1 .33:1.22:out .5:1:sine .74:1 .8:1.12:out .88:1:sine 1:1 about=12,9
+  line 8.5 11.5 8.5 17.4
+  key tall 0:1 .27:1 .33:1.22:out .5:1:sine .74:1 .8:1.12:out .88:1:sine 1:1 about=12,9
+  line 15.5 11.5 15.5 17.4
+  key tall 0:1 .27:1 .33:1.22:out .5:1:sine .74:1 .8:1.12:out .88:1:sine 1:1 about=12,9
+  dot 12 6 2
+  key y 0:-2.5 .06:-2.5 .3:3:fall .55:-1:throw .75:2:fall .85:2 1:-2.5:sine
+
+icon caution-tape in=construction tags=barrier-tape,hazard,cordon,warning,keep-out fit=auto
+  motion 2400
+  line 3.5 3.5 3.5 21.25
+  line 20.5 3.5 20.5 21.25
+  path M3.5 6.5C8 10 16 10 20.5 6.5V12.5C16 16 8 16 3.5 12.5z
+  key tall 0:1 .2:1.15 .45:.88 .65:1.08 .8:1 1:1 ease=sine about=12,6.5
+  line 7.5 14.6 9.5 9
+  key tall 0:1 .2:1.15 .45:.88 .65:1.08 .8:1 1:1 ease=sine about=12,6.5
+  line 13 15.1 15 8.9
+  key tall 0:1 .2:1.15 .45:.88 .65:1.08 .8:1 1:1 ease=sine about=12,6.5
+
+icon warning-beacon in=construction tags=flashing-light,amber,hazard,roadworks,lamp fit=auto
+  motion 1400
+  path M7 15.5V11.5a5 5 0 0 1 10 0v4z body
+  rect 4.5 15.5 15 5 1.25
+  line 12 11.5 12 15.5
+  key x 0:-2.5 .5:2.5 1:-2.5 ease=sine
+  line 12 2.25 12 3.5
+  play blink
+  line 4 5 5.25 6.25
+  play blink
+  line 20 5 18.75 6.25
+  play blink
+
+icon site-fence in=construction tags=barrier,mesh-fence,temporary,hoarding,secure fit=auto
+  motion 2400
+  path M3.75 19V5a1 1 0 0 1 1-1h14.5a1 1 0 0 1 1 1V19 line
+  play shake by=.7
+  line 3.75 15.5 20.25 15.5
+  play shake by=.7
+  line 7.9 4 7.9 15.5
+  play shake by=.7
+  line 12 4 12 15.5
+  play shake by=.7
+  line 16.1 4 16.1 15.5
+  play shake by=.7
+  rect 1.5 18.5 4.75 2.75 .5 full w=0
+  rect 17.75 18.5 4.75 2.75 .5 full w=0
+
+icon traffic-barrel in=construction tags=drum,roadworks,delineator,channelizer,safety fit=auto
+  motion 2400
+  path M6.75 5a1.75 1.75 0 0 1 1.75-1.75h7a1.75 1.75 0 0 1 1.75 1.75L18 17.5H6z
+  key turn 0:0 .1:0 .22:7:out .38:-5 .52:3 .64:-1.5 .74:0 1:0 ease=sine about=12,21
+  line 6.6 8 17.4 8
+  key turn 0:0 .1:0 .22:7:out .38:-5 .52:3 .64:-1.5 .74:0 1:0 ease=sine about=12,21
+  line 6.3 12.75 17.7 12.75
+  key turn 0:0 .1:0 .22:7:out .38:-5 .52:3 .64:-1.5 .74:0 1:0 ease=sine about=12,21
+  rect 3 17.5 18 3.5 1 full w=0
+  key turn 0:0 .1:0 .22:7:out .38:-5 .52:3 .64:-1.5 .74:0 1:0 ease=sine about=12,21
+
+icon p-trap in=construction tags=u-bend,sink,drain,plumbing,waste-pipe fit=auto
+  motion 2400
+  path M3 2.75V14.5a6.5 6.5 0 0 0 13 0V12.25H21.75V7.25H15a4 4 0 0 0-4 4V14.5a1.5 1.5 0 0 1-3 0V2.75z body r=.5
+  path M5.5 5V14.5a4 4 0 0 0 8 0V11.25a1.5 1.5 0 0 1 1.5-1.5H19
+  play flow
+
+icon drain-snake in=construction tags=plumbing,auger,unclog,blockage,coil fit=auto
+  motion 1800
+  path M8.75 4H16a3.5 3.5 0 0 1 3.5 3.5V12.5 line
+  path M19.5 12.5L21.5 14 17.5 15.75 21.5 17.5 17.5 19.25 19.5 20.75 line r=.4
+  key tall 0:1 .2:1 .4:.78:sine .6:1.04:sine .75:1 1:1 about=19.5,12.5
+  circle 8.75 10 6
+  line 8.75 10 8.75 7
+  play spin about=8.75,10
+  dot 8.75 10 1.75
+  line 4.5 14.5 3.5 20.5 line
+  line 13 14.5 14 20.5 line
+
+icon sump-pump in=construction tags=flood,basement,drainage,submersible,water fit=auto
+  motion 2800
+  path M2.75 13.5c1.5-1.3 3-1.3 4.6 0s3.1 1.3 4.65 0 3-1.3 4.6 0 3.1 1.3 4.65 0V21H2.75z body only=filled
+  key tall 0:1 .1:1 .7:.4:linear .82:.4 1:1:sine about=12,21
+  path M2.75 7.5V21H21.25V7.5
+  rect 6 12.5 6 8.5 1 over
+  path M9 12.5V6a2.75 2.75 0 0 1 2.75-2.75H17 over
+  path M14.5 13c1.1-1.3 2.2-1.3 3.35 0s2.2 1.3 3.35 0 line only=outline
+  key y 0:0 .1:0 .7:4.5:linear .82:4.5 1:0:sine
+  path M14.5 13c1.1-1.3 2.2-1.3 3.35 0s2.2 1.3 3.35 0 line only=duo
+  key y 0:0 .1:0 .7:4.5:linear .82:4.5 1:0:sine
+
+icon burst-pipe in=construction tags=leak,plumbing,emergency,spray,flood fit=auto
+  motion 1100
+  path M4.5 12.5H9.5L11 15 12.5 12.75 14 15.25 15 12.5H19.5V18.5H4.5z body r=.4
+  rect 2 11 3 9 .75 full w=0
+  rect 19 11 3 9 .75 full w=0
+  line 12.25 9 12.25 4.5
+  play stream by=0,-2
+  line 8.75 9.5 6.5 5.75
+  play stream by=-1.1,-1.9 delay=.35
+  line 15.75 9.5 18 5.75
+  play stream by=1.1,-1.9 delay=.65
+
+icon manhole in=construction tags=cover,sewer,street,access,utility fit=auto
+  motion 3400
+  ellipse 8.75 17 6.5 3.25 full w=0
+  path M7.75 9.5V11.5C7.75 13.5 10.75 15 14.5 15S21.25 13.5 21.25 11.5V9.5 body over
+  key x 0:0 .15:0 .45:-3.5:sine .7:-3.5 .95:0:sine 1:0
+  key y 0:0 .15:0 .45:3.25:sine .7:3.25 .95:0:sine 1:0
+  ellipse 14.5 9.25 6.75 3.5
+  key x 0:0 .15:0 .45:-3.5:sine .7:-3.5 .95:0:sine 1:0
+  key y 0:0 .15:0 .45:3.25:sine .7:3.25 .95:0:sine 1:0
+
+icon gutter in=construction tags=eaves,rainwater,roof-edge,drainage,guttering fit=auto
+  motion 1400
+  line 2.25 6 12 12.25 line w=1.8 held
+  path M11.5 13.5h9.25v.5a4.62 4.62 0 0 1-9.25 0z full r=.4
+  line 16.1 18.5 16.1 21.5
+  line 13.75 3 13 5.5
+  play stream by=-1,3.4
+  line 8.25 2.5 7.5 5
+  play stream by=-.8,2.7 delay=.4
+  line 19.25 4.5 18.5 7
+  play stream by=-1,3.4 delay=.7
+
+icon downspout in=construction tags=drainpipe,gutter,rainwater,downpipe,facade fit=auto
+  motion 1500
+  path M5 2.75h12L14 7.5H8z body r=.75
+  path M8.75 7.5h4.5v7.5l5 3.25-2.5 3.5-7-4.75z body r=.75
+  line 6 11 16 11 line w=1.6
+  dot 19.75 20.75 1
+  key y 0:-1.5 .5:1.25:fall 1:1.25
+  key x 0:-1.5 .5:1:linear 1:1
+  key fade 0:0 .08:1 .38:1 .5:0 1:0
+
+icon septic-tank in=construction tags=sewage,wastewater,underground,cesspit,soakaway fit=auto
+  motion 3000
+  line 2 5 22 5
+  line 7.75 5 7.75 9.5
+  line 16.25 5 16.25 9.5
+  rect 3.5 9.5 17 11.5 2
+  line 13 13 13 21
+  dot 7 17.75 1
+  key y 0:0 .4:-4:out 1:-4
+  key fade 0:0 .08:1 .28:1 .4:0 1:0
+  dot 9.75 17.25 1
+  key y 0:0 .35:0 .75:-4:out 1:-4
+  key fade 0:0 .35:0 .43:1 .63:1 .75:0 1:0
+  line 16 13.5 17.5 13.5
+
+icon water-tank in=construction tags=rooftop,cistern,polytank,storage,reservoir fit=auto
+  motion 1800
+  path M4 8a2 2 0 0 1 1.5-1.9L9 5h4l3.5 1.1A2 2 0 0 1 18 8v9.25H4z body
+  rect 9 2.5 4 2.5 .5 full w=0
+  line 4 9.75 18 9.75
+  line 4 13.5 18 13.5
+  line 4 17.25 18 17.25 line w=1.5
+  line 5.5 17.25 5.5 21.25
+  line 16.5 17.25 16.5 21.25
+  line 18 11.5 22 11.5 line w=1.3
+  use power-construction-drop at=10,4.25
+  play drip by=2.5
+
+icon toilet-cistern in=construction tags=float,flush,ballcock,plumbing,tank fit=auto
+  motion 3600
+  path M3.5 4.5V18.5a1.5 1.5 0 0 0 1.5 1.5h14a1.5 1.5 0 0 0 1.5-1.5V4.5 line
+  line 2.25 4 21.75 4 line w=1.5
+  line 20.5 7.75 18 7.75 9.5 10.25
+  key turn 0:0 .08:0 .3:-23:sine .4:-23 .85:0:sine 1:0 about=18,7.75
+  dot 8.25 10.5 2.25
+  key turn 0:0 .08:0 .3:-23:sine .4:-23 .85:0:sine 1:0 about=18,7.75
+  line 3.5 13.25 14.5 13.25
+  key y 0:0 .08:0 .3:4:sine .4:4 .85:0:sine 1:0
+  line 12 20 12 22.25 line w=1.8
+
+icon roof in=construction tags=gable,house-top,chimney,shelter,home fit=auto
+  motion 2400
+  path M2.75 12.25L12 4.25 21.25 12.25V15.5L12 7.75 2.75 15.5z full r=.4
+  key y 0:-2.5 .05:-2.5 .3:0:fall .37:-.4:throw .44:0:fall .9:0 1:-2.5:sine
+  path M5.75 16.5V21H18.25V16.5
+
+icon roof-tiles in=construction tags=scallop,clay,slate,roofing,fish-scale fit=auto
+  motion 2600
+  path M2.5 3.5h4.5V7.25a2.25 2.25 0 0 1-4.5 0z repeat=3 step=7.25,0
+  path M6.1 13h4.5v3.75a2.25 2.25 0 0 1-4.5 0z
+  path M13.4 13h4.5v3.75a2.25 2.25 0 0 1-4.5 0z full w=0
+  key y 0:3 .08:3 .4:0:sine .9:0 1:3:sine
+  key turn 0:14 .08:14 .4:0:sine .9:0 1:14:sine about=15.6,13
+
+icon roof-leak in=construction tags=drip,water-damage,bucket,rain,repair fit=auto
+  motion 1500
+  path M2.75 10.5L12 3.25l9.25 7.25 line r=.75 w=1.5
+  path M7.75 16h8.5l-1 5.25h-6.5z r=.75
+  use power-construction-drop at=0,-3
+  play drip by=4.5
+
+icon metal-roof in=construction tags=standing-seam,tin,roofing,sheet,cladding fit=auto
+  motion 2800
+  path M6 5h12l4 9.5H2z r=1
+  line 9.5 5 8 14.5
+  key draw 0:0 .25:1 .88:1 1:2
+  line 14.5 5 16 14.5
+  key draw 0:0 .2:0 .45:1 .88:1 1:2
+  path M5 14.5V20.5H19V14.5
+
+icon thatched-roof in=construction tags=straw,reed,cottage,hut,traditional fit=auto
+  motion 3000
+  path M12 4.5L21.5 14.25H2.5z body r=1
+  play sway by=2.5 about=12,17
+  line 8.75 10.5 7.25 14.25
+  play sway by=2.5 about=12,17
+  line 12 9.5 12 14.25
+  play sway by=2.5 about=12,17
+  line 15.25 10.5 16.75 14.25
+  play sway by=2.5 about=12,17
+  path M12 5L10 2.25M12 5L14 2.25 line
+  play sway by=2.5 about=12,17
+  path M5.5 17.25V21.25H18.5V17.25
+
+icon dormer in=construction tags=attic,window,loft-conversion,roof,gable fit=auto
+  motion 3000
+  path M6.25 4h11.5L22 20H2z r=1
+  path M8 20V12.25L12 8.5l4 3.75V20 r=.5
+  rect 10.75 13 2.5 3.5 .4 full w=0
+  key fade 0:1 .2:1 .24:.15 .55:.15 .59:1 1:1
+
+icon roof-vent in=construction tags=whirlybird,turbine,attic-fan,ventilation,exhaust fit=auto
+  motion 1600
+  ellipse 12 8 7.5 5.25
+  ellipse 12 8 3 5.25 cut only=filled
+  key wide 0:1 .5:-1 1:1 ease=sine
+  ellipse 12 8 3 5.25 line only=outline
+  key wide 0:1 .5:-1 1:1 ease=sine
+  ellipse 12 8 3 5.25 line only=duo
+  key wide 0:1 .5:-1 1:1 ease=sine
+  path M9.5 13.25V17M14.5 13.25V17
+  path M3 21.25L8.5 17h7L21 21.25z full r=.4
+
+icon junction-box in=construction tags=electrical-box,wiring,splice,enclosure,electrician fit=auto
+  motion 2600
+  rect 5 5 14 14 2.5
+  circle 12 12 3.5
+  line 12 10.75 12 13.25
+  key turn 0:0 .15:0 .4:180:sine .85:180 1:180 about=12,12
+  line 12 2.5 12 5 line w=1.8
+  line 2.5 12 5 12 line w=1.8
+  line 19 12 21.5 12 line w=1.8
+
+icon conduit in=construction tags=wiring,cable-duct,electrical,tube,electrician fit=auto
+  motion 2600
+  path M2.75 14.5V8A5.25 5.25 0 0 1 8 2.75H13.5V8H9a1 1 0 0 0-1 1V14.5z body r=.5
+  rect 2 14.25 6.75 3.25 .75 full w=0
+  path M13.5 4H21
+  play ring by=6 about=13.5,4
+  path M13.5 6.75C18 6.75 20.25 8.5 20.25 13
+  play ring by=9 about=13.5,6.75 delay=.05
+
+icon live-wire in=construction tags=frayed-cable,electric-shock,danger,spark,exposed fit=auto
+  motion 1300
+  path M2.5 21.5C2.5 15.5 5 12.5 9 10.5L12 14.5C8.5 16 7.5 18 7.5 21.5z body r=.5
+  line 10.25 11.75 13 6.75
+  line 11.25 12.75 16 10
+  line 11.75 14 16.5 14.5
+  poly 19.5 1.75 16.5 5.75 18.5 5.75 17.75 9 21 4.75 19 4.75 full r=.3 w=0
+  play flash
+
+icon voltage-tester in=construction tags=voltage-pen,detector,live,electrician,probe fit=auto
+  motion 1800
+  path M9.25 7.5h5.5v11.5a2.75 2.75 0 0 1-5.5 0z turn=45
+  line 12 7.5 12 3 line w=1.4 turn=45
+  line 9.25 12.75 14.75 12.75 turn=45
+  line 14.5 2.75 13.25 4.75
+  play blink
+  line 21.25 9.5 19.25 10.75
+  play blink
+  dot 12 17.5 1 turn=45
+
+icon cable-drum in=construction tags=cable-reel,wire,spool,wooden-reel,electrical fit=auto
+  motion 2600
+  rect 6.25 6.25 8.5 9.5 .1 body
+  rect 2.75 3 3.5 16 1 full w=0
+  rect 14.75 3 3.5 16 1 full w=0
+  line 9.1 6.25 9.1 15.75
+  key x 0:0 .8:-1:linear .9:0:sine 1:0
+  line 12 6.25 12 15.75
+  key x 0:0 .8:-1:linear .9:0:sine 1:0
+  path M14.5 15.75C19 15.75 21.5 17 21.5 21.25 line
+  play flow
+
+icon three-phase-plug in=construction tags=industrial-socket,cee,400v,five-pin,power fit=auto
+  motion 2600
+  path M9.5 20.9A9.25 9.25 0 1 1 14.5 20.9V22.25H9.5z r=.4
+  key turn 0:0 .15:0 .4:35:sine .65:35 .9:0:sine 1:0 about=12,12
+  dot 12 7 1.35
+  key turn 0:0 .15:0 .4:35:sine .65:35 .9:0:sine 1:0 about=12,12
+  dot 16.75 10.45 1.35
+  key turn 0:0 .15:0 .4:35:sine .65:35 .9:0:sine 1:0 about=12,12
+  dot 14.95 16 1.35
+  key turn 0:0 .15:0 .4:35:sine .65:35 .9:0:sine 1:0 about=12,12
+  dot 9.05 16 1.35
+  key turn 0:0 .15:0 .4:35:sine .65:35 .9:0:sine 1:0 about=12,12
+  dot 7.25 10.45 1.35
+  key turn 0:0 .15:0 .4:35:sine .65:35 .9:0:sine 1:0 about=12,12
+
+icon lockout-tag in=construction tags=loto,tagout,padlock,safety,isolate fit=auto
+  motion 2400
+  path M3.75 8V6a3.5 3.5 0 0 1 7 0V8 line
+  rect 2.25 8 10 8.25 1.75
+  dot 7.25 12.1 1.25
+  path M16.5 5.75L20.5 8.25V21H12.75V8.25z over r=.75
+  play ring by=9 about=16.6,7
+  dot 16.6 9.75 1
+  play ring by=9 about=16.6,7
+  line 16.6 13 16.6 15.5
+  play ring by=9 about=16.6,7
+  dot 16.6 18 .9
+  play ring by=9 about=16.6,7
+
+icon theodolite in=construction tags=total-station,surveyor,tripod,measure,levelling fit=auto
+  motion 2800
+  rect 4.5 3.25 9 8 1.75
+  circle 9 7.25 2 full w=0
+  line 9 11.25 9 14
+  line 4.75 14 13.25 14 line w=1.5
+  line 8 14 4 21.25 held
+  line 10 14 14 21.25 held
+  line 16.5 7.25 21.75 7.25
+  key draw 0:0 .12:0 .4:1 .75:1 .95:2 1:2
+
+icon survey-stake in=construction tags=peg,marker,boundary,surveying,ribbon fit=auto
+  motion 2400
+  path M7 3h4v13.5L9 20.75 7 16.5z body r=.5
+  path M11 5h9.25l-2.25 2.75 2.25 2.75H11z full r=.4 w=0
+  play sway by=6 about=11,7.75
+  line 2 17 4.25 17
+  line 13.75 17 20 17
+
+icon demolition in=construction tags=wrecking,building,destroy,tear-down,rubble fit=auto
+  motion 3000
+  line 6 1.75 6 9
+  key turn 0:22 .1:22 .32:-10:in .42:-6:out .8:22:sine 1:22 about=6,1.75
+  dot 6 11.75 3
+  key turn 0:22 .1:22 .32:-10:in .42:-6:out .8:22:sine 1:22 about=6,1.75
+  path M12.5 21V13.5L14.75 11.25 13.25 8.25 16 5H21.25V21z body r=.5
+  line 17.5 9 17.5 9.5
+  line 17.5 13 17.5 13.5
+  line 17.5 17 17.5 17.5
+  dot 11 17 1
+  key y 0:0 .3:0 .5:3.5:fall 1:3.5
+  key fade 0:0 .3:0 .33:1 .8:1 .9:0 1:0
+
+icon site-worker in=construction tags=road-worker,jackhammer,drilling,labourer,roadworks fit=auto
+  motion 1500
+  circle 8.6 4 1.9 full w=0
+  path M8.4 9.2L7.4 13.4 line w=2 held
+  path M7.4 13.7L9.8 16.8 9.4 20.8 line r=.5 w=1.4 held
+  path M7.4 13.7L5.8 17.2 3.4 20.6 line r=.5 w=1.4 held
+  path M8.6 8.8L10.6 11.8 13.5 9.75 line r=.5 w=1.4
+  play vibrate by=.4,0 times=9 during=0,.7
+  line 13.5 9.75 20 9.75 line w=1.3
+  play vibrate by=.4,0 times=9 during=0,.7
+  path M14.5 9.5h4v3.75l-.75 3.25h-2.5l-.75-3.25z full r=.4 w=0
+  play vibrate by=.4,0 times=9 during=0,.7
+  line 16.5 16 16.5 21.25
+  play vibrate by=.4,0 times=9 during=0,.7
+  line 20 18.75 21.5 17.25
+  play burst by=1.25
+  line 13.5 21.25 21.75 21.25 held
+
+icon beam-carrier in=construction tags=labourer,carrying,plank,lifting,worker fit=auto
+  motion 1600
+  circle 12 3.4 1.9 full w=0
+  key y 0:0 .25:-.6 .5:0 .75:-.6 1:0 ease=sine
+  rect 2 6.5 20 2.5 .5 full w=0
+  key y 0:0 .25:-.6 .5:0 .75:-.6 1:0 ease=sine
+  path M12 11.2L11.6 14.6 line w=2
+  key y 0:0 .25:-.6 .5:0 .75:-.6 1:0 ease=sine
+  path M11.6 14.9L14.3 17.6 15 21.4 line r=.5 w=1.4
+  key turn 0:0 .25:12 .5:22 .75:12 1:0 ease=sine about=11.6,14.9
+  key y 0:0 .25:-.6 .5:0 .75:-.6 1:0 ease=sine
+  path M11.6 14.9L10.6 18.2 8 21.4 line r=.5 w=1.4
+  key turn 0:0 .25:-12 .5:-24 .75:-12 1:0 ease=sine about=11.6,14.9
+  key y 0:0 .25:-.6 .5:0 .75:-.6 1:0 ease=sine
+  path M12 10.8L15.6 12.6 16.4 8.5 line r=.5 w=1.4
+  key y 0:0 .25:-.6 .5:0 .75:-.6 1:0 ease=sine
+  path M12 10.8L8.6 12.4 8 8.5 line r=.5 w=1.4
+  key y 0:0 .25:-.6 .5:0 .75:-.6 1:0 ease=sine
+
+icon rubble-skip in=construction tags=debris-container,waste,demolition,haulage,bin fit=auto
+  motion 2600
+  path M5.5 11.5L7 9l3 .75L12 8l3 1.75 2-1L18.5 11.5 line r=.5
+  path M2.5 11.5h19V14H20L18.25 20H5.75L4 14H2.5z r=.5
+  line 4 14.75 20 14.75
+  rect 10.5 3.5 3.25 3.25 .6 full w=0 turn=20 about=12,5
+  key y 0:-2 .05:-2 .35:2:fall .42:1.5:throw .49:2:fall .85:2 1:-2:sine
+  key turn 0:-40 .05:-40 .35:0 .85:0 1:-40:sine about=12,5
+
+icon site-office in=construction tags=portacabin,container,cabin,temporary,foreman fit=auto
+  motion 3200
+  rect 2.75 5 18.5 12.75 1.25
+  rect 5.75 8.5 5.25 4.25 .75
+  path M14.25 17.75V8.75H18.25V17.75
+  key wide 0:1 .15:1 .4:.35:sine .65:.35 .88:1:sine 1:1 about=14.5,13
+  line 5.5 20.75 8 20.75 line w=1.8
+  line 16 20.75 18.5 20.75 line w=1.8
+  line 2.75 5 21.25 5 line w=1.6
+
+icon wall-crack in=construction tags=damage,subsidence,structural,fissure,settlement fit=auto
+  motion 3000
+  rect 3.5 3.5 17 17 2
+  path M14 3.5L10.5 7.5 14 11 9.5 15 11.5 18 r=.2
+  key draw 0:0 .1:0 .5:1 .88:1 1:2:in
+  line 14 11 17 12.5
+  key draw 0:0 .45:0 .65:1 .88:1 1:2:in
+  line 7 13.5 9.5 15
+  key draw 0:0 .45:0 .65:1 .88:1 1:2:in
+
+icon elevator-shaft in=construction tags=lift-shaft,counterweight,cable,hoistway,car fit=auto
+  motion 4200
+  path M3.5 21.25V3H20.5V21.25 line r=.75
+  line 9.5 3 9.5 13
+  key tall 0:1 .08:1 .42:.3:sine .58:.3 .92:1:sine 1:1 about=9.5,3
+  rect 6.25 13 6.5 6.5 1 body
+  key y 0:0 .08:0 .42:-7:sine .58:-7 .92:0:sine 1:0
+  line 17 3 17 6
+  key tall 0:1 .08:1 .42:3.33:sine .58:3.33 .92:1:sine 1:1 about=17,3
+  rect 15.6 6 2.8 5 .5 full w=0
+  key y 0:0 .08:0 .42:7:sine .58:7 .92:0:sine 1:0
+
+icon window-installation in=construction tags=glazing,fitting,frame,replace,double-glazing fit=auto
+  motion 3000
+  path M10.5 3.5H4.25a1 1 0 0 0-1 1V19.5a1 1 0 0 0 1 1H10.5 line
+  rect 9.5 6.5 11 11 1 over
+  key x 0:-4 .1:-4 .45:0:sine .88:0 1:-4:sine
+  line 15 6.5 15 17.5
+  key x 0:-4 .1:-4 .45:0:sine .88:0 1:-4:sine
+  line 9.5 12 20.5 12
+  key x 0:-4 .1:-4 .45:0:sine .88:0 1:-4:sine
+
+icon winch in=construction tags=hoist,rope,drum,crank,pull fit=auto
+  motion 3600
+  rect 6.5 3.5 11 7 1
+  line 10.2 3.5 10.2 10.5
+  line 13.8 3.5 13.8 10.5
+  line 4.25 2.5 4.25 11.5 line w=1.8
+  line 19.75 2.5 19.75 11.5 line w=1.8
+  line 4.25 7 6.5 7
+  line 17.5 7 19.75 7
+  line 12 10.5 12 16.5
+  key tall 0:1 .1:1 .4:.5:sine .6:.5 .9:1:sine 1:1 about=12,10.5
+  path M12 16.5v1a1.9 1.9 0 1 1-1.9 1.9
+  key y 0:0 .1:0 .4:-3:sine .6:-3 .9:0:sine 1:0
