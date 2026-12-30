@@ -1,0 +1,1117 @@
+part states-devices-phone
+  rect 4 2.75 12 18.5 2.75
+  line 8.75 6 11.25 6
+
+part states-devices-phone-off
+  rect 6 2.75 12 18.5 2.75
+  dot 12.75 6.25 .9
+
+part states-devices-laptop
+  rect 4.25 3.75 15 11.25 2
+  line 1.75 18.25 15 18.25
+
+part states-devices-monitor
+  rect 2.25 3.5 18.5 13.25 2.5
+  line 10.5 16.75 10.5 20.5
+  line 6.5 20.5 14.5 20.5
+
+part states-devices-tablet
+  rect 2.75 3.75 18.5 15 2.5
+  line 6 9.75 6 12.75
+
+part states-devices-printer
+  path M6.75 7.5V4.25A1.5 1.5 0 0 1 8.25 2.75H15.75A1.5 1.5 0 0 1 17.25 4.25V7.5 line
+  path M6.75 17.5H5A2.25 2.25 0 0 1 2.75 15.25V9.75A2.25 2.25 0 0 1 5 7.5H19A2.25 2.25 0 0 1 21.25 9.75V15.25A2.25 2.25 0 0 1 19 17.5H17.25 body
+  rect 6.75 14 10.5 7.25 1.5 body over
+  dot 6.25 10.25 .9
+
+part states-devices-camera
+  path M1.75 8.25a2.5 2.5 0 0 1 2.5-2.5h1.4a1.5 1.5 0 0 0 1.25-.65l.95-1.45A1.5 1.5 0 0 1 9.1 3h3.8a1.5 1.5 0 0 1 1.25.65l.95 1.45a1.5 1.5 0 0 0 1.25.65h1.4a2.5 2.5 0 0 1 2.5 2.5V16.5a2.5 2.5 0 0 1-2.5 2.5H4.25a2.5 2.5 0 0 1-2.5-2.5z
+  circle 10.75 11.25 3.25
+
+part states-devices-microphone
+  rect 7 2.75 6.5 11.5 3.25
+  path M3.5 9.25V11.25a6.75 6.75 0 0 0 13.5 0V9.25
+  line 10.25 18 10.25 21.25
+  line 6.75 21.25 13.75 21.25
+
+part states-devices-speaker
+  rect 3.5 2.75 14 18.5 2.5
+  circle 10.5 14.25 3.5
+  dot 10.5 6.75
+
+part states-devices-watch
+  path M7 6.75l.55-2.6a1.75 1.75 0 0 1 1.7-1.4h3a1.75 1.75 0 0 1 1.7 1.4l.55 2.6 line
+  path M7 17.25l.55 2.6a1.75 1.75 0 0 0 1.7 1.4h3a1.75 1.75 0 0 0 1.7-1.4l.55-2.6 line
+  rect 4.5 6.75 12.5 10.5 3
+  line 10.75 9.25 10.75 12 8.75 12 held
+
+part states-devices-server
+  rect 2.75 3.75 17.5 6.75 2
+  rect 2.75 13.5 17.5 6.75 2
+  dot 6.5 7.12
+  dot 6.5 16.88
+  line 12.5 7.12 16.5 7.12
+
+part states-devices-wifi
+  dot 11 18.25 1.5
+  arc 11 18.25 5 225 315
+  arc 11 18.25 9 225 315
+  arc 11 18.25 13 225 315
+
+part states-devices-cloud
+  use technology-cloud at=-.75,-1.25
+
+part states-devices-battery
+  use media-battery at=0,-1.5
+  rect 5.9 8.4 4.6 4.2 .5 full
+
+part states-devices-lens
+  circle 10.5 11 3 line
+  line 12.75 13.25 15 15.5
+
+part states-devices-speaker-off
+  rect 5 2.75 14 18.5 2.5
+  circle 12 14.75 3.5
+  dot 13.75 7
+
+icon smartphone-plus in=devices tags=add,new,mobile,phone
+  motion 1500
+  use states-devices-phone
+  use badge-plus over at=5.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon smartphone-minus in=devices tags=remove,delete,mobile,phone
+  motion 1500
+  use states-devices-phone
+  use badge-minus over at=5.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon smartphone-check in=devices tags=done,ready,ok,mobile,phone
+  motion 1500
+  use states-devices-phone
+  use badge-check over at=5.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon smartphone-x in=devices tags=failed,error,rejected,mobile,phone
+  motion 1500
+  use states-devices-phone
+  use badge-x over at=5.5,6
+  play shake by=.8 during=.1,.6
+
+icon smartphone-lock in=devices tags=locked,secure,private,mobile,phone
+  motion 1800
+  use states-devices-phone
+  use badge-lock over at=5.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon smartphone-off in=devices tags=disabled,unavailable,switched-off,mobile,phone
+  motion 1800
+  use states-devices-phone-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon smartphone-alert in=devices tags=warning,problem,error,mobile,phone
+  motion 1800
+  use states-devices-phone
+  use sign-alert over at=5.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon smartphone-settings in=devices tags=gear,configure,options,mobile,phone
+  motion 2600
+  use states-devices-phone
+  circle 12 12 6.2 cut full only=filled w=0 at=5.5,6
+  use sign-gear over at=5.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=17.5,18
+
+icon smartphone-download in=devices tags=install,save,get,mobile,phone
+  motion 1500
+  use states-devices-phone
+  use badge-disc over at=5.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=5.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon smartphone-refresh in=devices tags=restart,update,reload,mobile,phone
+  motion 2300
+  use states-devices-phone
+  use sign-reload over at=5.5,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=17.5,18
+
+icon smartphone-shield in=devices tags=protected,secure,safe,mobile,phone
+  motion 2200
+  use states-devices-phone
+  use sign-shield over at=5.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=5.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon smartphone-clock in=devices tags=time,wait,schedule,mobile,phone
+  motion 2400
+  use states-devices-phone
+  use badge-disc over at=5.5,6
+  line 12 12 13.75 13 at=5.5,6 held
+  line 12 9.4 12 12 at=5.5,6
+  play tick about=17.5,18
+
+icon smartphone-charging in=devices tags=charge,bolt,power,mobile,phone
+  motion 1700
+  use states-devices-phone
+  use sign-bolt over at=5.5,6
+  key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
+
+icon smartphone-pin in=devices tags=location,find,locate,mobile,phone
+  motion 1700
+  use states-devices-phone
+  use sign-pin over at=5.5,6
+  play bounce by=2.5
+
+icon smartphone-notification in=devices tags=alert,unread,badge,mobile,phone
+  motion 1800
+  use states-devices-phone
+  circle 17 4.5 3.25 full over w=0
+  key scale 0:1 .1:1 .22:1.25:out .36:.9:sine .48:1:sine 1:1
+
+icon smartphone-sleep in=devices tags=moon,night,do-not-disturb,mobile,phone
+  motion 3200
+  use states-devices-phone
+  circle 12 12 6 cut full only=filled w=0 at=5.5,6
+  use sign-moon over at=5.5,6
+  key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=17.5,18
+
+icon smartphone-message in=devices tags=chat,sms,text,mobile,phone
+  motion 1500
+  use states-devices-phone
+  use sign-bubble over at=5.5,6
+  dot 9.6 11 .8 at=5.5,6
+  play bounce by=1 during=.05,.5
+  dot 12 11 .8 at=5.5,6
+  play bounce by=1 during=.17,.62
+  dot 14.4 11 .8 at=5.5,6
+  play bounce by=1 during=.29,.74
+
+icon laptop-plus in=devices tags=add,new,computer,notebook
+  motion 1500
+  use states-devices-laptop
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon laptop-minus in=devices tags=remove,delete,computer,notebook
+  motion 1500
+  use states-devices-laptop
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon laptop-check in=devices tags=done,ready,ok,computer,notebook
+  motion 1500
+  use states-devices-laptop
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon laptop-x in=devices tags=failed,error,rejected,computer,notebook
+  motion 1500
+  use states-devices-laptop
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon laptop-lock in=devices tags=locked,secure,private,computer,notebook
+  motion 1800
+  use states-devices-laptop
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon laptop-off in=devices tags=disabled,unavailable,switched-off,computer,notebook
+  motion 1800
+  use laptop
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon laptop-alert in=devices tags=warning,problem,error,computer,notebook
+  motion 1800
+  use states-devices-laptop
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon laptop-settings in=devices tags=gear,configure,options,computer,notebook
+  motion 2600
+  use states-devices-laptop
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon laptop-search in=devices tags=find,scan,look-up,computer,notebook
+  motion 2600
+  use states-devices-laptop
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon laptop-refresh in=devices tags=restart,update,reload,computer,notebook
+  motion 2300
+  use states-devices-laptop
+  use sign-reload over at=6.5,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon laptop-shield in=devices tags=protected,secure,safe,computer,notebook
+  motion 2200
+  use states-devices-laptop
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon laptop-user in=devices tags=person,account,owner,computer,notebook
+  motion 2200
+  use states-devices-laptop
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon laptop-bug in=devices tags=virus,malware,infected,computer,notebook
+  motion 1500
+  use states-devices-laptop
+  use sign-bug over at=6.5,6
+  play shake by=1 during=.1,.65
+
+icon laptop-charging in=devices tags=charge,bolt,power,computer,notebook
+  motion 1700
+  use states-devices-laptop
+  use sign-bolt over at=6.5,6
+  key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
+
+icon monitor-plus in=devices tags=add,new,screen,display
+  motion 1500
+  use states-devices-monitor
+  use badge-plus over at=6.75,5.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon monitor-check in=devices tags=done,ready,ok,screen,display
+  motion 1500
+  use states-devices-monitor
+  use badge-check over at=6.75,5.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon monitor-x in=devices tags=failed,error,rejected,screen,display
+  motion 1500
+  use states-devices-monitor
+  use badge-x over at=6.75,5.5
+  play shake by=.8 during=.1,.6
+
+icon monitor-lock in=devices tags=locked,secure,private,screen,display
+  motion 1800
+  use states-devices-monitor
+  use badge-lock over at=6.75,5.5
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon monitor-off in=devices tags=disabled,unavailable,switched-off,screen,display
+  motion 1800
+  use monitor
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon monitor-alert in=devices tags=warning,problem,error,screen,display
+  motion 1800
+  use states-devices-monitor
+  use sign-alert over at=6.75,5.5
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon monitor-settings in=devices tags=gear,configure,options,screen,display
+  motion 2600
+  use states-devices-monitor
+  circle 12 12 6.2 cut full only=filled w=0 at=6.75,5.5
+  use sign-gear over at=6.75,5.5
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.75,17.5
+
+icon monitor-play in=devices tags=start,run,begin,screen,display
+  motion 1600
+  use states-devices-monitor
+  use badge-disc over at=6.75,5.5
+  poly 11.1 10.7 13.4 12 11.1 13.3 cut at=6.75,5.5
+  key x 0:0 .1:0 .35:.9:out .6:0:sine 1:0
+
+icon monitor-sleep in=devices tags=moon,night,do-not-disturb,screen,display
+  motion 3200
+  use states-devices-monitor
+  circle 12 12 6 cut full only=filled w=0 at=6.75,5.5
+  use sign-moon over at=6.75,5.5
+  key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=18.75,17.5
+
+icon monitor-clock in=devices tags=time,wait,schedule,screen,display
+  motion 2400
+  use states-devices-monitor
+  use badge-disc over at=6.75,5.5
+  line 12 12 13.75 13 at=6.75,5.5 held
+  line 12 9.4 12 12 at=6.75,5.5
+  play tick about=18.75,17.5
+
+icon monitor-user in=devices tags=person,account,owner,screen,display
+  motion 2200
+  use states-devices-monitor
+  circle 12 12 6 cut full only=filled w=0 at=6.75,5.5
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.75,5.5
+  circle 12 8.9 2.25 full over w=0 at=6.75,5.5
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon tablet-plus in=devices tags=add,new,slate,touchscreen
+  motion 1500
+  use states-devices-tablet
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon tablet-check in=devices tags=done,ready,ok,slate,touchscreen
+  motion 1500
+  use states-devices-tablet
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon tablet-x in=devices tags=failed,error,rejected,slate,touchscreen
+  motion 1500
+  use states-devices-tablet
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon tablet-lock in=devices tags=locked,secure,private,slate,touchscreen
+  motion 1800
+  use states-devices-tablet
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon tablet-off in=devices tags=disabled,unavailable,switched-off,slate,touchscreen
+  motion 1800
+  use states-devices-tablet
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon tablet-settings in=devices tags=gear,configure,options,slate,touchscreen
+  motion 2600
+  use states-devices-tablet
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon tablet-stylus in=devices tags=pencil,draw,write,slate,touchscreen
+  motion 1800
+  use states-devices-tablet
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon tablet-download in=devices tags=install,save,get,slate,touchscreen
+  motion 1500
+  use states-devices-tablet
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon printer-plus in=devices tags=add,new,print,paper
+  motion 1500
+  use states-devices-printer
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon printer-check in=devices tags=done,ready,ok,print,paper
+  motion 1500
+  use states-devices-printer
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon printer-x in=devices tags=failed,error,rejected,print,paper
+  motion 1500
+  use states-devices-printer
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon printer-lock in=devices tags=locked,secure,private,print,paper
+  motion 1800
+  use states-devices-printer
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon printer-off in=devices tags=disabled,unavailable,switched-off,print,paper
+  motion 1800
+  use states-devices-printer at=.5,0
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon printer-alert in=devices tags=warning,problem,error,print,paper
+  motion 1800
+  use states-devices-printer
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon printer-settings in=devices tags=gear,configure,options,print,paper
+  motion 2600
+  use states-devices-printer
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon printer-pause in=devices tags=hold,wait,suspended,print,paper
+  motion 1600
+  use states-devices-printer
+  use badge-disc over at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+  line 10.5 10.25 10.5 13.75 at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+  line 13.5 10.25 13.5 13.75 at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+
+icon printer-queue in=devices tags=clock,waiting,pending,print,paper
+  motion 2400
+  use states-devices-printer
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon printer-ink in=devices tags=cartridge,toner,drop,print,paper
+  motion 2000
+  use states-devices-printer
+  use sign-drop over at=6.5,6
+  play drip by=3
+
+icon printer-repair in=devices tags=wrench,fix,service,print,paper
+  motion 2000
+  use states-devices-printer
+  use sign-wrench over at=6.5,6
+  key turn 0:0 .2:-22:sine .42:14:in .62:0:sine 1:0 about=18.5,18
+
+icon printer-search in=devices tags=find,scan,look-up,print,paper
+  motion 2600
+  use states-devices-printer
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon camera-plus in=devices tags=add,new,photo,picture
+  motion 1500
+  use states-devices-camera
+  use badge-plus over at=7,6.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon camera-check in=devices tags=done,ready,ok,photo,picture
+  motion 1500
+  use states-devices-camera
+  use badge-check over at=7,6.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon camera-x in=devices tags=failed,error,rejected,photo,picture
+  motion 1500
+  use states-devices-camera
+  use badge-x over at=7,6.5
+  play shake by=.8 during=.1,.6
+
+icon camera-lock in=devices tags=locked,secure,private,photo,picture
+  motion 1800
+  use states-devices-camera
+  use badge-lock over at=7,6.5
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon camera-settings in=devices tags=gear,configure,options,photo,picture
+  motion 2600
+  use states-devices-camera
+  circle 12 12 6.2 cut full only=filled w=0 at=7,6.5
+  use sign-gear over at=7,6.5
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=19,18.5
+
+icon camera-alert in=devices tags=warning,problem,error,photo,picture
+  motion 1800
+  use states-devices-camera
+  use sign-alert over at=7,6.5
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon camera-timer in=devices tags=self-timer,countdown,delay,photo,picture
+  motion 2400
+  use states-devices-camera
+  use badge-disc over at=7,6.5
+  line 12 12 13.75 13 at=7,6.5 held
+  line 12 9.4 12 12 at=7,6.5
+  play tick about=19,18.5
+
+icon camera-ai in=devices tags=sparkle,assistant,smart,photo,picture
+  motion 2000
+  use states-devices-camera
+  circle 12 12 6 cut full only=filled w=0 at=7,6.5
+  use sign-sparkle over at=7,6.5
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=19,18.5
+
+icon camera-pin in=devices tags=location,find,locate,photo,picture
+  motion 1700
+  use states-devices-camera
+  use sign-pin over at=7,6.5
+  play bounce by=2.5
+
+icon microphone-plus in=devices tags=add,new,mic,voice
+  motion 1500
+  use states-devices-microphone
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon microphone-check in=devices tags=done,ready,ok,mic,voice
+  motion 1500
+  use states-devices-microphone
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon microphone-x in=devices tags=failed,error,rejected,mic,voice
+  motion 1500
+  use states-devices-microphone
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon microphone-lock in=devices tags=locked,secure,private,mic,voice
+  motion 1800
+  use states-devices-microphone
+  use badge-lock over at=6.5,5.5
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon microphone-settings in=devices tags=gear,configure,options,mic,voice
+  motion 2600
+  use states-devices-microphone
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon microphone-alert in=devices tags=warning,problem,error,mic,voice
+  motion 1800
+  use states-devices-microphone
+  use sign-alert over at=6.5,5.5
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon microphone-ai in=devices tags=sparkle,assistant,smart,mic,voice
+  motion 2000
+  use states-devices-microphone
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon speaker-plus in=devices tags=add,new,sound,audio
+  motion 1500
+  use states-devices-speaker
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon speaker-check in=devices tags=done,ready,ok,sound,audio
+  motion 1500
+  use states-devices-speaker
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon speaker-off in=devices tags=disabled,unavailable,switched-off,sound,audio
+  motion 1800
+  use states-devices-speaker-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon speaker-settings in=devices tags=gear,configure,options,sound,audio
+  motion 2600
+  use states-devices-speaker
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon speaker-alert in=devices tags=warning,problem,error,sound,audio
+  motion 1800
+  use states-devices-speaker
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon speaker-link in=devices tags=pair,connect,chain,sound,audio
+  motion 1900
+  use states-devices-speaker
+  path M10.75 9.25H9a2.75 2.75 0 0 0 0 5.5H10.75 line over at=6.5,6
+  key x 0:0 .1:0 .26:-1:sine .36:-1 .5:.35:in .62:0:out 1:0
+  path M13.25 9.25H15a2.75 2.75 0 0 1 0 5.5H13.25 line over at=6.5,6
+  key x 0:0 .1:0 .26:1:sine .36:1 .5:-.35:in .62:0:out 1:0
+  line 9.5 12 14.5 12 line at=6.5,6
+
+icon speaker-music in=devices tags=song,note,playback,sound,audio
+  motion 1600
+  use states-devices-speaker
+  use sign-note over at=6.5,6
+  key turn 0:0 .25:-10:sine .5:0:sine .75:10:sine 1:0:sine about=18.5,18
+
+icon smartwatch-plus in=devices tags=add,new,wearable,wrist
+  motion 1500
+  use states-devices-watch
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon smartwatch-check in=devices tags=done,ready,ok,wearable,wrist
+  motion 1500
+  use states-devices-watch
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon smartwatch-x in=devices tags=failed,error,rejected,wearable,wrist
+  motion 1500
+  use states-devices-watch
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon smartwatch-lock in=devices tags=locked,secure,private,wearable,wrist
+  motion 1800
+  use states-devices-watch
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon smartwatch-off in=devices tags=disabled,unavailable,switched-off,wearable,wrist
+  motion 1800
+  use states-devices-watch at=1,0
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon smartwatch-alert in=devices tags=warning,problem,error,wearable,wrist
+  motion 1800
+  use states-devices-watch
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon smartwatch-heart in=devices tags=health,pulse,fitness,wearable,wrist
+  motion 1300
+  use states-devices-watch
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon smartwatch-charging in=devices tags=charge,bolt,power,wearable,wrist
+  motion 1700
+  use states-devices-watch
+  use sign-bolt over at=6.5,6
+  key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
+
+icon smartwatch-notification in=devices tags=alert,unread,badge,wearable,wrist
+  motion 1800
+  use states-devices-watch
+  circle 17 7 3.5 full over w=0
+  key scale 0:1 .1:1 .22:1.25:out .36:.9:sine .48:1:sine 1:1
+
+icon smartwatch-settings in=devices tags=gear,configure,options,wearable,wrist
+  motion 2600
+  use states-devices-watch
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon smartwatch-refresh in=devices tags=restart,update,reload,wearable,wrist
+  motion 2300
+  use states-devices-watch
+  use sign-reload over at=6.5,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon server-plus in=devices tags=add,new,host,backend
+  motion 1500
+  use states-devices-server
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon server-minus in=devices tags=remove,delete,host,backend
+  motion 1500
+  use states-devices-server
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon server-check in=devices tags=done,ready,ok,host,backend
+  motion 1500
+  use states-devices-server
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon server-x in=devices tags=failed,error,rejected,host,backend
+  motion 1500
+  use states-devices-server
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon server-lock in=devices tags=locked,secure,private,host,backend
+  motion 1800
+  use states-devices-server
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon server-off in=devices tags=disabled,unavailable,switched-off,host,backend
+  motion 1800
+  use server
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon server-alert in=devices tags=warning,problem,error,host,backend
+  motion 1800
+  use states-devices-server
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon server-settings in=devices tags=gear,configure,options,host,backend
+  motion 2600
+  use states-devices-server
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon server-search in=devices tags=find,scan,look-up,host,backend
+  motion 2600
+  use states-devices-server
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon server-refresh in=devices tags=restart,update,reload,host,backend
+  motion 2300
+  use states-devices-server
+  use sign-reload over at=6.5,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon server-play in=devices tags=start,run,begin,host,backend
+  motion 1600
+  use states-devices-server
+  use badge-disc over at=6.5,6
+  poly 11.1 10.7 13.4 12 11.1 13.3 cut at=6.5,6
+  key x 0:0 .1:0 .35:.9:out .6:0:sine 1:0
+
+icon server-stop in=devices tags=halt,end,shut-down,host,backend
+  motion 1600
+  use states-devices-server
+  use badge-disc over at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+  rect 10.9 10.9 2.2 2.2 .3 cut at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+  dot 12 12 .8 at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+
+icon server-key in=devices tags=password,credentials,access,host,backend
+  motion 2400
+  use states-devices-server
+  use sign-key over at=6.5,6
+  key wide 0:1 .15:1 .35:.4:sine .45:.4 .65:1:sine 1:1 about=18.5,18
+
+icon server-shield in=devices tags=protected,secure,safe,host,backend
+  motion 2200
+  use states-devices-server
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon server-hot in=devices tags=overheating,temperature,flame,host,backend
+  motion 1300
+  use states-devices-server
+  use sign-flame over at=6.5,6
+  play flicker
+
+icon server-clock in=devices tags=time,wait,schedule,host,backend
+  motion 2400
+  use states-devices-server
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon database-minus in=devices tags=remove,delete,storage,sql,data
+  motion 1500
+  use technology-database
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon database-check in=devices tags=done,ready,ok,storage,sql,data
+  motion 1500
+  use technology-database
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon database-x in=devices tags=failed,error,rejected,storage,sql,data
+  motion 1500
+  use technology-database
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon database-lock in=devices tags=locked,secure,private,storage,sql,data
+  motion 1800
+  use technology-database
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon database-off in=devices tags=disabled,unavailable,switched-off,storage,sql,data
+  motion 1800
+  use database
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon database-alert in=devices tags=warning,problem,error,storage,sql,data
+  motion 1800
+  use technology-database
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon database-settings in=devices tags=gear,configure,options,storage,sql,data
+  motion 2600
+  use technology-database
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon database-refresh in=devices tags=restart,update,reload,storage,sql,data
+  motion 2300
+  use technology-database
+  use sign-reload over at=6.5,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon database-key in=devices tags=password,credentials,access,storage,sql,data
+  motion 2400
+  use technology-database
+  use sign-key over at=6.5,6
+  key wide 0:1 .15:1 .35:.4:sine .45:.4 .65:1:sine 1:1 about=18.5,18
+
+icon database-shield in=devices tags=protected,secure,safe,storage,sql,data
+  motion 2200
+  use technology-database
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon database-clock in=devices tags=time,wait,schedule,storage,sql,data
+  motion 2400
+  use technology-database
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon database-user in=devices tags=person,account,owner,storage,sql,data
+  motion 2200
+  use technology-database
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon database-edit in=devices tags=pencil,write,change,storage,sql,data
+  motion 1800
+  use technology-database
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon database-ai in=devices tags=sparkle,assistant,smart,storage,sql,data
+  motion 2000
+  use technology-database
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon wifi-plus in=devices tags=add,new,wireless,internet
+  motion 1500
+  use states-devices-wifi
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon wifi-minus in=devices tags=remove,delete,wireless,internet
+  motion 1500
+  use states-devices-wifi
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon wifi-check in=devices tags=done,ready,ok,wireless,internet
+  motion 1500
+  use states-devices-wifi
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon wifi-x in=devices tags=failed,error,rejected,wireless,internet
+  motion 1500
+  use states-devices-wifi
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon wifi-lock in=devices tags=locked,secure,private,wireless,internet
+  motion 1800
+  use states-devices-wifi
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon wifi-alert in=devices tags=warning,problem,error,wireless,internet
+  motion 1800
+  use states-devices-wifi
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon wifi-settings in=devices tags=gear,configure,options,wireless,internet
+  motion 2600
+  use states-devices-wifi
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon wifi-search in=devices tags=find,scan,look-up,wireless,internet
+  motion 2600
+  use states-devices-wifi
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon wifi-refresh in=devices tags=restart,update,reload,wireless,internet
+  motion 2300
+  use states-devices-wifi
+  use sign-reload over at=6.5,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon wifi-shield in=devices tags=protected,secure,safe,wireless,internet
+  motion 2200
+  use states-devices-wifi
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon wifi-key in=devices tags=password,credentials,access,wireless,internet
+  motion 2400
+  use states-devices-wifi
+  use sign-key over at=6.5,6
+  key wide 0:1 .15:1 .35:.4:sine .45:.4 .65:1:sine 1:1 about=18.5,18
+
+icon cloud-plus in=devices tags=add,new,online,storage
+  motion 1500
+  use states-devices-cloud
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon cloud-minus in=devices tags=remove,delete,online,storage
+  motion 1500
+  use states-devices-cloud
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon cloud-check in=devices tags=done,ready,ok,online,storage
+  motion 1500
+  use states-devices-cloud
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon cloud-x in=devices tags=failed,error,rejected,online,storage
+  motion 1500
+  use states-devices-cloud
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon cloud-off in=devices tags=disabled,unavailable,switched-off,online,storage
+  motion 1800
+  use cloud
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon cloud-alert in=devices tags=warning,problem,error,online,storage
+  motion 1800
+  use states-devices-cloud
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon cloud-settings in=devices tags=gear,configure,options,online,storage
+  motion 2600
+  use states-devices-cloud
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon cloud-search in=devices tags=find,scan,look-up,online,storage
+  motion 2600
+  use states-devices-cloud
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon cloud-clock in=devices tags=time,wait,schedule,online,storage
+  motion 2400
+  use states-devices-cloud
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon cloud-pause in=devices tags=hold,wait,suspended,online,storage
+  motion 1600
+  use states-devices-cloud
+  use badge-disc over at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+  line 10.5 10.25 10.5 13.75 at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+  line 13.5 10.25 13.5 13.75 at=6.5,6
+  key scale 0:1 .12:1 .24:.84:out .4:1.04:sine .5:1:sine 1:1 about=18.5,18
+
+icon cloud-user in=devices tags=person,account,owner,online,storage
+  motion 2200
+  use states-devices-cloud
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon cloud-key in=devices tags=password,credentials,access,online,storage
+  motion 2400
+  use states-devices-cloud
+  use sign-key over at=6.5,6
+  key wide 0:1 .15:1 .35:.4:sine .45:.4 .65:1:sine 1:1 about=18.5,18
+
+icon cloud-shield in=devices tags=protected,secure,safe,online,storage
+  motion 2200
+  use states-devices-cloud
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon cloud-ai in=devices tags=sparkle,assistant,smart,online,storage
+  motion 2000
+  use states-devices-cloud
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon battery-check in=devices tags=done,ready,ok,power,charge
+  motion 1500
+  use states-devices-battery
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon battery-x in=devices tags=failed,error,rejected,power,charge
+  motion 1500
+  use states-devices-battery
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon battery-off in=devices tags=disabled,unavailable,switched-off,power,charge
+  motion 1800
+  use media-battery
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon battery-alert in=devices tags=warning,problem,error,power,charge
+  motion 1800
+  use states-devices-battery
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon battery-health in=devices tags=condition,capacity,heart,power,charge
+  motion 1300
+  use states-devices-battery
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon battery-saver in=devices tags=eco,leaf,low-power,power,charge
+  motion 2600
+  use states-devices-battery
+  use sign-leaf over at=6.5,6
+  play sway by=9 about=18.5,18
+
+icon battery-clock in=devices tags=time,wait,schedule,power,charge
+  motion 2400
+  use states-devices-battery
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon battery-settings in=devices tags=gear,configure,options,power,charge
+  motion 2600
+  use states-devices-battery
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon battery-hot in=devices tags=overheating,temperature,flame,power,charge
+  motion 1300
+  use states-devices-battery
+  use sign-flame over at=6.5,6
+  play flicker

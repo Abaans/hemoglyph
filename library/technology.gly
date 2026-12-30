@@ -19,14 +19,20 @@ part technology-pliers
   circle 12 9.5 2.75
 
 icon code in=development tags=brackets,html,markup,source
+  motion 1800
   line 7.5 7 2.75 12 7.5 17
+  key x 0:0 .16:1.5 .36:-.75:out .5:0 1:0
   line 16.5 7 21.25 12 16.5 17
+  key x 0:0 .16:-1.5 .36:.75:out .5:0 1:0
   line 14 4.5 10 19.5
 
 icon code-block in=development tags=snippet,embed,source
+  motion 1800
   rect 3.75 3.75 16.5 16.5 2.5
   line 10 8.5 7 12 10 15.5
+  key x 0:0 .16:1.1 .36:-.8:out .5:0 1:0
   line 14 8.5 17 12 14 15.5
+  key x 0:0 .16:-1.1 .36:.8:out .5:0 1:0
 
 icon terminal in=development tags=console,shell,cli,command
   motion 2600
@@ -37,73 +43,112 @@ icon terminal in=development tags=console,shell,cli,command
   key fade 0:0 .12:1:hold .28:0:hold .44:1:hold .6:0:hold .76:1:hold .92:1 .97:0 1:0
 
 icon command-line in=development tags=prompt,shell,caret,input
+  motion 2000
   line 4 5.5 11 12 4 18.5
   line 13 18.5 20.5 18.5
+  key fade 0:1 .22:0:hold .44:1:hold .66:0:hold .88:1:hold 1:1
 
 icon git-branch in=development tags=version,split,vcs
+  motion 2600
   circle 6.5 5.25 2.5
   circle 6.5 18.75 2.5
   circle 17.5 5.25 2.5
+  key scale 0:.1 .38:.1 .5:1:back .86:1 .98:.1 1:.1 about=17.5,5.25
+  key fade 0:0 .38:0 .42:1 .88:1 .98:0 1:0
   line 6.5 7.75 6.5 16.25
-  path M17.5 7.75v1.5a4 4 0 0 1-4 4h-7
+  path M6.5 13.25h7a4 4 0 0 0 4-4v-1.5
+  key draw 0:0 .08:0 .42:1 .88:1 1:2
 
 icon git-merge in=development tags=version,join,combine
+  motion 2600
   circle 6 5.25 2.5
   circle 6 18.75 2.5
   circle 18 14 2.5
+  key scale 0:1 .42:1 .5:1.2:out .62:1 1:1 about=15.5,14
   line 6 7.75 6 16.25
   path M6 7.75c0 4 3 6.25 9.5 6.25
+  key draw 0:0 .08:0 .42:1 .88:1 1:2
 
 icon git-commit in=development tags=version,node,save
-  circle 12 12 4.25
+  motion 2200
+  path M7.75 12a4.25 4.25 0 0 1 8.5 0a4.25 4.25 0 0 1-8.5 0z
+  key draw 0:0 .05:0 .4:1 .88:1 1:2
   line 2.75 12 7.75 12
   line 16.25 12 21.25 12
+  key draw 0:0 .4:0 .6:1 .88:1 1:2
 
 icon pull-request in=development tags=git,review,merge
+  motion 2600
   circle 5.75 5.25 2.5
   circle 5.75 18.75 2.5
   circle 18.25 18.75 2.5
   line 5.75 7.75 5.75 16.25
   path M18.25 16.25V8.25a3 3 0 0 0-3-3H11.5
+  key draw 0:0 .08:0 .45:1 .88:1 1:2
   line 14 2.75 11.5 5.25 14 7.75
+  key scale 0:.1 .42:.1 .54:1:back .86:1 .98:.1 1:.1 about=11.5,5.25
+  key fade 0:0 .42:0 .46:1 .88:1 .98:0 1:0
 
 icon pull-request-closed in=development tags=git,rejected,declined
+  motion 1500
   circle 5.75 5.25 2.5
   circle 5.75 18.75 2.5
   circle 18 18.75 2.5
   line 5.75 7.75 5.75 16.25
   line 18 16.25 18 11.5
   path M15.5 2.75l5 5M20.5 2.75l-5 5
+  play shake by=.8 during=.1,.6
 
 icon git-fork in=development tags=copy,split,repository
+  motion 2600
   circle 5.75 5.25 2.5
+  key scale 0:.1 .42:.1 .54:1:back .86:1 .98:.1 1:.1 about=5.75,5.25
+  key fade 0:0 .42:0 .46:1 .88:1 .98:0 1:0
   circle 18.25 5.25 2.5
+  key scale 0:.1 .42:.1 .54:1:back .86:1 .98:.1 1:.1 about=18.25,5.25
+  key fade 0:0 .42:0 .46:1 .88:1 .98:0 1:0
   circle 12 18.75 2.5
-  path M5.75 7.75v1A3.25 3.25 0 0 0 9 12h6a3.25 3.25 0 0 0 3.25-3.25v-1
-  line 12 12 12 16.25
+  path M12 12H9A3.25 3.25 0 0 1 5.75 8.75v-1 mirror=12
+  key draw 0:0 .22:0 .45:1 .88:1 1:2
+  line 12 16.25 12 12
+  key draw 0:0 .05:0 .22:1 .88:1 1:2
 
 icon git-rebase in=development tags=replay,move,history
+  motion 2600
   circle 5.25 18.25 2.5
   circle 18.75 18.25 2.5
   line 7.75 18.25 16.25 18.25
   path M5.25 15.75V10a6.75 6.75 0 0 1 13.5 0v2.5
+  key draw 0:0 .08:0 .5:1 .88:1 1:2
   line 16 9.75 18.75 12.5 21.5 9.75
+  key scale 0:.1 .46:.1 .58:1:back .86:1 .98:.1 1:.1 about=18.75,12.5
+  key fade 0:0 .46:0 .5:1 .88:1 .98:0 1:0
 
 icon git-compare in=development tags=diff,branches,changes
+  motion 2800
   circle 5.25 5.25 2.5
   circle 18.75 18.75 2.5
   path M5.25 7.75v8a3 3 0 0 0 3 3h4.5
+  key draw 0:0 .3:1 .88:1 1:2
   line 10.25 16.25 12.75 18.75 10.25 21.25
+  key scale 0:.1 .26:.1 .38:1:back .86:1 .98:.1 1:.1 about=12.75,18.75
+  key fade 0:0 .26:0 .3:1 .88:1 .98:0 1:0
   path M18.75 16.25v-8a3 3 0 0 0-3-3h-4.5
+  key draw 0:0 .3:0 .6:1 .88:1 1:2
   line 13.75 2.75 11.25 5.25 13.75 7.75
+  key scale 0:.1 .56:.1 .68:1:back .86:1 .98:.1 1:.1 about=11.25,5.25
+  key fade 0:0 .56:0 .6:1 .88:1 .98:0 1:0
 
 icon repository in=development tags=repo,project,book,git
+  motion 1800
   path M17.75 2.75H7a2.5 2.5 0 0 0-2.5 2.5v13.5a2.5 2.5 0 0 0 2.5 2.5h12.25V4.25a1.5 1.5 0 0 0-1.5-1.5z
   path M4.5 18.75a2.5 2.5 0 0 1 2.5-2.5h12.25 only=outline
   path M4.5 18.75a2.5 2.5 0 0 1 2.5-2.5h12.25 only=duo
   path M3 17.75C4.25 16.5 5.5 16.25 7 16.25H20.75 cut only=filled
   line 10.5 7 8.25 9.5 10.5 12
+  key x 0:0 .16:.75 .36:-.8:out .5:0 1:0
   line 13.5 7 15.75 9.5 13.5 12
+  key x 0:0 .16:-.75 .36:.8:out .5:0 1:0
 
 icon bug in=development tags=issue,error,insect,debug
   motion 1300
@@ -130,59 +175,107 @@ icon bug in=development tags=issue,error,insect,debug
   key turn 0:0 .08:10 .24:-10 .4:10 .56:-10 .64:0 1:0 ease=sine about=16.5,18.5
 
 icon package-code in=development tags=module,library,npm,bundle
+  motion 1800
   path M3.75 9l2-4a2.25 2.25 0 0 1 2-1.25h8.5a2.25 2.25 0 0 1 2 1.25l2 4v9A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18z
   line 3.75 9 20.25 9
   line 12 3.75 12 9
   line 10 12 7.5 14.5 10 17
+  key x 0:0 .16:1 .36:-.8:out .5:0 1:0
   line 14 12 16.5 14.5 14 17
+  key x 0:0 .16:-1 .36:.8:out .5:0 1:0
 
 icon api in=development tags=interface,endpoint,integration
+  motion 1900
   line 2.75 18 6.5 6 10.25 18
+  key y 0:0 .1:-1.75:throw .2:0:fall 1:0
   line 4 14 9 14
+  key y 0:0 .1:-1.75:throw .2:0:fall 1:0
   path M13.25 18V6h2a3.5 3.5 0 0 1 0 7h-2
+  key y 0:0 .1:-1.75:throw .2:0:fall 1:0 delay=.16
   line 21.25 6 21.25 18
+  key y 0:0 .1:-1.75:throw .2:0:fall 1:0 delay=.32
 
 icon webhook in=development tags=callback,event,trigger fit=auto
+  motion 2400
   circle 16.5 5.25 2.5
+  key scale 0:1 .06:1.2 .16:1 1:1 about=16.5,7.75
   path M16.5 7.75v7.75a5.5 5.5 0 0 1-11 0V11
+  key draw 0:0 .12:0 .5:1 .88:1 1:2
   line 2.75 13.75 5.5 11 8.25 13.75
+  key scale 0:.1 .46:.1 .58:1:back .86:1 .98:.1 1:.1 about=5.5,11
+  key fade 0:0 .46:0 .5:1 .88:1 .98:0 1:0
 
 icon variable in=development tags=value,parameter,math
+  motion 2000
   path M7 3.75c-5.5 4.75-5.5 11.75 0 16.5 mirror=12
   path M8.75 8.75l6.5 6.5M15.25 8.75l-6.5 6.5
+  key wide 0:1 .12:1 .28:.08:in .44:1.12:out .54:1 1:1 about=12,12
 
 icon regex in=development tags=pattern,match,expression
+  motion 2200
   line 14 3 14 15 about=14,9 repeat=3
+  key turn 0:0 .2:0 .6:120 1:120 about=14,9
   dot 5.5 18.5 1.75
+  key y 0:0 .1:-2:throw .2:0:fall 1:0
 
 icon json in=development tags=braces,object,data,curly
-  path M9.25 3.75H8.5a3 3 0 0 0-3 3V9c0 1.5-.75 2.25-2.5 3 1.75.75 2.5 1.5 2.5 3v2.25a3 3 0 0 0 3 3h.75 mirror=12
+  motion 2000
+  path M9.25 3.75H8.5a3 3 0 0 0-3 3V9c0 1.5-.75 2.25-2.5 3 1.75.75 2.5 1.5 2.5 3v2.25a3 3 0 0 0 3 3h.75
+  key x 0:0 .16:1.25 .36:-.75:out .5:0 1:0
+  path M9.25 3.75H8.5a3 3 0 0 0-3 3V9c0 1.5-.75 2.25-2.5 3 1.75.75 2.5 1.5 2.5 3v2.25a3 3 0 0 0 3 3h.75 scale=-1,1 about=12,12
+  key x 0:0 .16:-1.25 .36:.75:out .5:0 1:0
   dot 12 9.25
   dot 12 14.75
 
 icon array in=development tags=list,brackets,items
+  motion 1900
   path M8 3.75H5.25a1.5 1.5 0 0 0-1.5 1.5v13.5a1.5 1.5 0 0 0 1.5 1.5H8 mirror=12
   dot 8 12
+  key y 0:0 .1:-3:throw .2:0:fall 1:0
   dot 12 12
+  key y 0:0 .1:-3:throw .2:0:fall 1:0 delay=.15
   dot 16 12
+  key y 0:0 .1:-3:throw .2:0:fall 1:0 delay=.3
 
 icon database in=development tags=storage,sql,data
-  use technology-database
+  motion 2400
+  path M4.25 5.5a7.75 2.75 0 0 1 15.5 0v13a7.75 2.75 0 0 1-15.5 0z
+  path M4.25 5.5a7.75 2.75 0 0 0 15.5 0 cut only=outline
+  path M4.25 5.5a7.75 2.75 0 0 0 15.5 0 cut only=duo
+  path M2.5 5.75c2.25 2 5.75 3 9.5 3s7.25-1 9.5-3 cut only=filled
+  path M4.25 12a7.75 2.75 0 0 0 15.5 0 cut only=outline
+  key y 0:0 .08:0 .38:-3.25 .54:0:fall .6:-.5:throw .66:0:fall 1:0
+  path M4.25 12a7.75 2.75 0 0 0 15.5 0 cut only=duo
+  key y 0:0 .08:0 .38:-3.25 .54:0:fall .6:-.5:throw .66:0:fall 1:0
+  path M2.5 12c2.25 2 5.75 3 9.5 3s7.25-1 9.5-3 cut only=filled
+  key y 0:0 .08:0 .38:-3.25 .54:0:fall .6:-.5:throw .66:0:fall 1:0
 
 icon database-plus in=development tags=new,create,storage
+  motion 1500
   use technology-database
   use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
 
 icon database-search in=development tags=query,find,lookup
+  motion 2600
   use technology-database at=-1,0
   circle 17 17 3 line over
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
   line 19.25 19.25 21.5 21.5
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
 
 icon relation in=development tags=schema,entity,foreign,erd
+  motion 2400
   rect 2.75 6 5 12 1.5
   rect 16.25 6 5 12 1.5
   line 7.75 12 12 12
-  line 16.25 8.5 12 12 16.25 15.5 line
+  key draw 0:0 .05:0 .3:1 .88:1 1:2
+  line 12 12 16.25 8.5 line
+  key draw 0:0 .3:0 .5:1 .88:1 1:2
+  line 12 12 16.25 15.5 line
+  key draw 0:0 .3:0 .5:1 .88:1 1:2
 
 icon server in=development tags=host,backend,hosting
   motion 1800
@@ -196,12 +289,16 @@ icon server in=development tags=host,backend,hosting
   line 13 16.88 17 16.88
 
 icon server-rack in=development tags=datacenter,cabinet,hosting
+  motion 1800
   rect 4.75 2.75 14.5 17 2
   line 4.75 8.5 19.25 8.5
   line 4.75 14 19.25 14
   dot 8.25 5.62
+  key fade 0:1 .1:.1:hold .18:1:hold .3:.1:hold .36:1:hold .7:.1:hold .78:1:hold 1:1
   dot 8.25 11.25
+  key fade 0:1 .1:.1:hold .18:1:hold .3:.1:hold .36:1:hold .7:.1:hold .78:1:hold 1:1 delay=.45
   dot 8.25 16.88
+  key fade 0:1 .1:.1:hold .18:1:hold .3:.1:hold .36:1:hold .7:.1:hold .78:1:hold 1:1 delay=.7
   line 12.5 11.25 16 11.25
   line 12.5 5.62 16 5.62
   line 12.5 16.88 16 16.88
@@ -220,40 +317,63 @@ icon cloud-download in=development tags=fetch,save,storage
   play stream by=0,3
 
 icon database-export in=development tags=dump,backup,migrate fit=auto
+  motion 1700
   use technology-database at=-2.5,0
   path M13.5 12.75h9.75M20.25 9.75l3 3-3 3 line over
+  key x 0:0 .18:-1.5 .42:1:out .64:0 1:0
 
 icon cloud-sync in=development tags=refresh,update,storage
+  motion 1600
   use technology-cloud
   path M9.25 16.25v-4.5M7.5 13.5l1.75-1.75L11 13.5
+  play stream by=0,-2
   path M14.75 11.25v5M13 14.5l1.75 1.75 1.75-1.75
+  play stream by=0,2 delay=.5
 
 icon cloud-lock in=development tags=secure,private,encrypted
+  motion 1800
   use technology-cloud at=-.5,-1.5
   use badge-lock over at=6.5,5
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
 
 icon cloud-compute in=development tags=computing,network,hosting
+  motion 2400
   use technology-cloud at=0,-2.5
   line 12 16.5 12 20
+  key draw 0:1 .23:2:in .24:0:hold .5:1:out 1:1
   path M7 16.5v1.75a1.75 1.75 0 0 1-1.75 1.75H4 mirror=12
+  key draw 0:1 .15:1 .38:2:in .39:0:hold .65:1:out 1:1
   dot 12 20.5 1.4
+  key scale 0:1 .3:1 .4:1.35:out .55:1 1:1 about=12,20.5
   dot 4 20 1.4 mirror=12
+  key fade 0:1 .4:1 .47:.2 .65:1 1:1
 
 icon container in=development tags=shipping,docker,cargo,freight
+  motion 3600
+  key y 0:0 .1:0 .38:-1.75 .6:-1.75 .82:0:in .86:-.2:out .9:0:in 1:0
+  key turn 0:0 .1:0 .28:1.5 .46:-1.5 .64:.75 .8:0 1:0 ease=sine about=12,3
   rect 2.75 10 18.5 10.25 1.5
   line 7 13 7 17.25 repeat=4 step=3.33,0
   path M5.75 10 12 6l6.25 4 line
   line 12 6 12 3
 
 icon cube in=development tags=block,object,3d,box
+  motion 4200
+  key turn 0:0 .08:0 .27:120 .39:120 .58:240 .7:240 .89:360 1:360 about=12,12
   poly 12 2.75 20 7.25 20 16.75 12 21.25 4 16.75 4 7.25 r=1.5
   line 4.5 7.5 12 11.75 19.5 7.5
   line 12 11.75 12 21
 
 icon microservices in=development tags=modules,hexagon,architecture fit=auto
+  motion 2600
   ngon 12 12 3.75 6 r=.75
   line 12 8.25 12 5.5 line about=12,12 repeat=3
-  ngon 12 3.5 2.25 6 r=.5 about=12,12 repeat=3
+  ngon 12 3.5 2.25 6 r=.5
+  key scale 0:1 .1:.55 .2:1.15:out .28:1 1:1 about=12,5.5
+  ngon 12 3.5 2.25 6 r=.5 turn=120 about=12,12
+  key scale 0:1 .1:.55 .2:1.15:out .28:1 1:1 about=17.63,15.25 delay=.2
+  ngon 12 3.5 2.25 6 r=.5 turn=240 about=12,12
+  key scale 0:1 .1:.55 .2:1.15:out .28:1 1:1 about=6.37,15.25 delay=.4
 
 icon queue in=development tags=message,buffer,fifo,line
   motion 2400
@@ -268,59 +388,100 @@ icon queue in=development tags=message,buffer,fifo,line
   key fade 0:1 .1:1 .32:0 .62:0 .85:1 1:1
 
 icon cache in=development tags=fast,memory,storage,speed
+  motion 2000
   rect 2.75 13.5 18.5 7 2
   dot 17.25 17
+  key fade 0:1 .4:.1:hold .48:1:hold .56:.1:hold .64:1:hold 1:1
   poly 12.5 2.5 7.75 9.25 11 9.25 10 15 15.5 7.5 12 7.5 over r=.5
+  play flash
 
 icon network-hub in=development tags=star,topology,router
+  motion 1600
   circle 12 12 3
   circle 5 5 2.25 about=12,12 repeat=4
+  key scale 0:1 .45:1 .55:1.1:out .72:1 1:1 about=12,12
   line 9.88 9.88 6.59 6.59 about=12,12 repeat=4
+  key draw 0:1 .32:2:in .33:0:hold .7:1:out 1:1
 
 icon network-mesh in=development tags=topology,peer,decentralized
+  motion 2600
   circle 12 5 2.25 about=12,12 repeat=4
-  line 13.6 6.6 17.4 10.4 about=12,12 repeat=4
+  line 13.6 6.6 17.4 10.4
+  key draw 0:1 .18:2:in .19:0:hold .4:1:out 1:1
+  line 13.6 6.6 17.4 10.4 turn=90 about=12,12
+  key draw 0:1 .2:1 .38:2:in .39:0:hold .6:1:out 1:1
+  line 13.6 6.6 17.4 10.4 turn=180 about=12,12
+  key draw 0:1 .4:1 .58:2:in .59:0:hold .8:1:out 1:1
+  line 13.6 6.6 17.4 10.4 turn=270 about=12,12
+  key draw 0:1 .6:1 .77:2:in .78:0:hold .97:1:out 1:1
   line 12 7.25 12 16.75
   line 7.25 12 16.75 12
 
 icon network-bus in=development tags=topology,lan,ethernet
-  line 2.75 12 21.25 12
+  motion 2600
+  line 12 12 2.75 12
+  key draw 0:1 .15:1 .35:2:in .36:0:hold .6:1:out 1:1
+  line 12 12 21.25 12
+  key draw 0:1 .15:1 .35:2:in .36:0:hold .6:1:out 1:1
   rect 9 2.75 6 5 1.25
   rect 3.25 16.25 6 5 1.25
   rect 14.75 16.25 6 5 1.25
   line 12 7.75 12 12
+  key draw 0:1 .18:2:in .19:0:hold .4:1:out 1:1
   line 6.25 12 6.25 16.25
+  key draw 0:1 .3:1 .5:2:in .51:0:hold .75:1:out 1:1
   line 17.75 12 17.75 16.25
+  key draw 0:1 .3:1 .5:2:in .51:0:hold .75:1:out 1:1
 
 icon nodes in=development tags=graph,connection,network
+  motion 2600
   circle 6 7.5 3
   circle 17.75 5.5 2.25
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.08
   circle 16.25 17.5 3.5
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.36
   circle 5.5 18.5 2
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.64
   line 9 7 15.5 5.85
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.02
   line 8 9.75 13.75 15
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.3
   line 7.5 18.3 12.75 17.8
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.58
 
 icon globe in=development tags=web,internet,world,language
+  motion 4000
   circle 12 12 9.25
   ellipse 12 12 4 9.25 only=outline
+  key wide 0:1 .06:1 .36:.3 .66:1 1:1 ease=sine about=12,12
   ellipse 12 12 4 9.25 only=duo
+  key wide 0:1 .06:1 .36:.3 .66:1 1:1 ease=sine about=12,12
   ellipse 12 12 4 9.6 cut only=filled
+  key wide 0:1 .06:1 .36:.3 .66:1 1:1 ease=sine about=12,12
   line 2.75 12 21.25 12
 
 icon webpage in=development tags=layout,site,landing
+  motion 2800
   rect 3.75 2.75 16.5 18.5 2.5
   rect 7.25 6.25 9.5 5 1
+  key y 0:0 .1:0 .32:-1.4 .52:-1.4 .76:0 1:0
   line 7.25 14.75 16.75 14.75
+  key y 0:0 .1:0 .32:-1.4 .52:-1.4 .76:0 1:0
   line 7.25 17.75 12.5 17.75
+  key y 0:0 .1:0 .32:-1.4 .52:-1.4 .76:0 1:0
 
 icon page-error in=development tags=404,broken,crash,browser
+  motion 1500
   rect 2.75 4 18.5 16 2.5
   line 2.75 8.75 21.25 8.75
   dot 6 6.4 .9
   path M9.5 11.75l5 5M14.5 11.75l-5 5
+  play shake by=.8 during=.1,.6
 
 icon cookie in=development tags=consent,privacy,biscuit,chocolate,snack,sweet
+  motion 2600
+  key x 0:0 .14:1.4:out .34:-1.1 .52:.7 .68:-.35 .82:0 1:0 ease=sine
+  key turn 0:0 .14:8.7:out .34:-6.8 .52:4.3 .68:-2.2 .82:0 1:0 ease=sine about=12,12
   path M12 2.75a9.25 9.25 0 1 0 9.25 9.25c-2.25.75-4.25-.5-4.25-3-3 .25-5.25-2.25-5-6.25z
   dot 8 9 1.25
   dot 7.75 14.5 1.25
@@ -341,48 +502,80 @@ icon robot in=development tags=bot,automation,android,ai
   line 9.5 16.75 14.5 16.75
 
 icon neural-network in=development tags=ai,deep,learning,model
+  motion 2400
   circle 4.75 7.25 2
+  key fade 0:1 .12:.2 .32:1 1:1
   circle 4.75 16.75 2
+  key fade 0:1 .12:.2 .32:1 1:1
   circle 12 4.75 2
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.22
   circle 12 12 2
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.22
   circle 12 19.25 2
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.22
   circle 19.25 12 2
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.46
   line 6.7 6.6 10.1 5.4
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.1
   line 6.45 8.35 10.35 10.9
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.1
   line 6.45 15.65 10.35 13.1
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.1
   line 6.7 17.4 10.1 18.6
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.1
   line 13.45 6.2 17.85 10.55
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.34
   line 14 12 17.25 12
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.34
   line 13.45 17.8 17.85 13.45
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.34
 
 icon ai-prompt in=development tags=input,ask,generate,command
+  motion 2600
   rect 2.75 6.5 17.5 13.75 2.5
-  line 6.5 10.5 9.5 13.5 6.5 16.5
+  line 6.5 10.5 9.5 13.5 6.5 16.5 held
   line 12 16.5 16.5 16.5
+  key fade 0:1 .22:0:hold .44:1:hold .66:0:hold .88:1:hold 1:1
   path M19.5 1.5c.5 3 1.5 4 4.5 4.5-3 .5-4 1.5-4.5 4.5-.5-3-1.5-4-4.5-4.5 3-.5 4-1.5 4.5-4.5z full over w=.75
+  play twinkle
 
 icon ai-agent in=development tags=assistant,autonomous,bot,copilot
+  motion 2400
   circle 9.5 8 4
   path M2.75 19.75c0-3.4 2.7-5.5 6.75-5.5s6.75 2.1 6.75 5.5a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z
   path M18 2.75c.6 2.6 1.4 3.4 4 4-2.6.6-3.4 1.4-4 4-.6-2.6-1.4-3.4-4-4 2.6-.6 3.4-1.4 4-4z full w=.5 at=-.25,0
+  play twinkle
 
 icon chatbot in=development tags=assistant,support,conversation
+  motion 3400
   path M5.25 6.5h13.5a2.5 2.5 0 0 1 2.5 2.5v7a2.5 2.5 0 0 1-2.5 2.5H12L7.5 21.25V18.5H5.25a2.5 2.5 0 0 1-2.5-2.5V9a2.5 2.5 0 0 1 2.5-2.5z
   line 12 2.75 12 6.5
+  play ring by=12 about=12,6.5
   dot 8.75 12.5 1.25 mirror=12
+  key tall 0:1 .6:1 .64:.1 .69:1 .75:1 .79:.1 .84:1 1:1 about=12,12.5
 
 icon ai-chip in=development tags=processor,cpu,accelerator
+  motion 2400
   rect 5.75 5.75 12.5 12.5 2
   path M9.5 2.75v3M14.5 2.75v3 repeat=4
+  key fade 0:1 .1:.25 .25:1 .4:.25 .55:1 1:1
   path M12 8.25c.5 2.75 1 3.25 3.75 3.75-2.75.5-3.25 1-3.75 3.75-.5-2.75-1-3.25-3.75-3.75 2.75-.5 3.25-1 3.75-3.75z full w=.5
+  play twinkle
 
 icon workflow in=development tags=process,automation,steps,flow
+  motion 2800
   rect 2.75 3.25 6.5 6.5 1.5
+  key fade 0:1 .12:.2 .32:1 1:1
   circle 18 17.5 3.25
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.54
   poly 6 13.5 10 17.5 6 21.5 2 17.5 r=.75 at=.25,-.25
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.24
   line 6 9.75 6 13.25
+  key draw 0:1 .08:1 .22:2:in .23:0:hold .4:1:out 1:1
   path M9.25 6.5H15a3 3 0 0 1 3 3v4.75
+  key draw 0:1 .12:1 .34:2:in .35:0:hold .6:1:out 1:1
   line 10 17.25 14.75 17.25
+  key draw 0:1 .35:1 .51:2:in .52:0:hold .7:1:out 1:1
 
 icon pipeline in=development tags=stages,ci,process,sequence
   motion 1800
@@ -414,51 +607,89 @@ icon rollback in=development tags=revert,undo,restore,version
   key turn 0:0 .18:8 .8:-120 1:-120 about=12,12
 
 icon log in=development tags=history,events,trace,output
+  motion 2800
   rect 4 2.75 16 18.5 2.5
   dot 8 7.5
+  key fade 0:1 .12:.2 .32:1 1:1
   dot 8 12
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.2
   dot 8 16.5
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.4
   line 11.5 7.5 16 7.5
+  key draw 0:0 .25:1 .88:1 1:2
   line 11.5 12 16 12
+  key draw 0:0 .2:0 .45:1 .88:1 1:2
   line 11.5 16.5 14.5 16.5
+  key draw 0:0 .4:0 .6:1 .88:1 1:2
 
 icon blueprint in=development tags=plan,architecture,design,house
+  motion 2800
   rect 2.75 4.5 18.5 15 2
   line 6.75 4.5 6.75 19.5
   path M10.25 16v-4.75l3.75-3.25 3.75 3.25V16z
+  key draw 0:0 .6:1 .88:1 1:2
 
 icon binary in=development tags=bits,digital,data,zero
+  motion 2400
   rect 4.5 2.75 5.5 7.5 2.75 line
+  key wide 0:1 .1:.08:in .2:1.08:out .27:1 1:1 about=7.25,6.5
   line 14.5 4.5 17 2.75 17 10.25
+  key wide 0:1 .1:.08:in .2:1.08:out .27:1 1:1 about=15.75,6.5 delay=.36
   line 5.5 15.5 8 13.75 8 21.25
+  key wide 0:1 .1:.08:in .2:1.08:out .27:1 1:1 about=6.75,17.5 delay=.5
   rect 14 13.75 5.5 7.5 2.75 line
+  key wide 0:1 .1:.08:in .2:1.08:out .27:1 1:1 about=16.75,17.5 delay=.18
 
 icon devops in=development tags=infinity,continuous,loop,lifecycle fit=auto
+  motion 3200
   path M12 12C10 9 8.75 7.25 6.5 7.25a4.75 4.75 0 0 0 0 9.5C8.75 16.75 10 15 12 12s3.25-4.75 5.5-4.75a4.75 4.75 0 0 1 0 9.5h-2.25 line
+  key draw 0:1 .04:1 .34:2:in .35:0:hold .7:1:out 1:1
   line 17.25 14.5 15 16.75 17.25 19
+  key fade 0:1 .28:1 .32:0 .65:0 .7:1 1:1
 
 icon condition in=development tags=if,else,branch,decision fit=auto
+  motion 2800
   poly 12 2.75 17.25 8 12 13.25 6.75 8 r=1
-  path M6.75 8a2 2 0 0 0-2 2v11 line mirror=12
-  line 2.75 18.75 4.75 21 6.75 18.75 mirror=12
+  path M6.75 8a2 2 0 0 0-2 2v11 line
+  key draw 0:1 .2:2:in .21:0:hold .45:1:out 1:1
+  path M6.75 8a2 2 0 0 0-2 2v11 line scale=-1,1 about=12,12
+  key draw 0:1 .45:1 .65:2:in .66:0:hold .9:1:out 1:1
+  line 2.75 18.75 4.75 21 6.75 18.75
+  key fade 0:1 .18:1 .22:0 .4:0 .45:1 1:1
+  line 2.75 18.75 4.75 21 6.75 18.75 scale=-1,1 about=12,12
+  key fade 0:1 .63:1 .67:0 .85:0 .9:1 1:1
 
 icon breakpoint in=development tags=debug,pause,line,stop
+  motion 1500
   circle 5.5 12 2.75 full
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
   line 2.75 5 13 5
   line 12 12 21.25 12
   line 2.75 19 17 19
 
 icon diff in=development tags=changes,compare,patch,file
+  motion 2000
   rect 4 2.75 16 18.5 2.5
   path M12 6v6M9 9h6
+  key scale 0:0 .14:1.2:out .24:1 .9:1 1:0 about=12,9
   line 9 16.25 15 16.25
+  key wide 0:0 .3:0 .48:1.12:out .56:1 .9:1 1:0 about=12,16.25
 
 icon load-balancer in=development tags=traffic,distribute,scale,proxy
+  motion 2700
   circle 5.5 12 2.75
-  path M8.25 12h13M9.75 12a3.5 3.5 0 0 0 3-3.5V8a3 3 0 0 1 3-3h5.5M9.75 12a3.5 3.5 0 0 1 3 3.5v.5a3 3 0 0 0 3 3h5.5
+  path M8.25 12h1a3.5 3.5 0 0 0 3.5-3.5V8a3 3 0 0 1 3-3h5.5
+  key draw 0:1 .15:2:in .16:0:hold .33:1:out 1:1
+  path M8.25 12h13
+  key draw 0:1 .33:1 .48:2:in .49:0:hold .66:1:out 1:1
+  path M8.25 12h1a3.5 3.5 0 0 1 3.5 3.5v.5a3 3 0 0 0 3 3h5.5
+  key draw 0:1 .66:1 .8:2:in .81:0:hold .97:1:out 1:1
   line 18.75 2.75 21.25 5 18.75 7.25
+  key x 0:0 .14:0 .2:1.2:out .33:0 1:0
   line 18.75 9.75 21.25 12 18.75 14.25
+  key x 0:0 .14:0 .2:1.2:out .33:0 1:0 delay=.33
   line 18.75 16.75 21.25 19 18.75 21.25
+  key x 0:0 .14:0 .2:1.2:out .33:0 1:0 delay=.66
 
 icon feature-flag in=development tags=toggle,release,rollout,experiment
   motion 2400
@@ -469,28 +700,46 @@ icon feature-flag in=development tags=toggle,release,rollout,experiment
   key wide 0:1 .15:1 .21:1.3 .27:1 .6:1 .66:1.3 .72:1 1:1
 
 icon cron-job in=development tags=schedule,timer,recurring,task
+  motion 2800
   path M20.25 8A9.25 9.25 0 0 0 4 7.4M3.75 16a9.25 9.25 0 0 0 16.25.6
+  key scale 0:1 .1:.88 .55:.88 .7:1 1:1 about=12,12
+  key turn 0:0 .08:-12 .65:360 1:360 about=12,12
   line 3.75 3.25 3.75 7.75 8.25 7.75
+  key scale 0:1 .1:.88 .55:.88 .7:1 1:1 about=12,12
+  key turn 0:0 .08:-12 .65:360 1:360 about=12,12
   line 20.25 20.75 20.25 16.25 15.75 16.25
-  line 12 7.5 12 12 15 13.5
+  key scale 0:1 .1:.88 .55:.88 .7:1 1:1 about=12,12
+  key turn 0:0 .08:-12 .65:360 1:360 about=12,12
+  line 12 7.5 12 12 15 13.5 held
 
 icon inspect-element in=development tags=devtools,select,picker,cursor
+  motion 2200
   path M20.25 9V6a2.25 2.25 0 0 0-2.25-2.25H6A2.25 2.25 0 0 0 3.75 6v12A2.25 2.25 0 0 0 6 20.25h3
+  key fade 0:1 .4:1 .46:.3 .6:1 1:1
   poly 11 11 21 14.5 16.75 16.75 14.5 21 r=.75
+  key x 0:0 .1:0 .28:1.25 .4:0 1:0
+  key y 0:0 .1:0 .28:1.25 .4:0 1:0
+  key scale 0:1 .4:1 .46:.85 .56:1:out 1:1 about=11,11
 
 icon lambda in=development tags=function,serverless,anonymous
+  motion 2400
   circle 12 12 9.25
   path M8.75 7.25h.75c.75 0 1.25.35 1.6 1.1l3.55 7.3c.35.75.85 1.1 1.6 1.1
+  key draw 0:0 .35:1 .88:1 1:2
   line 11.9 10.75 8.75 16.75
+  key draw 0:0 .35:0 .58:1 .88:1 1:2
 
 icon vector-space in=development tags=embedding,axes,3d,dimension
-  line 9.5 14.5 9.5 3
-  line 9.5 14.5 21 14.5
-  line 9.5 14.5 3.5 20.5
-  line 7 5.5 9.5 3 12 5.5
-  line 18.5 12 21 14.5 18.5 17
-  line 3.5 17 3.5 20.5 7 20.5
+  motion 3600
+  line 9.5 14.5 9.5 3 held
+  line 9.5 14.5 21 14.5 held
+  line 9.5 14.5 3.5 20.5 held
+  line 7 5.5 9.5 3 12 5.5 held
+  line 18.5 12 21 14.5 18.5 17 held
+  line 3.5 17 3.5 20.5 7 20.5 held
   dot 15.5 8.5 1.5
+  key x 0:0 .1:0 .3:3 .4:3 .62:-2.5 .72:-2.5 .92:0 1:0
+  key y 0:0 .1:0 .3:-2.5 .4:-2.5 .62:1.25 .72:1.25 .92:0 1:0
 
 icon step-over in=development tags=debugger,skip,next fit=auto
   motion 1700
@@ -502,9 +751,14 @@ icon step-over in=development tags=debugger,skip,next fit=auto
   circle 12 17.5 2.75
 
 icon lock in=security tags=secure,private,padlock,closed
-  path M7.75 10.25v-3a4.25 4.25 0 0 1 8.5 0v3 line
+  motion 2200
+  path M7.75 10.25v-3a4.25 4.25 0 0 1 8.5 0v3 line apart
+  key turn 0:0 .1:0 .28:-15:out .5:-15 .6:0:fall 1:0 about=7.75,10.25
+  key y 0:0 .59:0 .64:.5 .74:0 1:0
   rect 4.5 10.25 15 11 2.5
+  key y 0:0 .59:0 .64:.5 .74:0 1:0
   path M12 14.5v2.5 w=1.2
+  key y 0:0 .59:0 .64:.5 .74:0 1:0
 
 icon lock-open in=security tags=unlock,unlocked,access
   motion 2600
@@ -515,13 +769,22 @@ icon lock-open in=security tags=unlock,unlocked,access
   key turn 0:0 .05:0 .18:90 .72:90 .9:0 1:0 about=12,15.75
 
 icon combination-lock in=security tags=padlock,dial,locker,code
-  path M7.75 10.25v-3a4.25 4.25 0 0 1 8.5 0v3 line
+  motion 3200
+  path M7.75 10.25v-3a4.25 4.25 0 0 1 8.5 0v3 line apart
+  key turn 0:0 .52:0 .6:-15:out .8:-15 .88:0:fall 1:0 about=7.75,10.25
   rect 3.75 10.25 16.5 11 2.5
   line 8 14 8 17.5
+  key y 0:0 .1:1.25 .18:0 1:0
   line 12 14 12 17.5
+  key y 0:0 .1:1.25 .18:0 1:0 delay=.15
   line 16 14 16 17.5
+  key y 0:0 .1:1.25 .18:0 1:0 delay=.3
 
 icon key in=security tags=access,unlock,credential,password
+  motion 2400
+  key x 0:0 .06:0 .2:-1 .32:0:in 1:0
+  key y 0:0 .06:0 .2:1 .32:0:in 1:0
+  key turn 0:0 .34:0 .5:16 .62:16 .8:0 1:0 about=12,12
   circle 7.75 16.25 5
   dot 6.75 17.25 1.4
   line 11.3 12.7 20.5 3.5
@@ -529,58 +792,90 @@ icon key in=security tags=access,unlock,credential,password
   line 13.75 10.25 16 12.5
 
 icon keyhole in=security tags=access,private,lock,secret
+  motion 2400
   circle 12 12 9.25
   path M10.35 12.4a2.9 2.9 0 1 1 3.3 0l1 4.35h-5.3z
+  key turn 0:0 .1:0 .32:90 .56:90 .78:0 1:0 about=12,10.5
 
 icon access-card in=security tags=badge,nfc,contactless,entry
+  motion 1700
   rect 2.75 5 18.5 14 2.5
   rect 6 9 4.5 6 1
-  path M13.75 9.75a4 4 0 0 1 0 4.5M16.75 8.25a7 7 0 0 1 0 7.5
+  path M13.75 9.75a4 4 0 0 1 0 4.5
+  play radiate about=10.5,12
+  path M16.75 8.25a7 7 0 0 1 0 7.5
+  play radiate about=10.5,12 delay=.12
 
 icon passkey in=security tags=login,passwordless,credential
+  motion 2400
   circle 9.5 7 4.25
   path M2.75 19.75c0-3.4 2.7-5.5 6.75-5.5s6.75 2.1 6.75 5.5a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z
   path M19 14.25a2.75 2.75 0 1 1 0-5.5a2.75 2.75 0 0 1 0 5.5v7h2.25M19 17.75h2.25 line over
+  key turn 0:0 .15:0 .36:18 .54:18 .76:0 1:0 about=19,11.5
 
 icon shield in=security tags=protect,defense,safety,guard
+  motion 2200
+  key y 0:0 .2:-1.5:out .36:-1.5 .42:.75:in .52:-.35:out .62:0 1:0
   use technology-shield
 
 icon shield-half in=security tags=protection,partial,coverage
+  motion 3200
   use technology-shield
   path M12 2.75c1.9 1.35 4.4 2.15 7.5 2.25v6.5c0 4.6-2.9 8-7.5 9.75z full only=outline
+  key wide 0:1 .1:1 .38:-1 .52:-1 .8:1 1:1 ease=sine about=12,12
   path M12 2.75c1.9 1.35 4.4 2.15 7.5 2.25v6.5c0 4.6-2.9 8-7.5 9.75z full only=duo
+  key wide 0:1 .1:1 .38:-1 .52:-1 .8:1 1:1 ease=sine about=12,12
   path M12 6v11.5c2.5-1.25 4.25-3.25 4.25-6V7.5C14.5 7.25 13.25 6.75 12 6z hole only=filled
+  key wide 0:1 .1:1 .38:-1 .52:-1 .8:1 1:1 ease=sine about=12,12
 
 icon shield-check in=security tags=verified,safe,protected
+  motion 2200
   use technology-shield
   use mark-check at=0,.25
+  key draw 0:0 .04:0 .36:1 .88:1 1:2
 
 icon shield-alert in=security tags=threat,risk,vulnerable
+  motion 2000
   use technology-shield
   line 12 8 12 12.5
+  key fade 0:1 .1:.1:hold .22:1:hold .34:.1:hold .46:1:hold 1:1
   dot 12 15.75
+  key fade 0:1 .1:.1:hold .22:1:hold .34:.1:hold .46:1:hold 1:1
 
 icon shield-user in=security tags=admin,identity,privacy
+  motion 3000
   use technology-shield
   circle 12 9 2.25
+  key x 0:0 .1:0 .2:-1 .36:-1 .48:1 .64:1 .74:0 1:0
   path M8.25 16a3.75 3.25 0 0 1 7.5 0 cut
 
 icon shield-keyhole in=security tags=encrypted,secure,vault
+  motion 2400
   use technology-shield
   circle 12 10 2
+  key turn 0:0 .1:0 .32:90 .56:90 .78:0 1:0 about=12,10
   line 12 12 12 16
+  key turn 0:0 .1:0 .32:90 .56:90 .78:0 1:0 about=12,10
 
 icon fingerprint in=security tags=biometric,touch,identity
+  motion 2400
   path M3.5 8.5a9.75 9.75 0 0 1 17 0
+  key fade 0:1 .12:.2 .32:1 1:1
   path M5 17.5c.35-1.5.5-3 .5-5a6.5 6.5 0 0 1 13 0v2c0 1.5-.15 2.75-.5 4
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.12
   path M8 20.25c.5-1.75.75-3.5.75-5.25v-2.5a3.25 3.25 0 0 1 6.5 0V15c0 2.25-.4 4.25-1.25 6.25
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.24
   path M12 12.75V15c0 2.25-.25 4.25-.9 6
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.36
 
 icon face-scan in=security tags=biometric,recognition,unlock
+  motion 2600
   path M3 8V5.5A2.5 2.5 0 0 1 5.5 3H8 repeat=4
+  key scale 0:1 .2:.86 .45:.86 .62:1 1:1 about=12,12
   line 8.25 9 8.25 10.5 mirror=12
-  path M12.25 9v3.5a.75.75 0 0 1-.75.75h-.25
-  path M8.5 15.75a5 5 0 0 0 7 0
+  key tall 0:1 .5:1 .55:.1 .61:1 1:1 about=12,9.75
+  path M12.25 9v3.5a.75.75 0 0 1-.75.75h-.25 held
+  path M8.5 15.75a5 5 0 0 0 7 0 held
 
 icon password in=security tags=secret,pin,credential,login
   motion 2800
@@ -596,43 +891,64 @@ icon password in=security tags=secret,pin,credential,login
   key fade 0:1 .1:0:hold .15:1:hold .24:0:hold .29:1:hold .4:0:hold .52:1:hold .64:0:hold .76:1:hold 1:1
 
 icon keypad in=security tags=pin,code,entry,access
+  motion 2600
   rect 4 2.75 16 18.5 2.5
-  dot 8 6.5 1.2 repeat=3 step=4,0
-  dot 8 10.25 1.2 repeat=3 step=4,0
-  dot 8 14 1.2 repeat=3 step=4,0
+  dot 8 6.5 1.2
+  key scale 0:1 .04:1 .09:.5 .18:1:out 1:1 about=8,6.5
+  dot 12 6.5 1.2 repeat=2 step=4,0
+  dot 8 10.25 1.2 repeat=2 step=4,0
+  dot 16 10.25 1.2
+  key scale 0:1 .18:1 .23:.5 .32:1:out 1:1 about=16,10.25
+  dot 12 14 1.2
+  key scale 0:1 .32:1 .37:.5 .46:1:out 1:1 about=12,14
+  dot 8 14 1.2 repeat=2 step=8,0
   line 10.75 17.75 13.25 17.75
+  key fade 0:1 .5:1 .56:.15 .66:1 1:1
 
 icon two-factor in=security tags=2fa,authentication,verification,mfa
+  motion 1500
   rect 3.25 2.75 11.5 18.5 2.25
   line 7.75 6 10.25 6
   path M16.5 9.75c1.25.9 2.75 1.35 4.5 1.5V15c0 2.85-1.7 4.85-4.5 6.25C13.7 19.85 12 17.85 12 15v-3.75c1.75-.15 3.25-.6 4.5-1.5z over
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
 
 icon certificate in=security tags=ssl,award,license,verified
+  motion 2400
   rect 2.75 3 18.5 13 2.25
   line 6.5 7 15 7
   line 6.5 11 10 11
   path M15.25 16v5.75l2.25-1.5 2.25 1.5V16z over
+  key turn 0:0 .32:0 .4:7 .52:-5 .64:3 .76:0 1:0 ease=sine about=17.5,14.25
   circle 17.5 14.25 3.25 over
+  key scale 0:1 .2:1.2:out .3:.9:fall .4:1 1:1
 
 icon incognito in=security tags=private,anonymous,hidden,browsing,spy,investigator,detective,disguise
+  motion 2600
   path M6 10.5l1.6-5.6a2 2 0 0 1 2.8-1.25l1.6.85 1.6-.85a2 2 0 0 1 2.8 1.25L18 10.5z
+  key turn 0:0 .1:0 .3:-9:out .55:-9 .78:0 1:0 about=4.5,10.5
   line 2.75 10.5 21.25 10.5
+  key turn 0:0 .1:0 .3:-9:out .55:-9 .78:0 1:0 about=4.5,10.5
   circle 7 17.25 3.25
   circle 17 17.25 3.25
   path M10.25 16.75a2.75 2.75 0 0 1 3.5 0
 
 icon spy in=security tags=detective,agent,espionage,investigator
+  motion 2800
   path M7 7.5l1-3.25a2 2 0 0 1 1.9-1.5h4.2a2 2 0 0 1 1.9 1.5l1 3.25z
+  key y 0:0 .1:0 .26:1.4 .6:1.4 .8:0 1:0
   line 4 7.5 20 7.5
+  key y 0:0 .1:0 .26:1.4 .6:1.4 .8:0 1:0
   path M7.75 7.5v2a4.25 4.25 0 0 0 8.5 0v-2
   path M3.5 21.25c0-3.5 2-5.5 5-6.25l3.5 3.5 3.5-3.5c3 .75 5 2.75 5 6.25z
 
 icon burglar in=security tags=thief,robber,intruder,mask
+  motion 3000
   path M6.5 8a5.5 5.5 0 0 1 11 0v.75a5.5 5.5 0 0 1-11 0z
   rect 8 6 8 4.25 2.1 full only=outline w=0
   rect 8 6 8 4.25 2.1 full only=duo w=0
   rect 8 6 8 4.25 2.1 hole only=filled w=0
   dot 10.25 8.12 .95 mirror=12
+  key x 0:0 .1:0 .17:-.9 .36:-.9 .46:.9 .64:.9 .73:0 1:0
   use people-shoulders
   line 8 19 16 19 cut
 
@@ -666,22 +982,31 @@ icon cctv in=security tags=camera,surveillance,monitor
   path M3 17.5h4.5a2 2 0 0 0 1.85-1.25L11.25 10.9 line
 
 icon dome-camera in=security tags=cctv,ceiling,surveillance
+  motion 4200
   path M4.75 8.25v4a7.25 7.25 0 0 0 14.5 0v-4z
   rect 2.75 4 18.5 4.25 1.5
   line 2 8.25 22 8.25 cut only=filled
   circle 12 13.25 2.5
+  key x 0:0 .08:0 .28:2.5 .42:2.5 .7:-2.5 .84:-2.5 1:0
+  key y 0:0 .08:0 .28:-.4 .42:-.4 .5:0:out .56:0 .7:-.4 .84:-.4 1:0
 
 icon high-voltage in=security tags=electric,shock,danger,hazard
+  motion 1800
   poly 12 2.25 22 20.25 2 20.25 r=2
   line 12.75 8.5 10 13 14 13 11.25 17.25 r=.5
+  play flash
 
 icon flammable in=security tags=fire,hazard,danger,sign
+  motion 900
   poly 12 2.25 21.75 12 12 21.75 2.25 12 r=2
   path M12.25 7.5c.5 2.25 3.25 3.25 3.25 5.75a3.5 3.25 0 0 1-7 0c0-1.25.5-2 1.25-2.75.25.65.6 1 1.1 1.25 0-1.75.4-3.25 1.4-4.25z full w=.5
+  play flicker about=12,16.5
 
 icon no-entry in=security tags=stop,forbidden,road,sign
+  motion 1800
   circle 12 12 9.25
   rect 6.5 10.25 11 3.5 1 full w=0
+  key wide 0:1 .16:.3:in .36:1.12:out .5:1 1:1 about=12,12
 
 icon bomb in=security tags=explosive,danger,boom
   motion 900
@@ -715,12 +1040,18 @@ icon dynamite in=security tags=explosive,tnt,blast
   key fade 0:1 .72:1 .8:0 .92:0 1:1
 
 icon handcuffs in=security tags=arrest,police,crime,restrain fit=auto
+  motion 2000
   circle 6.75 16.5 4 line w=1.2
+  play ring by=9 about=6.75,9
   circle 17.25 16.5 4 line w=1.2
-  rect 4.5 9 4.5 3.75 .75 full w=0 mirror=12
-  arc 12 8.5 5.25 186 222
-  arc 12 8.5 5.25 252 288
-  arc 12 8.5 5.25 318 354
+  play ring by=-9 about=17.25,9 delay=.04
+  rect 4.5 9 4.5 3.75 .75 full w=0
+  play ring by=9 about=6.75,9
+  rect 15 9 4.5 3.75 .75 full w=0
+  play ring by=-9 about=17.25,9 delay=.04
+  arc 12 8.5 5.25 186 222 held
+  arc 12 8.5 5.25 252 288 held
+  arc 12 8.5 5.25 318 354 held
 
 icon phishing in=security tags=scam,fraud,email,hook
   motion 2400
@@ -742,6 +1073,9 @@ icon barrier-gate in=security tags=boom,parking,checkpoint,access
   key turn 0:0 .1:0 .4:-26 .65:-26 .88:0:in .93:-2 .97:0 1:0 about=8.75,9
 
 icon barricade in=security tags=roadblock,construction,closed
+  motion 2400
+  key y 0:0 .08:0 .3:-1.25:throw .44:0:fall 1:0
+  key turn 0:0 .08:0 .3:-3 .44:0:in .54:1.2 .64:0 1:0 about=17.25,21.25
   rect 2.75 5.5 18.5 5 1
   rect 2.75 13.5 18.5 4 1
   line 9 5.5 7 10.5
@@ -752,8 +1086,14 @@ icon barricade in=security tags=roadblock,construction,closed
   line 6 17.5 6 21.25 mirror=12
 
 icon vpn in=security tags=tunnel,private,network,proxy
-  use globe at=-.5,-.5
+  motion 1800
+  circle 12 12 9.25 at=-.5,-.5
+  ellipse 12 12 4 9.25 only=outline at=-.5,-.5
+  ellipse 12 12 4 9.25 only=duo at=-.5,-.5
+  ellipse 12 12 4 9.6 cut only=filled at=-.5,-.5
+  line 2.75 12 21.25 12 at=-.5,-.5
   use badge-lock over at=5,4.5
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
 
 icon smoke-detector in=security tags=alarm,fire,sensor,safety
   motion 2400
@@ -774,16 +1114,27 @@ icon hammer in=tools tags=build,nail,construction,repair fit=auto
   path M9.75 8.5H13l.5 12.75a1.5 1.5 0 0 1-1.5 1.5h-1.25a1.5 1.5 0 0 1-1.5-1.5z turn=45
 
 icon wrench in=tools tags=spanner,fix,repair,settings fit=auto
+  motion 2200
+  key turn 0:0 .06:0 .42:17 .56:17 .8:0 1:0 about=14.5,9.5
   path M10 .13V5l2 1.25L14 5V.13a5.5 5.5 0 0 1 .25 10.14V21a2.25 2.25 0 0 1-4.5 0V10.27A5.5 5.5 0 0 1 10 .13z turn=45
   dot 12 20.5 1 turn=45
 
 icon screwdriver in=tools tags=fix,repair,flathead fit=auto
+  motion 2200
+  key x 0:0 .15:-.8 .72:-.8 .88:0 1:0
+  key y 0:0 .15:.8 .72:.8 .88:0 1:0
   path M10.5-.5h3a2 2 0 0 1 2 2V6c0 1.75-1.25 2.25-1.25 4.5h-4.5C9.75 8.25 8.5 7.75 8.5 6V1.5a2 2 0 0 1 2-2z turn=45
   line 12 3.25 12 6.5 turn=45
+  key x 0:0 .15:0 .28:1.1:in .29:-1.1:hold .5:1.1:linear .51:-1.1:hold .66:0:out 1:0
+  key y 0:0 .15:0 .28:1.1:in .29:-1.1:hold .5:1.1:linear .51:-1.1:hold .66:0:out 1:0
+  key fade 0:1 .2:1 .27:0 .3:0 .36:1 .43:1 .49:0 .52:0 .58:1 1:1
   line 12 10.5 12 20 turn=45
   path M11.5 18.5c0 1.5-1 1.75-1 3.25v2h3v-2c0-1.5-1-1.75-1-3.25z full w=.5 turn=45
 
 icon saw in=tools tags=cut,wood,carpentry,handsaw
+  motion 1700
+  key x 0:0 .14:1.2 .34:-1.4 .52:1.2 .7:-1.4 .86:0 1:0 ease=sine
+  key scale 0:1 .12:.88 .72:.88 .86:1 1:1 about=12,12
   poly 9 6 21.25 9 21.25 12.25 19.75 14.5 18.25 12.75 16.75 15.25 15.25 13.5 13.75 16 12.25 14.25 10.75 16.75 9 15 r=.25
   path M9 5.25H4.75a2 2 0 0 0-1.9 2.6c.4 1.4.65 2.6.65 4.15s-.25 2.75-.65 4.15a2 2 0 0 0 1.9 2.6H9z r=.5
   line 6.4 9.5 6.4 14.5
@@ -801,26 +1152,37 @@ icon drill in=tools tags=power,bore,cordless,hole
   line 6.5 7.5 9.25 7.5
 
 icon pliers in=tools tags=grip,pinch,wire fit=auto
+  motion 1900
   path M8.75 9.5V6C8.75 3.25 10 1.25 12 .5 14 1.25 15.25 3.25 15.25 6v3.5a3.25 3.25 0 0 1-6.5 0z turn=45
   line 12 .5 12 5.5 turn=45
   path M9.7 11.8C7.25 13.75 6.25 17.25 7 21.5 line w=1.5 turn=45
+  key turn 0:0 .16:-8 .32:0 .46:-8 .62:0 1:0 ease=sine about=13.94,10.06
   path M14.3 11.8C16.75 13.75 17.75 17.25 17 21.5 line w=1.5 turn=45
+  key turn 0:0 .16:8 .32:0 .46:8 .62:0 1:0 ease=sine about=13.94,10.06
   dot 12 9.25 1.25 turn=45
 
 icon axe in=tools tags=chop,wood,hatchet,lumber fit=auto
+  motion 1300
+  play strike by=20 about=6.2,20
   path M13.5 3.25H12C9.5 3.25 7.5 2.5 5.75 1 4 4 4 8 5.75 10.75 7.5 9.25 9.5 8.5 12 8.5h1.5a.75.75 0 0 0 .75-.75v-3.75a.75.75 0 0 0-.75-.75z turn=45
   path M12.25 8.75V17c0 2 .25 3.25 1.25 4.75 line w=1.35 turn=45
 
 icon shovel in=tools tags=dig,spade,garden,construction fit=auto
+  motion 2600
+  key x 0:0 .12:.6 .24:-1:in .6:-1 .8:0 1:0
+  key y 0:0 .12:-.6 .24:1:in .6:1 .8:0 1:0
+  key turn 0:0 .3:0 .46:9 .6:9 .8:0 1:0 about=4.2,19.8
   path M7.25 13h9.5v4.5c0 3-2 4.75-4.75 6.25-2.75-1.5-4.75-3.25-4.75-6.25z r=1 turn=45
   line 12 13 12 4.25 line turn=45
   line 12 16 12 19 turn=45
   path M8.25-.5h7.5c0 2.75-1.5 4.75-3.75 4.75S8.25 2.25 8.25-.5z line r=.75 turn=45
 
 icon tape-measure in=tools tags=length,size,ruler,distance
+  motion 2400
   path M2.75 9.5a6 6 0 0 1 6-6h2.5a6 6 0 0 1 6 6v8.75H4.25a1.5 1.5 0 0 1-1.5-1.5z
   circle 10 10.5 3
-  path M17.25 18.25h4V21
+  path M17.25 18.25h4V21 inside=17.25,0,24,24
+  key x 0:0 .1:0 .24:-2.75:in .4:-2.75 .74:0 1:0
   line 6.5 18.25 6.5 20.5
   line 10 18.25 10 20.5
   line 13.5 18.25 13.5 20.5
@@ -834,54 +1196,78 @@ icon spirit-level in=tools tags=balance,horizontal,flat,bubble
   key x 0:0 .26:-1.8 .57:1.6 .82:-.6 .95:0 1:0 ease=sine
 
 icon ladder in=tools tags=climb,rungs,height
+  motion 2400
   line 6.75 2.75 6.75 21.25 mirror=12
   line 6.75 6 17.25 6
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.39
   line 6.75 10 17.25 10
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.26
   line 6.75 14 17.25 14
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.13
   line 6.75 18 17.25 18
+  key fade 0:1 .12:.2 .32:1 1:1
 
 icon step-ladder in=tools tags=climb,height,painting,household
+  motion 2800
   rect 7 2.75 6.5 3 1
   line 8 5.75 3.75 21.25
   line 12.5 5.75 16 21.25
   path M13.5 5.75h1L20.5 21.25
+  key turn 0:0 .08:0 .32:10 .48:10 .68:0:in .73:1 .78:0 1:0 about=13.5,5.75
   line 7 10 13.3 10
   line 5.75 14 14.2 14
   line 4.75 18 15.2 18
 
 icon paint-roller in=tools tags=decorate,wall,color,renovate
+  motion 2400
+  key y 0:0 .15:-1.25 .35:1.25 .55:-1.25 .72:0 1:0 ease=sine
   rect 2.75 2.75 14.5 5.5 1.5
   path M17.25 5.5h2a2 2 0 0 1 2 2v2.25a2 2 0 0 1-2 2H12a2 2 0 0 0-2 2V15
   rect 8 15 4 6.25 1.25
 
 icon nail in=tools tags=hardware,fasten,hammer,spike fit=auto
+  motion 2200
+  key x 0:0 .2:1.4 .3:1.4 .35:.9:fall .46:.9 .51:.4:fall .62:.4 .67:0:fall 1:0
+  key y 0:0 .2:-1.4 .3:-1.4 .35:-.9:fall .46:-.9 .51:-.4:fall .62:-.4 .67:0:fall 1:0
   rect 7 0 10 3.25 1.25 turn=45
   path M10.25 3.25h3.5V18.5L12 22.25l-1.75-3.75z turn=45
 
 icon screw in=tools tags=hardware,fasten,thread
+  motion 2400
+  key y 0:0 .18:-.9 .7:.5 .82:0 1:0
   path M5.75 7.25a6.25 4.5 0 0 1 12.5 0z
   path M9 7.25h6V17l-3 4.25L9 17z
   line 7.75 12.25 16.25 10.5 cut
   line 7.75 16.25 16.25 14.5 cut
   line 4 7.25 20 7.25 cut only=filled w=1.4
   line 12 2.75 12 4.25 cut
+  key x 0:0 .18:0 .32:4.5:in .33:-4.5:hold .5:4.5:linear .51:-4.5:hold .7:0:out 1:0
+  key fade 0:1 .24:1 .31:0 .34:0 .4:1 .43:1 .49:0 .52:0 .59:1 1:1
 
 icon nut in=tools tags=hardware,hexagon,fasten,mechanical
+  motion 2400
   ngon 12 12 9.25 6 r=1.5
+  key turn 0:0 .06:0 .3:60 .44:60 .68:120 1:120 about=12,12
   circle 12 12 4
 
 icon bolt in=tools tags=hardware,fasten,hex,thread
+  motion 2600
   path M6.5 2.75h11l1.25 1.5v3l-1.25 1.5h-11l-1.25-1.5v-3z r=.75
   line 9.75 2.75 9.75 8.75
+  key x 0:0 .1:0 .4:2 .5:2 .8:0 1:0
   line 14.25 2.75 14.25 8.75
+  key x 0:0 .1:0 .4:2 .5:2 .8:0 1:0
   path M8.5 8.75v10l1.75 2.5h3.5l1.75-2.5v-10 body only=outline r=.75
   path M8.5 8.75v10l1.75 2.5h3.5l1.75-2.5v-10 body only=duo r=.75
   path M7.75 10.7h8.5v8.25l-2 3h-4.5l-2-3z full only=filled r=.75 w=0
-  line 8.5 14 15.5 12.5
-  line 8.5 17.75 15.5 16.25
+  line 8.5 14 15.5 12.5 held
+  line 8.5 17.75 15.5 16.25 held
 
 icon toolbox in=tools tags=kit,repair,storage,maintenance
+  motion 2800
+  key y 0:0 .34:0 .5:-1.5 .62:-1.5 .74:0:fall .78:-.2:out .82:0:in 1:0
   path M8 7.5V5.75a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2V7.5 line
+  key tall 0:1 .1:.55 .22:.55 .36:1:out .9:1 1:1 about=12,7.5
   rect 2.75 7.5 18.5 12.75 2.25
   line 2.75 13 21.25 13
   line 8 11.5 8 15
@@ -897,6 +1283,9 @@ icon gears in=tools tags=mechanism,machine,process,engineering
   dot 17.25 6.75 .9
 
 icon hard-hat in=tools tags=helmet,safety,construction,worker fit=auto
+  motion 2000
+  key y 0:0 .26:-2.25:throw .42:0:fall .5:-.4:throw .58:0:fall 1:0
+  key turn 0:0 .26:-6 .42:0 1:0 about=12,14
   path M4.25 16v-2a7.75 7.75 0 0 1 15.5 0v2z
   rect 2.75 16 18.5 3.5 1.5
   line 2 16 22 16 cut only=filled
@@ -904,19 +1293,29 @@ icon hard-hat in=tools tags=helmet,safety,construction,worker fit=auto
   line 14.5 6.75 14.5 11.25
 
 icon traffic-cone in=tools tags=construction,road,caution,safety
+  motion 2200
+  key turn 0:0 .14:-9:out .28:0:in .5:0 .56:-2:out .62:0:in 1:0 about=3.25,20.75
+  key turn 0:0 .28:0 .39:4:out .5:0:in 1:0 about=20.75,20.75
   path M10.1 3.75a1.25 1.25 0 0 1 1.2-1h1.4a1.25 1.25 0 0 1 1.2 1L17.75 17.75H6.25z
   rect 2.75 17.75 18.5 3.5 1.25
   line 9 8 15 8
   line 7.75 13 16.25 13
 
 icon brick-wall in=tools tags=masonry,building,construction
+  motion 3000
   rect 2.75 4 18.5 16 2
   line 2.75 9.33 21.25 9.33
+  key draw 0:0 .36:0 .54:1 .88:1 1:2
   line 2.75 14.67 21.25 14.67
+  key draw 0:0 .1:0 .28:1 .88:1 1:2
   line 12 4 12 9.33
+  key draw 0:0 .52:0 .64:1 .88:1 1:2
   line 7.5 9.33 7.5 14.67
+  key draw 0:0 .26:0 .38:1 .88:1 1:2
   line 16.5 9.33 16.5 14.67
+  key draw 0:0 .26:0 .38:1 .88:1 1:2
   line 12 14.67 12 20
+  key draw 0:0 .12:1 .88:1 1:2
 
 icon blowtorch in=tools tags=welding,flame,solder,gas
   motion 600
@@ -929,13 +1328,20 @@ icon blowtorch in=tools tags=welding,flame,solder,gas
   line 2.75 15.5 10.75 15.5
 
 icon welding-mask in=tools tags=safety,shield,helmet,protection
+  motion 2200
   path M4.25 10.5a7.75 7.75 0 0 1 15.5 0v4.25l-3 5.35a2.25 2.25 0 0 1-2 1.15h-5.5a2.25 2.25 0 0 1-2-1.15l-3-5.35z
   rect 7.5 9 9 4.5 1
+  key fade 0:1 .08:.2 .14:1 .2:.35 .28:1 .34:.15 .42:1 .5:.4 .58:1 1:1
   line 10 17.5 14 17.5
 
 icon chain in=tools tags=link,strong,metal,bond
+  motion 2000
   rect -1.25 8.5 10.5 7 3.5 line turn=-45
+  key x 0:0 .15:.6 .3:-.6:in .4:0:out 1:0
+  key y 0:0 .15:-.6 .3:.6:in .4:0:out 1:0
   rect 14.75 8.5 10.5 7 3.5 line turn=-45
+  key x 0:0 .15:-.6 .3:.6:in .4:0:out 1:0
+  key y 0:0 .15:.6 .3:-.6:in .4:0:out 1:0
   rect 6.75 8.5 10.5 7 3.5 line over turn=-45
 
 icon crane-hook in=tools tags=lift,hoist,cargo,construction
@@ -947,38 +1353,58 @@ icon crane-hook in=tools tags=lift,hoist,cargo,construction
   play swing by=5 about=12,8.5 delay=.07
 
 icon pulley in=tools tags=lift,rope,hoist,mechanics fit=auto
+  motion 3200
   line 7 2.75 17 2.75
   line 12 2.75 12 9 line
   circle 12 9.25 4.75
   dot 12 9.25 1.25
   line 7.25 9.25 7.25 14.75
+  key tall 0:1 .08:1 .4:.55 .58:.55 .88:1 1:1 about=7.25,9.25
   line 16.75 9.25 16.75 19
+  key tall 0:1 .08:1 .4:1.254 .58:1.254 .88:1 1:1 about=16.75,9.25
   path M5.5 14.75h3.5l1.5 6.5H4z r=.75
+  key y 0:0 .08:0 .4:-2.48 .58:-2.48 .88:0 1:0
 
 icon car-jack in=tools tags=lift,scissor,tire,garage
+  motion 3200
   path M8 3h8l-1.75 2.75h-4.5z full
+  key y 0:0 .3:2.5 .42:2.5 .85:0 1:0
   poly 12 5.5 18.25 11.75 12 18 5.75 11.75 line r=.5
+  key tall 0:1 .3:.8 .42:.8 .85:1 1:1 about=12,18
   path M2.75 11.75H21.25V15.25 line r=1
+  key y 0:0 .3:1.25 .42:1.25 .85:0 1:0
   path M8.5 18h7l2.75 3h-12.5z full
 
 icon clamp in=tools tags=grip,hold,press,woodwork fit=auto
+  motion 2800
   path M17.5 2.75V7H14.25L13.5 6.25H10A3.5 3.5 0 0 0 6.5 9.75v.5A3.5 3.5 0 0 0 10 13.75h7.5v3.5H9.5a6.5 6.5 0 0 1-6.5-6.5v-1.5a6.5 6.5 0 0 1 6.5-6.5z r=.5
   line 15.75 10.25 15.75 13.75 line
+  key tall 0:1 .1:1 .45:1.429 .6:1.429 .9:1 1:1 about=15.75,13.75
   line 15.75 17.25 15.75 21.5 line
+  key tall 0:1 .1:1 .45:.647 .6:.647 .9:1 1:1 about=15.75,17.25
   line 13.75 10.25 17.75 10.25 line
+  key y 0:0 .1:0 .45:-1.5 .6:-1.5 .9:0 1:0
   line 13 21.5 18.5 21.5 line
+  key y 0:0 .1:0 .45:-1.5 .6:-1.5 .9:0 1:0
+  key wide 0:1 .1:1 .19:.3 .28:1 .37:.3 .45:1 .6:1 .7:.3 .8:1 .85:.6 .9:1 1:1 ease=sine about=15.75,21.5
 
 icon flashlight in=tools tags=torch,light,beam,camping fit=auto
+  motion 2400
   path M6.5 3.25h11C17.5 6.5 14.5 6.25 14.5 9.5v9.25a1.75 1.75 0 0 1-1.75 1.75h-1.5A1.75 1.75 0 0 1 9.5 18.75V9.5C9.5 6.25 6.5 6.5 6.5 3.25z turn=45
   path M6.5 3.25V0h11v3.25z r=1 turn=45
+  key fade 0:1 .06:1 .08:.35:hold .36:.35 .38:1:hold .42:.4:hold .46:1:hold 1:1
   line 6.5 3.25 17.5 3.25 cut only=filled turn=45
   line 12 10.5 12 13.5 turn=45
+  key x 0:0 .06:-.75 .3:-.75 .36:0 1:0
+  key y 0:0 .06:.75 .3:.75 .36:0 1:0
 
 icon multimeter in=tools tags=voltage,electric,tester,measure
+  motion 2600
   rect 4.75 2.75 14.5 18.5 2.5
   rect 8 6 8 3.5 .75
   circle 12 15.5 3 full w=0
   line 12 15.5 14.5 13
+  key turn 0:0 .1:0 .22:45:out .42:45 .54:90:out .7:90 .88:0 1:0 about=12,15.5
 
 icon soldering-iron in=tools tags=electronics,solder,circuit fit=auto
   motion 2600
@@ -1009,11 +1435,14 @@ icon printer-3d in=tools tags=additive,maker,filament,prototype
   key fade 0:0 .04:1 .9:1 .96:0 1:0
 
 icon fire-extinguisher in=tools tags=safety,emergency,flame,red fit=auto
+  motion 2200
   path M7.25 12a4 4 0 0 1 4-4h1.5a4 4 0 0 1 4 4v7.25a2 2 0 0 1-2 2h-5.5a2 2 0 0 1-2-2z
   line 12 8 12 5
   line 9 5 16.75 5
   line 12 5 16 2.75
+  key turn 0:0 .1:0 .22:16:out .52:16 .64:0 1:0 about=12,5
   path M9 5a5 5 0 0 0-5 5v3.5
+  key turn 0:0 .2:0 .28:7:out .34:4 .4:7 .46:4 .52:6 .68:0 1:0 about=9,5
   line 7.25 13.5 16.75 13.5
 
 icon oil-can in=tools tags=lubricant,grease,maintenance fit=auto
@@ -1028,19 +1457,29 @@ icon oil-can in=tools tags=lubricant,grease,maintenance fit=auto
   key fade 0:0 .1:0 .16:1 .72:1 .82:0 1:0
 
 icon allen-key in=tools tags=hex,assemble,furniture
+  motion 2600
   path M4.25 2.75h2.5a1 1 0 0 1 1 1v9.5a3 3 0 0 0 3 3h9.5a1 1 0 0 1 1 1v2.5a1 1 0 0 1-1 1H9.75a6.5 6.5 0 0 1-6.5-6.5V3.75a1 1 0 0 1 1-1z
   ngon 16 7.75 4.5 6 r=1
+  key turn 0:0 .08:0 .32:60 .44:60 .68:120 1:120 about=16,7.75
 
 icon pickaxe in=tools tags=mining,dig,rock fit=auto
+  motion 1500
+  play strike by=-20 about=4.9,19.1
   path M3 6.5C5.25 3.25 8.5 1.75 12 1.75s6.75 1.5 9 4.75c-3-1.35-5.75-1.75-9-1.75s-6 .4-9 1.75z turn=45
   path M10.5 4.75h3V20.5a1.5 1.5 0 0 1-3 0z turn=45
 
 icon trowel in=tools tags=masonry,cement,plaster,garden fit=auto
+  motion 2400
+  key x 0:0 .2:1 .52:-1.75 .74:0 1:0 ease=sine
+  key turn 0:0 .2:5 .52:-5 .74:0 1:0 ease=sine about=4.6,19.4
   path M10.75 0h2.5a1.75 1.75 0 0 1 1.75 1.75C15 4 14 5 14 7h-4C10 5 9 4 9 1.75A1.75 1.75 0 0 1 10.75 0z r=1 turn=45
   line 12 7 12 12.25 turn=45
   path M8 12.25h8c1.5 0 2.5 1.25 2 2.5C17 18 14.75 21 12 24 9.25 21 7 18 6 14.75c-.5-1.25.5-2.5 2-2.5z r=.75 turn=45
 
 icon chisel in=tools tags=carve,wood,sculpt fit=auto
+  motion 2000
+  key x 0:0 .08:0 .13:-.6:in .34:-.6 .39:-1.2:in .56:-1.2 .8:0 1:0
+  key y 0:0 .08:0 .13:.6:in .34:.6 .39:1.2:in .56:1.2 .8:0 1:0
   path M10.25-.5h3.5a2 2 0 0 1 2 2c0 3-1.25 4-1.25 7.25h-5c0-3.25-1.25-4.25-1.25-7.25a2 2 0 0 1 2-2z r=.75 turn=45
   path M9.5 8.75h5V23.75L9.5 19.75z body r=.75 turn=45
   line 8 8.75 16 8.75 cut only=filled turn=45
@@ -1048,19 +1487,28 @@ icon chisel in=tools tags=carve,wood,sculpt fit=auto
   line 9.5 15.75 14.5 19.75 only=duo turn=45
 
 icon caliper in=tools tags=measure,precision,vernier,gauge fit=auto
+  motion 2600
   path M21.75 6.25v4.5H6.5v9.75c-2.5-2-4-4.75-4-8.25V6.25L6.5 2.75v3.5z r=.5
   path M10.5 2.75c.25 1.5 1.25 2.5 2.75 2.5h2.5v6.5h-1.75c0 3.75-1 6.5-3.5 8.75z full r=.5
+  key x 0:0 .08:0 .34:1.5 .48:1.5 .74:0 1:0
   line 17.1 5 17.1 12 cut only=filled
+  key x 0:0 .08:0 .34:1.5 .48:1.5 .74:0 1:0
   line 18.75 6.25 18.75 8.25 only=outline
   line 18.75 6.25 18.75 8.25 only=duo
 
 icon utility-knife in=tools tags=cutter,blade,box,craft fit=auto
+  motion 2200
+  key x 0:0 .16:1 .56:-1.2 .8:0 1:0
+  key scale 0:1 .12:.9 .6:.9 .8:1 1:1 about=12,12
+  key y 0:0 .16:-1 .56:1.2 .8:0 1:0
   path M9 8.5h6.25C15.25 11 16 12 16 14.5c0 2.75-.75 3.75-.75 6.75a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2z r=.75 turn=45
   poly 9 8.5 9 5.5 15.25 -1 15.25 8.5 r=.75 turn=45
   line 8 8.5 16.25 8.5 cut only=filled w=1.2 turn=45
   line 12.25 12.5 12.25 16.5 turn=45
 
 icon crowbar in=tools tags=pry,lever,demolition fit=auto
+  motion 2400
+  key turn 0:0 .1:0 .22:5:out .3:3 .44:10:out .6:10 .8:0 1:0 about=18.7,3.9
   path M7.5 5.1V5a3.5 3.5 0 0 1 7 0V18.5 line w=1.6 turn=45
   path M6.7 4.75h1.6V6c0 1.5.25 2.5.9 3.9H5.8C6.45 8.5 6.7 7.5 6.7 6z full w=.55 turn=45
   path M13.7 18h1.6V20c0 1.6-.75 2.75-1.9 3.9L12.25 22.6c1-1 1.45-1.6 1.45-2.6z full w=.55 turn=45
@@ -1072,17 +1520,27 @@ icon saw-blade in=tools tags=circular,cut,rotary,wood
   circle 12 12 2.5
 
 icon mallet in=tools tags=rubber,wood,carpentry fit=auto
+  motion 1500
+  play strike by=-17 about=4.9,19.1
   path M6.75 1.5C10 .75 14 .75 17.25 1.5a1.5 1.5 0 0 1 1.2 1.25L19.5 7.75a1.5 1.5 0 0 1-1.5 1.75H6a1.5 1.5 0 0 1-1.5-1.75L5.55 2.75A1.5 1.5 0 0 1 6.75 1.5z turn=45
   path M10.5 9.5h3L13.75 21.25a1.5 1.5 0 0 1-1.5 1.5h-.5a1.5 1.5 0 0 1-1.5-1.5z turn=45
 
 icon anvil in=tools tags=forge,blacksmith,metal,iron
+  motion 1800
+  key y 0:0 .1:0 .14:.7:fall .22:-.3:out .3:0 .42:0 .46:.7:fall .54:-.3:out .62:0 1:0
   path M8 5h13.25v2.75c-3.5.25-5.5 2-5.5 4.25 0 1.75.75 3 2.25 4v3H6.75v-3c1.5-1 2.25-2.25 2.25-4H8c-2.75 0-4.75-1.75-5.25-5H8z
 
 icon wheelbarrow in=tools tags=garden,carry,construction,cart fit=auto
+  motion 3000
+  key x 0:0 .1:0 .4:1.6 .8:1.4 .94:0 1:0
   path M2.75 6h14.5l-3 7.5h-8z
+  key turn 0:0 .1:0 .4:-11 .56:-11 .82:0:in .87:-1:out .92:0:in 1:0 about=6.25,18
   path M17.25 6h4
+  key turn 0:0 .1:0 .4:-11 .56:-11 .82:0:in .87:-1:out .92:0:in 1:0 about=6.25,18
   path M14.25 13.5l3 6.75
+  key turn 0:0 .1:0 .4:-11 .56:-11 .82:0:in .87:-1:out .92:0:in 1:0 about=6.25,18
   line 6.25 13.5 6.25 15
+  key turn 0:0 .1:0 .4:-11 .56:-11 .82:0:in .87:-1:out .92:0:in 1:0 about=6.25,18
   circle 6.25 18 3
 
 icon plumb-bob in=tools tags=vertical,weight,masonry,align
@@ -1094,26 +1552,40 @@ icon plumb-bob in=tools tags=vertical,weight,masonry,align
   line 6 10.25 18 10.25 cut only=filled w=1.4
 
 icon safety-goggles in=tools tags=eyewear,protection,lab,glasses
+  motion 2600
   path M6 7.25h12a3.25 3.25 0 0 1 3.25 3.25v3A3.25 3.25 0 0 1 18 16.75h-1.5c-1.75 0-2-2.5-4.5-2.5s-2.75 2.5-4.5 2.5H6a3.25 3.25 0 0 1-3.25-3.25v-3A3.25 3.25 0 0 1 6 7.25z
   path M6.25 12.5v-1a1 1 0 0 1 1-1h2.5
+  key x 0:0 .5:8 .52:8 1:0 ease=sine
 
 icon hand-plane in=tools tags=wood,smooth,carpentry,shave fit=auto
+  motion 2400
+  key x 0:0 .18:1.4 .56:-1.4 .78:0 1:0
+  key scale 0:1 .14:.89 .6:.89 .78:1 1:1 about=12,19.5
+  key y 0:0 .1:-.5 .2:0 .56:0 .66:-.6 .78:0 1:0
   path M2.75 15.25H21.25v2.75a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z r=1
   path M4.5 15.25c.75-1.25.5-2.25-.1-3.1a2.5 2.5 0 1 1 4.2 0c-.6.85-.85 1.85-.1 3.1z full w=0
   line 11 15.25 14 6 line
   path M16 15.25c1-2.5.75-4.25-.35-6.3-.5-.95.15-1.95 1.2-1.95h1.25a2.5 2.5 0 0 1 2.4 3.25L19.25 15.25 body
 
 icon repair in=tools tags=maintenance,service,fix,tools fit=auto
+  motion 2000
   line 12 15.5 12 1 line turn=-45
+  key turn 0:0 .18:-10:out .32:0:in .4:-3:out .48:0:in 1:0 about=12,12
   line 12 2 12 -1.5 line w=2 turn=-45
+  key turn 0:0 .18:-10:out .32:0:in .4:-3:out .48:0:in 1:0 about=12,12
   rect 9.5 15.5 5 7.5 2 turn=-45
+  key turn 0:0 .18:-10:out .32:0:in .4:-3:out .48:0:in 1:0 about=12,12
   path M10 .13V5l2 1.25L14 5V.13a5.5 5.5 0 0 1 .25 10.14V21a2.25 2.25 0 0 1-4.5 0V10.27A5.5 5.5 0 0 1 10 .13z over turn=45
+  key turn 0:0 .18:10:out .32:0:in .4:3:out .48:0:in 1:0 about=12,12
 
 icon video-doorbell in=security tags=doorbell,camera,door,ring,smart
+  motion 1600
   rect 6 2.5 12 19 3.5
   dot 12 6.5 1.6
   path M12 10.25a2.6 2.6 0 0 1 2.6 2.6c0 1.6.5 2 .9 2.6a.45.45 0 0 1-.4.7H8.9a.45.45 0 0 1-.4-.7c.4-.6.9-1 .9-2.6a2.6 2.6 0 0 1 2.6-2.6z full w=0
+  play ring by=12 about=12,10.25
   path M10.6 17.4h2.8a1.4 1.4 0 0 1-2.8 0z full w=0
+  play ring by=17 about=12,10.25 delay=.05
 
 icon watering-hose in=tools tags=garden,spray,water,nozzle fit=auto
   motion 900
@@ -1127,15 +1599,21 @@ icon watering-hose in=tools tags=garden,spray,water,nozzle fit=auto
   play stream by=1.8,.9 delay=.7
 
 icon sensor in=security tags=motion,detector,pir,presence
+  motion 1700
   rect 2.75 3.5 9 17 2.5
   dot 7.25 8.75 1.75
+  key fade 0:1 .1:.15:hold .22:1:hold 1:1
   line 6.25 16.25 8.25 16.25
   path M15.25 9a4.5 4.5 0 0 1 0 6 line
+  play radiate about=7.25,12
   path M18.25 6a9 9 0 0 1 0 12 line
+  play radiate about=7.25,12 delay=.12
 
 icon keypad-lock in=security tags=code,pin,entry,smart-lock
+  motion 1800
   rect 4 2.75 16 18.5 2.5
   dot 8 6.5 1.2 repeat=3 step=4,0
   dot 8 10.25 1.2 repeat=2 step=4,0
   dot 8 14 1.2
   use badge-lock over at=6.5,5.5
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0

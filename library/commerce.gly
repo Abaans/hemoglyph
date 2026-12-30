@@ -14,9 +14,6 @@ part commerce-axes
 part commerce-coin
   circle 12 12 9.25
 
-part commerce-coin-rims
-  path M2.75 5a4 1.75 0 0 0 8 0M2.75 9.5a4 1.75 0 0 0 8 0M2.75 14a4 1.75 0 0 0 8 0M13.25 9.5a4 1.75 0 0 0 8 0M13.25 14a4 1.75 0 0 0 8 0
-
 part people-open-hand
   rect 2 13 3 8.75 .75 full w=0
   path M6.75 14.5H9C10.75 14.5 11.25 15.75 13 15.75H15.25A1.5 1.5 0 0 1 16.75 17.5L19.5 15.75A1.5 1.5 0 0 1 21.25 18.25L17.5 21A3 3 0 0 1 15.75 21.5H6.75z
@@ -29,14 +26,20 @@ icon cart in=commerce tags=shopping,buy,checkout,store
   use commerce-cart
 
 icon cart-plus in=commerce tags=shopping,buy,plus
-  use commerce-cart
+  motion 1500
+  use commerce-cart held
   use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
 
 icon cart-check in=commerce tags=shopping,ordered,done
-  use commerce-cart
+  motion 1500
+  use commerce-cart held
   use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
 
 icon shopping-bag in=commerce tags=buy,shop,store,purchase
+  motion 2000
+  play ring by=7 about=12,2.75
   use commerce-bag
   path M8.25 11.25V6.5a3.75 3.75 0 0 1 7.5 0v4.75 invert
 
@@ -48,36 +51,51 @@ icon bag-heart in=commerce tags=shopping,wishlist,favorite
   play beat by=.8
 
 icon bag-check in=commerce tags=shopping,ordered,purchased
+  motion 1800
   use commerce-bag
   path M8.5 7.5V6.25a3.5 3.5 0 0 1 7 0V7.5 line
   line 8.75 14.5 11 16.75 15.25 12.25
+  play draw during=0,.45
+  key fade 0:1 .9:1 1:0
 
 icon basket in=commerce tags=shopping,grocery,market
+  motion 2400
   line 9.25 3.75 6.1 9.4 line
+  key turn 0:0 .25:42:fall .32:38:throw .38:42:fall .55:42 .8:0 1:0 about=6.1,9.4
   line 14.75 3.75 17.9 9.4 line
+  key turn 0:0 .25:-42:fall .32:-38:throw .38:-42:fall .55:-42 .8:0 1:0 about=17.9,9.4
   path M3.75 9.75h16.5a1 1 0 0 1 .97 1.25l-1.9 7.4a2.5 2.5 0 0 1-2.42 1.85H7.1a2.5 2.5 0 0 1-2.42-1.85L2.78 11a1 1 0 0 1 0.92-1.25z
-  line 8.5 13.25 8.9 16.75
-  line 12 13.25 12 16.75
-  line 15.5 13.25 15.1 16.75
+  line 8.5 13.25 8.9 16.75 held
+  line 12 13.25 12 16.75 held
+  line 15.5 13.25 15.1 16.75 held
 
 icon handbag in=commerce tags=purse,fashion,accessory
+  motion 2200
   path M7.5 9.5V8a4.5 4.5 0 0 1 9 0v1.5 line
+  key tall 0:1 .22:.45:fall .29:.55:throw .36:.45:fall .52:.45 .76:1 1:1 about=12,9.5
   path M6.5 9.5h11a2.5 2.5 0 0 1 2.45 2l1.2 6a2.5 2.5 0 0 1-2.45 3H5.3a2.5 2.5 0 0 1-2.45-3l1.2-6a2.5 2.5 0 0 1 2.45-2z
   path M4 11.75c2 2.25 4.75 3.25 8 3.25s6-1 8-3.25 cut
   line 12 13.5 12 17
 
 icon grocery-bag in=commerce tags=food,paper,market,shopping
-  path M13.25 10L14.63 4.73A2 2 0 0 1 18.5 5.74L17.4 10 body
-  path M6.75 10C5.75 7.25 6.5 4.75 8.75 3C11 4.75 11.75 7.25 10.75 10 body
+  motion 2200
+  path M13.25 10L14.63 4.73A2 2 0 0 1 18.5 5.74L17.4 10 body apart
+  key y 0:-2.5 .06:-2.5 .24:0:fall .31:-.4:throw .38:0:fall 1:0
+  key fade 0:0 .08:1 .92:1 1:0
+  path M6.75 10C5.75 7.25 6.5 4.75 8.75 3C11 4.75 11.75 7.25 10.75 10 body apart
+  key y 0:-2.5 .06:-2.5 .24:0:fall .31:-.4:throw .38:0:fall 1:0 delay=.14
+  key fade 0:0 .08:1 .92:1 1:0 delay=.14
   line 4 8.7 20 8.7 cut only=filled
   path M4.75 10H19.25V19A2.25 2.25 0 0 1 17 21.25H7A2.25 2.25 0 0 1 4.75 19z body
   line 8.75 17 15.25 17
 
 icon storefront in=commerce tags=shop,store,market,retail
+  motion 2600
   path M4.75 11.9V18.25a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2V11.9 body
   path M21.25 9a3.08 3.08 0 0 1-6.17 0 3.08 3.08 0 0 1-6.16 0 3.08 3.08 0 0 1-6.17 0 cut only=filled w=3.25
   path M6 3.75h12a1.5 1.5 0 0 1 1.4.95L21.25 9a3.08 3.08 0 0 1-6.17 0 3.08 3.08 0 0 1-6.16 0 3.08 3.08 0 0 1-6.17 0L4.6 4.7A1.5 1.5 0 0 1 6 3.75z body
   path M9.5 20.25V17.25a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3 cut
+  key wide 0:1 .3:.45 .5:.45 .8:1 1:1 about=9.5,20.25
 
 icon open-sign in=commerce tags=shop,hours,store,door
   motion 2200
@@ -99,9 +117,13 @@ icon price-tag in=commerce tags=label,price,sale,dollar
   line 12 17.8 12 18.95
 
 icon price-tags in=commerce tags=labels,prices,categories
+  motion 2000
   path M14.75 4.25l5.7 5.7a3 3 0 0 1 0 4.25L15 19.7 line
+  play ring by=6 about=6.75,8.5 delay=.05
   path M2.75 6.25a1.75 1.75 0 0 1 1.75-1.75h5.2a2.5 2.5 0 0 1 1.77.73l5.05 5.05a2.5 2.5 0 0 1 0 3.54l-4.7 4.7a2.5 2.5 0 0 1-3.54 0l-4.8-4.8a2.5 2.5 0 0 1-.73-1.77z
+  play ring by=9 about=6.75,8.5
   dot 6.75 8.5 1.3
+  play ring by=9 about=6.75,8.5
 
 icon sale-tag in=commerce tags=discount,percent,offer
   motion 2000
@@ -113,12 +135,19 @@ icon sale-tag in=commerce tags=discount,percent,offer
   dot 14.6 16.6 1.25
 
 icon barcode in=commerce tags=scan,product,upc
+  motion 1800
   line 3.25 5 3.25 19
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1
   line 6.75 5 6.75 19 w=1.7
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.07
   line 10.25 5 10.25 19
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.14
   line 13.5 5 13.5 19
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.21
   line 17.25 5 17.25 19 w=1.7
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.28
   line 20.75 5 20.75 19
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.35
 
 icon barcode-scan in=commerce tags=scanner,product,checkout
   motion 1800
@@ -140,28 +169,51 @@ icon barcode-scan in=commerce tags=scanner,product,checkout
   key fade 0:1 .28:1 .34:.15:out .5:1 1:1 delay=.24
 
 icon receipt in=commerce tags=bill,purchase,proof
+  motion 2200
   path M4.75 4.75a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v16l-2.4-1.75-2.45 1.75L12 19l-2.4 1.75L7.15 19l-2.4 1.75z
   line 8.5 7.5 15.5 7.5
+  key wide 0:0 .04:0 .2:1:out 1:1 about=8.5,7.5
+  key fade 0:0 .04:1 .92:1 1:0
   line 8.5 11 15.5 11
+  key wide 0:0 .24:0 .4:1:out 1:1 about=8.5,11
+  key fade 0:0 .24:0 .25:1 .92:1 1:0
   line 8.5 14.5 12 14.5
+  key wide 0:0 .44:0 .56:1:out 1:1 about=8.5,14.5
+  key fade 0:0 .44:0 .45:1 .92:1 1:0
 
 icon refund in=commerce tags=return,moneyback,receipt
+  motion 1700
   path M4.75 4.75a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v16l-2.4-1.75-2.45 1.75L12 19l-2.4 1.75L7.15 19l-2.4 1.75z
   line 10.25 6.75 8 9 10.25 11.25
+  key x 0:0 .1:.4:sine .34:-1.4:out .45:-1.4 .7:0 1:0
   path M8 9h5.25a2.75 2.75 0 0 1 0 5.5H10
+  key x 0:0 .1:.4:sine .34:-1.4:out .45:-1.4 .7:0 1:0
 
 icon coupon in=commerce tags=voucher,discount,cut
+  motion 2200
   path M4.75 5.5h14.5a2 2 0 0 1 2 2v2.25a2.25 2.25 0 0 0 0 4.5v2.25a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2v-2.25a2.25 2.25 0 0 0 0-4.5V7.5a2 2 0 0 1 2-2z
   line 14.75 8.75 9.25 15.25
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=12,12
   dot 9.25 9.4 1.3
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=12,12
   dot 14.75 14.6 1.3
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=12,12
 
 icon ticket in=commerce tags=admission,event,pass
-  path M4.75 5.5h14.5a2 2 0 0 1 2 2v2.25a2.25 2.25 0 0 0 0 4.5v2.25a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2v-2.25a2.25 2.25 0 0 0 0-4.5V7.5a2 2 0 0 1 2-2z
+  motion 2200
+  path M16 5.5H4.75a2 2 0 0 0-2 2v2.25a2.25 2.25 0 0 1 0 4.5v2.25a2 2 0 0 0 2 2H16 body
+  rect 15.5 6 .75 12 body only=duo w=0
+  path M16 5.5h3.25a2 2 0 0 1 2 2v2.25a2.25 2.25 0 0 0 0 4.5v2.25a2 2 0 0 1-2 2H16 body apart
+  key y 0:0 .15:0 .22:.7:out .28:.7 .38:2:out .62:2 .85:0 1:0
   star 9.5 12.2 3.25 1.5 5 full r=.3 w=.4
-  line 16 5.5 16 7.25
-  line 16 11.1 16 12.9
-  line 16 16.75 16 18.5
+  path M16 5.5V7.25M16 16.75V18.5 cut only=filled w=.75
+  path M16 11.1V12.9 cut only=filled w=.84
+  path M16 5.5V7.25M16 11.1V12.9M16 16.75V18.5 cut only=outline w=.9
+  path M16 5.5V7.25M16 11.1V12.9M16 16.75V18.5 cut only=duo w=.9
+  path M16 5.5V7.25M16 11.1V12.9M16 16.75V18.5 cut only=outline w=.9 apart
+  key y 0:0 .15:0 .22:.7:out .28:.7 .38:2:out .62:2 .85:0 1:0
+  path M16 5.5V7.25M16 11.1V12.9M16 16.75V18.5 cut only=duo w=.9 apart
+  key y 0:0 .15:0 .22:.7:out .28:.7 .38:2:out .62:2 .85:0 1:0
 
 icon gift in=commerce tags=present,birthday,reward
   motion 1700
@@ -186,50 +238,72 @@ icon gift in=commerce tags=present,birthday,reward
   line 12 13.1 12 21 cut only=filled
 
 icon gift-card in=commerce tags=voucher,present,credit
+  motion 1900
   rect 2.75 4.5 18.5 15 2.5
   line 2.75 13 21.25 13
   line 10 13 10 19.5
   path M10 13C6.25 13 5 11 5.6 9.4 6.5 7.25 10 8.5 10 13zM10 13c3.75 0 5-2 4.4-3.6C13.5 7.25 10 8.5 10 13z cut
+  key scale 0:1 .16:.45:sine .4:1.12:out .52:.96:sine .62:1:sine 1:1 about=10,13
 
 icon package in=commerce tags=box,parcel,product
+  motion 1900
+  key y 0:0 .2:-2:sine .3:-2 .42:0:fall .5:-.45:throw .58:0:fall 1:0
   path M7 3.75h10a2 2 0 0 1 1.8 1.1l1.75 3.5a2 2 0 0 1 .2.9V18a2.25 2.25 0 0 1-2.25 2.25h-13A2.25 2.25 0 0 1 3.25 18V9.25a2 2 0 0 1 .2-.9L5.2 4.85A2 2 0 0 1 7 3.75z
   line 3.4 8.75 20.6 8.75
   line 12 3.75 12 8.75
   line 14 16.5 17 16.5
 
 icon package-open in=commerce tags=unbox,parcel,box
+  motion 1700
   path M5 12.75v5.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5.5 body
   path M12 7.75l-2.6 4.2a1.25 1.25 0 0 1-1.05.6H3.6a.9.9 0 0 1-.75-1.35L5 7.75z body
+  key tall 0:1 .12:.84:sine .28:1.06:out .4:1:sine 1:1 about=12,7.75
   path M12 7.75l2.6 4.2a1.25 1.25 0 0 0 1.05.6h4.75a.9.9 0 0 0 .75-1.35L19 7.75z body
+  key tall 0:1 .12:.84:sine .28:1.06:out .4:1:sine 1:1 about=12,7.75
   path M2.5 14.05h6.1a2.2 2.2 0 0 0 1.85-1.05L12 10.5l1.55 2.5a2.2 2.2 0 0 0 1.85 1.05h6.1 cut only=filled
+  key tall 0:1 .12:.84:sine .28:1.06:out .4:1:sine 1:1 about=12,7.75
   line 8.25 3.5 8.75 5 line
+  play radiate by=.6 about=12,10 delay=.05
   line 12 2.75 12 4.75 line
+  play radiate by=.6 about=12,10
   line 15.75 3.5 15.25 5 line
+  play radiate by=.6 about=12,10 delay=.1
 
 icon package-check in=commerce tags=delivered,parcel,done
+  motion 1500
   path M7 3.75h10a2 2 0 0 1 1.8 1.1l1.75 3.5a2 2 0 0 1 .2.9V18a2.25 2.25 0 0 1-2.25 2.25h-13A2.25 2.25 0 0 1 3.25 18V9.25a2 2 0 0 1 .2-.9L5.2 4.85A2 2 0 0 1 7 3.75z
   line 3.4 8.75 20.6 8.75
   line 12 3.75 12 8.75
   line 14 16.5 17 16.5
   use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
 
 icon package-return in=commerce tags=refund,parcel,back
+  motion 1700
   rect 3.25 3.75 17.5 16.5 2.5
   path M9.5 3.75v4h5v-4 cut
   line 9.75 10.5 7.5 12.75 9.75 15
+  key x 0:0 .1:.4:sine .34:-1.4:out .45:-1.4 .7:0 1:0
   path M7.5 12.75h6.25a2.1 2.1 0 0 1 0 4.25H12
+  key x 0:0 .1:.4:sine .34:-1.4:out .45:-1.4 .7:0 1:0
 
 icon boxes in=commerce tags=inventory,stock,parcels
+  motion 1900
   rect 7.75 2.75 8.5 7.75 1.75
+  key y 0:0 .2:-1.75:sine .3:-1.75 .42:0:fall .475:-.35:throw .53:0:fall 1:0
   rect 2.75 13.5 7.75 7.75 1.75
   rect 13.5 13.5 7.75 7.75 1.75
   line 12 2.75 12 5.5
+  key y 0:0 .2:-1.75:sine .3:-1.75 .42:0:fall .475:-.35:throw .53:0:fall 1:0
   line 6.6 13.5 6.6 16.25
   line 17.4 13.5 17.4 16.25
 
 icon pallet in=commerce tags=freight,logistics,skid
+  motion 2200
   rect 5 2.75 14 10.25 2
+  key turn 0:0 .28:-6:sine .38:-6 .5:0:fall .56:-1:throw .62:0:fall 1:0 about=5,13
   path M10 2.75V6.5H14V2.75 cut
+  key turn 0:0 .28:-6:sine .38:-6 .5:0:fall .56:-1:throw .62:0:fall 1:0 about=5,13
   line 2.75 16 21.25 16
   rect 3.75 16 3.5 4.75 .5 full w=0
   rect 10.25 16 3.5 4.75 .5 full w=0
@@ -237,18 +311,26 @@ icon pallet in=commerce tags=freight,logistics,skid
   line 2.75 20.75 21.25 20.75
 
 icon cart-off in=commerce tags=shopping,unavailable,soldout
-  path M2.75 3.75h1.35a1.25 1.25 0 0 1 1.2.95L5.9 7 line
-  path M5.9 7H20a1.25 1.25 0 0 1 1.2 1.6l-1.65 5.6a2 2 0 0 1-1.9 1.4H9.55a2 2 0 0 1-1.95-1.5z body
-  dot 9.25 19.75 1.5
-  dot 14.25 19.75 1.5
+  motion 1800
+  path M2.75 3.75h1.35a1.25 1.25 0 0 1 1.2.95L5.9 7 line held
+  path M5.9 7H20a1.25 1.25 0 0 1 1.2 1.6l-1.65 5.6a2 2 0 0 1-1.9 1.4H9.55a2 2 0 0 1-1.95-1.5z body held
+  dot 9.25 19.75 1.5 held
+  dot 14.25 19.75 1.5 held
   use slash over
+  play draw during=0,.5
+  key fade 0:1 .9:1 1:0
 
 icon cart-full in=commerce tags=shopping,items,groceries
+  motion 2200
   path M9 11V5a1.25 1.25 0 0 1 1.25-1.25h2.75A1.25 1.25 0 0 1 14.25 5v6z body
+  key y 0:-2.5 .06:-2.5 .24:0:fall .31:-.4:throw .38:0:fall 1:0
+  key fade 0:0 .08:1 .92:1 1:0
   path M14.25 11V7.25H17A1.25 1.25 0 0 1 18.25 8.5V11z body
+  key y 0:-2.5 .06:-2.5 .24:0:fall .31:-.4:throw .38:0:fall 1:0 delay=.14
+  key fade 0:0 .08:1 .92:1 1:0 delay=.14
   line 14.25 2.5 14.25 11 cut only=filled
   line 7 9.7 20 9.7 cut only=filled
-  path M2.75 6.25h1.1a1.25 1.25 0 0 1 1.2.95L6 11 line
+  path M2.75 6.25h1.1a1.25 1.25 0 0 1 1.2.95L6 11 line held
   path M6 11H20a1.25 1.25 0 0 1 1.2 1.6l-.8 2.6a2 2 0 0 1-1.9 1.4H9.1a2 2 0 0 1-1.95-1.5z body
   dot 9.75 20 1.4
   dot 17.25 20 1.4
@@ -268,10 +350,15 @@ icon forklift in=commerce tags=warehouse,logistics,lift
   key y 0:0 .1:0 .38:-5 .62:-5 .9:0 1:0 ease=sine
 
 icon hand-truck in=commerce tags=dolly,trolley,moving
+  motion 2600
   path M4.25 2.75h1.25a2.5 2.5 0 0 1 2.5 2.5V16.5 line turn=-15
+  key turn 0:0 .24:11 .5:11 .72:-3 .84:0:sine 1:0 about=9.88,19.55
   line 10.25 18.75 20 18.75 turn=-15
+  key turn 0:0 .24:11 .5:11 .72:-3 .84:0:sine 1:0 about=9.88,19.55
   rect 11 6.5 9 9.25 1.5 turn=-15
+  key turn 0:0 .24:11 .5:11 .72:-3 .84:0:sine 1:0 about=9.88,19.55
   line 15.5 6.5 15.5 9.75 turn=-15
+  key turn 0:0 .24:11 .5:11 .72:-3 .84:0:sine 1:0 about=9.88,19.55
   circle 8 18.75 2.25 body turn=-15
 
 icon conveyor in=commerce tags=belt,factory,production
@@ -286,18 +373,24 @@ icon conveyor in=commerce tags=belt,factory,production
   play stream by=9,0
 
 icon warehouse in=commerce tags=storage,depot,logistics
+  motion 3200
   poly 12 4 21.25 8.25 21.25 20.25 2.75 20.25 2.75 8.25 r=1.75
   path M7 20.25V12.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v7.75 cut
   line 7 14.5 17 14.5 cut
+  key y 0:0 .08:0 .23:-2.9:linear .7:-2.9 .85:0:linear 1:0
   line 7 17.4 17 17.4 cut
+  key y 0:0 .08:0 .38:-5.8:linear .55:-5.8 .85:0:linear 1:0
 
 icon shelf in=commerce tags=inventory,rack,stock
+  motion 2200
   line 3.75 2.75 3.75 21.25
   line 20.25 2.75 20.25 21.25
   line 3.75 10.5 20.25 10.5
   line 3.75 18.5 20.25 18.5
   path M7 10.5V6.25a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4.25z body
+  key y 0:0 .14:-1.5:sine .2:-1.5 .3:0:fall .36:-.25:throw .42:0:fall 1:0
   path M11 18.5V14.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4z body
+  key y 0:0 .14:-.9:sine .2:-.9 .3:0:fall .35:-.15:throw .42:0:fall 1:0 delay=.28
 
 icon hanger in=commerce tags=clothes,wardrobe,fashion
   motion 2200
@@ -305,27 +398,37 @@ icon hanger in=commerce tags=clothes,wardrobe,fashion
   path M9.75 6.25A2.25 2.25 0 1 1 13.1 8.2C12.4 8.6 12 9.1 12 10l8.35 5.6a2 2 0 0 1-1.1 3.65H4.75a2 2 0 0 1-1.1-3.65L12 10 line
 
 icon clothes-rack in=commerce tags=fashion,apparel,boutique
+  motion 2200
   line 3.25 3.75 20.75 3.75
   line 4.75 3.75 4.75 20.25
   line 19.25 3.75 19.25 20.25
   line 2.75 20.25 6.75 20.25
   line 17.25 20.25 21.25 20.25
   line 12 3.75 12 7 line
+  play ring by=9 about=12,3.75
   path M10 7.25h4l2.75 2-1.25 3-1-.5V17h-5v-5.25l-1 .5-1.25-3z full r=.4
+  play ring by=9 about=12,3.75
 
 icon cash-register in=commerce tags=till,checkout,pos
+  motion 2200
   rect 6.75 2.75 10.5 4.25 1.25
   line 12 7 12 9.75 line
   path M6.7 9.75h10.6a2 2 0 0 1 1.95 1.55l1.25 5H3.5l1.25-5A2 2 0 0 1 6.7 9.75z body
   dot 8.5 13 1
   dot 12 13 1
+  key scale 0:1 .06:.5:out .14:1:sine 1:1
   dot 15.5 13 1
   path M2.75 16.25h18.5v3a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2z body
+  key y 0:0 .14:0 .28:1.35:out .62:1.35 .76:0:in 1:0
   line 2.75 16.25 21.25 16.25 cut w=1.1
   line 10.75 18.9 13.25 18.9
+  key y 0:0 .14:0 .28:1.35:out .62:1.35 .76:0:in 1:0
 
 icon card-terminal in=commerce tags=pos,payment,reader
-  path M8.25 7V3.5L10.1 4.75L12 3.5L13.9 4.75L15.75 3.5V7 body
+  motion 2600
+  path M8.25 7V3.5L10.1 4.75L12 3.5L13.9 4.75L15.75 3.5V7 body inside=0,0,24,7
+  key y 0:3.6 .12:3.6 .2:2.4:linear .25:2.4 .33:1.2:linear .38:1.2 .46:0:linear .88:0 1:-1.25:in
+  key fade 0:1 .88:1 1:0
   path M7.5 7H16.5A2 2 0 0 1 18.5 9.2L17.75 19.4A2 2 0 0 1 15.75 21.25H8.25A2 2 0 0 1 6.25 19.4L5.5 9.2A2 2 0 0 1 7.5 7z body
   line 5.5 7 18.5 7 cut only=filled
   rect 8.5 9.75 7 2.75 .5 full w=0
@@ -335,19 +438,28 @@ icon card-terminal in=commerce tags=pos,payment,reader
   dot 9.25 18.1 .85
   dot 12 18.1 .85
   dot 14.75 18.1 .85
+  key scale 0:1 .06:.5:out .14:1:sine 1:1
 
 icon vending-machine in=commerce tags=snack,drinks,dispenser
+  motion 2600
   rect 4 2.75 16 18.5 2.5
   line 15 2.75 15 15.5
   line 4 15.5 20 15.5
   rect 6.6 5.25 2.2 3.25 .9 full w=0
   rect 10.4 5.25 2.2 3.25 .9 full w=0
   rect 6.6 10.25 2.2 3.25 .9 full w=0
-  rect 10.4 10.25 2.2 3.25 .9 full w=0
+  rect 10.4 10.25 2.2 3.25 .9 full w=0 inside=0,0,24,15.5
+  key y 0:0 .16:0 .34:6:fall .5:6 .51:0:hold 1:0
+  key scale 0:1 .5:1 .51:0:hold .68:0 .84:1:back 1:1 about=11.5,11.875
   dot 17.5 6.5 .8
+  key scale 0:1 .06:.5:out .14:1:sine 1:1
   line 9 18.4 15 18.4
+  key y 0:0 .34:0 .4:.75:out .52:0:sine 1:0
 
 icon shipping-container in=commerce tags=freight,cargo,export fit=auto
+  motion 3600
+  key y 0:0 .3:-1.75:sine .45:-1.75 .72:0 1:0
+  key turn 0:0 .3:1.5:sine .45:-1.2:sine .6:.6:sine .72:0:sine 1:0 about=12,0
   path M2.75 8L14.5 4l6.75 2.5v9L9 20.25 2.75 17z r=1
   line 2.75 8 9 10.75 21.25 6.5
   line 9 10.75 9 20.25
@@ -357,25 +469,39 @@ icon shipping-container in=commerce tags=freight,cargo,export fit=auto
   line 18 10.25 18 14.2
 
 icon shipping-label in=commerce tags=address,postage,parcel
+  motion 1800
   rect 4.25 2.75 15.5 18.5 2.5
   line 8 6.75 13.5 6.75
   line 8 9.75 11 9.75
   line 8 13.25 8 17.5
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1
   line 10.67 13.25 10.67 17.5
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.08
   line 13.33 13.25 13.33 17.5
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.16
   line 16 13.25 16 17.5
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.24
 
 icon fragile in=commerce tags=glass,delicate,shipping
+  motion 2200
+  key turn 0:0 .08:4:out .16:-3 .24:2 .32:-1 .4:0 1:0 ease=sine about=12,21.25
   path M7 2.75h10l.6 6.1a5.6 5.6 0 0 1-11.2 0z
   path M12.75 2.75l-2 3.25 2.75 1.75-1.5 2.75 cut
+  key draw 0:0 .08:0 .3:1:out 1:1
+  key fade 0:1 .92:1 1:0
   line 12 14.4 12 21.25 line
   line 8 21.25 16 21.25
 
 icon this-side-up in=commerce tags=orientation,shipping,arrows
+  motion 1600
   line 3.75 8 7 4.75 10.25 8
+  play nudge-up by=1.75
   line 7 4.75 7 15.75
+  play nudge-up by=1.75
   line 13.75 8 17 4.75 20.25 8
+  play nudge-up by=1.75 delay=.08
   line 17 4.75 17 15.75
+  play nudge-up by=1.75 delay=.08
   line 3.25 19.5 20.75 19.5
 
 icon express-delivery in=commerce tags=fast,shipping,parcel
@@ -393,18 +519,25 @@ icon express-delivery in=commerce tags=fast,shipping,parcel
   play flow delay=.7
 
 icon parcel-locker in=commerce tags=pickup,storage,delivery
+  motion 2600
   rect 3.25 3.25 17.5 17.5 2.5
   line 12 3.25 12 20.75
   line 3.25 9 12 9
   line 3.25 14.75 12 14.75
   line 12 12 20.75 12
+  line 12 3.25 12 12 cut
+  key x 0:8.5 .12:8.5 .36:3.5 .56:3.5 .84:8.5 1:8.5
+  key fade 0:0 .12:0 .16:1 .8:1 .84:0 1:0
   line 9 6.1 9 6.2
   line 9 11.8 9 11.9
   line 9 17.7 9 17.8
   line 17.5 7.5 17.5 7.6
+  key x 0:0 .12:0 .36:-3.25 .56:-3.25 .84:0 1:0
   line 17.5 16.3 17.5 16.4
 
 icon gem in=commerce tags=diamond,jewel,premium,luxury
+  motion 2200
+  key turn 0:0 .14:-8 .3:7 .46:-4 .62:2 .76:0 1:0 ease=sine about=12,20.5
   path M7.3 3.75h9.4a2 2 0 0 1 1.6.8l2.6 3.5a1.75 1.75 0 0 1-.08 2.18l-7.5 9.3a1.7 1.7 0 0 1-2.64 0l-7.5-9.3A1.75 1.75 0 0 1 3.1 8.05l2.6-3.5a2 2 0 0 1 1.6-.8z
   line 2.75 9.25 21.25 9.25 cut
   line 8.25 9.25 12 3.75 15.75 9.25 only=outline
@@ -415,16 +548,24 @@ icon gem in=commerce tags=diamond,jewel,premium,luxury
   line 8.25 9.25 12 17.75 15.75 9.25 cut only=filled
 
 icon diamond-ring in=commerce tags=jewelry,engagement,wedding
+  motion 2200
+  key x 0:0 .14:1.1 .32:-.9 .5:.55 .66:-.25 .8:0 1:0 ease=sine
+  key turn 0:0 .14:10 .32:-8 .5:5 .66:-2.3 .8:0 1:0 ease=sine about=12,15
   circle 12 15 6.25 line
   path M9.5 2.75h5l2.25 2.75L12 10 7.25 5.5z over r=.5
 
 icon crown in=commerce tags=premium,king,royal,vip
+  motion 2000
+  key y 0:0 .22:-1.75:sine .32:-1.75 .44:0:fall .49:-.27:throw .54:0:fall 1:0
+  key turn 0:0 .22:-2:sine .32:-2 .44:0:in 1:0 about=12,18.5
   path M3.6 7.2l4.15 3.6a.6.6 0 0 0 .9-.13l2.72-4.8a.75.75 0 0 1 1.3 0l2.7 4.8a.6.6 0 0 0 .9.13l4.13-3.6a.6.6 0 0 1 .98.57L19.6 17.2a1.75 1.75 0 0 1-1.7 1.3H6.1a1.75 1.75 0 0 1-1.7-1.3L2.62 7.77a.6.6 0 0 1 .98-.57z
   line 8 15 16 15
 
 icon necklace in=commerce tags=jewelry,pendant,accessory
+  motion 2000
   path M4 2.75C4 8.5 7 11.75 12 11.75S20 8.5 20 2.75 line
   path M12 11.75C14.25 14 15.5 15.75 15.5 17.75A3.5 3.5 0 0 1 8.5 17.75C8.5 15.75 9.75 14 12 11.75z
+  play ring by=15 about=12,11.75
 
 icon earrings in=commerce tags=jewelry,accessory,studs
   motion 2000
@@ -440,9 +581,12 @@ icon earrings in=commerce tags=jewelry,accessory,studs
   play ring by=6 about=17.5,10.5 delay=.09
 
 icon award in=commerce tags=rosette,ribbon,prize,winner
+  motion 2200
   path M7.75 14 6.5 20.4a.6.6 0 0 0 .9.62L12 18.5l4.6 2.52a.6.6 0 0 0 .9-.62L16.25 14 body
+  key turn 0:0 .2:-4 .4:3 .56:-1.5 .7:0 1:0 ease=sine about=12,9
   circle 12 9 6.25 over
   star 12 9.2 3 1.4 5 full r=.3 w=.4
+  key turn 0:0 .1:-8:sine .4:78 .52:72:sine 1:72 about=12,9.2
 
 icon medal in=commerce tags=prize,honor,achievement
   motion 2000
@@ -490,11 +634,15 @@ icon hot-deal in=commerce tags=flame,popular,offer
   dot 14.25 16.6 1.1
 
 icon flash-sale in=commerce tags=lightning,deal,discount
+  motion 1800
   path M4 5.75A1.75 1.75 0 0 1 5.75 4h6.2a2.5 2.5 0 0 1 1.77.73l6.3 6.3a2.5 2.5 0 0 1 0 3.54l-5.45 5.45a2.5 2.5 0 0 1-3.54 0l-6.3-6.3A2.5 2.5 0 0 1 4 11.95z
   dot 7.5 7.5 1.2
   line 13.75 8.75 10.5 12.5 14.25 13 12 17
+  play flash
 
 icon loyalty-card in=commerce tags=stamps,rewards,points
+  motion 2000
+  key y 0:0 .3:0 .34:.45:out .44:0:sine 1:0
   rect 2.75 5 18.5 14 2.5
   dot 7 9.75 1.25
   dot 12 9.75 1.25
@@ -502,6 +650,8 @@ icon loyalty-card in=commerce tags=stamps,rewards,points
   dot 7 14.5 1.25
   dot 12 14.5 1.25
   star 17 14.6 2.2 1 5 full r=.2 w=.3
+  key scale 0:1.5 .1:1.5 .3:1:fall 1:1 about=17,14.6
+  key fade 0:0 .1:0 .2:1 .92:1 1:0
 
 icon subscription in=commerce tags=recurring,renewal,membership
   motion 2600
@@ -517,21 +667,28 @@ icon subscription in=commerce tags=recurring,renewal,membership
   key scale 0:1 .5:1 .62:1.3:out .78:1:sine 1:1
 
 icon wishlist in=commerce tags=favorites,saved,list
+  motion 1200
   path M4.75 4.75a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v14.5a2 2 0 0 1-2 2H6.75a2 2 0 0 1-2-2z
   path M12 12c-2.4-1.5-3.5-2.7-3.5-4.1A1.8 1.8 0 0 1 12 7.2a1.8 1.8 0 0 1 3.5.7c0 1.4-1.1 2.6-3.5 4.1z full w=.5
+  play beat by=.8
   line 8.5 15 15.5 15
   line 8.5 18 12.5 18
 
 icon mannequin in=commerce tags=fashion,tailor,dressmaker
+  motion 2800
   path M10.25 3H13.75V4.75C13.75 6 15 6.25 16 6.75C17.25 7.4 17.5 8.5 17 9.75C16.5 11 15.5 11.75 15.5 13C15.5 14.5 16.75 15 17 17H7C7.25 15 8.5 14.5 8.5 13C8.5 11.75 7.5 11 7 9.75C6.5 8.5 6.75 7.4 8 6.75C9 6.25 10.25 6 10.25 4.75z
+  key wide 0:1 .2:.65 .4:1 .6:.65 .8:1 1:1 ease=sine about=12,12
   line 12 17 12 21.25 line
   line 8.5 21.25 15.5 21.25 line
 
 icon online-store in=commerce tags=ecommerce,webshop,browser
+  motion 2000
   rect 2.75 4 18.5 16 2.5
   line 2.75 8.25 21.25 8.25
   poly 8.25 11 15.75 11 16.5 17.5 7.5 17.5 cut r=1 w=.85
+  play ring by=9 about=12,11
   path M10.25 13.1a1.75 1.75 0 0 0 3.5 0 cut w=.75
+  play ring by=9 about=12,11
 
 icon price-scanner in=commerce tags=scangun,barcode,retail,laser
   motion 1400
@@ -553,17 +710,23 @@ icon coin-dollar in=finance tags=money,currency,usd
   line 12 16.75 12 18.5
 
 icon coin-euro in=finance tags=money,currency,eur
+  motion 1800
+  key wide 0:1 .18:.06:in .36:1:out .54:.06:in .72:1:out 1:1 about=12,12
   use commerce-coin
   arc 13.25 12 4.75 50 310
   line 6.75 10.6 12.75 10.6
   line 6.75 13.4 12 13.4
 
 icon coin-pound in=finance tags=money,currency,gbp,sterling
+  motion 1800
+  key wide 0:1 .18:.06:in .36:1:out .54:.06:in .72:1:out 1:1 about=12,12
   use commerce-coin
   path M15.5 8.9A2.75 2.75 0 0 0 10 9.25V13c0 1.6-.6 2.9-1.75 3.75h7.5
   line 8.25 12.4 13.5 12.4
 
 icon coin-yen in=finance tags=money,currency,jpy,yuan
+  motion 1800
+  key wide 0:1 .18:.06:in .36:1:out .54:.06:in .72:1:out 1:1 about=12,12
   use commerce-coin
   line 8 6.75 12 11.75 16 6.75
   line 12 11.75 12 17.5
@@ -571,24 +734,33 @@ icon coin-yen in=finance tags=money,currency,jpy,yuan
   line 9 14.75 15 14.75
 
 icon coin-rupee in=finance tags=money,currency,inr
+  motion 1800
+  key wide 0:1 .18:.06:in .36:1:out .54:.06:in .72:1:out 1:1 about=12,12
   use commerce-coin
   line 8.25 7 15.75 7
   line 8.25 10 15.75 10
   path M8.25 7h2.25a3 3 0 0 1 0 6H8.25l5 4.5
 
 icon coin-crypto in=finance tags=bitcoin,token,blockchain,currency
+  motion 1800
+  key wide 0:1 .18:.06:in .36:1:out .54:.06:in .72:1:out 1:1 about=12,12
   use commerce-coin
   path M12 6.75 16.5 9.35v5.3L12 17.25l-4.5-2.6v-5.3z cut
   path M7.6 9.4 12 12l4.4-2.6M12 12v5 cut
 
 icon credit-card in=finance tags=payment,debit,checkout
+  motion 1900
+  key wide 0:1 .22:.15:in .44:1:out 1:1 about=12,12
   rect 2.75 5 18.5 14 2.5
   line 2.75 9.75 21.25 9.75
   line 6.25 15 10 15
   line 15.75 15 17.75 15
 
 icon credit-cards in=finance tags=payment,accounts,debit
-  path M6.5 8V6A2.25 2.25 0 0 1 8.75 3.75H19A2.25 2.25 0 0 1 21.25 6v7A2.25 2.25 0 0 1 19 15.25h-.5 line
+  motion 2200
+  path M6.5 8V6A2.25 2.25 0 0 1 8.75 3.75H19A2.25 2.25 0 0 1 21.25 6v7A2.25 2.25 0 0 1 19 15.25h-.5 line apart
+  key x 0:0 .2:-1 .32:-1 .54:.2:out .66:0:sine 1:0
+  key y 0:0 .2:1.5 .32:1.5 .54:-.4:out .66:0:sine 1:0
   rect 2.75 8 15 12.25 2.25 over
   line 2.75 12.25 17.75 12.25
   line 6 16.5 9 16.5
@@ -605,57 +777,93 @@ icon contactless in=finance tags=tap,payment,nfc,wireless
   play radiate by=.9 about=8,12 delay=.2
 
 icon card-chip in=finance tags=emv,smartcard,security
+  motion 2000
   rect 3.25 4.25 17.5 15.5 3
   rect 9 8.5 6 7 1.75 only=outline
   rect 9 8.5 6 7 1.75 only=duo
   rect 9 8.5 6 7 1.75 cut only=filled
   line 3.25 9.5 9 10.25 mirror=12
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.12
   line 3.25 14.5 9 13.75 mirror=12
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.36
   line 12 4.25 12 8.5
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1
   line 12 15.5 12 19.75
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.24
 
 icon cash in=finance tags=money,banknote,bill,dollar
+  motion 2200
+  key tall 0:1 .2:.15:in .4:1:out 1:1 about=12,12
   rect 2.75 5.5 18.5 13 2.25
   circle 12 12 3
   dot 6.25 12 1.1
   dot 17.75 12 1.1
 
 icon cash-stack in=finance tags=money,banknotes,savings
+  motion 2000
   rect 2.75 4 18.5 10.75 2
+  key y 0:0 .2:-1.75:sine .3:-1.75 .42:0:fall .475:-.35:throw .53:0:fall 1:0
   circle 12 9.4 2.25
+  key y 0:0 .2:-1.75:sine .3:-1.75 .42:0:fall .475:-.35:throw .53:0:fall 1:0
   line 4.25 17.75 19.75 17.75
+  key y 0:0 .42:0 .46:.5:out .56:0:sine 1:0
   line 6.25 20.75 17.75 20.75
+  key y 0:0 .44:0 .48:.25:out .58:0:sine 1:0
 
 icon coins in=finance tags=money,change,currency
+  motion 1800
   circle 15.25 8.75 6 line
   circle 9 14.75 6.25 over
+  key wide 0:1 .18:.06:in .36:1:out .54:.06:in .72:1:out 1:1 about=9,14.75
   line 7.9 13.4 9.25 12.4 9.25 17.1
+  key wide 0:1 .18:.06:in .36:1:out .54:.06:in .72:1:out 1:1 about=9,14.75
 
 icon coin-stack in=finance tags=money,savings,piles
+  motion 2200
   path M2.75 5a4 1.75 0 0 1 8 0v13.5a4 1.75 0 0 1-8 0z
-  path M13.25 9.5a4 1.75 0 0 1 8 0v9a4 1.75 0 0 1-8 0z
-  use commerce-coin-rims cut only=outline
-  use commerce-coin-rims cut only=duo
+  path M13.25 14v4.5a4 1.75 0 0 0 8 0V14 body
+  path M13.25 9.5a4 1.75 0 0 1 8 0v4.5a4 1.75 0 0 1-8 0z body apart
+  key y 0:0 .22:-4.5:sine .32:-4.5 .48:0:fall .54:-.6:throw .6:0:fall 1:0
+  path M2.75 5a4 1.75 0 0 0 8 0M2.75 9.5a4 1.75 0 0 0 8 0M2.75 14a4 1.75 0 0 0 8 0 cut only=outline
+  path M13.25 14a4 1.75 0 0 0 8 0 cut only=outline
+  path M13.25 9.5a4 1.75 0 0 0 8 0 cut only=outline apart
+  key y 0:0 .22:-4.5:sine .32:-4.5 .48:0:fall .54:-.6:throw .6:0:fall 1:0
+  path M2.75 5a4 1.75 0 0 0 8 0M2.75 9.5a4 1.75 0 0 0 8 0M2.75 14a4 1.75 0 0 0 8 0 cut only=duo
+  path M13.25 14a4 1.75 0 0 0 8 0 cut only=duo
+  path M13.25 9.5a4 1.75 0 0 0 8 0 cut only=duo apart
+  key y 0:0 .22:-4.5:sine .32:-4.5 .48:0:fall .54:-.6:throw .6:0:fall 1:0
   path M2.4 5.5Q6.75 8.25 11.1 5.5M2.4 10Q6.75 12.75 11.1 10M2.4 14.5Q6.75 17.25 11.1 14.5 cut only=filled
-  path M12.9 10Q17.25 12.75 21.6 10M12.9 14.5Q17.25 17.25 21.6 14.5 cut only=filled
+  path M12.9 14.5Q17.25 17.25 21.6 14.5 cut only=filled w=.75
+  path M12.9 10Q17.25 12.75 21.6 10 cut only=filled apart
+  key y 0:0 .22:-4.5:sine .32:-4.5 .48:0:fall .54:-.6:throw .6:0:fall 1:0
 
 icon wallet in=finance tags=money,payment,purse
-  path M4.5 7.25 15.6 3.4A1.5 1.5 0 0 1 17.6 4.8V7.25 line
+  motion 2200
+  path M4.5 7.25 15.6 3.4A1.5 1.5 0 0 1 17.6 4.8V7.25 line inside=0,0,24,7.25
+  key turn 0:0 .26:17 .3:15:out .34:17:sine .54:17 .78:0:out 1:0 about=4.5,7.25
   rect 2.75 7.25 18.5 13 2.5
   path M21.25 11H16.5a2.75 2.75 0 0 0 0 5.5h4.75 cut
   dot 17 13.75 1
+  key scale 0:1 .26:1 .3:.6:out .4:1:sine 1:1
 
 icon money-bag in=finance tags=wealth,sack,funds,savings
+  motion 1800
+  play wobble by=.08 about=12,21.25
   path M9.25 7C5.5 9.5 3.75 13 3.75 16.25a5 5 0 0 0 5 5h6.5a5 5 0 0 0 5-5C20.25 13 18.5 9.5 14.75 7z body
   poly 7 2.75 17 2.75 14.75 6.5 9.25 6.5 over r=1
   path M14.25 12.6c0-1-1-1.6-2.25-1.6s-2.25.6-2.25 1.6c0 2.2 4.5 1.1 4.5 3.3 0 1-1 1.6-2.25 1.6s-2.25-.6-2.25-1.6
 
 icon bank in=finance tags=institution,finance,savings
+  motion 2400
   poly 12 2.75 21.25 7.25 21.25 9.75 2.75 9.75 2.75 7.25 r=1
   line 5.5 12.5 5.5 17
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1
   line 9.85 12.5 9.85 17
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.09
   line 14.15 12.5 14.15 17
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.18
   line 18.5 12.5 18.5 17
+  key fade 0:1 .1:1 .16:.15:out .34:1 1:1 delay=.27
   line 3 20.25 21 20.25
 
 icon vault in=finance tags=bank,secure,deposit
@@ -670,35 +878,55 @@ icon vault in=finance tags=bank,secure,deposit
   line 4 17.25 2.5 17.25 line
 
 icon safe in=finance tags=lockbox,secure,savings
+  motion 2800
   rect 3.25 3 17.5 15.5 2.75
   line 7 18.5 7 21 line
   line 17 18.5 17 21 line
   circle 12 10.75 2.25 cut
   line 12 8.5 12 6.5 cut about=12,10.75 repeat=4
+  key turn 0:0 .2:135 .28:135 .46:-60 .54:-60 .7:0 1:0 about=12,10.75
 
 icon piggy-bank in=finance tags=savings,money,deposit
+  motion 1900
+  key turn 0:0 .08:-6 .18:5 .28:-5 .38:3.5 .48:-2 .58:0 1:0 ease=sine about=12,20.5
   path M6.75 17.5A7.5 6.25 0 0 1 11.25 6.25H13.5C14.3 5 15.6 4.25 17 4.25V7.75c.9.7 1.5 1.5 1.9 2.5h1.35a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H18.6c-.5.9-1.3 1.7-2.35 2.25v2.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1h-3.5v1a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z body
   path M4 11C3 10.6 2.6 9.5 2.75 8.25 line
+  key turn 0:0 .1:16 .22:-14 .34:12 .46:-8 .58:4 .7:0 1:0 ease=sine about=4,11
   line 9.75 9.75 13 9.75
   dot 16.25 11.25 1
 
 icon invoice in=finance tags=bill,payment,billing
+  motion 2000
   path M4.25 4.75a2 2 0 0 1 2-2h7.1a2 2 0 0 1 1.4.6l4.4 4.4a2 2 0 0 1 .6 1.4v10.1a2 2 0 0 1-2 2H6.25a2 2 0 0 1-2-2z
+  key y 0:0 .3:0 .34:.45:out .44:0:sine 1:0
   path M14.25 11.6c0-.95-.95-1.6-2.25-1.6s-2.25.65-2.25 1.6c0 2.15 4.5 1.05 4.5 3.2 0 .95-.95 1.6-2.25 1.6s-2.25-.65-2.25-1.6
+  key scale 0:1.35 .1:1.35 .3:1:fall 1:1 about=12,13.2
+  key fade 0:0 .1:0 .2:1 .92:1 1:0
   line 12 8.25 12 10
+  key scale 0:1.35 .1:1.35 .3:1:fall 1:1 about=12,13.2
+  key fade 0:0 .1:0 .2:1 .92:1 1:0
   line 12 16.4 12 18.15
+  key scale 0:1.35 .1:1.35 .3:1:fall 1:1 about=12,13.2
+  key fade 0:0 .1:0 .2:1 .92:1 1:0
 
 icon calculator in=finance tags=math,sums,accounting
+  motion 2000
   rect 4.25 2.75 15.5 18.5 2.5
   rect 7.75 6 8.5 3.25 .75
+  key fade 0:1 .5:1 .54:.2:out .7:1 1:1
   dot 8.25 13 1.1
+  key scale 0:1 .06:.5:out .14:1:sine 1:1
   dot 12 13 1.1
   dot 15.75 13 1.1
+  key scale 0:1 .06:.5:out .14:1:sine 1:1 delay=.32
   dot 8.25 17 1.1
   dot 12 17 1.1
+  key scale 0:1 .06:.5:out .14:1:sine 1:1 delay=.16
   dot 15.75 17 1.1
 
 icon percent in=finance tags=percentage,rate,discount
+  motion 2200
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=12,12
   line 19 5 5 19
   circle 7 7 3
   circle 17 17 3
@@ -723,21 +951,29 @@ icon scale-of-justice in=finance tags=balance,law,fairness,legal
   key turn 0:0 .14:-3 .32:3 .5:-2 .67:1 .82:0 1:0 ease=sine about=18.25,6.25 delay=.06
 
 icon contract in=finance tags=agreement,signature,legal,deal
+  motion 2600
   path M18.75 9V4.75a2 2 0 0 0-2-2H5.25a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2H8.75 body
   line 7 7 15 7
   line 7 10.75 11.5 10.75
   path M16 9.5a2 2 0 0 1 4 0V17.5l-2 3.75-2-3.75z over r=.5 at=-1.5,1 turn=45 about=18,15
+  key x 0:0 .14:-3 .2:-3 .7:0:linear 1:0
+  key y 0:0 .2:0 .27:-1.1 .34:.1 .41:-.9 .48:.1 .55:-.7 .62:.1 .7:0 1:0 ease=sine
 
 icon gold-bars in=finance tags=bullion,ingot,reserve
+  motion 2400
   poly 9.5 4.5 14.5 4.5 16 10.5 8 10.5 r=1
+  key y 0:0 .28:-2.25:sine .4:-2.25 .52:0:fall 1:0
   poly 4.25 13.5 9.25 13.5 10.75 19.5 2.75 19.5 r=1
   poly 14.75 13.5 19.75 13.5 21.25 19.5 13.25 19.5 r=1
 
 icon cheque in=finance tags=check,payment,bank
+  motion 2200
   rect 2.75 5.5 18.5 13 2.25
   line 6.25 9.5 11 9.5
   line 15.5 9.5 17.75 9.5
   path M12 15.25c1-1.75 2-1.75 2 0s1 1.5 1.75 0 1.5-1 2 0
+  key draw 0:0 .08:0 .55:1 1:1
+  key fade 0:1 .92:1 1:0
   line 6.25 14.75 8.75 14.75
 
 icon atm in=finance tags=cashpoint,withdraw,bank
@@ -778,18 +1014,27 @@ icon hand-coin in=finance tags=donate,payment,give,charity
   key y 0:0 .38:0 .5:.5 .62:0 1:0 ease=sine
 
 icon savings-jar in=finance tags=coins,tips,fund
+  motion 2000
   path M7.75 6.25C7.75 8.25 4.75 8.25 4.75 11.25V18.25a3 3 0 0 0 3 3h8.5a3 3 0 0 0 3-3V11.25C19.25 8.25 16.25 8.25 16.25 6.25z body
   rect 6.5 2.75 11 3.5 1.25 body
   line 7 6.25 17 6.25 cut
   dot 12 12.25 1.6
+  key y 0:-4.5 .06:-4.5 .24:0:fall .34:-1.1:throw .44:0:fall .49:-.25:throw .54:0:fall 1:0
+  key fade 0:0 .08:1 .92:1 1:0
   dot 9.5 16.5 1.6
+  key x 0:0 .24:0 .3:-.6:out .42:0:sine 1:0
   dot 14.5 16.5 1.6
+  key x 0:0 .24:0 .3:.6:out .42:0:sine 1:0
 
 icon chart-bar in=charts tags=horizontal,graph,ranking
+  motion 2000
   use commerce-axes
   line 7.5 6 16 6 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1
   line 7.5 11 20 11 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
   line 7.5 16 12.5 16 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
 
 icon chart-column in=charts tags=bar,graph,statistics,analytics
   motion 2000
@@ -801,19 +1046,31 @@ icon chart-column in=charts tags=bar,graph,statistics,analytics
   key tall 0:1 .15:.2 .42:1:back 1:1 about=18.875,20.25 delay=.16
 
 icon chart-column-grouped in=charts tags=comparison,cluster,graph
-  line 4.75 12.25 4.75 16 w=1.7
-  line 8.75 5 8.75 16 w=1.7
-  line 15.25 8.25 15.25 16 w=1.7
-  line 19.25 13.25 19.25 16 w=1.7
+  motion 2000
+  line 4.75 16 4.75 12.25 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 8.75 16 8.75 5 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.05
+  line 15.25 16 15.25 8.25 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+  line 19.25 16 19.25 13.25 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.21
   line 2.75 20.25 21.25 20.25
 
 icon chart-column-stacked in=charts tags=composition,graph,parts
+  motion 2000
   rect 3 9 4.25 3.75 1
+  key tall 0:1 .15:.4 .42:1:back 1:1 about=5.125,20.25
   rect 3 15.5 4.25 4.75 1
+  key tall 0:1 .15:.4 .42:1:back 1:1 about=5.125,20.25
   rect 9.85 3.75 4.25 5.5 1
+  key tall 0:1 .15:.4 .42:1:back 1:1 about=12,20.25 delay=.08
   rect 9.85 12 4.25 8.25 1
+  key tall 0:1 .15:.4 .42:1:back 1:1 about=12,20.25 delay=.08
   rect 16.75 7 4.25 7.5 1
+  key tall 0:1 .15:.4 .42:1:back 1:1 about=18.875,20.25 delay=.16
   rect 16.75 17.25 4.25 3 1 full
+  key tall 0:1 .15:.4 .42:1:back 1:1 about=18.875,20.25 delay=.16
 
 icon chart-line in=charts tags=graph,series,analytics
   motion 1800
@@ -823,17 +1080,27 @@ icon chart-line in=charts tags=graph,series,analytics
   key fade 0:1 .88:1 1:0
 
 icon chart-line-multi in=charts tags=series,compare,graph
+  motion 2200
   use commerce-axes
   line 7.25 11 10.75 6 14.5 9 20 4.5 r=.75
+  play draw during=0,.8
+  key fade 0:1 .9:1 1:0
   line 7.25 16 11.5 12.75 15 15.5 20 11 r=.75
+  play draw during=.15,.95
+  key fade 0:1 .9:1 1:0
 
 icon chart-area in=charts tags=graph,volume,filled
+  motion 2000
   use commerce-axes
   path M7.25 16.5V12l3.5-5 4 3.75L20 6v10.5z body r=.75
+  key tall 0:1 .16:.45 .46:1:back 1:1 about=13,16.5
 
 icon chart-area-stacked in=charts tags=layers,composition,graph
+  motion 2200
   path M2.75 14.5 8 7.5l5 3.5 8.25-7v14.25a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2z body
+  key tall 0:1 .18:.5 .48:1:back 1:1 about=12,20.25
   line 2.75 18 8.25 13 13 16 21.25 10.25
+  key tall 0:1 .18:.5 .48:1:back 1:1 about=12,20.25
 
 icon chart-pie in=charts tags=share,percentage,graph
   motion 2000
@@ -843,57 +1110,97 @@ icon chart-pie in=charts tags=share,percentage,graph
   key y 0:0 .22:-1:back .6:-1 .8:0:sine 1:0
 
 icon chart-donut in=charts tags=ring,share,percentage
+  motion 3200
   circle 12 12 9.25
   circle 12 12 3.75
   line 12 2.75 12 8.25
   line 15.75 12 21.25 12
+  key turn 0:0 .32:-90 .38:-90 .6:0:sine 1:0 about=12,12
   line 9.35 14.65 5.45 18.55
+  key turn 0:0 .32:-225 .38:-225 .85:0:sine 1:0 about=12,12
 
 icon chart-scatter in=charts tags=correlation,points,plot
+  motion 2200
   use commerce-axes
   dot 8 15.5 1.25
+  key scale 0:1 .12:0:in .2:0 .34:1:back 1:1
   dot 10.25 10.5 1.25
+  key scale 0:1 .12:0:in .2:0 .34:1:back 1:1 delay=.08
   dot 14 13.5 1.25
+  key scale 0:1 .12:0:in .2:0 .34:1:back 1:1 delay=.13
   dot 15 7 1.25
+  key scale 0:1 .12:0:in .2:0 .34:1:back 1:1 delay=.24
   dot 19 9.75 1.25
+  key scale 0:1 .12:0:in .2:0 .34:1:back 1:1 delay=.31
 
 icon chart-bubble in=charts tags=scatter,size,plot
+  motion 2200
   use commerce-axes
   circle 9.75 13.5 2.5
+  key scale 0:1 .16:.45 .4:1.1:out .52:1 1:1 ease=sine
   circle 16.75 7.5 3.5
+  key scale 0:1 .16:.6 .4:1.08:out .52:1 1:1 ease=sine delay=.14
   dot 17 15.5 1.4
+  key scale 0:1 .16:.45 .4:1.25:out .52:1 1:1 ease=sine delay=.26
 
 icon chart-radar in=charts tags=spider,skills,comparison
+  motion 2400
   ngon 12 12.5 9.5 5 r=.75
   poly 12 7.75 16 11.25 14.25 16.25 9.25 15.5 8.75 11.25 r=.5
+  key wide 0:1 .2:.6 .42:1.12 .62:.95 .76:1 1:1 ease=sine about=12,12.5
+  key tall 0:1 .2:1.12 .42:.65 .62:1.08 .76:1 1:1 ease=sine about=12,12.5
 
 icon chart-funnel in=charts tags=conversion,sales,pipeline
+  motion 1900
   path M4.25 3.75h15.5a1.25 1.25 0 0 1 1.2 1.65l-1 3.1H4.05l-1-3.1a1.25 1.25 0 0 1 1.2-1.65z body
+  key y 0:0 .12:.9:out .3:0:sine 1:0
+  key fade 0:1 .1:.45 .3:1 1:1
   path M5.5 11.5h13l-1.25 3.75H6.75z body r=.5
+  key y 0:0 .12:.9:out .3:0:sine 1:0 delay=.12
+  key fade 0:1 .1:.45 .3:1 1:1 delay=.12
   path M8.25 18.25h7.5l-.7 1.9a1 1 0 0 1-.95.6H9.9a1 1 0 0 1-.95-.6z body
+  key y 0:0 .12:.9:out .3:0:sine 1:0 delay=.24
+  key fade 0:1 .1:.45 .3:1 1:1 delay=.24
 
 icon chart-gantt in=charts tags=schedule,timeline,project
+  motion 2400
   rect 2.75 3.75 9.5 4 1.5
+  key wide 0:1 .12:.35 .3:1:out 1:1 about=2.75,12
   rect 7.75 10 9.5 4 1.5
+  key wide 0:1 .12:.35 .3:.35 .48:1:out 1:1 about=7.75,12
   rect 12.75 16.25 8.5 4 1.5
+  key wide 0:1 .12:.35 .48:.35 .66:1:out 1:1 about=12.75,12
 
 icon chart-candlestick in=charts tags=trading,stocks,ohlc,market
+  motion 2400
   rect 3.75 8.75 4 7.5 1
+  key y 0:0 .16:-1.75 .34:.75 .5:-.75 .66:0 1:0 ease=sine
   line 5.75 5.5 5.75 8.75 line
+  key y 0:0 .16:-1.75 .34:.75 .5:-.75 .66:0 1:0 ease=sine
   line 5.75 16.25 5.75 21 line
+  key y 0:0 .16:-1.75 .34:.75 .5:-.75 .66:0 1:0 ease=sine
   rect 10 6 4 6 1
+  key y 0:0 .16:2.5 .34:-.5 .5:1.25 .66:0 1:0 ease=sine delay=.06
   line 12 2.75 12 6 line
+  key y 0:0 .16:2.5 .34:-.5 .5:1.25 .66:0 1:0 ease=sine delay=.06
   line 12 12 12 16.5 line
+  key y 0:0 .16:2.5 .34:-.5 .5:1.25 .66:0 1:0 ease=sine delay=.06
   rect 16.25 10.75 4 7 1
+  key y 0:0 .16:-3 .34:1.5 .5:-1 .66:0 1:0 ease=sine delay=.12
   line 18.25 7 18.25 10.75 line
+  key y 0:0 .16:-3 .34:1.5 .5:-1 .66:0 1:0 ease=sine delay=.12
   line 18.25 17.75 18.25 20 line
+  key y 0:0 .16:-3 .34:1.5 .5:-1 .66:0 1:0 ease=sine delay=.12
 
 icon chart-treemap in=charts tags=hierarchy,proportion,blocks
+  motion 2600
   rect 3 3 18 18 2.5
   line 11.5 3 11.5 21
   line 11.5 11.5 21 11.5
   line 16.5 11.5 16.5 21
+  key x 0:0 .28:1.25 .44:1.25 .64:-1 .78:0:sine 1:0
   line 3 15 11.5 15
+  key y 0:0 .2:-4 .36:-4 .56:1 .7:0:sine 1:0
 
 icon chart-gauge in=charts tags=meter,speed,performance,gauge,benchmark,fast
   motion 2200
@@ -903,38 +1210,61 @@ icon chart-gauge in=charts tags=meter,speed,performance,gauge,benchmark,fast
   dot 12 13.75 1.75
 
 icon chart-heatmap in=charts tags=matrix,density,grid
+  motion 2400
   rect 3.5 3.5 4 4 1 line
   rect 10 3.5 4 4 1 full
+  key fade 0:1 .14:.15 .34:1 1:1 ease=sine
   rect 16.5 3.5 4 4 1 line
   rect 3.5 10 4 4 1 full
+  key fade 0:1 .14:.15 .34:1 1:1 ease=sine delay=.31
   rect 10 10 4 4 1 full
+  key fade 0:1 .14:.15 .34:1 1:1 ease=sine delay=.44
   rect 16.5 10 4 4 1 line
   rect 3.5 16.5 4 4 1 line
   rect 10 16.5 4 4 1 line
   rect 16.5 16.5 4 4 1 full
+  key fade 0:1 .14:.15 .34:1 1:1 ease=sine delay=.17
 
 icon chart-histogram in=charts tags=distribution,frequency,bins
+  motion 2000
   path M2.75 20.25V16.5a1 1 0 0 1 1-1h2.7V10a1 1 0 0 1 1-1h2.7V4.75a1 1 0 0 1 1-1h1.7a1 1 0 0 1 1 1V9h2.7a1 1 0 0 1 1 1v5.5h2.7a1 1 0 0 1 1 1v3.75z only=outline
+  key tall 0:1 .16:.45 .46:1:back 1:1 about=12,20.25
   path M2.75 20.25V16.5a1 1 0 0 1 1-1h2.7V10a1 1 0 0 1 1-1h2.7V4.75a1 1 0 0 1 1-1h1.7a1 1 0 0 1 1 1V9h2.7a1 1 0 0 1 1 1v5.5h2.7a1 1 0 0 1 1 1v3.75z only=duo
+  key tall 0:1 .16:.45 .46:1:back 1:1 about=12,20.25
   path M6.45 15.5v4.75M10.15 9v11.25M13.85 9v11.25M17.55 15.5v4.75 cut only=outline
+  key tall 0:1 .16:.45 .46:1:back 1:1 about=12,20.25
   path M6.45 15.5v4.75M10.15 9v11.25M13.85 9v11.25M17.55 15.5v4.75 cut only=duo
+  key tall 0:1 .16:.45 .46:1:back 1:1 about=12,20.25
   rect 2 14.75 3.05 6.25 1 full only=filled w=0 mirror=12
+  key tall 0:1 .16:.45 .46:1:back 1:1 about=12,20.25
   rect 6.25 8.25 3.05 12.75 1 full only=filled w=0 mirror=12
+  key tall 0:1 .16:.45 .46:1:back 1:1 about=12,20.25
   rect 10.5 3 3 18 1 full only=filled w=0
+  key tall 0:1 .16:.45 .46:1:back 1:1 about=12,20.25
 
 icon chart-waterfall in=charts tags=cumulative,bridge,profit
+  motion 2200
   line 4.25 16.25 4.25 12.5 w=1.8
+  key draw 0:1 .15:.3 .42:1:out 1:1
   line 9.4 11 9.4 5.25 w=1.8
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.1
   line 14.6 5.25 14.6 8.25 w=1.8
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.2
   line 19.75 16.25 19.75 9.5 w=1.8
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.3
   line 2.75 20.25 21.25 20.25
 
 icon chart-sankey in=charts tags=flow,energy,allocation
+  motion 2400
   line 3 6 3 18
   line 21 3.5 21 8.5
+  key draw 0:1 .12:0:in .4:0 .56:1:out 1:1
   line 21 15.5 21 20.5
+  key draw 0:1 .12:0:in .4:0 .56:1:out 1:1
   path M6 6.25C11 6.25 13 3.75 18 3.75V8.25C13 8.25 11 10.25 6 10.25z
+  key wide 0:1 .15:.3 .5:1:out 1:1 about=6,12
   path M6 17.75C11 17.75 13 20.25 18 20.25V15.75C13 15.75 11 13.75 6 13.75z
+  key wide 0:1 .15:.3 .5:1:out 1:1 about=6,12
 
 icon trend-up in=charts tags=increase,rise,growth,stocks
   motion 2000
@@ -949,26 +1279,45 @@ icon trend-up in=charts tags=increase,rise,growth,stocks
   key scale 0:0 .05:0 .2:.5 .4:.5 .65:1 1:1 ease=linear about=21.25,6.75
 
 icon trend-down in=charts tags=decrease,loss,decline,stocks
+  motion 2000
   line 2.75 6.75 8.75 12.75 12.75 8.75 21 17 r=.75
+  key draw 0:0 .049:0 .05:.1667 .65:1 1:1 ease=linear
+  key fade 0:0 .05:1 .9:1 1:0
   line 15 17.25 21.25 17.25 21.25 11
+  key fade 0:0 .05:1 .9:1 1:0
+  key x 0:-18.25 .05:-18.25 .247:-12.25 .379:-8.25 .65:0 1:0 ease=linear
+  key y 0:-10.25 .05:-10.25 .247:-4.25 .379:-8.25 .65:0 1:0 ease=linear
+  key turn 0:0 .22:0 .27:-90 .355:-90 .42:0 1:0 ease=linear about=21.25,17.25
+  key scale 0:0 .05:0 .2:.5 .4:.5 .65:1 1:1 ease=linear about=21.25,17.25
 
 icon coin-purse in=finance tags=pouch,change,money
+  motion 1900
   path M5.5 10C3.75 11.75 2.75 13.75 2.75 15.75a4.75 4.75 0 0 0 4.75 4.75h9a4.75 4.75 0 0 0 4.75-4.75c0-2-1-4-2.75-5.75z body
   path M5.5 10V9A3.25 3.25 0 0 1 8.75 5.75h6.5A3.25 3.25 0 0 1 18.5 9v1 line
+  key tall 0:1 .22:1.18:sine .32:1.18 .4:.94:fall .5:1:sine 1:1 about=12,10
   dot 12 4.25 1.5
+  key y 0:0 .22:-.77:sine .32:-.77 .4:.26:fall .5:0:sine 1:0
   path M7.5 13.5h9 cut
 
 icon mortgage in=finance tags=homeloan,house,percent,property
+  motion 2200
   path M3.75 10.4a2 2 0 0 1 .75-1.55l6.25-5.1a2 2 0 0 1 2.5 0l6.25 5.1a2 2 0 0 1 .75 1.55v8.35a2 2 0 0 1-2 2H5.75a2 2 0 0 1-2-2z
   line 14.75 10.5 9.25 16.75
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=12,13.64
   dot 9.4 11.4 1.3
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=12,13.64
   dot 14.6 15.9 1.3
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=12,13.64
 
 icon tax in=finance tags=duty,vat,filing,percent
+  motion 2200
   path M5 2.75h14v18.5l-3.5-2-3.5 2-3.5-2-3.5 2z r=1
   line 14.75 7 9.25 13.75
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=12,10.38
   dot 9.25 7.75 1.3
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=12,10.38
   dot 14.75 13 1.3
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=12,10.38
 
 icon investment in=finance tags=growth,plant,returns,portfolio
   motion 2800
@@ -985,38 +1334,58 @@ icon investment in=finance tags=growth,plant,returns,portfolio
   path M4.75 15.25v3.25c0 1.4 3.25 2.5 7.25 2.5s7.25-1.1 7.25-2.5v-3.25 line
 
 icon payday in=finance tags=salary,calendar,wage
+  motion 1800
   rect 3.5 4.75 17 16 2.5
   line 8 2.75 8 6.75
   line 16 2.75 16 6.75
   path M14.4 11.6c0-.95-1-1.6-2.4-1.6s-2.4.65-2.4 1.6c0 2.15 4.8 1.05 4.8 3.2 0 .95-1 1.6-2.4 1.6s-2.4-.65-2.4-1.6
+  key wide 0:1 .18:.06:in .36:1:out .54:.06:in .72:1:out 1:1 about=12,13.2
   line 12 8.75 12 10
+  key wide 0:1 .18:.06:in .36:1:out .54:.06:in .72:1:out 1:1 about=12,13.2
   line 12 16.4 12 17.65
+  key wide 0:1 .18:.06:in .36:1:out .54:.06:in .72:1:out 1:1 about=12,13.2
 
 icon treasure-chest in=finance tags=gold,reward,loot
-  path M8 4H16A5.25 5.25 0 0 1 21.25 9.25V11H2.75V9.25A5.25 5.25 0 0 1 8 4z
+  motion 2600
+  path M8 4H16A5.25 5.25 0 0 1 21.25 9.25V11H2.75V9.25A5.25 5.25 0 0 1 8 4z apart
+  key turn 0:0 .24:-9:out .56:-9 .7:0:fall .76:-1:throw .82:0:fall 1:0 about=2.75,11
   path M2.75 11H21.25V18a2.25 2.25 0 0 1-2.25 2.25H5a2.25 2.25 0 0 1-2.25-2.25z body
   line 2.75 11 21.25 11 cut
   rect 10 9.25 4 5.25 1 full over w=0
 
 icon price-drop in=finance tags=reduced,cheaper,markdown
+  motion 1700
   path M10.7 3.35a2 2 0 0 1 2.6 0l4.5 3.9a2.5 2.5 0 0 1 .86 1.88V18.75a2.5 2.5 0 0 1-2.5 2.5H7.84a2.5 2.5 0 0 1-2.5-2.5V9.13a2.5 2.5 0 0 1 .86-1.88z
   dot 12 7 1.2
   line 12 10.75 12 17.5
+  key y 0:0 .12:-1.25:sine .28:1.4:fall .4:1.4 .62:0 1:0
   line 9.25 14.75 12 17.5 14.75 14.75
+  key y 0:0 .12:-1.25:sine .28:1.4:fall .4:1.4 .62:0 1:0
 
 icon chart-polar in=charts tags=rose,wind,sectors
+  motion 2200
   path M10.5 10.5V2.75A7.75 7.75 0 0 0 2.75 10.5z body
+  key scale 0:1 .16:.45 .44:1:back 1:1 about=12,12
   path M13.5 10.5V5.25A5.25 5.25 0 0 1 18.75 10.5z body
+  key scale 0:1 .16:.45 .44:1:back 1:1 about=12,12 delay=.08
   path M13.5 13.5V21.25A7.75 7.75 0 0 0 21.25 13.5z body
+  key scale 0:1 .16:.45 .44:1:back 1:1 about=12,12 delay=.16
   path M10.5 13.5V18.75A5.25 5.25 0 0 1 5.25 13.5z body
+  key scale 0:1 .16:.45 .44:1:back 1:1 about=12,12 delay=.24
 
 icon chart-sunburst in=charts tags=hierarchy,rings,radial
+  motion 2400
   dot 12 12 2.75
   arc 12 12 6 -80 60
+  key scale 0:1 .2:.8 .28:.8 .48:1:back 1:1 about=12,12
   arc 12 12 6 95 235
+  key scale 0:1 .2:.8 .28:.8 .48:1:back 1:1 about=12,12
   arc 12 12 9.25 -90 -25
+  key scale 0:1 .2:.7 .36:.7 .62:1:back 1:1 about=12,12
   arc 12 12 9.25 5 80
+  key scale 0:1 .2:.7 .36:.7 .62:1:back 1:1 about=12,12
   arc 12 12 9.25 110 175
+  key scale 0:1 .2:.7 .36:.7 .62:1:back 1:1 about=12,12
 
 icon chart-radial in=charts tags=rings,progress,activity
   motion 2000
@@ -1031,47 +1400,82 @@ icon chart-radial in=charts tags=rings,progress,activity
   key fade 0:1 .9:1 1:0
 
 icon chart-box-plot in=charts tags=quartile,whisker,statistics
+  motion 2400
   rect 4 8 5.5 8.5 1.25
   line 4 12.75 9.5 12.75
+  key y 0:0 .18:-2 .42:1 .58:0:sine 1:0
   line 6.75 3.75 6.75 8 line
+  key tall 0:1 .18:.3 .42:1:back 1:1 about=6.75,8
   line 6.75 16.5 6.75 20.25 line
+  key tall 0:1 .18:.3 .42:1:back 1:1 about=6.75,16.5
   rect 14.5 6.25 5.5 7.5 1.25
   line 14.5 9.5 20 9.5
+  key y 0:0 .18:1.6 .42:-.6 .58:0:sine 1:0 delay=.1
   line 17.25 2.75 17.25 6.25 line
+  key tall 0:1 .18:.3 .42:1:back 1:1 about=17.25,6.25 delay=.1
   line 17.25 13.75 17.25 18.75 line
+  key tall 0:1 .18:.3 .42:1:back 1:1 about=17.25,13.75 delay=.1
 
 icon chart-pyramid in=charts tags=hierarchy,levels,segments
+  motion 2000
   path M12 2.9 20.9 18.9a1 1 0 0 1-.9 1.5H4a1 1 0 0 1-.9-1.5z
+  key tall 0:1 .18:.55 .5:1:back 1:1 about=12,20.4
   line 8.9 8.75 15.1 8.75
+  key tall 0:1 .18:.55 .5:1:back 1:1 about=12,20.4
   line 5.7 14.5 18.3 14.5
+  key tall 0:1 .18:.55 .5:1:back 1:1 about=12,20.4
 
 icon chart-venn in=charts tags=overlap,intersection,sets,set,math
+  motion 2600
   circle 9 12 6.25 line
+  key x 0:0 .26:.9 .44:.9 .74:0 1:0
   circle 15 12 6.25 line
+  key x 0:0 .26:-.9 .44:-.9 .74:0 1:0
   path M12 6.86A5.95 5.95 0 0 1 12 17.14A5.95 5.95 0 0 1 12 6.86z full w=0
+  key wide 0:1 .26:1.305 .44:1.305 .74:1 1:1 about=12,12
+  key tall 0:1 .26:1.083 .44:1.083 .74:1 1:1 about=12,12
 
 icon chart-step in=charts tags=stairs,discrete,levels
+  motion 1900
   use commerce-axes
   path M7.25 16.25V13.5a.75.75 0 0 1 .75-.75h3.25V9.25A.75.75 0 0 1 12 8.5h3.25V5.5a.75.75 0 0 1 .75-.75h4.25 line
+  play draw
+  key fade 0:1 .88:1 1:0
 
 icon chart-lollipop in=charts tags=dots,comparison,ranking
+  motion 2200
   line 2.75 20.5 21.25 20.5
   line 5 20.5 5 14.5 line
+  key tall 0:1 .15:.2 .42:1:back 1:1 about=5,20.5
   circle 5 12.25 2.25
+  key y 0:0 .15:4.8 .42:0:back 1:0
   line 12 20.5 12 7.75 line
+  key tall 0:1 .15:.2 .42:1:back 1:1 about=12,20.5 delay=.08
   circle 12 5.5 2.25
+  key y 0:0 .15:10.2 .42:0:back 1:0 delay=.08
   line 19 20.5 19 11.5 line
+  key tall 0:1 .15:.2 .42:1:back 1:1 about=19,20.5 delay=.16
   circle 19 9.25 2.25
+  key y 0:0 .15:7.2 .42:0:back 1:0 delay=.16
 
 icon chart-combo in=charts tags=bar,line,mixed,pareto
-  line 5 16.5 5 20 w=1.7
-  line 12 13.75 12 20 w=1.7
-  line 19 11 19 20 w=1.7
+  motion 2400
+  line 5 20 5 16.5 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 12 20 12 13.75 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.06
+  line 19 20 19 11 w=1.7
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.12
   line 4 11.25 9.5 5.75 13.75 8.75 20 3.75 r=.75
+  key draw 0:0 .2:0 .7:1 1:1
+  key fade 0:1 .9:1 1:0
 
 icon chart-bell-curve in=charts tags=normal,distribution,gaussian
+  motion 2200
   path M2.75 17c4.5 0 5-13.25 9.25-13.25S16.75 17 21.25 17 body
+  key tall 0:1 .18:.5 .5:1:back 1:1 about=12,17
   line 12 3.75 12 17 cut
+  key tall 0:1 .18:.5 .5:1:back 1:1 about=12,17
   line 2.75 20.25 21.25 20.25
 
 icon growth in=charts tags=increase,bars,progress,revenue
@@ -1115,6 +1519,11 @@ icon target in=charts tags=goal,aim,objective,kpi,bullseye,arrow,archery,sport
   key fade 0:0 .1:1 .9:1 1:0
 
 icon star-medal in=commerce tags=military,honor,decoration,bravery
+  motion 2000
   path M7 2.75h10l-1.5 5h-7z r=.75
+  play ring by=8 about=12,2.75
   line 12 2.75 12 7.75
+  play ring by=8 about=12,2.75
   star 12 16.25 6.5 3.1 5 r=.75
+  play ring by=8 about=12,2.75
+  play ring by=6 about=12,8.5 delay=.05
