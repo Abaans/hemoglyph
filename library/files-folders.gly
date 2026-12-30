@@ -1,0 +1,1295 @@
+part files-folders-cube
+  ngon 12 14.75 4.25 6 r=.5
+  path M8.4 12.7L12 14.75L15.6 12.7M12 14.75V18.9
+
+part files-folders-virus
+  circle 12 14.75 2.4 full w=0
+  line 12 12.5 12 10.75 about=12,14.75 repeat=8
+
+part files-folders-bust
+  circle 12 11.9 1.9 full w=0
+  path M8.25 18.5C8.25 16.25 9.6 14.9 12 14.9S15.75 16.25 15.75 18.5z full r=.5 w=0
+
+part files-folders-page-small
+  path M4.25 2.75H7.5L10.75 6V10.5A1.5 1.5 0 0 1 9.25 12H4.25A1.5 1.5 0 0 1 2.75 10.5V4.25A1.5 1.5 0 0 1 4.25 2.75z r=.5
+  line 5.5 8.75 8 8.75
+
+part files-folders-page-tiny
+  path M4.75 2.5H7.25L10 5.25V9.75A1.25 1.25 0 0 1 8.75 11H4.75A1.25 1.25 0 0 1 3.5 9.75V3.75A1.25 1.25 0 0 1 4.75 2.5z r=.5
+  line 5.9 8 7.6 8
+
+icon file-video in=files tags=movie,film,clip,mp4,play
+  motion 1700
+  use office-page
+  poly 9.75 11.25 15.75 14.75 9.75 18.25 full r=1 w=0
+  key x 0:0 .1:0 .24:-1:sine .42:1:out .58:0:sine 1:0
+
+icon file-font in=files tags=typeface,otf,ttf,type,letter
+  motion 2400
+  use office-page
+  line 8.5 18 12 10.75 15.5 18 r=.5
+  key draw 0:1 .06:0:hold .12:0 .46:1:sine 1:1
+  key fade 0:1 .06:0:hold .12:1 1:1
+  line 9.8 15.5 14.2 15.5
+  key draw 0:1 .06:0:hold .48:0 .64:1:out 1:1
+  key fade 0:1 .06:0:hold .48:0 .5:1 1:1
+
+icon file-vector in=files tags=svg,bezier,illustration,path,artwork
+  motion 2400
+  use office-page
+  path M9 16.75C9 12.25 15 17.25 15 12.75
+  key draw 0:1 .1:1 .14:.2:hold .6:1:sine 1:1
+  key fade 0:1 .1:1 .13:0 .15:0 .2:1 1:1
+  rect 7.5 15.75 3 3 .5 full w=0
+  key scale 0:1 .06:1 .13:1.3:out .24:1:sine 1:1 about=9,17.25
+  rect 13.5 10.75 3 3 .5 full w=0
+  key scale 0:1 .56:1 .64:1.3:out .76:1:sine 1:1 about=15,12.25
+
+icon file-3d in=files tags=model,obj,mesh,cube,cad
+  motion 1700
+  use office-page
+  use files-folders-cube
+  key y 0:0 .1:0 .26:-1.75:throw .42:0:fall .5:-.5:throw .58:0:fall 1:0
+
+icon file-database in=files tags=sql,data,records,table,dump
+  motion 2200
+  use office-page
+  path M8.5 12.25V17.25C8.5 18.1 10 18.75 12 18.75S15.5 18.1 15.5 17.25V12.25 cut
+  path M8.5 14.75C8.5 15.6 10 16.25 12 16.25S15.5 15.6 15.5 14.75 cut w=.75
+  key y 0:0 .08:0 .28:-2 .36:-2 .6:0:out 1:0
+  ellipse 12 12.25 3.5 1.4 full
+
+icon file-presentation in=files tags=slides,deck,slideshow,keynote,pitch
+  motion 2400
+  use office-page
+  path M9.9 18.5L12 16L14.1 18.5
+  rect 8.5 11 7 5 .5 full w=0
+  key tall 0:1 .08:1 .28:.2:in .38:.2 .62:1.05:out .72:1:sine 1:1 about=12,11
+  line 7.75 11 16.25 11
+
+icon file-ebook in=files tags=epub,book,reader,novel,digital-book
+  motion 2400
+  use office-page
+  path M12 12.5C10.9 11.6 9.6 11.25 7.75 11.25V17C9.6 17 10.9 17.4 12 18.25z
+  key wide 0:1 .1:1 .34:.45:sine .46:.45 .7:1:sine 1:1 about=12,15
+  path M12 12.5C13.1 11.6 14.4 11.25 16.25 11.25V17C14.4 17 13.1 17.4 12 18.25z
+  key wide 0:1 .1:1 .34:.45:sine .46:.45 .7:1:sine 1:1 about=12,15
+  line 12 12.25 12 18.5 line only=filled
+
+icon file-email in=files tags=eml,message,mail,saved-mail,envelope
+  motion 2000
+  use office-page
+  rect 7.75 11.5 8.5 6.5 1
+  line 8 12 12 15 16 12 r=.5
+  key tall 0:1 .1:1 .28:.25:sine .46:.25 .64:1.1:out .74:1:sine 1:1 about=12,12
+
+icon contact-file in=files tags=vcard,person,profile,address,resume
+  motion 2000
+  use office-page
+  circle 12 11.9 1.9 full w=0
+  key y 0:0 .1:-.9:out .24:.2:sine .34:0:sine 1:0
+  path M8.25 18.5C8.25 16.25 9.6 14.9 12 14.9S15.75 16.25 15.75 18.5z full r=.5 w=0
+  key tall 0:1 .06:1 .17:1.12:out .3:.97:sine .4:1:sine 1:1 about=12,18.5
+
+icon encrypted-file in=files tags=keyhole,secret,private,protected,cipher
+  motion 2200
+  use office-page
+  path M12 11.25a2.1 2.1 0 0 1 1.15 3.85L13.9 18.25H10.1L10.85 15.1A2.1 2.1 0 0 1 12 11.25z full r=.4 w=0
+  key turn 0:0 .12:0 .36:90:sine .56:90 .8:0:sine 1:0 about=12,14.5
+
+icon file-map in=files tags=location,gps,route,geodata,pin
+  motion 1800
+  use office-page
+  path M12 19C9.75 17 8.5 15.5 8.5 14a3.5 3.5 0 0 1 7 0C15.5 15.5 14.25 17 12 19z full w=0
+  key y 0:0 .1:0 .28:-1.75:throw .46:0:fall .54:-.5:throw .62:0:fall 1:0
+  dot 12 14 1.25 cut only=outline
+  key y 0:0 .1:0 .28:-1.75:throw .46:0:fall .54:-.5:throw .62:0:fall 1:0
+  dot 12 14 1.25 cut only=duo
+  key y 0:0 .1:0 .28:-1.75:throw .46:0:fall .54:-.5:throw .62:0:fall 1:0
+  dot 12 14 1.4 body only=filled
+  key y 0:0 .1:0 .28:-1.75:throw .46:0:fall .54:-.5:throw .62:0:fall 1:0
+
+icon file-formula in=files tags=math,equation,sum,sigma,calculation
+  motion 2300
+  use office-page
+  line 15 13 15 11.5 9 11.5 12.25 15 9 18.5 15 18.5 15 17 r=.25
+  key draw 0:1 .06:0:hold .12:0 .62:1:sine 1:1
+  key fade 0:1 .06:0:hold .12:1 1:1
+
+icon file-binary in=files tags=executable,exe,bin,machine-code,program
+  motion 2400
+  use office-page
+  rect 7.75 11.5 3.5 6.5 1.75
+  key wide 0:1 .1:1 .22:0:in .34:1:out 1:1 about=9.5,14.75
+  line 13.75 12.75 15.25 11.5 15.25 18
+  key wide 0:1 .28:1 .4:0:in .52:1:out 1:1 about=14.75,14.75
+
+icon disc-image-file in=files tags=iso,dmg,cd-image,mount,installer
+  motion 2200
+  use office-page
+  circle 12 14.5 4
+  dot 12 14.5 1.1
+  arc 12 14.5 2.4 200 270 w=.75
+  key turn 0:0 .08:0 .7:360 1:360 about=12,14.5
+
+icon infected-file in=files tags=malware,virus,quarantine,threat,trojan
+  motion 2200
+  use office-page
+  use files-folders-virus
+  key turn 0:0 .1:0 .26:20:sine .42:-14:sine .56:8:sine .68:0:sine 1:0 about=12,14.75
+  key scale 0:1 .1:1 .26:1.12:sine .42:.95:sine .56:1.05:sine .68:1:sine 1:1 about=12,14.75
+
+icon plugin-file in=files tags=extension,add-on,module,puzzle,component
+  motion 1900
+  use office-page
+  path M8 12.5H9.75A1.5 1.5 0 1 1 12.25 12.5H14V14.25A1.5 1.5 0 1 1 14 16.75V18.5H8z full r=.5 w=0
+  key x 0:0 .1:0 .28:1.5:sine .42:1.5 .54:-.4:in .64:0:sine 1:0
+
+icon unknown-file in=files tags=question,unrecognized,no-format,help,mystery
+  motion 2000
+  use office-page
+  path M9.75 12.75a2.25 2.25 0 1 1 3.4 1.95C12.35 15.15 12 15.5 12 16.25
+  key turn 0:0 .1:0 .24:-14:sine .42:12:sine .58:-6:sine .7:0:sine 1:0 about=12,18.75
+  dot 12 18.75 .9 held
+
+icon glitched-file in=files tags=corrupt,damaged,data-error,unreadable,broken
+  motion 1700
+  path M6 2.75H11.65L17.25 8.35V11H20.25V15H17.25V19A2.25 2.25 0 0 1 15 21.25H6A2.25 2.25 0 0 1 3.75 19V15H6.75V11H3.75V5A2.25 2.25 0 0 1 6 2.75z r=.25
+  path M11.25 3V6.75A1.75 1.75 0 0 0 13 8.5H17 cut
+  play shake by=1 during=.1,.55
+
+icon temporary-file in=files tags=temp,vanishing,self-destruct,expire,pixels
+  motion 2400
+  path M11.25 21.25H7.25A2.25 2.25 0 0 1 5 19V5A2.25 2.25 0 0 1 7.25 2.75H12.9L19 8.85V11.5 line only=outline r=.5
+  path M11.25 21.25H7.25A2.25 2.25 0 0 1 5 19V5A2.25 2.25 0 0 1 7.25 2.75H12.9L19 8.85V11.5 line only=duo r=.5
+  path M11 21.25H7.25A2.25 2.25 0 0 1 5 19V5A2.25 2.25 0 0 1 7.25 2.75H12.9L19 8.85V12.5H15.25V16.5H11z body only=filled r=.5
+  path M12.75 3V7.25A1.75 1.75 0 0 0 14.5 9H18.75 cut
+  rect 14 14.25 2.75 2.75 .5 full w=0
+  key x 0:0 .15:0 .5:1:in .52:-.5:hold .7:0:out 1:0
+  key fade 0:1 .15:1 .45:0 .52:0 .7:1 1:1
+  rect 14 18.75 2.5 2.5 .5 full w=0
+  key y 0:0 .1:0 .4:1:in .42:-.5:hold .6:0:out 1:0
+  key fade 0:1 .1:1 .36:0 .42:0 .6:1 1:1
+  rect 18.25 16.25 2.25 2.25 .5 full w=0
+  key x 0:0 .05:0 .35:1.25:in .37:-.5:hold .55:0:out 1:0
+  key fade 0:1 .05:1 .3:0 .37:0 .55:1 1:1
+
+icon page-curl in=files tags=curled-corner,turn-page,peel,flip,sheet
+  motion 2400
+  path M12.75 21.25H7.25A2.25 2.25 0 0 1 5 19V5A2.25 2.25 0 0 1 7.25 2.75H16.75A2.25 2.25 0 0 1 19 5V15z r=.5
+  path M12.75 21.25C13.75 19 13.75 17.25 13 14.75C15 15.5 17 15.75 19 15z body only=outline r=.5
+  key scale 0:1 .1:1 .4:1.25:sine .55:1.25 .8:1:sine 1:1 about=16,18.2
+  path M12.75 21.25C13.75 19 13.75 17.25 13 14.75C15 15.5 17 15.75 19 15z body only=duo r=.5
+  key scale 0:1 .1:1 .4:1.25:sine .55:1.25 .8:1:sine 1:1 about=16,18.2
+  path M12.25 21.25C13.25 19 13.25 17 12.5 14C14.75 14.9 17 15.1 19 14.25 cut only=filled r=.5
+  key scale 0:1 .1:1 .4:1.2:sine .55:1.2 .8:1:sine 1:1 about=16,18.2
+  line 8.75 7 15.25 7
+  line 8.75 10.75 13 10.75
+
+icon landscape-file in=files tags=horizontal,orientation,rotate,wide-page,document
+  motion 2600
+  key turn 0:0 .1:0 .3:-90:sine .44:-90 .66:4:sine .76:0:sine 1:0 about=12,12
+  key scale 0:1 .1:1 .2:.93:sine .3:1:sine .44:1 .55:.93:sine .66:1:sine 1:1 about=12,12
+  path M5 5H15.15L21.25 11.1V16.75A2.25 2.25 0 0 1 19 19H5A2.25 2.25 0 0 1 2.75 16.75V7.25A2.25 2.25 0 0 1 5 5z r=.5
+  path M15 5.25V9.5A1.75 1.75 0 0 0 16.75 11.25H21 cut
+  line 6.25 11.5 11 11.5
+  line 6.25 15.25 15.5 15.25
+
+icon file-size in=files tags=weight,scale,megabytes,large,how-big
+  motion 2300
+  path M9.5 2.25H12.75L16 5.5V11.5H8V3.75A1.5 1.5 0 0 1 9.5 2.25z r=.5
+  key y 0:0 .1:0 .26:-1:throw .4:0:fall .48:.4:out .58:0:sine 1:0
+  line 10.75 8 13.25 8
+  key y 0:0 .1:0 .26:-1:throw .4:0:fall .48:.4:out .58:0:sine 1:0
+  path M5.75 11.5H18.25L19.75 19.25A1.7 1.7 0 0 1 18.1 21.25H5.9A1.7 1.7 0 0 1 4.25 19.25z r=1
+  line 3.5 11.5 20.5 11.5
+  key y 0:0 .4:0 .48:.4:out .58:0:sine 1:0
+  circle 12 16.5 2.75
+  line 12 16.5 13.95 14.55
+  key turn 0:0 .24:-60:sine .4:-60 .52:30:out .64:-15:sine .74:8:sine .84:0:sine 1:0 about=12,16.5
+
+icon rename-file in=files tags=file-name,edit-name,title,text-field,cursor
+  motion 2600
+  path M7.25 2.75H12.9L19 8.85V16H5V5A2.25 2.25 0 0 1 7.25 2.75z r=.5
+  path M12.75 3V7.25A1.75 1.75 0 0 0 14.5 9H18.75 cut
+  rect 2.75 12.75 18.5 8 2 over
+  line 6 16.75 10.5 16.75
+  key draw 0:1 .1:1 .22:0 .3:0 .6:1 1:1
+  key fade 0:1 .2:1 .22:0:hold .3:0 .32:1:hold 1:1
+  line 13.5 15 13.5 18.5
+  key x 0:0 .1:0 .22:-6.75 .3:-6.75 .6:0 1:0
+
+icon file-type in=files tags=extension,format,suffix,mime,kind
+  motion 1900
+  path M9.75 2.75H14.9L21 8.85V19A2.25 2.25 0 0 1 18.75 21.25H9.75A2.25 2.25 0 0 1 7.5 19V5A2.25 2.25 0 0 1 9.75 2.75z r=.5
+  path M14.75 3V7.25A1.75 1.75 0 0 0 16.5 9H20.75 cut
+  rect 2.75 12.25 13.25 6.25 1.75 over
+  key scale 0:1 .1:1 .28:1.12:out .42:.94:fall .52:1:out 1:1 about=9.4,15.35
+  dot 6 16 .9
+  key scale 0:1 .1:1 .28:1.12:out .42:.94:fall .52:1:out 1:1 about=9.4,15.35
+  line 8.75 15.35 12.75 15.35
+  key scale 0:1 .1:1 .28:1.12:out .42:.94:fall .52:1:out 1:1 about=9.4,15.35
+
+icon convert-file in=files tags=change-format,transform,export-as,switch,transcode
+  motion 2200
+  use files-folders-page-small
+  use files-folders-page-small at=10.5,9.25
+  path M14 4.75H16.25A2.75 2.75 0 0 1 19 7.5V9.25M16.75 7L19 9.25L21.25 7
+  key turn 0:0 .1:0 .28:-14:sine .5:6:sine .64:0:sine 1:0 about=12,12
+  path M10 19.25H7.75A2.75 2.75 0 0 1 5 16.5V14.75M7.25 17L5 14.75L2.75 17
+  key turn 0:0 .1:0 .28:-14:sine .5:6:sine .64:0:sine 1:0 about=12,12
+
+icon merge-files in=files tags=combine,join,unite,documents,into-one
+  motion 2200
+  use files-folders-page-tiny
+  key y 0:0 .08:0 .24:1.25:sine .44:0:sine 1:0
+  use files-folders-page-tiny at=10.5,0
+  key y 0:0 .08:0 .24:1.25:sine .44:0:sine 1:0
+  path M6.75 13C6.75 16 12 14.25 12 18V21.25
+  key draw 0:1 .1:.2:hold .5:1:sine 1:1
+  path M17.25 13C17.25 16 12 14.25 12 18V21.25
+  key draw 0:1 .1:.2:hold .5:1:sine 1:1
+  line 9 18.5 12 21.25 15 18.5
+  key y 0:0 .1:-1.5:hold .4:-1.5 .52:.5:out .64:0:sine 1:0
+
+icon split-file in=files tags=divide,separate,extract-pages,two-parts,break-up
+  motion 2200
+  use files-folders-page-tiny at=5.25,-.25
+  key y 0:0 .08:0 .22:1:sine .4:0:sine 1:0
+  path M12 13C12 16.25 5.75 14.25 5.75 21
+  key draw 0:1 .1:.2:hold .5:1:sine 1:1
+  path M12 13C12 16.25 18.25 14.25 18.25 21
+  key draw 0:1 .1:.2:hold .5:1:sine 1:1
+  line 2.75 18.25 5.75 21.25 8.75 18.25
+  key y 0:0 .1:-1.5:hold .4:-1.5 .52:.5:out .64:0:sine 1:0
+  line 15.25 18.25 18.25 21.25 21.25 18.25
+  key y 0:0 .1:-1.5:hold .4:-1.5 .52:.5:out .64:0:sine 1:0
+
+icon compress-files in=files tags=press,squeeze,reduce-size,shrink,stack
+  motion 2600
+  path M3.75 20.75V7.75A2 2 0 0 1 5.75 5.75H18.25A2 2 0 0 1 20.25 7.75V20.75 line held
+  line 2.5 20.75 21.5 20.75 held
+  line 12 2.5 12 9.5
+  key y 0:0 .1:0 .42:2.25 .62:2.25 .86:0 1:0
+  line 9 2.5 15 2.5
+  key y 0:0 .1:0 .42:2.25 .62:2.25 .86:0 1:0
+  rect 6.75 9 10.5 2.5 1 full w=0
+  key y 0:0 .1:0 .42:2.25 .62:2.25 .86:0 1:0
+  line 7.5 14.25 16.5 14.25
+  key y 0:0 .14:0 .42:1.75 .62:1.75 .82:0 1:0
+  line 7.5 17.5 16.5 17.5
+  key y 0:0 .2:0 .42:.75 .62:.75 .76:0 1:0
+
+icon attached-file in=files tags=attachment,paperclip,clipped,enclosure,document
+  motion 2100
+  path M6.25 5.25H13.9L19.5 10.85V19.25A2.25 2.25 0 0 1 17.25 21.5H6.25A2.25 2.25 0 0 1 4 19.25V7.5A2.25 2.25 0 0 1 6.25 5.25z r=.5
+  line 8 18 15 18
+  path M12 7.5V12A2.6 2.6 0 0 1 6.8 12V4.1A1.3 1.3 0 0 1 9.4 4.1V11.75 line over
+  key y 0:0 .1:0 .3:-1.75:out .4:-1.75 .56:.3:in .66:0:sine 1:0
+
+icon pinned-file in=files tags=pin,keep-on-top,notice,pushpin,important
+  motion 2100
+  path M7.25 5.25H16.75A2.25 2.25 0 0 1 19 7.5V19.25A2.25 2.25 0 0 1 16.75 21.5H7.25A2.25 2.25 0 0 1 5 19.25V7.5A2.25 2.25 0 0 1 7.25 5.25z
+  play ring by=7 about=12,8
+  line 8.75 14 15.25 14
+  play ring by=7 about=12,8
+  line 8.75 17.5 12.75 17.5
+  play ring by=7 about=12,8
+  poly 9.75 1.75 14.25 1.75 13.5 4.75 15.5 7.25 8.5 7.25 10.5 4.75 full over r=.75 w=.5 held
+  line 12 7.25 12 10.5 only=outline held
+  line 12 7.25 12 10.5 only=duo held
+
+icon bookmarked-file in=files tags=saved-page,ribbon,remember,favorite,marker
+  motion 2100
+  rect 5 2.75 14 18.5 2.25
+  poly 12 2.75 16 2.75 16 11 14 9.25 12 11 full only=outline r=.4 w=0
+  key tall 0:1 .1:1 .26:.35:in .36:.35 .54:1.15:out .66:.95:sine .76:1:sine 1:1 about=14,2.75
+  poly 12 2.75 16 2.75 16 11 14 9.25 12 11 full only=duo r=.4 w=0
+  key tall 0:1 .1:1 .26:.35:in .36:.35 .54:1.15:out .66:.95:sine .76:1:sine 1:1 about=14,2.75
+  poly 12 1.5 16 1.5 16 11 14 9.25 12 11 cut full only=filled r=.4 w=0
+  key tall 0:1 .1:1 .26:.35:in .36:.35 .54:1.15:out .66:.95:sine .76:1:sine 1:1 about=14,1.5
+  line 8.5 13.75 15.5 13.75
+  line 8.5 17.25 12.5 17.25
+
+icon sticky-flags in=files tags=index-tabs,page-markers,annotate,highlight,document
+  motion 2300
+  rect 2.75 2.75 13 18.5 2.25
+  line 6.25 7.25 12.25 7.25
+  line 6.25 11.5 12.25 11.5
+  line 6.25 15.75 10 15.75
+  path M17.75 5.5H21A1 1 0 0 1 22 6.5V8A1 1 0 0 1 21 9H17.75z full w=0
+  key x 0:0 .06:0 .16:-1.25:in .24:-1.25 .36:.4:out .46:0:sine 1:0
+  path M17.75 10.25H21A1 1 0 0 1 22 11.25V12.75A1 1 0 0 1 21 13.75H17.75z full w=0
+  key x 0:0 .16:0 .26:-1.25:in .34:-1.25 .46:.4:out .56:0:sine 1:0
+  path M17.75 15H21A1 1 0 0 1 22 16V17.5A1 1 0 0 1 21 18.5H17.75z full w=0
+  key x 0:0 .26:0 .36:-1.25:in .44:-1.25 .56:.4:out .66:0:sine 1:0
+
+icon hand-over-file in=files tags=submit,give,deliver,share-document,hand-in
+  motion 2300
+  use people-open-hand
+  key y 0:0 .1:0 .22:.5:sine .4:-.75:out .6:0:sine 1:0
+  use files-folders-page-small at=7,-1
+  key y 0:0 .1:0 .22:.5:sine .42:-1.25:out .64:0:in 1:0
+
+icon web-file in=files tags=public,online,html,globe,published
+  motion 2800
+  use office-page
+  circle 12 14.5 4.25
+  ellipse 12 14.5 2 4.25 line w=.75
+  key wide 0:1 .06:1 .36:.25 .66:1 1:1 ease=sine about=12,14.5
+  line 7.75 14.5 16.25 14.5 line w=.75
+
+icon share-file in=files tags=send,distribute,nodes,collaborate,document
+  motion 2000
+  use office-page
+  line 15 12.25 9.25 15.25 15 18.25
+  dot 9.25 15.25 1.6
+  key scale 0:1 .04:1 .14:1.35:out .28:1:sine 1:1 about=9.25,15.25
+  dot 15 12.25 1.6
+  key scale 0:1 .26:1 .36:1.35:out .5:1:sine 1:1 about=15,12.25
+  dot 15 18.25 1.6
+  key scale 0:1 .34:1 .44:1.35:out .58:1:sine 1:1 about=15,18.25
+
+icon certificate-file in=files tags=ssl,digital-certificate,seal,award,diploma
+  motion 1900
+  path M11.5 19.25H5A2.25 2.25 0 0 1 2.75 17V5A2.25 2.25 0 0 1 5 2.75H16.75A2.25 2.25 0 0 1 19 5V7.5 line only=outline
+  path M11.5 19.25H5A2.25 2.25 0 0 1 2.75 17V5A2.25 2.25 0 0 1 5 2.75H16.75A2.25 2.25 0 0 1 19 5V7.5 line only=duo
+  rect 2.75 2.75 16.25 16.5 2.25 only=filled
+  line 6.5 7 13 7
+  line 6.5 11 9.5 11
+  poly 14.25 14 14.25 21.75 16.75 20.25 19.25 21.75 19.25 14 full over r=.4 w=0
+  circle 16.75 13.25 4 full over w=0
+  key scale 0:1 .1:1 .28:1.15:out .42:.9:fall .54:1.03:out .64:1:sine 1:1 about=16.75,13.25
+  dot 16.75 13.25 1.35
+
+icon folder-image in=files tags=pictures,photos,gallery,album,directory
+  motion 2800
+  use office-folder
+  line 2.75 16.75 8 11.75 12 15.75 14.5 13.25 21.25 18 cut r=.75
+  dot 16.25 10.5 1.4 inside=0,0,24,14.75
+  key y 0:0 .1:0 .32:6:in .42:6 .72:0:out 1:0
+
+icon folder-music in=files tags=songs,audio,playlist,library,directory
+  motion 1700
+  use office-folder
+  ellipse 9.25 15.75 1.75 1.5 full w=0
+  key y 0:0 .1:-.8:throw .2:0:fall 1:0
+  ellipse 14.25 14.75 1.75 1.5 full w=0
+  key y 0:0 .2:0 .3:-.8:throw .4:0:fall .5:-.8:throw .6:0:fall 1:0
+  line 10.4 15.75 10.4 11 15.4 10 15.4 14.75 r=.25
+
+icon folder-video in=files tags=movies,films,clips,recordings,directory
+  motion 1700
+  use office-folder
+  poly 9.75 9.75 15.5 13.25 9.75 16.75 full r=1 w=0
+  key scale 0:1 .1:1 .24:.75:sine .42:1.12:out .56:1:sine 1:1 about=12,13.25
+
+icon home-folder in=files tags=user-directory,house,personal-files,home,main
+  motion 1900
+  use office-folder
+  path M12 9L17 13.25H15.5V17H8.5V13.25H7z full r=.4 w=0
+  key y 0:0 .1:0 .26:-.75:throw .4:0:fall 1:0
+  line 12 15 12 17.25 cut only=outline
+  key y 0:0 .1:0 .26:-.75:throw .4:0:fall 1:0
+  line 12 15 12 17.25 cut only=duo
+  key y 0:0 .1:0 .26:-.75:throw .4:0:fall 1:0
+  line 12 15 12 17 line only=filled
+  key y 0:0 .1:0 .26:-.75:throw .4:0:fall 1:0
+
+icon app-folder in=files tags=applications,programs,software,launcher,directory
+  motion 2200
+  use office-folder
+  rect 8.75 10 2.75 2.75 .75 full w=0
+  key scale 0:1 .06:1 .14:.7:in .24:1.15:out .32:1:sine 1:1 about=10.12,11.37
+  rect 12.75 10 2.75 2.75 .75 full w=0
+  key scale 0:1 .16:1 .24:.7:in .34:1.15:out .42:1:sine 1:1 about=14.12,11.37
+  rect 8.75 14 2.75 2.75 .75 full w=0
+  key scale 0:1 .26:1 .34:.7:in .44:1.15:out .52:1:sine 1:1 about=10.12,15.37
+  circle 14.12 15.37 1.5 full w=0
+  key scale 0:1 .36:1 .44:.7:in .54:1.15:out .62:1:sine 1:1 about=14.12,15.37
+
+icon mail-folder in=files tags=mailbox,messages,saved-mail,envelope,directory
+  motion 2100
+  use office-folder
+  rect 7.5 10 9 6.5 1
+  line 7.75 10.5 12 13.75 16.25 10.5 r=.5
+  key tall 0:1 .1:1 .28:.2:sine .46:.2 .64:1.1:out .74:1:sine 1:1 about=12,10.5
+
+icon shared-folder in=files tags=team,people,group,common,collaborate
+  motion 2200
+  use office-folder
+  circle 9.5 11 1.5 full w=0
+  key y 0:0 .08:-.8:out .2:.15:sine .28:0:sine 1:0
+  path M6.75 16.25C6.75 14.5 7.75 13.5 9.5 13.5S12.25 14.5 12.25 16.25z full r=.4 w=0
+  circle 14.75 11 1.5 full w=0
+  key y 0:0 .24:0 .32:-.8:out .44:.15:sine .52:0:sine 1:0
+  path M13.6 13.7A3 3 0 0 1 14.75 13.5C16.5 13.5 17.5 14.5 17.5 16.25H13.75C13.75 15.25 13.75 14.5 13.6 13.7z full r=.25 w=0
+
+icon folder-tag in=files tags=label,category,name-tag,price,directory
+  motion 2000
+  use office-folder
+  dot 16 9.75 1.1 held
+  path M16 9.75C16 11.25 15 11.5 14.25 12 cut
+  play ring by=14 about=16,9.75
+  path M14.75 11.25L15.25 14.25L10.5 17.25L8 13.5L12.5 10.75z full r=.5 w=0
+  play ring by=14 about=16,9.75
+
+icon folder-bookmark in=files tags=saved,ribbon,favorites,quick-access,directory
+  motion 2100
+  use office-folder
+  poly 13.5 7.25 17.75 7.25 17.75 15 15.6 13.25 13.5 15 full only=outline r=.4 w=0
+  key tall 0:1 .1:1 .26:.35:in .36:.35 .54:1.15:out .66:.95:sine .76:1:sine 1:1 about=15.6,7.25
+  poly 13.5 7.25 17.75 7.25 17.75 15 15.6 13.25 13.5 15 full only=duo r=.4 w=0
+  key tall 0:1 .1:1 .26:.35:in .36:.35 .54:1.15:out .66:.95:sine .76:1:sine 1:1 about=15.6,7.25
+  poly 13.5 6 17.75 6 17.75 15 15.6 13.25 13.5 15 cut full only=filled r=.4 w=0
+  key tall 0:1 .1:1 .26:.35:in .36:.35 .54:1.15:out .66:.95:sine .76:1:sine 1:1 about=15.6,7.25
+
+icon zip-folder in=files tags=compressed,archive,zipper,rar,package
+  motion 2300
+  use office-folder
+  line 13.75 9.9 15.25 9.9
+  line 15.75 12.15 17.25 12.15
+  rect 14 14 3 3.5 1 full w=0
+  key y 0:0 .1:0 .4:-5.25 .55:-5.25 .8:0 1:0
+
+icon network-folder in=files tags=shared-drive,lan,server-folder,mounted,smb
+  motion 2400
+  path M4.25 5A2 2 0 0 1 6.25 3H9A1.75 1.75 0 0 1 10.3 3.55L11.75 5H17.75A2 2 0 0 1 19.75 7V12A2 2 0 0 1 17.75 14H6.25A2 2 0 0 1 4.25 12z
+  line 12 14 12 17.5
+  line 2.75 19.75 21.25 19.75
+  circle 12 19.75 2.25 full w=0 apart
+  key x 0:0 .2:-6.5 .5:6.5 .7:0 1:0
+
+icon cloud-folder in=files tags=online,synced,remote,hosted,directory
+  motion 3200
+  use office-folder
+  path M8.75 16.5a2.25 2.25 0 0 1-.25-4.45a3.5 3.5 0 0 1 6.75-.4A2.5 2.5 0 0 1 15.25 16.5z full w=0
+  key x 0:0 .2:1.25:sine .55:-1.25:sine .75:0:sine 1:0
+
+icon new-folder in=files tags=placeholder,dashed,create,untitled,directory
+  motion 2200
+  path M2.75 8.5V7A2.25 2.25 0 0 1 5 4.75H7.25 held
+  path M10 5.4L11.75 7.25H13.5 held
+  path M16.5 7.25H19A2.25 2.25 0 0 1 21.25 9.5V10.5 held
+  path M21.25 13.75V17A2.25 2.25 0 0 1 19 19.25H17.5 held
+  line 14 19.25 10 19.25 held
+  path M6.5 19.25H5A2.25 2.25 0 0 1 2.75 17V15.5 held
+  line 2.75 12.5 2.75 11.5 held
+  path M12 10.5V16M9.25 13.25H14.75
+  key scale 0:1 .1:1 .3:1.25:out .46:.9:sine .58:1:sine 1:1 about=12,13.25
+
+icon folder-chart in=files tags=reports,analytics,statistics,data,directory
+  motion 2300
+  use office-folder
+  line 8.5 16.25 8.5 13.75
+  key draw 0:1 .15:.3 .42:1:out 1:1
+  line 12 16.25 12 10.25
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
+  line 15.5 16.25 15.5 12
+  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+
+icon medical-folder in=files tags=patient-file,health-records,chart,hospital,cross
+  motion 1900
+  use office-folder
+  path M10.75 9.75H13.25V12H15.5V14.5H13.25V16.75H10.75V14.5H8.5V12H10.75z full r=.4 w=0
+  key scale 0:1 .08:1 .18:1.2:out .3:1:in .4:1.12:out .54:1:sine 1:1 about=12,13.25
+
+icon games-folder in=files tags=gaming,controller,saves,roms,directory
+  motion 1900
+  use office-folder
+  path M8.75 10.5H15.25A2.5 2.5 0 0 1 17.75 13L18 15.25A1.4 1.4 0 0 1 15.5 16.1L14.75 15.25H9.25L8.5 16.1A1.4 1.4 0 0 1 6 15.25L6.25 13A2.5 2.5 0 0 1 8.75 10.5z full r=.25 w=0
+  key turn 0:0 .1:0 .22:-10:sine .38:9:sine .52:-4:sine .62:0:sine 1:0 about=12,13.25
+
+icon watched-folder in=files tags=monitor,hot-folder,eye,observe,auto-import
+  motion 2400
+  use office-folder
+  path M6.75 13.25C8 11 9.75 10 12 10S16 11 17.25 13.25C16 15.5 14.25 16.5 12 16.5S8 15.5 6.75 13.25z
+  key tall 0:1 .54:1 .61:.12:in .64:.12 .73:1:out 1:1 about=12,13.25
+  dot 12 13.25 1.35
+  key x 0:0 .08:0 .16:-1.75:sine .26:-1.75 .36:1.75:sine .42:1.75 .5:0:sine 1:0
+  key tall 0:1 .54:1 .61:.12:in .64:.12 .73:1:out 1:1 about=12,13.25
+
+icon empty-folder in=files tags=nothing-here,no-files,sad,no-results,blank
+  motion 2800
+  use office-folder
+  line 9 11 9 11.75 w=1.25
+  key tall 0:1 .1:1 .16:.1:in .19:.1 .26:1:out 1:1 about=9,11.4
+  line 15 11 15 11.75 w=1.25
+  key tall 0:1 .1:1 .16:.1:in .19:.1 .26:1:out 1:1 about=15,11.4
+  path M9 16.5C10 14.75 14 14.75 15 16.5
+  key tall 0:1 .32:1 .46:1.6:sine .62:1.6 .78:1:sine 1:1 about=12,15.2
+
+icon folder-tabs in=files tags=dividers,sections,index,manila,filing
+  motion 2600
+  path M10 8.75V6.25A1 1 0 0 1 11 5.25H13.25A1 1 0 0 1 14.25 6.25V8.75 body inside=0,0,24,8.75
+  key y 0:0 .1:0 .22:-2:out .3:-2 .42:0:in 1:0
+  path M16 8.75V6.25A1 1 0 0 1 17 5.25H19.25A1 1 0 0 1 20.25 6.25V8.75 body inside=0,0,24,8.75
+  key y 0:0 .34:0 .46:-2:out .54:-2 .66:0:in 1:0
+  path M4.5 5.25H6.5A1.75 1.75 0 0 1 8.25 7V8.75H19.5A1.75 1.75 0 0 1 21.25 10.5V18.25A2 2 0 0 1 19.25 20.25H4.75A2 2 0 0 1 2.75 18.25V7A1.75 1.75 0 0 1 4.5 5.25z
+  line 6.5 16.25 11 16.25
+
+icon string-envelope in=files tags=document-envelope,button-and-string,interoffice,confidential,wallet
+  motion 2700
+  rect 4.5 2.75 15 18.5 2.25
+  line 4.5 11 19.5 11 cut
+  dot 12 7 1.35
+  dot 12 15.5 1.35
+  path M12 7C15.5 7.5 15.5 10 12 11.25S8.5 15 12 15.5 cut
+  key draw 0:1 .08:1 .3:0:in .4:0 .75:1:out 1:1
+
+icon elastic-folder in=files tags=portfolio,strap,document-case,band,school-folder
+  motion 1900
+  path M7 2.75H17A2.25 2.25 0 0 1 19.25 5V19A2.25 2.25 0 0 1 17 21.25H7A2.25 2.25 0 0 1 4.75 19V5A2.25 2.25 0 0 1 7 2.75z
+  line 15.25 2.75 15.25 21.25 cut
+  key x 0:0 .1:0 .3:-1.75:out .38:-1.75 .44:.8:in .5:-.5:sine .56:.3:sine .62:0:sine 1:0
+  rect 7.75 6.75 4.5 3 .75 full w=0
+
+icon ring-binder in=files tags=binder,open-binder,loose-leaf,folder,school
+  motion 2300
+  path M9.75 4.25H4.5A1.75 1.75 0 0 0 2.75 6V18A1.75 1.75 0 0 0 4.5 19.75H9.75z
+  path M14.25 4.25H19.5A1.75 1.75 0 0 1 21.25 6V18A1.75 1.75 0 0 1 19.5 19.75H14.25z
+  line 6.5 8.75 12 8.75 cut apart
+  key x 0:0 .1:0 .3:-1.75:out .48:-1.75 .58:0:in 1:0
+  line 12 8.75 17.5 8.75 cut apart
+  key x 0:0 .1:0 .3:1.75:out .48:1.75 .58:0:in 1:0
+  line 6.5 15.25 12 15.25 cut apart
+  key x 0:0 .1:0 .3:-1.75:out .48:-1.75 .58:0:in 1:0
+  line 12 15.25 17.5 15.25 cut apart
+  key x 0:0 .1:0 .3:1.75:out .48:1.75 .58:0:in 1:0
+
+icon pocket-folder in=files tags=presentation-folder,brochure,handout,press-kit,sleeve
+  motion 2500
+  path M12 4.25H4.75A2 2 0 0 0 2.75 6.25V17.75A2 2 0 0 0 4.75 19.75H12z
+  path M12 4.25H19.25A2 2 0 0 1 21.25 6.25V17.75A2 2 0 0 1 19.25 19.75H12z
+  line 12 4.25 12 19.75 cut only=filled
+  line 2.75 12 12 15.5 cut
+  line 12 15.5 21.25 12 cut
+  poly 5.25 7.5 9.25 7.5 9.25 12 5.25 10.5 full r=.5 w=0
+  key y 0:0 .1:0 .3:-1.25:out .42:-1.25 .58:0:in 1:0
+  poly 14.75 8 18.75 8 18.75 10.5 14.75 12 full r=.5 w=0
+  key y 0:0 .3:0 .48:-1.25:out .6:-1.25 .76:0:in 1:0
+
+icon mobile-pedestal in=files tags=under-desk-drawers,castors,rolling-cabinet,office-drawers,file-drawer
+  motion 2800
+  rect 5 2.75 14 15 2
+  key x 0:0 .1:0 .32:-1.75:sine .42:-1.75 .7:0:sine 1:0
+  line 5 7.25 19 7.25 cut
+  key x 0:0 .1:0 .32:-1.75:sine .42:-1.75 .7:0:sine 1:0
+  line 5 11.75 19 11.75 cut
+  key x 0:0 .1:0 .32:-1.75:sine .42:-1.75 .7:0:sine 1:0
+  line 10.75 14.75 13.25 14.75
+  key x 0:0 .1:0 .32:-1.75:sine .42:-1.75 .7:0:sine 1:0
+  path M8 17.75V20 line
+  key x 0:0 .1:0 .32:-1.75:sine .42:-1.75 .7:0:sine 1:0
+  path M16 17.75V20 line
+  key x 0:0 .1:0 .32:-1.75:sine .42:-1.75 .7:0:sine 1:0
+  dot 8 20.25 1.35
+  key x 0:0 .1:0 .32:-1.75:sine .42:-1.75 .7:0:sine 1:0
+  dot 16 20.25 1.35
+  key x 0:0 .1:0 .32:-1.75:sine .42:-1.75 .7:0:sine 1:0
+
+icon sorting-shelf in=files tags=pigeonholes,cubbies,mail-slots,compartments,organize
+  motion 2600
+  rect 2.75 3.25 18.5 17.5 2.25
+  line 12 3.25 12 20.75 cut
+  line 2.75 12 21.25 12 cut
+  rect 5.25 6 4.25 3.5 .5 full w=0
+  key scale 0:1 .06:1 .16:.55:in .3:1.1:out .38:1:sine 1:1 about=7.4,7.75
+  rect 14.5 6 4.25 3.5 .5 full w=0
+  key scale 0:1 .2:1 .3:.55:in .44:1.1:out .52:1:sine 1:1 about=16.6,7.75
+  rect 5.25 14.75 4.25 3.5 .5 full w=0
+  key scale 0:1 .34:1 .44:.55:in .58:1.1:out .66:1:sine 1:1 about=7.4,16.5
+
+icon storage-tote in=files tags=plastic-box,lid,clips,bin,stackable
+  motion 2300
+  path M4 9.75H20L19 17.5A2 2 0 0 1 17 19.25H7A2 2 0 0 1 5 17.5z r=.5
+  rect 2.75 5.75 18.5 4 1.5 held
+  line 2.75 9.75 21.25 9.75 cut only=filled held
+  rect 6 8.5 2.5 4.5 .75 full w=0
+  key turn 0:0 .1:0 .26:-32:out .46:-32 .56:0:in 1:0 about=7.25,8.5
+  rect 15.5 8.5 2.5 4.5 .75 full w=0
+  key turn 0:0 .16:0 .32:32:out .52:32 .62:0:in 1:0 about=16.75,8.5
+
+icon version-history in=files tags=file-history,previous-versions,revisions,restore,timeline
+  motion 2800
+  path M9.25 21.25H6.25A2.25 2.25 0 0 1 4 19V5A2.25 2.25 0 0 1 6.25 2.75H11.9L18 8.85V9.25 line only=outline r=.5
+  path M9.25 21.25H6.25A2.25 2.25 0 0 1 4 19V5A2.25 2.25 0 0 1 6.25 2.75H11.9L18 8.85V9.25 line only=duo r=.5
+  path M6.25 2.75H11.9L18 8.85V19A2.25 2.25 0 0 1 15.75 21.25H6.25A2.25 2.25 0 0 1 4 19V5A2.25 2.25 0 0 1 6.25 2.75z only=filled r=.5
+  circle 16 16.5 6.75 cut full only=filled w=0
+  arc 16 16.5 4.75 -150 150 line
+  path M11.4 11.25V14.1H14.25 line r=.25
+  line 16 14 16 16.5 line
+  key turn 0:0 .08:0 .5:-360 1:-360 about=16,16.5
+  line 16 16.5 17.75 17.5 line
+  key turn 0:0 .08:0 .5:-30 .6:-30 .8:0:sine 1:0 about=16,16.5
+
+icon primary-file in=files tags=master-copy,original,main-document,crown,source-of-truth
+  motion 2000
+  use office-page
+  path M8.75 18L7.75 12.25L10.25 14L12 11L13.75 14L16.25 12.25L15.25 18z full r=.5 w=0
+  key y 0:0 .1:0 .28:-1.5:throw .46:0:fall .54:-.4:throw .62:0:fall 1:0
+
+icon backup-drive in=files tags=time-machine,restore-point,disk-backup,recovery,snapshot
+  motion 2600
+  rect 2.75 15.5 18.5 5.75 1.75
+  dot 17.75 18.37
+  play blink times=2
+  line 6 18.37 10 18.37
+  path M7.6 5A5.25 5.25 0 1 1 7.5 9.75 line
+  key turn 0:0 .08:0 .2:15:sine .6:-360:sine 1:-360 about=12.25,7.35
+  line 7.25 2.25 7.5 5.25 10.5 5 r=.25
+  key turn 0:0 .08:0 .2:15:sine .6:-360:sine 1:-360 about=12.25,7.35
+
+icon cloud-backup in=files tags=online-backup,restore,recover,versions,storage
+  motion 2600
+  use technology-cloud at=0,-.5
+  arc 12 13.25 3.5 -140 150 cut
+  key turn 0:0 .08:0 .2:15:sine .6:-360:sine 1:-360 about=12,13.25
+  line 9.2 7.9 9.32 11 12.4 11.2 cut only=outline r=.25
+  key turn 0:0 .08:0 .2:15:sine .6:-360:sine 1:-360 about=12,13.25
+  line 9.2 7.9 9.32 11 12.4 11.2 cut only=duo r=.25
+  key turn 0:0 .08:0 .2:15:sine .6:-360:sine 1:-360 about=12,13.25
+  poly 9.1 8.25 9 11.8 12.5 11.6 cut full only=filled r=.4 w=.5
+  key turn 0:0 .08:0 .2:15:sine .6:-360:sine 1:-360 about=12,13.25
+
+icon cloud-drive in=files tags=online-storage,mounted-cloud,offline-copy,sync-disk,remote-disk
+  motion 1700
+  use technology-cloud at=.15,-5.25 scale=.7
+  rect 2.75 16.75 18.5 4.5 1.75
+  dot 17.75 19
+  path M12 7V13.75M9.25 11.25L12 14L14.75 11.25 line over
+  key y 0:0 .12:-1:sine .34:.4:in .48:-.2:sine .58:0:sine 1:0
+
+icon cloud-files in=files tags=online-documents,hosted-files,web-storage,remote,pages
+  motion 2200
+  path M5.75 15.5a3.75 3.75 0 0 1-.25-7.4a5.75 5.75 0 0 1 11.25-1.25a4.5 4.5 0 0 1 4.25 6.25
+  path M12 10H15.75L19.25 13.5V19.5A1.75 1.75 0 0 1 17.5 21.25H12A1.75 1.75 0 0 1 10.25 19.5V11.75A1.75 1.75 0 0 1 12 10z over r=.5
+  key y 0:0 .1:0 .3:-1:out .42:-1 .6:0:in 1:0
+  line 13 17.25 16.25 17.25
+  key y 0:0 .1:0 .3:-1:out .42:-1 .6:0:in 1:0
+
+icon storage-full in=files tags=disk-full,no-space,capacity,quota,out-of-storage
+  motion 2800
+  path M4.25 5.5V18.5C4.25 20 7.5 21.25 12 21.25S19.75 20 19.75 18.5V5.5C19.75 4 16.5 2.75 12 2.75S4.25 4 4.25 5.5z
+  path M4.25 5.5C4.25 7 7.5 8.25 12 8.25S19.75 7 19.75 5.5 cut only=outline
+  path M4.25 5.5C4.25 7 7.5 8.25 12 8.25S19.75 7 19.75 5.5 cut only=duo
+  path M2.5 5.25c2.25 2 5.75 3 9.5 3s7.25-1 9.5-3 cut only=filled
+  path M7.25 11.25C8.5 11.75 10 11.9 12 11.9S15.5 11.75 16.75 11.25V17.5C15.5 18 14 18.25 12 18.25S8.5 18 7.25 17.5z full r=.5 w=0
+  key tall 0:1 .1:1 .28:.2:sine .36:.2 .7:1:sine 1:1 about=12,18.25
+
+icon disk-cleanup in=files tags=free-up-space,sweep,clean-storage,broom,tidy
+  motion 1600
+  rect 2.75 15.75 18.5 5.5 1.75 held
+  dot 17.75 18.5 held
+  line 19.25 2.25 14.5 7.75 line
+  play swing by=9 about=19.25,2.25
+  path M13 6.5L16.25 9.25L13.75 13.5L7 10.25z full r=.75 w=.5
+  play swing by=9 about=19.25,2.25
+  dot 4 11 .9
+  play burst by=-1.5,1
+
+icon nearby-share in=files tags=wireless-send,proximity,waves,transfer,beam
+  motion 1700
+  path M9.25 12.75H12.4L15.5 15.85V20A1.5 1.5 0 0 1 14 21.5H9.25A1.5 1.5 0 0 1 7.75 20V14.25A1.5 1.5 0 0 1 9.25 12.75z r=.5
+  arc 11.75 14 5 212 328
+  play radiate about=11.75,14
+  arc 11.75 14 8.25 212 328
+  play radiate about=11.75,14 delay=.12
+  arc 11.75 14 11.5 212 328
+  play radiate about=11.75,14 delay=.24
+
+icon co-editing in=files tags=collaborate,real-time,multiplayer,two-cursors,together
+  motion 2800
+  path M8 2.75H14.65L20.75 8.85V9.5M8 2.75A2.25 2.25 0 0 0 5.75 5V19A2.25 2.25 0 0 0 8 21.25H11 line only=outline r=.5
+  path M8 2.75H14.65L20.75 8.85V9.5M8 2.75A2.25 2.25 0 0 0 5.75 5V19A2.25 2.25 0 0 0 8 21.25H11 line only=duo r=.5
+  path M8 2.75H14.65L20.75 8.85V19A2.25 2.25 0 0 1 18.5 21.25H8A2.25 2.25 0 0 1 5.75 19V5A2.25 2.25 0 0 1 8 2.75z only=filled r=.5
+  use interface-cursor over at=-.5,3 scale=.75 about=0,0
+  key x 0:0 .1:0 .26:2:sine .46:2 .62:0:sine 1:0
+  key y 0:0 .1:0 .26:-1.25:sine .46:-1.25 .62:0:sine 1:0
+  use interface-cursor over at=13,12.75 scale=.95 about=0,0
+  key x 0:0 .3:0 .48:-1.5:sine .68:-1.5 .84:0:sine 1:0
+  key y 0:0 .3:0 .48:1:sine .68:1 .84:0:sine 1:0
+
+icon send-file in=files tags=transfer,fast,deliver,on-its-way,forward
+  motion 1200
+  path M10.75 2.75H15.9L21.25 8.1V19A2.25 2.25 0 0 1 19 21.25H10.75A2.25 2.25 0 0 1 8.5 19V5A2.25 2.25 0 0 1 10.75 2.75z r=.5 held
+  path M15.75 3V6.5A1.75 1.75 0 0 0 17.5 8.25H21 cut held
+  line 5.5 7.5 2.5 7.5
+  play stream by=-2.5,0
+  line 5.5 12 2 12
+  play stream by=-2.5,0 delay=.4
+  line 5.5 16.5 3 16.5
+  play stream by=-2.5,0 delay=.7
+
+icon hand-scanner in=files tags=wand-scanner,portable-scanner,sweep,digitize,handheld
+  motion 2600
+  path M7.25 21.25H16.75A2.25 2.25 0 0 0 19 19V13.75M7.25 21.25A2.25 2.25 0 0 1 5 19V13.75M5 6.25V5A2.25 2.25 0 0 1 7.25 2.75H16.75A2.25 2.25 0 0 1 19 5V6.25 line only=outline
+  path M7.25 21.25H16.75A2.25 2.25 0 0 0 19 19V13.75M7.25 21.25A2.25 2.25 0 0 1 5 19V13.75M5 6.25V5A2.25 2.25 0 0 1 7.25 2.75H16.75A2.25 2.25 0 0 1 19 5V6.25 line only=duo
+  rect 5 2.75 14 18.5 2.25 only=filled
+  rect 2.25 8 19.5 4 1.5 full over w=0
+  key y 0:0 .1:0 .35:-3:sine .7:3:sine .9:0:sine 1:0
+  line 8.75 17.25 15.25 17.25 held
+
+icon overhead-scanner in=files tags=document-camera,book-scanner,visualizer,digitize,desk-scanner
+  motion 2600
+  path M4.5 20.5V5.5A2.75 2.75 0 0 1 7.25 2.75H15.5 line
+  rect 13 2 6.5 3.25 1 full w=0
+  line 2.5 20.5 21.5 20.5
+  line 9 17.25 20 17.25
+  line 14 8 11.75 14
+  play blink times=2
+  line 18.5 8 20.75 14
+  play blink times=2
+
+icon phone-scan in=files tags=scan-document,mobile-scanner,capture,photo-of-page,digitize
+  motion 2400
+  rect 5.5 2 13 20 2.75
+  rect 9 6.75 6 8.5 .75
+  line 9 11 15 11 line
+  key y 0:0 .25:-2:sine .7:2:sine 1:0:sine
+  line 11 18.75 13 18.75
+
+icon straighten-page in=files tags=deskew,align-scan,rotate,crooked,perspective
+  motion 2600
+  path M2.75 7V5A2.25 2.25 0 0 1 5 2.75H7M17 2.75H19A2.25 2.25 0 0 1 21.25 5V7M21.25 17V19A2.25 2.25 0 0 1 19 21.25H17M7 21.25H5A2.25 2.25 0 0 1 2.75 19V17 line held
+  rect 7.5 6.25 9 11.5 1.25 turn=14
+  key turn 0:0 .1:0 .4:-14:sine .7:-14 .9:0:sine 1:0 about=12,12
+  line 10.25 10 13.75 10 turn=14
+  key turn 0:0 .1:0 .4:-14:sine .7:-14 .9:0:sine 1:0 about=12,12
+  line 10.25 13.5 12.5 13.5 turn=14
+  key turn 0:0 .1:0 .4:-14:sine .7:-14 .9:0:sine 1:0 about=12,12
+
+icon redacted-file in=files tags=censored,blacked-out,classified,confidential,secret
+  motion 2600
+  use office-page
+  rect 8 11 5 2.75 .5 full w=0
+  key wide 0:1 .06:1 .12:0 .16:0 .34:1:out 1:1 about=8,12
+  key fade 0:1 .1:1 .12:0 .16:0 .18:1 1:1
+  line 15 12.37 15.75 12.37 held
+  line 8.25 16.87 9 16.87 held
+  rect 11 15.5 5 2.75 .5 full w=0
+  key wide 0:1 .06:1 .12:0 .36:0 .52:1:out 1:1 about=11,16.8
+  key fade 0:1 .1:1 .12:0 .36:0 .38:1 1:1
+
+icon log-file in=files tags=events,journal,records,timestamps,history
+  motion 2400
+  use office-page
+  dot 8.75 11.25
+  key y 0:0 .06:0 .16:-.75:throw .26:0:fall 1:0
+  line 11.5 11.25 15.5 11.25
+  key draw 0:1 .06:.3:hold .3:1:out 1:1
+  dot 8.75 14.75
+  key y 0:0 .22:0 .32:-.75:throw .42:0:fall 1:0
+  line 11.5 14.75 14 14.75
+  key draw 0:1 .06:.3:hold .22:.3 .46:1:out 1:1
+  dot 8.75 18.25
+  key y 0:0 .38:0 .48:-.75:throw .58:0:fall 1:0
+  line 11.5 18.25 15.5 18.25
+  key draw 0:1 .06:.3:hold .38:.3 .62:1:out 1:1
+
+icon design-file in=files tags=pen-nib,artwork,sketch,mockup,creative
+  motion 2100
+  use office-page
+  path M12 19L8.75 13.75L10 10.75H14L15.25 13.75z full r=.4 w=0
+  key y 0:0 .1:0 .28:-1:sine .46:.25:in .56:0:sine 1:0
+  line 12 15 12 18.75 cut only=outline
+  key y 0:0 .1:0 .28:-1:sine .46:.25:in .56:0:sine 1:0
+  line 12 15 12 18.75 cut only=duo
+  key y 0:0 .1:0 .28:-1:sine .46:.25:in .56:0:sine 1:0
+  line 12 15 12 18.75 line only=filled
+  key y 0:0 .1:0 .28:-1:sine .46:.25:in .56:0:sine 1:0
+
+icon recording-file in=files tags=voice-memo,waveform,sound-clip,wav,dictation
+  motion 1300
+  use office-page
+  line 8 14 8 15.5
+  key tall 0:1 .3:1.8:sine .6:.8:sine 1:1:sine about=8,14.75
+  line 10.65 12.25 10.65 17.25
+  key tall 0:1 .25:.5:sine .6:1.15:sine 1:1:sine about=10.65,14.75
+  line 13.35 13.25 13.35 16.25
+  key tall 0:1 .35:1.7:sine .7:.7:sine 1:1:sine about=13.35,14.75
+  line 16 11.75 16 17.75
+  key tall 0:1 .2:.7:sine .5:.4:sine 1:1:sine about=16,14.75
+
+icon linked-file in=files tags=hyperlink,chain,reference,connected-document,url
+  motion 1900
+  use office-page
+  path M11 12.5H10a2.25 2.25 0 0 0 0 4.5H11 cut
+  key x 0:0 .1:0 .26:-.9:sine .36:-.9 .5:.3:in .62:0:out 1:0
+  path M13 12.5H14a2.25 2.25 0 0 1 0 4.5H13 cut
+  key x 0:0 .1:0 .26:.9:sine .36:.9 .5:-.3:in .62:0:out 1:0
+
+icon hole-punched-paper in=files tags=loose-leaf,punched,binder-paper,two-holes,sheet
+  motion 2200
+  rect 4.5 2.75 15 18.5 2.25
+  dot 8 7.5 1.35
+  key scale 0:1 .08:1 .14:0:in .2:0 .3:1.2:out .4:1:sine 1:1 about=8,7.5
+  dot 8 16.5 1.35
+  key scale 0:1 .08:1 .14:0:in .2:0 .3:1.2:out .4:1:sine 1:1 about=8,16.5
+  line 12 9.25 16 9.25 held
+  line 12 12.25 16 12.25 held
+  line 12 15.25 14.5 15.25 held
+
+icon trifold-leaflet in=files tags=brochure,pamphlet,folded-paper,flyer,letter-fold
+  motion 2600
+  path M9 4.75H15V21.25H9z r=.25
+  path M9 4.75L3.25 2.75V19.25L9 21.25z r=.5
+  key wide 0:1 .1:1 .36:.3:sine .52:.3 .8:1:sine 1:1 about=9,12
+  path M15 4.75L20.75 2.75V19.25L15 21.25z r=.5
+  key wide 0:1 .1:1 .36:.3:sine .52:.3 .8:1:sine 1:1 about=15,12
+  line 9 4.75 9 21.25 cut only=filled
+  line 15 4.75 15 21.25 cut only=filled
+
+icon page-size in=files tags=dimensions,a4,letter,format,measure
+  motion 2300
+  path M9.75 7H14.5L20.75 13.25V19.25A2 2 0 0 1 18.75 21.25H9.75A2 2 0 0 1 7.75 19.25V9A2 2 0 0 1 9.75 7z r=.5
+  line 7.75 3.25 20.75 3.25
+  key wide 0:1 .1:1 .28:.6:sine .5:1.04:out .62:1:sine 1:1 about=14.25,3.25
+  line 7.75 1.75 7.75 4.75
+  key x 0:0 .1:0 .28:2.6:sine .5:-.26:out .62:0:sine 1:0
+  line 20.75 1.75 20.75 4.75
+  key x 0:0 .1:0 .28:-2.6:sine .5:.26:out .62:0:sine 1:0
+  line 4 7 4 21.25
+  key tall 0:1 .2:1 .38:.6:sine .6:1.04:out .72:1:sine 1:1 about=4,14.1
+  line 2.5 7 5.5 7
+  key y 0:0 .2:0 .38:2.85:sine .6:-.28:out .72:0:sine 1:0
+  line 2.5 21.25 5.5 21.25
+  key y 0:0 .2:0 .38:-2.85:sine .6:.28:out .72:0:sine 1:0
+
+icon move-to-folder in=files tags=move-file,file-away,put-in,organize,relocate
+  motion 2400
+  path M4.25 2H7.4L10.25 4.85V8.5A1.5 1.5 0 0 1 8.75 10H4.25A1.5 1.5 0 0 1 2.75 8.5V3.5A1.5 1.5 0 0 1 4.25 2z r=.5
+  path M13.25 4.75H15.25A2.5 2.5 0 0 1 17.75 7.25V9.25
+  key draw 0:1 .08:0:hold .14:0 .4:1:out 1:1
+  key fade 0:1 .08:0:hold .14:0 .2:1 1:1
+  line 15.25 7.25 17.75 9.75 20.25 7.25
+  key y 0:0 .08:-1.25:hold .3:-1.25 .46:.4:out .58:0:sine 1:0
+  path M8 14.25A1.5 1.5 0 0 1 9.5 12.75H12L14 14.75H19.75A1.5 1.5 0 0 1 21.25 16.25V20.25A1.5 1.5 0 0 1 19.75 21.75H9.5A1.5 1.5 0 0 1 8 20.25z
+
+icon sync-folders in=files tags=mirror-folders,two-way-sync,keep-in-step,replicate,directories
+  motion 2200
+  path M2.75 4.25A1.5 1.5 0 0 1 4.25 2.75H6.25L8 4.5H10.75A1.5 1.5 0 0 1 12.25 6V9A1.5 1.5 0 0 1 10.75 10.5H4.25A1.5 1.5 0 0 1 2.75 9z
+  path M11.75 15A1.5 1.5 0 0 1 13.25 13.5H15.25L17 15.25H19.75A1.5 1.5 0 0 1 21.25 16.75V19.75A1.5 1.5 0 0 1 19.75 21.25H13.25A1.5 1.5 0 0 1 11.75 19.75z
+  path M15.5 5H16.75A2.5 2.5 0 0 1 19.25 7.5V9.5M17 7.75L19.25 10L21.5 7.75
+  key turn 0:0 .1:0 .28:-14:sine .5:6:sine .64:0:sine 1:0 about=12,12
+  path M8.5 19H7.25A2.5 2.5 0 0 1 4.75 16.5V14.5M7 16.25L4.75 14L2.5 16.25
+  key turn 0:0 .1:0 .28:-14:sine .5:6:sine .64:0:sine 1:0 about=12,12
+
+icon subfolder in=files tags=nested-folder,folder-in-folder,child-directory,hierarchy,inside
+  motion 2300
+  use office-folder
+  path M7.75 11.25A1 1 0 0 1 8.75 10.25H10.75L12.25 11.75H15.25A1 1 0 0 1 16.25 12.75V15.5A1 1 0 0 1 15.25 16.5H8.75A1 1 0 0 1 7.75 15.5z full r=.4 w=0
+  key scale 0:1 .08:1 .28:.5:in .36:.5 .54:1.1:out .66:1:sine 1:1 about=12,13.4
+
+icon folder-path in=files tags=breadcrumb,location,directory-path,address,trail
+  motion 1800
+  path M2 8.25A1.5 1.5 0 0 1 3.5 6.75H5.75L7.5 8.5H10.5A1.5 1.5 0 0 1 12 10V15.75A1.5 1.5 0 0 1 10.5 17.25H3.5A1.5 1.5 0 0 1 2 15.75z
+  line 14.5 9.25 17.25 12 14.5 14.75
+  key x 0:0 .1:0 .28:.45:out .46:0:sine 1:0
+  line 19 9.25 21.75 12 19 14.75
+  key x 0:0 .2:0 .38:.45:out .56:0:sine 1:0
+
+icon file-tree in=files tags=directory-tree,contents,outline,nested-files,explorer
+  motion 2400
+  path M2.75 4.25A1.25 1.25 0 0 1 4 3H6.25L7.75 4.5H11.25A1.25 1.25 0 0 1 12.5 5.75V8.25A1.25 1.25 0 0 1 11.25 9.5H4A1.25 1.25 0 0 1 2.75 8.25z
+  path M5.25 9.5V17.5A1.5 1.5 0 0 0 6.75 19H9.5M5.25 13.75H9.5 line
+  line 13 13.75 21 13.75
+  key draw 0:1 .06:0:hold .1:0 .4:1:out 1:1
+  key fade 0:1 .06:0:hold .1:1 1:1
+  line 13 19 18 19
+  key draw 0:1 .06:0:hold .3:0 .56:1:out 1:1
+  key fade 0:1 .06:0:hold .3:0 .32:1 1:1
+
+icon find-duplicates in=files tags=same-files,compare,copies,dedupe,search
+  motion 2600
+  path M8.25 16.5H4.75A2 2 0 0 1 2.75 14.5V4.75A2 2 0 0 1 4.75 2.75H11.25A2 2 0 0 1 13.25 4.75V5.5 line
+  rect 7 5.5 11 13.75 2
+  circle 15.5 14.75 4 line over
+  key x 0:0 .1:0 .32:-3:sine .46:-3 .7:0:sine 1:0
+  line 18.4 17.65 21.5 20.75
+  key x 0:0 .1:0 .32:-3:sine .46:-3 .7:0:sine 1:0
+
+icon restore-from-trash in=files tags=undelete,recover,put-back,recycle-bin,undo-delete
+  motion 2000
+  path M5 9.5L6 19.4A2.1 2.1 0 0 0 8.1 21.25H15.9A2.1 2.1 0 0 0 18 19.4L19 9.5
+  line 3.25 9.5 6.75 9.5
+  line 17.25 9.5 20.75 9.5
+  path M12 16.75V3.25M8.25 7L12 3.25L15.75 7
+  key y 0:0 .1:0 .26:1.25:sine .46:-.75:out .6:0:sine 1:0
+
+icon delete-file in=files tags=trash-file,discard,throw-away,remove-document,bin
+  motion 2200
+  path M9.25 1.75H13.25L16.5 5V9.5H7.75V3.25A1.5 1.5 0 0 1 9.25 1.75z full r=.5 w=0 inside=0,0,24,9.5
+  key y 0:0 .1:0 .22:-.75:throw .46:8.5:fall .5:8.5 .54:-8.5:hold .76:0:out 1:0
+  path M5.75 11.75L6.6 19.4A2.1 2.1 0 0 0 8.7 21.25H15.3A2.1 2.1 0 0 0 17.4 19.4L18.25 11.75z
+  line 4 11.75 20 11.75
+
+icon empty-trash in=files tags=clear-bin,tip-out,purge,delete-all,recycle-bin
+  motion 2300
+  poly 5 4 15 4 13.75 15 6.25 15 r=1.75 turn=118 about=10,9.75
+  key turn 0:0 .1:0 .24:-14:sine .36:8:in .46:-4:sine .54:0:sine 1:0 about=6,12
+  line 3.5 4 16.5 4 turn=118 about=10,9.75
+  key turn 0:0 .1:0 .24:-14:sine .36:8:in .46:-4:sine .54:0:sine 1:0 about=6,12
+  rect 17.5 14.5 2.75 2.75 .5 full w=0
+  key y 0:0 .1:0 .3:5:fall .32:-3:hold .5:0:fall 1:0
+  key fade 0:1 .1:1 .28:0 .34:0 .42:1 1:1
+  dot 15.25 20.5 1.25
+  key y 0:0 .06:0 .22:3:fall .24:-3:hold .48:0:fall 1:0
+  key fade 0:1 .06:1 .2:0 .28:0 .38:1 1:1
+  dot 19.5 20.25 1.1
+  key y 0:0 .02:0 .16:2:fall .18:-3:hold .56:0:fall 1:0
+  key fade 0:1 .02:1 .14:0 .32:0 .46:1 1:1
+
+icon font-folder in=files tags=typefaces,letters,typography,library,directory
+  motion 2300
+  use office-folder
+  line 8.5 16.5 12 9.75 15.5 16.5 r=.5
+  key draw 0:1 .06:0:hold .12:0 .46:1:sine 1:1
+  key fade 0:1 .06:0:hold .12:1 1:1
+  line 9.8 14.25 14.2 14.25
+  key draw 0:1 .06:0:hold .48:0 .64:1:out 1:1
+  key fade 0:1 .06:0:hold .48:0 .5:1 1:1
+
+icon library-folder in=files tags=books,reading,ebooks,shelf,directory
+  motion 2200
+  use office-folder
+  rect 7.5 9.5 2.25 7 .5 full w=0 held
+  rect 10.75 11 2.25 5.5 .5 full w=0 held
+  rect 14 9.75 2.25 6.75 .5 full w=0 turn=-10
+  key turn 0:0 .1:0 .3:10:in .38:7:out .46:10:in .66:10 .86:0:sine 1:0 about=14.5,16.5
+
+icon camera-folder in=files tags=photos,camera-roll,shots,dcim,directory
+  motion 1900
+  use office-folder
+  path M8 10.75H9.5L10.35 9.5H13.65L14.5 10.75H16A1.25 1.25 0 0 1 17.25 12V15.5A1.25 1.25 0 0 1 16 16.75H8A1.25 1.25 0 0 1 6.75 15.5V12A1.25 1.25 0 0 1 8 10.75z full r=.4 w=0
+  dot 12 13.6 1.6 cut only=outline
+  key scale 0:1 .1:1 .22:.3:in .28:.3 .44:1:out 1:1 about=12,13.6
+  dot 12 13.6 1.6 cut only=duo
+  key scale 0:1 .1:1 .22:.3:in .28:.3 .44:1:out 1:1 about=12,13.6
+  dot 12 13.6 1.6 body only=filled
+  key scale 0:1 .1:1 .22:.3:in .28:.3 .44:1:out 1:1 about=12,13.6
+
+icon project-folder in=files tags=board,plan,kanban,tasks,directory
+  motion 2400
+  use office-folder
+  rect 7.25 10 2.5 6.5 .5 full w=0 held
+  rect 10.75 10 2.5 3 .5 full w=0
+  key x 0:0 .1:0 .34:3.5:sine .6:3.5 .84:0:sine 1:0
+  key y 0:0 .1:0 .34:4:sine .6:4 .84:0:sine 1:0
+  rect 14.25 10 2.5 3 .5 full w=0 held
+
+icon downloads-folder in=files tags=download,saved-files,incoming,directory,received
+  motion 1900
+  use office-folder
+  path M12 9.5V14M9.75 12L12 14.25L14.25 12
+  key y 0:0 .1:0 .24:-1:sine .42:.4:in .54:0:sine 1:0
+  path M8 14.5V15.25A1.5 1.5 0 0 0 9.5 16.75H14.5A1.5 1.5 0 0 0 16 15.25V14.5
+
+icon desktop-folder in=files tags=computer,monitor,screen,workspace,directory
+  motion 2400
+  use office-folder
+  rect 7.25 9.5 9.5 5.5 1
+  path M12 15V17.25M9.75 17.25H14.25
+  line 9.75 12.25 13 12.25 line
+  key draw 0:1 .08:0:hold .16:0 .5:1:out 1:1
+  key fade 0:1 .08:0:hold .16:1 1:1
+
+icon linked-folder in=files tags=shortcut,symlink,chain,connected,directory
+  motion 1900
+  use office-folder
+  path M10.75 11H9.75a2.25 2.25 0 0 0 0 4.5H10.75 cut
+  key x 0:0 .1:0 .26:-.9:sine .36:-.9 .5:.3:in .62:0:out 1:0
+  path M13.25 11H14.25a2.25 2.25 0 0 1 0 4.5H13.25 cut
+  key x 0:0 .1:0 .26:.9:sine .36:.9 .5:-.3:in .62:0:out 1:0
+  line 10.75 13.25 13.25 13.25
+
+icon research-folder in=files tags=science,lab,flask,experiments,directory
+  motion 2200
+  use office-folder
+  path M11 9.5V11.75L8.4 15.5A1 1 0 0 0 9.25 17H14.75A1 1 0 0 0 15.6 15.5L13 11.75V9.5z full r=.3 w=0
+  key turn 0:0 .1:0 .24:-12:sine .4:11:sine .54:-6:sine .66:0:sine 1:0 about=12,10
+  line 10 9.5 14 9.5
+  key turn 0:0 .1:0 .24:-12:sine .4:11:sine .54:-6:sine .66:0:sine 1:0 about=12,10
+
+icon public-folder in=files tags=open-access,web,globe,everyone,directory
+  motion 2800
+  use office-folder
+  circle 12 13.25 4
+  ellipse 12 13.25 1.85 4 line w=.75
+  key wide 0:1 .06:1 .36:.25 .66:1 1:1 ease=sine about=12,13.25
+  line 8 13.25 16 13.25 line w=.75
+
+icon secret-folder in=files tags=private,incognito,spy,hidden,confidential
+  motion 2300
+  use office-folder
+  path M7 12.4V11.4H9L9.75 8.75C10.75 9.25 13.25 9.25 14.25 8.75L15 11.4H17V12.4z full r=.3 w=0
+  key y 0:0 .1:0 .26:-.9:out .4:-.9 .56:0:in 1:0
+  dot 9.5 15.5 1.6
+  dot 14.5 15.5 1.6
+  line 9.5 15.1 14.5 15.1
+
+icon finance-folder in=files tags=money,dollar,accounts,budget,directory
+  motion 2000
+  use office-folder
+  path M14.25 11.6C14 10.75 13.1 10.4 12 10.4S9.75 10.9 9.75 11.8C9.75 13.9 14.5 12.6 14.5 14.9C14.5 15.9 13.4 16.4 12 16.4S9.7 15.9 9.5 15
+  key wide 0:1 .1:1 .28:0:in .46:1:out 1:1 about=12,13.4
+  line 12 9 12 17.75 held
+
+icon travel-folder in=files tags=trips,flights,vacation,itinerary,plane
+  motion 2400
+  use office-folder
+  path M12 9C12.6 9 13 9.75 13 10.5V12L17 14.25V15.4L13 14.4V16L14.25 17V17.75L12 17.25L9.75 17.75V17L11 16V14.4L7 15.4V14.25L11 12V10.5C11 9.75 11.4 9 12 9z full r=.25 w=0
+  key y 0:0 .1:0 .4:-.75:sine .7:0:sine 1:0
+  key turn 0:0 .1:0 .28:-8:sine .52:8:sine .7:0:sine 1:0 about=12,13.5
+
+icon recipe-folder in=files tags=cooking,food,menu,fork-and-knife,directory
+  motion 2100
+  use office-folder
+  line 9.5 12.5 9.5 17
+  key turn 0:0 .1:0 .26:-9:out .4:3:in .5:0:sine 1:0 about=9.5,17
+  path M7.75 9.25V11A1.75 1.75 0 0 0 11.25 11V9.25
+  key turn 0:0 .1:0 .26:-9:out .4:3:in .5:0:sine 1:0 about=9.5,17
+  path M14.4 17V14.5H13.5C13.25 12 13.9 10 15.75 9V17z full r=.4 w=0
+  key turn 0:0 .1:0 .26:9:out .4:-3:in .5:0:sine 1:0 about=15.25,17
+
+icon school-folder in=files tags=courses,homework,study,graduation-cap,directory
+  motion 2000
+  use office-folder
+  poly 12 9 17.75 11.5 12 14 6.25 11.5 full r=.4 w=0
+  key y 0:0 .1:0 .26:-.75:throw .42:0:fall 1:0
+  path M8.75 14C10.5 14.75 11.25 15 12 15S13.5 14.75 15.25 14V16C13.75 17.25 10.25 17.25 8.75 16z full r=.3 w=0
+  key y 0:0 .1:0 .26:-.75:throw .42:0:fall 1:0
+
+icon art-folder in=files tags=palette,designs,paintings,creative,directory
+  motion 2100
+  use office-folder
+  path M12 9C8.9 9 6.75 10.9 6.75 13.25S8.75 17.5 11.4 17.5C13 17.5 12.1 15.75 13 15C14.1 14.2 17.25 15.4 17.25 12.75C17.25 10.6 15 9 12 9z full w=0
+  key turn 0:0 .1:0 .26:-10:sine .42:7:sine .56:-3:sine .66:0:sine 1:0 about=12,13.25
+  dot 9.25 13.25 .85 cut only=outline
+  key turn 0:0 .1:0 .26:-10:sine .42:7:sine .56:-3:sine .66:0:sine 1:0 about=12,13.25
+  dot 11 11.1 .85 cut only=outline
+  key turn 0:0 .1:0 .26:-10:sine .42:7:sine .56:-3:sine .66:0:sine 1:0 about=12,13.25
+  dot 14 11.3 .85 cut only=outline
+  key turn 0:0 .1:0 .26:-10:sine .42:7:sine .56:-3:sine .66:0:sine 1:0 about=12,13.25
+  dot 9.25 13.25 .85 cut only=duo
+  key turn 0:0 .1:0 .26:-10:sine .42:7:sine .56:-3:sine .66:0:sine 1:0 about=12,13.25
+  dot 11 11.1 .85 cut only=duo
+  key turn 0:0 .1:0 .26:-10:sine .42:7:sine .56:-3:sine .66:0:sine 1:0 about=12,13.25
+  dot 14 11.3 .85 cut only=duo
+  key turn 0:0 .1:0 .26:-10:sine .42:7:sine .56:-3:sine .66:0:sine 1:0 about=12,13.25
+  dot 9.25 13.25 .85 body only=filled
+  key turn 0:0 .1:0 .26:-10:sine .42:7:sine .56:-3:sine .66:0:sine 1:0 about=12,13.25
+  dot 11 11.1 .85 body only=filled
+  key turn 0:0 .1:0 .26:-10:sine .42:7:sine .56:-3:sine .66:0:sine 1:0 about=12,13.25
+  dot 14 11.3 .85 body only=filled
+  key turn 0:0 .1:0 .26:-10:sine .42:7:sine .56:-3:sine .66:0:sine 1:0 about=12,13.25
+
+icon playlist-file in=files tags=m3u,queue,songs,track-list,music
+  motion 1900
+  use office-page
+  line 8 11.75 11.25 11.75 held
+  line 8 14.75 11.25 14.75 held
+  dot 12.6 18 1.5
+  key y 0:0 .1:-.8:throw .2:0:fall .32:-.8:throw .42:0:fall 1:0
+  line 13.75 18 13.75 13 16.25 13.75 r=.25
+  key y 0:0 .1:-.8:throw .2:0:fall .32:-.8:throw .42:0:fall 1:0
+
+icon color-profile in=files tags=icc,rgb,color-space,swatches,calibration
+  motion 2400
+  use office-page
+  circle 12 13.4 2.4 cut
+  key y 0:0 .1:0 .3:-.9:sine .5:0:sine 1:0
+  circle 10.35 16.25 2.4 cut
+  key x 0:0 .1:0 .3:-.8:sine .5:0:sine 1:0
+  key y 0:0 .1:0 .3:.5:sine .5:0:sine 1:0
+  circle 13.65 16.25 2.4 cut
+  key x 0:0 .1:0 .3:.8:sine .5:0:sine 1:0
+  key y 0:0 .1:0 .3:.5:sine .5:0:sine 1:0
+
+icon driver-file in=files tags=firmware,chip,hardware,device-driver,system-file
+  motion 2000
+  use office-page
+  rect 9.5 11 5 7.5 .75 full w=0
+  key scale 0:1 .1:1 .24:.7:in .42:1.12:out .54:1:sine 1:1 about=12,14.75
+  path M9.5 12.25H7.75M9.5 14.75H7.75M9.5 17.25H7.75M14.5 12.25H16.25M14.5 14.75H16.25M14.5 17.25H16.25 cut held
+
+icon patch-file in=files tags=hotfix,bandage,repair,fix,update
+  motion 2100
+  use office-page
+  rect 7.25 12.5 9.5 5 2.25 full w=0 turn=-40 about=12,15
+  key scale 0:1 .1:1 .28:1.25:out .42:.92:fall .54:1:out 1:1 about=12,15
+  line 10.5 12.5 10.5 17.5 cut only=outline w=.75 turn=-40 about=12,15
+  key scale 0:1 .1:1 .28:1.25:out .42:.92:fall .54:1:out 1:1 about=12,15
+  line 13.5 12.5 13.5 17.5 cut only=outline w=.75 turn=-40 about=12,15
+  key scale 0:1 .1:1 .28:1.25:out .42:.92:fall .54:1:out 1:1 about=12,15
+  line 10.5 12.5 10.5 17.5 cut only=duo w=.75 turn=-40 about=12,15
+  key scale 0:1 .1:1 .28:1.25:out .42:.92:fall .54:1:out 1:1 about=12,15
+  line 13.5 12.5 13.5 17.5 cut only=duo w=.75 turn=-40 about=12,15
+  key scale 0:1 .1:1 .28:1.25:out .42:.92:fall .54:1:out 1:1 about=12,15
+  line 10.5 12.5 10.5 17.5 line only=filled w=.75 turn=-40 about=12,15
+  key scale 0:1 .1:1 .28:1.25:out .42:.92:fall .54:1:out 1:1 about=12,15
+  line 13.5 12.5 13.5 17.5 line only=filled w=.75 turn=-40 about=12,15
+  key scale 0:1 .1:1 .28:1.25:out .42:.92:fall .54:1:out 1:1 about=12,15
+
+icon floor-plan-file in=files tags=blueprint,architecture,rooms,layout,house-plan
+  motion 2600
+  use office-page
+  path M8 11.25H16V18.25H8z cut r=.5
+  line 12 11.25 12 13.5 cut
+  line 12 13.5 13.9 15.6 cut
+  key turn 0:0 .1:0 .36:44:sine .56:44 .8:0:sine 1:0 about=12,13.5
+
+icon legal-file in=files tags=lawsuit,justice,scales,contract,court
+  motion 2600
+  use office-page
+  path M12 11V18.5M10 18.5H14 held
+  line 8.75 12.25 15.25 12.25
+  play swing by=8 about=12,12.25
+  path M7 15H10.5A1.75 1.75 0 0 1 7 15z full w=.4
+  key y 0:0 .25:-.45 .75:.45 1:0 ease=sine
+  path M13.5 15H17A1.75 1.75 0 0 1 13.5 15z full w=.4
+  key y 0:0 .25:.45 .75:-.45 1:0 ease=sine
+
+icon subtitle-file in=files tags=captions,srt,closed-captions,transcript,dialogue
+  motion 2400
+  use office-page
+  rect 7.5 11 9 7.25 1 full w=0
+  line 9.25 15.75 10.5 15.75 cut only=outline
+  key draw 0:1 .06:0:hold .1:0 .3:1:out 1:1
+  line 9.25 15.75 10.5 15.75 cut only=duo
+  key draw 0:1 .06:0:hold .1:0 .3:1:out 1:1
+  line 9.25 15.75 10.5 15.75 line only=filled
+  key draw 0:1 .06:0:hold .1:0 .3:1:out 1:1
+  line 12.75 15.75 14.75 15.75 cut only=outline
+  key draw 0:1 .06:0:hold .3:0 .55:1:out 1:1
+  line 12.75 15.75 14.75 15.75 cut only=duo
+  key draw 0:1 .06:0:hold .3:0 .55:1:out 1:1
+  line 12.75 15.75 14.75 15.75 line only=filled
+  key draw 0:1 .06:0:hold .3:0 .55:1:out 1:1
+
+icon report-file in=files tags=pie-chart,analytics,statistics,summary,share
+  motion 2200
+  use office-page
+  path M11.5 11.5A3.75 3.75 0 1 0 15.25 15.25H11.5z full r=.3 w=0
+  path M13 13.75V10.6A3.15 3.15 0 0 1 16.15 13.75z full r=.3 w=0
+  key x 0:0 .1:0 .28:.6:out .42:.6 .58:0:in 1:0
+  key y 0:0 .1:0 .28:-.6:out .42:-.6 .58:0:in 1:0
+
+icon cookie-file in=files tags=browser-cookie,tracking,session,consent,web-data
+  motion 2100
+  use office-page
+  path M12.5 10.5A4.25 4.25 0 1 0 16.25 15.25A1.9 1.9 0 0 1 14 13.4A1.9 1.9 0 0 1 12.5 10.5z full w=0
+  key turn 0:0 .1:0 .28:-16:sine .46:12:sine .6:-5:sine .7:0:sine 1:0 about=12,14.75
+  dot 10.5 13.25 .8 cut only=outline
+  key turn 0:0 .1:0 .28:-16:sine .46:12:sine .6:-5:sine .7:0:sine 1:0 about=12,14.75
+  dot 10.75 16.5 .8 cut only=outline
+  key turn 0:0 .1:0 .28:-16:sine .46:12:sine .6:-5:sine .7:0:sine 1:0 about=12,14.75
+  dot 13.5 16.25 .8 cut only=outline
+  key turn 0:0 .1:0 .28:-16:sine .46:12:sine .6:-5:sine .7:0:sine 1:0 about=12,14.75
+  dot 10.5 13.25 .8 cut only=duo
+  key turn 0:0 .1:0 .28:-16:sine .46:12:sine .6:-5:sine .7:0:sine 1:0 about=12,14.75
+  dot 10.75 16.5 .8 cut only=duo
+  key turn 0:0 .1:0 .28:-16:sine .46:12:sine .6:-5:sine .7:0:sine 1:0 about=12,14.75
+  dot 13.5 16.25 .8 cut only=duo
+  key turn 0:0 .1:0 .28:-16:sine .46:12:sine .6:-5:sine .7:0:sine 1:0 about=12,14.75
+  dot 10.5 13.25 .8 body only=filled
+  key turn 0:0 .1:0 .28:-16:sine .46:12:sine .6:-5:sine .7:0:sine 1:0 about=12,14.75
+  dot 10.75 16.5 .8 body only=filled
+  key turn 0:0 .1:0 .28:-16:sine .46:12:sine .6:-5:sine .7:0:sine 1:0 about=12,14.75
+  dot 13.5 16.25 .8 body only=filled
+  key turn 0:0 .1:0 .28:-16:sine .46:12:sine .6:-5:sine .7:0:sine 1:0 about=12,14.75
+
+icon magnet-file in=files tags=torrent,magnet-link,peer-to-peer,download,attract
+  motion 2000
+  use office-page
+  path M7.5 11.25H10.25V14.5A1.75 1.75 0 0 0 13.75 14.5V11.25H16.5V14.5A4.5 4.5 0 0 1 7.5 14.5z full r=.3 w=0
+  play shake by=.6 during=.1,.5
+  line 7.5 13.5 10.25 13.5 cut only=outline w=.75
+  play shake by=.6 during=.1,.5
+  line 13.75 13.5 16.5 13.5 cut only=outline w=.75
+  play shake by=.6 during=.1,.5
+  line 7.5 13.5 10.25 13.5 cut only=duo w=.75
+  play shake by=.6 during=.1,.5
+  line 13.75 13.5 16.5 13.5 cut only=duo w=.75
+  play shake by=.6 during=.1,.5
+  line 7.5 13.5 10.25 13.5 line only=filled w=.75
+  play shake by=.6 during=.1,.5
+  line 13.75 13.5 16.5 13.5 line only=filled w=.75
+  play shake by=.6 during=.1,.5
+
+icon barcode-file in=files tags=label,shipping,upc,scan-code,product
+  motion 2300
+  use office-page
+  rect 7.75 11.5 2 6.5 .25 full w=0
+  key tall 0:1 .06:1 .16:.6:in .28:1.08:out .36:1:sine 1:1 about=8.75,18
+  rect 11 11.5 1 6.5 .25 full w=0
+  key tall 0:1 .14:1 .24:.6:in .36:1.08:out .44:1:sine 1:1 about=11.5,18
+  rect 13.25 11.5 1 6.5 .25 full w=0
+  key tall 0:1 .22:1 .32:.6:in .44:1.08:out .52:1:sine 1:1 about=13.75,18
+  rect 15.5 11.5 1 6.5 .25 full w=0
+  key tall 0:1 .3:1 .4:.6:in .52:1.08:out .6:1:sine 1:1 about=16,18
+
+icon sort-by-size in=files tags=order,largest-first,big-to-small,arrange,file-size
+  motion 2200
+  rect 3 3 7 7 1.5
+  key y 0:0 .1:-.75:throw .2:0:fall 1:0
+  rect 4.25 12.75 4.5 4.5 1 full w=0
+  key y 0:0 .14:0 .24:-.75:throw .34:0:fall 1:0
+  rect 5.25 19 2.5 2.5 .5 full w=0
+  key y 0:0 .26:0 .36:-.75:throw .46:0:fall 1:0
+  line 17.25 4 17.25 20
+  key y 0:0 .38:0 .46:-.75:sine .6:1.25:out .76:0:sine 1:0
+  line 13.5 16.25 17.25 20 21 16.25
+  key y 0:0 .38:0 .46:-.75:sine .6:1.25:out .76:0:sine 1:0
+
+icon sort-by-type in=files tags=order,kind,category,shapes,arrange
+  motion 2200
+  poly 6 2.5 9.25 8 2.75 8 full r=.75 w=.5
+  key y 0:0 .1:-.75:throw .2:0:fall 1:0
+  circle 6 12.75 2.6 full w=0
+  key y 0:0 .14:0 .24:-.75:throw .34:0:fall 1:0
+  rect 3.5 17.75 5 4 .75 full w=0
+  key y 0:0 .26:0 .36:-.75:throw .46:0:fall 1:0
+  line 17.25 4 17.25 20
+  key y 0:0 .38:0 .46:-.75:sine .6:1.25:out .76:0:sine 1:0
+  line 13.5 16.25 17.25 20 21 16.25
+  key y 0:0 .38:0 .46:-.75:sine .6:1.25:out .76:0:sine 1:0
+
+icon column-browser in=files tags=columns,file-manager,drill-down,navigate,explorer
+  motion 2600
+  rect 2.75 4 18.5 16 2.25
+  line 9 4 9 20 cut
+  line 15 4 15 20 cut
+  rect 4.5 7 2.75 2 .5 full w=0
+  key scale 0:1 .04:1 .12:.5:in .24:1.15:out .32:1:sine 1:1 about=5.9,8
+  rect 10.6 11 2.75 2 .5 full w=0
+  key scale 0:1 .2:1 .28:.5:in .4:1.15:out .48:1:sine 1:1 about=12,12
+  rect 16.75 15 2.75 2 .5 full w=0
+  key scale 0:1 .36:1 .44:.5:in .56:1.15:out .64:1:sine 1:1 about=18.1,16
+
+icon filter-files in=files tags=funnel,refine,narrow,sift,documents
+  motion 2200
+  path M10 1.75H12.75L15 4V7.25H9V2.75A1 1 0 0 1 10 1.75z full r=.4 w=0 inside=0,0,24,9.5
+  key y 0:0 .1:0 .2:-.4:throw .42:8:fall .46:-8:hold .7:0:out 1:0
+  poly 3.25 9.5 20.75 9.5 14 16 14 20 10 22 10 16 r=.75
+
+icon color-tags in=files tags=labels,color-coding,categories,dots,finder
+  motion 2300
+  circle 7.25 12 4.5
+  key x 0:0 .1:0 .3:3:sine .42:3 .64:-.3:out .74:0:sine 1:0
+  circle 12 12 4.5 over
+  circle 16.75 12 4.5 over
+  key x 0:0 .1:0 .3:-3:sine .42:-3 .64:.3:out .74:0:sine 1:0
+
+icon paper-shreds in=files tags=shredded,strips,destroyed,confidential-waste,secure-disposal
+  motion 1200
+  path M7 2.5H13.4L18.25 7.35V10.5H5V4.5A2 2 0 0 1 7 2.5z r=.5 held
+  line 2.75 10.5 21.25 10.5 held
+  line 6.5 14 6.5 18.5
+  play stream by=0,2.5
+  line 10.25 14 10.25 20
+  play stream by=0,2.5 delay=.3
+  line 13.75 14 13.75 17.5
+  play stream by=0,2.5 delay=.65
+  line 17.5 14 17.5 19.5
+  play stream by=0,2.5 delay=.15
