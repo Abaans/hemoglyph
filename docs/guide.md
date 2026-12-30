@@ -241,6 +241,7 @@ icon alarm in=communication tags=notification
 | --- | --- |
 | It hangs or stands on a pivot | `swing` goes back and forth for ever. `ring` is struck and dies out. `sway` bends in the wind from its foot. |
 | It turns on an axle | `spin` runs. `tick` goes in steps, as a clock hand does: `times=12`. |
+| It is flat and turns over in space | `flip` turns once about an upright axis and rests: a coin, a card, a sign, a logo. `tumble` does it about a level axis. The far side is the mirror image. |
 | It is hit, dropped or pushed | `strike` lifts slowly, falls fast and recoils. `bounce` keeps half its speed each time. `press` goes down and comes back. `shake` rattles and settles. `vibrate` buzzes and rests. `wobble` is soft and jiggles. |
 | It gives something off | `stream` runs past at one speed: rain, sand, speed lines. `drip` grows, lets go and falls faster and faster. `drift` floats down: snow, leaves. `rise` goes up and thins out: steam, smoke, bubbles. `radiate` spreads from its source: sound, signal, heat. `burst` flies out and drops: confetti, sparks. |
 | It lives or burns | `beat` for a heart. `breathe` for lungs. `flap` for wings, folded about the body. `wink` for eyelids. `flicker` for a flame, from its foot. |
@@ -271,6 +272,10 @@ key y 0:5.75 .45:0:out 1:0
 ```
 
 Or set keys yourself: `key turn 0:0 0.5:20 1:0 ease=sine about=12,12`. Properties: `turn` in degrees, `x` and `y` in units, `scale`, `wide`, `tall` and `fade` as multiples, `draw` from 0 to 1, and on to 2 as the line leaves again. Times run from 0 to 1. `about=` and `delay=` work as above. Eases: `linear in out inout back sine fall throw hold`. A key can have its own, which leads up to it: `key y 0:0 .4:-3:throw .8:0:fall 1:0`. `throw` and `fall` are what gravity does on the way up and on the way down, `sine` is a spring or a pendulum, and `hold` jumps at the end. Jump only while nothing shows, faded out or outside `inside=`: `key y 0:0 .4:-12:in .45:12:hold .8:0:out 1:0`. A line under `draw` shows nothing before about .17.
+
+`wide`, `tall`, `flap`, `flip` and `wink` turn a flat shape away from the eye. They move its points and draw the line afterwards, so the line keeps its width, as a bent wire does. At 0 the shape is seen edge on and one line is left of it. Below 0 you see its far side. So a line that grows from nothing with `wide` or `tall` starts as a dot: let it `fade` in over the first few hundredths, or use `draw`. Only `scale` makes the line thinner too, because the whole thing goes farther away.
+
+An icon placed with `use` brings its own motion as soon as the icon that uses it has a `motion` line. A `part` brings none: move the `use` line instead.
 
 The formats `motion`, `apng` and `lottie` need an icon that moves. `render` refuses a still icon, and `build` skips it for those formats.
 
@@ -455,6 +460,8 @@ Every verb takes `--json`, and `hemoglyph VERB --help` lists its options.
 ### render
 
 `--format` is `svg`, `motion`, `png`, `apng`, `lottie` or `path`. `--weight` is a weight name or a width in units. `--color` is six hex digits and colors `png` and `apng`. The text formats use the color of the text around them. `--size` is in pixels, 96 for pictures and 240 for Lottie unless you say otherwise.
+
+In a `motion` SVG, Chrome, Edge and Firefox bend the paths themselves. Safari cannot do that in CSS yet and scales the finished shape instead, so a line there thins while its shape is squeezed. PNG, APNG, Lottie and the app keep it even everywhere.
 
 A plain SVG keeps live strokes where it can, so its `stroke-width` can still be changed. `--expand` folds them into one filled path. `--format path` prints that path's data alone.
 

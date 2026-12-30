@@ -674,6 +674,7 @@ icon diff in=development tags=changes,compare,patch,file
   key scale 0:0 .14:1.2:out .24:1 .9:1 1:0 about=12,9
   line 9 16.25 15 16.25
   key wide 0:0 .3:0 .48:1.12:out .56:1 .9:1 1:0 about=12,16.25
+  key fade 0:0 .3:0 .32:1 .96:1 1:0
 
 icon load-balancer in=development tags=traffic,distribute,scale,proxy
   motion 2700

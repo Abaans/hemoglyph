@@ -640,3 +640,53 @@ test "a move can run several times in one loop, and a line can be held" {
     let bell = "icon a in=x tags=y,z\n  motion 1200\n  circle 12 12 4\n  play ring about=12,4\n  path M3 9A8 8 0 0 1 5 5"
     assert codes(checked("$bell\n")).contains("motion.left") && !codes(checked("$bell held\n")).contains("motion.left")
 }
+
+/// How thick the ink is along a level line from `x0` to `x1` at height `y`, in units.
+priv fn thickness(body: str, t: f64, y: f64, x0: f64, x1: f64) -> f64 {
+    let sum: f64 = 0.0
+    let steps: u64 = 200
+    for i in 0..steps { sum += ink_at(body, .Outline, .Some(t), pt(x0 + (x1 - x0) * i.to_f64() / steps.to_f64(), y)).to_f64() }
+    sum * (x1 - x0) / steps.to_f64()
+}
+
+test "a line keeps its width when its shape is squeezed" {
+    let body = "  rect 4 4 16 16 0\n  key wide 0:1 .5:.4 1:1 about=12,12\n"
+    let wide = thickness(body, 0.0, 12.0, 0.0, 12.0)
+    let slim = thickness(body, 0.5, 12.0, 0.0, 12.0)
+    assert (wide - 1.5).abs() < 0.15 && (slim - wide).abs() < 0.15
+    // Seen edge on it is one line, and not gone.
+    let shut = "  rect 4 4 16 16 0\n  key wide 0:1 .5:0 1:1 about=12,12\n"
+    assert (thickness(shut, 0.5, 12.0, 6.0, 18.0) - 1.5).abs() < 0.15
+}
+
+test "SVG and Lottie move the points of a squeezed shape, and not its line" {
+    let l = one("  motion 1000\n  rect 4 4 16 16 0\n  key wide 0:1 .5:.5 1:1 about=12,12\n  key turn 0:0 1:90 about=12,12\n")
+    let i = l.icons[0]
+    let d = l.draw(i, l.family.style(.Outline, 1.5))
+    let s = d.svg(i, .Outline, SvgOptions { motion: true })
+    // Browsers that cannot bend a path in CSS keep the plain squeeze.
+    assert s.contains("@supports (d:path(\"M0 0\"))") && s.contains("@supports not (d:path(\"M0 0\"))") && s.contains("scaleX(.5)")
+    // One change at a time needs no more moments than the recipe has keys.
+    let m = one("  motion 1000\n  rect 4 4 16 16 0\n  key wide 0:1 .5:.5 1:1 about=12,12\n")
+    let q = m.draw(m.icons[0], m.family.style(.Outline, 1.5))
+    let .Some(b) = q.marks[0].bend(pt(12.0, 12.0)) else { assert false }
+    assert b.track.keys.len() == 3 && b.at(1.0).0.apply(pt(4.0, 4.0)).dist(pt(8.0, 4.0)) < 0.000001
+    let j = q.lottie(m.icons[0], 24)
+    assert j.contains("\"ks\":{\"a\":1") && !j.contains("50,100") && !j.contains("NaN")
+    // Between its moments, a bend is where the motion itself is.
+    let .Some(c) = d.marks[0].bend(pt(12.0, 12.0)) else { assert false }
+    for k in 0..100u64 {
+        let t = k.to_f64() / 100.0
+        let want = pose_at(d.marks[0].tracks, t, pt(12.0, 12.0)).place.apply(pt(4.0, 4.0))
+        assert c.at(c.track.at(t)).0.apply(pt(4.0, 4.0)).dist(want) < 0.05
+    }
+}
+
+test "a flat thing that flips shows its far side, and its line stays whole edge on" {
+    let body = "  rect 4 4 16 16 0\n  play flip\n"
+    let l = one("  motion 1000\n${body}")
+    let d = l.draw(l.icons[0], l.family.style(.Outline, 1.5))
+    let want: Vec<(f64, f64)> = [(0.0, 4.0), (0.175, 12.0), (0.35, 20.0), (0.7, 4.0), (1.0, 4.0)]
+    for (t, x) in want { assert (pose_at(d.marks[0].tracks, t, pt(12.0, 12.0)).place.apply(pt(4.0, 12.0)).x - x).abs() < 0.05 }
+    assert (thickness(body, 0.175, 12.0, 6.0, 18.0) - 1.5).abs() < 0.15
+}

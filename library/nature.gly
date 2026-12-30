@@ -1463,7 +1463,7 @@ icon bee in=animals tags=honey,insect,pollinate,buzz
 icon butterfly in=animals tags=insect,wings,spring,transform
   key y 0:-.6 .6:.6 1:-.6
   path M12 10.5C10.25 7.5 7 5.25 4.25 5.25 2.75 5.25 2.5 6.5 2.75 8.25c.4 2.75 2 4.5 4.5 4.75-2 .5-2.75 1.75-2.5 3.5.3 2 1.6 3 3.25 3 2.25 0 3.5-1.25 4-3.5 body mirror=12
-  play flap by=.4
+  play flap by=.5
   line 12 10 12 17.5 over w=1.25
   path M12 10c0-2.75-.75-4.75-2.25-6.5 mirror=12
 

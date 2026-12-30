@@ -33,6 +33,8 @@ priv struct Trail {
     show: Vec<f64> = []
     turn: Vec<f64> = []
     mid: Vec<Pt> = []
+    /// How low its middle is when nothing squeezes it. A wing that folds is not thrown.
+    height: Vec<f64> = []
     draw: Vec<f64> = []
     wide: Vec<f64> = []
     tall: Vec<f64> = []
@@ -149,6 +151,7 @@ priv fn follow(m: Mark, at: u64, n: u64, center: Pt) -> Trail {
         t.fold = folds(t.lines, c)
     }
     let wall = m.window.bounds()
+    let solid = [tr.clone() for tr in m.tracks if !tr.bends()]
     let outer = [m.tracks[i].clone() for i in 0..m.carried]
     for k in 0..=n {
         let when = k.to_f64() / n.to_f64()
@@ -167,15 +170,16 @@ priv fn follow(m: Mark, at: u64, n: u64, center: Pt) -> Trail {
             }
             seen *= through.to_f64() / t.spots.len().to_f64()
         }
-        // Squeezed to nothing is as good as gone.
-        let flat = std.f64.min(p.place.apply(pt(1.0, 0.0)).dist(p.place.apply(Pt {})), p.place.apply(pt(0.0, 1.0)).dist(p.place.apply(Pt {})))
-        seen *= std.f64.clamp(flat * 6.0, 0.0, 1.0)
+        // Squeezed to nothing is as good as gone, unless a line of its own stays to be seen edge on.
+        let left = if m.dot || m.width <= 0.0 { std.f64.min(p.place.apply(pt(1.0, 0.0)).dist(p.place.apply(Pt {})), p.place.apply(pt(0.0, 1.0)).dist(p.place.apply(Pt {}))) } else { p.grow }
+        seen *= std.f64.clamp(left * 6.0, 0.0, 1.0)
         t.pose.push(p.place)
         t.back.push(p.place.undo())
         t.show.push(seen)
         t.turn.push(deg)
         t.draw.push(p.draw)
         t.mid.push(p.place.apply(middle))
+        t.height.push(if solid.len() == m.tracks.len() { p.place.apply(middle).y } else { pose_at(solid, when, center).place.apply(middle).y })
         t.wide.push(p.place.apply(pt(1.0, 0.0)).dist(p.place.apply(Pt {})))
         t.tall.push(p.place.apply(pt(0.0, 1.0)).dist(p.place.apply(Pt {})))
     }
@@ -479,7 +483,7 @@ priv fn Watch.law(w: Watch, mut out: Felt) {
         }
         w.swings(t, mut out)
         // Only what is sent up by itself is thrown. What rides on a pivot is held.
-        if w.marks[t.mark].tracks.any(|r| r.prop is .Y) { w.throws(t, y, mut out) }
+        if w.marks[t.mark].tracks.any(|r| r.prop is .Y) { w.throws(t, t.height.clone(), mut out) }
     }
     w.joints(mut out)
     w.teeth(mut out)

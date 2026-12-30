@@ -1,7 +1,7 @@
 /// Motion: the moves things make, easing, and where a track is at a moment.
 namespace hemoglyph
 
-pub const PRESETS: str = "draw flow spin tick swing ring sway shake vibrate wobble bounce float strike press stream drip drift rise flicker burst radiate twinkle flash blink wink pulse beat breathe flap pop nudge-up nudge-down nudge-left nudge-right"
+pub const PRESETS: str = "draw flow spin tick swing ring sway shake vibrate wobble bounce float strike press stream drip drift rise flicker burst radiate twinkle flash blink wink pulse beat breathe flap flip tumble pop nudge-up nudge-down nudge-left nudge-right"
 
 /// One `play` line: a named move and how far, from where, when and how often.
 pub struct Move {
@@ -205,6 +205,11 @@ pub fn Move.tracks(m: Move) -> Vec<Track> {
             }
             [Track { prop: .Wide, keys, ease: .Sine }]
         }
+        "flip" | "tumble" => {
+            // The width of a flat thing that turns evenly is the cosine of its angle, which is what this ease gives.
+            let prop: Prop = if m.name == "flip" { .Wide } else { .Tall }
+            [Track { prop, keys: [k(0.0, 1.0), k(0.35, -1.0), k(0.7, 1.0), k(1.0, 1.0)], ease: .Sine }]
+        }
         "wobble" => {
             side = .Bottom
             let a = m.reach(0.12)
@@ -393,6 +398,8 @@ pub struct Pose {
     pub fade: f64 = 1.0
     /// From 0 to 1 a line is drawn, from 1 to 2 it leaves again from its start.
     pub draw: f64 = 1.0
+    /// How much larger the line is drawn. Only a change of size does that, not one of width or height.
+    pub grow: f64 = 1.0
 }
 
 pub fn pose_at(tracks: Vec<Track>, t: f64, center: Pt) -> Pose {
@@ -404,7 +411,10 @@ pub fn pose_at(tracks: Vec<Track>, t: f64, center: Pt) -> Pose {
             .Turn => p.place = p.place.after(Affine.turn_at(v, c))
             .X => p.place = p.place.after(Affine.move_by(v, 0.0))
             .Y => p.place = p.place.after(Affine.move_by(0.0, v))
-            .Scale => p.place = p.place.after(Affine.scale_at(v, v, c))
+            .Scale => {
+                p.place = p.place.after(Affine.scale_at(v, v, c))
+                p.grow *= v.abs()
+            }
             .Wide => p.place = p.place.after(Affine.scale_at(v, 1.0, c))
             .Tall => p.place = p.place.after(Affine.scale_at(1.0, v, c))
             .Fade => p.fade *= std.f64.clamp(v, 0.0, 1.0)

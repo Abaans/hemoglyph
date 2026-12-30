@@ -1,0 +1,167 @@
+/// Shapes that change width against height. The points move and the line is drawn afterwards,
+/// so a wing seen from the side is narrow and its line is as strong as before.
+namespace hemoglyph
+
+/// The part of a mark's motion that has to reach its points, as one track over a list of moments.
+pub struct Bend {
+    /// The first track it takes over. Those before it carry the shape as it is.
+    pub from: u64
+    /// Its value is a place in `places`: 1.5 lies halfway from the second to the third.
+    pub track: Track
+    pub places: Vec<Affine> = []
+    /// How much larger each moment draws the line.
+    pub grow: Vec<f64> = []
+}
+
+/// Samples in one loop when no short list of keys tells the whole motion.
+const BEND_STEPS: u64 = 48
+/// How far a value may lie from the straight line between its neighbours, where one unit is a whole shape.
+const BEND_SLACK: f64 = 0.0015
+
+pub fn Track.bends(t: Track) -> bool { t.prop is .Wide | .Tall }
+
+priv fn Track.stands(t: Track) -> bool { t.keys.all(|k| k.v == t.keys[0].v) }
+
+/// Two tracks that turn at the same moments with the same eases.
+priv fn in_step(a: Track, b: Track) -> bool {
+    if a.keys.len() != b.keys.len() || a.delay != b.delay { return false }
+    for i in 0..a.keys.len() {
+        if a.keys[i].t != b.keys[i].t { return false }
+        if i > 0 && a.ease_to(i) != b.ease_to(i) { return false }
+    }
+    true
+}
+
+/// Values halfway between two placements are the placement halfway: points move along straight lines.
+priv fn between(a: Affine, b: Affine, u: f64) -> Affine {
+    let v = 1.0 - u
+    Affine { a: a.a * v + b.a * u, b: a.b * v + b.b * u, c: a.c * v + b.c * u, d: a.d * v + b.d * u, e: a.e * v + b.e * u, f: a.f * v + b.f * u }
+}
+
+/// How far two placements part, for a shape as large as the canvas.
+priv fn apart_by(a: Affine, b: Affine) -> f64 {
+    let most: f64 = 0.0
+    for v in [a.a - b.a, a.b - b.b, a.c - b.c, a.d - b.d] { most = std.f64.max(most, v.abs()) }
+    let mid = pt(12.0, 12.0)
+    std.f64.max(most, a.apply(mid).dist(b.apply(mid)) / 12.0)
+}
+
+pub fn Bend.at(b: Bend, v: f64) -> (Affine, f64) {
+    let last = b.places.len() - 1
+    let x = std.f64.clamp(v, 0.0, last.to_f64())
+    let i = std.num.min(x.to_u64(), last - 1)
+    let u = v - i.to_f64()
+    (between(b.places[i], b.places[i + 1], u), b.grow[i] * (1.0 - u) + b.grow[i + 1] * u)
+}
+
+/// What changes the points of a mark. `None` when groups can carry it whole.
+pub fn Mark.bend(m: Mark, center: Pt) -> Option<Bend> {
+    let from = m.tracks.len()
+    for i in 0..m.tracks.len() { if m.tracks[i].bends() { from = i; break } }
+    // A window inside a bent group would have to bend too.
+    if from == m.tracks.len() || (!m.window.is_empty() && m.carried > from) { return .None }
+    let rest: Vec<Track> = []
+    for i in from..m.tracks.len() { if !(m.tracks[i].prop is .Fade | .Draw) { rest.push(m.tracks[i].clone()) } }
+    let live: Vec<u64> = [i for i in 0..rest.len() if !rest[i].stands()]
+    if live.is_empty() { live.push(0) }
+    let lead = rest[live[0]]
+    // One change at a time runs straight from key to key. So do width and height in step with each other.
+    let exact = !(lead.prop is .Turn) && lead.keys.len() > 1 && (live.len() == 1 || (live.len() == 2 && live[1] == live[0] + 1 && lead.bends() && rest[live[1]].bends() && lead.prop != rest[live[1]].prop && in_step(lead, rest[live[1]])))
+    let out = Bend { from, track: Track { prop: .Draw, keys: [], ease: .Linear } }
+    if exact {
+        out.track.ease = lead.ease
+        out.track.delay = lead.delay
+        for i in 0..lead.keys.len() {
+            let now: Vec<Track> = []
+            for j in 0..rest.len() {
+                let t = rest[j].clone()
+                let v = if live.contains(j) { t.keys[i].v } else { t.keys[0].v }
+                t.keys = [Key { t: 0.0, v }]
+                t.delay = 0.0
+                now.push(t)
+            }
+            let p = pose_at(now, 0.0, center)
+            out.track.keys.push(Key { t: lead.keys[i].t, v: i.to_f64(), ease: lead.keys[i].ease })
+            out.places.push(p.place)
+            out.grow.push(p.grow)
+        }
+        return .Some(whole(move out))
+    }
+    let when: Vec<f64> = [i.to_f64() / BEND_STEPS.to_f64() for i in 0..=BEND_STEPS]
+    for t in rest {
+        for i in 0..t.keys.len() {
+            let x = t.keys[i].t + t.delay
+            if x > 1.0 { x -= 1.0 }
+            when.push(x)
+            // Both sides of a jump.
+            if i > 0 && t.ease_to(i) is .Hold && x > 0.0001 { when.push(x - 0.0001) }
+        }
+        if t.delay > 0.0001 { when.push(t.delay - 0.0001) }
+    }
+    when.sort_by { a, b => if a < b { .Less } else if a > b { .Greater } else { .Equal } }
+    let times: Vec<f64> = []
+    for x in when { if times.is_empty() || x - times[times.len() - 1] > 0.00005 { times.push(x) } }
+    let all = [pose_at(rest, x, center) for x in times]
+    // Keep only the moments that the straight line between two others does not give.
+    let i: u64 = 0
+    let keep: Vec<u64> = [0]
+    while i + 1 < times.len() {
+        let j = i + 1
+        while j + 1 < times.len() {
+            let fits = true
+            for k in i + 1..j + 1 {
+                let u = (times[k] - times[i]) / (times[j + 1] - times[i])
+                if apart_by(between(all[i].place, all[j + 1].place, u), all[k].place) > BEND_SLACK || (all[i].grow * (1.0 - u) + all[j + 1].grow * u - all[k].grow).abs() > BEND_SLACK { fits = false; break }
+            }
+            if !fits { break }
+            j += 1
+        }
+        keep.push(j)
+        i = j
+    }
+    for n in 0..keep.len() {
+        out.track.keys.push(Key { t: times[keep[n]], v: n.to_f64() })
+        out.places.push(all[keep[n]].place)
+        out.grow.push(all[keep[n]].grow)
+    }
+    .Some(whole(move out))
+}
+
+/// Holds the first and the last moment out to the ends of the loop.
+priv fn whole(move b: Bend) -> Bend {
+    let out = b
+    if out.track.keys[0].t > 0.0 {
+        let keys: Vec<Key> = [Key { t: 0.0, v: 0.0 }]
+        for k in out.track.keys { keys.push(Key { t: k.t, v: k.v + 1.0, ease: k.ease }) }
+        let places: Vec<Affine> = [out.places[0]]
+        places.append_move(out.places.clone())
+        let grow: Vec<f64> = [out.grow[0]]
+        grow.append_move(out.grow.clone())
+        out.track.keys = keys
+        out.places = places
+        out.grow = grow
+    }
+    let n = out.track.keys.len()
+    if out.track.keys[n - 1].t < 1.0 {
+        out.track.keys.push(Key { t: 1.0, v: n.to_f64() })
+        out.places.push(out.places[n - 1])
+        out.grow.push(out.grow[n - 1])
+    }
+    out
+}
+
+/// Path data with the same commands wherever the points are, so that one can turn into the other.
+pub fn Path.steady(p: Path, digits: u64) -> str {
+    let out = ""
+    for c in p.contours {
+        if c.segs.is_empty() { continue }
+        out = "${out}M${spot(c.segs[0].a, digits)}"
+        for s in c.segs {
+            out = if s.line { "${out}L${spot(s.d, digits)}" } else { "${out}C${spot(s.b, digits)} ${spot(s.c, digits)} ${spot(s.d, digits)}" }
+        }
+        if c.closed { out = "${out}Z" }
+    }
+    out
+}
+
+priv fn spot(p: Pt, digits: u64) -> str { "${short(p.x, digits)} ${short(p.y, digits)}" }

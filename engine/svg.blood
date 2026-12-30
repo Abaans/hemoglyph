@@ -233,11 +233,16 @@ pub fn Drawing.svg(d: Drawing, icon: Icon, look: Look, o: SvgOptions) -> str {
     "$head fill=\"none\" stroke=\"currentColor\" stroke-width=\"${short(widths[0], 3)}\"${stroke_attrs(d.corners)}>$tint$body</svg>\n"
 }
 
+@derive(Copy, Eq)
+priv enum Readers { All, Bending, Others }
+
 /// Animations shared by every element that needs the same one.
 priv struct Sheet {
     id: str
     rules: Vec<str> = []
     names: Vec<str> = []
+    /// Which browsers a rule is for: every one, those that can bend a path in CSS, or the rest.
+    readers: Vec<Readers> = []
     clips: Vec<str> = []
     timing: str
     seconds: f64
@@ -250,15 +255,16 @@ priv fn curve_of(ease: Ease) -> str {
     match ease { .Linear => "linear", .Hold => "steps(1,end)", _ => "cubic-bezier(${short(a, 3)},${short(b, 3)},${short(c, 3)},${short(d, 3)})" }
 }
 
-priv fn Sheet.class_for(mut s: Sheet, move frames: str, t: Track, origin: Option<Pt>) -> str {
+priv fn Sheet.class_for(mut s: Sheet, move frames: str, t: Track, origin: Option<Pt>, readers: Readers) -> str {
     let curve = curve_of(t.ease)
     // A start in the past, so that the loop is whole from the first moment.
     let late = if t.delay == 0.0 { "" } else { " ${short((t.delay - 1.0) * s.seconds, 3)}s" }
     let place = if origin is .Some(p) { ";transform-origin:${short(p.x, 3)}px ${short(p.y, 3)}px" } else { "" }
     let rule = "{$frames}|$curve ${s.timing}$late$place"
-    for i in 0..s.rules.len() { if s.rules[i] == rule { return s.names[i].clone() } }
+    for i in 0..s.rules.len() { if s.rules[i] == rule && s.readers[i] == readers { return s.names[i].clone() } }
     let name = "${s.id}-${s.rules.len()}"
     s.rules.push(rule)
+    s.readers.push(readers)
     s.names.push(name.clone())
     name
 }
@@ -283,7 +289,9 @@ priv fn Sheet.css(s: Sheet) -> str {
     for i in 0..s.rules.len() {
         let cut = s.rules[i].find("}|") ?? 0
         let n = s.names[i].clone()
-        out = "$out@keyframes $n${s.rules[i][0..cut + 1]}.$n{animation:$n ${s.rules[i][cut + 2..]}}"
+        let use_it = ".$n{animation:$n ${s.rules[i][cut + 2..]}}"
+        let can = "(d:path(\"M0 0\"))"
+        out = "$out@keyframes $n${s.rules[i][0..cut + 1]}${match s.readers[i] { .All => use_it, .Bending => "@supports $can{$use_it}", .Others => "@supports not $can{$use_it}" }}"
         all = if i == 0 { ".$n" } else { "$all,.$n" }
     }
     // Off cue nothing is animated, so the plain drawing shows.
@@ -303,8 +311,18 @@ priv fn frames_of(t: Track, form: |f64| -> str) -> str {
     out
 }
 
-/// The groups that carry a mark's motion, outermost first.
-priv fn chain_of(m: Mark, mut sheet: Sheet) -> Vec<str> {
+/// The class that bends the points of a path, and draws its line at full strength.
+priv fn bending(b: Bend, p: Path, width: f64, digits: u64, mut sheet: Sheet) -> str {
+    let grows = width > 0.0 && b.grow.any(|g| (g - 1.0).abs() > 0.0005)
+    let frames = frames_of(b.track, |v: f64| {
+        let (place, grow) = b.at(v)
+        "d:path(\"${p.map(place).steady(digits)}\")${if grows { ";stroke-width:${short(width * grow, 3)}" } else { "" }}"
+    })
+    sheet.class_for(frames, b.track, .None, .Bending)
+}
+
+/// The groups that carry a mark's motion, outermost first. From `bent` on they only serve browsers that cannot bend a path.
+priv fn chain_of(m: Mark, bent: u64, mut sheet: Sheet) -> Vec<str> {
     let out: Vec<str> = []
     for i in 0..m.tracks.len() + 1 {
         if i == m.carried && !m.window.is_empty() { out.push(sheet.clip_for("<path d=\"${m.window.svg(3)}\"/>")) }
@@ -321,7 +339,7 @@ priv fn chain_of(m: Mark, mut sheet: Sheet) -> Vec<str> {
             .Draw => continue
         }
         let origin: Option<Pt> = if t.prop is .Turn | .Scale | .Wide | .Tall { t.about } else { .None }
-        out.push(sheet.class_for(frames, t, origin))
+        out.push(sheet.class_for(frames, t, origin, if i >= bent && !(t.prop is .Fade) { .Others } else { .All }))
     }
     out
 }
@@ -334,7 +352,8 @@ priv fn strokes_body(d: Drawing, strokes: Vec<Stroke>, icon: Icon, o: SvgOptions
     let base: Vec<Ply> = []
     for s in strokes {
         let m = d.marks[s.mark]
-        let chain = chain_of(m, mut sheet)
+        let bend = m.bend(pt(d.grid * 0.5, d.grid * 0.5))
+        let chain = chain_of(m, if bend is .Some(b) { b.from } else { m.tracks.len() }, mut sheet)
         let same: u64 = 0
         while same < open.len() && same < chain.len() && open[same] == chain[same] { same += 1 }
         while open.len() > same {
@@ -349,17 +368,30 @@ priv fn strokes_body(d: Drawing, strokes: Vec<Stroke>, icon: Icon, o: SvgOptions
         let draw: Option<Track> = .None
         for t in m.tracks { if t.prop is .Draw { draw = .Some(t.clone()) } }
         if s.paint is .Fill | .Both {
-            let cls = if draw is .Some(t) { " class=\"${sheet.class_for(frames_of(t, |v: f64| "opacity:${short(if v > 1.0 { 2.0 - v } else { v }, 3)}"), t, .None)}\"" } else { "" }
-            out = "$out<path$cls fill=\"$ink\" d=\"${m.path.shut().svg(o.digits)}\"/>"
+            let shut = m.path.shut()
+            let own = if bend is .Some(b) { " class=\"${bending(b, shut, 0.0, o.digits, mut sheet)}\"" } else { "" }
+            let it = "<path$own fill=\"$ink\" d=\"${shut.svg(o.digits)}\"/>"
+            if draw is .Some(t) {
+                let cls = sheet.class_for(frames_of(t, |v: f64| "opacity:${short(if v > 1.0 { 2.0 - v } else { v }, 3)}"), t, .None, .All)
+                it = "<g class=\"$cls\">$it</g>"
+            }
+            out = "$out$it"
         }
         if s.paint is .Stroke | .Both {
             let attrs = "fill=\"none\" stroke=\"$ink\" stroke-width=\"${short(s.width, 3)}\"${stroke_attrs(d.corners)}"
             if draw is .Some(t) {
                 // Each contour draws from its own start, at the same pace.
-                let cls = sheet.class_for(frames_of(t, |v: f64| "stroke-dashoffset:${short(1.2 * (1.0 - v), 3)}"), t, .None)
-                for c in m.path.contours { out = "$out<path class=\"$cls\" pathLength=\"1\" stroke-dasharray=\"1 2\" $attrs d=\"${Path { contours: [c.as_written()] }.svg(o.digits)}\"/>" }
+                let cls = sheet.class_for(frames_of(t, |v: f64| "stroke-dashoffset:${short(1.2 * (1.0 - v), 3)}"), t, .None, .All)
+                out = "$out<g class=\"$cls\" stroke-dasharray=\"1 2\" $attrs>"
+                for c in m.path.contours {
+                    let one = Path { contours: [c.as_written()] }
+                    let own = if bend is .Some(b) { " class=\"${bending(b, one, s.width, o.digits, mut sheet)}\"" } else { "" }
+                    out = "$out<path$own pathLength=\"1\" d=\"${one.svg(o.digits)}\"/>"
+                }
+                out = "$out</g>"
             } else {
-                out = "$out<path $attrs d=\"${m.path.svg(o.digits)}\"/>"
+                let own = if bend is .Some(b) { " class=\"${bending(b, m.path, s.width, o.digits, mut sheet)}\"" } else { "" }
+                out = "$out<path$own $attrs d=\"${m.path.svg(o.digits)}\"/>"
             }
         }
         let shape = if s.paint is .Stroke { Path {} } else { m.path.shut() }
@@ -371,7 +403,8 @@ priv fn strokes_body(d: Drawing, strokes: Vec<Stroke>, icon: Icon, o: SvgOptions
             // Black took the whole shape away; the part beyond the ink comes back in white.
             let under = fold_all(base)
             let beyond = fold_all([Ply { shape: shape.clone() }, Ply { mode: .Cut, shape: under.path }])
-            if !beyond.path.is_empty() { out = "$out<path fill=\"#fff\" d=\"${beyond.path.svg(o.digits)}\"/>" }
+            let own = if bend is .Some(b) && !beyond.path.is_empty() { " class=\"${bending(b, beyond.path, 0.0, o.digits, mut sheet)}\"" } else { "" }
+            if !beyond.path.is_empty() { out = "$out<path$own fill=\"#fff\" d=\"${beyond.path.svg(o.digits)}\"/>" }
         }
         base.push(Ply { mode: s.mode, shape })
     }

@@ -40,7 +40,9 @@ priv fn keyed(r: Reel, t: Track, at: Option<f64>, form: |f64| -> str) -> str {
 }
 
 /// A contour as Lottie writes a path.
-priv fn outline(c: Contour, k: f64) -> str {
+priv fn outline(c: Contour, k: f64) -> str { "{\"a\":0,\"k\":${bare(c, k)}}" }
+
+priv fn bare(c: Contour, k: f64) -> str {
     let v: Vec<str> = []
     let i: Vec<str> = []
     let o: Vec<str> = []
@@ -57,7 +59,12 @@ priv fn outline(c: Contour, k: f64) -> str {
         i.push(if flat_in { "[0,0]" } else { "[${num((into.x - p.x) * k)},${num((into.y - p.y) * k)}]" })
         o.push(if flat_out { "[0,0]" } else { "[${num((from.x - p.x) * k)},${num((from.y - p.y) * k)}]" })
     }
-    "{\"a\":0,\"k\":{\"c\":${if c.closed { "true" } else { "false" }},\"v\":[${std.text.join(v, ",")}],\"i\":[${std.text.join(i, ",")}],\"o\":[${std.text.join(o, ",")}]}}"
+    "{\"c\":${if c.closed { "true" } else { "false" }},\"v\":[${std.text.join(v, ",")}],\"i\":[${std.text.join(i, ",")}],\"o\":[${std.text.join(o, ",")}]}"
+}
+
+/// A contour whose points move. Its first and last point stay one point if they were at rest.
+priv fn bent(r: Reel, c: Contour, b: Bend) -> str {
+    "{\"ty\":\"sh\",\"ks\":${keyed(r, b.track, .None, |v: f64| bare(Path { contours: [c.clone()] }.map(b.at(v).0).contours[0], r.k))}}"
 }
 
 priv fn sh(c: Contour, k: f64) -> str { "{\"ty\":\"sh\",\"ks\":${outline(c, k)}}" }
@@ -72,21 +79,24 @@ priv fn shapes_of(r: Reel, d: Drawing, s: Stroke) -> str {
     let m = d.marks[s.mark]
     let draw: Option<u64> = .None
     for i in 0..m.tracks.len() { if m.tracks[i].prop is .Draw { draw = .Some(i) } }
+    let bend = m.bend(pt(d.grid * 0.5, d.grid * 0.5))
     let parts: Vec<str> = []
     if s.paint is .Stroke | .Both {
         let caps = match r.corners { .Round => "\"lc\":2,\"lj\":2", .Sharp => "\"lc\":1,\"lj\":1,\"ml\":4" }
-        let items = [sh(if draw is .Some(_) { c.as_written() } else { c.clone() }, r.k) for c in m.path.contours]
+        let lines = [if draw is .Some(_) { c.as_written() } else { c.clone() } for c in m.path.contours]
+        let items = [if bend is .Some(b) { bent(r, c, b) } else { sh(c, r.k) } for c in lines]
         if draw is .Some(i) {
             let e = keyed(r, m.tracks[i], .Some(1.0), |v: f64| num(if v > 1.0 { 100.0 } else { 100.0 - 120.0 * (1.0 - v) }))
             let b = if m.tracks[i].keys.any(|k| k.v > 1.0) { keyed(r, m.tracks[i], .Some(1.0), |v: f64| num(if v > 1.0 { 120.0 * (v - 1.0) } else { 0.0 })) } else { still("0") }
             items.push("{\"ty\":\"tm\",\"s\":$b,\"e\":$e,\"o\":{\"a\":0,\"k\":0},\"m\":1}")
         }
-        items.push("{\"ty\":\"st\",\"c\":{\"a\":0,\"k\":[0,0,0,1]},\"o\":{\"a\":0,\"k\":100},\"w\":{\"a\":0,\"k\":${num(s.width * r.k)}},$caps}")
+        let wide = if bend is .Some(b) && b.grow.any(|g| (g - 1.0).abs() > 0.0005) { keyed(r, b.track, .None, |v: f64| num(s.width * r.k * b.at(v).1)) } else { still(num(s.width * r.k)) }
+        items.push("{\"ty\":\"st\",\"c\":{\"a\":0,\"k\":[0,0,0,1]},\"o\":{\"a\":0,\"k\":100},\"w\":$wide,$caps}")
         parts.push(group(items, rest_tr()))
     }
     if s.paint is .Fill | .Both {
         let shut = m.path.shut()
-        let items = [sh(c, r.k) for c in shut.contours]
+        let items = [if bend is .Some(b) { bent(r, c, b) } else { sh(c, r.k) } for c in shut.contours]
         let o = if draw is .Some(i) { keyed(r, m.tracks[i], .Some(1.0), |v: f64| num(100.0 * (if v > 1.0 { 2.0 - v } else { v }))) } else { still("100") }
         items.push("{\"ty\":\"fl\",\"c\":{\"a\":0,\"k\":[0,0,0,1]},\"o\":$o,\"r\":1}")
         parts.push(group(items, rest_tr()))
@@ -95,6 +105,7 @@ priv fn shapes_of(r: Reel, d: Drawing, s: Stroke) -> str {
     while i > 0 {
         i -= 1
         let t = m.tracks[i]
+        if bend is .Some(b) && i >= b.from && !(t.prop is .Fade) { continue }
         let c = t.about ?? pt(d.grid * 0.5, d.grid * 0.5)
         let px = c.x * r.k
         let py = c.y * r.k

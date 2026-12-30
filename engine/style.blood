@@ -1002,12 +1002,15 @@ priv fn plies_of(d: Drawing, strokes: Vec<Stroke>, t: Option<f64>) -> Vec<Ply> {
         let m = d.marks[s.mark]
         let pose = match t { .Some(x) => pose_at(m.tracks, x, mid), .None => Pose {} }
         if pose.fade <= 0.0 { continue }
-        let nib = Nib { width: s.width, corners: d.corners }
-        let moved = !pose.place.is_identity()
+        // A shape that changes width against height is moved first and lined after, so the line keeps its strength.
+        let bent = t is .Some(_) && m.tracks.any(|x| x.bends())
+        let nib = Nib { width: if bent { s.width * pose.grow } else { s.width }, corners: d.corners }
+        let path = if bent { place(m.path, pose.place) } else { m.path.clone() }
+        let moved = !bent && !pose.place.is_identity()
         let start = out.len()
         let shape = Path {}
         if s.paint is .Fill | .Both {
-            shape = m.path.shut()
+            shape = path.shut()
             if pose.draw != 1.0 {
                 // The surface fades in while its outline is drawn, and out as it leaves.
                 let show = if pose.draw < 1.0 { pose.draw } else { 2.0 - pose.draw }
@@ -1016,7 +1019,7 @@ priv fn plies_of(d: Drawing, strokes: Vec<Stroke>, t: Option<f64>) -> Vec<Ply> {
             }
         }
         if s.paint is .Stroke | .Both {
-            let line = if pose.draw != 1.0 { Path { contours: [c.window(gone_part(pose.draw), drawn_part(pose.draw)) for c in m.path.contours] } } else { m.path.clone() }
+            let line = if pose.draw != 1.0 { Path { contours: [c.window(gone_part(pose.draw), drawn_part(pose.draw)) for c in path.contours] } } else { path }
             let ink = line.ink(nib)
             shape.contours.append_move(move ink.contours)
         }
