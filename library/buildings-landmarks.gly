@@ -94,28 +94,6 @@ icon needle-skyscraper in=places tags=dubai,tallest,tower,megatall,landmark fit=
   rect 18.5 13 3.5 8.25 .5 full w=0 held
   line 1.25 21.25 22.75 21.25 held
 
-icon twin-towers-bridge in=places tags=kuala-lumpur,malaysia,skybridge,skyscraper,landmark fit=auto
-  motion 3000
-  path M4 21.25V10h1V6.5L6.5 3.75 8 6.5V10h1v11.25z r=.4
-  path M15 21.25V10h1V6.5l1.5-2.75L19 6.5V10h1v11.25z r=.4
-  line 6.5 1.75 6.5 3.75 line
-  line 17.5 1.75 17.5 3.75 line
-  line 9 14 15 14 line
-  dot 10.75 11.9 .85
-  key x 0:0 .12:0 .45:2.5:sine .6:2.5 .93:0:sine 1:0
-  line 2.25 21.25 21.75 21.25 line
-
-icon observation-tower in=places tags=seattle,lookout,viewpoint,saucer,landmark fit=auto
-  motion 3000
-  path M12 .75V4 line held
-  path M8 6.5L9.5 3.5H14.5L16 6.5z full r=.5 w=.5 held
-  path M6.5 6.5H17.5L15 10H9z full r=.5 w=.5 held
-  line 9 7.6 15 7.6 cut w=.8
-  play blink during=.2,.8
-  path M10.75 10V15L9 21.25M13.25 10V15L15 21.25 line held
-  line 10.75 15 13.25 15 line held
-  line 5.5 21.25 18.5 21.25 held
-
 icon tv-tower in=places tags=berlin,broadcast,telecom,antenna,landmark fit=auto
   motion 1800
   line 12 1.75 12 7 line
@@ -155,21 +133,7 @@ icon flatiron-building in=places tags=new-york,wedge,corner,historic,manhattan f
   line 17.5 17.25 15 17.25
   key fade 0:1 .1:.12 .4:.12 .46:1 1:1 delay=.35
 
-icon pyramid-skyscraper in=places tags=san-francisco,spire,downtown,tower,landmark fit=auto
-  motion 3200
-  path M12 1.5L17.75 21.25H6.25z r=.4 held
-  line 10.2 8 13.8 8 cut
-  play blink during=.1,.35
-  line 9.2 11.25 14.8 11.25 cut
-  play blink during=.25,.5
-  line 8.3 14.5 15.7 14.5 cut
-  play blink during=.4,.65
-  line 7.3 17.75 16.7 17.75 cut held
-  rect 1.5 14.5 3 6.75 .5 full w=0 held
-  rect 19.5 12.25 3 9 .5 full w=0 held
-  line 1.25 21.25 22.75 21.25 held
-
-icon art-deco-skyscraper in=places tags=new-york,empire,setback,tower,manhattan fit=auto
+icon art-deco-skyscraper in=places tags=setback,tower,stepped,spire,1930s fit=auto
   motion 2800
   line 12 1.75 12 5 line
   path M10 5h4v3.25h2.25v5h2.5v8H5.25v-8h2.5v-5H10z r=.5
@@ -369,15 +333,6 @@ icon statue-of-liberty in=places tags=new-york,usa,torch,freedom,landmark fit=au
   line 17 5 21.5 5 line held
   path M19.25 -.25c1 1.1 1.6 1.9 1.6 2.75a1.6 1.6 0 0 1-3.2 0c0-.85.6-1.65 1.6-2.75z full w=0
   play flicker by=.18
-
-icon opera-house in=places tags=sydney,australia,harbour,shells,concert fit=auto
-  motion 3000
-  path M2.75 15.5C2.75 12.5 4 10.25 6.25 9 6.9 11.25 6.75 13.5 6 15.5z r=.5
-  path M7 15.5C6.75 10.5 8.75 6.75 12.75 4.5c.9 3.75.5 7.75-1.25 11z r=.5
-  path M13 15.5c.75-4 2.75-6.75 6.25-8.25.75 3.25.25 6-1 8.25z r=.5
-  line 2.75 18 21.25 18 line
-  path M2.75 21c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
-  key x 0:0 .25:-.9 .75:.9 1:0 ease=sine
 
 icon tower-bridge in=places tags=london,bascule,thames,landmark,england fit=auto
   motion 3600
