@@ -202,14 +202,15 @@ icon hot-water-bottle in=home tags=warm,rubber,bed,cramps,comfort fit=auto
 
 icon chimney in=home tags=smoke,roof,brick,stack,flue fit=auto
   motion 3000
-  path M7.75 9.25h8.5v6.7L7.75 19.2z
-  line 7.75 13 16.25 13
-  rect 6.25 6.75 11.5 2.5 1 full
-  line 2.75 21.1 21.25 14 line
-  path M10.25 4.5c-1.25-1 1.25-2 0-3 line
+  path M6 9H18V18.1L6 21.4z held
+  line 6 13 18 13 held
+  line 6 17 18 17 held
+  line 13.75 9 13.75 13 held
+  line 10 13 10 17 held
+  rect 4.25 6.75 15.5 2.75 1 full w=0 held
+  line 3 22.2 21 17.25 line held
+  path M12 5C9.5 3.75 14 2.25 12 .75 line
   play rise by=1.25
-  path M14 4.5c-1.25-1 1.25-2 0-3 line
-  play rise by=1.25 delay=.4
 
 icon frozen-pipe in=home tags=burst,ice,winter,plumbing,icicle fit=auto
   motion 3400
@@ -394,11 +395,15 @@ icon flip-switch in=home tags=toggle,wall,lever,american,light fit=auto
 
 icon pull-switch in=home tags=cord,ceiling,light,bathroom,string fit=auto
   motion 1800
-  path M6 2.75h12a6 4.25 0 0 1-12 0z r=.6
-  line 12 7 12 14 line
-  key tall 0:1 .15:1 .28:1.28:sine .4:.94:out .52:1.04:sine .62:1:sine 1:1 about=12,7
-  path M10.75 14h2.5l1 4.75h-4.5z full r=.6
-  key y 0:0 .15:0 .28:1.96:sine .4:-.42:out .52:.28:sine .62:0:sine 1:0
+  path M7 2.75H17V4.25a2.5 2.5 0 0 1-2.5 2.5h-5a2.5 2.5 0 0 1-2.5-2.5z full r=.4 w=0 held
+  dot 12 8.75 1
+  key y 0:0 .15:0 .28:.25:sine .4:-.1:out .52:0:sine 1:0
+  dot 12 11.25 1
+  key y 0:0 .15:0 .28:.5:sine .4:-.2:out .52:0:sine 1:0
+  dot 12 13.75 1
+  key y 0:0 .15:0 .28:.75:sine .4:-.3:out .52:0:sine 1:0
+  path M10.75 15.5H13.25C13.25 17.25 15 18 15 19.75a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 19.75C9 18 10.75 17.25 10.75 15.5z r=.5
+  key y 0:0 .15:0 .28:.5:sine .4:-.6:out .52:.2:sine .62:0:sine 1:0
 
 icon smart-bulb in=home tags=wifi,connected,led,app,wireless fit=auto
   motion 1700
@@ -512,11 +517,16 @@ icon eco-bulb in=home tags=green,energy-saving,leaf,sustainable,light fit=auto
 
 icon inline-switch in=home tags=cord,lamp,rocker,cable,power fit=auto
   motion 2000
-  path M2.75 18c2.25 0 1-6 3.25-6 line
-  path M21.25 6c-2.25 0-1 6-3.25 6 line
-  rect 6 8 12 8 3
-  dot 9.75 12 1.5
-  key x 0:0 .15:0 .28:4.5:in .6:4.5 .73:0:in 1:0
+  rect 4.75 7 14.5 10 3.5 held
+  path M1 14.5C2.5 14.5 2.5 12 4.75 12 line held
+  path M23 9.5C21.5 9.5 21.5 12 19.25 12 line held
+  path M12 7H15.75a3.5 3.5 0 0 1 3.5 3.5v3a3.5 3.5 0 0 1-3.5 3.5H12z full only=outline,duo
+  key x 0:0 .1:0 .18:-.5:out .3:0:sine 1:0
+  line 12 7 12 17 cut only=filled held
+  line 8.25 10.25 8.25 13.75
+  key scale 0:1 .45:1 .53:.7:out .68:1:sine 1:1 about=8.25,12
+  circle 15.9 12 1.35 cut
+  key scale 0:1 .1:1 .18:.7:out .32:1:sine 1:1 about=15.9,12
 
 icon smart-plug in=home tags=wifi,outlet,connected,socket,remote fit=auto
   motion 1700
@@ -758,11 +768,17 @@ icon breaker-panel in=home tags=fuse-box,consumer-unit,circuit,electrical,distri
   line 6.5 17.75 17.5 17.75
 
 icon circuit-breaker in=home tags=trip,fuse,switch,rcd,electrical fit=auto
-  motion 2400
-  path M7 2.75h10v4.5h2.25v9.5H17v4.5H7v-4.5H4.75v-9.5H7z r=1.25
-  rect 9.5 8 5 8 1
-  rect 9.75 8.25 4.5 3.5 .75 full w=0
-  key y 0:0 .2:0 .28:4.25:in .62:4.25 .74:0:in 1:0
+  motion 2600
+  line 9 1.25 9 4 line held
+  line 15 1.25 15 4 line held
+  line 9 20 9 22.75 line held
+  line 15 20 15 22.75 line held
+  rect 5.25 4 13.5 16 2 held
+  line 5.25 11.5 18.75 11.5 held
+  rect 8.25 6 7.5 2.75 .75 full w=0
+  key y 0:0 .2:0 .26:.75:in .65:.75 .78:0:sine 1:0
+  use smart-home-bolt at=0,3.75 scale=.5
+  key fade 0:1 .2:1 .26:.12 .68:.12 .78:1 1:1
 
 icon fuse in=home tags=cartridge,blown,electrical,protection,circuit fit=auto
   motion 2600
@@ -1035,15 +1051,14 @@ icon indoor-air-quality in=home tags=ventilation,fresh-air,co2,house,breathe fit
 
 icon robot-vacuum-dock in=home tags=charging,base,station,clean,smart fit=auto
   motion 4000
-  path M15.75 20V8.5a2 2 0 0 1 2-2h1.5a2 2 0 0 1 2 2V20z
-  rect 2.75 14.25 10.5 5 2
-  key x 0:0 .1:0 .3:-1.5:sine .4:-1.5 .6:0:sine 1:0
-  dot 5.75 20.25 1.2
-  key x 0:0 .1:0 .3:-1.5:sine .4:-1.5 .6:0:sine 1:0
-  dot 10.25 20.25 1.2
-  key x 0:0 .1:0 .3:-1.5:sine .4:-1.5 .6:0:sine 1:0
-  use smart-home-bolt at=-4,-5 scale=.75
-  key fade 0:1 .1:1 .16:.15 .6:.15 .66:1 1:1
+  path M15 21V6.5a2 2 0 0 1 2-2h2.75a2 2 0 0 1 2 2V21z held
+  line 1.75 21 21.75 21 line held
+  path M2 15.75a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2V18H2z
+  key x 0:0 .1:0 .3:-1:sine .45:-1 .65:0:sine 1:0
+  rect 4.75 11 4.5 3 1 full w=0
+  key x 0:0 .1:0 .3:-1:sine .45:-1 .65:0:sine 1:0
+  use smart-home-bolt at=6.4,-1.25 scale=.5
+  key fade 0:1 .12:1 .2:.15 .62:.15 .7:1 1:1
 
 icon robot-mop in=home tags=floor,clean,wet,scrub,smart fit=auto
   motion 3600

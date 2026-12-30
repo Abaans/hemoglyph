@@ -1,3 +1,8 @@
+part hand-tools-glass-cutter
+  path M12 2.25a2 2 0 0 1 2 2.1L13.4 10.5H10.6L10 4.35a2 2 0 0 1 2-2.1z
+  path M10 10.5H14.75V17.25H9V15.5H11V14H9V12.25H11V10.5z full w=0
+  dot 12 19 2.1
+
 icon rivet in=tools tags=pop-rivet,fastener,blind,sheet-metal
   motion 2400
   line 12 3.5 12 9.5
@@ -219,12 +224,8 @@ icon pipe-cutter in=tools tags=tubing,plumbing,copper,cut
 
 icon glass-cutter in=tools tags=score,wheel,window,glazier
   motion 2600
-  line 2.75 21.25 21.25 21.25
-  path M15.5 2.75L19.5 4.5 14.75 14.5 11.75 13.25z r=1.25
-  key x 0:0 .15:2 .6:-3.5 .85:0 1:0 ease=sine
-  line 13.25 14 11.25 18.75 w=1.4
-  key x 0:0 .15:2 .6:-3.5 .85:0 1:0 ease=sine
-  dot 11 18.75 1.9
+  line 1.75 21.75 22.25 21.75 held
+  use hand-tools-glass-cutter at=-3,0 turn=22 about=12,19
   key x 0:0 .15:2 .6:-3.5 .85:0 1:0 ease=sine
 
 icon tap-wrench in=tools tags=tap-and-die,thread,machinist,t-handle
@@ -238,12 +239,17 @@ icon tap-wrench in=tools tags=tap-and-die,thread,machinist,t-handle
 
 icon stripped-wire in=tools tags=cable,insulation,copper,electrician,wire-stripper
   motion 2400
-  rect 9.75 8 11.5 8 2
-  line 2.75 8.5 9.75 10
-  key turn 0:0 .1:0 .3:-12:sine .5:9:sine .68:0:sine 1:0 about=9.75,10
-  line 2.75 12 9.75 12 held
-  line 2.75 15.5 9.75 14
-  key turn 0:0 .16:0 .36:12:sine .56:-9:sine .74:0:sine 1:0 about=9.75,14
+  rect 14.75 5.75 7.25 12.5 1.75 held
+  path M14.75 8.5C12 8.5 12 5 9 5 line w=1.7
+  key turn 0:0 .1:0 .3:-9:sine .5:6:sine .68:0:sine 1:0 about=14.75,8.5
+  line 9 5 2.75 5
+  key turn 0:0 .1:0 .3:-9:sine .5:6:sine .68:0:sine 1:0 about=14.75,8.5
+  line 14.75 12 8 12 line w=1.7 held
+  line 8 12 2.75 12 held
+  path M14.75 15.5C12 15.5 12 19 9 19 line w=1.7
+  key turn 0:0 .16:0 .36:9:sine .56:-6:sine .74:0:sine 1:0 about=14.75,15.5
+  line 9 19 2.75 19
+  key turn 0:0 .16:0 .36:9:sine .56:-6:sine .74:0:sine 1:0 about=14.75,15.5
 
 icon folding-ruler in=tools tags=carpenter,hinged-rule,measure,length
   motion 2800
@@ -291,11 +297,17 @@ icon speed-square in=tools tags=rafter,triangle,roofing,carpenter
 
 icon marking-gauge in=tools tags=scribe,woodwork,joinery,line
   motion 2600
-  rect 2.75 7.5 18.5 4 1
-  line 18.25 11.5 18.25 14.5
-  rect 7 3.5 5 13 1.5 over
-  key x 0:0 .1:0 .4:3:sine .55:3 .85:0:sine 1:0
-  line 2.75 20.5 21.25 20.5 held
+  rect 14 15.25 7.75 6 1 held
+  line 1.75 10 21.25 10 w=2 held
+  line 18.25 10 18.25 12.75 held
+  rect 3.75 5.5 7.5 12.25 1.75 over
+  key x 0:0 .1:0 .35:-1.25:sine .5:-1.25 .75:0:in 1:0
+  line 7.5 3 7.5 5.5
+  key x 0:0 .1:0 .35:-1.25:sine .5:-1.25 .75:0:in 1:0
+  rect 5.25 1.75 4.5 2 .75 full w=0
+  key x 0:0 .1:0 .35:-1.25:sine .5:-1.25 .75:0:in 1:0
+  line 5.5 10 9.5 10
+  key x 0:0 .1:0 .35:-1.25:sine .5:-1.25 .75:0:in 1:0
 
 icon micrometer in=tools tags=gauge,precision,thickness,machinist
   motion 2800
@@ -538,11 +550,19 @@ icon miter-joint in=tools tags=mitre,frame,corner,picture-frame,joinery
 
 icon dowel-joint in=tools tags=peg,joinery,flat-pack,furniture
   motion 2800
-  rect 2.75 3.75 5 16.5 1.25
-  line 7.75 8.5 13 8.5 w=1.8
-  line 7.75 15.5 13 15.5 w=1.8
-  rect 16.25 3.75 5 16.5 1.25
-  key x 0:0 .1:0 .4:-3:in .55:-3 .85:0 1:0
+  rect 2 3.75 5.5 16.5 1.25 held
+  path M7.5 6H11.25a1.9 1.9 0 0 1 0 3.8H7.5z full w=0 held
+  path M7.5 14.2H11.25a1.9 1.9 0 0 1 0 3.8H7.5z full w=0 held
+  rect 15.25 3.75 6.75 16.5 1.25
+  key x 0:0 .1:0 .4:-2:in .55:-2 .85:0 1:0
+  path M15.25 6H17.5a1.9 1.9 0 0 1 0 3.8H15.25z full only=outline,duo w=0
+  key x 0:0 .1:0 .4:-2:in .55:-2 .85:0 1:0
+  path M13.25 6H17.5a1.9 1.9 0 0 1 0 3.8H13.25z hole full only=filled w=0
+  key x 0:0 .1:0 .4:-2:in .55:-2 .85:0 1:0
+  path M15.25 14.2H17.5a1.9 1.9 0 0 1 0 3.8H15.25z full only=outline,duo w=0
+  key x 0:0 .1:0 .4:-2:in .55:-2 .85:0 1:0
+  path M13.25 14.2H17.5a1.9 1.9 0 0 1 0 3.8H13.25z hole full only=filled w=0
+  key x 0:0 .1:0 .4:-2:in .55:-2 .85:0 1:0
 
 icon sandpaper in=tools tags=abrasive,grit,smooth,sheet
   motion 1700
@@ -875,12 +895,13 @@ icon eye-bolt in=tools tags=ring,hook,anchor,fastener,rigging
 
 icon u-bolt in=tools tags=pipe,bracket,fastener,fixing
   motion 2600
-  path M6.75 21.5V8a5.25 5.25 0 0 1 10.5 0V21.5 line
-  rect 3 12.25 18 3 1 full w=0
-  rect 4 16.75 5.5 2.5 .5 full w=0
-  key y 0:0 .1:0 .3:1.5 .42:1.5 .8:0 1:0
-  rect 14.5 16.75 5.5 2.5 .5 full w=0
-  key y 0:0 .2:0 .4:1.5 .52:1.5 .9:0 1:0
+  circle 12 9.75 3.25 held
+  path M5.25 21.5V9.5a6.75 6.75 0 0 1 13.5 0V21.5 line held
+  rect 2 14.25 20 2.5 .75 full w=0 held
+  rect 2.75 18 5 2.25 .5 full w=0
+  key y 0:0 .1:0 .3:1.25 .42:1.25 .8:0 1:0
+  rect 16.25 18 5 2.25 .5 full w=0
+  key y 0:0 .2:0 .4:1.25 .52:1.25 .9:0 1:0
 
 icon screw-eye in=tools tags=eye-hook,picture-wire,ring,fastener fit=auto
   motion 2400
@@ -1096,11 +1117,9 @@ icon tee-bracket in=tools tags=t-plate,mending-plate,joining,strap,fixing
 icon hacksaw in=tools tags=metal,cut,frame,blade
   motion 1500
   key x 0:0 .14:1 .34:-1 .52:1 .7:-1 .86:0 1:0 ease=sine
-  key scale 0:1 .12:.92 .72:.92 .86:1 1:1 about=12,12
-  path M15 7.25H4.75a2 2 0 0 0-2 2V15.75 line w=1.3
-  path M15 5.25H18.75a2.5 2.5 0 0 1 2.5 2.5V17a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z
-  path M2.75 15.25H15V17.25L13.75 18.25 12.5 16.75 11.25 18.25 10 16.75 8.75 18.25 7.5 16.75 6.25 18.25 5 16.75 2.75 17z full w=0
-  line 18.1 9.5 18.1 14.5
+  path M16 6.5H4.5a1.75 1.75 0 0 0-1.75 1.75V15.75 line
+  path M15.25 5H18.5C20 5 20.75 6 20.75 7.25C20.75 9 19.5 10 19.5 11.5C19.5 13.75 21.75 15.5 21.75 18C21.75 19.5 20.75 20.25 19.5 20.25C17.25 20.25 16.75 18.5 16 17H15.25z full r=.75 w=0
+  path M2.5 15H15.5V17L14.25 18.25 13 17 11.75 18.25 10.5 17 9.25 18.25 8 17 6.75 18.25 5.5 17 4.25 18.25 2.5 17z full w=0
 
 icon coping-saw in=tools tags=fretsaw,curve,jigsaw,scroll,craft fit=drawn
   motion 1500

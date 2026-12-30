@@ -193,17 +193,17 @@ icon locker in=security tags=gym,school,changing-room,storage,cabinet
 
 icon turnstile in=security tags=subway-entry,station,tripod,ticket-gate,admission
   motion 2600
-  line 9.75 12 18.75 12 turn=-120 about=9.75,12
-  key turn 0:0 .15:0 .6:61 .72:60:sine 1:60 about=9.75,12
-  line 9.75 12 18.75 12 turn=-60 about=9.75,12
-  key turn 0:0 .15:0 .6:61 .72:60:sine 1:60 about=9.75,12
-  line 9.75 12 18.75 12
-  key turn 0:0 .15:0 .6:61 .72:60:sine 1:60 about=9.75,12
-  line 9.75 12 18.75 12 turn=60 about=9.75,12
-  key turn 0:0 .15:0 .6:61 .72:60:sine 1:60 about=9.75,12
-  rect 2.75 2.75 7 18.5 2 over
-  dot 6.25 6.75 1.2
-  line 2.75 17 9.75 17
+  line 10 8.75 18 8.75 w=1.4
+  key turn 0:0 .15:0 .6:-61 .72:-60:sine 1:-60 about=10,8.75
+  key fade 0:1 .35:1 .55:0 1:0
+  line 10 8.75 18 8.75 w=1.4 turn=60 about=10,8.75
+  key turn 0:0 .15:0 .6:-61 .72:-60:sine 1:-60 about=10,8.75
+  line 10 8.75 18 8.75 w=1.4 turn=120 about=10,8.75
+  key turn 0:0 .15:0 .6:-61 .72:-60:sine 1:-60 about=10,8.75
+  rect 2.25 5.25 5.75 16 1.75 over held
+  circle 10 8.75 2 full w=0 held
+  dot 5.1 9 1.1 held
+  rect 19.5 5.25 2.5 16 1 full w=0 held
 
 icon metal-detector in=security tags=walk-through,airport-security,arch,screening,checkpoint
   motion 2400
@@ -519,15 +519,17 @@ icon voice-id in=security tags=voice-recognition,voiceprint,biometric,speech,ide
   line 17.25 10 17.25 14
   key tall 0:1 .15:1.4:sine .3:.7:sine .45:1.5:sine .6:1:sine 1:1
 
-icon fingerprint-scanner in=security tags=biometric-reader,finger,press,touch-id,attendance
-  motion 2200
-  rect 2.75 15.5 18.5 5.75 1.75
-  dot 17.75 18.4 1.1
-  key scale 0:1 .4:1 .48:1.6:out .7:1:sine 1:1
-  path M8 2.5V11.25a4 4 0 0 0 8 0V2.5 body
-  key y 0:0 .1:0 .3:1.75:in .55:1.75 .8:0:sine 1:0
-  path M10.5 11.25a1.5 1.5 0 0 0 3 0
-  key y 0:0 .1:0 .3:1.75:in .55:1.75 .8:0:sine 1:0
+icon fingerprint-scanner in=security tags=biometric-reader,finger,press,touch-sensor,attendance
+  motion 2600
+  rect 3.75 2 16.5 20 3 held
+  path M6.9 14V10.75a5.1 5.1 0 0 1 10.2 0V12.75
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.24
+  path M9.45 15.25V10.75a2.55 2.55 0 0 1 5.1 0V15.25
+  key fade 0:1 .12:.2 .32:1 1:1 delay=.12
+  line 12 10.75 12 15.25
+  key fade 0:1 .12:.2 .32:1 1:1
+  line 9 18.75 15 18.75
+  key draw 0:1 .02:0:hold .55:0 .75:1:sine 1:1
 
 icon fingerprint-search in=security tags=forensics,evidence,investigate,magnifier,identify
   motion 2800
@@ -1117,18 +1119,20 @@ icon evidence-bag in=security tags=forensics,crime-scene,sealed-bag,police,inves
 
 icon undercover in=security tags=spy,newspaper,stakeout,hiding,surveillance
   motion 2800
-  path M7 7.25l1-3a2 2 0 0 1 1.9-1.5h4.2a2 2 0 0 1 1.9 1.5l1 3z
+  path M7 5.75L7.75 3a1.5 1.5 0 0 1 2.1-.9L12 3 14.15 2.1a1.5 1.5 0 0 1 2.1.9L17 5.75z full r=.4 w=0
   key y 0:0 .1:0 .28:-.7:sine .6:-.7 .8:0:sine 1:0
-  line 3.75 7.25 20.25 7.25
+  line 4 6.25 20 6.25 w=1.2
   key y 0:0 .1:0 .28:-.7:sine .6:-.7 .8:0:sine 1:0
-  rect 2.25 10.25 19.5 11 1.25 over
-  line 12 10.25 12 21.25
-  dot 7.1 14 1.4
-  key x 0:0 .28:0 .36:-.9:sine .46:-.9 .56:.9:sine .66:.9 .76:0:sine 1:0
-  dot 16.9 14 1.4
-  key x 0:0 .28:0 .36:-.9:sine .46:-.9 .56:.9:sine .66:.9 .76:0:sine 1:0
-  line 5.5 17.75 8.75 17.75
-  line 15.25 17.75 18.5 17.75
+  path M7 8.75H11.25V9.5a2.1 2.1 0 0 1-4.25 0z full w=0
+  key y 0:0 .1:0 .28:-.7:sine .6:-.7 .8:0:sine 1:0
+  key x 0:0 .3:0 .38:-.8:sine .46:-.8 .56:.8:sine .64:.8 .74:0:sine 1:0
+  path M12.75 8.75H17V9.5a2.1 2.1 0 0 1-4.25 0z full w=0
+  key y 0:0 .1:0 .28:-.7:sine .6:-.7 .8:0:sine 1:0
+  key x 0:0 .3:0 .38:-.8:sine .46:-.8 .56:.8:sine .64:.8 .74:0:sine 1:0
+  path M12 14.25L3.75 12.75a1 1 0 0 0-1.25 1V20a1 1 0 0 0 .8 1L12 22.5 20.7 21a1 1 0 0 0 .8-1V13.75a1 1 0 0 0-1.25-1z over held
+  line 12 14.25 12 22.5 held
+  line 5.5 16.9 9 17.55 held
+  line 15 17.55 18.5 16.9 held
 
 icon ball-and-chain in=security tags=prisoner,shackled,burden,captive,iron-ball
   motion 2200
@@ -1201,19 +1205,21 @@ icon bear-trap in=security tags=jaw-trap,snare,ambush,teeth,danger
 
 icon secret-door in=security tags=hidden-passage,bookcase,secret-room,library,escape
   motion 3400
-  rect 2.75 4 9 17.25 .75 full w=0
-  rect 8 2.75 13.25 18.5 1.75 over
-  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
-  line 8 12 21.25 12
-  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
-  line 11.75 6.5 11.75 12
-  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
-  line 14.75 6.5 14.75 12
-  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
-  line 17.5 15.75 17.5 21.25
-  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
-  line 14.5 15.75 14.5 21.25
-  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
+  rect 1.75 2.75 7 18.5 1 full w=0 held
+  path M7.75 4.5L22 1.75V22.25L7.75 19.5z over r=1
+  key wide 0:1 .1:1 .38:.55:sine .55:.55 .88:1:sine 1:1 about=7.75,12
+  line 7.75 12 22 12
+  key wide 0:1 .1:1 .38:.55:sine .55:.55 .88:1:sine 1:1 about=7.75,12
+  line 11.5 7 11.5 8.75
+  key wide 0:1 .1:1 .38:.55:sine .55:.55 .88:1:sine 1:1 about=7.75,12
+  line 14.75 6.5 14.75 8.75
+  key wide 0:1 .1:1 .38:.55:sine .55:.55 .88:1:sine 1:1 about=7.75,12
+  line 17.5 5.75 18.75 8.75
+  key wide 0:1 .1:1 .38:.55:sine .55:.55 .88:1:sine 1:1 about=7.75,12
+  line 11.5 16.5 14 16.75
+  key wide 0:1 .1:1 .38:.55:sine .55:.55 .88:1:sine 1:1 about=7.75,12
+  line 18.5 15.25 18.5 18
+  key wide 0:1 .1:1 .38:.55:sine .55:.55 .88:1:sine 1:1 about=7.75,12
 
 icon window-bars in=security tags=barred-window,burglar-bars,grille,security-grate,iron
   motion 2200

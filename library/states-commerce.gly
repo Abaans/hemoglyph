@@ -24,12 +24,12 @@ part states-commerce-truck
   use travel-wheel at=-5.75,3
 
 part states-commerce-truck-off
-  path M5.25 17H3.75a1 1 0 0 1-1-1V6.5a1.5 1.5 0 0 1 1.5-1.5h8.5a1.5 1.5 0 0 1 1.5 1.5V9h3.1a2 2 0 0 1 1.65.9l1.9 2.8a2 2 0 0 1 .35 1.15V16a1 1 0 0 1-1 1H9.25 body
-  line 14.25 9 14.25 17 only=outline
-  line 14.25 9 14.25 17 only=duo
-  line 15.5 8 15.5 18 cut only=filled
-  circle 7.25 17.25 1.75 full over w=0
-  circle 16.75 17.25 1.75 full over w=0
+  path M5.5 17H3.25a1 1 0 0 1-1-1V6a1.5 1.5 0 0 1 1.5-1.5h9a1.5 1.5 0 0 1 1.5 1.5V8.5h3a2 2 0 0 1 1.65.9l2 2.9a2 2 0 0 1 .35 1.15V16a1 1 0 0 1-1 1H9.5 body
+  line 14.25 8.5 14.25 17 only=outline
+  line 14.25 8.5 14.25 17 only=duo
+  line 15.5 7.5 15.5 18 cut only=filled
+  use travel-wheel at=-4.5,5
+  dot 16.9 17 1.5
 
 part states-commerce-card
   rect 2.25 4 18.5 14 2.5
@@ -56,7 +56,8 @@ part states-commerce-tag
   dot 8.25 8.25 1.4
 
 part states-commerce-tag-off
-  use states-commerce-tag scale=-1,1
+  path M12.1 3.75H5.75a2 2 0 0 0-2 2V12.1a2 2 0 0 0 .6 1.4l6.4 6.4a2 2 0 0 0 2.8 0l6.35-6.35a2 2 0 0 0 0-2.8L13.5 4.35a2 2 0 0 0-1.4-.6z at=1,0 turn=45
+  dot 13 6.25 1.2
 
 part states-commerce-store
   path M4.75 11.9V18.25a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2V11.9 body
@@ -65,7 +66,6 @@ part states-commerce-store
 
 part states-commerce-store-off
   use states-commerce-store
-  path M9.5 20.25V17.25a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3 cut
 
 part states-commerce-receipt
   path M4 4.75a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v16l-2.4-1.75-2.45 1.75L11.25 19l-2.4 1.75L6.4 19l-2.4 1.75z
