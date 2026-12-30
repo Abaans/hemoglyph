@@ -273,12 +273,15 @@ icon metronome in=media tags=tempo,beat,rhythm
   key turn 0:-14 .5:14 1:-14 about=12,16.5
 
 icon violin in=media tags=fiddle,strings,classical,bow fit=auto
-  path M9 8.25C11.5 8.25 13.25 9.25 13.25 11C13.25 11.6 13.1 12.2 12.75 12.75C11.5 13.25 11.5 15 13 15.5C13.9 16.25 14.25 17.25 14.25 18C14.25 20.25 12 21.25 9 21.25S3.75 20.25 3.75 18C3.75 17.25 4.1 16.25 5 15.5C6.5 15 6.5 13.25 5.25 12.75C4.9 12.2 4.75 11.6 4.75 11C4.75 9.25 6.5 8.25 9 8.25z
-  line 9 2.75 9 12.75 invert
-  line 7 4.5 11 4.5 line
-  line 7.25 16.75 7.25 18.25 mirror=9
-  line 19 2.75 19 21.25
-  rect 17 15 2 4 .5 full w=0
+  path M12 8.5c3 0 4.5 1.25 4.5 3 0 1-.25 1.5-.75 2.25-1.5.75-1.5 2.5.25 3.25.9.39 1.5 1.5 1.5 2.75 0 2.5-2.25 3.75-5.5 3.75s-5.5-1.25-5.5-3.75c0-1.25.6-2.36 1.5-2.75 1.75-.75 1.75-2.5.25-3.25-.5-.75-.75-1.25-.75-2.25 0-1.75 1.5-3 4.5-3z r=.3 turn=40
+  rect 11 -1 2 14 .5 full only=outline w=0 turn=40
+  rect 11 -1 2 14 .5 full only=duo w=0 turn=40
+  rect 11 -1 2 10 .5 full only=filled w=0 turn=40
+  path M10.1 17.5c-.6 1 .1 1.5-.5 2.5 turn=40
+  path M13.9 17.5c.6 1-.1 1.5.5 2.5 turn=40
+  path M12-.5c0-3 3.75-2.75 3.25 0 line turn=40
+  line 12 2 14.5 2 line turn=40
+  line 12 4.25 9.5 4.25 line turn=40
 
 icon maracas in=media tags=shaker,latin,percussion
   motion 700
@@ -780,10 +783,10 @@ icon wifi-off in=devices tags=offline,disconnected,internet
   use slash over
 
 icon signal-bars in=devices tags=cellular,reception,network
-  rect 2.75 15.25 2.5 5 .75
-  rect 8.1 11.5 2.5 8.75 .75
-  rect 13.4 7.5 2.5 12.75 .75
-  rect 18.75 3.75 2.5 16.5 .75
+  rect 2.5 15 3.25 5.25 1 full w=0
+  rect 7.75 11.25 3.25 9 1 full w=0
+  rect 13 7.5 3.25 12.75 1 full w=0
+  rect 18.25 3.75 3.25 16.5 1 full w=0
 
 icon gamepad in=devices tags=controller,gaming,play
   path M7.75 6h8.5a4.5 4.5 0 0 1 4.4 3.6l.6 5.4a2.65 2.65 0 0 1-4.6 2.1L15 15.25H9L7.35 17.1a2.65 2.65 0 0 1-4.6-2.1l.6-5.4A4.5 4.5 0 0 1 7.75 6z
@@ -907,3 +910,29 @@ icon action-camera in=devices tags=sport,waterproof,video
   circle 15.25 10.5 3
   rect 5.75 7.5 3.75 3 .5 full
   path M9.25 16.5v3a1.25 1.25 0 0 0 1.25 1.25h3a1.25 1.25 0 0 0 1.25-1.25v-3 line
+
+icon hifi-receiver in=media tags=stereo,audio,amplifier,tuner,hi-fi
+  rect 2.75 5.5 18.5 12.25 2.25
+  circle 16.5 11.6 2.5
+  rect 6 8.75 6.25 2.75 .75 full w=.5
+  dot 6.5 14.6 .9
+  dot 9.25 14.6 .9
+  dot 12 14.6 .9
+  line 6.5 17.75 6.5 19.75 line
+  line 17.5 17.75 17.5 19.75 line
+
+icon external-drive in=devices tags=portable,usb,storage,backup fit=auto
+  rect 2.75 7.25 11 14 2.5
+  dot 6 18 .9
+  line 8.75 18 10.5 18
+  path M8.25 7.25V6a3.25 3.25 0 0 1 3.25-3.25h3.75A3.25 3.25 0 0 1 18.5 6v5.5 line
+  path M16.25 12a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v4.75h-4.5z full
+  rect 16.9 17 3.2 4 .5 full w=0
+
+icon optical-disc in=devices tags=cd,dvd,blu-ray,media
+  motion 3000
+  play spin about=12,12
+  circle 12 12 9.25
+  circle 12 12 1.75
+  path M12.74 7.81L13.22 5.11A7 7 0 0 1 17.73 7.98L15.48 9.56A4.25 4.25 0 0 0 12.74 7.81z full w=.4
+  path M11.26 16.19L10.78 18.89A7 7 0 0 1 6.27 16.02L8.52 14.44A4.25 4.25 0 0 0 11.26 16.19z full w=.4

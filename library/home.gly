@@ -528,14 +528,14 @@ icon kettle in=home tags=electric,boil,water,kitchen fit=auto
 
 icon toaster in=home tags=bread,breakfast,kitchen,appliance fit=auto
   motion 1600
-  path M7.5 9.75V7a2.25 2.25 0 0 1 1-4.25h7a2.25 2.25 0 0 1 1 4.25v2.75 body
+  path M6.75 10.25V7.5a2.5 2.5 0 0 1 1.25-4.75h8a2.5 2.5 0 0 1 1.25 4.75v2.75 body
   key scale 0:1 .3:.7 .55:1.02 .7:1 1:1 about=12,9.75
-  line 6 9.75 18 9.75 cut only=filled w=3.2
-  rect 2.75 9.75 18.5 9 2.75 body
-  line 6 18.75 6 21 line
-  line 18 18.75 18 21 line
-  line 17.25 13 17.25 15.5
-  line 6.75 14.25 12.5 14.25
+  line 5 9.9 19 9.9 cut only=filled w=2.8
+  rect 2.75 10.25 18.5 9 2.75 body
+  line 6 19.25 6 21.25 line
+  line 18 19.25 18 21.25 line
+  line 17.25 13.25 17.25 16.25
+  line 6.75 14.75 12.5 14.75
 
 icon blender in=home tags=smoothie,mix,kitchen,appliance fit=auto
   poly 6.5 5 17.5 5 16 14 17.75 21.25 6.25 21.25 8 14 r=1
@@ -1146,13 +1146,14 @@ icon glove in=clothing tags=hand,winter,warm,wear fit=auto
   rect 7.25 16.5 12.5 4.75 1.25 body
 
 icon scarf in=clothing tags=winter,warm,knit,wear fit=auto
-  path M5.75 9v5h4V9 body
-  path M5.75 14v2.75M9.75 14v2.75 line
-  path M12.75 9v8.75h5.5V9 body
-  path M12.75 17.75v3.5M15.5 17.75v3.5M18.25 17.75v3.5 line
-  line 4.5 9 19.5 9 cut only=filled w=3.2
-  rect 3.75 2.75 16.5 6.25 3 body
-  path M7.75 5.5c1.25.75 2.65 1 4.25 1s3-.25 4.25-1
+  ellipse 12 6.75 8.5 5
+  ellipse 12 6.1 4.75 1.6
+  path M7 10.8L5.75 19H11.5L12 11.75 body
+  path M15 11.45L16.25 17H20.5L18 10.3 body
+  path M5.5 10.9a8.5 5 0 0 0 13 0 cut only=filled
+  line 6.2 16 11.75 16
+  line 6.15 19 5.9 21.5 line repeat=3 step=2.6,0
+  line 16.85 17 17.5 19.75 line repeat=2 step=2.9,0
 
 icon belt in=clothing tags=buckle,leather,strap fit=auto
   rect 2.75 8.75 18.5 6.5 1.5
@@ -1200,3 +1201,323 @@ icon thread in=clothing tags=sewing,spool,needle,tailor fit=auto
   line 5.75 11 14.25 8.75
   line 5.75 15.25 14.25 13
   path M14.25 15c3 0 2.25-4 4.25-4s2.25 2 2.25 4.5v5.75 line
+
+icon power-strip in=home tags=extension,outlet,socket,surge,electricity,cord
+  rect 2.75 12.5 18.5 8 2.5
+  line 6 15.25 6 17.75
+  line 8.5 15.25 8.5 17.75
+  line 12 15.25 12 17.75
+  line 14.5 15.25 14.5 17.75
+  dot 18 16.5 1
+  path M18 12.5V9.75a4 4 0 0 0-4-4H12.5 line
+  path M12.75 3v5.5h-1.5a2.75 2.75 0 0 1-2.75-2.75 2.75 2.75 0 0 1 2.75-2.75z full
+  line 8.5 4.25 5 4.25 line
+  line 8.5 7.25 5 7.25 line
+
+icon ceiling-fan in=home tags=cooling,air,breeze,blades fit=auto
+  path M9.5 2.75h5L13.5 5h-3z full r=.5 w=.5
+  line 12 4.5 12 8 line
+  path M9.75 8h4.5a1 1 0 0 1 1 1v5.25h-6.5V9a1 1 0 0 1 1-1z
+  path M8.75 14.25h6.5a3.25 3 0 0 1-6.5 0z
+  path M8.75 9.25L2.6 8.5A1.25 1.25 0 0 0 1.25 9.75V11.5a1.25 1.25 0 0 0 1.35 1.25L8.75 12.25 body mirror=12
+  line 8.75 14.25 15.25 14.25 cut only=filled
+
+icon sprinkler in=home tags=garden,lawn,water,irrigation
+  path M6.5 21.25c.5-2.5 2.5-3.25 5.5-3.25s5 .75 5.5 3.25z r=.5
+  rect 10.75 14 2.5 4.5 full w=0
+  rect 8.75 12 6.5 2.75 1.1 full w=0
+  path M8 9.25C6.75 6.75 4 7 2.75 10.25 line mirror=12
+  path M10.5 8.25C10 5.75 8.75 4.25 6.75 3.75 line mirror=12
+  dot 2.5 13.5 mirror=12
+  dot 3.75 4.25 mirror=12
+  dot 12 3.25
+  line 2.75 21.25 21.25 21.25 line
+
+icon lipstick in=clothing tags=makeup,cosmetics,beauty,cosmetic
+  rect 7 13.25 10 8 1.5
+  path M8.5 13.25V9.25h7v4z
+  path M9.75 9.25V5.25L14.25 2.75V9.25z r=.75
+  line 7 13.25 17 13.25 cut only=filled
+  line 8.5 9.25 15.5 9.25 cut only=filled
+
+icon window-awning in=home tags=shade,canopy,shop,window,sunshade
+  path M5.5 4h13L21 10.5a3 2 0 0 1-6 0 3 2 0 0 1-6 0 3 2 0 0 1-6 0z
+  line 9.83 4 9 10.5
+  line 14.17 4 15 10.5
+  rect 5.5 14.75 13 6.5 1
+  line 12 14.75 12 21.25
+
+icon humidifier in=home tags=mist,vapor,air,moisture,steam
+  path M10.25 8.5h3.5c1 2.5 5.25 4 5.25 8.25 0 3-1.5 4.5-4.25 4.5h-5.5C6.5 21.25 5 19.75 5 16.75c0-4.25 4.25-5.75 5.25-8.25z
+  line 5.1 17.5 18.9 17.5
+  path M12 11c1.05 1.25 1.6 1.95 1.6 2.7a1.6 1.6 0 0 1-3.2 0c0-.75.55-1.45 1.6-2.7z full w=0
+  path M10.5 5.75C10.5 3 6.5 4.75 6.5 2 line
+  path M13.5 5.75C13.5 3 17.5 4.75 17.5 2 line
+
+icon pepper-mill in=home tags=grinder,spice,seasoning,kitchen,crank
+  dot 12 3 1.5
+  path M12 4.5c2.75 0 4.25 1.4 4.25 3.25 0 1.25-.75 2-1.75 2.75h-5c-1-.75-1.75-1.5-1.75-2.75C7.75 5.9 9.25 4.5 12 4.5z
+  path M9.5 10.5h5c-.25 3.75 2.25 5.25 2.25 9.25a1.5 1.5 0 0 1-1.5 1.5h-6.5a1.5 1.5 0 0 1-1.5-1.5c0-4 2.5-5.5 2.25-9.25z
+  line 9.5 10.5 14.5 10.5 cut only=filled
+  line 7.6 17.75 16.4 17.75
+
+icon ironing-board in=home tags=laundry,press,clothes,iron,board
+  path M4.5 8.75h10.5c2.5 0 4.5 1.2 6.25 3.25H4.5a1.625 1.625 0 0 1 0-3.25z
+  line 7.5 12 15.5 20.75
+  line 15.5 12 7.5 20.75
+
+icon clothesline in=home tags=laundry,drying,washing,line,outdoor
+  path M2 5c5 2 15 2 20 0 line
+  use t-shirt at=0,2.5 scale=.8
+  line 8.5 4 8.5 8 line
+  line 15.5 4 15.5 8 line
+
+icon bagel in=food tags=bread,breakfast,seeds,bakery,ring
+  path M2.75 10c0-3.75 4-6.25 9.25-6.25s9.25 2.5 9.25 6.25v4c0 3.75-4 6.25-9.25 6.25S2.75 17.75 2.75 14z
+  path M2.75 11.5c1.75 2.9 5.25 4.75 9.25 4.75s7.5-1.85 9.25-4.75 only=outline
+  path M2.75 11.5c1.75 2.9 5.25 4.75 9.25 4.75s7.5-1.85 9.25-4.75 only=duo
+  path M.8 9.5L2.75 11.5c1.75 2.9 5.25 4.75 9.25 4.75s7.5-1.85 9.25-4.75l1.95-2 cut only=filled
+  ellipse 12 9 3 1.75
+  line 6 8.75 7 7.75
+  line 16.75 6.75 17.75 7.75
+  line 7.75 12.25 9 12.75
+  line 15 12.75 16.25 12.25
+
+icon spigot in=home tags=tap,garden,hose,outdoor,valve fit=auto
+  path M4.25 9.5h9.5a6 6 0 0 1 6 6v5.25h-5V15.5a1 1 0 0 0-1-1h-9.5z r=.5
+  line 14.75 17.5 19.75 17.5
+  line 3.75 6.5 3.75 17.5 line
+  line 9.5 9.5 9.5 5 line
+  rect 5.5 3 8 2.75 1.25 full w=.75
+
+icon air-purifier in=home tags=clean,filter,fresh,allergy,appliance fit=auto
+  motion 2400
+  path M8.25 2c-1 1.1 1 2 0 3.1M12 2c-1 1.1 1 2 0 3.1M15.75 2c-1 1.1 1 2 0 3.1 line
+  play float
+  rect 5.25 8 13.5 14 2.5 body
+  line 9 11.25 15 11.25
+  path M14.75 13.75c-3.75 0-5.5 1-5.5 3a2.1 2.1 0 0 0 2.25 2.25c2 0 3.25-2 3.25-5.25z full w=.4
+
+icon dehumidifier in=home tags=moisture,damp,dry,humidity,appliance fit=auto
+  rect 4.75 2.75 14.5 16.5 2.75
+  line 8.5 6.25 15.5 6.25
+  path M12 9.25c1.75 2 2.75 3.25 2.75 4.5a2.75 2.75 0 0 1-5.5 0c0-1.25 1-2.5 2.75-4.5z full w=.5
+  line 8 19.25 8 21.25 line
+  line 16 19.25 16 21.25 line
+
+icon blinds in=home tags=window,shade,slats,venetian,privacy fit=auto
+  path M4.5 3.25h15v13a1.25 1.25 0 0 1-1.25 1.25H5.75a1.25 1.25 0 0 1-1.25-1.25z body
+  line 2.75 3.25 21.25 3.25 line
+  line 4.5 6.75 19.5 6.75
+  line 4.5 10.25 19.5 10.25
+  line 4.5 13.75 19.5 13.75
+  line 16 17.5 16 20 line
+  dot 16 20.5 1.2
+
+icon garage-door in=home tags=garage,car,shutter,entrance,parking fit=auto
+  path M2.75 20.75V6a3 3 0 0 1 3-3h12.5a3 3 0 0 1 3 3v14.75 body
+  path M6 20.75V7h12v13.75 hole
+  line 6 10.5 18 10.5 line
+  line 6 14 18 14 line
+  line 6 17.5 18 17.5 line
+  line 2.75 20.75 21.25 20.75 line
+
+icon french-doors in=home tags=double,patio,glass,entrance,balcony fit=auto
+  path M3.25 20.75V5a2 2 0 0 1 2-2h13.5a2 2 0 0 1 2 2v15.75 body
+  line 1.75 20.75 22.25 20.75 line
+  line 12 3 12 20.75
+  rect 6 6 3.25 9 .75 mirror=12
+  line 6 10.5 9.25 10.5 line mirror=12
+  dot 9.5 18 .9 mirror=12
+
+icon garden-gate in=home tags=fence,yard,entrance,picket,outdoor fit=auto
+  line 3 4.5 3 20.75 line mirror=12
+  line 3 11.5 6 11.5 line mirror=12
+  line 3 16.5 6 16.5 line mirror=12
+  path M6 19.25V8L8 5l2 3 2-3 2 3 2-3 2 3v11.25z body r=.5
+  line 10 8 10 19.25 only=outline mirror=12
+  line 10 8 10 19.25 only=duo mirror=12
+  line 10 6 10 19.25 cut only=filled mirror=12
+
+icon desk-lamp in=home tags=light,study,work,reading,office fit=auto
+  line 3 20.75 12 20.75 line
+  line 7.5 20.75 4.25 12.25 11.75 6 line r=.75
+  path M10 9.75a5 5 0 0 1 10 0z r=.75 turn=-40 about=15,9.75
+  dot 4.25 12.25 1.4
+
+icon chandelier in=home tags=light,ceiling,lampshade,luxury,ballroom fit=auto
+  motion 3000
+  key turn 0:0 .2:4 .45:-3 .7:1.5 1:0 about=12,2.75
+  line 9.75 2.75 14.25 2.75 line
+  line 12 2.75 12 17.5 line
+  path M12 7.5c.25 2 2 2.5 2 4.5 0 1.5-.75 2.5-2 2.5s-2-1-2-2.5c0-2 1.75-2.5 2-4.5z full w=0
+  path M12 17.5c-4 1-7.5-.5-7.5-4.25 line mirror=12
+  line 2.75 13 6.25 13 line mirror=12
+  rect 3.5 9.5 2 3.5 .5 full w=0 mirror=12
+  path M4.5 4.25c1 1.25 1.5 2 1.5 2.75a1.5 1.5 0 0 1-3 0c0-.75.5-1.5 1.5-2.75z full w=0 mirror=12
+  path M12 17.5c1.1 1.35 1.6 2.1 1.6 2.9a1.6 1.6 0 0 1-3.2 0c0-.8.5-1.55 1.6-2.9z full w=0
+
+icon mug in=food tags=cup,coffee,drink,tea,ceramic fit=auto
+  path M3.5 3.5h13V17a3.25 3.25 0 0 1-3.25 3.25h-6.5A3.25 3.25 0 0 1 3.5 17z r=.75
+  path M16.5 7h1a3.25 3.25 0 0 1 3.25 3.25v3a3.25 3.25 0 0 1-3.25 3.25h-1 line
+  path M10 14.75c-2.25-1.5-3-2.6-3-3.85a1.6 1.6 0 0 1 3-.75 1.6 1.6 0 0 1 3 .75c0 1.25-.75 2.35-3 3.85z full w=.4
+
+icon takeout-meal in=food tags=takeaway,chinese,box,delivery,noodles fit=auto
+  path M3.5 9.75h17l-1.7 9.6a2 2 0 0 1-1.97 1.65H7.17a2 2 0 0 1-1.97-1.65z
+  path M3.5 9.75l4.25 4h8.5l4.25-4
+  path M6.5 9.75a2.5 2.5 0 0 1 5 0 line
+  line 14.25 9.75 15.25 3 line
+  line 17.25 9.75 19 3.5 line
+
+icon lounge-chair in=home tags=chaise,sunbed,pool,recliner,relax fit=auto
+  path M3.25 5.5a1.5 1.5 0 0 1 2.75-1l5 8.25h8.75a1.5 1.5 0 0 1 0 3.25H10.25a2 2 0 0 1-1.7-1z body
+  line 10 16 8 20 line
+  line 18.25 16 18.25 20 line
+
+icon hand-shower in=home tags=shower,bathroom,handheld,spray,rinse fit=auto
+  motion 1200
+  path M2.5 12.5a5 5 0 0 1 5-5H20a1.75 1.75 0 0 1 0 3.5h-6l-1.75 1.5z r=.75 turn=42
+  path M4.5 15.75v.5M7.5 15.75v.5M10.5 15.75v.5M4.5 19.5v.5M7.5 19.5v.5M10.5 19.5v.5 line turn=42
+  play nudge-down
+
+icon hammock in=home tags=relax,garden,nap,summer,camping fit=auto
+  motion 3000
+  line 2.75 4 2.75 20.25 line mirror=12
+  line 2.75 6.75 5.5 10 line mirror=12
+  path M5.5 10c3.75 2.75 9.25 2.75 13 0-.75 4.75-2.75 7.25-6.5 7.25S6.25 14.75 5.5 10z
+  line 9.5 11.75 9.5 16.6
+  line 14.5 11.75 14.5 16.6
+
+icon wind-chime in=home tags=garden,bells,breeze,porch,melody fit=auto
+  path M3 8L12 2.75 21 8 line
+  line 3 8 21 8 line
+  line 6 8 6 15 line
+  line 10 8 10 18 line
+  line 14 8 14 20.75 line
+  line 18 8 18 16.5 line
+  line 6 11.5 6 15 line w=1.75
+  line 10 11.5 10 18 line w=1.75
+  line 14 11.5 14 20.75 line w=1.75
+  line 18 11.5 18 16.5 line w=1.75
+
+icon lunchbox in=food tags=lunch,school,meal,container,snack fit=auto
+  path M8.5 6V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1 line
+  path M9 6h6a6.25 6.25 0 0 1 6.25 6.25v6a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2v-6A6.25 6.25 0 0 1 9 6z
+  line 2.75 12.5 21.25 12.5
+  line 7.5 11 7.5 14.5
+  line 16.5 11 16.5 14.5
+
+icon chopsticks in=food tags=asian,utensil,sushi,noodles,eating fit=auto
+  poly 6.4 -.5 9 -.5 9 3 6.55 3 full r=.5 w=.6 turn=45
+  poly 6.65 5.4 9.05 5.4 9.5 24 8.5 24 full r=.4 w=.6 turn=45
+  poly 15 -.5 17.6 -.5 17.45 3 15 3 full r=.5 w=.6 turn=45
+  poly 14.95 5.4 17.35 5.4 15.5 24 14.5 24 full r=.4 w=.6 turn=45
+
+icon waffle in=food tags=breakfast,belgian,butter,syrup,brunch fit=auto
+  circle 12 12 9.25
+  line 8.5 3.45 8.5 20.55 only=outline mirror=12
+  line 3.45 8.5 20.55 8.5 only=outline
+  line 3.45 15.5 20.55 15.5 only=outline
+  line 8.5 3.45 8.5 20.55 only=duo mirror=12
+  line 3.45 8.5 20.55 8.5 only=duo
+  line 3.45 15.5 20.55 15.5 only=duo
+  line 8.5 5.75 8.5 18.25 only=filled mirror=12
+  line 5.75 8.5 18.25 8.5 only=filled
+  line 5.75 15.5 18.25 15.5 only=filled
+  rect 10.25 10.25 3.5 3.5 .75 full w=0
+
+icon honey-dipper in=food tags=honey,stick,sweet,wooden,utensil fit=auto
+  line 12 -2 12 10 line turn=45
+  dot 12 -1.5 1.4 turn=45
+  path M12 10c3 0 4.5 2.75 4.5 6.25S15 23 12 23s-4.5-3.25-4.5-6.75S9 10 12 10z turn=45
+  path M7.9 13.25c2.5 1 5.7 1 8.2 0 turn=45
+  path M7.6 17.25c2.75 1 6.05 1 8.8 0 turn=45
+  path M18.5 13.5c1.5 2.1 2.25 3.1 2.25 4.25a2.25 2.25 0 0 1-4.5 0c0-1.15.75-2.15 2.25-4.25z full w=0
+
+icon space-heater in=home tags=warm,electric,winter,heating fit=auto
+  rect 5 2.75 14 15.5 2.75
+  path M8.75 11.75c-1.1-1.4 1.1-2.1 0-3.5-.5-.64-.3-1.25.1-2
+  path M12 11.75c-1.1-1.4 1.1-2.1 0-3.5-.5-.64-.3-1.25.1-2
+  path M15.25 11.75c-1.1-1.4 1.1-2.1 0-3.5-.5-.64-.3-1.25.1-2
+  line 8.75 15 11.75 15
+  dot 15.25 15 1
+  path M8 18.25v3M16 18.25v3 line
+  line 5.5 21.25 18.5 21.25 line
+
+icon tumble-dryer in=home tags=laundry,dry,clothes,appliance fit=auto
+  motion 2000
+  rect 3.75 2.75 16.5 18.5 2.5
+  circle 12 13.75 4.75
+  path M10.25 16.25c-1-.9 1-1.8 0-2.7s1-1.8 0-2.7 line
+  path M13.75 16.25c-1-.9 1-1.8 0-2.7s1-1.8 0-2.7 line
+  play shake
+  dot 7.25 6 1
+  line 13.75 6 16.75 6
+
+icon trench-coat in=clothing tags=coat,raincoat,outerwear,belt fit=auto
+  path M8.5 2.75h7l3.1 1.3a3 3 0 0 1 1.85 2.45l.8 8H17l2.5 6.75h-15L7 14.5H2.75l.8-8a3 3 0 0 1 1.85-2.45z body r=.75
+  line 7 9 7 14.5 only=outline mirror=12
+  line 7 9 7 14.5 only=duo mirror=12
+  path M8.5 2.75L11 9l4.5-6.25 only=outline
+  path M8.5 2.75L11 9l4.5-6.25 only=duo
+  poly 8 1 16 1 15.75 2.4 11 9 8.25 2.4 hole only=filled w=0
+  line 7 14.5 17 14.5 only=outline
+  line 7 14.5 17 14.5 only=duo
+  line 11 9 11 21.25 only=outline
+  line 11 9 11 21.25 only=duo
+  line 8.75 14.5 15.25 14.5 cut only=filled
+  line 11 17.5 11 21.25 cut only=filled
+  dot 14 11.25
+  dot 14 18 only=outline
+  dot 14 18 only=duo
+
+icon sideboard in=home tags=buffet,cabinet,furniture,storage fit=auto
+  rect 2.75 4.75 18.5 13 2
+  line 2.75 9.5 21.25 9.5
+  line 12 9.5 12 17.75
+  line 10.5 7.1 13.5 7.1
+  dot 9 13.75 .9
+  dot 15 13.75 .9
+  line 6.75 17.75 5.75 21.25
+  line 17.25 17.75 18.25 21.25
+
+icon trays in=home tags=serving,stack,kitchen,cafeteria fit=auto
+  rect 6.25 3.5 15 12 2.5
+  rect 2.75 8.5 15.5 12.5 2.5 over
+  rect 6.25 12 8.5 5.5 1.25
+
+icon door-handle in=home tags=lever,knob,lock,entry fit=auto
+  rect 3 2.75 8 18.5 3
+  rect 6.25 7.25 15 3.75 1.85 over
+  path M7 14a1.4 1.4 0 0 1 .75 2.6l.5 1.9h-2.5l.5-1.9A1.4 1.4 0 0 1 7 14z full w=0
+
+icon lava-lamp in=home tags=retro,light,decor,glow fit=auto
+  path M9 6.25c0-2.1 1.2-3.5 3-3.5s3 1.4 3 3.5z
+  path M9 6.25h6c.5 3.5 2.25 6.5 2.75 10.5H6.25C6.75 12.75 8.5 9.75 9 6.25z
+  path M8.25 16.75h7.5l2 4.5h-11.5z r=.5
+  line 9 6.25 15 6.25 cut only=filled
+  line 7.75 16.75 16.25 16.75 cut only=filled
+  dot 11 13.25 2.1
+  dot 13.5 9.25 1.1
+
+icon yo-yo in=home tags=toy,string,play,trick fit=auto
+  motion 1400
+  play bounce
+  circle 15 15 6
+  circle 9.5 15.25 6 over
+  circle 9.5 15.25 1.75
+  circle 10.5 3 2 line
+  line 10.5 5 10.5 9.3 line
+
+icon spinning-top in=home tags=toy,spin,play,whirl fit=auto
+  motion 1600
+  line 12 2.75 12 6.25
+  path M4 10c0-2.2 3.6-3.75 8-3.75s8 1.55 8 3.75c0 2.75-2.75 5.5-5.25 7.25L12 21.25l-2.75-4C6.75 15.5 4 12.75 4 10z
+  path M4.25 11c1.1 1.6 4 2.6 7.75 2.6s6.65-1 7.75-2.6 cut
+
+icon picnic-basket in=food tags=outing,lunch,hamper,wicker fit=auto
+  path M5.25 10.25a6.75 6.75 0 0 1 13.5 0 line
+  path M4 13.5l1.1 5.4a2.5 2.5 0 0 0 2.45 2h8.9a2.5 2.5 0 0 0 2.45-2L20 13.5 body
+  rect 2.75 10.25 18.5 3.25 1.25 body
+  line 2.75 13.5 21.25 13.5 cut only=filled
+  path M6.38 13.5v.9a2.1 2.1 0 0 0 3.75 0 2.1 2.1 0 0 0 3.75 0 2.1 2.1 0 0 0 3.75 0v-.9z full w=0

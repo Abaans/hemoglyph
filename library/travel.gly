@@ -7,6 +7,16 @@ part travel-wheel
   circle 12 12 2 hole only=duo
   circle 12 12 2.6 full over only=filled w=0
 
+part sport-oar
+  path M12 13.25c-.5-2.75-2-3-2.25-6L9.5 2.75a1.25 1.25 0 0 1 1.25-1.25h2.5A1.25 1.25 0 0 1 14.5 2.75L14.25 7.25c-.25 3-1.75 3.25-2.25 6z
+  line 9.5 4.75 14.5 4.75
+  line 12 13 12 25 line
+  line 12 22 12 25 line w=1.7
+
+part travel-wiper
+  line 15 13 15 20.5 line
+  rect 13.6 5.5 2.8 8 1.1 full w=0
+
 icon car in=travel tags=vehicle,drive,automobile,sedan
   path M5.25 17h-1a1.5 1.5 0 0 1-1.5-1.5v-2.25a2 2 0 0 1 1.6-1.95L7 10.75l2.4-3.7A2.25 2.25 0 0 1 11.3 6h3.6a2.25 2.25 0 0 1 2 1.2l1.85 3.55l.9.2a2 2 0 0 1 1.6 1.95v2.6a1.5 1.5 0 0 1-1.5 1.5h-1 body
   line 9.25 17 14.75 17
@@ -525,11 +535,11 @@ icon church in=places tags=chapel,christian,worship,religion
   path M10.5 20.75V16.5a1.5 1.5 0 0 1 3 0v4.25
 
 icon mosque in=places tags=masjid,islam,prayer,minaret
-  path M6.75 13c0-1.75 1-2.9 2.35-3.85C10.3 8.3 11.4 7.5 12 6c.6 1.5 1.7 2.3 2.9 3.15C16.25 10.1 17.25 11.25 17.25 13 body
-  line 12 6 12 3.25 line
-  path M2.75 20.75V8.25L4.25 5.5 5.75 8.25V13h12.5V8.25l1.5-2.75 1.5 2.75v12.5z
-  line 5 13 19 13 cut only=filled
-  path M9.5 20.75V18a2.5 2.5 0 0 1 5 0v2.75
+  path M7.5 20.75V13.5C5.75 10.25 10.75 9.25 12 5.5c1.25 3.75 6.25 4.75 4.5 8v7.25z
+  line 12 2.75 12 5.5 line
+  path M2.4 20.75V8.25L3.65 5.25 4.9 8.25v12.5z full w=.5 mirror=12
+  line 7.5 13.5 16.5 13.5
+  path M10.25 20.75V18.5a1.75 1.75 0 0 1 3.5 0v2.25
 
 icon hindu-temple in=places tags=temple,mandir,shrine,worship
   line 12 2.75 12 5 line
@@ -1061,9 +1071,9 @@ icon speedometer in=travel tags=gauge,dashboard,speed,mph
 icon escalator in=travel tags=stairs,mall,moving-stairs,transit
   motion 1400
   path M4.75 16.25h1.9a2 2 0 0 0 1.5-.65l7.2-7.95A2 2 0 0 1 16.85 7H19.25a2.25 2.25 0 0 1 0 4.5h-.9a2 2 0 0 0-1.5.65L9.65 20.1a2 2 0 0 1-1.5.65h-3.4a2.25 2.25 0 0 1 0-4.5z
-  circle 8 4.5 1.75
+  dot 7.75 4.5 1.9
   key y 0:0 .5:1 1:0
-  line 8 8.5 8 12.5 line
+  rect 6 7.5 3.5 6 1.75 full w=0
   key y 0:0 .5:1 1:0
 
 icon beach in=travel tags=parasol,umbrella,vacation,seaside
@@ -1115,10 +1125,13 @@ icon toll-gate in=travel tags=barrier,boom-gate,checkpoint,parking fit=auto
   line 2.75 21.25 12 21.25
 
 icon luggage-tag in=travel tags=label,baggage,address,name-tag
-  path M9.25 7.5h5.5l2.6 2.7a2 2 0 0 1 .6 1.4v7.65a2 2 0 0 1-2 2h-7.9a2 2 0 0 1-2-2V11.6a2 2 0 0 1 .6-1.4z
-  path M12 11C8.5 7.5 9 2.75 12 2.75S15.5 7.5 12 11
-  line 9.75 14.5 14.25 14.5
-  line 9.75 17.75 12.25 17.75
+  path M9 8h6l2.75 2.75a2 2 0 0 1 .6 1.4v7.1a2 2 0 0 1-2 2h-8.7a2 2 0 0 1-2-2v-7.1a2 2 0 0 1 .6-1.4z r=.75
+  path M10.75 11C7.75 7.5 8.5 2.75 12 2.75s4.25 4.75 1.25 8.25 line only=outline
+  path M10.75 11C7.75 7.5 8.5 2.75 12 2.75s4.25 4.75 1.25 8.25 line only=duo
+  path M9 8C8.5 4.5 9.75 2.75 12 2.75S15.5 4.5 15 8 line only=filled
+  dot 12 11.75 1.4
+  line 9.5 15.25 14.5 15.25
+  line 9.5 18 12.5 18
 
 icon observatory in=places tags=telescope,astronomy,dome,stargazing
   path M4.5 13a7.5 7.5 0 0 1 15 0z
@@ -1203,3 +1216,216 @@ icon ski-goggles in=sport tags=goggles,snow,eyewear,snowboarding
   line 3 10.25 3 12.25 line w=1.2
   line 21 10.25 21 12.25 line w=1.2
   line 8 12.75 10.5 10.25
+
+icon fire-hydrant in=places tags=firefighter,water,street,emergency
+  dot 12 2.75 1.4
+  path M7 8.5a5 5 0 0 1 10 0V20.75H7z
+  path M7 11.75H5.25a1 1 0 0 0-1 1v2.5a1 1 0 0 0 1 1H7 body mirror=12
+  line 5 8.5 19 8.5 line
+  circle 12 14 2
+  line 4.5 20.75 19.5 20.75 line
+
+icon cricket-bat in=sport tags=cricket,bat,batting,willow
+  path M11.25 7.75c-.5 1-2.75 1-2.75 3v11.75c0 1 .5 1.5 1.5 1.5h4c1 0 1.5-.5 1.5-1.5V10.75c0-2-2.25-2-2.75-3z body turn=45
+  path M11.75-3.5h.5a1.25 1.25 0 0 1 1.25 1.25V8.25L12 13.25 10.5 8.25V-2.25A1.25 1.25 0 0 1 11.75-3.5z full only=outline w=0 turn=45
+  path M11.75-3.5h.5a1.25 1.25 0 0 1 1.25 1.25V8.25L12 13.25 10.5 8.25V-2.25A1.25 1.25 0 0 1 11.75-3.5z full only=duo w=0 turn=45
+  rect 10.5 -3.5 3 12 1.25 full only=filled w=0 turn=45
+  line 12 13.5 12 19.5 only=filled turn=45
+  circle 18.25 17.75 2.75
+
+icon seat-belt in=travel tags=safety,passenger,car,buckle
+  circle 12 6.5 3.75
+  path M4 21.25V18.5a5.25 5.25 0 0 1 5.25-5.25h5.5A5.25 5.25 0 0 1 20 18.5v2.75z r=.5
+  line 8.1 13.4 15.75 21.25 only=outline
+  line 8.1 13.4 15.75 21.25 only=duo
+  line 7.25 12.5 16.5 22 cut only=filled
+  rect 10.3 16 3.3 2.6 .6 full over w=0 turn=46 about=11.95,17.3
+
+icon key-fob in=travel tags=car-key,remote,unlock,vehicle
+  path M9.25 6.5h5.5a3.25 3.25 0 0 1 3.25 3.25v6.75a6 6 0 0 1-12 0V9.75a3.25 3.25 0 0 1 3.25-3.25z turn=30
+  circle 12 4 2.5 line turn=30
+  path M10.75 12V11a1.25 1.25 0 0 1 2.5 0v1 cut w=.7 turn=30
+  rect 9.75 12 4.5 3.5 .75 full w=0 turn=30
+  line 10.5 18.5 13.5 18.5 turn=30
+
+icon car-battery in=travel tags=power,vehicle,charge,terminal
+  path M5.25 7.25V4.75h4v2.5 full r=.5 mirror=12
+  rect 2.75 7.25 18.5 12.5 2.5
+  line 5.5 13.5 9.5 13.5
+  line 7.5 11.5 7.5 15.5
+  line 14.5 13.5 18.5 13.5
+
+icon windshield-wiper in=travel tags=car,rain,windscreen,wash
+  path M5.75 4.25c4-1 8.5-1 12.5 0L21.25 16c-6-1.5-12.5-1.5-18.5 0z r=1.5
+  use travel-wiper over turn=-27 about=15,20.5
+  dot 15 20.5 1.5
+
+icon headlight in=travel tags=car,beam,lamp,lights
+  path M12 4.75c5.25 0 9.25 3 9.25 7.25s-4 7.25-9.25 7.25c-1.75-2-2.5-4.5-2.5-7.25S10.25 6.75 12 4.75z r=1
+  line 7 5.5 2.75 6.75
+  line 6.25 9.75 2.75 10.75
+  line 6.25 14 2.75 15
+  line 7 18 2.75 19.25
+
+icon parking-meter in=travel tags=parking,coin,pay,street
+  path M5.75 8.75a6.25 6.25 0 0 1 12.5 0c0 1.75-.25 3-.75 4.4a2.5 2.5 0 0 1-2.35 1.6h-6.3a2.5 2.5 0 0 1-2.35-1.6c-.5-1.4-.75-2.65-.75-4.4z
+  path M9 8.5a3 3 0 0 1 6 0z r=.25
+  line 10.75 11.5 13.25 11.5
+  path M10.5 14.75V21.25h3V14.75z full w=0
+  line 8.25 21.25 15.75 21.25 line
+
+icon airplane-seat in=travel tags=flight,cabin,passenger,economy
+  path M6 2.75h1.75A2.25 2.25 0 0 1 10 5v1.5c0 .75.1 1.25.25 2L11.5 14h6.25a2 2 0 0 1 2 2v.5a1.75 1.75 0 0 1-1.75 1.75H9.75A2.75 2.75 0 0 1 7 16.1L4.25 6.5C3.5 4.25 4 2.75 6 2.75z
+  line 10.65 10.25 17.75 10.25 line
+  line 4.35 7 10 7
+  line 13.5 18.25 12 21.5 line
+  line 9 21.5 17.5 21.5 line
+
+icon archery in=sport tags=archer,bow,arrow,shoot
+  circle 7.5 4.5 2 full w=0
+  path M7.75 9.5l-.25 5.5L4.5 21.25M7.5 15l3 6.25 line
+  line 2.75 9.5 21.5 9.5 line
+  path M19.75 7.75L21.5 9.5l-1.75 1.75 line
+  path M14 2.75c.25 1.75 2.75 2.75 2.75 6.75s-2.5 5-2.75 6.75 line
+  line 14 2.75 10.75 9.5 14 16.25 line
+
+icon rowing in=sport tags=rower,oar,crew,boat
+  circle 7.75 4.5 2 full w=0
+  path M2.75 15h18.5c-1.25 2-3.25 2.75-5.75 2.75H8.5c-2.5 0-4.5-.75-5.75-2.75z
+  path M10.56 7.04a.75.75 0 0 1 1.38-.58L16.29 16.71C16.6 17.4 17.25 17.45 17.62 18.31L18.75 20.95a1.35 1.35 0 0 1-2.48 1.05L15.14 19.37C14.77 18.5 15.2 18 14.91 17.29z full over w=0
+  path M6.25 15L7.25 9.25L12.1 9.83 line r=.5
+
+icon curling-stone in=sport tags=curling,winter,ice,olympics
+  rect 2.75 10.75 18.5 9 4.25
+  line 2.75 15.25 21.25 15.25
+  path M8 10.75V7.5a2.5 2.5 0 0 1 2.5-2.5h6.25 line
+
+icon bus-stop in=travel tags=transit,station,shelter,sign
+  line 4.75 8.75 4.75 21 line
+  rect 1.75 2.75 6 6 1.5
+  rect 10.5 6.5 11.25 11.75 2.5
+  line 10.5 12.5 21.75 12.5
+  dot 13.4 15.4
+  dot 18.85 15.4
+  line 12.75 18.25 12.75 21 line
+  line 19.5 18.25 19.5 21 line
+
+icon pool-ladder in=sport tags=swimming,steps,water,rails,exit
+  path M8.5 16.25V6.25a2.75 2.75 0 0 0-5.5 0V9.5 line mirror=12
+  line 8.5 8.5 15.5 8.5
+  line 8.5 12.5 15.5 12.5
+  path M2.75 19.75c1.5 0 1.6-1 3.1-1s1.55 1 3.05 1 1.6-1 3.1-1 1.55 1 3.05 1 1.6-1 3.1-1 1.6 1 3.1 1 line
+
+icon croquet in=sport tags=mallet,ball,hoop,lawn,garden
+  path M2.75 21.25V12.5a3.25 3.25 0 0 1 6.5 0v8.75 line
+  dot 6 19.5 1.75
+  line 17 8 17 15.5 line
+  path M15.75 3.5a1.25 1.25 0 0 1 2.5 0l-.5 6h-1.5z full w=0
+  path M13.75 15.5h6.5a1 1 0 0 1 1 1v2.75a1 1 0 0 1-1 1h-6.5a1 1 0 0 1-1-1V16.5a1 1 0 0 1 1-1z
+
+icon hockey-sticks in=sport tags=puck,ice,rink,crossed,team fit=drawn
+  path M4.25 2.75L14 16.2C14.6 17 15.3 17.45 16.4 17.45H20 line at=0,.6
+  path M13.39 16.64C14.56 18.26 15.3 20 17.25 20h2.6a1.65 1.65 0 0 0 0-3.3H16.4z full w=0 at=0,.6
+  path M19.75 2.75L10 16.2C9.4 17 8.7 17.45 7.6 17.45H4 line over at=0,.6
+  path M10.61 16.64C9.44 18.26 8.7 20 6.75 20h-2.6a1.65 1.65 0 0 1 0-3.3H7.6z full w=0 at=0,.6
+
+icon sleeping-bag in=travel tags=camping,mummy,outdoor,rest,night fit=auto
+  path M12 2c-3.75 0-6 2.6-6 6 0 4 1.5 6.5 1.5 10.25C7.5 20.75 9.25 22 12 22s4.5-1.25 4.5-3.75C16.5 14.5 18 12 18 8c0-3.4-2.25-6-6-6z turn=35
+  path M9 7.75a3 3 0 0 1 6 0c0 1.5-1.25 2.5-3 2.5s-3-1-3-2.5z turn=35
+  path M7 13.5c3 1.25 7 1.25 10 0 turn=35
+  path M7.5 17.5c2.75 1 6.25 1 9 0 turn=35
+
+icon theater-masks in=places tags=comedy,tragedy,drama,acting,stage
+  path M10.25 8.5c3.5 1 7.5.75 11-.5v6c0 4-2.5 6.75-5.5 6.75s-5.5-2.75-5.5-6.75z
+  path M2.75 4c3.5 1.25 7.25 1.25 10.75 0v5.75c0 4-2.5 6.75-5.375 6.75S2.75 13.75 2.75 9.75z over
+  dot 6.25 8.5 .9
+  dot 10 8.5 .9
+  path M5.75 11.5c1.25 1.75 3.5 1.75 4.75 0
+  dot 17.75 12 .9
+  path M14.5 17.5c1-1.25 2.5-1.25 3.5 0
+
+icon periscope in=travel tags=submarine,naval,lookout,underwater,spy
+  path M5.5 17.25V9.75c0-3.75 2.25-6 6-6 2.25 0 4-.35 5.75-1.25a2.25 4.75 0 0 1 0 9.5c-1.75-.9-2.75-1.25-4.25-1.25-1.25 0-2 .6-2 1.75v5.75 body
+  path M17.25 2.5a2.25 4.75 0 0 0 0 9.5 only=outline
+  path M17.25 2.5a2.25 4.75 0 0 0 0 9.5 only=duo
+  ellipse 17.4 7.25 1.1 3.25 hole only=filled w=0
+  path M2.75 18c1.5-1 3-1 4.6 0s3.1 1 4.65 0 3.1-1 4.65 0 3.1 1 4.6 0 line
+  path M7.4 21.25c1.5-1 3-1 4.6 0s3.1 1 4.6 0 line
+
+icon snowplow in=travel tags=winter,snow,truck,road,clearing
+  path M4 17H3.75a1 1 0 0 1-1-1V10.5a1 1 0 0 1 1-1h5.5V6a1.5 1.5 0 0 1 1.5-1.5h2.85a1.5 1.5 0 0 1 1.4.95L16.5 9.25a5 5 0 0 1 .35 1.85V16a1 1 0 0 1-1 1h-1.45 body
+  line 8 17 10.4 17
+  line 9.25 9.5 9.25 12.25 16.85 12.25 only=outline r=.5
+  line 9.25 9.5 9.25 12.25 16.85 12.25 only=duo r=.5
+  path M11.5 7h1.75l1.4 3.5H11.5z hole only=filled
+  rect 1 16.25 17.6 3 .5 hole only=filled w=0
+  use travel-wheel at=-6,5
+  use travel-wheel at=.4,5
+  line 16.85 14 20 14 line
+  path M22.75 7.5c-2.1 1.75-3.4 4-3.4 6.5s1.3 4.75 3.4 6c-.85-1.75-1.25-3.75-1.25-6s.4-4.5 1.25-6.5z full
+
+icon treehouse in=places tags=kids,fort,hideout,playhouse,backyard
+  path M6.5 14.75a5 5 0 0 1-1.9-9.6 7.9 7.9 0 0 1 14.8 0 5 5 0 0 1-1.9 9.6z
+  path M10 14.75c0 3-.5 5-2 6.5h8c-1.5-1.5-2-3.5-2-6.5z body
+  path M8.25 14.75V10.5M15.75 10.5v4.25M6.5 11.25L12 6.5l5.5 4.75
+  dot 12 11.25 1.25
+  line 9.6 18 14.4 18
+  rect 7.65 14.25 8.7 1.35 hole only=filled w=0
+
+icon birdhouse in=places tags=nest-box,garden,bird,wooden,backyard
+  path M6 9.25V16.5h12V9.25L12 3.75z
+  path M3.75 11.25L12 3.75l8.25 7.5 line
+  circle 12 11 1.75
+  line 12 16.5 12 21.25 line
+
+icon engine in=travel tags=motor,car,mechanic,check-engine fit=auto
+  path M5.75 10.25a1.75 1.75 0 0 1 1.75-1.75h6.25a2 2 0 0 1 1.5.7l1.2 1.4a2 2 0 0 0 1.5.65h1.8a1.5 1.5 0 0 1 1.5 1.5v4a1.5 1.5 0 0 1-1.5 1.5h-1.5a2 2 0 0 0-1.6.8l-.6.8a2 2 0 0 1-1.6.9H9.75a2 2 0 0 1-1.6-.8l-.7-.95a2 2 0 0 0-.7-.6 1.75 1.75 0 0 1-1-1.6z
+  line 5.75 13.5 2.75 13.5
+  line 2.75 10.5 2.75 16.5
+  line 10.5 8.5 10.5 5
+  line 7.5 5 13.5 5
+
+icon gearshift in=travel tags=stick,transmission,manual,drive fit=auto
+  circle 12 12 9.25
+  line 7.75 8 7.75 16
+  line 12 8 12 16
+  path M7.75 12h8.5V8
+
+icon pickup-truck in=travel tags=ute,vehicle,cargo,bed
+  path M5.25 17H3.75a1 1 0 0 1-1-1v-4.5a1 1 0 0 1 1-1H11V7.5L12.75 5.5H15.25L18.5 10H20.25a1 1 0 0 1 1 1V16a1 1 0 0 1-1 1h-1.5 body r=1.25
+  line 9.25 17 14.75 17
+  line 11 9.25 11 17 only=outline
+  line 11 9.25 11 17 only=duo
+  path M13.5 8h.9l1.6 2.25h-2.5z hole only=filled
+  use travel-wheel at=-4.75,5
+  use travel-wheel at=4.75,5
+
+icon oars in=sport tags=rowing,boat,paddle,crew fit=auto
+  use sport-oar turn=-36 about=12,16
+  use sport-oar over turn=36 about=12,16
+
+icon weight in=sport tags=kg,gym,heavy,mass fit=auto
+  circle 12 5.5 2.75 line
+  path M8 8.25h8l4.5 12H3.5z r=1.5
+  rect 9.25 13 5.5 3.5 1
+
+icon skyscrapers in=places tags=towers,city,highrise,downtown fit=auto
+  path M8.5 21.25V10l1.5-1V6.5L12 4.5l2 2V9l1.5 1v11.25z r=.5
+  line 12 2 12 4.5 line
+  path M8.5 21.25H2.75V11.5L8.5 13.5 body r=1
+  path M15.5 21.25h5.75V8.25L15.5 13.25 body r=1
+  line 7.2 8.5 7.2 23 cut only=filled mirror=12
+  line 12 11 12 17.5
+  line 5.6 16.25 5.6 17.5 only=outline
+  line 5.6 16.25 5.6 17.5 only=duo
+  line 18.4 14.5 18.4 17.5 only=outline
+  line 18.4 14.5 18.4 17.5 only=duo
+
+icon chess-clock in=sport tags=chess,timer,game,tournament fit=auto
+  rect 2.5 7 19 13 2.5
+  rect 5.25 3.75 4.5 3.25 1
+  rect 14.25 4.75 4.5 2.25 1
+  circle 7.5 13.5 3
+  circle 16.5 13.5 3
+  path M7.5 11.75V13.5h1.75
+  path M16.5 11.75V13.5h-1.75

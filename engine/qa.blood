@@ -86,14 +86,23 @@ priv fn near_to(of: Vec<bool>, want: bool, outside: bool, w: u64, h: u64, r: u64
 }
 
 /// The largest patch that closes up when ink spreads by `r` pixels and shrinks back.
-priv fn tight_patch(c: Cover, r: u64) -> u64 {
+priv fn tight_patch(c: Cover, r: u64) -> Vec<u64> {
     let ink = [a >= 0.5 for a in c.px]
     let open = near_to(near_to(ink, true, false, c.w, c.h, r), false, true, c.w, c.h, r)
     let lost = Cover.new(c.w, c.h)
     for i in 0..ink.len() { if ink[i] || open[i] { lost.px[i] = 1.0 } }
-    let most: u64 = 0
-    for p in patches(lost, 1) { most = std.num.max(most, p.len()) }
+    let most: Vec<u64> = []
+    for p in patches(lost, 1) { if p.len() > most.len() { most = p.clone() } }
     most
+}
+
+/// The middle of some pixels of a cover `w` wide.
+priv fn middle(patch: Vec<u64>, w: u64) -> Pt {
+    let x: u64 = 0
+    let y: u64 = 0
+    for i in patch { x += i % w; y += i / w }
+    let n = patch.len().to_f64()
+    pt(x.to_f64() / n + 0.5, y.to_f64() / n + 0.5)
 }
 
 /// Ink that survives being worn down by `r` and grown back is marked out, so that only thin ink stays clear.
@@ -111,10 +120,7 @@ priv fn sliver(c: Cover, unit: f64) -> Option<Pt> {
     let thin = thin_ink(c, (unit * 0.375).to_u64(), 0.5)
     for p in patches(thin, (unit * unit * 0.3).to_u64()) {
         if p.len().to_f64() < unit * unit * 0.7 && contacts(p, thin, c) == 1 { continue }
-        let x: u64 = 0
-        let y: u64 = 0
-        for i in p { x += i % c.w; y += i / c.w }
-        return .Some(pt(x.to_f64() / p.len().to_f64() / unit, y.to_f64() / p.len().to_f64() / unit))
+        return .Some(middle(p, c.w).mul(1.0 / unit))
     }
     .None
 }
@@ -163,7 +169,7 @@ priv fn Library.manners(l: Library, icon: Icon, mut r: Report) {
     let f = l.family
     for layer in icon.layers {
         let n = r.findings.len()
-        if f.corners is .Round && layer.round == 0.0 && layer.shape is .Rect { w, h, r: corner, .. } && corner == 0.0 && std.f64.min(w, h) >= 3.0 && !layer.full {
+        if f.corners is .Round && layer.round == 0.0 && layer.shape is .Rect { w, h, r: corner, .. } && corner == 0.0 && std.f64.min(w, h) >= 3.0 && !layer.full && layer.width > 0.0 {
             note(mut r, icon, .Warning, "corner.sharp", "a rect with square corners in a round family", "give it a radius: 2 to 2.5 for the outside of a thing, 1 for a part inside")
         }
         if layer.width > 0.0 && layer.width < 0.6 && !layer.full && !(layer.shape is .Dot) {
@@ -203,7 +209,7 @@ priv fn covered(d: Drawing, at: u64, path: Path, p: Pt) -> bool {
     false
 }
 
-/// A point as the recipe would write it.
+/// A point in the units of the recipe, after `at=`, `turn=` and `scale=`.
 priv fn written(back: Affine, p: Pt) -> str {
     let q = back.apply(p)
     "${short(q.x, 1)} ${short(q.y, 1)}"
@@ -244,11 +250,11 @@ priv fn joints(d: Drawing, icon: Icon, w: f64, back: Affine, mut r: Report) {
         }
     }
     for (k, p, turn) in kinked {
-        note(mut r, icon, .Warning, "path.kink", "a curve meets the next piece at ${short(turn * 57.29578, 0)} degrees near ${written(back, p)}, which shows as a lump", "make them flow on in one direction, or turn a clear corner")
+        note(mut r, icon, .Warning, "path.kink", "`${icon.layers[k].text()}` turns by ${short(turn * 57.29578, 0)} degrees near ${written(back, p)}, which shows as a lump", "make them flow on in one direction, or turn a clear corner")
         r.findings[r.findings.len() - 1].line = icon.layers[k].line
     }
     for (k, p) in loose {
-        note(mut r, icon, .Warning, "joint.loose", "a line ends near ${written(back, p)}, just beside the line it should meet", "end it on the other line's centerline, or keep it 3 units clear. Where a corner is rounded, the centerline runs inside the written point")
+        note(mut r, icon, .Warning, "joint.loose", "`${icon.layers[k].text()}` ends near ${written(back, p)}, just beside the line it should meet", "end it on the other line's centerline, or keep it 3 units clear. Where a corner is rounded, the centerline runs inside the written point")
         r.findings[r.findings.len() - 1].line = icon.layers[k].line
     }
 }
@@ -318,7 +324,7 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
     let open_bold = patches(l.draw(icon, f.style(.Outline, bold)).cover(QA_SIZE, .None), least).len()
     if open_bold < open_light { note(mut r, icon, .Warning, "counter.closed", "$open_light openings at the lightest weight, $open_bold at the heaviest", "open up the small gaps") }
     let tight = tight_patch(c, (unit * 0.45).to_u64())
-    if tight.to_f64() > unit * unit * 1.6 { note(mut r, icon, .Warning, "detail.tight", "lines run closer together than they can be told apart", "leave at least one line width between them") }
+    if tight.len().to_f64() > unit * unit * 1.6 { note(mut r, icon, .Warning, "detail.tight", "lines run too close to tell apart near ${written(back, middle(tight, c.w).mul(1.0 / unit))}", "leave at least one line width between them") }
 
     // The folded path must cover what its plies cover, in every look.
     let looks: Vec<Look> = [.Outline, .Filled, .Duo]

@@ -310,10 +310,15 @@ icon loading in=interface tags=spinner,wait,busy
 
 icon spinner in=interface tags=loading,progress,wait
   motion 1100
-  arc 12 12 9 -90 150
   play spin about=12,12
-  arc 12 12 4.75 90 330
-  key turn 0:0 1:-360 ease=linear about=12,12
+  dot 12 4.25 2.1
+  dot 12 4.25 1.9 turn=-45
+  dot 12 4.25 1.7 turn=-90
+  dot 12 4.25 1.5 turn=-135
+  dot 12 4.25 1.35 turn=-180
+  dot 12 4.25 1.2 turn=-225
+  dot 12 4.25 1.05 turn=-270
+  dot 12 4.25 .9 turn=-315
 
 icon star in=interface tags=favorite,rate,like
   star 12 13 10.5 5.1 5 r=1.25
@@ -753,11 +758,13 @@ icon link in=interface tags=url,hyperlink,connect,chain,address
   path M14 7.25H16.5a4.75 4.75 0 0 1 0 9.5H14 line
   line 8.5 12 15.5 12 line
 
-icon unlink in=interface tags=url,disconnect,detach,broken
-  path M9.5 7.25H7a4.75 4.75 0 0 0 0 9.5H9.5 line
-  path M14.5 7.25H17a4.75 4.75 0 0 1 0 9.5H14.5 line
-  line 12 2.75 12 5.5 line
-  line 12 18.5 12 21.25 line
+icon unlink in=interface tags=url,disconnect,detach,broken fit=auto
+  rect 8.75 -1.5 6.5 11.25 3.25 line turn=45
+  rect 8.75 14.25 6.5 11.25 3.25 line turn=45
+  line 7.75 10.5 4.75 9.5 line turn=45
+  line 7.75 13.5 4.75 14.5 line turn=45
+  line 16.25 10.5 19.25 9.5 line turn=45
+  line 16.25 13.5 19.25 14.5 line turn=45
 
 icon save in=interface tags=floppy,disk,store,keep
   path M6 3.75H15.5L20.25 8.5V18A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18V6A2.25 2.25 0 0 1 6 3.75z

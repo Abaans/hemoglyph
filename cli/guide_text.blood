@@ -19,8 +19,8 @@ glyphemia sheet icons.gly -o sheet.png
 glyphemia build icons.gly -o dist --weights all
 ```
 
-1. `apply` adds or replaces icons by name. It checks what you sent, and saves only when it finds no errors.
-2. `check` measures the whole library and compares every icon with every other. Each finding has a `code`, a `file` and `line`, a `message` and a `fix`. Places in a message are in the recipe's own coordinates. For icons just sent to `apply`, `file` is `stdin` and lines count from the top of what you sent.
+1. `apply` adds or replaces icons by name. Run `list icons.gly bell` first to see whether the name, or the thing under another name, is already there. It checks what you sent, and saves only when it finds no errors.
+2. `check` measures the whole library and compares every icon with every other. Each finding has a `code`, a `file` and `line`, a `message` and a `fix`. A place in a message is in recipe units, after `at=`, `turn=` and `scale=` have moved the shape. For icons just sent to `apply`, `file` is `stdin` and lines count from the top of what you sent.
 3. `sheet` draws icons with labels on one PNG. Look at both looks: `--looks outline,filled`. Checks measure. They do not see whether a drawing reads as a bell.
 4. Repeat until the sheet is right, then `build`.
 
@@ -152,11 +152,12 @@ An open `path` stays a line. Give it `body` when it should fill, such as an umbr
 What this means in practice:
 
 - A `dot`, or any closed shape, on top of a solid becomes a hole in it. Buttons and eyes work without a role.
+- For a bar thicker than a line, use a `rect` or `poly` with `full w=0`. A line with a large `w=` has a large round end, which sticks out of the line it meets.
 - A layer with the role `line` disappears where it lies on a solid. Use `cut` there.
-- `over` clears whatever came before it. Put what lies in front last.
+- `over` clears whatever came before it. Put what lies in front last, and draw the parts that must not be cleared, such as the arms that hold an oar, after it.
 - A detail that only confuses the solid gets `only=outline`. When the filled look needs its own drawing, give the outline version `only=outline`, a copy of it `only=duo`, and add `only=filled` layers.
 
-A cut that stops at the edge of a solid runs on slightly past it. Otherwise a thin sliver of ink would stay at the edge. So a line from side to side splits the solid in two, and you do not need to overshoot by hand:
+A cut that stops at the edge of a solid runs on past it by about a line width. Otherwise a thin sliver of ink would stay at the edge. So a line from side to side splits the solid in two, and you do not need to overshoot by hand:
 
 ```gly
 icon drawer in=objects tags=storage,cabinet
@@ -244,6 +245,8 @@ One hand draws the whole set. The engine keeps line width, corner shape, gaps an
 
 **Build from plain geometry.** Straight lines, circles and corners of one radius. Write coordinates on whole, half or quarter units. Mirror what is symmetric with `mirror=12`, so both sides are the same.
 
+**Give the outline a character.** Boxes and circles joined by sticks look assembled. Once the parts stand, shape them: taper a handle, slope a shoulder, swell a grip, curve a back, let a neck run into a body in one curve. One or two such shapes name the thing, and the rest stays plain. Parts that join share a line and have no small step beside the joint. Everything touches or is clearly apart: nothing that should hold together floats.
+
 **Let curves flow.** Where a curve goes on into another piece, both run in the same direction at the point they share. Where they do not, make it a clear corner of 20 degrees or more. A slight angle shows as a lump.
 
 **End a line somewhere.** It ends on the centerline of the line it meets, or at least 3 units away from it. Two shapes share one line where they touch. They do not run side by side.
@@ -264,6 +267,8 @@ One hand draws the whole set. The engine keeps line width, corner shape, gaps an
 **Put things in front with `over`.** Only for a separate thing that covers another: a badge, a hand holding a card, a second window. Parts of one object join without a gap: they share a line. Where the filled look should still tell them apart, run a cut along that line with `cut only=filled`.
 
 **Make the filled look read by itself.** The body is solid and the details are cut out of it. The gaps between solid parts are as wide as a line. Cuts part a solid cleanly or lie well inside it: keep 1.5 units of ink between a cut and any edge or other cut, and do not let two cuts run together in a point. Side by side parts, such as fingers, are separate solids with a gap between them. A shape that only an outline can tell needs a role or an `only=filled` layer.
+
+**Keep the subject in the filled look.** Round holes in a block could be anything. Keep what names the thing: its silhouette, a ring instead of a hole (`circle 12 8 2.5 cut`), a cut where one part ends and the next begins. A line that crosses from ink to canvas and swaps color is hard to read. End it at the edge, or give it `over`.
 
 **Look like the neighbours.** The same thing has the same shape in every icon: take it from a `part`, or `use` the icon itself. Before you draw a cloud, a person or a hand, run `list` and see how the set draws it.
 

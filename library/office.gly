@@ -609,12 +609,11 @@ icon paperclip in=office tags=attach,attachment,fasten
   path M19.75 11.25L11.75 19.25A5 5 0 0 1 4.68 12.18L12.68 4.18A3.35 3.35 0 0 1 17.42 8.92L9.75 16.6A1.7 1.7 0 0 1 7.35 14.2L14 7.5
 
 icon stapler in=office tags=staple,fasten,desk
-  path M3 14.5V9.75A4 4 0 0 1 7 5.75H9L20.75 9.25V14.5z r=1.25
-  key turn 0:0 .4:5 .6:5 1:0 about=20,14
-  path M2.75 19H21.25
-  line 17.5 14.5 17.5 19 line
-  line 6.75 11 11.25 11
-  key turn 0:0 .4:5 .6:5 1:0 about=20,14
+  path M3 14V9.75A4.25 4.25 0 0 1 7.25 5.5h3c4.25 0 7.25 1 9.75 2.75a3 3 0 0 1 1.25 2.5V13a1 1 0 0 1-1 1z turn=-8 about=3,14
+  key turn 0:0 .4:6 .6:6 1:0 about=4,14
+  line 3 11 21.25 11 turn=-8 about=3,14
+  key turn 0:0 .4:6 .6:6 1:0 about=4,14
+  path M5 14V17.5a2 2 0 0 0 2 2H21.25 line
 
 icon binder-clip in=office tags=bulldog,fasten,paper
   path M9.75 11.5C9.75 9.5 7.25 8.75 7.25 6.25A3.5 3.5 0 0 1 10.75 2.75H13.25A3.5 3.5 0 0 1 16.75 6.25C16.75 8.75 14.25 9.5 14.25 11.5 line
@@ -674,12 +673,12 @@ icon tape-dispenser in=office tags=sticky,adhesive,desk
   line 21.25 11.5 21.25 14.5 line
 
 icon glue-stick in=office tags=adhesive,paste,craft fit=auto
-  rect 9.25 .25 5.5 3.25 1 turn=45
-  rect 7.25 3.5 9.5 11 1.5 turn=45
-  path M9.25 14.5V17A2 2 0 0 0 11.25 19H12.75A2 2 0 0 0 14.75 17V14.5 body turn=45
-  line 6 3.5 18 3.5 cut only=filled turn=45
-  line 6 14.5 18 14.5 cut only=filled turn=45
-  line 12 20.75 20.5 20.75 line
+  rect 7.5 3.25 9 10 1.5 turn=40
+  path M9.25 3.25V.75a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1v2.5z body turn=40
+  path M9.25 13.25h5.5v2.75a2.75 2.75 0 0 1-5.5 0z full turn=40
+  line 7 3.25 17 3.25 cut only=filled turn=40
+  line 7 13.25 17 13.25 cut only=filled turn=40
+  path M7.25 21.25c3-1.75 5-1 7-.25s3.75.75 6-.75 line
 
 icon ink-bottle in=office tags=calligraphy,jar,writing
   rect 8 2.75 8 3.5 1
@@ -713,13 +712,10 @@ icon pencil-cup in=office tags=holder,stationery,desk
   path M14 11.5V4.5A1 1 0 0 1 15 3.5H16.5A1 1 0 0 1 17.5 4.5V11.5 line
 
 icon desk-tray in=office tags=paper,inbox,organizer
-  path M6 7.75V4.75A1.5 1.5 0 0 1 7.5 3.25H16.5A1.5 1.5 0 0 1 18 4.75V7.75 line
-  rect 2.75 7.75 18.5 5 1.5
-  rect 2.75 15.75 18.5 5 1.5
-  line 5.75 12.75 5.75 15.75 line
-  line 18.25 12.75 18.25 15.75 line
-  line 10 10.25 14 10.25
-  line 10 18.25 14 18.25
+  path M5.75 9V4.25a1.5 1.5 0 0 1 1.5-1.5h9.5a1.5 1.5 0 0 1 1.5 1.5V9 line
+  line 9 5.75 15 5.75 line
+  path M2.75 8.75H7.5l1.75 2.25h5.5L16.5 8.75h4.75V12a1.5 1.5 0 0 1-1.5 1.5H4.25A1.5 1.5 0 0 1 2.75 12z r=.75
+  path M2.75 16.25H7.5l1.75 2.25h5.5l1.75-2.25h4.75V19.5a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z r=.75
 
 icon typewriter in=office tags=write,author,vintage
   path M7.5 8V3.75a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1V8 line
@@ -767,9 +763,9 @@ icon checklist in=office tags=todo,tasks,done
 
 icon pinboard in=office tags=corkboard,notice,mood,notes
   rect 2.75 2.75 18.5 18.5 2.5
-  rect 7 6.5 10 11 1 turn=-6
-  dot 11.7 9.5 1.4
-  line 10.2 14.2 14.2 13.8
+  path M7 6h10a1 1 0 0 1 1 1V14.25L14.25 18H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z
+  poly 9.5 7.75 14.5 7.75 14.5 9 13.5 9 13.75 10.75 15.5 12.75 8.5 12.75 10.25 10.75 10.5 9 9.5 9 full r=.4 w=0
+  line 12 12.5 12 15
 
 icon desk in=office tags=table,workspace,furniture
   line 2.75 6 21.25 6 line

@@ -900,8 +900,8 @@ priv fn follows_edge(p: Path, regions: Vec<Region>, width: f64) -> bool {
 /// Marks without a line of their own only fill.
 priv fn paint_for(m: Mark, solid: bool) -> Paint { if m.dot || m.width == 0.0 { .Fill } else if solid { .Both } else { .Stroke } }
 
-/// How a mark that cuts or inverts is painted: a line, unless it is solid in every look.
-priv fn within_paint(m: Mark) -> Paint { if m.dot || m.full { paint_for(m, true) } else { .Stroke } }
+/// How a mark that cuts or inverts is painted: a line, unless it is solid in every look or a hole without a line.
+priv fn within_paint(m: Mark) -> Paint { if m.dot || m.full || (m.role is .Hole && m.width == 0.0) { paint_for(m, true) } else { .Stroke } }
 
 /// Whether a mark has anything to show as a line: a width, or a surface that is always solid.
 priv fn shows_line(m: Mark) -> bool { m.width > 0.0 || m.full || m.dot || m.halo }

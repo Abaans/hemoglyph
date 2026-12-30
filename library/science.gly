@@ -88,10 +88,10 @@ icon heart-monitor in=health tags=ecg,vitals,screen,uptime,health,status,observa
 icon heart-anatomical in=health tags=organ,cardiology,aorta
   motion 1200
   play beat
-  path M6.25 9.5V4.75H9.5V6.6C10 4.6 11.4 3.5 13.25 3.5a4 4 0 0 1 4 4V8.75c2 .75 3 2.5 3 4.75 0 3.5-2.25 6.25-6 7.75C8 20.5 3.5 18 3.5 14c0-2.25 1-3.75 2.75-4.5z
-  line 13.25 3.5 13.25 1.75 line
-  path M13.25 7.5V9c0 1.75-1.25 2.75-3 2.75
-  path M16.5 13c0 2.25-1 3.5-2.75 4.5
+  path M4.75 4H8v3.5a5.35 5.35 0 0 1 10.25.75C20.25 9.25 21.25 11 21.25 13.25c0 4.25-2.5 7.5-5.5 8.35-1.25.35-13-1.1-13-8.6 0-1.9.9-3.4 2-4.25z r=.5
+  line 11.25 4.1 11.25 1.75 line
+  line 15 4.1 15 1.75 line
+  path M11 10.25V8.75a1.9 1.9 0 0 1 3.8 0c0 4 .7 6.25 2.7 8
 
 icon lungs in=health tags=respiratory,breathing,organ
   motion 3600
@@ -107,8 +107,8 @@ icon brain in=health tags=mind,neurology,organ
   path M9 16a2.25 2.25 0 0 0-1.75-2 cut mirror=12
 
 icon stomach in=health tags=digestion,organ,gastric
-  path M8.75 2.75V8c0 3.25-1.5 4.75-3.25 5.25-1.75.4-2.75 1.5-2.75 3.25v3.75h3.5V18.5c1.25 1.75 3.25 2.75 5.75 2.75 5.25 0 9.25-4 9.25-9.25 0-4-2-7.25-5-7.25-1.75 0-3 .75-4 2.25V2.75 body
-  path M17.5 11.5c0 2.9-1.9 5.25-5 5.5
+  path M8.75 2.75c.25 1.25.25 2.75 0 4.5-.4 2.75-1.75 4-3.5 5-1.75 1-2.5 2.5-2.5 4.5v4.5h3.5V18c0-1 .85-1.4 1.65-.85C9.1 18 10.6 18.5 12.25 18.5c5.25 0 9-3.75 9-8.75 0-3.75-2-6.25-4.75-6.25-1.9 0-3.4 1-4.25 2.75V2.75 body r=.75
+  path M17.5 10c0 2.75-2 4.75-5 5
 
 icon kidneys in=health tags=renal,organ,urology
   path M7 3.25c-2.6 0-4.25 2.4-4.25 6s1.65 6 4.25 6c1.8 0 2.75-1.2 2.75-2.5 0-1.5-1.5-2-1.5-3.5s1.5-2 1.5-3.5c0-1.3-.95-2.5-2.75-2.5z mirror=12
@@ -286,9 +286,11 @@ icon hand-sanitizer in=health tags=hygiene,gel,pump
   line 9.375 15.625 14.625 15.625
 
 icon toothbrush in=health tags=dental,hygiene,teeth fit=auto
-  rect 1 11 22 3.5 1.75 turn=-45
-  path M14 11V7h7v4 body turn=-45
-  line 17.5 7 17.5 9 turn=-45
+  path M1.5 13c0-1.1.8-1.75 2-1.75 3 0 6 .75 8.5 1.75-2.5 1-5.5 1.75-8.5 1.75-1.2 0-2-.65-2-1.75z turn=-45
+  line 12 13 22.25 13 line turn=-45
+  path M15.25 13V8.25H22.25V13 body r=1 turn=-45
+  line 17.6 8.25 17.6 13 turn=-45
+  line 19.9 8.25 19.9 13 turn=-45
 
 icon toothpaste in=health tags=dental,hygiene,tube
   path M5 2.75h14l-2.25 14h-9.5z r=1
@@ -362,10 +364,16 @@ icon hospital-bed in=health tags=patient,ward,inpatient
   line 13.25 5.25 17.75 5.25
 
 icon lab-coat in=health tags=doctor,scientist,uniform
-  path M8.5 2.75L4.5 4.6a2.2 2.2 0 0 0-1.25 2V16.5H6.5v4.75h11V16.5h3.25V6.6a2.2 2.2 0 0 0-1.25-2L15.5 2.75 12 8.5z
-  line 12 8.5 12 21.25
-  line 6.5 9.5 6.5 16.5 mirror=12
-  line 14.75 17 14.75 17.5
+  path M8.75 2.75h6.5l3.1 1.3a3 3 0 0 1 1.85 2.45l1.05 9H17.8l.95 5.75H5.25l.95-5.75H2.75L3.8 6.5a3 3 0 0 1 1.85-2.45z body r=.75
+  line 6.9 9 6.2 15.5 only=outline mirror=12
+  line 6.9 9 6.2 15.5 only=duo mirror=12
+  line 6.9 9 6.4 13.5 only=filled mirror=12
+  path M8.75 2.75L12 9l3.25-6.25 only=outline
+  path M8.75 2.75L12 9l3.25-6.25 only=duo
+  poly 8 1 16 1 15.5 2.4 12 9 8.5 2.4 hole only=filled w=0
+  line 12 9 12 21.25
+  line 14.75 11 15.25 11
+  line 8.5 16.5 9.25 16.5 mirror=12
 
 icon antibody in=health tags=immune,protein,defense fit=auto
   path M10.5 21.25V12L3.75 5.25 mirror=12
@@ -437,13 +445,13 @@ icon bunsen-burner in=science tags=flame,lab,heat
   path M14.25 15.5h3M17.25 14v3 line
 
 icon centrifuge in=science tags=lab,separate,rotor
-  motion 1400
-  rect 3.75 2.75 16.5 18.5 2.5
-  circle 12 10 4.25
-  dot 12 8.25 .9 about=12,10 repeat=3
-  play spin about=12,10
-  dot 7.5 18 .9
-  line 12.5 18 16.5 18
+  path M4.75 12.5h14.5a1.5 1.5 0 0 1 1.5 1.35l.5 5.15a2.25 2.25 0 0 1-2.25 2.25H5A2.25 2.25 0 0 1 2.75 19l.5-5.15a1.5 1.5 0 0 1 1.5-1.35z
+  path M4.75 12.5a7.25 9.25 0 0 1 14.5 0z
+  line 4.75 12.5 19.25 12.5 cut only=filled
+  line 10.4 6.75 8.75 9.4 w=1.5
+  line 13.6 6.75 15.25 9.4 w=1.5
+  line 7 17 11 17
+  dot 16.5 17
 
 icon atom in=science tags=physics,nuclear,electron
   motion 5000
@@ -516,8 +524,8 @@ icon radiation in=science tags=nuclear,hazard,radioactive
   dot 12 12 1.4
 
 icon biohazard in=science tags=danger,toxic,infectious
-  arc 12 7 3.75 -55 235 about=12,13 repeat=3
-  arc 12 13 6.75 63.6 116.4 about=12,13 repeat=3
+  path M8.6 3.2A5 5 0 1 0 15.4 3.2 3.7 3.7 0 1 1 8.6 3.2z full w=0 about=12,13 repeat=3
+  arc 12 13 7.25 75 105 line about=12,13 repeat=3
 
 icon gravity in=science tags=fall,physics,force
   motion 1800
@@ -766,3 +774,40 @@ icon blood-donor in=health tags=give,heart,transfusion
   play beat
   path M12 20.5C6 16.4 2.75 13 2.75 9a5 5 0 0 1 9.25-2.65A5 5 0 0 1 21.25 9c0 4-3.25 7.4-9.25 11.5z
   path M12 9.5c.5 1.4 2.25 2.5 2.25 4.5a2.25 2.25 0 0 1-4.5 0c0-2 1.75-3.1 2.25-4.5z
+
+icon hearing-aid in=health tags=ear,deaf,hearing,audio,accessibility
+  path M12 3c5.25 0 9.25 4 9.25 9.25 0 3.75-1.25 6.5-3 8-1.75 1.5-4.5.25-4.25-2.25.25-2.25 1-3.75.75-5.75-.25-2-1.5-3.45-3-3.9C10.25 7.9 9.25 6.95 9.25 5.65 9.25 4.15 10.5 3 12 3z
+  path M9.2 5.5C6.75 5.5 5 7.5 5 10v4.5 line
+  path M1.75 18.25c0-2.5 1.25-4.5 3.25-4.5s3.25 2 3.25 4.5a.75.75 0 0 1-.75.75h-5a.75.75 0 0 1-.75-.75z full w=0
+  line 17.75 11.5 17.75 14
+
+icon crutches in=health tags=injury,walking,support,pair
+  path M3.4 2.9q2.6-.5 5.2 0a1.2 1.2 0 0 1 0 2.35H3.4a1.2 1.2 0 0 1 0-2.35z full w=0 mirror=12
+  path M3.75 4.25V11c0 2.75 2.25 3.5 2.25 6.25V21M8.25 4.25V11c0 2.75-2.25 3.5-2.25 6.25V21 line mirror=12
+  line 3.75 10 8.25 10 line mirror=12
+
+icon cane in=health tags=walking,stick,support,mobility,elderly
+  path M8.5 21.25V8.5a4.5 4.5 0 0 1 9 0V10.5 turn=12
+
+icon sundial in=science tags=time,shadow,ancient,garden,clock
+  ellipse 12 15.5 9.25 5.5
+  line 12 21 12 18.75
+  line 18 19.65 16.25 17.9
+  line 6 19.65 7.75 17.9
+  poly 10 14.25 16.25 14.25 16.25 5.25 full over r=.5
+  dot 6 5.5 1.75
+  line 6 2.25 6 1.5 line w=.8 about=6,5.5 repeat=8
+
+icon microbe in=science tags=amoeba,cell,microorganism,germ fit=auto
+  star 12 12 10 6.5 5 r=3 turn=-10
+  circle 11 12.5 2.5
+  dot 15.75 9 .9
+  dot 14.5 16.25 .8
+
+icon medicine-case in=health tags=pills,organizer,pharmacy,capsule fit=auto
+  path M8.5 6.75V5.25a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5 line
+  rect 2.75 6.75 18.5 13.5 3
+  rect 7.25 11 9.5 5 2.5 turn=-35 about=12,13.5
+  path M12 11h2.25a2.5 2.5 0 0 1 0 5H12z full only=outline w=0 turn=-35 about=12,13.5
+  path M12 11h2.25a2.5 2.5 0 0 1 0 5H12z full only=duo w=0 turn=-35 about=12,13.5
+  path M12 11.75h2.25a1.75 1.75 0 0 1 0 3.5H12z full only=filled w=0 turn=-35 about=12,13.5
