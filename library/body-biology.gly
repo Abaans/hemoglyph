@@ -27,8 +27,8 @@ part body-biology-dna
 
 icon intestines in=science tags=gut,bowel,digestion,organ,colon
   motion 3200
-  path M2.75 7A4.25 4.25 0 0 1 7 2.75H17A4.25 4.25 0 0 1 21.25 7V15.25A4.25 4.25 0 0 1 17 19.5H15V21.25H12V18.25A1.75 1.75 0 0 1 13.75 16.5H16.75A1.5 1.5 0 0 0 18.25 15V7.25A1.5 1.5 0 0 0 16.75 5.75H7.25A1.5 1.5 0 0 0 5.75 7.25V14.5a1.5 1.5 0 0 1-3 0z held
-  path M9 9H13.5a1.88 1.88 0 0 1 0 3.75H10.75a1.75 1.75 0 0 0-1.75 1.75V19.25
+  path M3.75 18.5A2.2 2.2 0 0 1 3.5 14.75A2.2 2.2 0 0 1 3.5 11A2.2 2.2 0 0 1 3.75 7.25A2.6 2.6 0 0 1 7 3.75A2.4 2.4 0 0 1 11 3.25A2.4 2.4 0 0 1 15 3.25A2.6 2.6 0 0 1 19.5 5.25A2.4 2.4 0 0 1 20.5 9.25A2.2 2.2 0 0 1 20.5 13A2.2 2.2 0 0 1 20.25 16.75C20.25 19 18.75 20 16.5 20H14V22H10.5V18.75A2 2 0 0 1 12.5 16.75H15.5C16.25 16.75 16.75 16.25 16.75 15.5V8.25C16.75 7.25 16.25 6.75 15.25 6.75H8.5C7.5 6.75 7 7.25 7 8.25V17C7 18.5 5 19.5 3.75 18.5z full w=0 held
+  path M9.25 8.75H13.25a1.375 1.375 0 0 1 0 2.75H10.5a1.375 1.375 0 0 0 0 2.75H14.5 line
   key draw 0:1 .1:1 .5:2 .52:0:hold .92:1 1:1
 
 icon large-intestine in=science tags=colon,bowel,gut,digestion,organ
@@ -38,11 +38,12 @@ icon large-intestine in=science tags=colon,bowel,gut,digestion,organ
   path M3.75 18.5a2.5 2.5 0 0 1 0-4a2.5 2.5 0 0 1 0-4a2.5 2.5 0 0 1 0-4A2.9 2.9 0 0 1 7.5 3.5a2.6 2.6 0 0 1 4.5 0a2.6 2.6 0 0 1 4.5 0A2.9 2.9 0 0 1 20.25 6.5a2.5 2.5 0 0 1 0 4a2.5 2.5 0 0 1 0 4c0 2.5-1.5 4-3.75 4h-2v2.75H11V17a2 2 0 0 1 2-2h2.25a1.25 1.25 0 0 0 1.25-1.25V8.5a1 1 0 0 0-1-1H8.5a1 1 0 0 0-1 1V17a1.95 1.95 0 0 1-3.75 1.5z
 
 icon pancreas in=science tags=gland,insulin,organ,digestion,diabetes
-  motion 2400
-  path M2.75 12c0-3 2.25-4.75 5-4.75 3 0 4.25 1.25 7 .25 2-.75 3.25-2 5-2 1 0 1.5.75 1.5 1.5 0 3-4.5 5.25-8 6.25-2 .5-2.75 1.25-2.75 2.75 0 1.25-1.25 2-3.25 2-2.75 0-4.5-2.75-4.5-6z
-  path M6.5 12c3.5.25 7-.75 10.25-2.75
-  key draw 0:0 .4:1 .88:1 1:2:in
-  path M15 17.25c.9 1.1 1.4 1.7 1.4 2.5a1.4 1.4 0 0 1-2.8 0c0-.8.5-1.4 1.4-2.5z full w=0
+  motion 2600
+  path M7.25 2.5V4.5C4.25 4.5 2 6 2 9.5V15.75C2 19.25 4.25 21.5 7.75 21.5H14 line w=1.5 held
+  path M7 9.5C8.25 8 9.75 9 11 7.75S13.25 7.25 14.25 6S16.75 5.5 17.75 4.25S22 3.5 22 6S19.5 8 19 9.5S16.5 10.5 16 12S13.25 13 12.75 14.5S11.5 17.5 9.5 17.5S6 16 6 13.75S6 10.5 7 9.5z
+  play wobble by=.05 about=6,13
+  path M9 13.5C12.5 12.5 15 9 18.5 6.5
+  play flow by=-1
 
 icon gallbladder in=science tags=bile,organ,digestion,gallstone
   motion 2600
@@ -80,12 +81,18 @@ icon thyroid in=science tags=gland,hormone,neck,endocrine,throat
   key y 0:0 .2:-1.75:sine .32:-1.75 .6:0:sine 1:0
 
 icon trachea in=science tags=windpipe,airway,throat,breathing
-  motion 3200
-  path M8.25 2.75H15.75V12C15.75 14 20.5 15.5 21.25 18L18.5 21C17.25 18.75 13.5 18.25 12 16 10.5 18.25 6.75 18.75 5.5 21L2.75 18C3.5 15.5 8.25 14 8.25 12z r=.75
-  line 8.25 6 15.75 6
-  key y 0:0 .2:0 .45:.6 .8:0 1:0 ease=sine
-  line 8.25 9.25 15.75 9.25
-  key y 0:0 .2:0 .45:1 .8:0 1:0 ease=sine
+  motion 2800
+  path M8.25 9.5C5 10 2.5 14.5 2.5 18.5C2.5 21 4.25 21.75 6 21L8.5 20C9.75 19.5 10.25 18.75 10.25 17.5V17 line
+  key wide 0:1 .4:1.05:sine .9:1:sine 1:1 about=12,12
+  path M15.75 9.5C19 10 21.5 14.5 21.5 18.5C21.5 21 19.75 21.75 18 21L15.5 20C14.25 19.5 13.75 18.75 13.75 17.5V17 line
+  key wide 0:1 .4:1.05:sine .9:1:sine 1:1 about=12,12
+  rect 9.5 2 5 1.75 .75 full w=0
+  key y 0:0 .1:.4:sine .25:0:sine 1:0
+  rect 9.5 4.6 5 1.75 .75 full w=0
+  key y 0:0 .1:0 .2:.4:sine .35:0:sine 1:0
+  rect 9.5 7.2 5 1.75 .75 full w=0
+  key y 0:0 .2:0 .3:.4:sine .45:0:sine 1:0
+  path M10 9.8H14V11.25L17 14.5L15.5 16L12 13L8.5 16L7 14.5L10 11.25z full r=.4 w=0 held
 
 icon bronchi in=science tags=lungs,airway,bronchus,breathing,branches
   motion 3000
@@ -150,11 +157,17 @@ icon clogged-artery in=science tags=cholesterol,plaque,atherosclerosis,blood,hea
 
 icon vocal-cords in=science tags=voice,larynx,throat,speech
   motion 1600
-  circle 12 12 9.25 held
-  path M10.75 6.25C8.5 7 6 10 6 13c0 1.75.75 3.25 2 4.5.75-3 2.75-7 2.75-11.25z full w=0
-  play vibrate by=.7
-  path M13.25 6.25C15.5 7 18 10 18 13c0 1.75-.75 3.25-2 4.5-.75-3-2.75-7-2.75-11.25z full w=0
-  play vibrate by=-.7
+  use health-medical-profile at=.5,0 held
+  line 17 16.75 17 18.25
+  key tall 0:1 .1:2:sine .2:1:sine .3:1.8:sine .4:.8:sine .5:1.6:sine .6:1:sine 1:1 about=17,17.5
+  line 20 15.25 20 19.75
+  key tall 0:1 .1:.5:sine .2:1:sine .3:.5:sine .4:1.1:sine .5:.6:sine .6:1:sine 1:1 about=20,17.5
+  arc 11 13 3.5 140 220
+  play radiate by=.6 about=11,13 during=0,.6
+  arc 11 13 6.75 145 215
+  play radiate by=.6 about=11,13 during=.12,.75
+  arc 11 13 10 150 210
+  play radiate by=.6 about=11,13 during=.24,.9
 
 icon neuron in=science tags=nerve,brain-cell,axon,dendrite,neuroscience
   motion 2200
@@ -208,14 +221,27 @@ icon nervous-system in=science tags=nerves,brain,spinal-cord,neurology,anatomy
   key draw 0:1 .2:1 .45:2 .46:0:hold .8:1 1:1
 
 icon egg-cell in=science tags=ovum,oocyte,fertility,reproduction,cell
-  motion 3400
-  circle 12 12 9.25 held
-  circle 12 12 5.75
-  key wide 0:1 .25:1.06 .6:.94 .85:1 1:1 ease=sine about=12,12
-  key tall 0:1 .25:.94 .6:1.06 .85:1 1:1 ease=sine about=12,12
-  dot 13.25 11 1.75
-  key x 0:0 .3:-1.5 .7:.5 1:0 ease=sine
-  key y 0:0 .5:1.5 1:0 ease=sine
+  motion 2600
+  circle 12.5 12.5 5.75
+  key scale 0:1 .4:1 .48:1.06:out .62:1:sine 1:1 about=12.5,12.5
+  dot 12.5 12.5 1.75
+  dot 21.5 12.5 1.3 held
+  dot 20.29 17 1.3 held
+  dot 17 20.29 1.3 held
+  dot 12.5 21.5 1.3 held
+  dot 8 20.29 1.3 held
+  dot 4.71 17 1.3 held
+  dot 3.5 12.5 1.3 held
+  dot 8 4.71 1.3 held
+  dot 12.5 3.5 1.3 held
+  dot 17 4.71 1.3 held
+  dot 20.29 8 1.3 held
+  path M6.75 7.75C5 7.5 5.5 5.5 4 5S3 3 1.75 2.25 line
+  key x 0:0 .15:0 .3:-1 .42:0:in 1:0
+  key y 0:0 .15:0 .3:-.8 .42:0:in 1:0
+  ellipse 7 7.75 1.9 1.35 full w=0 turn=40
+  key x 0:0 .15:0 .3:-1 .42:0:in 1:0
+  key y 0:0 .15:0 .3:-.8 .42:0:in 1:0
 
 icon sperm in=science tags=fertility,reproduction,gamete,semen,cell
   motion 1200
@@ -224,15 +250,16 @@ icon sperm in=science tags=fertility,reproduction,gamete,semen,cell
   ellipse 17 7 4 3 turn=-45 about=17,7
 
 icon fertilization in=science tags=conception,egg,sperm,ivf,fertility
-  motion 2400
-  circle 14.5 14.5 6.75
-  dot 15.5 15.5 1.75
-  dot 7.25 7.25 1.75 apart
-  key x 0:0 .2:-.75:sine .45:2.25:in .8:2.25 1:0:sine
-  key y 0:0 .2:-.75:sine .45:2.25:in .8:2.25 1:0:sine
-  path M7.25 7.25C5.75 5.75 6.25 4.5 4.75 4.5S3.25 3.25 2.25 2.25 line apart
-  key x 0:0 .2:-.75:sine .45:2.25:in .8:2.25 1:0:sine
-  key y 0:0 .2:-.75:sine .45:2.25:in .8:2.25 1:0:sine
+  motion 2600
+  circle 16.5 16.5 5.5 held
+  dot 16.5 16.5 2
+  key scale 0:1 .34:1 .42:1.25:out .55:1:sine 1:1 about=16.5,16.5
+  path M8 8C6.25 8.25 6.75 6.25 5 6.25S4.25 4 2.5 4.25S1.75 2.25 1.25 1.75 line
+  key x 0:0 .1:0 .2:-.5 .34:1.75:in .6:1.75 .8:0:sine 1:0
+  key y 0:0 .1:0 .2:-.5 .34:1.75:in .6:1.75 .8:0:sine 1:0
+  ellipse 8.5 8.5 2.9 2 full w=0 turn=45
+  key x 0:0 .1:0 .2:-.5 .34:1.75:in .6:1.75 .8:0:sine 1:0
+  key y 0:0 .1:0 .2:-.5 .34:1.75:in .6:1.75 .8:0:sine 1:0
 
 icon embryo in=science tags=development,pregnancy,stem-cell,biology,life
   motion 3000
@@ -249,14 +276,14 @@ icon fetus in=science tags=unborn-baby,womb,pregnancy,prenatal,obstetrics
   key turn 0:0 .2:8 .35:-3 .5:6 .7:0 1:0 ease=sine about=12,10
 
 icon ovary in=science tags=ovulation,follicle,fertility,female,reproductive
-  motion 3000
-  path M2.75 12.75C2.75 8 6.5 4.75 11 4.75s8 2.75 8 7-3.5 7.5-8.25 7.5c-4.25 0-8-2.5-8-6.5z
-  dot 7 12.5 1.2
-  dot 10.75 15.25 1.6
-  circle 13.25 10.25 2.1 full w=0
-  key x 0:0 .35:8:in .36:8 .7:8 .71:0:hold 1:0
-  key y 0:0 .35:-3.5:in .7:-3.5 .71:0:hold 1:0
-  key fade 0:1 .25:1 .4:0 .75:0 .9:1 1:1
+  motion 3200
+  path M8 7.5C9.25 8.25 14.75 8.25 16 7.5C16.5 11 14 13 14 16V21.75H10V16C10 13 7.5 11 8 7.5z r=.4 held
+  path M8 7.5C6.5 4.5 2 3.5 1.75 8 line held
+  path M16 7.5C17.5 4.5 22 3.5 22.25 8 line held
+  ellipse 4.25 11.75 2.6 2 full w=0 turn=-20
+  play pulse by=1.18 about=4.25,11.75
+  ellipse 19.75 11.75 2.6 2 full w=0 turn=20
+  play pulse by=1.18 about=19.75,11.75
 
 icon chromosome in=science tags=genetics,dna,x,gene,karyotype
   motion 2400
@@ -269,16 +296,19 @@ icon chromosome in=science tags=genetics,dna,x,gene,karyotype
   line 10.15 18.1 6.65 14.55
 
 icon rna in=science tags=mrna,messenger,genetics,strand,vaccine
-  motion 2600
-  path M2.75 7.5c3-3 6.2-3 9.25 0s6.25 3 9.25 0 held
-  path M5 5.8V14.5
-  key tall 0:1 .12:.5 .3:1 1:1 ease=sine about=5,5.8
-  path M9.75 5.8V18.5
-  key tall 0:1 .08:1 .2:.5 .38:1 1:1 ease=sine about=9.75,5.8
-  path M14.25 9.2V14.5
-  key tall 0:1 .16:1 .28:.5 .46:1 1:1 ease=sine about=14.25,9.2
-  path M19 9.2V18.5
-  key tall 0:1 .24:1 .36:.5 .54:1 1:1 ease=sine about=19,9.2
+  motion 3200
+  key wide 0:1 .5:.55:sine 1:1:sine about=9,12
+  path M5.5 2.25C5.5 4.125 10.5 4.125 10.5 6S5.5 7.875 5.5 9.75S10.5 11.625 10.5 13.5S5.5 15.375 5.5 17.25S10.5 19.875 10.5 21.75 line w=1.2
+  line 8 4.125 16 4.125
+  line 8 7.875 16 7.875
+  line 8 11.625 16 11.625
+  line 8 15.375 16 15.375
+  line 8 19.4 16 19.4
+  dot 16.75 4.125 1.3
+  dot 16.75 7.875 1.3
+  dot 16.75 11.625 1.3
+  dot 16.75 15.375 1.3
+  dot 16.75 19.4 1.3
 
 icon dna-replication in=science tags=genetics,helicase,fork,strand,copy
   motion 2600
@@ -300,18 +330,12 @@ icon plasmid in=science tags=dna,ring,bacteria,cloning,genetics
   play spin about=12,12
 
 icon ribosome in=science tags=protein-synthesis,translation,rna,cell
-  motion 2800
-  path M3.5 8.5C3.5 5 6 2.75 9 2.75C11.5 2.75 12.5 4.75 14.25 5.5C16.25 6.25 17 7.25 17 9C17 11 15.75 12.25 14 12.25H7C5 12.25 3.5 10.75 3.5 8.5z held
-  path M6.75 17.25H15.25C16.5 19.25 14.5 21.75 11 21.75S5.5 19.25 6.75 17.25z full r=.75 w=0 held
-  line 1.75 14.9 22.25 14.9 line held
-  line 3.25 14.9 3.25 18 line held
-  line 19 14.9 19 18 line held
-  dot 16.5 3.5 1.25
-  key scale 0:1 .1:1 .16:0 .3:0 .42:1:out 1:1
-  dot 19.25 4.75 1.25
-  key scale 0:1 .1:1 .16:0 .45:0 .57:1:out 1:1
-  dot 21.5 2.9 1.25
-  key scale 0:1 .1:1 .16:0 .6:0 .72:1:out 1:1
+  motion 3200
+  path M12 2C17.5 2 20.5 4.75 20.5 8.5C20.5 11 19.5 12.25 17.75 12.25H6.25C4.5 12.25 3.5 11 3.5 8.5C3.5 4.75 6.5 2 12 2z body held
+  path M7 17.75H17C18.25 17.75 18.75 18.5 18.5 19.5C18 21.5 15.5 22.25 12 22.25S6 21.5 5.5 19.5C5.25 18.5 5.75 17.75 7 17.75z full w=0 held
+  line 1.5 15 22.5 15 line w=1.2 held
+  path M9 9.5V6.75M12 9.5V6M15 9.5V6.75
+  key x 0:0 .4:1.5:sine .8:0:sine 1:0
 
 icon protein in=science tags=alpha-helix,folding,ribbon,molecule,biochemistry
   motion 2800
@@ -327,19 +351,19 @@ icon enzyme in=science tags=lock-and-key,substrate,catalyst,protein,biochemistry
 
 icon punnett-square in=science tags=genetics,inheritance,allele,genotype,mendel
   motion 2800
-  rect 6.75 6.75 14.5 14.5 2 held
-  line 14 6.75 14 21.25 held
-  line 6.75 14 21.25 14 held
-  dot 10.4 3 1.3
-  dot 3 10.4 1.3
-  line 16.9 3 18.3 3 line
-  line 3 16.9 3 18.3 line
-  dot 10.4 10.4 1.4
-  key scale 0:1 .08:0:in .2:1.15:out .28:1:sine 1:1
-  dot 17.6 10.4 1.4
-  key scale 0:1 .08:0:in .22:0 .34:1.15:out .42:1:sine 1:1
-  dot 10.4 17.6 1.4
-  key scale 0:1 .08:0:in .36:0 .48:1.15:out .56:1:sine 1:1
+  rect 7.75 7.75 13.5 13.5 1.75 held
+  line 14.5 7.75 14.5 21.25 held
+  line 7.75 14.5 21.25 14.5 held
+  path M8.9 6L11.15 1L13.4 6M9.6 4.5H12.7 line w=.6 held
+  path M19.5 2.25V5.75M19.5 4A1.75 1.75 0 1 0 16 4A1.75 1.75 0 1 0 19.5 4 line w=.6 held
+  path M1.25 13.5L3.5 8.5L5.75 13.5M1.95 12H5.05 line w=.6 held
+  path M5.25 16.15V19.65M5.25 17.9A1.75 1.75 0 1 0 1.75 17.9A1.75 1.75 0 1 0 5.25 17.9 line w=.6 held
+  dot 11.1 11.1 1.5
+  key scale 0:1 .08:0:in .2:1:out 1:1 about=11.1,11.1
+  dot 17.9 11.1 1.5
+  key scale 0:1 .08:0:in .25:0 .37:1:out 1:1 about=17.9,11.1
+  dot 11.1 17.9 1.5
+  key scale 0:1 .08:0:in .42:0 .54:1:out 1:1 about=11.1,17.9
 
 icon pedigree in=science tags=family-tree,genetics,inheritance,heredity
   motion 2800
@@ -354,18 +378,17 @@ icon pedigree in=science tags=family-tree,genetics,inheritance,heredity
   rect 14.75 15.5 5.5 5.5 1 held
 
 icon dna-edit in=science tags=gene-editing,scissors,crispr,genetics,splice
-  motion 1600
-  path M2.75 3.25H21.25M2.75 8.25H21.25 line held
-  line 6 3.25 6 8.25 held
-  line 18 3.25 18 8.25 held
-  path M9.25 5.5L14.22 16.47 line
-  key turn 0:0 .15:-9 .3:9:in .45:-9 .6:9:in .8:0 1:0 about=12,11.57
-  circle 15.25 18.75 2.5 line
-  key turn 0:0 .15:-9 .3:9:in .45:-9 .6:9:in .8:0 1:0 about=12,11.57
-  path M14.75 5.5L9.78 16.47 line
-  key turn 0:0 .15:9 .3:-9:in .45:9 .6:-9:in .8:0 1:0 about=12,11.57
-  circle 8.75 18.75 2.5 line
-  key turn 0:0 .15:9 .3:-9:in .45:9 .6:-9:in .8:0 1:0 about=12,11.57
+  motion 1800
+  path M10 8.75C10 5.5 3 5.5 3 2.25H10C10 5.5 3 5.5 3 8.75 line held
+  path M10 15.25C10 18.5 3 18.5 3 21.75H10C10 18.5 3 18.5 3 15.25 line held
+  path M7 10.25L17.75 14.5 line
+  key turn 0:0 .15:8 .3:-9:in .45:8 .6:-9:in .8:0 1:0 about=11.5,12
+  circle 19.25 16.5 2.5 line
+  key turn 0:0 .15:8 .3:-9:in .45:8 .6:-9:in .8:0 1:0 about=11.5,12
+  path M7 13.75L17.75 9.5 line
+  key turn 0:0 .15:-8 .3:9:in .45:-8 .6:9:in .8:0 1:0 about=11.5,12
+  circle 19.25 7.5 2.5 line
+  key turn 0:0 .15:-8 .3:9:in .45:-8 .6:9:in .8:0 1:0 about=11.5,12
 
 icon animal-cell in=science tags=nucleus,organelle,cytoplasm,eukaryote,biology
   motion 3800
@@ -384,50 +407,41 @@ icon animal-cell in=science tags=nucleus,organelle,cytoplasm,eukaryote,biology
   key y 0:0 .3:.8 .7:-.5 1:0 ease=sine
 
 icon plant-cell in=science tags=cell-wall,vacuole,chloroplast,organelle,biology
-  motion 3800
-  rect 2.75 3.75 18.5 16.5 2.5 held
-  path M12 7C15.5 6.5 18 7.75 18 11.5S16 17 13 17 9.75 14.75 10 11.75 9.5 7.35 12 7z
-  key wide 0:1 .3:.92 .6:1.05 .85:1 1:1 ease=sine about=14,12
-  circle 6.5 7.75 1.5 full w=0
-  key y 0:0 .3:.75 .7:-.4 1:0 ease=sine
-  ellipse 6.5 15.25 1.9 1.2 full w=0 turn=-30 about=6.5,15.25
-  key y 0:0 .4:-1.25 .8:.5 1:0 ease=sine
+  motion 3400
+  path M7 2.75H17L22 12L17 21.25H7L2 12z r=1.5 w=1.5 held
+  path M9 6H12.25C13 9 11 9.5 11 12.25S10.5 18 9 18L5.75 12z r=1 held
+  circle 16.4 9.25 2 full w=0
+  play beat by=.85
+  ellipse 15 15.5 2.75 1.5 full w=0 turn=-20
+  key x 0:0 .5:.9:sine 1:0:sine
 
 icon cell-nucleus in=science tags=nucleolus,nuclear-envelope,pore,chromatin
-  motion 3200
-  circle 12 12 9.25 only=filled
-  line 12 1.75 12 4.75 cut only=filled turn=45 repeat=4 held
-  arc 12 12 9.25 -35 35 only=outline repeat=4 held
-  arc 12 12 9.25 -35 35 only=duo repeat=4 held
-  circle 13.25 9.75 2.5 full w=0
-  key x 0:0 .3:-1 .7:.5 1:0 ease=sine
-  key y 0:0 .5:1 1:0 ease=sine
-  path M7 14.5c1.5-1.75 3-1.75 4.5 0s3 1.75 4.5 0 cut
-  key x 0:0 .35:.9 .75:-.6 1:0 ease=sine
+  motion 2600
+  path M12 2.75C15 2.25 17.5 4.25 19.5 6C21.75 8.25 21.5 11 21.25 13.5C21 17 18.5 19.5 15.5 20.75C12 22 8 21 5.5 18.75C3 16.5 2.5 13.5 3 10.5C3.5 7 5.75 5.25 8 4.25C9.5 3.5 10.5 3 12 2.75z held
+  circle 10.5 12.5 4.75 full w=0
+  play beat by=.88 about=10.5,12.5
+  path M8 13.75C8 10.75 10 10.75 10.5 12.5S13 14.25 13 11.25 cut only=outline,duo
+  play beat by=.88 about=10.5,12.5
+  path M8 13.75C8 10.75 10 10.75 10.5 12.5S13 14.25 13 11.25 line only=filled
+  play beat by=.88 about=10.5,12.5
+  ellipse 16.75 7.25 1.75 1 full w=0 turn=40
+  ellipse 17.75 14.5 1 1.75 full w=0 turn=15
 
 icon mitochondria in=science tags=mitochondrion,organelle,atp,energy,powerhouse
   motion 2600
-  rect 2.75 6.25 18.5 11.5 5.75 turn=-25
-  path M6.25 12C6.25 9 9 9 9 12s3 3 3 0 3-3 3 0 2.75 3 2.75 0 turn=-25
-  key draw 0:0 .5:1 .88:1 1:2:in
+  path M8.75 5H15.25A7 7 0 0 1 15.25 19H8.75A7 7 0 0 1 8.75 5z turn=-20 held
+  path M5.12 12V10.25a1.375 1.375 0 0 1 2.75 0V14.5a1.375 1.375 0 0 0 2.75 0V9.5a1.375 1.375 0 0 1 2.75 0V14.5a1.375 1.375 0 0 0 2.75 0V9.5a1.375 1.375 0 0 1 2.75 0V12 turn=-20
+  key tall 0:1 .25:.7:sine .5:1:sine .7:.85:sine .85:1:sine 1:1 about=12,12
 
 icon chloroplast in=science tags=photosynthesis,thylakoid,grana,organelle,plant
-  motion 2600
-  ellipse 12 12 9.75 7
-  line 6.25 10.75 8 10.75
-  key fade 0:1 .1:.15 .3:1 1:1
-  line 6.25 13.25 8 13.25
-  key fade 0:1 .1:.15 .3:1 1:1
-  line 11 9.25 13 9.25
-  key fade 0:1 .14:1 .24:.15 .44:1 1:1
-  line 11 12 13 12
-  key fade 0:1 .14:1 .24:.15 .44:1 1:1
-  line 11 14.75 13 14.75
-  key fade 0:1 .14:1 .24:.15 .44:1 1:1
-  line 16 10.75 17.75 10.75
-  key fade 0:1 .28:1 .38:.15 .58:1 1:1
-  line 16 13.25 17.75 13.25
-  key fade 0:1 .28:1 .38:.15 .58:1 1:1
+  motion 2800
+  ellipse 12 12 10.25 8 body held
+  path M5 8.9H7.6M5 12H7.6M5 15.1H7.6 w=1.4
+  key fade 0:1 .1:1 .2:.35:sine .4:1:sine 1:1
+  path M10.7 7.4H13.3M10.7 10.5H13.3M10.7 13.6H13.3M10.7 16.6H13.3 w=1.4
+  key fade 0:1 .2:1 .3:.35:sine .5:1:sine 1:1
+  path M16.4 8.9H19M16.4 12H19M16.4 15.1H19 w=1.4
+  key fade 0:1 .3:1 .4:.35:sine .6:1:sine 1:1
 
 icon golgi-apparatus in=science tags=golgi-body,organelle,vesicle,secretion,cell
   motion 2800
@@ -441,23 +455,20 @@ icon golgi-apparatus in=science tags=golgi-body,organelle,vesicle,secretion,cell
   key y 0:0 .15:0 .35:-4:sine .65:0:out 1:0
 
 icon cell-membrane in=science tags=lipid-bilayer,phospholipid,transport,biology
-  motion 2600
-  use body-biology-lipid
-  key y 0:0 .2:-.9 .45:.3 .65:0 1:0 ease=sine
-  use body-biology-lipid at=5.4,0
-  key y 0:0 .06:0 .26:-.9 .51:.3 .71:0 1:0 ease=sine
-  use body-biology-lipid at=10.8,0
-  key y 0:0 .12:0 .32:-.9 .57:.3 .77:0 1:0 ease=sine
-  use body-biology-lipid at=16.2,0
-  key y 0:0 .18:0 .38:-.9 .63:.3 .83:0 1:0 ease=sine
-  use body-biology-lipid scale=1,-1
-  key y 0:0 .2:-.9 .45:.3 .65:0 1:0 ease=sine
-  use body-biology-lipid at=5.4,0 scale=1,-1
-  key y 0:0 .06:0 .26:-.9 .51:.3 .71:0 1:0 ease=sine
-  use body-biology-lipid at=10.8,0 scale=1,-1
-  key y 0:0 .12:0 .32:-.9 .57:.3 .77:0 1:0 ease=sine
-  use body-biology-lipid at=16.2,0 scale=1,-1
-  key y 0:0 .18:0 .38:-.9 .63:.3 .83:0 1:0 ease=sine
+  motion 2400
+  dot 3 4.25 1.75 repeat=2 step=4,0
+  dot 17 4.25 1.75 repeat=2 step=4,0
+  dot 3 19.75 1.75 repeat=2 step=4,0
+  dot 17 19.75 1.75 repeat=2 step=4,0
+  line 3 5 3 10 line repeat=2 step=4,0
+  line 17 5 17 10 line repeat=2 step=4,0
+  line 3 14 3 19 line repeat=2 step=4,0
+  line 17 14 17 19 line repeat=2 step=4,0
+  rect 9.25 3 1.5 18 .75 full w=0 held
+  rect 13.25 3 1.5 18 .75 full w=0 held
+  dot 12 12 .9
+  key y 0:0 .4:9:in .42:-9:hold .8:0:out 1:0
+  key fade 0:1 .32:1 .4:0 .42:0 .5:1 1:1
 
 icon cell-division in=science tags=cytokinesis,split,growth,daughter-cells,cleavage
   motion 3200
@@ -470,26 +481,15 @@ icon cell-division in=science tags=cytokinesis,split,growth,daughter-cells,cleav
 
 icon mitosis in=science tags=spindle,anaphase,chromosomes,cell-division,metaphase
   motion 3200
-  path M3 12C7.5 3.25 16.5 3.25 21 12M3 12C7.5 20.75 16.5 20.75 21 12 line held
-  line 3 12 21 12 line held
-  dot 3 12 1.5
-  dot 21 12 1.5
-  ellipse 10.25 5.6 1.1 1.75 full w=0
-  key x 0:0 .15:0 .55:-1.6:sine .8:-1.6 1:0:sine
-  key y 0:0 .15:0 .55:.75:sine .8:.75 1:0:sine
-  ellipse 13.75 5.6 1.1 1.75 full w=0
-  key x 0:0 .15:0 .55:1.6:sine .8:1.6 1:0:sine
-  key y 0:0 .15:0 .55:.75:sine .8:.75 1:0:sine
-  ellipse 10.25 12 1.1 1.75 full w=0
-  key x 0:0 .15:0 .55:-2.5:sine .8:-2.5 1:0:sine
-  ellipse 13.75 12 1.1 1.75 full w=0
-  key x 0:0 .15:0 .55:2.5:sine .8:2.5 1:0:sine
-  ellipse 10.25 18.4 1.1 1.75 full w=0
-  key x 0:0 .15:0 .55:-1.6:sine .8:-1.6 1:0:sine
-  key y 0:0 .15:0 .55:-.75:sine .8:-.75 1:0:sine
-  ellipse 13.75 18.4 1.1 1.75 full w=0
-  key x 0:0 .15:0 .55:1.6:sine .8:1.6 1:0:sine
-  key y 0:0 .15:0 .55:-.75:sine .8:-.75 1:0:sine
+  path M7.5 5.25C9.75 5.25 10.5 7.75 12 7.75S14.25 5.25 16.5 5.25C19.5 5.25 21.75 8 21.75 12S19.5 18.75 16.5 18.75C14.25 18.75 13.5 16.25 12 16.25S9.75 18.75 7.5 18.75C4.5 18.75 2.25 16 2.25 12S4.5 5.25 7.5 5.25z held
+  path M9 7.75L6.25 9.25L9 10.75 cut r=.5 w=1.25
+  key x 0:0 .12:2:sine .5:0:sine 1:0
+  path M9 13.25L6.25 14.75L9 16.25 cut r=.5 w=1.25
+  key x 0:0 .12:2:sine .5:0:sine 1:0
+  path M15 7.75L17.75 9.25L15 10.75 cut r=.5 w=1.25
+  key x 0:0 .12:-2:sine .5:0:sine 1:0
+  path M15 13.25L17.75 14.75L15 16.25 cut r=.5 w=1.25
+  key x 0:0 .12:-2:sine .5:0:sine 1:0
 
 icon stem-cell in=science tags=differentiation,regeneration,pluripotent,therapy
   motion 2800
@@ -505,11 +505,12 @@ icon stem-cell in=science tags=differentiation,regeneration,pluripotent,therapy
   rect 17 17 4.5 4 .75 full w=0 held
 
 icon red-blood-cell in=science tags=erythrocyte,hemoglobin,oxygen,anemia
-  motion 3600
-  ellipse 12 12 9.75 7.25 turn=-25 about=12,12
-  key tall 0:1 .3:.55 .6:1.05 .8:1 1:1 ease=sine about=12,12
-  ellipse 12 12 4 2.25 full w=0 turn=-25 about=12,12
-  key tall 0:1 .3:.55 .6:1.05 .8:1 1:1 ease=sine about=12,12
+  motion 2600
+  path M12 2C15 6 19.75 10 19.75 14.25A7.75 7.75 0 0 1 4.25 14.25C4.25 10 9 6 12 2z r=.6 held
+  ellipse 12 14.25 4.75 3.4 full w=0 turn=-25
+  play sway by=-14 about=12,14.25
+  ellipse 12 14.25 1.9 1 cut turn=-25
+  play sway by=-14 about=12,14.25
 
 icon white-blood-cell in=science tags=leukocyte,neutrophil,immune,lymphocyte
   motion 4400
@@ -532,25 +533,27 @@ icon macrophage in=science tags=phagocyte,immune,engulf,white-blood-cell
   key fade 0:1 .35:1 .48:0 .56:0 .75:1 1:1
 
 icon tissue in=science tags=epithelium,cells,histology,layer,organ
-  motion 3000
-  rect 2.75 3.75 18.5 12.5 2.5 held
-  line 9 3.75 9 16.25 held
-  line 15 3.75 15 16.25 held
-  dot 5.9 11 1.3
-  key y 0:0 .15:-2 .4:0 1:0 ease=sine
-  dot 12 11 1.3
-  key y 0:0 .12:0 .27:-2 .52:0 1:0 ease=sine
-  dot 18.1 11 1.3
-  key y 0:0 .24:0 .39:-2 .64:0 1:0 ease=sine
-  path M2.75 20.25c2.3-1.25 4.6-1.25 6.9 0s4.7 1.25 7 0 2.9-1.1 4.6-.5 line held
+  motion 2800
+  path M5.5 3.5C9 2.5 14 4 18.5 3C20.25 2.6 21.25 4.5 21 6.5C20.5 10 21.75 14 21 18C20.75 20 19.75 21 17.75 20.75C13 20 9.5 21.5 5.75 20.75C3.75 20.5 2.75 19.5 3 17.5C3.5 13.5 2.25 10 3 6C3.25 4.7 4.1 3.9 5.5 3.5z held
+  path M2.85 11.5C7 13.25 16.5 10.25 21.1 12.25 held
+  path M12.75 3.45C11.5 6 13.5 9 12.25 11.75 held
+  path M8.75 12.1C10 15 8 17.75 9 20.9 held
+  path M15.25 11.5C14.25 14.5 16.25 17.5 15.25 20.5 held
+  ellipse 7.5 7.5 1.75 1.25 full w=0
+  play beat by=.7
+  ellipse 16.75 7.25 1.75 1.25 full w=0
+  play beat by=.7 delay=.15
+  dot 5.75 16.5 1.25
+  dot 12 16 1.25
+  dot 18.25 16.5 1.25
 
 icon cancer-cell in=science tags=tumor,oncology,malignant,mutation
-  motion 2800
-  path M12.5 2.75C14 2.75 14 5.75 16 5.75S19.25 4 20.25 5.25 18.25 8.75 19 10.5 21.75 12.5 21.25 14.25 17.75 14.75 17 16.5 17 20.75 15.25 21 12.75 18.75 11 18.75 7.75 21.5 6.25 20.5 6.75 16.75 5.75 15.25 2.5 13.75 2.75 12 5.75 10.25 5.75 8.5 4 5 5.25 4 8.25 6 9.75 5.5 11 2.75 12.5 2.75z
-  key wide 0:1 .2:1.06 .4:.94 .6:1.04 .8:1 1:1 ease=sine about=12,12
-  key tall 0:1 .2:.94 .4:1.06 .6:.97 .8:1 1:1 ease=sine about=12,12
-  circle 12.25 12 3.25 full w=0
-  key scale 0:1 .3:1.2:sine .6:1:sine 1:1
+  motion 2400
+  path M9.75 2.75C11.75 2.75 12 4.5 13.75 4.5C16 4.5 17.75 5.5 17.25 7.75C17 9.75 18.75 10.5 18 12.75C17.25 15 15 14.25 13.75 15.5C12.25 17.25 11.75 18.25 9.5 17.75C7.5 17.25 7.75 15.75 5.75 15.25C3.5 14.7 2.25 13.5 3 11.5C3.75 9.75 2.25 8.75 3 6.75C3.75 4.75 5.75 5.5 7 4.5C8 3.75 8.25 2.75 9.75 2.75z at=-.75,-.75
+  play wobble by=.05 about=10.25,10.25
+  path M9 7C11 5.75 13.5 7.25 12.25 9C11.75 10 13.25 11 11.75 12.25C10 13.25 9.5 11.5 8 12C6 12.25 5.75 10 7.25 9.25C8 8.75 7.75 7.75 9 7z full w=0 at=-.75,-.75
+  play wobble by=.12 about=9.75,9.75 delay=.05
+  path M14.25 21.75L19.55 14.75A2.25 2.25 0 1 0 15.95 14.75L21.25 21.75 line over at=.75,0 held
 
 icon ciliated-cell in=science tags=cilia,epithelium,airway,hair-cell
   motion 1800
@@ -720,19 +723,13 @@ icon yeast in=science tags=budding,fungus,fermentation,baking,microbe
 
 icon mold in=science tags=mould,sporangium,fungus,bread-mold,spores
   motion 3000
-  line 2.75 21.25 21.25 21.25 line held
-  path M12 21.25V10.5M12 21.25C8.5 21 6.25 18.5 6.25 15.5M12 21.25C15.5 21 17.75 18.5 17.75 15.5 line held
-  circle 12 7.25 3.25
-  circle 6.25 13 2.4 full w=0
-  circle 17.75 13 2.4 full w=0
-  dot 7 5.75 .9
-  key x 0:4 .3:0:out 1:-1.5:linear
-  key y 0:1 .3:0:out 1:-2:linear
-  key fade 0:0 .12:1 .75:1 1:0
-  dot 17.5 6.25 .9
-  key x 0:-4 .4:0:out 1:1.25:linear
-  key y 0:.5 .4:0:out 1:-1.75:linear
-  key fade 0:0 .2:1 .8:1 1:0
+  path M7.25 3.5h9.5c2.5 0 4.5 1.9 4.5 4.25 0 1.75-.85 3.1-2 3.75V18a2.25 2.25 0 0 1-2.25 2.25H7A2.25 2.25 0 0 1 4.75 18v-6.5c-1.15-.65-2-2-2-3.75C2.75 5.4 4.75 3.5 7.25 3.5z held
+  star 10 9.25 3.6 2.7 11 full r=.5 w=0
+  key scale 0:1 .08:.3:in .4:1:out 1:1 about=10,9.25
+  star 15 15.25 2.75 2 9 full r=.5 w=0
+  key scale 0:1 .08:.3:in .2:.3 .55:1:out 1:1 about=15,15.25
+  dot 16.25 8 1
+  dot 9 16 1
 
 icon penicillium in=science tags=penicillin,mold,fungus,conidia,antibiotic
   motion 2800
@@ -785,15 +782,19 @@ icon vibrio in=science tags=cholera,comma,bacteria,flagellum
   dot 14.5 8.5 1
 
 icon hydra in=science tags=polyp,cnidarian,tentacles,budding,pond
-  motion 2600
-  line 5.5 21.25 18.5 21.25 line held
-  path M9.75 21.25V12.5a2.25 2.25 0 0 1 4.5 0V21.25z
-  path M10.25 10.75C9.25 7.5 5.5 9 4.25 5.75 line
-  key turn 0:0 .15:-9 .4:7 .6:0 1:0 ease=sine about=10.25,10.75
-  path M12 10.25C12 7.5 10.25 6 11.25 2.75 line
-  key turn 0:0 .2:-8 .45:8 .65:0 1:0 ease=sine about=12,10.25
-  path M13.75 10.75C14.75 7.5 17.75 8.5 18.75 4.5 line
-  key turn 0:0 .25:9 .5:-7 .7:0 1:0 ease=sine about=13.75,10.75
+  motion 3400
+  path M9 21.5C9 18 11.25 17 10 13.25C9.25 11 10.25 9.25 12 9.25S14.75 11 14.25 13.25C13.75 17 15 18 15 21.5z body held
+  path M10.25 10.25C7.5 10.5 6.5 7.5 4.5 8.25S2.5 12 1.25 11.5 line
+  play sway by=6 about=10.25,10.25
+  path M11.25 9.4C9.5 7 10.25 4.75 7.75 4.25S6.25 1.75 4.5 1.75 line
+  play sway by=5 about=11.25,9.4
+  path M12.75 9.4C14.5 7 13.75 4.75 16.25 4.25S17.75 1.75 19.5 1.75 line
+  play sway by=-5 about=12.75,9.4
+  path M13.75 10.25C16.5 10.5 17.5 7.5 19.5 8.25S21.5 12 22.75 11.5 line
+  play sway by=-6 about=13.75,10.25
+  path M6 21.75H18 held
+  ellipse 16 16 2.4 1.6 full w=0 turn=-30
+  play pulse by=1.15 about=14.25,17
 
 icon virus-off in=health tags=virus-free,disinfected,no-virus,sterile
   motion 1800
@@ -826,25 +827,21 @@ icon eye-anatomy in=science tags=eyeball,retina,lens,vision,cross-section
   path M18.35 13.5L20.5 14.4 line w=2.2 held
 
 icon inner-ear in=science tags=cochlea,hearing,balance,labyrinth
-  motion 2600
-  path M10.25 11.5C10.25 7 7.5 2.75 4.75 2.75 1.75 2.75 2 8.75 10.25 11.5 line
-  path M10.25 11.5C10.25 6 12.75 2.75 15 2.75 18 2.75 17 9 10.25 11.5 line
-  path M10.25 11.5C6.75 13 6.75 21.25 13.5 21.25 18 21.25 20.75 18.5 20.75 15.25 20.75 12.5 18.75 10.75 16.25 10.75 13.75 10.75 12 12.25 12 14.25 12 16 13.25 17.25 14.75 17.25 16 17.25 16.75 16.5 16.75 15.25
-  key draw 0:1 .1:1 .4:2 .41:0:hold .8:1 1:1 ease=linear
+  motion 3000
+  path M9.5 20.5C8 22.75 4.75 22 4.75 19C4.75 16 1.75 14.5 1.75 9.5C1.75 5 4.5 2 8 2C10 2 11.75 2.75 12.75 4.25 line held
+  path M5.5 9.5C5.5 7.25 6.75 6 8.25 6C9.75 6 10.5 7 10.5 8.25C10.5 10.25 8.25 10.5 8.25 13H13 line held
+  circle 17 15.25 5.25 full w=0
+  path M17 15.25C17.5 14.25 18.75 14.75 18.75 16C18.75 17.5 17 18.25 15.5 17.5C13.75 16.5 13.75 13.75 15.75 12.5 cut w=.9
+  key turn 0:0 .4:20:sine .8:0:sine 1:0 about=17,15.25
+  path M15 10.5C13.5 6 17 3.5 18.5 5.5C19.5 7 18.75 9 18 10.5 line held
 
 icon skin-layers in=science tags=epidermis,dermis,dermatology,tissue,hair
   motion 2600
-  rect 3.25 8.75 17.5 12.5 2 held
-  path M3.25 12.25V10.75a2 2 0 0 1 2-2H18.75a2 2 0 0 1 2 2V12.25z full only=outline,duo held
-  line 3.25 12.75 20.75 12.75 cut only=filled held
-  line 8.25 17.5 8.25 8.75 cut held
-  line 14.75 17.5 14.75 8.75 cut held
-  dot 8.25 17.5 1.4 held
-  dot 14.75 17.5 1.4 held
-  path M8.25 8.75C8.25 6 9.25 4.25 11.25 2.75 line
-  key turn 0:0 .14:12 .3:-9 .44:6 .56:-2 .66:0 1:0 ease=sine about=8.25,8.75
-  path M14.75 8.75C14.75 6 15.75 4.25 17.75 2.75 line
-  key turn 0:0 .06:0 .2:12 .36:-9 .5:6 .62:-2 .72:0 1:0 ease=sine about=14.75,8.75
+  path M2.75 9.5C5 7.5 7 11.5 9.5 9.5S14 7.5 16.5 9.5 19.5 10 21.25 9V19A2.25 2.25 0 0 1 19 21.25H5A2.25 2.25 0 0 1 2.75 19z held
+  path M2.75 13.5C5 11.75 7 15.25 9.5 13.5S14 11.75 16.5 13.5 19.5 14 21.25 13 held
+  path M8.5 17.75C8.75 12 8.75 7 13.5 2.5 line over
+  play sway by=5 about=8.5,17.75
+  dot 8.5 17.75 1.6
 
 icon hair-follicle in=science tags=root,skin,scalp,bulb,dermatology
   motion 2600
@@ -854,18 +851,17 @@ icon hair-follicle in=science tags=root,skin,scalp,bulb,dermatology
   dot 12 17 1.6
 
 icon lymph-node in=science tags=immune,gland,lymphatic,vessel
-  motion 2800
-  path M13 4.75c-4 0-6 3.25-6 7.25s2 7.25 6 7.25c3 0 5.25-1.25 5.25-3.5 0-1.75-1.5-2.25-1.5-3.75s1.5-2 1.5-3.75c0-2.25-2.25-3.5-5.25-3.5z
-  dot 11 9 1.3
-  dot 10.75 14.75 1.3
-  line 1.75 7.25 8 7.25 line
-  key draw 0:1 .1:1 .3:2 .31:0:hold .85:1 1:1
-  line 1.75 12 7 12 line
-  key draw 0:1 .1:1 .3:2 .31:0:hold .85:1 1:1
-  line 1.75 16.75 8 16.75 line
-  key draw 0:1 .1:1 .3:2 .31:0:hold .85:1 1:1
-  line 16.75 12 22.25 12 line
-  key draw 0:1 .35:1 .55:2 .56:0:hold .85:1 1:1
+  motion 3000
+  circle 12 4.5 3.25 held
+  path M2.5 22.25V16.5C2.5 13 5 11 8.5 11H15.5C19 11 21.5 13 21.5 16.5V22.25z held
+  path M12 11V22.25 held
+  dot 12 13.5 1.4
+  play pulse by=1.3 about=12,13.5
+  dot 6.75 16.25 1.4
+  play pulse by=1.3 about=6.75,16.25 delay=.1
+  dot 17.25 16.25 1.4
+  play pulse by=1.3 about=17.25,16.25 delay=.1
+  path M12 13.5L6.75 16.25M12 13.5L17.25 16.25 held
 
 icon spine in=science tags=backbone,vertebrae,back,posture,column
   motion 2600
@@ -889,11 +885,15 @@ icon vertebra in=science tags=spine,backbone,bone,disc
   circle 12 12.75 1.9 full w=0
 
 icon spinal-disc in=science tags=slipped-disc,herniated,vertebra,back-pain,spine
-  motion 2200
-  rect 4.75 2.75 12 6 1.75
-  key y 0:0 .2:.8:sine .5:0:sine 1:0
-  rect 4.75 15.25 12 6 1.75
-  ellipse 11.5 12 7.5 1.5 full w=0
+  motion 2600
+  rect 3.25 2.5 9 2.75 .75 held
+  rect 3.25 10.6 9 2.75 .75 held
+  rect 3.25 18.75 9 2.75 .75 held
+  rect 3 7.1 9.5 1.65 .8 full w=0
+  key wide 0:1 .3:1.12:sine .6:1:sine 1:1 about=7.75,8
+  rect 3 15.25 9.5 1.65 .8 full w=0
+  key wide 0:1 .3:1.12:sine .6:1:sine 1:1 about=7.75,16
+  path M12.25 4H16L21 7M12.25 12H16L21 15M12.25 20H16L21 22.25 line r=1 held
 
 icon pelvis in=science tags=hip,bone,sacrum,skeleton
   motion 2400
@@ -909,10 +909,10 @@ icon femur in=science tags=thigh-bone,leg,hip,skeleton
   path M9.25 7.75A2.6 2.6 0 1 1 10.25 4.25C11.5 4.75 12.25 3.25 13.5 3.25c1.75 0 2.25 1.5 1.75 3C14.25 9 13.75 11 13.75 14.5c0 1.75 2.5 2.25 2.5 4.25s-2.25 2.75-4 1.5c-1.75 1.25-4 .5-4-1.5s2-2.5 2-4.25C10.25 11.5 10.25 9.75 9.25 7.75z
 
 icon hip-joint in=science tags=ball-and-socket,hip-replacement,bone,orthopedic
-  motion 2200
-  path M3.5 11.5C2.5 6 6 2.75 10 2.75c3.5 0 6 1.75 7 4.5 line
-  path M10.5 12.25A3.25 3.25 0 1 1 13 9.75L18.25 12.75C19.25 13.35 19.75 14.25 19.75 15.75v5.5h-4V17z
-  key turn 0:0 .16:9 .36:-9 .52:5 .64:0 1:0 ease=sine about=10,9.25
+  motion 2600
+  path M2.5 5.25C5 2.25 11 1.25 15.75 2.75L14.3 6.54A6.25 6.25 0 0 0 6.83 16.56L5.25 20C1.75 17.5 1.25 9.5 2.5 5.25z r=.75
+  path M13.6 9.9L16.75 9C19 8.5 20.5 10 20.25 12.25L18.75 22H15V17.25C15 15.25 14.25 14.5 12.9 13.9A3.25 3.25 0 1 1 13.6 9.9z r=.75
+  key turn 0:0 .25:-13:sine .5:0:sine .7:5:sine .88:0:sine 1:0 about=10.5,11.5
 
 icon knee-joint in=science tags=knee,cartilage,bone,orthopedic
   motion 2200
@@ -954,21 +954,30 @@ icon muscle-fiber in=science tags=muscle,tissue,contraction,sarcomere,tendon
   line 15 9.5 15 14.5
 
 icon shoulder-blade in=science tags=scapula,shoulder,bone,back,skeleton
-  motion 2400
-  key turn 0:0 .2:10 .5:-6 .7:0 1:0 ease=sine about=17.5,9
-  path M6 3.75C9 5.25 12.5 4.75 15.75 3.25 17 2.75 18.25 3.75 17.75 5L17.25 6.5C19.5 6.25 20.5 7.5 20.5 9.25S19 12.25 17 11.75C14.5 14 13 17.25 11.75 20 11 21.5 9.5 21.5 9 20 7.5 15.5 5.25 10.5 4.25 5.75 4 4.25 4.75 3.25 6 3.75z
-  path M7.25 8.75C10 9.5 12 9.25 14 8
+  motion 2800
+  circle 12 4.75 3 held
+  path M2.5 21.25V16C2.5 12.75 4.75 11 8.25 11H15.75C19.25 11 21.5 12.75 21.5 16V21.25 body held
+  line 12 14 12 21.25 held
+  path M5.75 13.75L9.75 14.25L8.75 19.75z full r=.5 w=.5
+  key turn 0:0 .35:12:sine .75:0:sine 1:0 about=9.25,14.5
+  path M18.25 13.75L14.25 14.25L15.25 19.75z full r=.5 w=.5
+  key turn 0:0 .35:-12:sine .75:0:sine 1:0 about=14.75,14.5
 
 icon taste-bud in=science tags=tongue,flavor,gustatory,sense,papilla
-  motion 2400
-  path M12 8.5C16.5 8.5 19.25 11.5 19.25 15S16.25 21.25 12 21.25 4.75 18.5 4.75 15 7.5 8.5 12 8.5z held
-  path M9.75 12C8.75 14 8.75 16 9.75 18M14.25 12C15.25 14 15.25 16 14.25 18 held
-  line 9.75 8.75 9.75 6 line
-  key turn 0:0 .4:0 .5:-14:out .7:0:sine 1:0 about=9.75,8.75
-  line 14.25 8.75 14.25 6 line
-  key turn 0:0 .4:0 .5:14:out .7:0:sine 1:0 about=14.25,8.75
-  dot 12 3.5 1.5
-  key y 0:0 .4:2:in .6:2 .85:0:sine 1:0
+  motion 2600
+  path M1.75 7C5 7 7 3.25 9.5 3.25C10.75 3.25 11.25 4 12 4S13.25 3.25 14.5 3.25C17 3.25 19 7 22.25 7 line held
+  path M1.75 7C4 10 5.75 10.75 6 10.75M22.25 7C20 10 18.25 10.75 18 10.75 line held
+  path M6 8.5H18V15.5C18 19.5 15.5 22.25 12 22.25S6 19.5 6 15.5z body
+  key tall 0:1 .3:1.06:sine .6:1:sine 1:1 about=12,8.5
+  line 12 8.5 12 13
+  dot 9 13 .9
+  key scale 0:1 .2:1.4:sine .4:1:sine 1:1 about=9,13
+  dot 15 13 .9
+  key scale 0:1 .3:1.4:sine .5:1:sine 1:1 about=15,13
+  dot 9.75 17 .9
+  key scale 0:1 .4:1.4:sine .6:1:sine 1:1 about=9.75,17
+  dot 14.25 17 .9
+  key scale 0:1 .5:1.4:sine .7:1:sine 1:1 about=14.25,17
 
 icon dust-mite in=science tags=mite,allergy,bedding,arachnid,parasite
   motion 1800
@@ -1058,32 +1067,29 @@ icon stem-section in=science tags=vascular-bundle,xylem,phloem,cross-section,bot
 
 icon root-tip in=science tags=root-hair,root-cap,plant,growth,botany
   motion 3000
-  path M8 2.75C8 8 8 11 8.75 15C9.5 18.75 10.75 21.25 12 21.25S14.5 18.75 15.25 15C16 11 16 8 16 2.75 body held
-  path M8.9 15.75H15.1C14.25 19.25 13.25 21.25 12 21.25S9.75 19.25 8.9 15.75z full only=outline,duo held
-  line 7.5 15.5 16.5 15.5 cut only=filled held
-  path M8 5C6 5 4.25 5.75 2.75 7.5 line
-  key draw 0:0 .4:1 .9:1 1:2:in
-  path M16 6.75C18 6.75 19.75 7.5 21.25 9.25 line
-  key draw 0:0 .12:0 .52:1 .9:1 1:2:in
-  path M8 8.75C6.25 8.75 4.75 9.4 3.5 11 line
-  key draw 0:0 .24:0 .64:1 .9:1 1:2:in
-  path M16 10.75C17.5 10.75 18.75 11.4 19.75 12.75 line
-  key draw 0:0 .36:0 .76:1 .9:1 1:2:in
+  path M9.5 5C6.5 5 5 3.5 4.75 1.25C7.75 1.25 9.5 2.5 9.5 5z full w=0 held
+  path M9.5 5C9.5 3 11.25 1.5 14.25 1.5C14 4 12.25 5 9.5 5z full w=0 held
+  line 1.75 6.75 22.25 6.75 held
+  path M9.5 6.75C9.5 11 10.5 13 13 15.25 held
+  path M9.7 9.5C7.5 9.75 5.75 11 4.75 13.5 line held
+  path M10.6 12.5C8.75 13 7.5 14.5 7.25 17.25 line held
+  path M9.7 9.5C12.5 9.25 15 9.75 17 11.25 line held
+  circle 15.75 17 4.75 over held
+  line 19.1 20.4 22 23 w=1.75 held
+  path M14.25 13.5L14 16.5C14 18.75 14.75 20 15.75 20S17.5 18.75 17.5 16.5L17.25 13.5z full w=0
+  key y 0:-1.5 .5:0:out .9:0 1:-1.5:sine
 
 icon phylogenetic-tree in=science tags=cladogram,evolution,tree-of-life,species,ancestor
-  motion 2800
-  path M12 21.25L3.5 4.5
-  key draw 0:0 .4:1 .88:1 1:2:in
-  path M12 21.25L20.5 4.5
-  key draw 0:0 .4:1 .88:1 1:2:in
-  path M14.83 15.67L9.17 4.5
-  key draw 0:0 .14:0 .4:1 .88:1 1:2:in
-  path M17.67 10.08L14.83 4.5
-  key draw 0:0 .27:0 .4:1 .88:1 1:2:in
-  dot 3.5 3.75 1.6
-  dot 9.17 3.75 1.6
-  dot 14.83 3.75 1.6
-  dot 20.5 3.75 1.6
+  motion 3000
+  path M2.25 14.5H6 line held
+  path M13.25 4.75H9.75V11.75H13.25 line r=.5 held
+  path M9.75 8.25H6V20H13.25 line r=.5 held
+  path M15.75 4.75C17 2.75 19 2.75 20 4.25L21.75 3V6.5L20 5.25C19 6.75 17 6.75 15.75 4.75z full w=0
+  key scale 0:1 .3:1 .38:1.25:out .5:1:sine 1:1 about=15.75,4.75
+  path M15.75 13.5C15.75 10.5 17.75 9.5 21.5 9.5C21.5 12.75 19.5 14.25 15.75 13.5z full w=0
+  key scale 0:1 .42:1 .5:1.25:out .62:1:sine 1:1 about=15.75,11.75
+  path M15.5 18.6L17 18.1C17.4 17.2 18.6 17.1 19.2 17.9L20 19L22.5 20.5L20.5 20.6C19.8 21.6 18.2 22 17.1 21.1C16.4 20.5 16.3 19.7 16.5 19z full w=0
+  key scale 0:1 .54:1 .62:1.25:out .74:1:sine 1:1 about=15.75,20
 
 icon human-evolution in=science tags=evolution,ape,darwin,ancestor,upright
   motion 1600
@@ -1126,19 +1132,17 @@ icon carbon-cycle in=science tags=co2,climate,ecosystem,atmosphere,photosynthesi
   poly 17.25 20 17 15.5 21 18 full r=.4 w=0
 
 icon circadian-rhythm in=science tags=body-clock,day-and-night,sleep-cycle,jet-lag
-  motion 5200
-  circle 12 12 9.25 held
-  path M12 2.75A9.25 9.25 0 0 1 12 21.25z full only=outline w=0 held
-  path M12 2.75A9.25 9.25 0 0 1 12 21.25z full only=duo w=0 held
-  line 12 2.75 12 21.25 cut only=filled held
-  dot 7.25 12 1.9
-  key scale 0:1 .2:1.35 .45:1 1:1 ease=sine
-  dot 15.75 8.25 1.1 cut
-  key scale 0:1 .45:1 .55:.4 .65:1 1:1 ease=sine
-  dot 18 12.5 1.1 cut
-  key scale 0:1 .55:1 .65:.4 .75:1 1:1 ease=sine
-  dot 15 15.75 1.1 cut
-  key scale 0:1 .65:1 .75:.4 .85:1 1:1 ease=sine
+  motion 4000
+  circle 11.75 12 5 held
+  path M11.75 9.25V12L13.75 13.25
+  key turn 0:0 .75:360:sine 1:360 about=11.75,12
+  line 11.75 3.5 11.75 2.25 held
+  line 5.75 6 4.85 5.1 held
+  line 3.25 12 2 12 held
+  line 5.75 18 4.85 18.9 held
+  line 11.75 20.5 11.75 21.75 held
+  path M15.5 2.75A9.75 9.75 0 0 1 15.5 21.25A13.5 13.5 0 0 0 15.5 2.75z full w=0
+  key x 0:0 .3:.75:sine .6:0:sine 1:0
 
 icon xy-chromosomes in=science tags=sex-chromosomes,male,genetics,x,y
   motion 2400
@@ -1213,17 +1217,16 @@ icon cell-receptor in=science tags=ligand,signal,hormone,membrane,docking
   key y 0:0 .15:-.5:sine .35:.9:in .7:.9 .9:0:sine 1:0
 
 icon fat-cell in=science tags=adipocyte,lipid,adipose,obesity,tissue
-  motion 3200
-  circle 8.5 8.5 5.75
-  key scale 0:.94 .4:1 .75:1 1:.94 ease=sine about=17.5,17
-  ellipse 6.2 6.2 2 .9 full w=0 turn=-45 about=6.2,6.2
-  key scale 0:.94 .4:1 .75:1 1:.94 ease=sine about=17.5,17
-  circle 17.8 11.4 4 held
-  ellipse 20.2 9 1.6 .7 full only=outline,duo w=0 turn=45 about=20.2,9 held
-  ellipse 19.15 10.05 1.4 .8 full only=filled w=0 turn=45 about=19.15,10.05 held
-  circle 12.5 17.4 4 held
-  ellipse 12.5 20.8 1.6 .7 full only=outline,duo w=0 held
-  ellipse 12.5 19.3 1.4 .8 full only=filled w=0 held
+  motion 3000
+  circle 7.25 7.5 5.25 held
+  circle 17.25 11.25 4.5 held
+  circle 8.75 17.75 4.25 held
+  circle 7 7.25 2.75 full w=0
+  play pulse by=1.15 about=7,7.25
+  circle 17.5 11.5 2.1 full w=0
+  play pulse by=1.15 about=17.5,11.5 delay=.2
+  circle 8.5 18 1.9 full w=0
+  play pulse by=1.15 about=8.5,18 delay=.4
 
 icon photoreceptor in=science tags=rod,cone,retina,color-vision,eye
   motion 2400
