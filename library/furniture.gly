@@ -1090,7 +1090,7 @@ icon mushroom-lamp in=home tags=dome,table-lamp,retro,seventies,modern fit=auto
   line 19 15.25 20.25 17.25 line held
   key fade 0:1 .08:0 .25:0 .29:1 .33:.2 .38:1 1:1
 
-icon tiffany-lamp in=home tags=stained-glass,antique,art-nouveau,table-lamp,shade
+icon stained-glass-lamp in=home tags=stained-glass,antique,art-nouveau,table-lamp,shade
   motion 2800
   path M9.5 3.25h5c3 1.5 5.5 4.25 6.5 8.25-.75 2-3.75 2-4.5 0-.75 2-3.75 2-4.5 0-.75 2-3.75 2-4.5 0-.75 2-3.75 2-4.5 0C4 7.5 6.5 4.75 9.5 3.25z body
   path M10.5 3.25C8.75 5.5 7.75 8.25 7.5 11.5 cut
