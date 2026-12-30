@@ -1,0 +1,1438 @@
+part birds-parrot
+  path M11.5 2.75c2.75 0 4.75 1.25 5.75 3.25 2.75 0 4 2.25 3 5.25-.75-1-1.5-1.5-2.75-1.5.25 4-2 7.75-5.75 7.75H7C5.75 14.5 5.75 12 5.75 8.75c0-3.5 2.25-6 5.75-6z
+  dot 13.25 6.75
+  path M7 17.5L5.5 22H9.25L12 17.5 body
+  path M10.25 10.25c.25 2-.25 3.5-1.5 5
+
+part birds-toucan
+  path M10.5 3.75C13.5 2 21.25 3 21.25 10.25 18.75 8.5 16 8.5 12.75 9c1.75 3 1.25 6-1 7.5H7C4.75 14.5 3.75 12 3.75 9c0-3.25 2.5-6.25 6.75-5.25z
+  path M10.5 3.75C12.5 5 13.25 6.75 12.75 9
+  dot 8.75 7.5
+  path M7 16.5L5 21.75 11.5 16.5 body
+
+part birds-heron-neck
+  path M7.5 4.5C8.5 2.75 11.5 2.75 11.5 5.5 11.5 8.75 7.25 9.25 8.25 13.5 line
+  path M1.75 6.25L7.5 3.25 8.75 5.75z full w=.6
+  line 10.5 3.75 15 5.25
+
+part birds-woodpecker
+  path M17 7.25L11.75 4.75C10.5 3 8 2.25 4 3c1.5 1.25 2 2.5 1.5 4.75C4 13 6.25 18.25 14 21.25L12.75 17c1-3 .75-5.25 0-7.5z
+  dot 9.5 6.75
+  path M8.25 11c0 2 .5 3.25 1.75 4.5
+
+part birds-peacock-plume
+  line 12 16 12 6 only=outline
+  dot 12 5.25 1.9 full only=outline
+  path M12 16L9.75 5.5a2.35 2.35 0 0 1 4.5 0z only=filled r=.5
+  dot 12 6 .9 only=filled
+  line 12 16 12 6 only=duo
+  dot 12 5.25 1.9 full only=duo
+
+part birds-seagull
+  path M21.25 6.5L17.75 5.25C17.25 3.5 16 2.75 14.5 2.75c-2 0-3.25 1.5-3.5 3.5-.5 2.75-4.5 4.25-8.25 7C6 13.75 8 15 10.5 15c4.5 0 7.5-2.5 7.25-7z
+  dot 14.75 6.25
+  path M14.25 9.5c-.75 2-3 2.75-5.75 2.75
+  line 11 15 11 18
+  line 13.75 14.5 13.75 18
+
+part birds-magpie
+  path M18.25 6L15.75 5C15.25 3.5 14.25 2.75 12.75 2.75c-2.5 0-3.5 2-3.5 4 0 2.25-1.5 3.75-2.25 5.25L2.25 20.25l2.5 1 5-5c4.75.25 7.25-3.25 6.25-8z
+  dot 12.75 6
+  path M12.5 9.5c.25 2-1 3.5-3.25 4
+  line 11 16.25 11 20.5 12.75 20.5 line
+
+part birds-budgie
+  path M12 2.75C8.5 2.75 7 5.25 7 8.5C6.25 10.5 6.25 14 8 17L12 17L16 17C17.75 14 17.75 10.5 17 8.5C17 5.25 15.5 2.75 12 2.75z
+  path M12 6L10.75 7.25L12 9.25L13.25 7.25L12 6z full w=.4
+  dot 9.5 6.5 .75
+  dot 14.5 6.5 .75
+  path M8 10.25c.5 1.25 1.75 1.75 4 1.75s3.5-.5 4-1.75
+  path M9.75 17L12 22 14.25 17 body
+
+part birds-lovebird
+  path M11.25 9L9.25 7.75C8.75 6.5 7.75 5.75 6.5 5.75c-2.5 0-3.75 2.25-3.75 5 0 3 1.25 5 3 6.25L5 21l3.25-4c1.5-1.75 3-3.5 2-6z
+  dot 7 9 .8
+
+part birds-kiwi
+  path M5.25 9L2.75 19 line
+  path M5 8c0-2.25 1.5-3.5 3.5-3.5 2 0 2.75 1.25 4.75 1.25 5 0 8 3.5 8 7.25 0 3.5-2.75 5.25-6.75 5.25-4 0-6-2.5-6.25-5.75C8 11 5 10.75 5 8z
+  dot 8.25 8
+
+part birds-falcon-perched
+  path M9.75 2.25c1.75 0 3 1 3.5 2.25 1.75.25 2.5 1.5 2 3.5-.75-.75-1.5-1-2.25-.75.5 3.25-.25 5-2 7H5.75L2.75 19C3 15.75 4 13 4.75 10 5.5 6.75 5.75 2.25 9.75 2.25z
+  dot 9.75 5.75
+
+part birds-vulture-head
+  path M11.25 9.5C9.5 9.75 8 9.25 7 8.25L5 8.75 4 11.5C2.75 9.5 3 7 5 6 6 4 8.25 3.25 10 4.25c1.5.75 2.5 2 3 4
+  dot 7.75 6.5 .8
+
+part birds-secretary-head
+  path M5 5C5.5 3.5 6.75 2.75 8 2.75c2 0 3 1.5 3 3.25 0 2.25.5 3.75 2 5 2.5 1.75 5.25 1 8.25 5.5h-6.5c-4 .25-6.75-2-6.75-6C8 9 7.5 8 6.25 7.25L4 8.5 3.5 6.5z
+  dot 8 5.75 .8
+
+part birds-spoonbill-head
+  path M8 3.5c2.25-1.5 5.25 0 5.25 3 0 3.25-3 4.5-2 7.5 line
+  path M7.75 3.25L10 5 5.5 11c.25 1.75-.75 3.25-2.25 3.25S1.25 12.5 2 11.25z full w=.5
+
+part birds-ibis-head
+  path M8.5 5.5C6 5.75 3.5 8 2.5 13 line
+  path M8.25 5.75C8.25 4 9.5 3 11 3c2 0 3 1.5 2.75 3.5-.25 2.25-1.75 3.5-1.5 6.25 line
+  dot 10.75 5.75 2 full
+
+part birds-avocet-head
+  path M8.5 8C6 8.25 4 7.5 2.75 5.25 line
+  path M8.5 8C8.25 5.75 9.25 4.5 11 4.5c2.25 0 3.25 1.75 3 4-.1 1-.25 1.75-.25 2.75 2.75-1 5 .5 8 2-1.75 3-4.25 4.25-7 4.25-3.25 0-5-1.75-5-4.25 0-2 .75-3.25-1.25-5.25z
+
+part birds-sandpiper
+  path M7.25 7L1.75 9.5 line
+  path M7 7C7.25 5.75 8.25 4.75 9.75 4.75c2 0 2.5 1.5 4 2.75 2 1.5 4.5 1.5 7.25 4.25-1.5 1.75-4.25 2.5-7 2.5-4.75 0-8-3-7-7.25z
+  dot 9.75 7.5 .8
+
+part birds-lapwing
+  path M2.75 9.5L5.75 8C6.25 6 7.5 5 9.25 5c2.5 0 3.5 1.75 4 3.5.75 2.5 4 3.5 8 7.5-3 1-5.25 2-8.5 2-4.5 0-6.75-3.25-7-8z
+  dot 9 8
+  path M6.25 12.25c2.25.75 4.5.25 6.25-1.5
+
+part birds-hoopoe-plume
+  line 11.4 7.95 11.4 3.5
+  dot 11.4 2.75 1.3 full
+
+part birds-shoebill
+  path M19 21.25C19 17.5 20.75 14.5 20.5 10c-.25-4-3.25-6.25-6.75-6.25-2 0-3.25 1-4 2.25C6 6.25 3 8.75 2.75 13L4 16.25l2-1.5c2.5 2 5.75 1.5 8.25-.25.25 2.75-.75 4.75-1.5 6.75z
+  path M5.5 14.75C5.5 12 9.5 12.75 12.5 11.25
+  dot 14.25 8
+
+part birds-hornbill
+  path M3.75 21.25C2.75 12.5 3.75 6 9 5.75 12.75 5.5 13.5 7 15 7.25c4 .75 6.5 3.5 6.75 8-2.5-2.5-5.25-3.25-8.25-3 .25 3.5.5 6.25 1.75 9z
+  path M9 5.75C9.5 3.5 11.5 2.5 14 2.75c2.25.25 3.75 1.25 4.5 3l-3.5 1.5
+  dot 9.5 9
+  path M12.75 6.5C12 8.25 12.25 10.75 13.5 12.25
+
+part birds-stork
+  path M9.75 12.5C10.5 9 8 8 8.25 5.5 8.5 3.75 10 3 11.5 3.25 line
+  path M10.25 2.75c1.25-.25 2.1 0 3.25.45L20.75 5.5 13.25 6.25c-1.5.15-3.25 0-3.75-1.25z full w=.6
+  path M9.75 12.5c.5 2.5-1.5 4-4.25 4-1.75 0-3.25-.75-4.25-2C3 13.75 3.25 10.5 6 10c2-.25 3.25.75 3.75 2.5z
+
+part birds-grebe
+  path M2 7L6 6C6.75 4.75 7.75 4.25 9 4.25L11.5 1.75 12.25 5.5C12.75 8.5 10.25 9.5 10.25 12c0 1.25 1 1.75 2.5 1.75 2.75 0 5.5-1 8-.25 0 3.25-1.75 5.25-5 5.25H8.5c-2.25 0-3.25-1.75-3-4C5.75 12.5 7.25 10.5 6.75 8.25z
+  dot 9 7 .8
+
+part birds-mallard
+  path M21.75 7.5L18 6.5C17.25 4.25 15.75 3 13.75 3c-2.5 0-4 2-3.75 4.5L10.25 9h6.5C17.25 8.75 19 8.75 21.75 8.75z full w=.6
+  path M9.5 11.75h7c2 3.25.25 7-3.75 7H7c-3 0-4.75-2.75-4.25-6L4.5 10.25c1 1 2.75 1.5 5 1.5z
+  dot 14 6 .8 hole only=filled
+  path M12 15c-1.25 1-3 1-4.75.25
+
+part birds-kingfisher
+  path M1.75 9.25L9 6C10 3.75 12 2.75 14 2.75c3.25 0 5 2.25 5 5.25 0 2.25.75 4 .75 5.5 0 2-1.25 3-3 3H13C10 15 9 12.5 9.25 9.5z
+  dot 13 6.5
+  path M19 9.25c-3 0-4.5 2.25-4.75 5
+
+part birds-nuthatch
+  path M21.75 11.25L17.75 9.25C16.75 8 15 7.5 13.25 7.75 10 8.25 7.5 10.6 5 10.75L1.75 11v3.5L7 14.25c2.25 1.75 6.25 1.75 8.75 0 1.5-1 2.5-1.75 3-2.9z
+  dot 14.5 10.25 .8
+
+part birds-duck-foot
+  path M7.1 10.2L6 8 line
+  path M6.5 8.75L3 8.25 5.75 4.5z full w=.6
+
+part birds-swan-heart
+  path M10.75 16.5C7.25 14.25 4.75 11.5 4.75 8c0-3 1.5-4.75 3.5-4.75 1.25 0 2 .75 2.5 2 line
+  path M9.25 4.75C10 4.25 10.9 5 10.9 6.25V9.5L9.25 7z full w=.4
+  path M10.75 16.5C10.75 19 9 20.5 6.5 20.5c-3 0-5-2.25-5-6 2 1.75 4.25 1.5 6.5.25 body
+
+part birds-egg
+  path M12 2.75c3.75 0 7 5.75 7 10.5 0 4.75-3 8-7 8s-7-3.25-7-8c0-4.75 3.25-10.5 7-10.5z
+
+part birds-half-shell
+  path M4 12.5L6.75 14.5 9.25 12 12 14.5 14.75 12 17.25 14.5 20 12.5C20 18 16.5 21.25 12 21.25S4 18 4 12.5z r=.4
+
+part birds-nest-bowl
+  path M2.75 14h18.5c-.5 4.75-4.25 7.25-9.25 7.25S3.25 18.75 2.75 14z
+
+part birds-print
+  line 12 9.5 12 1.75
+  line 12 8 6.75 3
+  line 12 8 17.25 3
+
+part birds-tiny
+  path M7.25 11L9.25 10C9.5 8.75 10.4 8 11.5 8c1.35 0 2.1.95 2.5 2.25L18.25 15.5 14.5 14.75c-.6.65-1.4 1-2.4 1-2 0-3.1-1.85-2.85-3.75z full w=.6
+
+part birds-huddler
+  path M12 2.75c2.75 0 4 2 4 4.5 0 2.25 1.5 4 1.5 7.25 0 3.75-2 5.75-5.5 5.75s-5.5-2-5.5-5.75c0-3.25 1.5-5 1.5-7.25 0-2.5 1.25-4.5 4-4.5z
+  dot 10.6 6.75 .75
+  dot 13.4 6.75 .75
+  path M11.25 8.5h1.5L12 9.75z full w=.4
+
+part birds-huddle-side
+  path M6 4.25c1.75 0 3 1 3 3.25L8.5 18.75H6c-2.75 0-4.25-1.75-4.25-4.75C1.75 11.25 3 9.75 3 7.5 3 5.25 4.25 4.25 6 4.25z
+  dot 5.25 7.5 .75
+
+part birds-singer
+  path M15.25 5.25L12 5C11 3.5 9.5 2.75 7.75 2.75 5.25 2.75 3.6 5 3.4 8L2.5 20.25 6.75 18.75C12 19 14.75 15 13.25 10.25L15.25 9.75 12.25 7.5z r=.3
+  dot 8 6.75
+  path M7.5 11.5c0 2 .75 3.25 2.5 4
+
+part birds-worm-puller
+  path M4.5 13.25L6.75 9.25C6.5 7 8 5 10.25 5c2.25 0 3.25 1.5 4.5 3 1.5 1.75 4 2 7 1.75-.25 4.5-3 7.5-7 7.5-3.5 0-5.5-2.25-6-5.25z
+  dot 10 8.5
+
+part birds-carrier
+  path M2.25 9.75L5 8.25C5.75 6.5 7.25 6 8.75 6.5c2 .75 2.75 2.5 4.25 4 1 1 2.25 1.9 3.75 2.1l4.75.4-2.25 2.25.75 2.75-5.5-1.25c-4.25.75-8-1.25-9.25-5.75z
+  dot 8.25 9.25 .75
+
+part birds-builder
+  path M4.25 7.75L7 6.5C8 4 9.75 2.75 12 2.75c2.75 0 4.25 2 4.75 4.5.5 2.75 2.25 5.25 4.75 8.5L16.25 16c-1.25 1-2.5 1.5-4.25 1.5-4.25 0-6.25-3.75-5.25-8.25z
+  dot 11.25 6.75
+  path M11.25 11c0 2 1 3.25 3 3.75
+  line 11 17.4 11 21.25
+  line 14.25 17 14.25 21.25
+
+part birds-duck-mother
+  path M1.75 8.25L4 7C4.5 5.25 5.5 4.25 7 4.25c2 0 3 1.5 2.75 3.25-.25 1.25-.75 2-.5 3 1.5.5 3.25 0 5-1.25.25 5.25-2 9.25-6.25 9.25-3.5 0-5.5-2-5.25-5 .25-1.75 1.75-2.75 1.75-4z
+  dot 7 7.25 .75
+
+part birds-duckling
+  dot 13.75 14.4 1.5 full
+  path M12.25 15.9L12.1 14.25
+  path M13 15.75c1.5.75 3 .5 4.5-.75 0 2.5-1 3.75-2.75 3.75s-2.5-1-1.75-3z full w=.6
+
+part birds-letter
+  rect 1.75 13 8.75 6.5 1
+  line 2.25 14 6.1 16.75 10 14
+
+part birds-talker
+  path M11.5 2.75c2.75 0 4.75 1.25 5.75 3.25 2.75 0 4 2.25 3 5.25-.75-1-1.5-1.5-2.75-1.5.25 4-2 7.75-5.75 7.75H7C5.75 14.5 5.75 12 5.75 8.75c0-3.5 2.25-6 5.75-6z
+  dot 13.25 6.75
+  path M6.75 17.5L5.25 23H9.75L12.25 17.5 full w=0
+
+part birds-hawk
+  path M12 2.5C9.25 2.5 8 4.25 8 6.25C8 7.75 5 8.5 5 12.75C5 15.25 6.25 17 8.5 18L12 18L15.5 18C17.75 17 19 15.25 19 12.75C19 8.5 16 7.75 16 6.25C16 4.25 14.75 2.5 12 2.5z
+  path M9 5.25L11.25 6.25 10.75 7.25 9.5 7z full w=.4
+  path M15 5.25L12.75 6.25 13.25 7.25 14.5 7z full w=.4
+  path M11.25 8h1.5l-.5 2.25z full w=.4
+  line 10 12 12 13 14 12
+  line 9.5 14.75 12 15.75 14.5 14.75
+
+part birds-kookaburra
+  path M9.5 6.75L2.5 2 7.5 1.75C9 1 10.75 1 12.25 1.25c3.25.5 5 3 5 6 0 2.25 2 3.75 2 6.5 0 2.25-1.25 3.75-3 3.75h-3.75c-3 0-4.75-2.5-4.5-5.25L3 9.75z r=.4
+  dot 12.75 5.25
+  line 13 10 14.75 12.5
+
+part birds-cockatiel
+  path M4.75 11C3.75 9.5 4 8 5.75 7.25 6.5 5.5 8.25 4.75 10 4.75c3 0 4.75 2 5 4.75.25 2.75 2.25 5 2.25 8H10.5C8 16.5 6.25 14 6.5 10.75z
+  dot 8.25 7.75 .75
+  dot 11.25 9.75 1.4
+  path M10.5 17.5l4.75 5 2-5 body
+
+icon eagle in=animals tags=bald-eagle,raptor,bird-of-prey,freedom,head
+  motion 2600
+  key turn 0:0 .12:5:sine .2:-13:out .5:-13 .7:0:sine 1:0 about=11,20
+  path M4.75 20.75C4 11 6.75 3.25 13 3.25c2.75 0 4.5 1.25 5.5 3.25 2.25.25 3.5 2.5 2.5 6-1-1.5-2.5-2-4-1.75-1.25.25-1.75 1.5-1.25 3L18 19.25l-3.5-1.25-2 3-3-2.5z
+  poly 11.75 6.75 15.25 8.25 12.5 9.25 full w=.5
+
+icon eagle-flying in=animals tags=soaring,raptor,hawk,wingspan,bird-of-prey
+  motion 3600
+  key turn 0:0 .25:-8:sine .75:8:sine 1:0:sine about=12,11
+  path M12 4C10.75 4 10 5 10 6.5C7.5 5.25 5.25 5.25 2.75 6.5L1.75 9L4 9L2.5 12L5 11.5L4.5 14.25C6.5 13 8.5 13 10 14L7.75 19.5L12 20.5L16.25 19.5L14 14C15.5 13 17.5 13 19.5 14.25L19 11.5L21.5 12L20 9L22.25 9L21.25 6.5C18.75 5.25 16.5 5.25 14 6.5C14 5 13.25 4 12 4z
+
+icon parrot in=animals tags=tropical,pet,talk,perch
+  motion 2400
+  use birds-parrot
+  key turn 0:0 .15:9:sine .3:-6:sine .45:9:sine .62:0:sine 1:0 about=10.5,17.5
+  line 2.75 17.5 21.25 17.5 line
+
+icon toucan in=animals tags=tropical,rainforest,bill,beak,jungle
+  motion 2600
+  use birds-toucan
+  key turn 0:0 .15:5:sine .35:-16:out .5:-16 .7:0:sine 1:0 about=9.5,16.5
+  line 2.75 16.5 21.25 16.5 line
+
+icon pelican in=animals tags=pouch,bill,coast,water-bird
+  motion 2800
+  path M12.5 4.5C13 3.25 14 2.75 15 2.75c2 0 3.25 1.5 3 3.5-.25 1.75-1.5 2.75-1 4.25 2.75.25 4.25 2.5 4.25 6.5-1 1.25-3 1.75-5.25 1.75-4 0-6.25-1.75-6.25-4.25C9.75 12.25 12 10.75 13 8.25
+  dot 15 6 .9
+  path M12.5 4.5L2.75 11C5 14.75 11.5 14 13 8.25z body
+  key scale 0:1 .2:1 .35:1.14:sine .5:.96:sine .62:1:sine 1:1 about=12.75,6.5
+  line 13.5 18.5 13.5 21.5 11.75 21.5
+  line 17 18.75 17 21.5 15.25 21.5
+
+icon puffin in=animals tags=atlantic,iceland,sea-bird,beak,cliff
+  motion 1600
+  key turn 0:0 .2:-6:sine .6:6:sine .8:0:sine 1:0 about=11,21
+  path M10.75 2.75c2.5 0 4 1 4.75 2.25 2.75 0 5 1.75 5.75 5-2 1.25-4.25 1.25-6 .5 1.75 5.25.25 9-4.5 9H7.25L4 20.25C4.75 17 5.25 14 5.25 9c0-3.75 2.25-6.25 5.5-6.25z
+  path M15.5 5c-1 1.75-1 3.75-.25 5.5
+  dot 11.75 6.75
+  path M9.25 11c0 2.5 1 4 3 5
+  line 9 19.5 9 21.5 10.75 21.5
+  line 12.5 19.25 12.5 21.5 14.25 21.5
+
+icon peacock in=animals tags=peafowl,tail,fan,display,feathers
+  motion 2400
+  use birds-peacock-plume turn=-72 about=12,16
+  key turn 0:0 .08:-4:sine .16:4:sine .24:-4:sine .32:4:sine .4:-4:sine .5:0:sine 1:0 about=12,16
+  use birds-peacock-plume turn=-36 about=12,16
+  key turn 0:0 .08:4:sine .16:-4:sine .24:4:sine .32:-4:sine .4:4:sine .5:0:sine 1:0 about=12,16 delay=.03
+  use birds-peacock-plume
+  key turn 0:0 .08:-4:sine .16:4:sine .24:-4:sine .32:4:sine .4:-4:sine .5:0:sine 1:0 about=12,16
+  use birds-peacock-plume turn=36 about=12,16
+  key turn 0:0 .08:4:sine .16:-4:sine .24:4:sine .32:-4:sine .4:4:sine .5:0:sine 1:0 about=12,16 delay=.03
+  use birds-peacock-plume turn=72 about=12,16
+  key turn 0:0 .08:-4:sine .16:4:sine .24:-4:sine .32:4:sine .4:-4:sine .5:0:sine 1:0 about=12,16
+  path M12 10.75c1 0 1.75.75 1.75 1.75 0 2.25 1.75 3.25 1.75 5.25 0 2.25-1.25 3.5-3.5 3.5s-3.5-1.25-3.5-3.5c0-2 1.75-3 1.75-5.25 0-1 .75-1.75 1.75-1.75z over
+
+icon heron in=animals tags=egret,wading,marsh,fishing,long-legs
+  motion 3200
+  use birds-heron-neck
+  key turn 0:0 .3:7:sine .5:7 .56:-20:in .64:-14:out .85:0:sine 1:0 about=8.25,13.5
+  path M8.25 13.5c0 2 2 3 4.25 3 3.25 0 6-1 7.75-3-2.75-.25-4-3.5-7.25-3.75-2.75-.25-4.75 1.25-4.75 3.75z
+  line 11.5 16.5 11.5 22.5
+  line 14.5 16.25 14.5 22.5
+
+icon ostrich in=animals tags=flightless,running,safari,fast,africa
+  motion 700
+  key y 0:0 .25:-.6:sine .5:0:sine .75:-.6:sine 1:0:sine
+  path M14 11C15.25 9 15 6 15.25 3.75 line
+  path M14.5 4C14.25 2.5 15.25 1.75 16.5 1.75c1.25 0 1.75.75 3.75 1.75-1.25.75-2.5 1-3.75 1.25z full w=.6
+  path M14 11c1.2 2.8-.25 6-4 6-2.5 0-4.25-1-5.25-2.5-1.25.25-2.25-.5-2.5-1.5 1-.25 1.25-.75 1.25-1.5C2.75 11 2.5 10 3 9c.75.5 1.5.25 2-.25C6 7.75 7.5 7.5 9 7.75c2.5.25 4.25 1.5 5 3.25z
+  path M11.5 16.75L14.5 19 13 22.5 line r=.5
+  key turn 0:0 .25:24:sine .75:-24:sine 1:0:sine about=11.5,16.75
+  path M9 17L10 19.5 7 22.25 line r=.5
+  key turn 0:0 .25:-24:sine .75:24:sine 1:0:sine about=9,17
+
+icon hummingbird in=animals tags=hover,nectar,tiny,tropical,fast
+  motion 1600
+  key y 0:0 .3:-1:sine .7:.6:sine 1:0:sine
+  line 2.75 3.75 7.75 6.25
+  path M7.75 6.25C8.25 4.75 9.5 4 10.75 4c2.25 0 3.5 1.75 3.5 4.25 0 5-2.25 9-7 13 .75-3 .75-4.5.5-7C7.5 11.5 7 9 7.75 6.25z
+  dot 10.75 7 .8
+  path M13.75 6.5C14.75 4 17.5 2.75 21.25 3c-.25 3.5-3 6-7 6.25 body
+  key tall 0:1 .05:-.3:sine .1:1:sine .15:-.3:sine .2:1:sine .25:-.3:sine .3:1:sine .35:-.3:sine .4:1:sine .45:-.3:sine .5:1:sine .55:-.3:sine .6:1:sine .65:-.3:sine .7:1:sine .75:-.3:sine .8:1:sine .85:-.3:sine .9:1:sine .95:-.3:sine 1:1:sine about=14,8
+
+icon woodpecker in=animals tags=peck,trunk,crest,knock,forest
+  motion 1800
+  use birds-woodpecker
+  key turn 0:0 .08:-10:out .13:0:in .2:-10:out .25:0:in .32:-10:out .37:0:in .44:-10:out .49:0:in 1:0 about=14,21.25
+  line 17.75 2.75 17.75 21.25 line
+  line 21.25 2.75 21.25 21.25 line
+
+icon seagull in=animals tags=gull,coast,harbour,sea-bird,beach
+  motion 2400
+  use birds-seagull
+  key turn 0:0 .1:4:sine .18:-16:out .27:-9:sine .36:-16:sine .5:-16 .68:0:sine 1:0 about=12.5,18
+  path M8.25 21.75V18h8.5v3.75 body
+
+icon albatross in=animals tags=glide,ocean,wingspan,sea-bird,soar
+  motion 4000
+  path M12 6.5C11 6.5 10.25 7.25 10.25 8.25C7.25 7 4.5 7.5 1.75 11C5 10.25 7.75 10.75 10.25 12C10.5 13.25 11.25 14 12 14C12.75 14 13.5 13.25 13.75 12C16.25 10.75 19 10.25 22.25 11C19.5 7.5 16.75 7 13.75 8.25C13.75 7.25 13 6.5 12 6.5z
+  key turn 0:0 .25:-11:sine .75:11:sine 1:0:sine about=12,10
+  key y 0:0 .25:1:sine .5:-.5:sine .75:1:sine 1:0:sine
+  path M2.75 19c1.55-1.5 3.1-1.5 4.65 0s3.1 1.5 4.65 0 3.1-1.5 4.65 0 3.1 1.5 4.55 0 line
+  key x 0:0 .5:-.7:sine 1:0:sine
+
+icon pigeon in=animals tags=dove,city,street,square,coo
+  motion 1600
+  key x 0:0 .12:1:out .3:1 .42:-.2:out .55:.8:out .7:.8 .85:0:sine 1:0
+  path M20.75 7.25L18 6C17.5 4 16.25 3 14.5 3c-2.25 0-3.5 1.75-3.75 4-.25 2.75-4 5-8 10.25L6.75 17c1.5 1 3.25 1.5 5.25 1.5 4.5 0 7-4 5.75-9.5z
+  dot 14.5 6.25
+  path M10.1 9.1c2.4 1.5 5.25 1.5 7.65.15
+  line 10.5 18.4 10.5 21.5 12.25 21.5 line
+  line 14 18.2 14 21.5 15.75 21.5 line
+
+icon dove in=animals tags=peace,olive-branch,hope,white,flying
+  motion 1800
+  key y 0:0 .1:.5:sine .3:-.4:sine .5:.5:sine .7:-.4:sine 1:0:sine
+  path M3.75 9.5L6 8.25c.5-1.5 2-2.25 3.5-1.75 1.75.5 2.25 2.5 3.75 3.75l4 3.5 4.25.5-2 2.25.5 2.75-5-1.25C10.5 19 6.25 16 6 11z
+  dot 8.75 9.25 .75
+  path M11.5 8.25C11 5 13.5 2.75 19 2.75c.5 4.5-1 8.25-3.75 9.25 body
+  key tall 0:1 .1:1.1:sine .3:.35:sine .5:1.1:sine .7:.35:sine .9:1:sine 1:1 about=13,11
+  path M3.75 9.5C3 11 2.75 12.75 3.25 15.25 line
+  path M3 12.5c1.75-.25 2.5.5 2.5 2-1.5.25-2.25-.5-2.5-2z full w=.4
+
+icon crow in=animals tags=raven,rook,caw,black,halloween
+  motion 1800
+  key turn 0:0 .08:4:sine .18:-7:out .28:-2:sine .38:-7:out .6:0:sine 1:0 about=12.5,21.5
+  path M2.75 4.5L7.75 4c1-1 2.25-1.25 3.5-1.25 2.5 0 4 1.75 4.5 4.25C16.5 10.5 19.75 14 21.25 19L16.5 17.25c-1 .75-2.25 1-3.5 1C8.5 18.25 6.75 14 7.5 9L3.25 9.75 6.75 7z
+  dot 10.75 6.5
+  path M11 11c0 2.25 1.25 4 3.5 4.75
+  line 10.75 18 10.75 21.5 9 21.5 line
+  line 14 18.2 14 21.5 12.25 21.5 line
+
+icon swallow in=animals tags=swift,martin,forked-tail,summer,fast
+  motion 1800
+  key x 0:0 .15:-1:sine .4:1.2:out .7:0:sine 1:0
+  key y 0:0 .15:1:sine .4:-1.2:out .7:0:sine 1:0
+  path M12 2.5C11 2.5 10.25 3.75 10.25 5.75C6.5 5.5 3.75 8 2 14C4.75 11.25 7.5 10.5 10.5 11.25L10.75 14L7.75 22L12 17L16.25 22L13.25 14L13.5 11.25C16.5 10.5 19.25 11.25 22 14C20.25 8 17.5 5.5 13.75 5.75C13.75 3.75 13 2.5 12 2.5z turn=45
+
+icon magpie in=animals tags=thief,ring,shiny,corvid,steal
+  motion 2200
+  use birds-magpie
+  key turn 0:0 .15:7:sine .3:-8:sine .45:0:sine 1:0 about=11,20.5
+  circle 19.5 9 2.5 line
+  key turn 0:0 .15:7:sine .3:-8:sine .45:0:sine 1:0 about=11,20.5
+  key turn 0:0 .2:16:sine .36:-20:sine .5:13:sine .64:-7:sine .78:0:sine 1:0 about=18.75,6.5
+
+icon robin in=animals tags=redbreast,songbird,christmas,garden,winter
+  motion 1500
+  key y 0:0 .1:.3:sine .22:-2:throw .34:0:fall .44:-1.2:throw .54:0:fall 1:0
+  path M21.25 8L18.5 6.75C17.5 4.25 15.5 3 13 3 9.5 3 7.75 5.5 7 8.75L2.5 12.5l4.25 1.25c1.25 3 3.25 4.5 6 4.5 4.75 0 7-4 6-9z
+  path M18.75 9.25c1 5-1.25 9-6 9 1-3 1-7.5 6-9z full only=outline w=0
+  path M18.75 9.25c1 5-1.25 9-6 9 1-3 1-7.5 6-9z full only=duo w=0
+  path M18.75 9.25c-5 1.5-5 6-6 9 cut only=filled
+  dot 13.75 7
+  line 10.75 18 10.75 21.5
+  line 14.25 18.1 14.25 21.5
+
+icon cardinal in=animals tags=red-bird,crest,songbird,winter,perched
+  motion 2000
+  key turn 0:0 .12:-7:sine .2:-7 .3:8:sine .48:8 .6:0:sine 1:0 about=11,21.5
+  path M2.75 9L5.75 6.75C7 4.5 9 3.5 13 2c-.75 2-.25 3.5.75 5.25 1.75 3 3 5 3.75 7.75l4 5.25-2.75 1.25-4.5-4C9 18.75 5 15.75 6 11z
+  path M5.75 6.75C6.75 8 7 9.75 6 11
+  dot 9.5 7.75
+  path M11 11.5c0 2 .75 3 2.25 3.75
+  line 10.5 18 10.5 21.5
+
+icon cockatoo in=animals tags=parrot,crest,australia,white,pet
+  motion 2200
+  path M6 21.25C5.5 14 6.25 9 11 7.75c3.5-.75 6 .75 6.75 2.75 2.75.25 3.75 3 2.25 6.5-.75-1.75-2-2.25-3.5-2 0 2.25.5 4.25 1.5 6.25z
+  path M17.75 10.5c-1.25 1-1.5 3-1.25 4.5
+  dot 12.75 11.5
+  path M14.5 7.75C14.75 5.25 13.75 3.5 11.5 2.5 line w=1.2
+  key turn 0:0 .15:-22:in .3:6:out .5:0:sine 1:0 about=14.5,7.75
+  path M11.25 7.6C10.75 5.75 9.25 4.75 7 4.75 line w=1.2
+  key turn 0:0 .15:12:in .3:-4:out .5:0:sine 1:0 about=11.25,7.6
+  path M8.25 9.25C7.25 8 5.5 7.75 3.5 8.5 line w=1.2
+  key turn 0:0 .15:30:in .3:-6:out .5:0:sine 1:0 about=8.25,9.25
+
+icon budgie in=animals tags=parakeet,pet,cage-bird,small,parrot
+  motion 2400
+  use birds-budgie
+  key x 0:0 .12:1.25:sine .3:1.25 .45:-1.25:sine .65:-1.25 .78:0:sine 1:0
+  key turn 0:0 .06:4:sine .12:0:sine .3:0 .38:-5:sine .45:0:sine 1:0 about=12,17
+  line 2.75 17 21.25 17 line
+
+icon lovebirds in=animals tags=love,couple,pair,romance,valentine
+  motion 2600
+  use birds-lovebird
+  key turn 0:0 .2:-8:sine .45:3:sine .7:3 .85:0:sine 1:0 about=6.5,17
+  use birds-lovebird scale=-1,1
+  key turn 0:0 .2:8:sine .45:-3:sine .7:-3 .85:0:sine 1:0 about=17.5,17
+  path M12 5.75C10.5 4.75 9.75 4 9.75 3a1.2 1.2 0 0 1 2.25-.5A1.2 1.2 0 0 1 14.25 3c0 1-.75 1.75-2.25 2.75z full w=.4
+  key scale 0:1 .4:1 .5:1.35:sine .6:1:sine .7:1.25:sine .8:1:sine 1:1 about=12,4
+  line 2.75 17 21.25 17 line
+
+icon wren in=animals tags=songbird,tiny,cocked-tail,garden
+  motion 1600
+  key turn 0:0 .08:-5:out .16:0:sine .24:-5:out .32:0:sine .4:-5:out .5:0:sine 1:0 about=12,21.5
+  path M21.25 7.25L17.5 7.25c-1-2-2.5-2.75-4.25-2.75-2.5 0-3.25 2-4.5 3.75L7.5 9 5.25 2.75 2.5 4 4.5 11.5c1.1 4.25 3.25 6.75 7.25 6.75 4.75 0 7-3.75 6-8.25z
+  dot 13.5 8
+  path M8.5 12c.25 2 2 3 4.5 2.5
+  line 10.25 18.1 10.25 21.5
+  line 13.5 18 13.5 21.5
+
+icon kiwi-bird in=animals tags=new-zealand,flightless,nocturnal,round
+  motion 2200
+  use birds-kiwi
+  key turn 0:0 .12:5:sine .2:-5:sine .28:2:sine .36:-5:sine .44:2:sine .52:-5:sine .7:0:sine 1:0 about=15,18.25
+  line 13 18.25 13 21.5 11 21.5 line
+  line 17 18 17 21.5 15 21.5 line
+
+icon dodo in=animals tags=extinct,mauritius,flightless,rare
+  motion 1800
+  key turn 0:0 .15:-5:sine .45:5:sine .6:0:sine 1:0 about=11,21.75
+  path M14.25 2.75c1.75 0 3 .75 3.5 2C20.75 4.75 22.25 7.5 21 11c-1.25-1.75-2.75-2.25-4.75-2 0 1.5 1.25 3 1.25 5 0 3.5-3 5-6.75 5C7 19 5 17 4.75 14.5 3 14.5 2 13 2.5 10.75c1 .5 2 .5 3 .25 1.75-1.5 5.6-1 5.5-3-.25-3.25 1-5.25 3.25-5.25z
+  path M17.75 4.75c-1.5.75-2 2.5-1.5 4.25
+  dot 13.75 6
+  path M8.25 13c.25 1.75 2 2.5 4 1.75
+  line 9 18.8 9 21.75 11 21.75 line
+  line 13 18.8 13 21.75 15 21.75 line
+
+icon quail in=animals tags=topknot,partridge,game-bird,plump
+  motion 1600
+  path M20.75 9.75L18 8.5C17.5 6.75 16.25 5.75 14.5 5.75c-2.25 0-3 2-4.25 3.5-2 2.25-5.75 2.5-7.5 6.25 2 2.5 5 3.25 8.5 3.25 5 0 8-3 6.5-8z
+  dot 14.75 9
+  path M12 12.25c-.25 2-2 3-4.75 3 held
+  path M14.5 5.75C14.25 3.75 15 2.75 16.5 2.25 line
+  key turn 0:0 .1:16:sine .22:-14:sine .34:9:sine .46:-5:sine .58:0:sine 1:0 about=14.5,5.75
+  dot 17.5 2.75 1.4 full
+  key turn 0:0 .1:16:sine .22:-14:sine .34:9:sine .46:-5:sine .58:0:sine 1:0 about=14.5,5.75
+  line 10.5 18.75 10.5 21.75
+  line 13.75 18.4 13.75 21.75
+
+icon pheasant in=animals tags=game-bird,long-tail,country,field
+  motion 2400
+  key turn 0:0 .12:-5:sine .3:4:sine .42:-3:sine .55:0:sine 1:0 about=13,21.5
+  path M22 6L19.5 4.75C19 3.5 18 2.75 16.75 2.75c-2.25 0-2.75 2-3.25 4.25-.5 2.25-3.25 1.5-5 4L1.75 20.25C5 18.5 7.75 17 9.5 15.25c1.25.75 2.5 1 3.75 1 4 0 6.25-3.5 5.25-8z
+  dot 16.75 5.75 .8
+  path M13.5 7.5c1.25 1.25 3.25 1.5 5 .75
+  line 6.5 13.8 9.5 15.25
+  line 11.75 16 11.75 21.5
+  line 14.75 16 14.75 21.5
+
+icon macaw in=animals tags=parrot,head,beak,amazon,tropical
+  motion 2400
+  key turn 0:0 .12:7:sine .25:-4:sine .37:7:sine .55:0:sine 1:0 about=15,21
+  path M8.5 4C10 3 11.75 2.75 13.25 2.75c5 0 7.25 4 7.25 9 0 3.75 0 6.5.75 9.5H10.5c.75-2.5.5-4.75-1-6.5-1.75-.5-2.5-1.75-2-3.5-1.5.25-2.5 1.25-3.25 3.5C1.5 9 3.75 4 8.5 4z
+  path M8.5 4c3.25 1.25 4.5 5 2.75 8.25-.5 1-1 1.75-1.75 2.5
+  dot 15 7.5
+  line 14.75 11.25 17 11.75
+
+icon owl-flying in=animals tags=owl,night,hunt,silent,wings
+  motion 1500
+  key y 0:0 .25:-.7:sine .6:.6:sine 1:0:sine
+  path M8 8C6 6.25 4 5.75 1.75 6c0 4.25 2 8.25 6.5 9.25 body
+  key tall 0:1 .25:.3:sine .6:1.15:sine 1:1:sine about=8,9.5
+  path M16 8c2-1.75 4-2.25 6.25-2 0 4.25-2 8.25-6.5 9.25 body
+  key tall 0:1 .25:.3:sine .6:1.15:sine 1:1:sine about=16,9.5
+  path M12 3.75C9.25 3.75 7.75 5.5 7.75 8.25C7.75 12 8 16 9.5 20.25L12 19L14.5 20.25C16 16 16.25 12 16.25 8.25C16.25 5.5 14.75 3.75 12 3.75z
+  dot 10.25 8.25 1.1
+  dot 13.75 8.25 1.1
+  path M12 10L11.25 10.25L12 11.75L12.75 10.25L12 10z full w=.4
+
+icon barn-owl in=animals tags=heart-face,night,farm,white,screech
+  motion 2800
+  key turn 0:0 .15:-13:sine .35:-13 .55:13:sine .72:13 .88:0:sine 1:0 about=12,19
+  path M12 2.75C7 2.75 3.75 5.75 3.75 11C3.75 17.25 7.5 21.25 12 21.25C16.5 21.25 20.25 17.25 20.25 11C20.25 5.75 17 2.75 12 2.75z
+  path M12 7.75C11 5.5 6.75 5.25 6.75 9.25C6.75 12.75 9.75 14.5 12 17.25C14.25 14.5 17.25 12.75 17.25 9.25C17.25 5.25 13 5.5 12 7.75z
+  dot 9.5 10
+  dot 14.5 10
+  line 12 11.5 12 13.25 w=1.1
+
+icon penguin-chick in=animals tags=baby-penguin,family,emperor,parent,antarctic
+  motion 2200
+  path M9.5 2.75c3 0 4.5 2.25 4.5 5 0 2 2.5 4.5 2.5 8 0 3.75-2.5 5.5-7 5.5s-6.75-1.75-6.75-5.5c0-3.5 2.25-6 2.25-8 0-2.75 1.5-5 4.5-5z
+  key turn 0:0 .2:4:sine .45:4 .65:0:sine 1:0 about=9.5,21.25
+  dot 8 7 .8
+  key turn 0:0 .2:4:sine .45:4 .65:0:sine 1:0 about=9.5,21.25
+  dot 11.25 7 .8
+  key turn 0:0 .2:4:sine .45:4 .65:0:sine 1:0 about=9.5,21.25
+  path M8.75 9h1.75l-.9 1.25z full w=.4
+  key turn 0:0 .2:4:sine .45:4 .65:0:sine 1:0 about=9.5,21.25
+  path M17.25 11.75c2 0 3 1.5 3 3.25 0 1.25 1 2.25 1 3.75 0 1.75-1.5 2.5-4 2.5s-4-.75-4-2.5c0-1.5 1-2.5 1-3.75 0-1.75 1-3.25 3-3.25z over
+  key turn 0:0 .15:-7:sine .3:7:sine .45:-7:sine .65:0:sine 1:0 about=17.25,21.25
+  dot 17.25 15.25 .9
+  key turn 0:0 .15:-7:sine .3:7:sine .45:-7:sine .65:0:sine 1:0 about=17.25,21.25
+
+icon night-owl in=animals tags=late,insomnia,branch,moonlight,nocturnal
+  motion 3000
+  path M4 3.75c1.5.75 3.25 1 5.25 1s3.75-.25 5.25-1c.5 1.75.5 3.75.5 5.5v2.5c0 3.75-2.5 6.25-5.75 6.25S3.5 15.5 3.5 11.75v-2.5c0-1.75 0-3.75.5-5.5z
+  dot 6.75 9 1.25
+  key tall 0:1 .4:1 .45:.15:sine .52:.15 .58:1:sine .64:1 .69:.15:sine .75:1:sine 1:1 about=6.75,9
+  dot 11.75 9 1.25
+  key tall 0:1 .4:1 .45:.15:sine .52:.15 .58:1:sine .64:1 .69:.15:sine .75:1:sine 1:1 about=11.75,9
+  path M8.5 10.75h1.5l-.75 1.25z full w=.4
+  line 2 18 22 18 line
+  path M9 18L8.25 21.75H10.25L9.5 18z full w=.6
+  path M19.5 2.75a3.5 3.5 0 1 0 2.75 5 3 3 0 0 1-2.75-5z full w=.5
+  key turn 0:0 .15:-9:sine .3:0:sine 1:0 about=19.5,6
+
+icon falconry in=animals tags=falcon,glove,hawk,trained,raptor
+  motion 2600
+  use birds-falcon-perched
+  key turn 0:0 .1:-5:sine .2:5:sine .3:-4:sine .4:3:sine .52:0:sine 1:0 about=9,14.25
+  path M7.75 15.25h6c1.25 0 2.25.5 3 1.25l5.25.5v5L16 21.75c-2 0-3-2.5-4.75-2.5H7.75a2 2 0 0 1 0-4z over
+  line 17.75 16.75 17.5 21.75
+
+icon osprey in=animals tags=fish-hawk,catch,fishing,raptor,talons
+  motion 1500
+  key y 0:0 .15:.6:sine .5:-.8:sine 1:0:sine
+  path M12 1.75C10.75 1.75 10 2.75 10 4.25C7 2.75 4 4 1.5 9L4.75 8.5L5 11.25C7 9.75 8.5 10 10 11.25L9.25 14.25L12 14.25L14.75 14.25L14 11.25C15.5 10 17 9.75 19 11.25L19.25 8.5L22.5 9C20 4 17 2.75 14 4.25C14 2.75 13.25 1.75 12 1.75z
+  path M3.5 19.25c2-2 4.5-2.75 7-2.75s4.5 1 6.25 2.75l3.5-2.75v5.5l-3.5-2.75c-1.75 1.75-3.75 2.75-6.25 2.75s-5-.75-7-2.75z
+  key turn 0:0 .12:7:sine .24:-7:sine .36:7:sine .48:-7:sine .6:0:sine 1:0 about=12,16.5
+  dot 7 19 .8
+  key turn 0:0 .12:7:sine .24:-7:sine .36:7:sine .48:-7:sine .6:0:sine 1:0 about=12,16.5
+  line 12 14.25 12 16.5
+
+icon vulture in=animals tags=buzzard,scavenger,bald,desert,hunched
+  motion 2800
+  use birds-vulture-head body
+  key turn 0:0 .15:-7:sine .3:-7 .42:5:sine .7:5 .85:0:sine 1:0 about=12.5,9
+  path M10.5 11C11.75 7.25 14.5 6.5 17 7.5c3.25 1.25 4 5 4 8.5l.25 5.75-3-3H12c-2-1.5-2.75-4.5-1.5-7.75z over
+  path M15.25 11c1.25 1.5 2.25 3 2.75 4.75 held
+  line 2.75 18.75 14 18.75 line
+
+icon condor in=animals tags=andes,vulture,ruff,bald,head
+  motion 2800
+  path M4 10.5C2.75 8.5 3 6 5.25 5.25C6.75 3.25 9 2.5 11.25 2.75c3.25.25 5 2.5 5 5.5 0 1.5.25 2.75 1 4L9.5 14.25C10 12.5 9.5 11 7.75 9.5L5 8.75z
+  key turn 0:0 .15:-8:sine .35:-8 .55:6:sine .75:6 .9:0:sine 1:0 about=13.5,13.5
+  dot 10 6.75
+  key turn 0:0 .15:-8:sine .35:-8 .55:6:sine .75:6 .9:0:sine 1:0 about=13.5,13.5
+  path M5.75 16a2.5 2.5 0 0 1 3.5-2.5 2.75 2.75 0 0 1 4.5-1 2.75 2.75 0 0 1 4.5.25 2.5 2.5 0 0 1 2.75 3.25C21.75 17.5 21.75 19.5 21.75 21.5H5c0-2 0-4 .75-5.5z over
+
+icon secretary-bird in=animals tags=raptor,africa,snake-hunter,long-legs,crest
+  motion 1800
+  use birds-secretary-head
+  line 11 5 14.5 3 line
+  play ring by=9 about=11,5 during=.15,.8
+  line 11 7.5 15.25 6.5 line
+  play ring by=9 about=11,7.5 during=.18,.83
+  line 14.75 16.5 14.75 21.75
+  line 11.25 15.5 11.25 21.75 line
+  key turn 0:0 .12:38:out .18:0:in .3:38:out .36:0:in 1:0 about=11.25,15.5
+
+icon spoonbill in=animals tags=spatula,wading,marsh,pink,bill
+  motion 2400
+  use birds-spoonbill-head
+  key turn 0:0 .15:9:sine .3:-3:sine .45:9:sine .6:-3:sine .75:0:sine 1:0 about=11.25,14
+  path M11.25 14c0 2 1.5 3 3.5 3 3 0 5.25-1.25 7-3.75-2.5 0-3.75-2.5-6.25-2.5-2.5 0-4.25 1.25-4.25 3.25z
+  line 14 17 14 22
+  line 17 16.5 17 22
+
+icon ibis in=animals tags=sacred,egypt,curved-bill,wading
+  motion 2200
+  use birds-ibis-head
+  key turn 0:0 .12:5:sine .22:-8:in .3:0:sine .4:-8:in .5:0:sine .6:-8:in .75:0:sine 1:0 about=12.25,12.75
+  path M12.25 12.75c0 2.5 1.75 3.75 4 3.75 2.25 0 4.25-1.25 5.5-4.25-1.75.25-3-2-5.25-2.25-2.25-.25-4.25.75-4.25 2.75z
+  line 15 16.5 15 21.75 13 21.75 line
+  line 18 16 18 21.75 16.5 21.75 line
+
+icon avocet in=animals tags=wader,upturned-bill,shorebird,mudflat
+  motion 2200
+  use birds-avocet-head
+  key turn 0:0 .15:-6:sine .3:1:sine .45:-6:sine .6:1:sine .75:0:sine 1:0 about=14.5,17
+  dot 11.25 7.25 .8
+  key turn 0:0 .15:-6:sine .3:1:sine .45:-6:sine .6:1:sine .75:0:sine 1:0 about=14.5,17
+  line 13.25 17.4 13.25 22
+  line 16.25 17.2 16.25 22
+
+icon sandpiper in=animals tags=shorebird,wader,beach,sanderling,tide
+  motion 700
+  use birds-sandpiper
+  key y 0:0 .25:-.5:sine .5:0:sine .75:-.5:sine 1:0:sine
+  line 11.5 14 11.5 18.25
+  key turn 0:0 .25:30:sine .75:-30:sine 1:0:sine about=11.5,14
+  line 14 14.25 14 18.25
+  key turn 0:0 .25:-30:sine .75:30:sine 1:0:sine about=14,14.25
+  line 2.75 21.25 21.25 21.25 line held
+
+icon lapwing in=animals tags=peewit,plover,crest,farmland
+  motion 2200
+  use birds-lapwing
+  path M10 5C10.75 3 13 1.75 15.75 3 line
+  play ring by=14 about=10,5 during=.1,.75
+  line 10.5 18 10.5 21.75
+  line 14 18 14 21.75
+
+icon hoopoe in=animals tags=crest,fan,crown,long-bill
+  motion 2600
+  use birds-hoopoe-plume turn=-42 about=11.4,10.8
+  key turn 0:0 .2:60:in .4:60 .55:-5:out .65:0:sine 1:0 about=11.4,10.8
+  use birds-hoopoe-plume turn=-10 about=11.4,10.8
+  key turn 0:0 .2:36:in .4:36 .55:-3:out .65:0:sine 1:0 about=11.4,10.8
+  use birds-hoopoe-plume turn=22 about=11.4,10.8
+  key turn 0:0 .2:14:in .4:14 .55:0:out 1:0 about=11.4,10.8
+  use birds-hoopoe-plume turn=54 about=11.4,10.8
+  key turn 0:0 .2:-10:in .4:-10 .55:3:out .65:0:sine 1:0 about=11.4,10.8
+  path M8.5 10.75C8.5 9 9.75 8 11.25 8c2 0 3 1.5 3.75 3.5 1 2.75 3.25 5 6 9.5l-4.5-2.25c-5 1-8-2.75-8-8z
+  path M8.5 10.75C6 10.25 3.75 11.25 1.75 13.75 line
+  dot 11.75 11 .9
+
+icon lyrebird in=animals tags=tail,australia,mimic,lyre,display
+  motion 2400
+  path M11 16C8 13.5 3.75 13 3.75 8.5c0-3 1.75-4.75 3.75-4.75 1.75 0 2.75 1.25 2.75 2.5S9.25 8.5 8 8.25 line
+  key turn 0:0 .08:-4:sine .16:3:sine .24:-4:sine .32:3:sine .4:-4:sine .5:0:sine 1:0 about=12,16
+  path M11 16C8 13.5 3.75 13 3.75 8.5c0-3 1.75-4.75 3.75-4.75 1.75 0 2.75 1.25 2.75 2.5S9.25 8.5 8 8.25 line scale=-1,1
+  key turn 0:0 .08:4:sine .16:-3:sine .24:4:sine .32:-3:sine .4:4:sine .5:0:sine 1:0 about=12,16
+  line 12 14 12 2.75 line
+  key turn 0:0 .08:3:sine .16:-3:sine .24:3:sine .32:-3:sine .4:3:sine .5:0:sine 1:0 about=12,16
+  path M12 12C10.75 12 10 13 10 14.25C10 15.5 8.75 16.5 8.75 18.25C8.75 20.25 10.25 21.5 12 21.5C13.75 21.5 15.25 20.25 15.25 18.25C15.25 16.5 14 15.5 14 14.25C14 13 13.25 12 12 12z over
+
+icon paradise-bird in=animals tags=bird-of-paradise,plumes,exotic,new-guinea,display
+  motion 2400
+  path M10 7.1C15 4 21 8 21.5 15.5 line
+  key turn 0:0 .1:-5:sine .2:4:sine .3:-5:sine .4:4:sine .5:-3:sine .62:0:sine 1:0 about=9.5,7.5
+  path M10.5 10C14.5 8.5 17.75 12 17.5 18.5 line
+  key turn 0:0 .1:-5:sine .2:4:sine .3:-5:sine .4:4:sine .5:-3:sine .62:0:sine 1:0 about=9.5,8 delay=.03
+  path M10.5 12.5C12.75 12.5 13.75 16 13.25 21 line
+  key turn 0:0 .1:-5:sine .2:4:sine .3:-5:sine .4:4:sine .5:-3:sine .62:0:sine 1:0 about=9.5,9 delay=.06
+  path M2 6L4.5 4.75C5 3.5 6 2.75 7.25 2.75c2 0 2.75 1.5 2.75 3.25 0 1.5.75 2.5.75 4.5 0 2.5-1.5 4-4 4.5-1.5-2-2.5-4.5-2.25-8z
+  dot 7.25 6 .8
+  line 2 18.5 9 13.75 line held
+
+icon quetzal in=animals tags=guatemala,maya,long-tail,tropical,emerald
+  motion 3000
+  path M4 6.25L6.5 4.75C7.5 3.25 9.25 2.5 11 2.75c3.25.5 4.5 3.25 4 6.25L14.25 12H9.5C7.25 10.75 6 9.25 6.25 7.25z
+  dot 9.75 6
+  path M10.25 12C10 15 11 18 9.75 21.75 line
+  play sway by=5 about=10.25,12
+  path M13.5 12c.25 3.5 1 6.25 3.75 8.75 line
+  play sway by=6 about=13.5,12 delay=.08
+  line 3.5 12 20.5 12 line
+
+icon frigatebird in=animals tags=throat-pouch,galapagos,red-balloon,courtship,sea-bird
+  motion 3000
+  path M10.75 5.75C11 4 12.5 2.75 14.25 2.75c2.25 0 3.5 1.75 3.25 4-.25 3 3 6.25 4 13.5L17.5 18c-1.5 1.5-3.25 2.25-5 2.25
+  path M10.75 5.75L4 6.5C2.75 6.75 2.5 7.75 3 9 line held
+  dot 14.25 6
+  circle 9.25 14.25 5.5
+  key scale 0:1 .15:.72:sine .45:1.06:sine .55:1:sine 1:1 about=13,9.5
+
+icon shoebill in=animals tags=whalehead,swamp,big-beak,africa,stork
+  motion 2600
+  use birds-shoebill
+  key turn 0:0 .12:-7:sine .24:4:sine .36:-7:sine .48:4:sine .6:0:sine 1:0 about=16,21.25
+  path M20 7.5L22 5 line
+  key turn 0:0 .12:-7:sine .24:4:sine .36:-7:sine .48:4:sine .6:0:sine 1:0 about=16,21.25
+  key turn 0:0 .15:-10:sine .27:10:sine .39:-10:sine .51:8:sine .65:0:sine 1:0 about=20,7.5
+
+icon hornbill in=animals tags=casque,tropical,big-beak,rainforest,head
+  motion 2800
+  use birds-hornbill
+  key turn 0:0 .12:7:sine .25:-7:out .5:-7 .68:0:sine 1:0 about=9,21.25
+
+icon cassowary in=animals tags=casque,helmet,australia,flightless,wattle
+  motion 2600
+  path M8 7.25C6.25 4 8 1.25 12.75 1.25c1.75 1.5 2 3.5 2.25 5.25L20.75 9c-2 1.75-4.25 2.5-6.75 2.5-.5 3.25.25 6.75 2 9.75H5.5C7.25 17.5 7.25 14 7 11c-.1-1.5.25-2.75 1-3.75z
+  dot 12 9.25 .8
+  path M15 11.5c1.5 1.25 2.25 2.5 2.25 4a1.6 1.6 0 0 1-3.2 0c0-1.5.35-2.5.95-4z full w=.5
+  play ring by=18 about=15,11.5 during=.1,.8
+
+icon crowned-crane in=animals tags=crane,uganda,crown,africa,golden
+  motion 2800
+  line 12.5 7 10.5 2 line
+  play sway by=5 about=12.5,7
+  line 13 7 14.5 1.75 line
+  play sway by=5 about=13,7 delay=.03
+  line 13.75 7.5 18 3.75 line
+  play sway by=6 about=13.75,7.5 delay=.06
+  line 14.25 8.5 19.75 7.5 line
+  play sway by=7 about=14.25,8.5 delay=.09
+  path M2.5 11.5L8 8.5C8.75 7 10 6.5 11.25 6.5c2.25 0 3.5 1.75 3.25 4C14 14.25 16 17 18.5 21.5H8.5C10.25 18 9.5 14.5 8.25 11.5z over
+  dot 11 9.75 .8
+
+icon stork in=animals tags=baby,delivery,birth,newborn,bundle
+  motion 2800
+  use birds-stork
+  key turn 0:0 .25:2:sine .75:-2:sine 1:0:sine about=6,16.5
+  line 5 16.5 5 22.25
+  line 7.75 16 7.75 22.25
+  path M18.5 6C17.5 8.5 14 9.75 14 13.25c0 2.25 1.75 3.75 4.25 3.75s4.25-1.5 4.25-3.75c0-3.5-3-4.75-4-7.25z
+  key turn 0:0 .25:2:sine .75:-2:sine 1:0:sine about=6,16.5
+  key turn 0:0 .25:7:sine .75:-7:sine 1:0:sine about=18.5,6 delay=.05
+  dot 18.25 13 1.1
+  key turn 0:0 .25:2:sine .75:-2:sine 1:0:sine about=6,16.5
+  key turn 0:0 .25:7:sine .75:-7:sine 1:0:sine about=18.5,6 delay=.05
+
+icon roadrunner in=animals tags=desert,fast,running,cuckoo,speed
+  motion 600
+  key y 0:0 .25:-.4:sine .5:0:sine .75:-.4:sine 1:0:sine
+  path M22.25 7.5L18.25 7C17.75 6 17 5.5 16 5.25L12.5 2.75 12.75 6.5C12.75 9 10.5 9.75 8.25 9.5L2 6.25 1.75 9 7 13.25c2 1.75 5.5 1.75 8 .25 2-1.25 2.75-3.25 3-5z
+  dot 16 7.75 .75
+  path M9.75 14.5L8 17.5 4.5 19 line r=.5
+  key turn 0:0 .25:-34:sine .75:34:sine 1:0:sine about=9.75,14.5
+  path M12.25 14.5L15 17 15.75 20.5 line r=.5
+  key turn 0:0 .25:34:sine .75:-34:sine 1:0:sine about=12.25,14.5
+
+icon cormorant in=animals tags=drying-wings,shag,sea-bird,fishing,post
+  motion 2400
+  path M12 9C13.5 7.5 10.75 6 11.5 4 line
+  path M11 4.5C10.75 3 11.75 2 13 2c1 0 1.75.5 2.25 1l3 .75-.25 1.25-3.25-.25C14 5.5 12.75 5.5 12.25 5.75z full w=.4
+  path M9.75 9.75C6.75 7.25 4 7.25 1.75 10L3 16.75 5 14.75 6.5 17 8.25 14.75 9.5 16 body
+  key tall 0:1 .08:.88:sine .16:1.05:sine .24:.88:sine .32:1.05:sine .4:.88:sine .5:1:sine 1:1 about=10,10
+  path M9.75 9.75C6.75 7.25 4 7.25 1.75 10L3 16.75 5 14.75 6.5 17 8.25 14.75 9.5 16 body scale=-1,1
+  key tall 0:1 .08:.88:sine .16:1.05:sine .24:.88:sine .32:1.05:sine .4:.88:sine .5:1:sine 1:1 about=14,10
+  path M12 8.75C10.25 8.75 9.5 9.75 9.5 11.5L9.5 16L10.5 18.5L12 18.5L13.5 18.5L14.5 16L14.5 11.5C14.5 9.75 13.75 8.75 12 8.75z
+  line 7 21.75 7 18.5 17 18.5 17 21.75 line
+
+icon grebe in=animals tags=great-crested,lake,diving-bird,crest
+  motion 3000
+  use birds-grebe
+  key y 0:0 .25:.6:sine .75:-.4:sine 1:0:sine
+  key turn 0:0 .25:-3:sine .75:3:sine 1:0:sine about=12,17
+  line 2.25 21.75 6.5 21.75 line
+  key x 0:0 .5:1.5:sine 1:0:sine
+  line 10 21.75 21.75 21.75 line
+  key x 0:0 .5:-1.25:sine 1:0:sine
+
+icon mallard in=animals tags=wild-duck,drake,pond,waterfowl
+  motion 3000
+  use birds-mallard
+  key y 0:0 .25:.6:sine .75:-.4:sine 1:0:sine
+  key turn 0:0 .25:3:sine .75:-3:sine 1:0:sine about=10,17
+  line 2.25 21.75 13.5 21.75 line
+  key x 0:0 .5:1.25:sine 1:0:sine
+  line 17.25 21.75 21.75 21.75 line
+  key x 0:0 .5:-1.5:sine 1:0:sine
+
+icon dabbling-duck in=animals tags=upside-down,tail-up,feeding,pond,funny
+  motion 1600
+  use birds-duck-foot
+  key turn 0:0 .08:-16:sine .18:12:sine .28:-16:sine .38:12:sine .5:0:sine 1:0 about=7.5,10.75
+  use birds-duck-foot scale=-1,1
+  key turn 0:0 .08:-16:sine .18:12:sine .28:-16:sine .38:12:sine .5:0:sine 1:0 about=16.5,10.75
+  path M4.75 18.35C4.5 12.25 7.25 9 10.25 8.5L10.75 3 12.25 4.5 14 2.75 14 8.5c3 1 5.5 4 5.25 9.85 body
+  path M2 17c1.75 0 1.75 1.5 3.35 1.5S7 17 8.65 17s1.75 1.5 3.35 1.5S13.75 17 15.35 17s1.75 1.5 3.35 1.5S20.25 17 22 17 line
+  key x 0:0 .5:.5:sine 1:0:sine
+
+icon swan-couple in=animals tags=love,heart,pair,romance,lake
+  motion 3600
+  use birds-swan-heart
+  key turn 0:0 .35:-5:sine .55:-5 .85:0:sine 1:0 about=9,18
+  use birds-swan-heart scale=-1,1
+  key turn 0:0 .35:5:sine .55:5 .85:0:sine 1:0 about=15,18
+
+icon kingfisher in=animals tags=river,fishing,blue,perched,halcyon
+  motion 2600
+  use birds-kingfisher
+  key turn 0:0 .15:-9:sine .4:-9 .47:-13:in .56:-3:out .7:0:sine 1:0 about=15,16.5
+  path M14.75 16.5l4 5 1-5 body apart
+  key turn 0:0 .15:-9:sine .4:-9 .47:-13:in .56:-3:out .7:0:sine 1:0 about=15,16.5
+  line 7 16.5 22.25 16.5 line
+
+icon nuthatch in=animals tags=tree-climber,trunk,upside-down,woodland
+  motion 2200
+  use birds-nuthatch at=2.5,0 turn=82
+  key y 0:0 .12:1:out .3:1 .42:-.2:out .6:-.2 .72:-1:out .85:-1 1:0:sine
+  line 3 2 3 22 line
+  line 8.25 2 8.25 22 line
+
+icon crossbill in=animals tags=finch,conifer,crossed-beak,head
+  motion 2200
+  key turn 0:0 .1:5:sine .2:-3:sine .3:5:sine .4:-3:sine .55:0:sine 1:0 about=9,21.25
+  path M3.75 21.25C2.75 13 3.25 3.25 10.5 3.25c4 0 6 2.5 6.25 5.75.25 4-1 8 .75 12.25z
+  dot 11.75 8.5
+  path M16.5 7.25C19.5 7 21.5 9 21.25 13.75 19.75 11.75 18 11 16.75 11 full w=.6
+  key turn 0:0 .08:-9:sine .16:0:sine .24:-9:sine .32:0:sine 1:0 about=16.5,9
+  path M16.75 11.25c2 0 3.75-.5 5.25-3.25 line
+  key turn 0:0 .08:9:sine .16:0:sine .24:9:sine .32:0:sine 1:0 about=16.5,11
+
+icon guineafowl in=animals tags=guinea-hen,spots,helmet,farm,africa
+  motion 1600
+  path M2 8L4.5 6.75 6 3.75 7.5 6.5C8.25 8 7.75 9.75 9 10.25c1.75-2.25 4-3.25 6.5-2.75 4.5 1 6.25 4.5 5.75 9.25-2.5 1.75-5.75 2-9 1.75-4.75-.5-7.5-4-7.25-8.75z
+  key turn 0:0 .1:-6:in .2:1:out .3:-6:in .42:0:out 1:0 about=13,18.5
+  dot 11.25 12.5 .9
+  dot 15.25 11 .9
+  dot 14.75 15 .9
+  dot 18.25 13.75 .9
+  line 11.75 18.5 11.75 22
+  line 15.25 18.6 15.25 22
+
+icon speckled-egg in=animals tags=spotted,quail-egg,nest,wild
+  motion 2400
+  use birds-egg
+  key turn 0:0 .1:-9:sine .25:8:sine .4:-5:sine .52:3:sine .64:0:sine 1:0 about=12,21.25
+  dot 11.25 7 1
+  key turn 0:0 .1:-9:sine .25:8:sine .4:-5:sine .52:3:sine .64:0:sine 1:0 about=12,21.25
+  dot 14.75 10.5 1.3
+  key turn 0:0 .1:-9:sine .25:8:sine .4:-5:sine .52:3:sine .64:0:sine 1:0 about=12,21.25
+  dot 9.25 12 1.1
+  key turn 0:0 .1:-9:sine .25:8:sine .4:-5:sine .52:3:sine .64:0:sine 1:0 about=12,21.25
+  dot 13.25 15 .9
+  key turn 0:0 .1:-9:sine .25:8:sine .4:-5:sine .52:3:sine .64:0:sine 1:0 about=12,21.25
+  dot 9.75 17 1.1
+  key turn 0:0 .1:-9:sine .25:8:sine .4:-5:sine .52:3:sine .64:0:sine 1:0 about=12,21.25
+
+icon cracked-egg in=animals tags=broken,crack,fragile,shell
+  motion 2400
+  use birds-egg
+  key turn 0:0 .08:-4:sine .14:4:sine .2:-3:sine .26:0:sine 1:0 about=12,21.25
+  line 5 12.75 8.25 10.5 10.5 13.75 13.25 10 15 12.75 cut
+  key draw 0:1 .02:0:hold .1:0 .4:1:out 1:1
+  key turn 0:0 .08:-4:sine .14:4:sine .2:-3:sine .26:0:sine 1:0 about=12,21.25
+
+icon eggshell in=animals tags=broken-egg,empty,hatched,halves
+  motion 2600
+  path M4 14.25L6.75 16 9.25 13.75 12 16 14.75 13.75 17.25 16 20 14.25c-.25 4.5-3.5 7-8 7s-7.75-2.5-8-7z
+  key turn 0:0 .15:7:sine .3:-6:sine .45:4:sine .58:-2:sine .7:0:sine 1:0 about=12,21.25
+  path M7 10C7.5 6 9.75 2.75 12.25 2.75S17 6 17.5 10L15 8.5 12.25 10.5 9.5 8.5z at=1.5,-.25 turn=14 about=12,8
+  key turn 0:0 .12:-9:sine .27:8:sine .42:-6:sine .55:3:sine .68:0:sine 1:0 about=17,10
+
+icon hatchling in=animals tags=chick,baby-bird,egg,born,cute
+  motion 2000
+  path M6.25 14.5V9.5a5.75 5.75 0 0 1 11.5 0v5 body
+  key y 0:0 .12:2:in .3:2 .42:-.75:out .52:0:sine 1:0
+  dot 9.75 9.25
+  key y 0:0 .12:2:in .3:2 .42:-.75:out .52:0:sine 1:0
+  dot 14.25 9.25
+  key y 0:0 .12:2:in .3:2 .42:-.75:out .52:0:sine 1:0
+  path M10.75 10.75h2.5L12 12.25z full w=.5
+  key y 0:0 .12:2:in .3:2 .42:-.75:out .52:0:sine 1:0
+  use birds-half-shell over held
+
+icon egg-anatomy in=science tags=yolk,shell,cross-section,embryo,biology
+  motion 3000
+  use birds-egg
+  circle 12 11.25 3.25 full w=0
+  key x 0:0 .25:-.75:sine .75:.75:sine 1:0:sine
+  key y 0:0 .5:-.5:sine 1:0:sine
+  path M6.1 17.5c3.4-1.75 8.4-1.75 11.8 0
+
+icon egg-incubator in=animals tags=hatchery,heat,warm,eggs,poultry
+  motion 2400
+  rect 2.75 4 18.5 16 2.5
+  line 2.75 15.5 21.25 15.5
+  dot 17.75 17.75 .9
+  play blink
+  ellipse 7.25 11.25 1.4 2 full w=0
+  key turn 0:0 .1:14:sine .2:-14:sine .3:7:sine .38:0:sine 1:0 about=7.25,13.25
+  ellipse 12 11.25 1.4 2 full w=0
+  key turn 0:0 .4:0 .48:-14:sine .56:14:sine .64:-7:sine .72:0:sine 1:0 about=12,13.25
+  ellipse 16.75 11.25 1.4 2 full w=0
+  key turn 0:0 .15:-14:sine .25:14:sine .35:-7:sine .43:0:sine 1:0 about=16.75,13.25
+
+icon nestlings in=animals tags=baby-birds,feeding,hungry,chicks,mouths
+  motion 1400
+  path M4.25 14V9.5C4.25 8 4 6 3 3.75L6.75 6.75 10.75 3.75C9.75 6 9.75 8 9.75 9.5V14 body apart
+  key y 0:0 .2:1.75:sine .35:0:out .55:1.75:sine .75:0:out 1:0
+  path M14.25 14V9.5C14.25 8 14 6 13 3.75l3.75 3 4-3c-1 2.25-1 4.25-1 5.75V14 body apart
+  key y 0:0 .1:0 .3:1.75:sine .45:0:out .65:1.75:sine .85:0:out 1:0
+  dot 7 10 .8 apart
+  key y 0:0 .2:1.75:sine .35:0:out .55:1.75:sine .75:0:out 1:0
+  dot 17 10 .8 apart
+  key y 0:0 .1:0 .3:1.75:sine .45:0:out .65:1.75:sine .85:0:out 1:0
+  use birds-nest-bowl over held
+  line 7.25 17 11 18.25 held
+  line 13.5 17.5 17 16.75 held
+
+icon tree-nest in=animals tags=branch,eggs,spring,bird-home,twig
+  motion 3000
+  path M6.5 9.5C6.5 6.5 7.75 4.5 9.25 4.5S12 6.5 12 9.5 body
+  play sway by=3 about=2,19
+  path M12 8C12.25 5.75 13.25 4.5 14.75 4.5c1.5 0 2.75 2 2.75 5 body
+  play sway by=3 about=2,19
+  path M3.75 9.5h16.5c-.25 4.5-3.5 7.25-8.25 7.25S4 14 3.75 9.5z over
+  play sway by=3 about=2,19
+  path M2 18.5C5 18.5 8 18.25 12 16.75 line
+  play sway by=3 about=2,19
+  path M7.5 18C11 20.75 16 21 20.5 18.5 line
+  play sway by=3 about=2,19
+
+icon weaver-nest in=animals tags=hanging,woven,africa,colony,straw
+  motion 2800
+  line 2.75 2.75 21.25 2.75 line
+  path M12 2.75V6C7.5 7 5.5 10 5.5 13.75c0 4.5 3 7.5 6.75 7.5S18.5 18 18.5 14C18.5 10 16.5 7 12 6
+  play swing by=6 about=12,2.75
+  circle 13.25 15.5 2.25
+  play swing by=6 about=12,2.75
+  path M8.75 13c.25-1.5 1-2.5 2.25-3.25
+  play swing by=6 about=12,2.75
+
+icon brooding-hen in=animals tags=nest,hen,hatching,eggs,sitting
+  motion 2600
+  path M6.5 5.25C5.75 3.5 6.5 2.5 7.5 2.9 8 1.5 9.5 1.5 10 2.9 11 2.5 12 3.5 11.25 5.5z full
+  key tall 0:1 .2:1.05:sine .5:.96:sine .75:1:sine 1:1 about=12,14.5
+  path M2.75 8.75L5.25 7.5C5.75 5.75 7 4.75 8.5 4.75c2.25 0 3.25 1.5 3.5 3.25.25 1.5 1.25 2.25 3 2.25 1.5 0 2.25-1.5 2.5-4 2.5 1.5 3.75 4.5 3 8.25H5C4.25 13 4.5 11.5 5.25 10z body
+  key tall 0:1 .2:1.05:sine .5:.96:sine .75:1:sine 1:1 about=12,14.5
+  dot 8.5 8
+  key tall 0:1 .2:1.05:sine .5:.96:sine .75:1:sine 1:1 about=12,14.5
+  path M3 14.5h18c-.5 4.25-4 6.75-9 6.75S3.5 18.75 3 14.5z over
+  line 7.5 17 11 18.25 held
+  line 13.5 17.75 17 17 held
+
+icon barred-feather in=animals tags=hawk,eagle-feather,striped,plume
+  motion 3200
+  key turn 0:0 .25:-10:sine .75:10:sine 1:0:sine about=12,8
+  path M12.5 1.75c3 2 4.25 5.25 4.25 9 0 4-1.5 6.75-4.75 8-3.25-1.25-4.75-4-4.75-8 0-4 1.75-7.5 5.25-9z turn=38
+  line 7.4 8.75 12 11 16.6 8.75 turn=38
+  line 7.6 13.25 12 15.5 16.4 13.25 turn=38
+  line 12 18.75 12 23 line turn=38
+
+icon peacock-feather in=animals tags=eye,plume,ornament,elegant
+  motion 3200
+  path M12 21.75C12 17 12.25 15 12.25 13.5 line
+  play sway by=5 about=12,21.75
+  path M12.25 2.25c3.5 1.5 5.5 3.75 5.5 6.5 0 3-2.5 4.75-5.5 4.75s-5.5-1.75-5.5-4.75c0-2.75 2-5 5.5-6.5z
+  play sway by=5 about=12,21.75
+  circle 12.25 9 1.75 full w=0
+  play sway by=5 about=12,21.75
+  path M12 17.5C9 17.5 6.5 16 5 13.25 line
+  play sway by=5 about=12,21.75
+  play sway by=5 about=12,17.5 delay=.05
+  path M12 17.5c3 0 5.5-1.5 7.25-4.25 line
+  play sway by=5 about=12,21.75
+  play sway by=5 about=12,17.5 delay=.08
+
+icon wing in=animals tags=fly,feathers,angel,freedom,pinion
+  motion 1800
+  key turn 0:0 .15:-8:sine .35:5:sine .5:-5:sine .68:0:sine 1:0 about=4,17.5
+  path M3.25 14.5C3.25 7.5 8 3.75 21.25 3.75c0 2-1 3.75-2.75 4.75.25 1.75-1 3.5-3 4.25 0 1.75-1.5 3-3.5 3.25C11.5 18.5 9.25 20 7 20c-2.5 0-3.75-2.25-3.75-5.5z
+  path M8.25 12.5C11 12.75 14 11 15.75 8.25
+
+icon wings in=animals tags=angel,fly,pair,badge,freedom
+  motion 1600
+  path M10.5 17.5C10.75 11.5 8.5 7 1.75 5.75c0 2 .75 3.25 2 4-.25 1.75.5 3 2 3.5 0 1.75 1 2.75 2.25 3 .5 1 1.25 1.5 2.5 1.25z
+  key turn 0:0 .15:10:sine .35:-2:sine .5:6:sine .68:0:sine 1:0 about=10.5,17.5
+  path M10.5 17.5C10.75 11.5 8.5 7 1.75 5.75c0 2 .75 3.25 2 4-.25 1.75.5 3 2 3.5 0 1.75 1 2.75 2.25 3 .5 1 1.25 1.5 2.5 1.25z scale=-1,1
+  key turn 0:0 .15:-10:sine .35:2:sine .5:-6:sine .68:0:sine 1:0 about=13.5,17.5
+
+icon bird-track in=animals tags=footprint,print,claw,trail,sand
+  motion 2400
+  use birds-print at=-3.75,8.5 scale=.85 turn=20 about=12,12
+  key fade 0:1 .85:1 .95:0 .96:0:hold 1:1
+  use birds-print at=5,.5 scale=.85 turn=20 about=12,12
+  key fade 0:0 .3:0 .36:1 .85:1 .95:0 1:0
+
+icon duck-footprint in=animals tags=webbed,print,goose,track,pond
+  motion 2000
+  key turn 0:0 .15:-10:sine .32:6:in .42:0:out 1:0 about=12,20
+  path M12 20.5L3.5 8.25C5.5 8.25 6.75 7.75 7.5 6.75 9 7.5 11 6.5 12 3.25c1 3.25 3 4.25 4.5 3.5.75 1 2 1.5 4 1.5z
+  line 12 15.75 9.25 10.75
+  line 12 15.75 14.75 10.75
+
+icon bird-skull in=animals tags=raven-skull,bones,skeleton,gothic,dead
+  motion 2600
+  key turn 0:0 .12:-7:sine .24:5:sine .36:-4:sine .48:0:sine 1:0 about=16,16
+  path M1.75 17.5C4.5 12 8 9.75 11 8.5 12.25 5.75 14 4.75 16 4.75c3.5 0 5.75 2.75 5.75 6 0 3-2 5.25-5 5.25h-4C9 16 5.5 16 1.75 17.5z
+  circle 16 10.5 2 full w=0
+  line 8.25 12.5 10.25 12.25
+
+icon birdcage in=animals tags=cage,canary,pet-bird,trapped,wire
+  motion 2800
+  play swing by=5 about=12,1.5
+  path M4.5 18V11a7.5 7.5 0 0 1 15 0v7z
+  line 12 3.5 12 1.5 line
+  rect 3 18 18 3.25 1 full
+  line 8.25 4.7 8.25 18 cut
+  line 12 3.5 12 18 only=outline
+  line 12 3.5 12 18 only=duo
+  line 15.75 4.7 15.75 18 cut
+
+icon birdbath in=places tags=garden,basin,water,stone,splash
+  motion 1800
+  use birds-tiny at=-.25,-4.75 scale=.85
+  key turn 0:0 .08:10:sine .16:-10:sine .24:10:sine .32:-10:sine .4:8:sine .5:0:sine 1:0 about=12,10
+  line 6.5 8.5 5.25 6.5 line
+  play burst by=1.5 during=.05,.55
+  line 18.5 8.5 19.75 6.5 line
+  play burst by=1.5 during=.15,.65
+  path M2.75 11.5h18.5c-.75 3-4 4.5-9.25 4.5s-8.5-1.5-9.25-4.5z
+  path M10.5 16L9.5 21.5h5L13.5 16 body
+  line 7 21.5 17 21.5 line
+
+icon bird-feeder in=places tags=seeds,garden,hanging,tube,birds
+  motion 2800
+  line 9.5 1.75 9.5 3.5 line
+  play swing by=4 about=9.5,1.75
+  path M3.5 8L9.5 3.5 15.5 8z r=.6
+  play swing by=4 about=9.5,1.75
+  path M6 8h7v11H6z
+  play swing by=4 about=9.5,1.75
+  line 6 12.25 13 12.25
+  play swing by=4 about=9.5,1.75
+  line 3 19 21 19 line
+  play swing by=4 about=9.5,1.75
+  use birds-tiny at=5,2.5 scale=.95
+  play swing by=4 about=9.5,1.75
+  key turn 0:0 .1:-10:in .2:0:out .3:-14:in .42:0:out 1:0 about=17.75,18
+
+icon bird-table in=places tags=feeding,garden,platform,seeds,roof
+  motion 1600
+  path M3.5 7L12 2 20.5 7z r=.6
+  line 5.5 7 5.5 15.5 line
+  line 18.5 7 18.5 15.5 line
+  line 2.75 15.5 21.25 15.5 line
+  line 12 15.5 12 22 line
+  use birds-tiny at=-.75,-1.5 scale=.9
+  key turn 0:0 .1:-16:in .2:0:out .3:-16:in .42:0:out 1:0 about=12,14.25
+
+icon fat-ball in=animals tags=suet,winter,feeding,seeds,tit
+  motion 2800
+  play swing by=7 about=11,1.75
+  line 11 1.75 11 7.25 line
+  circle 11 14.25 7
+  dot 8 12 .9
+  dot 11 15 .9
+  dot 7.75 16.5 .9
+  dot 11.5 18.5 .9
+  use birds-tiny over at=6,-1.75 turn=-20
+
+icon birdseed in=animals tags=seed,bag,feed,grain,sack
+  motion 2200
+  path M6.25 6.5h11.5l1.75 12.25a2.25 2.25 0 0 1-2.25 2.5H6.75a2.25 2.25 0 0 1-2.25-2.5z
+  key turn 0:0 .1:-5:sine .2:5:sine .3:-4:sine .4:3:sine .52:0:sine 1:0 about=12,21.25
+  path M6.25 6.5L5 2.75h14L17.75 6.5z
+  key turn 0:0 .1:-5:sine .2:5:sine .3:-4:sine .4:3:sine .52:0:sine 1:0 about=12,21.25
+  use birds-tiny at=-.25,2
+  key turn 0:0 .1:-5:sine .2:5:sine .3:-4:sine .4:3:sine .52:0:sine 1:0 about=12,21.25
+
+icon dovecote in=buildings tags=pigeon-loft,doves,tower,columbarium,garden
+  motion 1800
+  path M4 9.5L11 4 18 9.5z r=.6
+  path M5.75 9.5h10.5v9H5.75z
+  dot 8.9 12.4 1.1
+  dot 13.1 12.4 1.1
+  dot 8.9 15.75 1.1
+  dot 13.1 15.75 1.1
+  line 3.5 18.5 18.5 18.5 line
+  line 11 18.5 11 22.25 line
+  use birds-tiny over at=5,-7 scale=.85
+  key y 0:0 .12:-1:throw .24:0:fall .34:-.6:throw .42:0:fall 1:0
+
+icon nest-box in=places tags=bird-box,garden,wooden,tit,hole
+  motion 2600
+  path M4.25 8h15.5v13.25H4.25z r=1
+  path M2.5 8.25L3.75 3.5h16.5l1.25 4.75z r=.8
+  circle 12 14.5 4.1
+  dot 10.25 13.5 .8
+  key tall 0:1 .3:1 .36:.12:sine .42:1:sine .5:1 .56:.12:sine .62:1:sine 1:1 about=12,13.5
+  dot 13.75 13.5 .8
+  key tall 0:1 .3:1 .36:.12:sine .42:1:sine .5:1 .56:.12:sine .62:1:sine 1:1 about=12,13.5
+  path M11 14.75h2L12 16.25z full w=.4 held
+
+icon bird-hide in=places tags=birdwatching,hut,observation,lookout,wildlife
+  motion 3000
+  path M3.5 9.25h17v9.5h-17z
+  path M1.75 9.25L2.75 5.5l18.5-2.25 1 6z r=.8
+  rect 6.5 12 11 4 1
+  dot 10.3 14 1
+  key x 0:0 .15:-1.1:sine .4:-1.1 .6:1.1:sine .8:1.1 .95:0:sine 1:0
+  dot 13.7 14 1
+  key x 0:0 .15:-1.1:sine .4:-1.1 .6:1.1:sine .8:1.1 .95:0:sine 1:0
+  line 6.25 18.75 6.25 22 line
+  line 17.75 18.75 17.75 22 line
+
+icon bird-guide in=education tags=field-guide,birdwatching,book,identification,species
+  motion 2200
+  path M19.5 2.75H7A2.5 2.5 0 0 0 4.5 5.25V19a2.25 2.25 0 0 0 2.25 2.25H19.5z
+  path M4.5 19a2.25 2.25 0 0 1 2.25-2.25H19.5 only=outline
+  path M4.5 19a2.25 2.25 0 0 1 2.25-2.25H19.5 only=duo
+  line 7.5 17.25 19.5 17.25 cut only=filled
+  use birds-tiny at=0,-2.25
+  key y 0:0 .12:-1.75:throw .24:0:fall .34:-1:throw .42:0:fall 1:0
+
+icon bird-flu in=health tags=avian-influenza,h5n1,outbreak,poultry,infection
+  motion 3600
+  use bird
+  use virus over at=6.25,5.5 scale=.52 apart
+  key turn 0:0 1:360:linear about=18.25,17.5
+
+icon owl-hollow in=animals tags=tree-hole,trunk,nest-hole,woodland,hiding
+  motion 3000
+  path M5.5 2.75h13c-1.5 6.5-.75 12.5 2.25 18.5H3.25c3-6 3.75-12 2.25-18.5z r=.5
+  ellipse 12 11.25 3.75 4.75
+  dot 10.5 10.25 .85
+  key tall 0:1 .3:1 .36:.12:sine .44:.12 .5:1:sine .58:1 .63:.12:sine .69:1:sine 1:1 about=12,10.25
+  dot 13.5 10.25 .85
+  key tall 0:1 .3:1 .36:.12:sine .44:.12 .5:1:sine .58:1 .63:.12:sine .69:1:sine 1:1 about=12,10.25
+  path M11.4 12h1.2L12 13.25z full w=.4
+  line 9 18.75 9 21.25
+  line 15 18.75 15 21.25
+
+icon penguin-huddle in=animals tags=colony,group,cold,warm-up,antarctic
+  motion 1800
+  use birds-huddle-side
+  key x 0:0 .2:.6:sine .45:0:sine .65:.6:sine .9:0:sine 1:0
+  use birds-huddle-side scale=-1,1
+  key x 0:0 .2:-.6:sine .45:0:sine .65:-.6:sine .9:0:sine 1:0
+  use birds-huddler over at=0,.75
+  key turn 0:0 .2:3:sine .45:-3:sine .65:3:sine .9:0:sine 1:0 about=12,21
+
+icon goose-flying in=animals tags=wild-goose,migration,honk,flight,autumn
+  motion 1400
+  key y 0:0 .3:-.8:sine .7:.8:sine 1:0:sine
+  path M1.75 9.75L4 8c1.25-1 2.75-.75 3.5.25 1 1.25 3.25 3.4 5 3.75 3 .6 6 .5 9.75-.25-1.25 3.5-5 5.75-9 5.5-3-.25-4.5-2.25-6-5.25L4.75 10z
+  path M11.25 11.85C10.5 7.5 13 3.75 18.25 2.5c.75 4-.25 7.5-2.75 9.75 body
+  key tall 0:1 .3:.25:sine .7:1.1:sine 1:1:sine about=13,12
+
+icon bird-migration in=animals tags=geese,formation,v-shape,autumn,south
+  motion 1500
+  path M9.25 4.75c1.5-.75 2.35-.25 2.75 1.25.4-1.5 1.25-2 2.75-1.25 line
+  key y 0:0 .3:-.6:sine .7:.6:sine 1:0:sine
+  path M5.5 10c1.5-.75 2.35-.25 2.75 1.25.4-1.5 1.25-2 2.75-1.25 line
+  key y 0:0 .3:-.6:sine .7:.6:sine 1:0:sine delay=.1
+  path M13 10c1.5-.75 2.35-.25 2.75 1.25.4-1.5 1.25-2 2.75-1.25 line
+  key y 0:0 .3:-.6:sine .7:.6:sine 1:0:sine delay=.1
+  path M1.75 15.25c1.5-.75 2.35-.25 2.75 1.25.4-1.5 1.25-2 2.75-1.25 line
+  key y 0:0 .3:-.6:sine .7:.6:sine 1:0:sine delay=.2
+  path M16.75 15.25c1.5-.75 2.35-.25 2.75 1.25.4-1.5 1.25-2 2.75-1.25 line
+  key y 0:0 .3:-.6:sine .7:.6:sine 1:0:sine delay=.2
+
+icon flock in=animals tags=birds,gulls,sky,seaside,freedom
+  motion 1600
+  path M2.75 8.5C5.5 6 8 6.75 9 10c1-3.25 3.5-4 6.25-1.5 line
+  key tall 0:1 .25:.2:sine .5:1.2:sine .75:.2:sine 1:1:sine about=9,10
+  path M12.5 15c2-1.75 3.75-1.25 4.5 1 .75-2.25 2.5-2.75 4.5-1 line
+  key tall 0:1 .25:.2:sine .5:1.2:sine .75:.2:sine 1:1:sine about=17,16 delay=.15
+  path M4 18.25c1.5-1.25 2.75-1 3.25.75.5-1.75 1.75-2 3.25-.75 line
+  key tall 0:1 .25:.2:sine .5:1.2:sine .75:.2:sine 1:1:sine about=7.25,19 delay=.35
+
+icon birds-on-wire in=animals tags=power-line,cable,sitting,row,city
+  motion 2600
+  path M1.75 12.5C8 14.25 16 14.25 22.25 12.5 line
+  path M1.75 17.5C8 19.25 16 19.25 22.25 17.5 line
+  use birds-tiny at=-6.25,-1.7 scale=.82
+  key y 0:0 .1:-1.75:throw .2:0:fall 1:0
+  use birds-tiny at=6,-1.7 scale=-.82,.82
+  key turn 0:0 .3:0 .4:10:sine .5:-8:sine .6:0:sine 1:0 about=17.5,12.5
+
+icon bird-flying in=animals tags=flight,flutter,songbird,freedom,migrate
+  key y 0:0 .25:-.8:sine .75:.6:sine 1:0:sine
+  path M21.5 10.75L18.75 9.5C17.75 7.75 16 7 14.25 7.5c-2.25.75-3.25 2.25-5.5 4L2 13.25l3 1.5-1.25 2.5c4.25 1.5 9.25 1.5 12-1 2-1.75 3-3.5 2.75-5.25z
+  dot 15.5 10.25 .8
+  path M12.5 8.5C12 5.5 9.5 3 5.75 2.25c-.5 4 .5 7.25 3 9.25 body
+  key tall 0:1 .25:.3:sine .75:1.1:sine 1:1:sine about=11,10.5
+
+icon bird-swing in=animals tags=perch,ring,cage-toy,pet-bird,play
+  motion 2400
+  play swing by=9 about=12,1.25
+  line 12 1.25 12 4 line
+  circle 12 12.5 8.5 line
+  line 4.5 16.5 19.5 16.5 line
+  use birds-tiny at=-.25,1.1 scale=.85
+
+icon birdsong in=animals tags=singing,chirp,tweet,music,dawn-chorus
+  motion 1800
+  use birds-singer
+  key turn 0:0 .08:-6:out .2:-2:sine .3:-6:out .42:-2:sine .55:0:sine 1:0 about=9,21.5
+  dot 18 12 1.4 full
+  play rise by=1.5,-3.5
+  path M19.15 12V6l3 1.25 line
+  play rise by=1.5,-3.5
+
+icon early-bird in=animals tags=worm,morning,pull,punctual,breakfast
+  motion 2200
+  use birds-worm-puller
+  key turn 0:0 .15:-9:sine .25:-3:sine .4:-12:sine .5:-5:sine .7:0:sine 1:0 about=14.5,18
+  path M4.5 13.5C3 15 6 16.75 4.5 20.5 line
+  key tall 0:1 .15:1.15:sine .25:1.05:sine .4:1.2:sine .5:1.08:sine .7:1:sine 1:1 about=4.5,20.5
+  line 1.75 20.5 22.25 20.5 line held
+  line 13.25 17.25 13.25 20.5
+  line 16.5 17 16.5 20.5
+
+icon nest-building in=animals tags=twig,bird,spring,carry,branch
+  motion 2200
+  use birds-builder
+  key turn 0:0 .15:8:sine .35:-7:sine .5:0:sine 1:0 about=13,21.25
+  line 2 10 5.6 7.1 line
+  key turn 0:0 .15:8:sine .35:-7:sine .5:0:sine 1:0 about=13,21.25
+
+icon roosting in=animals tags=sleeping-bird,night,rest,branch,nap
+  motion 3400
+  path M12 5c4.5 0 7.25 3.25 7.25 7.25 0 3.25-1.75 5.25-3.75 5.25h-7c-2 0-3.75-2-3.75-5.25C4.75 8.25 7.5 5 12 5z
+  key tall 0:1 .4:1.06:sine .8:1:sine 1:1 about=12,17.5
+  path M8 10.5c.6.75 1.65.75 2.25 0
+  key tall 0:1 .4:1.06:sine .8:1:sine 1:1 about=12,17.5
+  path M13.75 10.5c.6.75 1.65.75 2.25 0
+  key tall 0:1 .4:1.06:sine .8:1:sine 1:1 about=12,17.5
+  path M11.25 12.25h1.5L12 13.5z full w=.4
+  key tall 0:1 .4:1.06:sine .8:1:sine 1:1 about=12,17.5
+  line 2.75 17.5 21.25 17.5 line
+  path M10 17.5l2 4.25 2-4.25 body
+
+icon talking-parrot in=animals tags=speech,repeat,mimic,chatter,bubble
+  motion 2000
+  use birds-talker at=-1.25,1 scale=.8 about=3,21
+  key turn 0:0 .1:-5:out .2:0:sine .3:-5:out .4:0:sine 1:0 about=7,18.5
+  path M15.5 1.75h5a1.75 1.75 0 0 1 1.75 1.75v3a1.75 1.75 0 0 1-1.75 1.75H18.75l-2 2V8.25H15.5a1.75 1.75 0 0 1-1.75-1.75v-3a1.75 1.75 0 0 1 1.75-1.75z full w=.6
+  key scale 0:1 .1:1.12:out .2:1:sine .3:1.12:out .4:1:sine 1:1 about=16.75,10
+
+icon bird-in-hand in=animals tags=tame,trust,hold,release,care
+  motion 2000
+  use birds-tiny at=0,-3 scale=1.15
+  key y 0:0 .12:-1.75:throw .24:0:fall .34:-.9:throw .42:0:fall 1:0
+  path M2.75 14.5h5.5c2 0 2.5 1.25 4.25 1.25h2.75a1.75 1.75 0 0 1 0 3.5
+  path M16.75 17.5l2.75-2.4c1.75-1.35 3.4.5 2.1 1.9L18 20.75c-.75.75-1.5 1-2.5 1H2.75
+
+icon carrier-pigeon in=animals tags=messenger,letter,mail,homing,post
+  motion 1200
+  use birds-carrier
+  key y 0:0 .25:-.7:sine .75:.5:sine 1:0:sine
+  path M10.75 7.75C10.25 5 11.5 2.75 16.25 1.75c.75 4-.25 7-3 8.5 body
+  key y 0:0 .25:-.7:sine .75:.5:sine 1:0:sine
+  key tall 0:1 .25:.35:sine .75:1.1:sine 1:1:sine about=11,10
+  use birds-letter over
+  key y 0:0 .25:-.7:sine .75:.5:sine 1:0:sine
+
+icon ducklings in=animals tags=duck-family,mother,row,follow,crossing
+  motion 1400
+  use birds-duck-mother scale=.85 about=1.75,19.25
+  key turn 0:0 .25:-3:sine .75:3:sine 1:0:sine about=7,18
+  use birds-duckling at=1.75,0 scale=.85 about=12,19
+  key y 0:0 .1:0 .25:-1:throw .4:0:fall 1:0
+  use birds-duckling at=7.75,0 scale=.85 about=12,19
+  key y 0:0 .3:0 .45:-1:throw .6:0:fall 1:0
+
+icon hawk in=animals tags=raptor,bird-of-prey,buzzard,goshawk,perched
+  motion 2800
+  use birds-hawk
+  key turn 0:0 .12:-8:sine .35:-8 .5:8:sine .7:8 .85:0:sine 1:0 about=12,18
+  line 2.75 18 21.25 18 line
+  path M9.75 18L10.25 22h3.5L14.25 18 body
+
+icon kookaburra in=animals tags=laughing,australia,kingfisher,bush,loud
+  motion 1800
+  use birds-kookaburra
+  key turn 0:0 .08:5:sine .14:-1:sine .2:6:sine .26:0:sine .32:6:sine .38:0:sine .44:4:sine .55:0:sine 1:0 about=14,17.5
+  line 5.5 17.5 21.5 17.5 line
+  path M13.25 17.5l4.5 5 1.25-5 body
+
+icon capercaillie in=animals tags=grouse,fan-tail,lek,scotland,forest
+  motion 2400
+  path M14 17.75C7.25 18.5 2.75 15.5 2.75 9.25c0-2.5.75-4.75 2-6.5C10 4 13.25 7.5 14 12.5 body
+  key turn 0:0 .1:-4:sine .2:3:sine .3:-4:sine .4:3:sine .52:0:sine 1:0 about=13,16
+  line 6.25 7.25 10.5 13
+  key turn 0:0 .1:-4:sine .2:3:sine .3:-4:sine .4:3:sine .52:0:sine 1:0 about=13,16
+  line 5.75 11.75 9.25 14.75
+  key turn 0:0 .1:-4:sine .2:3:sine .3:-4:sine .4:3:sine .52:0:sine 1:0 about=13,16
+  path M22.25 3.25L19.25 3.75C18.25 2.75 15.75 2.5 14.75 4.5c-.75 1.5-.25 3-.75 5-1.5 1.25-2.75 2.75-2.75 5 0 2.5 1.5 4 4.25 4 3 0 4.75-2.25 4.5-5.25-.1-1.75-.75-3-1-4.25L19.5 7.25z over
+  dot 17 5.75 .75
+  line 14 18.5 14 22
+  line 17 18.25 17 22
+
+icon cockatiel in=animals tags=parrot,crest,pet-bird,whistle,cheek
+  motion 2200
+  use birds-cockatiel
+  path M8.75 4.9C9 2.75 10.5 1.5 13.5 1.25 line
+  key turn 0:0 .15:32:sine .4:32 .55:-6:out .68:0:sine 1:0 about=8.75,4.9
+  path M11.25 4.9c.75-1 2-1.5 3.75-1.25 line
+  key turn 0:0 .15:18:sine .4:18 .55:-4:out .68:0:sine 1:0 about=11.25,4.9
+  line 2.75 17.5 21.25 17.5 line
+
+icon head-in-sand in=animals tags=ostrich,ignore,denial,hide,avoid
+  motion 2400
+  path M9.75 8.5C6 6.5 5.25 10.5 5.25 18 line
+  path M9.6 8.75C9.75 6 12.5 4.25 15.5 4.25c1 0 2 .25 2.75.75 1-.75 2.25-.75 3.25 0-.75.75-.75 1.5-.5 2 .75.25 1.25 1 1.25 2-.75-.25-1.5 0-2 .5C20 12.25 17.75 14 14.75 14c-3 0-5.5-2-5.25-5.25z
+  play shake by=.6 during=.1,.55
+  line 13.25 13.75 13.25 18
+  line 16.25 13.75 16.25 18
+  path M2 18.25h20 line
+  path M2.25 18.25c.75-2 2-2.75 3-2.75s2.5.75 3.25 2.75z full w=.6
+
+icon wishbone in=animals tags=luck,wish,furcula,thanksgiving,bone
+  motion 2200
+  path M12 2.25C10.75 2.25 10 3.25 10.25 4.5C10.5 6.25 9 7.75 7.5 10C5.5 13 4.5 16.25 4.5 19.25C4.5 22 7.75 22 8 19.5C8.25 15 9.5 11.25 12 8.75C14.5 11.25 15.75 15 16 19.5C16.25 22 19.5 22 19.5 19.25C19.5 16.25 18.5 13 16.5 10C15 7.75 13.5 6.25 13.75 4.5C14 3.25 13.25 2.25 12 2.25z
+  key wide 0:1 .2:1.14:sine .26:1.08:sine .34:1.16:sine .4:1.1:sine .48:1.17:sine .56:.94:out .66:1.03:sine .76:1:sine 1:1 about=12,12
+
+icon golden-egg in=animals tags=treasure,fable,goose,value,investment
+  motion 2600
+  path M11 4c3.5 0 6.5 5 6.5 9.75 0 4.5-2.75 7.5-6.5 7.5s-6.5-3-6.5-7.5C4.5 9 7.5 4 11 4z
+  star 11 13.75 3.5 1.3 4 full r=.4 w=0
+  play twinkle by=.6
+  star 19 5 3.25 .9 4 full r=.4 w=0
+  play twinkle by=.3 delay=.35
+  star 20.5 13 1.9 .6 4 full r=.3 w=0
+  play twinkle by=.3 delay=.65
+
+icon bird-spikes in=buildings tags=deterrent,anti-roosting,pigeon-control,ledge,pest
+  motion 2000
+  rect 2.75 18 18.5 3.5 1
+  line 5.75 18 3.75 12.5 line
+  line 5.75 18 7.75 12.5 line
+  line 12 18 10.25 12.5 line
+  line 12 18 13.75 12.5 line
+  line 18.25 18 16.25 12.5 line
+  line 18.25 18 20.25 12.5 line
+  use birds-tiny at=-.5,-6
+  key y 0:0 .2:1.25:in .32:-1:out .55:0:sine 1:0
+  key turn 0:0 .2:0 .32:9:out .55:0:sine 1:0 about=12,7
+
+icon bird-perch in=animals tags=parrot-stand,pet-bird,t-stand,macaw,aviary
+  motion 2400
+  use birds-talker at=-1,-4.5 scale=.78 about=10.5,17.5
+  key turn 0:0 .15:7:sine .3:-6:sine .45:5:sine .6:0:sine 1:0 about=9.5,13
+  line 2.75 13 21.25 13 line
+  line 15 13 15 21.5 line
+  line 10.5 21.5 19.5 21.5 line
+
+icon aviary in=buildings tags=bird-house,zoo,netting,sanctuary,dome
+  motion 2200
+  path M2.75 20.5V12.5a9.25 9.25 0 0 1 18.5 0v8z
+  line 12 3.25 12 1.5 line
+  line 2.75 16.5 21.25 16.5
+  use birds-tiny at=-3,-.7 scale=.8
+  key y 0:0 .1:-1.25:throw .2:0:fall 1:0
+  path M12.75 9.5c1.25-.75 2.1-.25 2.5 1 .4-1.25 1.25-1.75 2.5-1
+  key x 0:0 .5:.75:sine 1:0:sine
+  key y 0:0 .25:-.6:sine .75:.6:sine 1:0:sine
+
+icon duck-house in=buildings tags=pond,floating,shelter,raft,garden
+  motion 3200
+  path M4 10.5L12 3.75 20 10.5z r=.6
+  key turn 0:0 .25:-3:sine .75:3:sine 1:0:sine about=12,18
+  path M6 10.5h12V17.5H6z
+  key turn 0:0 .25:-3:sine .75:3:sine 1:0:sine about=12,18
+  path M10 17.5V15.5a2 2 0 0 1 4 0v2z full w=0
+  key turn 0:0 .25:-3:sine .75:3:sine 1:0:sine about=12,18
+  line 3 17.5 21 17.5 line
+  key turn 0:0 .25:-3:sine .75:3:sine 1:0:sine about=12,18
+  path M2.25 21.25c1.65-1.25 3.25-1.25 4.9 0s3.25 1.25 4.85 0 3.25-1.25 4.9 0 3.25 1.25 4.85 0 line
+  key x 0:0 .5:.6:sine 1:0:sine
+
+icon open-birdcage in=animals tags=freedom,escape,release,liberty,door
+  motion 2400
+  path M2.5 18.5V13a6 6 0 0 1 12 0v5.5z
+  line 8.5 7 8.5 4.75 line
+  rect 1.75 18.5 13.5 3 1 full
+  line 6.5 7.35 6.5 18.5 cut
+  line 10.5 7.35 10.5 18.5 cut
+  use birds-tiny at=7,-6.25 scale=-.8,.8
+  key x 0:0 .15:-.6:sine .4:1:out .8:0:sine 1:0
+  key y 0:0 .15:.75:sine .4:-1:out .8:0:sine 1:0
+
+icon duck-crossing in=places tags=road-sign,warning,ducklings,traffic,slow
+  motion 2000
+  path M12 1.75L22.25 12 12 22.25 1.75 12z r=1.75
+  path M1.75 8.25L4 7C4.5 5.25 5.5 4.25 7 4.25c2 0 3 1.5 2.75 3.25-.25 1.25-.75 2-.5 3 1.5.5 3.25 0 5-1.25.25 5.25-2 9.25-6.25 9.25-3.5 0-5.5-2-5.25-5 .25-1.75 1.75-2.75 1.75-4z full w=0 at=4,0 scale=.68 about=8,11.5
+  key x 0:0 .15:.9:sine .3:.9 .45:-.6:sine .6:-.6 .75:0:sine 1:0
+  key turn 0:0 .08:5:sine .15:0:sine .3:0 .38:-5:sine .45:0:sine 1:0 about=12,17
+
+icon penguin-egg in=animals tags=emperor,brooding,father,antarctic,hatch
+  motion 2600
+  path M12 1.75C9.25 1.75 7.5 3.75 7.5 6.5C7.5 9 5 11.25 5 15.25C5 18.75 7.25 20.5 9 20.5L12 20.5L15 20.5C16.75 20.5 19 18.75 19 15.25C19 11.25 16.5 9 16.5 6.5C16.5 3.75 14.75 1.75 12 1.75z
+  key turn 0:0 .2:-3:sine .4:3:sine .55:0:sine 1:0 about=12,21
+  dot 10.4 6.25 .8
+  key turn 0:0 .2:-3:sine .4:3:sine .55:0:sine 1:0 about=12,21
+  dot 13.6 6.25 .8
+  key turn 0:0 .2:-3:sine .4:3:sine .55:0:sine 1:0 about=12,21
+  path M11 8.25h2L12 9.75z full w=.4
+  key turn 0:0 .2:-3:sine .4:3:sine .55:0:sine 1:0 about=12,21
+  path M12 13.25c2 0 3.5 2.5 3.5 4.75s-1.5 3.75-3.5 3.75-3.5-1.5-3.5-3.75 1.5-4.75 3.5-4.75z over
+  key turn 0:0 .2:-3:sine .4:3:sine .55:0:sine .62:-8:sine .7:8:sine .78:-5:sine .86:0:sine 1:0 about=12,21.5
+
+icon ostrich-head in=animals tags=emu,funny,long-neck,face,curious
+  motion 2400
+  path M12 5.25C9.5 5.25 7.75 6.25 7 8C6.5 9.25 6 10.25 6 11.5C6 13 7.5 14 9.75 14L9.75 21.5L12 21.5L14.25 21.5L14.25 14C16.5 14 18 13 18 11.5C18 10.25 17.5 9.25 17 8C16.25 6.25 14.5 5.25 12 5.25z
+  key x 0:0 .15:-.9:sine .4:-.9 .55:.9:sine .75:.9 .88:0:sine 1:0
+  dot 6.75 7.5 2 full
+  key x 0:0 .15:-.9:sine .4:-.9 .55:.9:sine .75:.9 .88:0:sine 1:0
+  dot 17.25 7.5 2 full
+  key x 0:0 .15:-.9:sine .4:-.9 .55:.9:sine .75:.9 .88:0:sine 1:0
+  path M8.25 11c2.25.75 5.25.75 7.5 0
+  key x 0:0 .15:-.9:sine .4:-.9 .55:.9:sine .75:.9 .88:0:sine 1:0
+  dot 6.75 7.5 .8 hole only=filled
+  key x 0:0 .15:-.9:sine .4:-.9 .55:.9:sine .75:.9 .88:0:sine 1:0
+  dot 17.25 7.5 .8 hole only=filled
+  key x 0:0 .15:-.9:sine .4:-.9 .55:.9:sine .75:.9 .88:0:sine 1:0
+  line 12 5.25 12 1.75 line
+  key x 0:0 .15:-.9:sine .4:-.9 .55:.9:sine .75:.9 .88:0:sine 1:0
+  path M9.5 5.6L8 2.75 line
+  key x 0:0 .15:-.9:sine .4:-.9 .55:.9:sine .75:.9 .88:0:sine 1:0
+  path M14.5 5.6L16 2.75 line
+  key x 0:0 .15:-.9:sine .4:-.9 .55:.9:sine .75:.9 .88:0:sine 1:0
+
+icon birdwatching in=animals tags=birding,binoculars,spotting,twitcher,view
+  motion 3000
+  path M12 7.1A6.25 6.25 0 1 0 12 16.9 6.25 6.25 0 1 0 12 7.1z
+  use birds-tiny at=-3.25,.25
+  key x 0:0 .2:0 .5:5.25:sine .7:5.25 .95:0:sine 1:0
+  key y 0:0 .2:0 .28:-1:sine .35:0:sine .42:-1:sine .5:0:sine .7:0 .82:-1:sine .95:0:sine 1:0
+
+icon bird-protection in=animals tags=conservation,sanctuary,reserve,shield,wildlife
+  motion 2200
+  path M12 2.25l8.25 3v6c0 5.25-3.25 8.75-8.25 10.5-5-1.75-8.25-5.25-8.25-10.5v-6z r=1.5
+  use birds-tiny at=-.5,-.5 scale=.95
+  key y 0:0 .12:-1.5:throw .24:0:fall .34:-.75:throw .42:0:fall 1:0
+
+icon snowy-owl in=animals tags=arctic,white-owl,winter,tundra,round
+  motion 3000
+  path M3.25 20.75C3.25 17 4.5 14.5 6 12.75 5.25 7 7.5 3 12 3s6.75 4 6 9.75c1.5 1.75 2.75 4.25 2.75 8z
+  dot 9.5 8.25 1.1
+  key tall 0:1 .3:1 .36:.12:sine .44:.12 .5:1:sine .58:1 .63:.12:sine .69:1:sine 1:1 about=12,8.25
+  dot 14.5 8.25 1.1
+  key tall 0:1 .3:1 .36:.12:sine .44:.12 .5:1:sine .58:1 .63:.12:sine .69:1:sine 1:1 about=12,8.25
+  path M11.25 10h1.5L12 11.5z full w=.4
+  line 9 14.5 10 15.25 held
+  line 14 14.5 15 15.25 held
+  line 11.5 17.25 12.5 18 held
+  line 7 17.5 8 18.25 held
+  line 16 17.5 17 18.25 held
+
+icon bird-on-branch in=animals tags=perched,twig,leaves,spring,nature
+  motion 2600
+  path M2 17.25C8 15.25 14 15 22 17.75 line
+  path M7 15.9C5.5 13.5 3.5 12.75 1.75 13.25 2.5 15.25 4.5 16.5 7 15.9z full w=.5
+  play sway by=9 about=7,15.9
+  path M15 15.75c.5 2.75 2.25 4.75 4.75 5.25.25-2.75-1.75-5-4.75-5.25z full w=.5
+  play sway by=9 about=15,15.75 delay=.1
+  use birds-tiny at=0,-.5 scale=1.35 about=12,15
+  key turn 0:0 .1:-9:sine .22:7:sine .34:-5:sine .46:0:sine 1:0 about=12,15
