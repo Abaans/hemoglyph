@@ -1,6 +1,6 @@
 Package {
     name: "hemoglyph.store"
-    version: "0.5.0"
+    version: "0.6.0"
     caps: [.Fs, .Scheduler]
     test_caps: [.Env]
     deps: [Dep { name: "hemoglyph", caps: [] }]

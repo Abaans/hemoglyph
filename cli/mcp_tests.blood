@@ -1,0 +1,77 @@
+namespace hemoglyph.cli
+
+/// What the server says to one message, read back as JSON.
+priv fn ask(turn: u64, line: str) -> std.json.Value needs { std.sys.Env, std.sys.Fs, std.tasks.Tasks } {
+    let text = mcp_answer(line, turn)
+    if !text.ends_with("\n") || text.trim().contains("\n") { return std.json.Value.Null }
+    (try std.json.decode_value_bytes(std.bytes.of_str(text), 64)).ok() ?? std.json.Value.Null
+}
+priv fn at(v: std.json.Value, name: str) -> std.json.Value { member(v, name) ?? std.json.Value.Null }
+priv fn first(v: std.json.Value, i: u64) -> std.json.Value { if v is .List { items } { if i < items.len() { return items[i].clone() } }; std.json.Value.Null }
+priv fn use_tool(turn: u64, name: str, given: str) -> std.json.Value needs { std.sys.Env, std.sys.Fs, std.tasks.Tasks } {
+    at(ask(turn, "{\"jsonrpc\":\"2.0\",\"id\":$turn,\"method\":\"tools/call\",\"params\":{\"name\":\"$name\",\"arguments\":$given}}"), "result")
+}
+
+test "a client can greet the server and list its tools" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.tasks.PoolTasks } {
+        let hi = ask(1, "{\"jsonrpc\":\"2.0\",\"id\":\"a\",\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-03-26\"}}")
+        assert text_at(hi, "id") == "a"
+        assert text_at(at(hi, "result"), "protocolVersion") == "2025-03-26"
+        let newer = ask(2, "{\"jsonrpc\":\"2.0\",\"id\":2,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2099-01-01\"}}")
+        assert text_at(at(newer, "result"), "protocolVersion") == MCP_VERSIONS[0]
+        assert mcp_answer("{\"jsonrpc\":\"2.0\",\"method\":\"notifications/initialized\"}", 3) == ""
+        let list = at(at(ask(4, "{\"jsonrpc\":\"2.0\",\"id\":4,\"method\":\"tools/list\"}"), "result"), "tools")
+        for i in 0..tools().len() {
+            let t = first(list, i)
+            assert text_at(t, "name") == tools()[i].name
+            assert text_at(at(t, "inputSchema"), "type") == "object"
+        }
+    }
+}
+
+test "messages that make no sense get an error, not silence" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.tasks.PoolTasks } {
+        assert text_at(at(ask(1, "not json"), "error"), "code") == "-32700"
+        assert text_at(at(ask(2, "[]"), "error"), "code") == "-32600"
+        assert text_at(at(ask(3, "{\"id\":3,\"method\":\"nope\"}"), "error"), "code") == "-32601"
+        assert text_at(use_tool(4, "nope", "{}"), "isError") == "true"
+        assert text_at(use_tool(5, "icon_check", "{}"), "isError") == "true"
+        assert text_at(use_tool(6, "icon_check", "{\"library\":\"a\",\"bogus\":1}"), "isError") == "true"
+    }
+}
+
+test "an icon is applied, refused, seen and exported over MCP" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.tasks.PoolTasks } {
+        let dir = std.r#test.TempDir.with_prefix("gly")?
+        defer sweep(move dir)
+        let lib = "${dir.path()}/ok.gly"
+        std.sys.write_text(lib, BELL)?
+        let bad = use_tool(1, "icon_apply", "{\"library\":\"$lib\",\"recipes\":${quoted(BAD)}}")
+        assert text_at(bad, "isError") == "true"
+        assert std.sys.Fs.read_text(lib)? == BELL
+        // The rules are always strict here.
+        let loose = "icon door in=home tags=entry\n  rect 4 4 16 16 2\n  line 4.75 12 16 12\n"
+        assert text_at(use_tool(2, "icon_apply", "{\"library\":\"$lib\",\"recipes\":${quoted(loose)}}"), "isError") == "true"
+        let good = use_tool(3, "icon_apply", "{\"library\":\"$lib\",\"recipes\":${quoted("icon star in=shapes tags=rate\n  star 12 12 9 4 5\n")}}")
+        assert text_at(good, "isError") == ""
+        assert std.sys.Fs.read_text(lib)?.contains("icon star")
+        let sheet = at(use_tool(4, "icon_sheet", "{\"library\":\"$lib\",\"dark\":true,\"limit\":2}"), "content")
+        assert text_at(first(sheet, 1), "mimeType") == "image/png"
+        assert text_at(first(sheet, 1), "data").starts_with("iVBORw0KGgo")
+        let svg = at(use_tool(5, "icon_render", "{\"library\":\"$lib\",\"icon\":\"star\"}"), "content")
+        assert text_at(first(svg, 0), "text").contains("<svg")
+    }
+}
+
+test "words that look like options stay words" {
+    let show = [t.clone() for t in tools() if t.name == "icon_show"][0].clone()
+    let given = (try std.json.decode_value_bytes(std.bytes.of_str("{\"library\":\"a.gly\",\"icon\":\"--help\"}"), 8)).ok() ?? std.json.Value.Null
+    assert std.text.join(line_for(show, given).words, " ") == "show --json -- a.gly --help"
+}
+
+test "pictures are written as base64" {
+    assert base64("") == ""
+    assert base64("M") == "TQ=="
+    assert base64("Ma") == "TWE="
+    assert base64("Man") == "TWFu"
+}

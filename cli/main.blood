@@ -2,11 +2,11 @@
 /// and exits 0 when it did the work, 1 when the recipes have errors, 2 when it could not run.
 namespace hemoglyph.cli
 
-pub const VERSION: str = "0.5.0"
+pub const VERSION: str = "0.6.0"
 
 /// Make, check and export icon libraries.
 @derive(cli.Command)
-@cli.Command(name: "hemoglyph", about: "Native icon maker for humans and agents", after_help: "Start with `hemoglyph guide`. Add --json to any verb for one JSON object on stdout.")
+@cli.Command(name: "hemoglyph", about: "Native icon maker for humans and agents", after_help: "Start with `hemoglyph guide`. Where a verb asks for a library, `bundled` means the icons that come with Hemoglyph. Add --json to any verb for one JSON object on stdout.")
 pub enum Verb {
     @cli.Command(help: "Print the recipe language and workflow, written for agents")
     Guide { opts: GuideOpts },
@@ -38,6 +38,12 @@ pub enum Verb {
     Fmt { opts: FmtOpts },
     @cli.Command(help: "Time each stage over a library")
     Bench { opts: BenchOpts },
+    @cli.Command(help: "Teach the agents on this computer to use Hemoglyph")
+    Skill { opts: SkillOpts },
+    @cli.Command(help: "Serve the same verbs over the Model Context Protocol, on stdin and stdout")
+    Mcp { opts: McpOpts },
+    @cli.Command(help: "Say where the bundled library is")
+    Where { opts: WhereOpts },
 }
 
 @derive(cli.Command)
@@ -251,7 +257,7 @@ pub fn main() -> u8 {
 }
 
 /// Runs one command line and gives its exit code. Every failure is said once, here.
-pub fn answer(args: Vec<std.bytes.Bytes>) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } {
+pub fn answer(args: Vec<std.bytes.Bytes>) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } {
     let json = false
     for a in args {
         let w = std.text.from_utf8_lossy(a)
@@ -458,26 +464,29 @@ pub struct FmtOut { pub ok: bool, pub changed: Vec<str> }
 
 priv fn icon_out(l: hemoglyph.Library, i: hemoglyph.Icon) -> IconOut { IconOut { name: i.name.clone(), group: i.group.clone(), tags: i.tags.clone(), layers: i.layers.len(), motion_ms: if l.moves(i) { i.motion_ms } else { 0 } } }
 
-priv fn run(v: Verb) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { hemoglyph.store.Refused, Faulty } {
+priv fn run(v: Verb) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { hemoglyph.store.Refused, Faulty } {
     match v {
         .Guide { opts } => {
             if opts.json { say_json(TextOut { ok: true, text: GUIDE }) } else { say(GUIDE) }
             0
         }
         .New { opts } => start(opts)?
-        .Check { opts } => check(opts)?
-        .Feel { opts } => feel(opts)?
-        .List { opts } => list(opts)?
-        .Show { opts } => show(opts)?
-        .Apply { opts } => apply(opts)?
-        .Remove { opts } => remove(opts)?
-        .Rename { opts } => rename(opts)?
-        .Render { opts } => render(opts)?
-        .Build { opts } => build(opts)?
-        .Sheet { opts } => sheet(opts)?
-        .Import { opts } => import(opts)?
-        .Fmt { opts } => tidy(opts)?
-        .Bench { opts } => bench(opts)?
+        .Check { opts } => check(CheckOpts { library: from_library(opts.library)?, ..opts.clone() })?
+        .Feel { opts } => feel(FeelOpts { library: from_library(opts.library)?, ..opts.clone() })?
+        .List { opts } => list(ListOpts { library: from_library(opts.library)?, ..opts.clone() })?
+        .Show { opts } => show(OneOpts { library: from_library(opts.library)?, ..opts.clone() })?
+        .Apply { opts } => apply(ApplyOpts { library: to_library(opts.library)?, ..opts.clone() })?
+        .Remove { opts } => remove(RemoveOpts { library: to_library(opts.library)?, ..opts.clone() })?
+        .Rename { opts } => rename(RenameOpts { library: to_library(opts.library)?, ..opts.clone() })?
+        .Render { opts } => render(RenderOpts { library: from_library(opts.library)?, ..opts.clone() })?
+        .Build { opts } => build(BuildOpts { library: from_library(opts.library)?, ..opts.clone() })?
+        .Sheet { opts } => sheet(SheetOpts { library: from_library(opts.library)?, ..opts.clone() })?
+        .Import { opts } => import(ImportOpts { library: to_library(opts.library)?, ..opts.clone() })?
+        .Fmt { opts } => tidy(FmtOpts { library: to_library(opts.library)?, ..opts.clone() })?
+        .Bench { opts } => bench(BenchOpts { library: from_library(opts.library)?, ..opts.clone() })?
+        .Skill { opts } => skill(opts)?
+        .Mcp { opts: _ } => mcp()
+        .Where { opts } => where_is(opts)?
     }
 }
 
