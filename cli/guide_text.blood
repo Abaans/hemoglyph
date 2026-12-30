@@ -173,7 +173,7 @@ icon drawer in=objects tags=storage,cabinet
 | Modifier | Effect |
 | --- | --- |
 | `body` `hole` `cut` `line` `invert` | Set the role. |
-| `full` | Solid inside in every look. |
+| `full` | Solid inside in every look. One `full` inside another cannot be seen: use `cut` for the inner one. |
 | `over` | In front: clears a gap around itself. Use it wherever shapes overlap. |
 | `only=outline` | Appears in one look: `outline`, `filled` or `duo`. |
 | `r=1` | Rounds the straight corners of `line`, `poly`, `star`, `ngon`, `gear` and `path`. On `rect` it means the same as the fifth number. |
