@@ -36,14 +36,15 @@ icon capacitor in=technology tags=circuit-symbol,schematic,charge,farad,componen
 
 icon electrolytic-capacitor in=technology tags=component,can,polarized,charge,farad fit=auto
   motion 2200
-  path M8 2.75h8a2 2 0 0 1 2 2V11.5l-.75 1 .75 1V16H6V13.5l.75-1-.75-1V4.75a2 2 0 0 1 2-2z r=.5
-  line 11 2.75 11 16
-  line 13.75 6 15.25 6
-  key fade 0:1 .2:1 .26:.1 .38:1 1:1
-  line 13.75 9.25 15.25 9.25
-  key fade 0:1 .06:1 .12:.1 .24:1 1:1
-  line 9 16 9 21.75
-  line 15 16 15 20
+  path M5 4V15.25C6.25 17.25 17.75 17.25 19 15.25V4 body held
+  ellipse 12 4 7 2.5 body held
+  path M13.75 6.5C16 6.4 18 5.75 19 4.5V15.25C18 16.25 16 16.75 13.75 16.75z full only=outline,duo w=.4 held
+  line 15.25 11.5 17.25 11.5 cut only=outline,duo w=1.3 held
+  line 15 11.5 17.25 11.5 only=filled held
+  path M7.25 11.5H10.75M9 9.75V13.25
+  key fade 0:1 .2:1 .3:.1 .42:1 1:1
+  line 8.75 17 8.75 25 line held
+  line 15.25 17 15.25 22 line held
 
 icon ceramic-capacitor in=technology tags=disc,component,through-hole,circuit-board,farad fit=auto
   motion 2400
@@ -220,9 +221,11 @@ icon trimmer in=technology tags=trimpot,adjust,calibrate,variable-resistor,compo
 
 icon variable-resistor in=technology tags=rheostat,adjustable,circuit-symbol,schematic,ohm
   motion 2200
-  line 1.75 12 5 12 6.5 8 9.5 16 12.5 8 15.5 16 17 12 22.25 12 r=.5 at=.5,0
-  path M5.5 20L17.75 4M13.25 4.25L17.75 4L18.75 8.25 line over r=.5
-  key turn 0:0 .1:0 .3:-16 .5:2 .7:0 1:0 about=11.6,12
+  path M1.25 12H4.25L6 7.5 9 16.5 12 7.5 15 16.5 18 7.5 19.75 12H22.75 line r=.3 held
+  path M5.5 21.5L18.5 2.5 line
+  key turn 0:0 .1:0 .3:-10 .5:2 .7:0 1:0 about=12,12
+  path M13.75 3.25L18.5 2.5L19.5 7.25 line r=.4
+  key turn 0:0 .1:0 .3:-10 .5:2 .7:0 1:0 about=12,12
 
 icon quartz-crystal in=technology tags=resonator,oscillator,circuit-symbol,schematic,frequency
   motion 1600
@@ -258,13 +261,15 @@ icon relay in=technology tags=electromagnetic-switch,coil,contact,circuit-symbol
 
 icon glass-fuse in=technology tags=blown,circuit-protection,cartridge,overload,electrical
   motion 2600
-  rect 2.75 7.75 18.5 8.5 1.5
-  line 6.75 7.75 6.75 16.25
-  line 17.25 7.75 17.25 16.25
-  path M6.75 12c1.75-2.25 3.25-2.25 5.25 0
-  key draw 0:1 .2:1 .26:.55:in .66:.55 .8:1:out 1:1
-  path M17.25 12c-1.75 2.25-3.25 2.25-5.25 0
-  key draw 0:1 .2:1 .26:.55:in .66:.55 .8:1:out 1:1
+  rect 1.5 7.25 21 9.5 2 body held
+  path M1.5 9.25a2 2 0 0 1 2-2H6v9.5H3.5a2 2 0 0 1-2-2z full only=outline,duo w=.5 held
+  path M22.5 9.25a2 2 0 0 0-2-2H18v9.5h2.5a2 2 0 0 0 2-2z full only=outline,duo w=.5 held
+  line 6 7.25 6 16.75 cut only=filled held
+  line 18 7.25 18 16.75 cut only=filled held
+  star 12 12 3 1.1 6 full w=0
+  play twinkle
+  path M12 4.25V1.5M7.75 4.5L6.25 2.25M16.25 4.5L17.75 2.25 line
+  play blink
 
 icon tactile-switch in=technology tags=push-button,tact,momentary,component,press fit=auto
   motion 1800
@@ -278,12 +283,12 @@ icon tactile-switch in=technology tags=push-button,tact,momentary,component,pres
 
 icon toggle-lever-switch in=technology tags=flip,bat,on-off,aircraft,component fit=auto
   motion 2200
-  poly 11 13 10 2.75 14 2.75 13 13 r=1.5 turn=-14 about=12,13
-  key turn 0:0 .12:0 .24:27:in .29:23:out .34:25 .58:25 .7:-2:in .76:0:out 1:0 about=12,13
-  path M7.75 12h8.5v3.25h-8.5z body r=.75
-  rect 4 15.25 16 3.25 1 body
-  line 8 18.5 8 21.75
-  line 16 18.5 16 21.75
+  rect 1.75 10 20.5 12 2.25 held
+  line 5.25 14 5.25 18 held
+  circle 18.75 16 1.5 held
+  circle 12 16 3.25 held
+  path M10.75 16L9.75 4a2.25 2.25 0 0 1 4.5 0L13.25 16a1.25 1.25 0 0 1-2.5 0z full over w=.4 turn=-22 about=12,16
+  key turn 0:0 .12:0 .24:46:in .29:42:out .34:44 .58:44 .7:-2:in .76:0:out 1:0 about=12,16
 
 icon rocker-switch in=technology tags=on-off,power,button,mains,appliance fit=auto
   motion 2200
@@ -664,16 +669,16 @@ icon microcontroller-board in=technology tags=dev-board,maker,prototype,embedded
 
 icon silicon-wafer in=technology tags=semiconductor,die,chip-making,fab,substrate
   motion 3000
-  path M10 21A9.25 9.25 0 1 1 14 21L12 19z r=.4
-  line 9 3.2 9 20.6
-  line 15 3.2 15 20.6
-  line 3.2 9 20.8 9
-  line 3.2 15 20.8 15
-  rect 10.6 4.7 2.8 2.8 .5 full w=0
+  path M7.5 20.6A9.75 9.75 0 1 1 16.5 20.6z r=.5 held
+  rect 10.4 4.25 3.2 3.2 .4 full w=0
   key fade 0:1 .1:1 .16:.1 .3:1 1:1
-  rect 4.7 10.6 2.8 2.8 .5 full w=0
+  rect 5.9 8.5 3.2 3.2 .4 full w=0
+  rect 10.4 8.5 3.2 3.2 .4 full w=0
   key fade 0:1 .24:1 .3:.1 .44:1 1:1
-  rect 10.6 10.6 2.8 2.8 .5 full w=0
+  rect 14.9 8.5 3.2 3.2 .4 full w=0
+  rect 5.9 12.75 3.2 3.2 .4 full w=0
+  rect 10.4 12.75 3.2 3.2 .4 full w=0
+  rect 14.9 12.75 3.2 3.2 .4 full w=0
   key fade 0:1 .38:1 .44:.1 .58:1 1:1
 
 icon solder-joint in=technology tags=solder,pad,through-hole,pcb,weld
@@ -730,30 +735,39 @@ icon heatsink in=technology tags=cooling,fins,passive,cpu-cooler,thermal
   play rise by=2.5 delay=.45
 
 icon usb-a-port in=technology tags=usb,socket,connector,computer-port,type-a
-  motion 2000
-  rect 2.75 6 18.5 12 1.75
-  rect 6 8.75 12 3 .5 full w=0
-  line 7.5 14.75 7.5 14.76 only=duo
-  dot 7.5 14.75 .9
-  key fade 0:1 .08:1 .14:.1 .26:1 1:1
-  dot 10.5 14.75 .9
-  key fade 0:1 .18:1 .24:.1 .36:1 1:1
-  dot 13.5 14.75 .9
-  key fade 0:1 .28:1 .34:.1 .46:1 1:1
-  dot 16.5 14.75 .9
-  key fade 0:1 .38:1 .44:.1 .56:1 1:1
+  motion 2200
+  rect 1.5 .9 21 7 1.75 held
+  rect 6 3.15 12 2.5 .5 full w=0 held
+  path M7.75 15.5V11h8.5V15.5 body r=.5
+  key y 0:0 .25:-1.25:in .55:-1.25 .8:0:sine 1:0
+  dot 10.4 13.25 .75
+  key y 0:0 .25:-1.25:in .55:-1.25 .8:0:sine 1:0
+  dot 13.6 13.25 .75
+  key y 0:0 .25:-1.25:in .55:-1.25 .8:0:sine 1:0
+  path M6 15.5h12v2a3.5 3.5 0 0 1-3.5 3.5h-5a3.5 3.5 0 0 1-3.5-3.5z full r=.5 w=.75
+  key y 0:0 .25:-1.25:in .55:-1.25 .8:0:sine 1:0
+  line 12 20.5 12 23 line w=1.5
+  key y 0:0 .25:-1.25:in .55:-1.25 .8:0:sine 1:0
 
 icon usb-b-port in=technology tags=usb,printer-port,socket,connector,type-b
-  motion 2000
-  poly 7.5 3.25 16.5 3.25 20.25 7 20.25 20.25 3.75 20.25 3.75 7 r=1.75
-  rect 8.25 9 7.5 6.5 1
-  key scale 0:1 .2:1 .34:.85:sine .5:1.08:sine .62:1:sine 1:1 about=12,12.25
+  motion 2200
+  path M4.5 9V3.75L7 1.25h10l2.5 2.5V9z r=.5 held
+  rect 8.75 4.25 6.5 2 .4 full w=0 held
+  path M8.25 16.5V14L10 12.25h4L15.75 14V16.5 body r=.4
+  key y 0:0 .25:-1:in .55:-1 .8:0:sine 1:0
+  path M6 16.5h12v2a2.25 2.25 0 0 1-2.25 2.25h-7.5A2.25 2.25 0 0 1 6 18.5z full r=.5 w=.6
+  key y 0:0 .25:-1:in .55:-1 .8:0:sine 1:0
+  line 12 20 12 22 line w=2.5 held
 
 icon usb-c-port in=technology tags=usb,type-c,socket,connector,charging-port
-  motion 1900
-  rect 2.25 7.25 19.5 9.5 4.75
-  rect 6.5 11 11 2 1 full w=0
-  key wide 0:1 .1:1 .22:.4:sine .44:1.06:out .56:1:sine 1:1 about=12,12
+  motion 2200
+  rect 1.5 1.25 21 7 3.25 held
+  line 7 4.75 17 4.75 w=1.3 held
+  path M7.25 15.25V13.5a1.5 1.5 0 0 1 1.5-1.5h6.5a1.5 1.5 0 0 1 1.5 1.5V15.25 body
+  key y 0:0 .25:-1:in .55:-1 .8:0:sine 1:0
+  path M5.5 15.25h13v2.25a2.5 2.5 0 0 1-2.5 2.5H8a2.5 2.5 0 0 1-2.5-2.5z full r=.4 w=.75
+  key y 0:0 .25:-1:in .55:-1 .8:0:sine 1:0
+  line 12 19.5 12 22.25 line w=2.5 held
 
 icon usb-c-plug in=technology tags=usb,type-c,cable,connector,charging-cable fit=auto
   motion 2000
@@ -871,18 +885,19 @@ icon center-positive in=technology tags=polarity,adapter,dc-jack,power-supply,sy
 
 icon rca-plug in=technology tags=phono,audio-cable,composite,connector,av fit=auto
   motion 2000
-  line 12 2.25 12 5.25 w=1.5
-  key y 0:0 .1:0 .32:1.5:sine .46:-.4:in .54:0:sine 1:0
-  path M7.75 9.5V6.5a1.25 1.25 0 0 1 1.25-1.25h6a1.25 1.25 0 0 1 1.25 1.25V9.5 body
-  key y 0:0 .1:0 .32:1.5:sine .46:-.4:in .54:0:sine 1:0
-  path M6.25 9.5h11.5v5.5l-2.25 3.75h-7L6.25 15z body r=1
-  key y 0:0 .1:0 .32:1.5:sine .46:-.4:in .54:0:sine 1:0
-  line 6.25 9.5 17.75 9.5 cut only=filled
-  key y 0:0 .1:0 .32:1.5:sine .46:-.4:in .54:0:sine 1:0
-  line 6.25 12.75 17.75 12.75
-  key y 0:0 .1:0 .32:1.5:sine .46:-.4:in .54:0:sine 1:0
-  line 12 18.75 12 21.75
-  key tall 0:1 .1:1 .32:.5:sine .46:1.13:in .54:1:sine 1:1 about=12,21.75
+  line 6 .5 6 4.5 line w=1.75
+  key y 0:0 .2:-.75:in .45:-.75 .7:0:sine 1:0
+  rect 2.5 4 7 4 .75 body over
+  key y 0:0 .2:-.75:in .45:-.75 .7:0:sine 1:0
+  path M1.75 8h8.5v5.5L8.5 16h-5L1.75 13.5z full r=.5 w=.5
+  key y 0:0 .2:-.75:in .45:-.75 .7:0:sine 1:0
+  line 18 .5 18 4.5 line w=1.75
+  key y 0:0 .1:0 .3:-.75:in .55:-.75 .8:0:sine 1:0
+  rect 14.5 4 7 4 .75 body over
+  key y 0:0 .1:0 .3:-.75:in .55:-.75 .8:0:sine 1:0
+  path M13.75 8h8.5v5.5L20.5 16h-5L13.75 13.5z body r=.5
+  key y 0:0 .1:0 .3:-.75:in .55:-.75 .8:0:sine 1:0
+  path M6 15.5C6 19.5 12 18.5 12 23M18 16C18 19.5 12 18.5 12 23 line held
 
 icon xlr-connector in=technology tags=microphone-cable,balanced,audio-plug,three-pin,cannon
   motion 2200
@@ -897,18 +912,17 @@ icon xlr-connector in=technology tags=microphone-cable,balanced,audio-plug,three
 
 icon midi-port in=technology tags=din-socket,five-pin,synth,keyboard,connector
   motion 2400
-  circle 12 12 9.25
-  dot 6.5 12 1.1
-  key scale 0:1 .08:1 .14:1.4:out .24:1:sine 1:1 about=6.5,12
-  dot 8.1 8.1 1.1
-  key scale 0:1 .18:1 .24:1.4:out .34:1:sine 1:1 about=8.1,8.1
-  dot 12 6.5 1.1
-  key scale 0:1 .28:1 .34:1.4:out .44:1:sine 1:1 about=12,6.5
-  dot 15.9 8.1 1.1
-  key scale 0:1 .38:1 .44:1.4:out .54:1:sine 1:1 about=15.9,8.1
-  dot 17.5 12 1.1
-  key scale 0:1 .48:1 .54:1.4:out .64:1:sine 1:1 about=17.5,12
-  line 9.75 17 14.25 17
+  path M9.75 2.85A9.25 9.25 0 1 0 14.25 2.85V4a1 1 0 0 1-1 1h-2.5a1 1 0 0 1-1-1z r=.4 held
+  dot 6.5 12 1.5
+  key scale 0:1 .08:1 .14:1.3:out .24:1:sine 1:1 about=6.5,12
+  dot 8.1 15.9 1.5
+  key scale 0:1 .18:1 .24:1.3:out .34:1:sine 1:1 about=8.1,15.9
+  dot 12 17.5 1.5
+  key scale 0:1 .28:1 .34:1.3:out .44:1:sine 1:1 about=12,17.5
+  dot 15.9 15.9 1.5
+  key scale 0:1 .38:1 .44:1.3:out .54:1:sine 1:1 about=15.9,15.9
+  dot 17.5 12 1.5
+  key scale 0:1 .48:1 .54:1.3:out .64:1:sine 1:1 about=17.5,12
 
 icon power-inlet in=technology tags=iec,mains-socket,kettle-plug,computer-power,c14
   motion 2200
@@ -922,15 +936,16 @@ icon power-inlet in=technology tags=iec,mains-socket,kettle-plug,computer-power,
   key tall 0:1 .2:1 .3:.4:in .6:.4 .72:1:out 1:1 about=15,12.75
 
 icon sata-port in=technology tags=drive-connector,hard-disk,data,motherboard,storage
-  motion 2200
-  rect 2 5.75 20 12.5 2
-  poly 5 9 7.25 9 7.25 13.25 19 13.25 19 15.5 5 15.5 full r=.3 w=0
-  dot 10 10 1
-  key scale 0:1 .1:1 .18:.4 .3:1:out 1:1
-  dot 13.25 10 1
-  key scale 0:1 .2:1 .28:.4 .4:1:out 1:1
-  dot 16.5 10 1
-  key scale 0:1 .3:1 .38:.4 .5:1:out 1:1
+  motion 2400
+  key y 0:0 .2:1:sine .32:-1:in .5:-1 .75:0:sine 1:0
+  rect 2.25 2.5 19.5 9.5 1.5
+  path M5.5 5.25H7.5V7.5H18.75V9.5H5.5z full r=.3 w=0
+  path M5.25 12h13.5l-1 3.5H6.25z body r=.5
+  line 5.25 12 18.75 12 cut only=filled
+  line 7.5 15.5 7.5 22 line
+  line 10.5 15.5 10.5 22 line
+  line 13.5 15.5 13.5 22 line
+  line 16.5 15.5 16.5 22 line
 
 icon coaxial-cable in=technology tags=coax,shielded,antenna-lead,stripped,tv-cable
   motion 2400
@@ -969,18 +984,15 @@ icon coiled-cable in=technology tags=curly-cord,spiral,telephone-cord,stretch,le
 
 icon banana-plug in=technology tags=test-lead,speaker-wire,connector,lab,probe fit=auto
   motion 2000
-  path M11 11V9.5C9 8 9 4.25 11.25 1.75H12.75C15 4.25 15 8 13 9.5V11z full r=.5 w=.5
-  key y 0:0 .1:0 .32:1:sine .46:-.3:in .54:0:sine 1:0
-  line 12 4.5 12 8 cut
-  key y 0:0 .1:0 .32:1:sine .46:-.3:in .54:0:sine 1:0
-  path M8 11H16L15 19.5H9z body r=1.25
-  key y 0:0 .1:0 .32:1:sine .46:-.3:in .54:0:sine 1:0
-  line 8.4 13.75 15.6 13.75
-  key y 0:0 .1:0 .32:1:sine .46:-.3:in .54:0:sine 1:0
-  line 8.7 16.75 15.3 16.75
-  key y 0:0 .1:0 .32:1:sine .46:-.3:in .54:0:sine 1:0
-  line 12 19.5 12 22.5 line
-  key tall 0:1 .1:1 .32:.67:sine .46:1.1:in .54:1:sine 1:1 about=12,22.5
+  path M7 9V6.5C7 5 5.25 4.75 5.25 3S6 .25 7 .25 8.75 1.25 8.75 3 7 5 7 6.5 body
+  key y 0:0 .2:-.75:in .45:-.75 .7:0:sine 1:0
+  rect 4 8 6 9 1.5 full w=0
+  key y 0:0 .2:-.75:in .45:-.75 .7:0:sine 1:0
+  path M17 8V6.5C17 5 15.25 4.75 15.25 3S16 .25 17 .25 18.75 1.25 18.75 3 17 5 17 6.5 body
+  key y 0:0 .1:0 .3:-.75:in .55:-.75 .8:0:sine 1:0
+  rect 14 8 6 9 1.5 body
+  key y 0:0 .1:0 .3:-.75:in .55:-.75 .8:0:sine 1:0
+  path M7 16.5V19a3.25 3.25 0 0 1-3.25 3.25H1.5M17 17V19a3.25 3.25 0 0 0 3.25 3.25H22.5 line held
 
 icon ring-terminal in=technology tags=crimp,lug,connector,eyelet,electrical fit=auto
   motion 2400
@@ -1021,26 +1033,26 @@ icon lever-connector in=technology tags=splice,wire-clamp,electrician,junction,w
   path M14 12.25V6a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 19 6V12.25z body
   key tall 0:1 .2:1 .38:.35:in .6:.35 .76:1:out 1:1 about=16.5,12.25
 
-icon wire-nut in=technology tags=twist-connector,splice,electrician,cap,wiring fit=auto
+icon wire-nut in=technology tags=twist-connector,splice,electrician,cap,wiring
   motion 2400
-  path M10 2.75h4L17 13.5H7z r=1
-  line 10.5 6.5 9.75 10.25
-  line 13.5 6.5 14.25 10.25
-  path M5.75 13.5h12.5 line
-  path M10 13.5V16C10 18.5 7 18.5 7 21.75 line
-  key turn 0:0 .1:0 .26:-8 .42:8 .56:-4 .68:0 1:0 ease=sine about=10,13.5
-  path M14 13.5V16C14 18.5 17 18.5 17 21.75 line
-  key turn 0:0 .1:0 .26:8 .42:-8 .56:4 .68:0 1:0 ease=sine about=14,13.5
+  path M11 .75h2A1.75 1.75 0 0 1 14.7 2.1L17 13H7L9.3 2.1A1.75 1.75 0 0 1 11 .75z body r=.5
+  key y 0:0 .2:0 .45:.75:in .6:.75 .85:0:sine 1:0
+  line 12 5 12 9.75
+  key y 0:0 .2:0 .45:.75:in .6:.75 .85:0:sine 1:0
+  path M9.25 13V16.5C9.25 19 7 19.5 6 21.2M12 13V21.4M14.75 13V16.5C14.75 19 17 19.5 18 21.2 line w=1.6 held
 
 icon heat-shrink in=technology tags=tubing,insulation,splice,wire-repair,sleeve
   motion 2800
-  line 1.5 8 5 8 line
-  line 19.5 8 22.5 8 line
-  path M5 5.25H10C12 5.25 12 2.75 14 2.75H19.5V13.25H14C12 13.25 12 10.75 10 10.75H5z r=.75
-  key tall 0:1 .15:1 .45:.75 .7:.75 .8:1 1:1 about=12,8
-  line 13.75 8 16.5 8
-  path M12.75 2.75c.5 4 6.5 6 6.5 11.5a7.25 7 0 0 1-14.5 0c0-3 1.4-5.1 3-6.25.25 1.75 1 2.75 2.25 3-.4-3.5.75-6.5 2.75-8.25z full w=0 scale=.4 about=5,22.5
-  play flicker times=4
+  path M1.5 18.5H6M18 18.5h4.5 line w=2.2 held
+  path M5.5 15.25c3 0 3.75 1 6.5 1s3.5-1 6.5-1v6.5c-3 0-3.75-1-6.5-1s-3.5 1-6.5 1z r=.5
+  key tall 0:1 .15:1 .45:.8 .7:.8 .8:1 1:1 about=12,18.5
+  path M1.5 1.75h10.75l2.25 1V6.25l-2.25 1H7.5L6.75 11.5H3L3.75 7.25H1.5z full r=.75 w=.5 held
+  path M17 2.5c1.5.9 1.5 2-.1 3.1 line
+  play blink
+  path M20.25 1.5c2.25 1.75 2.25 4.5-.1 6 line
+  play blink delay=.2
+  path M10.5 10.5V13M14 10.5V13 line
+  play blink delay=.4
 
 icon crocodile-clip in=technology tags=alligator-clip,test-lead,clamp,jaw,connector
   motion 2200
@@ -1082,16 +1094,18 @@ icon desoldering-pump in=technology tags=solder-sucker,vacuum,rework,soldering,r
 
 icon soldering-station in=technology tags=iron,temperature,workbench,rework,solder
   motion 2800
-  rect 1.75 9.5 12.5 11 2
-  rect 4.5 12.25 7 3 .5 full w=0
+  rect 1.75 9.5 11 11.5 1.75 held
+  rect 4 12 6.5 2.5 .4 full w=0
   key fade 0:1 .3:1 .34:.3 .4:1 .46:.3 .52:1 1:1
-  dot 8 18 .8
-  path M8 9.5V6.25a3.5 3.5 0 0 1 3.5-3.5H18.75 line
-  rect 17 2.75 3.5 7 1 body over apart
-  key y 0:0 .1:0 .3:-.75:out .5:-.75 .62:0:in 1:0
-  line 18.75 9.75 18.75 13
-  key y 0:0 .1:0 .3:-.75:out .5:-.75 .62:0:in 1:0
-  poly 16.5 15 21.75 15 20.75 20.5 17.5 20.5 r=.75
+  dot 7.25 17.75 1.2 held
+  path M10 9.5V6C10 1.5 19 .5 20.25 4.5 line held
+  path M21 4.25L22.75 5 20.25 11.75 18 11z full r=.5 w=.5
+  key x 0:0 .1:0 .3:.4:out .5:.4 .62:0:in 1:0
+  key y 0:0 .1:0 .3:-1:out .5:-1 .62:0:in 1:0
+  line 19 11.75 17.25 16.5 line
+  key x 0:0 .1:0 .3:.4:out .5:.4 .62:0:in 1:0
+  key y 0:0 .1:0 .3:-1:out .5:-1 .62:0:in 1:0
+  line 14.75 21 22.25 21 line held
 
 icon antistatic-strap in=technology tags=esd,wrist-strap,grounding,static,wristband
   motion 2400
@@ -1135,12 +1149,14 @@ icon pick-and-place in=technology tags=assembly,smt,placement-machine,nozzle,fac
 
 icon ultrasonic-sensor in=technology tags=distance,sonar,range-finder,robotics,echo
   motion 2000
-  rect 1.75 5.25 20.5 11.5 2
-  circle 7 11 3
-  key scale 0:1 .1:1 .18:.8 .26:1.1 .34:.9 .42:1 1:1 ease=sine about=7,11
-  circle 17 11 3
-  key scale 0:1 .4:1 .48:.8 .56:1.1 .64:.9 .72:1 1:1 ease=sine about=17,11
-  line 7.5 16.75 7.5 20 repeat=4 step=3,0
+  rect 1.75 9.5 20.5 9.5 1.5 held
+  circle 7 14.25 2.5 held
+  circle 17 14.25 2.5 held
+  line 7.5 19 7.5 22.25 repeat=4 step=3,0 held
+  path M4.5 6.5a4 4 0 0 1 5 0
+  play radiate by=.85 about=7,12
+  path M2.75 3a8 8 0 0 1 8.5 0
+  play radiate by=.85 about=7,12 delay=.12
 
 icon photoresistor in=technology tags=ldr,light-sensor,light-dependent,component,cds-cell fit=auto
   motion 2400
@@ -1159,12 +1175,14 @@ icon thermistor in=technology tags=temperature-sensor,ntc,circuit-symbol,schemat
   key turn 0:0 .12:0 .34:-9:sine .56:6:sine .74:0:sine 1:0 about=12,12
 
 icon rfid-tag in=technology tags=nfc,smart-label,contactless,antenna-coil,sticker
-  motion 2400
-  rect 2.25 2.25 19.5 19.5 2.5
-  path M10.5 18H18V6H6V14.5H14.5V9.5H9.5 r=1
-  key draw 0:1 .18:2:in .19:0:hold .54:1:out 1:1
-  rect 5 16.4 3.75 3.2 .5 full w=0
-  key scale 0:1 .5:1 .58:1.25:out .7:1:sine 1:1 about=6.9,18
+  motion 2000
+  rect 1.75 7.25 15 15 2.25 held
+  path M4.75 19.25V11.5a1.25 1.25 0 0 1 1.25-1.25h6.5a1.25 1.25 0 0 1 1.25 1.25V18a1.25 1.25 0 0 1-1.25 1.25H8 held
+  rect 7.75 13.25 3 3 .5 full w=0 held
+  path M15.75 4.5a4.75 4.75 0 0 1 3.75 3.75 line
+  play radiate by=.9 about=14,10
+  path M16.5 1.25A8 8 0 0 1 22.75 7.5 line
+  play radiate by=.9 about=14,10 delay=.12
 
 icon piezo-buzzer in=technology tags=beeper,alarm,sounder,component,buzz
   motion 1600
@@ -1207,24 +1225,28 @@ icon lithium-pack in=technology tags=lipo,battery-pack,rechargeable,drone-batter
 
 icon electromagnet in=technology tags=coil,solenoid,magnetism,winding,attract
   motion 2000
-  rect 1.75 4 20.5 5.5 1 held
-  line 9 2.5 7 11 invert held
-  line 12.5 2.5 10.5 11 invert held
-  line 16 2.5 14 11 invert held
-  path M7 11V17.25H8 line
-  key draw 0:0 .3:1 .9:1 1:2:in
-  path M17.5 9.5V17.25H16 line
-  key draw 0:0 .3:1 .9:1 1:2:in
-  rect 8 14.5 8 5.5 1.25 held
+  path M3.5 17.5V10a8.5 8.5 0 0 1 17 0V17.5h-4.75V10a3.75 3.75 0 0 0-7.5 0V17.5z r=.5 held
+  rect 2 9.35 8 1.3 .65 full w=0 held
+  rect 2 12.6 8 1.3 .65 full w=0 held
+  rect 14 9.35 8 1.3 .65 full w=0 held
+  rect 14 12.6 8 1.3 .65 full w=0 held
+  path M12.75 11.5L10.75 15.5h2.5l-2 4.5 line r=.3
+  play blink
+  line 5.9 20.25 5.9 22.25 line
+  key fade 0:1 .1:.1 .3:1 1:1
+  line 18.1 20.25 18.1 22.25 line
+  key fade 0:1 .1:.1 .3:1 1:1
 
-icon servo-motor in=technology tags=rc-servo,actuator,horn,robotics,rotate fit=auto
-  motion 2600
-  rect 4.5 10.25 15 10.5 1.75
-  line 1.75 13.75 22.25 13.75
-  rect 6.5 7 5 3.25 .5 body
-  line 9 7 9 4.25
-  line 3.5 4.25 14.5 4.25 w=1.3
-  key wide 0:1 .1:1 .32:-1 .46:-1 .7:1 1:1 about=9,4.25
+icon servo-motor in=technology tags=rc-servo,actuator,horn,robotics,rotate
+  motion 2800
+  rect 3.5 10 12 11.5 1.25 held
+  rect .75 13 17.5 2.5 .75 full w=0 held
+  rect 7 7 5 3 .5 full w=0 held
+  line 3 4.25 16 4.25 line w=3
+  key wide 0:1 .15:1 .35:-1:sine .55:-1 .75:1:sine 1:1 about=9.5,4.25
+  line 9.5 4.25 9.5 7.5 line w=2 held
+  path M15.5 19.25H21.25V11 line r=1.25 held
+  rect 19.4 6.5 3.7 5.25 .6 full w=0 held
 
 icon stepper-motor in=technology tags=nema,precise,shaft,robotics,actuator
   motion 3000
@@ -1263,20 +1285,17 @@ icon quadcopter in=technology tags=drone-top-view,rotors,four-rotor,aerial,uav
   dot 18 18 1
 
 icon hexacopter in=technology tags=six-rotor,drone,multirotor,aerial,uav
-  line 12 12 12 4.25 repeat=6
-  circle 12 12 3 full
-  line 9.75 4.25 14.25 4.25 line w=1.2 about=12,4.25
-  play spin by=360 about=12,4.25
-  line 16.5 8 21 8 line w=1.2 turn=60 about=18.75,8
-  play spin by=-360 about=18.75,8
-  line 16.5 16 21 16 line w=1.2 turn=120 about=18.75,16
-  play spin by=360 about=18.75,16
-  line 9.75 19.75 14.25 19.75 line w=1.2 about=12,19.75
-  play spin by=-360 about=12,19.75
-  line 3 16 7.5 16 line w=1.2 turn=60 about=5.25,16
-  play spin by=360 about=5.25,16
-  line 3 8 7.5 8 line w=1.2 turn=120 about=5.25,8
-  play spin by=-360 about=5.25,8
+  motion 900
+  path M12 12L2.75 6M12 12L12 4.25M12 12L21.25 6 line held
+  ellipse 12 12.5 4 2.75 full w=0 held
+  line -.25 6 5.75 6 line w=1.3
+  key wide 0:1 .5:.2 1:1 ease=sine about=2.75,6
+  line 9 4.25 15 4.25 line w=1.3
+  key wide 0:1 .5:.2 1:1 ease=sine about=12,4.25 delay=.3
+  line 18.25 6 24.25 6 line w=1.3
+  key wide 0:1 .5:.2 1:1 ease=sine about=21.25,6 delay=.6
+  path M9.5 15.25L7.5 20H5.25M14.5 15.25L16.5 20H18.75 line r=.5 held
+  circle 12 17.75 1.5 held
 
 icon fixed-wing-drone in=technology tags=survey-drone,flying-wing,uav,mapping,unmanned
   motion 2400
@@ -1336,12 +1355,14 @@ icon spray-drone in=technology tags=crop-spraying,agriculture,pesticide,farm-dro
 
 icon gimbal-camera in=technology tags=stabilizer,drone-camera,aerial-photo,tilt,mount fit=auto
   motion 2800
-  line 6.75 2.75 17.25 2.75
-  line 12 2.75 12 5.5
-  path M6.75 15.5H3.75V10.5a5 5 0 0 1 5-5h6.5a5 5 0 0 1 5 5V15.5H17.25 line r=.75
-  circle 12 15.5 5.25
-  circle 12 15.5 1.75
-  key y 0:0 .1:0 .3:1.5 .45:1.5 .66:-1.5 .78:-1.5 .92:0 1:0
+  rect 9 14 4 9.5 1.75 full w=0 held
+  path M11 14V11h9.5V5.5H17 line r=1 held
+  rect 5 2 12 7 2
+  key turn 0:0 .15:0 .35:-14:sine .55:10:sine .75:0:sine 1:0 about=17,5.5
+  circle 9 5.5 1.5
+  key turn 0:0 .15:0 .35:-14:sine .55:10:sine .75:0:sine 1:0 about=17,5.5
+  path M5 3.75L1.75 2.5v6L5 7.25 body r=.5
+  key turn 0:0 .15:0 .35:-14:sine .55:10:sine .75:0:sine 1:0 about=17,5.5
 
 icon nine-volt-battery in=technology tags=9v,block-battery,smoke-alarm-battery,snap-terminals,power fit=auto
   motion 2200

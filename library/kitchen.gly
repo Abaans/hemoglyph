@@ -234,10 +234,16 @@ icon knife-rack in=home tags=magnetic,strip,knives,wall fit=auto
 
 icon peeler in=home tags=vegetable,potato,peel,skin fit=auto
   motion 1900
-  rect 9.25 .75 5.5 11.75 2.75 turn=45
-  line 12 4.25 12 9 turn=45 held
-  path M10.75 12.5h2.5l.5 8.75a1.75 1.75 0 0 1-3.5 0z body r=.5 turn=45
-  path M16 11.75c1.5 0 2.5 1 2.5 2.25s-1.75 2-1.75 3.5 1.5 2.25 3 1.5 line
+  line 12 1.5 12 -3 line w=2.4 turn=45
+  key x 0:0 .15:.6:sine .55:-.6:out .85:0:sine 1:0
+  path M6.75 11.5V6.5a4 4 0 0 1 4-4h2.5a4 4 0 0 1 4 4V11.5 line turn=45
+  key x 0:0 .15:.6:sine .55:-.6:out .85:0:sine 1:0
+  line 6.75 10.25 17.25 10.25 line w=1.6 turn=45
+  key x 0:0 .15:.6:sine .55:-.6:out .85:0:sine 1:0
+  path M7.75 10.75C10.5 9.5 14 13.5 13.75 17.25 13.5 21 9.5 23 6 21.75 2.25 20.5.75 17.25 2 14 3 11.75 5.5 12 7.75 10.75z over held
+  dot 5.5 16 .8 held
+  dot 9 18.5 .8 held
+  path M16.25 15.5c3-.25 5.25.75 5.25 2.75s-1.75 1.75-2 3 1 1.75 2.5 1.5 line
   key draw 0:1 .1:1 .15:0:hold .6:1:out 1:1
 
 icon pizza-cutter in=home tags=wheel,roller,slice,pizza fit=auto
@@ -288,12 +294,13 @@ icon cheese-slicer in=home tags=plane,cheese,shave,server fit=auto
   line 12 14 12 22.25 line w=2.2 turn=45
 
 icon apple-corer in=home tags=apple,slicer,wedge,cutter fit=auto
-  motion 1600
-  play press by=1.5
-  circle 12 12 6.5
-  circle 12 12 1.75 full w=0
-  line 12 5.5 12 9 repeat=6
-  path M6.75 8C3.5 8 2.5 9.75 2.5 12s1 4 4.25 4 line mirror=12
+  motion 2400
+  path M12 9.5c1-.75 2.5-1.25 4-1 2.75.4 4.25 2.5 4.25 5.25 0 3.5-2.75 6-5.5 6-1.25 0-1.75-.5-2.75-.5s-1.5.5-2.75.5c-2.75 0-5.5-2.5-5.5-6 0-2.75 1.5-4.85 4.25-5.25 1.5-.25 3 .25 4 1z body held
+  path M15.25 6.25C15.25 3.5 17.5 2.25 20.25 2.5c0 3-2 4.5-5 3.75z full w=.4 held
+  path M10 23.25V3h4V23.25l-1-1.4-1 1.4-1-1.4z over r=.2
+  key y 0:0 .2:-1:sine .45:0:in 1:0
+  rect 9.4 -4 5.2 8.25 2 full w=0
+  key y 0:0 .2:-1:sine .45:0:in 1:0
 
 icon garlic-press in=home tags=crush,mince,clove,squeeze fit=auto
   motion 1900
@@ -309,29 +316,36 @@ icon garlic-press in=home tags=crush,mince,clove,squeeze fit=auto
   play stream by=0,2.5 delay=.4
 
 icon potato-masher in=home tags=mash,puree,utensil,crush fit=auto
-  motion 1300
-  rect 10.25 2.75 3.5 7.5 1.75 full w=0
-  play press by=1.25
-  path M4.5 19.25V14.5a4 4 0 0 1 4-4h7a4 4 0 0 1 4 4v4.75a1.5 1.5 0 0 1-3 0V17.5a1.5 1.5 0 0 0-3 0v1.75a1.5 1.5 0 0 1-3 0V17.5a1.5 1.5 0 0 0-3 0v1.75a1.5 1.5 0 0 1-3 0z line
-  play press by=1.25
+  motion 1500
+  rect 6 .25 12 3 1.5 full w=0
+  play press by=1.5
+  line 12 3 12 6 line w=2
+  play press by=1.5
+  path M2.75 11.5C2.75 7.5 7 6 12 6S21.25 7.5 21.25 11.5V14a1.85 1.75 0 0 1-3.7 0V12.25a1.85 1.75 0 0 0-3.7 0V14a1.85 1.75 0 0 1-3.7 0V12.25a1.85 1.75 0 0 0-3.7 0V14a1.85 1.75 0 0 1-3.7 0z line
+  play press by=1.5
+  path M1.5 23c0-1.75 1.75-3 3.75-2.75 1-1.25 3.5-1.25 4.75-.25 1.5-1 4-1 5.25.25 2.5-.75 7.25.25 7.25 2.75z full r=.4 w=.5 held
 
 icon nutcracker in=home tags=walnut,crack,nut,lever fit=auto
-  motion 1700
-  path M11 3.5C7.75 5 6.5 7.25 6.75 10c.25 3.5-1.25 7-2.5 11.25 line w=1.5
-  key turn 0:0 .3:-5 .4:-5 .5:0:sine 1:0 about=12,3.5
-  path M13 3.5c3.25 1.5 4.5 3.75 4.25 6.5-.25 3.5 1.25 7 2.5 11.25 line w=1.5
-  key turn 0:0 .3:5 .4:5 .5:0:sine 1:0 about=12,3.5
-  dot 12 3.5 1.5
-  path M12 7c2 1 2.75 2.25 2.75 3.75a2.75 2.75 0 0 1-5.5 0C9.25 9.25 10 8 12 7z full w=0
-  play shake by=.5 during=.3,.7
+  motion 1900
+  path M7 7.5V1.5h2.5l1 1.25L12 1.25l1.5 1.5 1-1.25H17V7.5z full r=.4 w=.75 held
+  path M6.5 7.5V19.5H17.5V7.5z r=.75 held
+  dot 9.5 9.9 .85 held
+  dot 14.5 9.9 .85 held
+  path M12 12.25c-1.75-.5-3.5 0-4.25 1.5 1.75.75 3.5.25 4.25-.5.75.75 2.5 1.25 4.25.5-.75-1.5-2.5-2-4.25-1.5z full w=.3 held
+  path M8.75 15.5h6.5v4h-6.5z full w=0
+  key y 0:0 .2:-.75:sine .4:0:in .5:-.75:sine .7:0:in 1:0
+  line 10.9 15.5 10.9 19.5 cut w=.65
+  line 13.1 15.5 13.1 19.5 cut w=.65
+  path M2.5 22.75v-1.5a1.75 1.75 0 0 1 1.75-1.75h15.5a1.75 1.75 0 0 1 1.75 1.75v1.5 line w=1.2 held
 
 icon meat-tenderizer in=home tags=mallet,hammer,steak,pound fit=auto
-  motion 1300
-  path M3 3.75h7.5v10.5L9.25 12.5 8 14.25 6.75 12.5 5.5 14.25 4.25 12.5 3 14.25z body r=.5
-  play strike by=9 about=21.25,8
-  rect 10.5 6.25 10.75 3.5 1.75 body
-  play strike by=9 about=21.25,8
-  path M4 17h10a2.25 2.25 0 0 1 0 4.25H4a2.1 2.1 0 0 1 0-4.25z full w=0
+  motion 1500
+  path M3.5 2h7.5v8.25l-1.25 1.75-1.25-1.75-1.25 1.75L6 10.25 4.75 12 3.5 10.25z full r=.3 w=.6
+  play strike by=10 about=22,6
+  line 11 5.5 22 5.5 line w=2
+  play strike by=10 about=22,6
+  path M2 18.75c0-2.25 2.25-4 5-3.75s4.5.5 6.75.25 3.25.75 4.5 1.75l1-.5a1.5 1.5 0 1 1 1.5 1.75 1.5 1.5 0 1 1-1.75 1.75l-1.25-.25C16.25 22 13.5 23 9 23S2 21.25 2 18.75z body r=.3 held
+  line 6 18.75 11.5 18.75 held
 
 icon fork in=home tags=cutlery,eat,dining,utensil fit=auto
   motion 1500
@@ -347,15 +361,14 @@ icon spork in=home tags=spoon,fork,camping,cutlery fit=auto
   line 12 12 12 23 line w=1.4 turn=45
 
 icon slotted-spoon in=home tags=drain,serving,utensil,strain fit=auto
-  motion 1500
-  ellipse 12 6.25 4.25 5.75 turn=45
-  line 12 12 12 23.25 line w=1.4 turn=45
-  line 10.6 4.25 10.6 8.25 turn=45 held
-  line 13.4 4.25 13.4 8.25 turn=45 held
-  line 13.75 15.75 13.75 17.75 line
-  play drip by=3.5
-  line 18.5 15.75 18.5 17.75 line
-  play drip by=3.5 delay=.45
+  motion 1700
+  path M12 -1.5C15.75-1.5 17.5 1.25 17.5 4.5 17.5 8 15 11.25 12 11.25S6.5 8 6.5 4.5C6.5 1.25 8.25-1.5 12-1.5z turn=45 held
+  line 12 11.25 12 25 line w=1.5 turn=45 held
+  rect 8.6 1.75 1.5 5 .75 full w=0 turn=45 held
+  rect 11.25 1.5 1.5 6.5 .75 full w=0 turn=45 held
+  rect 13.9 1.75 1.5 5 .75 full w=0 turn=45 held
+  use drinks-drop at=4.5,13
+  play drip by=3
 
 icon silicone-spatula in=home tags=scraper,rubber,bowl,batter fit=auto
   motion 1700
@@ -364,46 +377,49 @@ icon silicone-spatula in=home tags=scraper,rubber,bowl,batter fit=auto
   line 12 11.5 12 22.75 line w=1.9 turn=45
 
 icon tongs in=home tags=grip,serve,salad,barbecue fit=auto
-  motion 1500
-  path M12 20.25C8.25 17 5.75 13 6 8.5 line w=1.5
-  key turn 0:0 .25:9 .5:9 .7:0:sine 1:0 about=12,20.25
-  path M12 20.25c3.75-3.25 6.25-7.25 6-11.75 line w=1.5
-  key turn 0:0 .25:-9 .5:-9 .7:0:sine 1:0 about=12,20.25
-  path M4 3.75l1.5.9L7 3.75l1.5.9v3.1a2.25 2.25 0 0 1-4.5 0z full r=.4
-  key turn 0:0 .25:9 .5:9 .7:0:sine 1:0 about=12,20.25
-  path M20 3.75l-1.5.9-1.5-.9-1.5.9v3.1a2.25 2.25 0 0 0 4.5 0z full r=.4
-  key turn 0:0 .25:-9 .5:-9 .7:0:sine 1:0 about=12,20.25
+  motion 1800
+  path M12 -1.5L8 14.5 line w=2.2 turn=35 about=12,12
+  key turn 0:0 .2:5:sine .45:0:in 1:0 about=19,1
+  path M12 -1.5L16 14.5 line w=2.2 turn=35 about=12,12
+  key turn 0:0 .2:-5:sine .45:0:in 1:0 about=19,1
+  path M6 14.5h4.25l.5 5.5-1.5 4.5-1.25-1-1.25 1L5.25 20z full r=.4 w=.5 turn=35 about=12,12
+  key turn 0:0 .2:5:sine .45:0:in 1:0 about=19,1
+  path M18 14.5h-4.25l-.5 5.5 1.5 4.5 1.25-1 1.25 1L18.75 20z full r=.4 w=.5 turn=35 about=12,12
+  key turn 0:0 .2:-5:sine .45:0:in 1:0 about=19,1
+  circle 12 -1.75 1.75 body over turn=35 about=12,12 held
 
 icon skimmer in=home tags=strainer,spider,frying,wire fit=auto
-  motion 1500
-  circle 12 6.5 6 turn=45
-  line 12 12.5 12 23.5 line w=1.4 turn=45
-  line 10 .8 10 12.2 turn=45
-  line 14 .8 14 12.2 turn=45
-  line 6.3 6.5 17.7 6.5 turn=45
-  line 13 17 13 19 line
-  play drip by=3
-  line 18.5 17 18.5 19 line
-  play drip by=3 delay=.45
+  motion 1700
+  circle 16 8 6.5 held
+  line 11.4 12.6 2.25 21.75 line w=1.5 held
+  dot 16 8 .95 held
+  dot 16 4.75 .95 about=16,8 repeat=6 held
+  line 13.5 18 13.5 20 line
+  play drip by=2.5
+  line 18 18 18 20 line
+  play drip by=2.5 delay=.45
 
 icon pasta-server in=home tags=spaghetti,scoop,noodle,utensil fit=auto
-  motion 1600
-  key turn 0:0 .3:-8 .7:5 .9:0 1:0 ease=sine about=4,20
-  path M7.75 4.75h8.5v3.5c0 2.5-1.75 4-4.25 4s-4.25-1.5-4.25-4z body r=.75 turn=45
-  line 8.5 4.75 8.5 1 line turn=45
-  line 12 4.75 12 1 line turn=45
-  line 15.5 4.75 15.5 1 line turn=45
-  dot 12 8.25 1.3 turn=45
-  line 12 12.25 12 23 line w=1.4 turn=45
+  motion 2000
+  line 11 5 22.5 1.5 line w=1.6 held
+  path M2 9.5V7.5C2 5 4.25 3.5 7 3.5h4c2 0 3.25 1 3.25 2.75V9.5z full r=.5 w=.5 held
+  line 2.75 9 2.75 12.25 line w=1.2 held
+  line 9.75 9 9.75 12.25 line w=1.2 held
+  line 13.5 9 13.5 12.25 line w=1.2 held
+  path M4.5 9.5V12C4.5 15 2.5 16 3.25 19S7 22.5 7 19.5 5.75 15 8 12V9.5 line
+  key x 0:0 .25:-.5 .5:.5 .75:-.3 1:0 ease=sine
+  path M11.5 9.5V12C10 15 12 16.5 11 19.5s2.5 3.75 4 1.5 line
+  key x 0:0 .25:-.5 .5:.5 .75:-.3 1:0 ease=sine
 
 icon basting-brush in=home tags=silicone,glaze,barbecue,pastry fit=auto
   motion 1700
-  key turn 0:0 .2:8 .45:-8 .7:5 .9:0 1:0 ease=sine about=4,20
-  line 8.75 1 8.75 6 line turn=45
-  line 12 1 12 6 line turn=45
-  line 15.25 1 15.25 6 line turn=45
-  rect 7.5 6 9 3.75 1 full turn=45
-  path M10.5 9.75h3l.5 11.5a2 2 0 0 1-4 0z body r=.5 turn=45
+  line 21.5 1 17.5 5 line w=2.4
+  key x 0:0 .2:1 .45:-1 .7:1 .9:0 1:0 ease=sine
+  path M14 3L19.5 8.5 17.75 10.25 12.25 4.75z full r=.4 w=.5
+  key x 0:0 .2:1 .45:-1 .7:1 .9:0 1:0 ease=sine
+  path M10.75 7L15.5 11.75 14.25 14.5C10.75 14.5 7.5 11.75 7.75 8.25z full r=.4 w=.75
+  key x 0:0 .2:1 .45:-1 .7:1 .9:0 1:0 ease=sine
+  path M2.25 19.25c0-2.25 2.25-4 5-3.75 2 .2 3.25 1.75 5.25 1.75s5.5 0 6.75 1l1-.5a1.5 1.5 0 1 1 1.5 1.75 1.5 1.5 0 1 1-1.75 1.75l-1.25-.25C17 22.25 14 23.25 9.5 23.25 5 23.25 2.25 21.75 2.25 19.25z body r=.3 held
 
 icon turkey-baster in=home tags=roast,bulb,juice,pipette fit=auto
   motion 1800
@@ -417,12 +433,11 @@ icon turkey-baster in=home tags=roast,bulb,juice,pipette fit=auto
 
 icon meat-thermometer in=home tags=probe,temperature,roast,doneness fit=auto
   motion 2600
-  path M3.25 19.25c0-4.75 3-7.75 7.25-7.75s7.25 3 7.25 7.75z r=.5
-  line 2 19.25 20 19.25 line
-  circle 17 6 3.75
-  line 17 6 17 4.4
-  key turn 0:0 .1:-80:sine .7:0:out .8:4:sine .9:0:sine 1:0 about=17,6
-  line 14.7 8.95 10.75 14.75
+  path M2.75 17.5c0-3.5 3.25-5.75 7.25-5.75 4.5 0 6.75 1.75 8 4.5l1.75-.5a1.5 1.5 0 1 1 1.6 1.9 1.5 1.5 0 1 1-1.75 1.75l-1.35-.4C17 21 14 22.25 10 22.25 5.5 22.25 2.75 20.5 2.75 17.5z body r=.3 held
+  line 7.5 6 11.5 16.5 over held
+  circle 6.5 5.25 4.25 over held
+  line 6.5 5.25 4.75 3.5
+  key turn 0:0 .15:0 .6:90:out .85:90 1:0:sine about=6.5,5.25
 
 icon funnel in=home tags=pour,oil,bottle,filter fit=auto
   motion 1500
@@ -475,42 +490,40 @@ icon can-opener in=home tags=tin,lid,cutter,crank fit=auto
 
 icon measuring-spoons in=home tags=teaspoon,tablespoon,baking,set fit=auto
   motion 1700
-  line 2 3 22 3 line held
-  line 5.5 3 5.5 14 line w=1.75
-  play ring by=7 about=5.5,3
-  circle 5.5 17.25 3.75
-  play ring by=7 about=5.5,3
-  line 14 3 14 12 line w=1.75
-  play ring by=7 about=14,3 delay=.05
-  circle 14 14.5 2.75
-  play ring by=7 about=14,3 delay=.05
-  line 20.25 3 20.25 10 line w=1.75
-  play ring by=7 about=20.25,3 delay=.1
-  dot 20.25 11.5 2
-  play ring by=7 about=20.25,3 delay=.1
+  line 12 3 12 13.5 line w=1.5 turn=38 about=12,3
+  play ring by=5 about=12,3
+  circle 12 17.25 3.75 turn=38 about=12,3
+  play ring by=5 about=12,3
+  line 12 3 12 14 line w=1.5
+  play ring by=5 about=12,3 delay=.04
+  circle 12 17 3
+  play ring by=5 about=12,3 delay=.04
+  line 12 3 12 14 line w=1.5 turn=-35 about=12,3
+  play ring by=5 about=12,3 delay=.08
+  circle 12 16.25 2.25 turn=-35 about=12,3
+  play ring by=5 about=12,3 delay=.08
+  dot 12 3 2 held
 
 icon citrus-juicer in=home tags=lemon,squeezer,reamer,orange fit=auto
   motion 1900
-  path M4 14.5h16c0 3.5-2.5 6-5.5 6h-5C6.5 20.5 4 18 4 14.5z
-  path M20 15.25h1.25a1.5 1.5 0 0 1 0 3h-2.4 line
-  path M8 14.5c.5-1.5 2-2 4-2s3.5.5 4 2z full w=0
-  path M5.5 9a6.5 6.5 0 0 1 13 0z body
-  key turn 0:0 .15:-8 .35:8 .55:-8 .75:0 1:0 ease=sine about=12,9
-  key y 0:0 .15:1 .65:1 .8:0 1:0 ease=sine
-  line 12 9 12 5.75
-  key turn 0:0 .15:-8 .35:8 .55:-8 .75:0 1:0 ease=sine about=12,9
-  key y 0:0 .15:1 .65:1 .8:0 1:0 ease=sine
+  path M2.75 16.5h16c0 3.25-2 5-4.75 5H7.5c-2.75 0-4.75-1.75-4.75-5z r=.5 held
+  path M17.75 19.25L22.25 18.5 line held
+  path M6.25 16.5c.75-4 2-6 4.5-6s3.75 2 4.5 6 body held
+  line 1 16.5 19.5 16.5 cut only=filled w=1.6 held
+  line 10.75 16.5 10.75 13.25 only=outline,duo held
+  use drinks-slice at=-1.25,-4.5
+  key turn 0:0 .15:-10 .35:10 .55:-10 .75:0 1:0 ease=sine about=10.75,7.5
 
 icon salad-spinner in=home tags=lettuce,dry,bowl,crank fit=auto
-  motion 1500
-  path M4 10.5h16l-1.25 8a2.75 2.75 0 0 1-2.75 2.25H8a2.75 2.75 0 0 1-2.75-2.25z r=.5
-  path M4.75 10.5C5.25 8.25 8 7 12 7s6.75 1.25 7.25 3.5 body
-  line 2.75 10.5 21.25 10.5 line
-  line 12 7 12 4.25 line
-  line 12 4.25 16 4.25 line w=1.5
-  key wide 0:1 .15:0 .3:-1 .45:0 .6:1 1:1 ease=sine about=12,4.25
-  path M7.5 15.25c1.5-1.5 3-1.5 4.5 0s3 1.5 4.5 0
-  play flow during=0,.7
+  motion 1700
+  path M3 11h18l-1 7.5a2.75 2.75 0 0 1-2.75 2.5H6.75A2.75 2.75 0 0 1 4 18.5z r=.5 held
+  rect 2 10.35 20 1.3 .65 full w=0 held
+  path M8 18c-1.5-1.5-.75-3.25.5-3.25.25-1.25 2-1.75 3-.75 1-1 2.75-.5 3.25.75 1.75 0 2.5 1.75 1.25 3.25z full w=.4
+  key x 0:0 .25:-1.25 .5:1.25 .75:-1 1:0 ease=sine
+  path M7.5 10.25a4.5 3 0 0 1 9 0 full w=0 held
+  line 12 8 12 5.5 line held
+  path M12 5H18V2 line r=.4 w=1.75
+  key wide 0:1 .2:0 .4:-1 .6:0 .8:1 1:1 ease=sine about=12,5
 
 icon mixing-bowl in=home tags=batter,whisk,baking,stir fit=auto
   motion 1200
@@ -542,30 +555,31 @@ icon egg-cup in=home tags=boiled-egg,breakfast,soft-boiled,holder fit=auto
 
 icon butter-dish in=home tags=butter,cover,table,dairy fit=auto
   motion 3000
-  path M5.5 19V12a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3v7z apart
-  key y 0:0 .25:-3.5:sine .6:-3.5 .85:0:in 1:0
-  path M10 9V8a1.25 1.25 0 0 1 1.25-1.25h1.5A1.25 1.25 0 0 1 14 8v1 line apart
-  key y 0:0 .25:-3.5:sine .6:-3.5 .85:0:in 1:0
-  rect 8.5 14.5 7 4.5 .75 full w=0
-  line 3 19 21 19 line
+  path M4.5 10.5V8a3.5 3.5 0 0 1 3.5-3.5h8A3.5 3.5 0 0 1 19.5 8v2.5z body r=.5 apart
+  key y 0:0 .25:-1.5:sine .6:-1.5 .85:0:in 1:0
+  line 10.5 2 13.5 2 line w=1.5 apart
+  key y 0:0 .25:-1.5:sine .6:-1.5 .85:0:in 1:0
+  line 12 2 12 4.5 line
+  key y 0:0 .25:-1.5:sine .6:-1.5 .85:0:in 1:0
+  rect 5 14 8.5 7.25 .5 full w=0 held
+  rect 15.25 14 2.75 7 .5 full w=0 turn=16 about=16.5,20 held
+  line 2.25 21.25 21.75 21.25 line held
 
 icon egg-beater in=home tags=rotary,whisk,crank,mixer fit=auto
   motion 1200
-  rect 8 1 8 2.75 1.375 full w=0 held
-  line 12 3 12 12 line held
-  gear 12 7.75 3.5 2.6 8 full r=.4 w=0
-  play spin about=12,7.75
-  line 12 7.75 18.5 7.75 line
-  play spin about=12,7.75
-  dot 18.5 7.75 1.4
-  play spin about=12,7.75
-  line 7.25 12.25 16.75 12.25 line held
-  ellipse 7.25 17.5 3.25 5.25 line
-  key wide 0:1 .25:.5:sine .5:1:sine .75:.5:sine 1:1:sine about=7.25,17
-  line 7.25 12.25 7.25 22.75 line held
-  ellipse 16.75 17.5 3.25 5.25 line
-  key wide 0:1 .25:.5:sine .5:1:sine .75:.5:sine 1:1:sine about=16.75,17
-  line 16.75 12.25 16.75 22.75 line held
+  rect 9.75 -1 4.5 4.75 2 full w=0 held
+  line 12 3 12 11 line w=1.2 held
+  gear 12 7.5 3.6 2.7 9 full r=.3 w=0
+  play spin about=12,7.5
+  line 12 7.5 18.75 7.5 line
+  play spin about=12,7.5
+  dot 19 7.5 1.5
+  play spin about=12,7.5
+  line 8.25 11.5 15.75 11.5 line held
+  ellipse 8.25 17.25 2.75 5.75 line
+  key wide 0:1 .25:.5:sine .5:1:sine .75:.5:sine 1:1:sine about=8.25,17
+  ellipse 15.75 17.25 2.75 5.75 line
+  key wide 0:1 .25:.5:sine .5:1:sine .75:.5:sine 1:1:sine about=15.75,17
 
 icon cutlery-crossed in=home tags=restaurant,food,dining,fork,knife fit=auto
   motion 1700
@@ -607,22 +621,20 @@ icon cutlery-tray in=home tags=drawer,organizer,silverware,storage fit=auto
   key y 0:0 .4:0 .52:-.9:out .64:0:in 1:0
 
 icon ice-cube-tray in=home tags=ice,freezer,cubes,mould fit=auto
-  motion 2000
-  rect 2.75 5 18.5 14 2.5
-  play shake by=.7 during=0,.35
-  rect 5.75 8 3 3 .75 full w=0
-  play shake by=.7 during=0,.35
-  rect 10.5 8 3 3 .75 full w=0
-  play shake by=.7 during=0,.35
-  rect 15.25 8 3 3 .75 full w=0
-  play shake by=.7 during=0,.35
-  key y 0:0 .35:0 .5:-2.5:throw .65:0:fall 1:0
-  rect 5.75 13 3 3 .75 full w=0
-  play shake by=.7 during=0,.35
-  rect 10.5 13 3 3 .75 full w=0
-  play shake by=.7 during=0,.35
-  rect 15.25 13 3 3 .75 full w=0
-  play shake by=.7 during=0,.35
+  motion 2400
+  path M6.25 10.5H23L18 21.5H1.25z body r=1 held
+  poly 7.75 13 10.75 13 9.75 15.25 6.75 15.25 full r=.3 w=0 held
+  poly 12.75 13 15.75 13 14.75 15.25 11.75 15.25 full r=.3 w=0 held
+  poly 17.5 13 20.25 13 19.25 15.25 16.5 15.25 full r=.3 w=0 held
+  poly 6 17 9 17 8 19.25 5 19.25 full r=.3 w=0 held
+  poly 11 17 14 17 13 19.25 10 19.25 full r=.3 w=0 held
+  poly 15.75 17 18.5 17 17.5 19.25 14.75 19.25 full r=.3 w=0 held
+  ngon 11.75 3.75 4.25 6 r=.5 apart
+  key y 0:0 .2:1.75:fall .3:0:throw .45:0 1:0
+  path M8.07 1.63L11.75 3.75 15.43 1.63 r=.3
+  key y 0:0 .2:1.75:fall .3:0:throw .45:0 1:0
+  line 11.75 3.75 11.75 8
+  key y 0:0 .2:1.75:fall .3:0:throw .45:0 1:0
 
 icon slow-cooker in=home tags=crock,stew,electric,appliance fit=auto
   motion 3000
@@ -650,13 +662,19 @@ icon rice-cooker in=home tags=rice,steam,asian,appliance fit=auto
   play rise by=2 delay=.4
 
 icon air-fryer in=home tags=fry,crispy,basket,appliance fit=auto
-  motion 3000
-  path M4.75 11.5V8a5.25 5.25 0 0 1 5.25-5.25h4A5.25 5.25 0 0 1 19.25 8v3.5z body
-  path M4.75 11.5h14.5v7a2.75 2.75 0 0 1-2.75 2.75h-9A2.75 2.75 0 0 1 4.75 18.5z
-  line 4 11.5 20 11.5 cut only=filled
-  path M9.5 7.25c1.25-1 2.5-1 3.75 0s2.25.75 3 0
-  play flow during=0,.7
-  path M10 11.5V15.5a2 2 0 0 0 4 0v-4 full w=0
+  motion 2600
+  path M7 1.25h10a4.5 4.5 0 0 1 4.5 4.5L22.5 19.5a2.5 2.5 0 0 1-2.5 2.75H4a2.5 2.5 0 0 1-2.5-2.75L2.5 5.75A4.5 4.5 0 0 1 7 1.25z body held
+  dot 8.75 4 .9 held
+  line 12 4 15.75 4 held
+  path M4.5 14h15l.5 5.5H4z full r=.5 w=0 held
+  line 9.25 16.75 14.75 16.75 cut only=outline,duo w=1.4 held
+  line 9.25 16.75 14.75 16.75 line only=filled w=1.5 held
+  line 7.75 10.9 7.75 8.1 w=1.75
+  key y 0:0 .1:-.75:out .25:0:in 1:0
+  line 12 10.9 12 7.5 w=1.75
+  key y 0:0 .14:-.75:out .3:0:in 1:0
+  line 16.25 10.9 16.25 7.5 w=1.75
+  key y 0:0 .08:-.75:out .22:0:in 1:0
 
 icon toaster-oven in=home tags=mini-oven,bake,countertop,appliance fit=auto
   motion 2200
@@ -683,34 +701,37 @@ icon waffle-maker in=home tags=waffle,iron,breakfast,press fit=auto
 
 icon hand-mixer in=home tags=beaters,electric,baking,whisk fit=auto
   motion 900
-  path M5.75 6c0-2.25 1-3.25 2.75-3.25h6.75c1.75 0 2.75 1 2.75 3.25 line
-  path M3.5 6h13.5c2.25 0 4.25 1.5 4.25 3.25S19.25 12.5 17 12.5H5.75A2.25 2.25 0 0 1 3.5 10.25z r=1
-  line 14.5 9.25 17.25 9.25
-  path M7 12.5v1.75c-2 1.25-2.5 2.5-2.5 4a2.5 3 0 0 0 5 0c0-1.5-.5-2.75-2.5-4 line
-  key wide 0:1 .25:.4 .5:1 .75:.4 1:1 ease=sine about=7,17
-  path M13 12.5v1.75c-2 1.25-2.5 2.5-2.5 4a2.5 3 0 0 0 5 0c0-1.5-.5-2.75-2.5-4 line
-  key wide 0:1 .25:.4 .5:1 .75:.4 1:1 ease=sine about=13,17
+  path M6.5 3.5c0-2 1-3 2.75-3h5C16 .5 17 1.5 17 3.5 line held
+  path M4 3.5h13a2.75 2.75 0 0 1 0 5.5H4z body r=1 held
+  path M8 9V11C6 12 5.5 14 5.5 15.75a2.5 3.25 0 0 0 5 0C10.5 14 10 12 8 11 line
+  key wide 0:1 .25:.4 .5:1 .75:.4 1:1 ease=sine about=8,16
+  path M15 9V11C13 12 12.5 14 12.5 15.75a2.5 3.25 0 0 0 5 0C17.5 14 17 12 15 11 line
+  key wide 0:1 .25:.4 .5:1 .75:.4 1:1 ease=sine about=15,16
+  path M2.5 15.5C2.5 20.5 5 23 8.5 23h6c3.5 0 6-2.5 6-7.5 line held
 
 icon immersion-blender in=home tags=stick,hand-blender,soup,puree fit=auto
   motion 700
-  poly 8.25 2.75 15.75 2.75 14.5 11 9.5 11 r=1.5
-  play vibrate by=.35 times=4
-  line 12 5.75 12 7.5
-  play vibrate by=.35 times=4
-  line 12 11 12 16 line w=2
-  play vibrate by=.35 times=4
-  path M7.5 20.25c0-2.75 1.75-4.25 4.5-4.25s4.5 1.5 4.5 4.25z body
-  play vibrate by=.35 times=4
+  path M9.75.5h4.5v6.5l-1.25 2h-2l-1.25-2z body r=1
+  play vibrate by=.55 times=4
+  line 12 3.5 12 4.75
+  play vibrate by=.55 times=4
+  line 12 9 12 16 line w=1.75
+  play vibrate by=.55 times=4
+  path M9 19.25c0-2 1-3.25 3-3.25s3 1.25 3 3.25z full w=.5
+  play vibrate by=.55 times=4
+  path M5.75 11V20a2.75 2.75 0 0 0 2.75 2.75h7A2.75 2.75 0 0 0 18.25 20V11 line held
+  path M18.25 13h1.25a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-1.25 line held
 
 icon food-processor in=home tags=chopper,blades,puree,appliance fit=auto
   motion 900
-  path M5.25 6.5h13.5l-1.25 8.75h-11z r=.75
-  path M9.5 6.5V3.25h4.25V6.5 line r=1
-  path M6.5 15.25h11c1.25.75 2 2.25 2 4a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2c0-1.75.75-3.25 2-4z
-  line 5 15.25 19 15.25 cut only=filled
-  path M8.75 12.25L12 11l3.25 1.25
-  key wide 0:1 .25:0 .5:-1 .75:0 1:1 ease=sine about=12,11
-  dot 12 18.25 1
+  path M4 5h12.5l-1 11H5z body r=.75 held
+  path M16.25 7.25H18.5a2 2 0 0 1 2 2v2.5a2 2 0 0 1-2 2H15.75 line held
+  path M8 5V1.75h4.5V5 body held
+  line 2.75 5 17.75 5 line w=1.75 held
+  path M3 22.5l.75-5a1.5 1.5 0 0 1 1.5-1.25h10a1.5 1.5 0 0 1 1.5 1.25l.75 5z full r=.5 w=.5 held
+  dot 10.25 19.5 1.2 cut held
+  path M10.25 11.75C8.5 9 6.75 9 6 9.5 6.25 12 8.25 13.25 10.25 13.25S14 12.75 14.5 10C13 9.75 12 10.25 10.25 11.75z full r=.3 w=.4
+  key wide 0:1 .25:.2 .5:-1 .75:.2 1:1 ease=sine about=10.25,12
 
 icon bread-maker in=home tags=bread,dough,baking,machine fit=auto
   motion 3000
@@ -774,13 +795,13 @@ icon fridge-open in=home tags=refrigerator,food,shelves,open-door fit=auto
 
 icon dish-rack in=home tags=drying,plates,drainer,washing-up fit=auto
   motion 1700
-  circle 15.75 8.75 5.25
-  circle 8.25 8.75 5.25 over
-  circle 8.25 8.75 2
-  path M2.75 14h18.5v2.5a1.75 1.75 0 0 1-1.75 1.75h-15a1.75 1.75 0 0 1-1.75-1.75z over r=.5
-  dot 8 21.25 .9
+  ellipse 6 9 2 6.25 body turn=14 held
+  ellipse 11.25 9 2 6.25 body over turn=14 held
+  ellipse 16.5 9 2 6.25 body over turn=14 held
+  path M2.25 12V17a1.25 1.25 0 0 0 1.25 1.25h17A1.25 1.25 0 0 0 21.75 17V12 line held
+  dot 7 21.5 .9
   play drip by=2
-  dot 15.5 21.25 .9
+  dot 13.5 21.5 .9
   play drip by=2 delay=.45
 
 icon spice-rack in=home tags=seasoning,jars,shelf,herbs fit=auto
@@ -799,16 +820,20 @@ icon spice-rack in=home tags=seasoning,jars,shelf,herbs fit=auto
 
 icon meat-grinder in=home tags=mincer,mince,crank,sausage fit=auto
   motion 1600
-  path M7.5 3.75h8.5l-1.75 4.5h2V14H5.75a1.5 1.5 0 0 1-1.5-1.5V9.75a1.5 1.5 0 0 1 1.5-1.5h3.5z r=.5
-  line 10.75 14 10.75 21.25 line w=1.75
-  line 8 21.25 13.5 21.25 line
-  line 16.25 11.25 19 11.25 line
-  line 19 11.25 19 16.5 line
-  key tall 0:1 .2:0 .4:-1 .6:0 .8:1 1:1 ease=sine about=19,11.25
-  dot 4.75 17 .9
-  play stream by=0,3.5
-  dot 6.75 18.5 .9
-  play stream by=0,3.5 delay=.5
+  path M8.5 2h9.5l-1.75 5.25h2.5V14.5H9V7.25h1.5z body r=.5 held
+  rect 6.75 6 2.5 9.75 .75 full w=0 held
+  path M14.5 14.5V22M11.5 22H17.5 line held
+  path M18.75 11h3v6 line r=.5
+  key tall 0:1 .2:0 .4:-1 .6:0 .8:1 1:1 ease=sine about=21.75,11
+  dot 21.75 17.5 1.4
+  key y 0:0 .2:-6.5 .4:-13 .6:-6.5 .8:0 1:0 ease=sine
+  line 1.5 8 4.75 8 line
+  play stream by=-2,.5
+  line 2 11 4.75 11 line
+  play stream by=-2,.5 delay=.4
+  line 1.5 14 4.75 14 line
+  play stream by=-2,.5 delay=.7
+  path M1.5 21.75c0-1.5 1-2.25 2.25-2.25.5-1 1.25-1.5 2.25-1.5s1.75.5 2 1.5c1.25 0 2 .75 2 2.25z full w=.4 held
 
 icon pasta-machine in=home tags=noodles,roller,dough,crank fit=auto
   motion 1600
@@ -840,14 +865,17 @@ icon rotisserie in=home tags=chicken,spit,roast,grill fit=auto
   play flicker by=.18 times=2 about=17,22.5 delay=.35
 
 icon juice-extractor in=home tags=juicer,fresh,fruit,appliance fit=auto
-  motion 2200
-  path M5.75 7V2.75h4.5V7 line
-  path M2.75 11c0-2.5 1.75-4 5.25-4s5.25 1.5 5.25 4v7.75a2.5 2.5 0 0 1-2.5 2.5h-5.5a2.5 2.5 0 0 1-2.5-2.5z body
-  line 2.75 11 13.25 11
-  line 13.25 9.5 18.25 9.5 line w=1.5
-  dot 18.25 12.25 1
-  play drip by=3
-  path M15.5 15.25h5.75l-.5 5a1 1 0 0 1-1 1H17a1 1 0 0 1-1-1z full w=0
+  motion 2600
+  circle 7 3.5 2.9
+  key y 0:0 .2:-.75:sine .4:.75:in .7:.75 .85:0:sine 1:0
+  path M7.25.6C8-1.5 9.5-2 11-1.75 10.75 0 9.25 1 7.25.6z full w=.3
+  key y 0:0 .2:-.75:sine .4:.75:in .7:.75 .85:0:sine 1:0
+  path M3.5 9.75V8h7v1.75 line r=.5 held
+  path M1.75 11.75a2 2 0 0 1 2-2h6.5a2 2 0 0 1 2 2V20.5a1.75 1.75 0 0 1-1.75 1.75H3.5A1.75 1.75 0 0 1 1.75 20.5z held
+  path M12.25 12.25h4.5V13.75 line r=.5 w=1.4 held
+  path M14 16h7.75l-.6 5.25a1 1 0 0 1-1 .9h-4.55a1 1 0 0 1-1-.9z held
+  line 14.3 18.75 21.45 18.75
+  key y 0:0 .3:0 .35:1.25:hold .8:0 1:0
 
 icon cookie-jar in=home tags=biscuit,treats,storage,ceramic fit=auto
   motion 2800
@@ -896,18 +924,22 @@ icon food-container in=home tags=leftovers,lunch,meal-prep,box fit=auto
 
 icon aluminum-foil in=home tags=foil,wrap,roll,baking-paper fit=auto
   motion 2600
-  path M6.5 9.5h11.25v8.5L15.9 19.5 14 18l-1.9 1.5L10.25 18l-1.9 1.5L6.5 18z r=.3
-  key y 0:0 .1:-1.5:sine .5:0:sine 1:0
-  rect 2.75 4.25 18.5 6.5 2.25 over
-  dot 6.5 7.5 1.25
+  path M3.5 15V2.5l2.8 1.25L9.1 2.5l2.9 1.25 2.9-1.25 2.8 1.25 2.8-1.25V15 body r=.3 held
+  star 14.5 9 3.5 1.2 4 full w=0
+  play twinkle
+  line 7 7 9 10 held
+  path M.75 15.25l1.9-1.75 1.9 1.75 1.85-1.75 1.85 1.75 1.9-1.75 1.9 1.75 1.9-1.75 1.9 1.75 1.85-1.75 1.85 1.75 1.9-1.75 1.8 1.75V21a1.25 1.25 0 0 1-1.25 1.25H2A1.25 1.25 0 0 1 .75 21z full over r=.2 w=.5 held
 
 icon zip-bag in=home tags=freezer-bag,resealable,sandwich-bag,storage fit=auto
   motion 2600
-  rect 3.75 3 16.5 18.25 2.25
-  line 3.75 8 20.25 8
-  rect 15 6.1 3 3.75 1 full over w=0
-  key x 0:0 .1:0 .4:-9 .6:-9 .9:0 1:0
-  path M12 18.5c-2.25 0-3.75-1.25-3.75-3S9.75 12.5 12 12.5s3.75 1.25 3.75 3-1.5 3-3.75 3z full w=0
+  path M2.5 1.5H21.5L20.75 6.5C22 12 22 17 20.75 22.25H3.25C2 17 2 12 3.25 6.5z body r=.75 held
+  line 5.5 5.25 18.5 5.25 w=1.75 held
+  rect 15 3.5 3.5 4 .75 full over w=0
+  key x 0:0 .3:-1.6:sine .5:-1.6 .8:0:sine 1:0
+  circle 8.5 16.5 2.6 full w=0
+  key y 0:0 .15:-.6:out .3:0:in 1:0
+  circle 15 17 2.4 full w=0 held
+  circle 12.25 12 1.9 full w=0 held
 
 icon paper-towel in=home tags=kitchen-roll,tissue,wipe,roll fit=auto
   motion 2400
@@ -1218,14 +1250,16 @@ icon kitchen in=home tags=cook,stove,hood,room fit=auto
 
 icon whistling-kettle in=home tags=stovetop,kettle,boil,tea fit=auto
   motion 1700
-  path M7.5 9.5C5 11 3.75 13.5 3.75 16.25v2.5a2.25 2.25 0 0 0 2.25 2.25h9a2.25 2.25 0 0 0 2.25-2.25v-2.5c0-2.75-1.25-5.25-3.75-6.75z body
-  path M6 10.75V8a4.5 4.5 0 0 1 9 0v2.75 line
-  path M16.75 14l3-3.75 line w=1.75
-  path M19.5 7.25c-1-1 1-2 0-3.25 line
-  play rise by=2.5 during=0,.8
-  path M22.25 8c-.75-.75.75-1.75 0-2.75 line
-  play rise by=2.5 delay=.35
-  line 7.5 17.25 13.5 17.25
+  path M6 12C3.75 13.5 2.5 15.75 2.5 18.5v1a1.75 1.75 0 0 0 1.75 1.75h11A1.75 1.75 0 0 0 17 19.5v-1c0-2.75-1.25-5-3.5-6.5z body held
+  path M4 14V9a5.75 5.75 0 0 1 11.5 0v5 line held
+  dot 9.75 10.25 1.2 held
+  path M16.5 16.5L20 11.75 line w=1.8 held
+  path M19.75 9V3.5l3-.75V7.5 line r=.3
+  play rise by=1.5
+  dot 18.9 9 1.2
+  play rise by=1.5
+  dot 21.9 7.75 1.2
+  play rise by=1.5
 
 icon barbecue in=home tags=grill,bbq,kettle-grill,cookout fit=auto
   motion 3000
@@ -1286,14 +1320,17 @@ icon scoop in=home tags=flour,sugar,rice,measure fit=auto
   play stream by=0,3 delay=.7
 
 icon pizza-peel in=home tags=paddle,pizza,oven,wood fit=auto
-  motion 1800
-  key x 0:0 .3:-1:sine .45:1:in .7:0:sine 1:0
-  key y 0:0 .3:1:sine .45:-1:in .7:0:sine 1:0
-  path M10.75 15H8.25a3 3 0 0 1-3-3V6a5 5 0 0 1 5-5h3.5a5 5 0 0 1 5 5v6a3 3 0 0 1-3 3h-2.5v7a1.25 1.25 0 0 1-2.5 0z r=.5 turn=45
-  circle 12 8 4 full w=0 turn=45
-  dot 12 6.25 .8 turn=45
-  dot 10.75 9 .8 turn=45
-  dot 13.75 9 .8 turn=45
+  motion 2200
+  path M3.5 8.5C3.5 3 6 .75 12 .75S20.5 3 20.5 8.5c0 4.5-2 7.5-6.5 8.25V23.25h-4V16.75C5.5 16 3.5 13 3.5 8.5z r=.5
+  key y 0:0 .2:1:sine .45:-1:in .6:-1 .85:0:sine 1:0
+  path M6.75 5.25C10 3.5 14 3.5 17.25 5.25L12 14.25z full r=.5 w=.4
+  key y 0:0 .2:1:sine .45:-1:in .6:-1 .85:0:sine 1:0
+  dot 10.25 7 1.05 cut
+  key y 0:0 .2:1:sine .45:-1:in .6:-1 .85:0:sine 1:0
+  dot 13.75 7.25 1.05 cut
+  key y 0:0 .2:1:sine .45:-1:in .6:-1 .85:0:sine 1:0
+  dot 12 10.25 .9 cut
+  key y 0:0 .2:1:sine .45:-1:in .6:-1 .85:0:sine 1:0
 
 icon pizza-oven in=home tags=wood-fired,brick,clay,dome fit=auto
   motion 1100
@@ -1316,19 +1353,18 @@ icon serving-trolley in=home tags=cart,catering,room-service,tea-trolley fit=aut
   dot 17.5 20.5 1.5
 
 icon hot-pot in=home tags=steamboat,shabu-shabu,broth,divided fit=auto
-  motion 1700
-  circle 12 12 8
-  line 2.25 12 4 12 line
-  line 20 12 21.75 12 line
-  path M12 4c4 2.75 4 5.25 0 8s-4 5.25 0 8
-  dot 8 9 1.25
-  play pulse by=.4
-  dot 7.75 14.5 .9
-  play pulse by=.4 delay=.35
-  dot 16.25 9.5 .9
-  play pulse by=.4 delay=.6
-  dot 16 15 1.25
-  play pulse by=.4 delay=.8
+  motion 1500
+  path M3.5 9.5c0 6 2 9 5.5 9h6c3.5 0 5.5-3 5.5-9 body held
+  ellipse 12 9.5 8.5 4 held
+  path M12 5.5c3 1.5 1.75 3 0 4s-3 2.5 0 4 held
+  line 3.5 9.5 1.25 9.5 line held
+  line 20.5 9.5 22.75 9.5 line held
+  path M8.25 20.5c.25 1 1 1.25 1 2h-2.5c0-.75 1.25-1 1.5-2z full w=.4 repeat=3 step=3.75,0
+  play flicker by=.2
+  path M8.5 3.25c-.8-.9.8-1.6 0-2.75 line
+  play rise by=1.5
+  path M15.5 3.25c-.8-.9.8-1.6 0-2.75 line
+  play rise by=1.5 delay=.4
 
 icon tin-can in=home tags=canned-food,preserve,opened,soup fit=auto
   motion 2800
