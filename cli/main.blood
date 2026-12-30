@@ -527,7 +527,8 @@ priv fn finish(p: glyphemia.store.Project, c: glyphemia.store.Change, removed: V
         say_json(ChangeOut { ok, saved: save, added: c.added.clone(), replaced: c.replaced.clone(), removed: removed.clone(), findings: rows(found) })
     } else {
         for f in found { if !(f.level is .Note) { say(line_of(f)) } }
-        say("${c.added.len()} added, ${c.replaced.len()} replaced, ${removed.len()} removed${if save { "" } else { "; nothing saved" }}\n")
+        let counts = "${c.added.len()} added, ${c.replaced.len()} replaced, ${removed.len()} removed"
+        say(if save { "$counts\n" } else { "nothing saved${if ok { "" } else { ", because of the errors above" }}; it would be $counts\n" })
     }
     if ok { 0 } else { 1 }
 }

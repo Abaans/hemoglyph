@@ -17,8 +17,8 @@ glyphemia build icons.gly -o dist --weights all
 ```
 
 1. `apply` adds or replaces icons by name. It checks what you sent, and saves only when it finds no errors.
-2. `check` measures the whole library and compares every icon with every other. Each finding has a `code`, a `file` and `line`, a `message` and a `fix`.
-3. `sheet` draws icons with labels on one PNG. Look at it. Checks measure. They do not see whether a drawing reads as a bell.
+2. `check` measures the whole library and compares every icon with every other. Each finding has a `code`, a `file` and `line`, a `message` and a `fix`. Places in a message are in the recipe's own coordinates. For icons just sent to `apply`, `file` is `stdin` and lines count from the top of what you sent.
+3. `sheet` draws icons with labels on one PNG. Look at both looks: `--looks outline,filled`. Checks measure. They do not see whether a drawing reads as a bell.
 4. Repeat until the sheet is right, then `build`.
 
 `--only` takes words that every icon must match, or a list of names with commas: `--only bell,lock,`. `sheet`, `check` and `build` all take it.
@@ -146,6 +146,13 @@ This is right most of the time. When it is not, write the role as a modifier. Or
 
 An open `path` stays a line. Give it `body` when it should fill, such as an umbrella top.
 
+What this means in practice:
+
+- A `dot`, or any closed shape, on top of a solid becomes a hole in it. Buttons and eyes work without a role.
+- A layer with the role `line` disappears where it lies on a solid. Use `cut` there.
+- `over` clears whatever came before it. Put what lies in front last.
+- A detail that only confuses the solid gets `only=outline`. When the filled look needs its own drawing, give the outline version `only=outline`, a copy of it `only=duo`, and add `only=filled` layers.
+
 A cut that stops at the edge of a solid runs on slightly past it. Otherwise a thin sliver of ink would stay at the edge. So a line from side to side splits the solid in two, and you do not need to overshoot by hand:
 
 ```gly
@@ -228,7 +235,7 @@ The formats `motion`, `apng` and `lottie` need an icon that moves. `render` refu
 
 One hand draws the whole set. The engine keeps line width, corner shape, gaps and size the same. The rest is up to you.
 
-**Choose the picture.** Draw the thing people recognize, flat, from its most telling side. Keep the two or three details that name it and drop the others. Three to seven shapes is usual. Do not float dots or stubs that explain nothing. Do not write letters unless the letter is the idea.
+**Choose the picture.** Before you write a line, say in five words what a stranger sees. Draw the thing people recognize, flat, from its most telling side. When a thing has no telling side, draw what it does or what it comes with: a gearshift is its shift pattern, confetti flies out of a cone, a firework is its burst. Compare with the nearest thing it could be taken for, and draw the difference large: an oar has a wide blade, a rocket has fins and a window. Keep the two or three details that name it and drop the others. Three to seven shapes is usual. Do not float dots or stubs that explain nothing. Do not write letters unless the letter is the idea.
 
 **Keep real proportions.** A phone is 11 by 19, a card 19 by 14, a book 15 by 18. A drawing 18.5 units across on its longer side is a good start: 2.75 to 21.25 for a circle or a wide card, 3.75 to 20.25 for a square.
 
@@ -253,7 +260,7 @@ One hand draws the whole set. The engine keeps line width, corner shape, gaps an
 
 **Put things in front with `over`.** Only for a separate thing that covers another: a badge, a hand holding a card, a second window. Parts of one object join without a gap: they share a line. Where the filled look should still tell them apart, run a cut along that line with `cut only=filled`.
 
-**Make the filled look read by itself.** The body is solid and the details are cut out of it. The gaps between solid parts are as wide as a line. A shape that only an outline can tell needs a role or an `only=filled` layer.
+**Make the filled look read by itself.** The body is solid and the details are cut out of it. The gaps between solid parts are as wide as a line. Cuts part a solid cleanly or lie well inside it: keep 1.5 units of ink between a cut and any edge or other cut, and do not let two cuts run together in a point. Side by side parts, such as fingers, are separate solids with a gap between them. A shape that only an outline can tell needs a role or an `only=filled` layer.
 
 **Look like the neighbours.** The same thing has the same shape in every icon: take it from a `part`, or `use` the icon itself. Before you draw a cloud, a person or a hand, run `list` and see how the set draws it.
 
@@ -282,8 +289,9 @@ Draw your own. Do not copy another set's path data, and leave out logos.
 | `badge.own` | A state is drawn in its own way and not with the shared sign. |
 | `size.drift` | `fit=drawn` leaves the icon much larger or smaller than the others. |
 | `fold.mismatch` | The combined path does not match its layers. |
+| `filled.sliver` | A cut leaves a crumb, a thin bridge or a long needle of ink in the filled look. |
 | `filled.empty` | The filled look came out blank. |
-| `duplicate.exact` `duplicate.near` | Two icons draw the same, or nearly. |
+| `duplicate.exact` `duplicate.near` | Two icons draw the same in every look, or nearly the same. |
 | `meta.tags` `meta.group` | Search will not find it. |
 | `import.*` | Part of an SVG file was skipped, or read in a way that may be wrong. |
 

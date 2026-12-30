@@ -451,3 +451,29 @@ test "a path that really differs from its layers is noticed" {
     let b = Shape.Rect { x: 4.0, y: 4.0, w: 8.0, h: 8.8, r: 0.0 }.path(0.0)
     assert sure(30, a, b, 4.0) == 30 && sure(30, a, a[0].shape, 4.0) == 0
 }
+
+test "a finding names the place in the recipe's own coordinates" {
+    let l = styled("  rect 6 6 12 12 2\n  line 6.8 12 14 12\n")
+    let found = l.inspect(l.icons[0]).findings
+    assert codes(found) == ["joint.loose"]
+    assert found[0].message.contains("6.8 12")
+}
+
+test "a sliver left by a cut is found, and a plain point is not" {
+    // The hole lies close under the top edge and leaves a thin bridge over it.
+    let thin = styled("  rect 3 3 18 18 3\n  rect 8 2.8 8 5 1 hole only=filled\n")
+    assert codes(thin.inspect(thin.icons[0]).findings).contains("filled.sliver")
+    let wedge = styled("  path M3 14L20 5v14H3z r=.75\n  line 3 14 20 14\n")
+    assert !codes(wedge.inspect(wedge.icons[0]).findings).contains("filled.sliver")
+}
+
+test "icons that differ only in the filled look are near copies, not exact ones" {
+    let l = styled("  rect 4 4 16 16 2\n  line 12 8 12 16\nicon other in=g tags=t\n  rect 4 4 16 16 2\n  line 12 8 12 16 only=outline\n")
+    assert codes(copies([l.inspect(i) for i in l.icons])) == ["duplicate.near"]
+}
+
+test "a cut that ends in a notch clears the whole notch" {
+    let l = one("  path M4 20V8L8 4L12 9L16 4L20 8V20z\n  line 12 9 12 20 cut only=filled\n")
+    let c = l.draw(l.icons[0], l.family.style(.Filled, 1.5)).cover(96, .None)
+    for y in 24..80 { assert c.px[y * 96 + 48] < 0.1 }
+}

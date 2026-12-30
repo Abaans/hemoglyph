@@ -524,6 +524,20 @@ priv fn way_out(regions: Vec<Region>, p: Pt, dir: Pt, width: f64, curved: bool) 
 priv fn room(d: Drawing, p: Pt, dir: Pt, width: f64, r: f64, gap: f64) -> f64 {
     if dir.len() == 0.0 { return 0.0 }
     let far = width
+    // In a notch, such as between two fingers, the sides stay close for longer. A side it runs along is no notch.
+    for _ in 0..4 {
+        let q = p.add(dir.mul(far))
+        let tight = false
+        for s in d.ink {
+            let m = d.marks[s.mark]
+            if !(s.mode is .Add) || m.halo || centerline_gap(m.path, p) >= s.width * 0.5 { continue }
+            let near = centerline_gap(m.path, q)
+            if near > s.width * 0.1 && near < s.width * 0.5 { tight = true }
+        }
+        if !tight { break }
+        far += width * 0.25
+    }
+    let most = far
     for s in d.ink {
         let m = d.marks[s.mark]
         if !(s.mode is .Add) || m.halo { continue }
@@ -537,11 +551,11 @@ priv fn room(d: Drawing, p: Pt, dir: Pt, width: f64, r: f64, gap: f64) -> f64 {
             if h.halo && centerline_gap(h.path, p) < width * 0.75 { free = gap + width * 0.5 - r }
         }
         for i in 1..=16u64 {
-            let t = width * i.to_f64() / 16.0
+            let t = most * i.to_f64() / 16.0
             if t > far { break }
             if t <= free { continue }
             if centerline_gap(m.path, p.add(dir.mul(t))) < keep {
-                far = width * (i - 1).to_f64() / 16.0
+                far = most * (i - 1).to_f64() / 16.0
                 break
             }
         }

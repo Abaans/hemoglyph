@@ -63,8 +63,12 @@ icon pineapple in=food tags=fruit,tropical,summer fit=tall
   path M8.75 9.5 6.75 4.25 10 5.75 12 2 14 5.75 17.25 4.25 15.25 9.5 body r=.5
   ellipse 12 14.75 5.5 6.5 cut only=filled w=3.2
   ellipse 12 14.75 5.5 6.5 body
-  line 6.92 12.27 14.91 20.26 mirror=12
-  line 17.08 17.23 9.09 9.24 mirror=12
+  line 6.92 12.27 14.91 20.26 only=outline mirror=12
+  line 17.08 17.23 9.09 9.24 only=outline mirror=12
+  line 6.92 12.27 14.91 20.26 only=duo mirror=12
+  line 17.08 17.23 9.09 9.24 only=duo mirror=12
+  line 5.5 10.85 14.91 20.26 cut only=filled mirror=12
+  line 17.08 17.23 8 8.15 cut only=filled mirror=12
 
 icon avocado in=food tags=fruit,guacamole,healthy fit=auto
   path M12 2.75c-2.5 0-3.8 1.9-4.25 4.25-.5 2.6-3 4.1-3 7.4 0 4 3.1 6.85 7.25 6.85s7.25-2.85 7.25-6.85c0-3.3-2.5-4.8-3-7.4-.45-2.35-1.75-4.25-4.25-4.25z turn=20
@@ -274,9 +278,9 @@ icon salad in=food tags=bowl,greens,healthy,vegetarian fit=auto
 
 icon rice in=food tags=bowl,asian,grain,meal fit=auto
   path M4.75 13.5C4.75 8.5 7.75 5 12 5s7.25 3.5 7.25 8.5 body
-  line 8.5 10 8.9 9.3
-  line 11.9 7.9 12.6 8
-  line 14.6 9.4 15 10.1
+  line 8.3 9.5 8.7 8.8
+  line 11.6 7.5 12.3 7.6
+  line 14.8 8.8 15.2 9.5
   line 3.75 13.5 20.25 13.5 cut only=filled w=3.2
   path M2.75 13.5h18.5c0 3.5-2.65 6-6 7.25h-6.5c-3.35-1.25-6-3.75-6-7.25z body
 
@@ -386,7 +390,7 @@ icon coffee-maker in=food tags=machine,espresso,brew,kitchen fit=auto
   dot 12 5.6 1
   line 12 8.5 12 10.5
   path M8.25 13h6.5v1.5a3 3 0 0 1-3 3h-.5a3 3 0 0 1-3-3z full w=0
-  path M14.5 13.75h.5a1.1 1.1 0 0 1 0 2.2h-.75 w=.7
+  path M14.5 13.5h.4a1.6 1.6 0 0 1 0 3.2h-1 w=.7
 
 icon tea in=food tags=cup,teabag,drink,hot fit=auto
   path M2.75 5.5h14.5v6a6 6 0 0 1-6 6h-2.5a6 6 0 0 1-6-6z
@@ -420,8 +424,8 @@ icon beer in=food tags=mug,alcohol,pub,drink fit=auto
   line 4 10 17 10 cut only=filled w=3.2
   path M16.25 13H18A2.5 2.5 0 0 1 18 18H16.25 line
   path M5.25 10a2.75 2.75 0 0 1 .25-5.5A2.9 2.9 0 0 1 10.5 3.75 2.9 2.9 0 0 1 15.5 4.5a2.75 2.75 0 0 1 .25 5.5z body
-  line 8.75 14 8.75 17.5
-  line 12.25 14 12.25 17.5
+  line 8.75 14.5 8.75 17.75
+  line 12.25 14.5 12.25 17.75
 
 icon cocktail in=food tags=martini,bar,alcohol,drink fit=auto
   path M2.75 5h18.5L12 14.5z r=1
@@ -1062,7 +1066,7 @@ icon jacket in=clothing tags=coat,outerwear,zip,wear fit=auto
 icon hoodie in=clothing tags=sweatshirt,casual,streetwear fit=auto
   path M7.75 6.5l-2.9 1.1A3 3 0 0 0 3 10.4V18.5h3.5v2.75h11V18.5H21v-8.1a3 3 0 0 0-1.85-2.8L16.25 6.5 body r=.75
   line 6.5 12.5 6.5 18.5 only=outline mirror=12
-  line 6.5 12.5 6.5 16 only=filled mirror=12
+  line 6.5 13.75 6.5 16.5 only=filled mirror=12
   line 6.5 12.5 6.5 18.5 only=duo mirror=12
   path M12 2.75c2.75 0 4.25 1.5 4.25 3.75 0 2-1.75 3.75-4.25 4.75-2.5-1-4.25-2.75-4.25-4.75 0-2.25 1.5-3.75 4.25-3.75z cut only=filled w=3.2
   path M12 2.75c2.75 0 4.25 1.5 4.25 3.75 0 2-1.75 3.75-4.25 4.75-2.5-1-4.25-2.75-4.25-4.75 0-2.25 1.5-3.75 4.25-3.75z body
@@ -1128,9 +1132,16 @@ icon beanie in=clothing tags=hat,winter,knit,warm fit=auto
   line 12 16.75 12 18.5
 
 icon glove in=clothing tags=hand,winter,warm,wear fit=auto
-  path M8.25 10.75V6.5a1.9 1.9 0 0 1 3.8 0V4.65a1.9 1.9 0 0 1 3.8 0V6.5a1.9 1.9 0 0 1 3.8 0V12c0 1.75-.5 3-1.15 4.5H8.75L4 11.4a1.8 1.8 0 0 1 2.6-2.5z
-  line 12.05 6.5 12.05 10.5
-  line 15.85 6.5 15.85 10.5
+  path M8.25 10.75V6.5a1.9 1.9 0 0 1 3.8 0V4.65a1.9 1.9 0 0 1 3.8 0V6.5a1.9 1.9 0 0 1 3.8 0V12c0 1.75-.5 3-1.15 4.5H8.75L4 11.4a1.8 1.8 0 0 1 2.6-2.5z only=outline
+  path M8.25 10.75V6.5a1.9 1.9 0 0 1 3.8 0V4.65a1.9 1.9 0 0 1 3.8 0V6.5a1.9 1.9 0 0 1 3.8 0V12c0 1.75-.5 3-1.15 4.5H8.75L4 11.4a1.8 1.8 0 0 1 2.6-2.5z only=duo
+  line 12.05 6.5 12.05 10.5 only=outline
+  line 12.05 6.5 12.05 10.5 only=duo
+  line 15.85 6.5 15.85 10.5 only=outline
+  line 15.85 6.5 15.85 10.5 only=duo
+  rect 7.5 3.85 3.63 8.15 2.25 body only=filled w=0
+  rect 12.135 2 3.63 10 2.25 body only=filled w=0
+  rect 16.77 3.85 3.63 8.15 2.25 body only=filled w=0
+  path M8.25 10.75H19.65V12c0 1.75-.5 3-1.15 4.5H8.75L4 11.4a1.8 1.8 0 0 1 2.6-2.5z only=filled
   line 6.5 16.5 20.5 16.5 cut only=filled w=3.2
   rect 7.25 16.5 12.5 4.75 1.25 body
 

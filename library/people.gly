@@ -28,7 +28,19 @@ part people-face
   circle 12 12 9.25
 
 part people-palm
-  path M7 14.25V5.75a1.5 1.5 0 0 1 3 0V4.25a1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0V8a1.5 1.5 0 0 1 3 0V15.5a6 6 0 0 1-6 6h-.5C10.1 21.5 8.2 20.35 6.57 18.4L3.03 14.19A1.5 1.5 0 0 1 5.33 12.26z
+  path M7 14.25V5.75a1.5 1.5 0 0 1 3 0V4.25a1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0V8a1.5 1.5 0 0 1 3 0V15.5a6 6 0 0 1-6 6h-.5C10.1 21.5 8.2 20.35 6.57 18.4L3.03 14.19A1.5 1.5 0 0 1 5.33 12.26z only=outline
+  path M7 14.25V5.75a1.5 1.5 0 0 1 3 0V4.25a1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0V8a1.5 1.5 0 0 1 3 0V15.5a6 6 0 0 1-6 6h-.5C10.1 21.5 8.2 20.35 6.57 18.4L3.03 14.19A1.5 1.5 0 0 1 5.33 12.26z only=duo
+  line 10 5.75 10 11.5 only=outline
+  line 10 5.75 10 11.5 only=duo
+  line 13 5.25 13 11.5 only=outline
+  line 13 5.25 13 11.5 only=duo
+  line 16 8 16 12 only=outline
+  line 16 8 16 12 only=duo
+  rect 6.25 3.5 2.625 9.5 1.65 body only=filled w=0
+  rect 9.875 2 2.625 11 1.65 body only=filled w=0
+  rect 13.5 3 2.625 10 1.65 body only=filled w=0
+  rect 17.125 5.75 2.625 7.25 1.65 body only=filled w=0
+  path M7 14.25V12.25H19V15.5a6 6 0 0 1-6 6h-.5C10.1 21.5 8.2 20.35 6.57 18.4L3.03 14.19A1.5 1.5 0 0 1 5.33 12.26z only=filled
 
 part people-flute
   path M9.25 2.75h5.5l-.5 6.5a2.25 2.25 0 0 1-4.5 0z
@@ -38,13 +50,13 @@ part people-flute
 part people-heart-solid
   path M12 16.25c-3.5-2.2-4.75-4-4.75-5.85a2.5 2.5 0 0 1 4.75-1.1 2.5 2.5 0 0 1 4.75 1.1c0 1.85-1.25 3.65-4.75 5.85z full w=0
 
-part people-palm-lines
-  line 10 5.75 10 11.5
-  line 13 5.25 13 11.5
-  line 16 8 16 12
-
 part people-clap-hand
-  path M8 14.5V7.5a1.4 1.4 0 0 1 2.8 0V6a1.4 1.4 0 0 1 2.8 0V7.25a1.4 1.4 0 0 1 2.8 0V16a5 5 0 0 1-5 5h-.4c-1.9 0-3.3-.9-4.5-2.4L3.9 15.35a1.4 1.4 0 0 1 2.2-1.75z
+  path M8 14.5V7.5a1.4 1.4 0 0 1 2.8 0V6a1.4 1.4 0 0 1 2.8 0V7.25a1.4 1.4 0 0 1 2.8 0V16a5 5 0 0 1-5 5h-.4c-1.9 0-3.3-.9-4.5-2.4L3.9 15.35a1.4 1.4 0 0 1 2.2-1.75z only=outline
+  path M8 14.5V7.5a1.4 1.4 0 0 1 2.8 0V6a1.4 1.4 0 0 1 2.8 0V7.25a1.4 1.4 0 0 1 2.8 0V16a5 5 0 0 1-5 5h-.4c-1.9 0-3.3-.9-4.5-2.4L3.9 15.35a1.4 1.4 0 0 1 2.2-1.75z only=duo
+  rect 7.25 5.35 2.63 7.65 1.65 body only=filled w=0
+  rect 10.885 3.85 2.63 9.15 1.65 body only=filled w=0
+  rect 14.52 5.1 2.63 7.9 1.65 body only=filled w=0
+  path M8 14.5V12.5H16.25V16a5 5 0 0 1-5 5h-.4c-1.9 0-3.3-.9-4.5-2.4L3.9 15.35a1.4 1.4 0 0 1 2.2-1.75z only=filled
 
 icon chat in=communication tags=message,bubble,comment,speech
   path M12 3c5.1 0 9.25 3.7 9.25 8.5s-4.15 8.5-9.25 8.5c-1.4 0-2.75-.3-3.95-.8L3.5 20.75l1.2-4.3a8.1 8.1 0 0 1-1.95-4.95c0-4.8 4.15-8.5 9.25-8.5z
@@ -280,6 +292,8 @@ icon translate in=communication tags=language,convert,interpret,foreign
 icon language in=communication tags=globe,international,speech,locale
   path M12 3a8.75 8.75 0 1 1-4.1 16.5L3.5 20.75l1.2-4.3A8.75 8.75 0 0 1 12 3z
   path M12 3.25c-4.75 4.75-4.75 12.25 0 17 4.75-4.75 4.75-12.25 0-17z cut
+  line 12 2.5 12 4.25 cut only=filled
+  line 12 19.25 12 21 cut only=filled
   line 3.5 11.75 20.5 11.75 cut
 
 icon postage-stamp in=communication tags=post,mail,letter,collect
@@ -376,8 +390,8 @@ icon id-card in=people tags=identity,license,badge,membership
 icon id-badge in=people tags=lanyard,staff,pass,event
   rect 5 5.25 14 16 2.25
   rect 9.75 2.75 4.5 5 1.25 over
-  circle 12 12.25 1.9
-  path M8.25 18.25c.35-1.5 1.6-2 3.75-2s3.4.5 3.75 2
+  circle 12 12.9 1.75
+  path M8.25 18.6c.35-1.5 1.6-2 3.75-2s3.4.5 3.75 2
 
 icon family in=people tags=parents,child,household,relatives
   circle 7 6 2.75
@@ -578,10 +592,10 @@ icon wink in=people tags=face,flirt,emoji,playful
 
 icon angry in=people tags=face,mad,emoji,rage
   use people-face
-  line 6.75 7.5 10 9
-  line 17.25 7.5 14 9
-  dot 9 11.25 1.1
-  dot 15 11.25 1.1
+  line 6.75 7 10 8.5
+  line 17.25 7 14 8.5
+  dot 9 11.75 1
+  dot 15 11.75 1
   path M8.5 16.75c.8-1.2 2-1.75 3.5-1.75s2.7.55 3.5 1.75
 
 icon crying in=people tags=face,tears,sad,emoji
@@ -684,13 +698,10 @@ icon thumb-down in=people tags=dislike,reject,no,bad
 
 icon hand-palm in=people tags=stop,high-five,five,halt fit=auto
   use people-palm
-  use people-palm-lines
 
 icon hand-wave in=people tags=wave,hello,goodbye,hi,greeting
   motion 1200
   use people-palm scale=.88 turn=-20
-  play ring about=14,20
-  use people-palm-lines scale=.88 turn=-20
   play ring about=14,20
   path M17.75 2.75a6 6 0 0 1 4 4
   path M2.75 17.75a6 6 0 0 0 4 4
@@ -700,20 +711,38 @@ icon peace-hand in=people tags=victory,two,fingers,v-sign fit=auto
   path M5 14h7a1.75 1.75 0 0 1 0 3.5h-2
 
 icon ok-hand in=people tags=perfect,fine,agree,gesture fit=auto
-  path M11.25 9.19V4.25a1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0V7.75a1.5 1.5 0 0 1 3 0V15.25a6 6 0 0 1-6 6h-1C9.6 21.25 7.6 19.11 4.29 16.33A5 5 0 1 1 11.25 9.19z
-  circle 7.5 12.5 2 hole
-  line 14.25 5.25 14.25 11.5
-  line 17.25 7.75 17.25 12
+  path M11.25 9.19V4.25a1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0V7.75a1.5 1.5 0 0 1 3 0V15.25a6 6 0 0 1-6 6h-1C9.6 21.25 7.6 19.11 4.29 16.33A5 5 0 1 1 11.25 9.19z only=outline
+  path M11.25 9.19V4.25a1.5 1.5 0 0 1 3 0V5.25a1.5 1.5 0 0 1 3 0V7.75a1.5 1.5 0 0 1 3 0V15.25a6 6 0 0 1-6 6h-1C9.6 21.25 7.6 19.11 4.29 16.33A5 5 0 1 1 11.25 9.19z only=duo
+  circle 7.5 12.5 2 hole only=outline
+  circle 7.5 12.5 2 hole only=duo
+  line 14.25 5.25 14.25 11.5 only=outline
+  line 14.25 5.25 14.25 11.5 only=duo
+  line 17.25 7.75 17.25 12 only=outline
+  line 17.25 7.75 17.25 12 only=duo
+  rect 10.5 2 2.83 12 1.75 body only=filled w=0
+  rect 14.33 3 2.83 11 1.75 body only=filled w=0
+  rect 18.17 5.5 2.83 8.5 1.75 body only=filled w=0
+  path M11.25 9.19V12.5H20.25V15.25a6 6 0 0 1-6 6h-1C9.6 21.25 7.6 19.11 4.29 16.33A5 5 0 1 1 11.25 9.19z only=filled
+  circle 7.5 12.5 2 hole only=filled
 
 icon fist in=people tags=power,strength,solidarity,protest fit=auto
   path M5.5 5.5a1.63 1.63 0 0 1 3.25 0 1.63 1.63 0 0 1 3.25 0 1.63 1.63 0 0 1 3.25 0 1.63 1.63 0 0 1 3.25 0V13c0 2.5-2 3.25-2 5.5v2.75H7.5V18.5c0-2.25-2-3-2-5.5z
-  path M8.75 5.5V10M12 5.5V10M15.25 5.5V11.5
+  path M8.75 5.5V10M12 5.5V10M15.25 5.5V10
   path M5.5 10h6.25a2 2 0 0 1 0 4H9.5
 
 icon rock-hand in=people tags=horns,metal,concert,gesture fit=auto
-  path M5.5 4.38a1.63 1.63 0 0 1 3.25 0V9.75a1.63 1.63 0 0 1 3.25 0 1.63 1.63 0 0 1 3.25 0V5.38a1.63 1.63 0 0 1 3.25 0v9.37a6.5 6.5 0 0 1-13 0z
-  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13
-  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5
+  path M5.5 4.38a1.63 1.63 0 0 1 3.25 0V9.75a1.63 1.63 0 0 1 3.25 0 1.63 1.63 0 0 1 3.25 0V5.38a1.63 1.63 0 0 1 3.25 0v9.37a6.5 6.5 0 0 1-13 0z only=outline
+  path M5.5 4.38a1.63 1.63 0 0 1 3.25 0V9.75a1.63 1.63 0 0 1 3.25 0 1.63 1.63 0 0 1 3.25 0V5.38a1.63 1.63 0 0 1 3.25 0v9.37a6.5 6.5 0 0 1-13 0z only=duo
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=outline
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=duo
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 only=outline
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 only=duo
+  rect 4.75 2 2.875 12.5 1.8 body only=filled w=0
+  rect 8.625 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 12.5 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 16.375 3 2.875 11.5 1.8 body only=filled w=0
+  path M5.5 13.4H18.5v1.35a6.5 6.5 0 0 1-13 0z only=filled
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 cut only=filled
 
 icon shaka in=people tags=call-me,hang-loose,surf,gesture fit=auto
   path M8 11.5V9.5a1.5 1.5 0 0 1 3 0 1.5 1.5 0 0 1 3 0 1.5 1.5 0 0 1 3 0v1L19.3 5.5a1.5 1.5 0 0 1 2.72 1.27L19.1 13.1C17.2 17.2 17 21 12.75 21 8.75 21 8.9 16 6.2 14.1L2.1 11.14A1.55 1.55 0 0 1 3.9 8.6z
@@ -727,11 +756,14 @@ icon pray in=people tags=please,thanks,namaste,hope
 
 icon clap in=people tags=applause,bravo,praise,cheer fit=auto
   motion 800
-  use people-clap-hand at=-2.75,-.5 scale=.95 turn=20
+  path M8 14.5V7.5a1.4 1.4 0 0 1 2.8 0V6a1.4 1.4 0 0 1 2.8 0V7.25a1.4 1.4 0 0 1 2.8 0V16a5 5 0 0 1-5 5h-.4c-1.9 0-3.3-.9-4.5-2.4L3.9 15.35a1.4 1.4 0 0 1 2.2-1.75z at=-2.75,-.5 scale=.95 turn=20
   use people-clap-hand over at=2,1.25 scale=.95 turn=20
   key x 0:0 .5:.8 1:0
   key y 0:0 .5:.8 1:0
-  path M10.8 7.5v4.75M13.6 7.25v5 at=2,1.25 scale=.95 turn=20
+  path M10.8 7.5v4.75M13.6 7.25v5 only=outline at=2,1.25 scale=.95 turn=20
+  key x 0:0 .5:.8 1:0
+  key y 0:0 .5:.8 1:0
+  path M10.8 7.5v4.75M13.6 7.25v5 only=duo at=2,1.25 scale=.95 turn=20
   key x 0:0 .5:.8 1:0
   key y 0:0 .5:.8 1:0
   path M17.5 2.5l-.4 1.75M21.5 4.5l-1.25 1.25

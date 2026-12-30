@@ -162,8 +162,8 @@ icon database-plus in=development tags=new,create,storage
 
 icon database-search in=development tags=query,find,lookup
   use technology-database at=-1,0
-  circle 16.5 15.75 3 line over
-  line 18.75 18 21.25 20.5
+  circle 17 17 3 line over
+  line 19.25 19.25 21.5 21.5
 
 icon relation in=development tags=schema,entity,foreign,erd
   rect 2.75 6 5 12 1.5
@@ -207,7 +207,7 @@ icon cloud-download in=development tags=fetch,save,storage
 
 icon database-export in=development tags=dump,backup,migrate fit=auto
   use technology-database at=-2.5,0
-  path M11.5 12h11.75M20.25 9l3 3-3 3 line over
+  path M13.5 12.75h9.75M20.25 9.75l3 3-3 3 line over
 
 icon cloud-sync in=development tags=refresh,update,storage
   use technology-cloud
@@ -339,7 +339,7 @@ icon ai-prompt in=development tags=input,ask,generate,command
   rect 2.75 6.5 17.5 13.75 2.5
   line 6.5 10.5 9.5 13.5 6.5 16.5
   line 12 16.5 16.5 16.5
-  path M18.5 2c.5 3 1.5 4 4.5 4.5-3 .5-4 1.5-4.5 4.5-.5-3-1.5-4-4.5-4.5 3-.5 4-1.5 4.5-4.5z full over w=.75
+  path M19.5 1.5c.5 3 1.5 4 4.5 4.5-3 .5-4 1.5-4.5 4.5-.5-3-1.5-4-4.5-4.5 3-.5 4-1.5 4.5-4.5z full over w=.75
 
 icon ai-agent in=development tags=assistant,autonomous,bot,copilot
   circle 9.5 8 4
@@ -676,9 +676,9 @@ icon handcuffs in=security tags=arrest,police,crime,restrain fit=auto
 
 icon phishing in=security tags=scam,fraud,email,hook
   motion 2000
-  path M2.75 12.5a2 2 0 0 1 2-2h14.5a2 2 0 0 1 2 2v6.75a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2z
-  line 3.25 11.25 12 17.25 20.75 11.25
-  path M14.5 2.75v7.5a3 3 0 0 1-6 0V8.5l2 1.5 line over
+  path M2.75 11.5a2 2 0 0 1 2-2h14.5a2 2 0 0 1 2 2v7.75a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2z
+  line 3.25 10.25 12 17.25 20.75 10.25
+  path M14.5 2.25v5.5a2.75 2.75 0 0 1-5.5 0V6.25l2 1.5 line over
 
 icon barrier-gate in=security tags=boom,parking,checkpoint,access
   motion 2400
@@ -700,7 +700,7 @@ icon barricade in=security tags=roadblock,construction,closed
 
 icon vpn in=security tags=tunnel,private,network,proxy
   use globe at=-.5,-.5
-  use badge-lock over at=5,5.25
+  use badge-lock over at=5,4.5
 
 icon smoke-detector in=security tags=alarm,fire,sensor,safety
   motion 2200

@@ -14,6 +14,8 @@ pub struct Report {
     pub signature: Vec<f32> = []
     /// Outline path data, for finding exact copies.
     pub path: str = ""
+    /// Path data of the filled look.
+    pub solid: str = ""
     /// Largest difference between the folded path and the plies it came from, in pixel coverage.
     pub worst: f64 = 0.0
     /// Whether it wears a sign shared by many icons. Two such icons are meant to look alike.
@@ -37,30 +39,6 @@ priv fn ink_box(c: Cover) -> Box2 {
         }
     }
     b
-}
-
-/// Areas of clear canvas, counted by filling them in one after another.
-priv fn clear_areas(c: Cover, least: u64) -> u64 {
-    let seen = Vec.filled<bool>(c.px.len(), false)
-    let found: u64 = 0
-    let todo: Vec<u64> = []
-    for start in 0..c.px.len() {
-        if seen[start] || c.px[start] >= 0.5 { continue }
-        let size: u64 = 0
-        seen[start] = true
-        todo.push(start)
-        while (try todo.pop()).ok() is .Some(i) {
-            size += 1
-            let x = i % c.w
-            let y = i / c.w
-            if x > 0 { visit(c, i - 1, mut seen, mut todo) }
-            if x + 1 < c.w { visit(c, i + 1, mut seen, mut todo) }
-            if y > 0 { visit(c, i - c.w, mut seen, mut todo) }
-            if y + 1 < c.h { visit(c, i + c.w, mut seen, mut todo) }
-        }
-        if size >= least { found += 1 }
-    }
-    found
 }
 
 priv fn visit(c: Cover, i: u64, mut seen: Vec<bool>, mut todo: Vec<u64>) {
@@ -113,24 +91,71 @@ priv fn tight_patch(c: Cover, r: u64) -> u64 {
     let open = near_to(near_to(ink, true, false, c.w, c.h, r), false, true, c.w, c.h, r)
     let lost = Cover.new(c.w, c.h)
     for i in 0..ink.len() { if ink[i] || open[i] { lost.px[i] = 1.0 } }
+    let most: u64 = 0
+    for p in patches(lost, 1) { most = std.num.max(most, p.len()) }
+    most
+}
+
+/// Ink that survives being worn down by `r` and grown back is marked out, so that only thin ink stays clear.
+priv fn thin_ink(c: Cover, r: u64, least: f32) -> Cover {
+    let ink = [a >= least for a in c.px]
+    let kept = near_to(near_to(ink, false, true, c.w, c.h, r), false, false, c.w, c.h, r)
+    let thin = Cover.new(c.w, c.h)
+    for i in 0..ink.len() { if !ink[i] || kept[i] { thin.px[i] = 1.0 } }
+    thin
+}
+
+/// Where the filled look leaves a leftover of ink: a crumb, a bridge between two shapes, or a long needle.
+/// A solid that runs out in a short point is a shape like any other.
+priv fn sliver(c: Cover, unit: f64) -> Option<Pt> {
+    let thin = thin_ink(c, (unit * 0.375).to_u64(), 0.5)
+    for p in patches(thin, (unit * unit * 0.3).to_u64()) {
+        if p.len().to_f64() < unit * unit * 0.7 && contacts(p, thin, c) == 1 { continue }
+        let x: u64 = 0
+        let y: u64 = 0
+        for i in p { x += i % c.w; y += i / c.w }
+        return .Some(pt(x.to_f64() / p.len().to_f64() / unit, y.to_f64() / p.len().to_f64() / unit))
+    }
+    .None
+}
+
+/// In how many separate places a patch of thin ink hangs on to thicker ink.
+priv fn contacts(patch: Vec<u64>, thin: Cover, ink: Cover) -> u64 {
+    let edge = Cover.new(ink.w, ink.h)
+    for i in 0..edge.px.len() { edge.px[i] = 1.0 }
+    for i in patch {
+        let x = i % ink.w
+        let y = i / ink.w
+        for v in (if y == 0 { 0 } else { y - 1 })..std.num.min(y + 2, ink.h) {
+            for u in (if x == 0 { 0 } else { x - 1 })..std.num.min(x + 2, ink.w) {
+                let k = v * ink.w + u
+                if ink.px[k] >= 0.5 && thin.px[k] >= 0.5 { edge.px[k] = 0.0 }
+            }
+        }
+    }
+    patches(edge, 2).len()
+}
+
+/// The clear areas of a cover with at least `least` pixels, as lists of pixels.
+priv fn patches(c: Cover, least: u64) -> Vec<Vec<u64>> {
     let seen = Vec.filled<bool>(c.px.len(), false)
     let todo: Vec<u64> = []
-    let most: u64 = 0
-    for start in 0..lost.px.len() {
-        if seen[start] || lost.px[start] >= 0.5 { continue }
-        let size: u64 = 0
+    let out: Vec<Vec<u64>> = []
+    for start in 0..c.px.len() {
+        if seen[start] || c.px[start] >= 0.5 { continue }
+        let all: Vec<u64> = []
         seen[start] = true
         todo.push(start)
         while (try todo.pop()).ok() is .Some(i) {
-            size += 1
-            if i % c.w > 0 { visit(lost, i - 1, mut seen, mut todo) }
-            if i % c.w + 1 < c.w { visit(lost, i + 1, mut seen, mut todo) }
-            if i >= c.w { visit(lost, i - c.w, mut seen, mut todo) }
-            if i + c.w < c.px.len() { visit(lost, i + c.w, mut seen, mut todo) }
+            all.push(i)
+            if i % c.w > 0 { visit(c, i - 1, mut seen, mut todo) }
+            if i % c.w + 1 < c.w { visit(c, i + 1, mut seen, mut todo) }
+            if i >= c.w { visit(c, i - c.w, mut seen, mut todo) }
+            if i + c.w < c.px.len() { visit(c, i + c.w, mut seen, mut todo) }
         }
-        most = std.num.max(most, size)
+        if all.len() >= least { out.push(move all) }
     }
-    most
+    out
 }
 
 /// How the recipe follows the family: corners, line widths, badges and size.
@@ -178,10 +203,16 @@ priv fn covered(d: Drawing, at: u64, path: Path, p: Pt) -> bool {
     false
 }
 
+/// A point as the recipe would write it.
+priv fn written(back: Affine, p: Pt) -> str {
+    let q = back.apply(p)
+    "${short(q.x, 1)} ${short(q.y, 1)}"
+}
+
 /// How lines meet: curves that flow into what follows, and ends that reach the line they stop at.
-priv fn joints(d: Drawing, icon: Icon, w: f64, mut r: Report) {
-    let kinked: Vec<u64> = []
-    let loose: Vec<u64> = []
+priv fn joints(d: Drawing, icon: Icon, w: f64, back: Affine, mut r: Report) {
+    let kinked: Vec<(u64, Pt, f64)> = []
+    let loose: Vec<(u64, Pt)> = []
     for i in 0..d.marks.len() {
         let m = d.marks[i]
         if m.halo || m.dot || m.width == 0.0 { continue }
@@ -195,7 +226,7 @@ priv fn joints(d: Drawing, icon: Icon, w: f64, mut r: Report) {
                 let u = a.heading(true)
                 let v = b.heading(false)
                 let turn = u.cross(v).atan2(u.dot(v)).abs()
-                if turn > 0.1 && turn < 0.35 && !kinked.contains(m.layer) { kinked.push(m.layer) }
+                if turn > 0.1 && turn < 0.35 && !kinked.any(|x| x.0 == m.layer) { kinked.push((m.layer, a.d, turn)) }
             }
             if c.closed || n == 0 || m.over { continue }
             for p in [c.segs[0].a, c.segs[n - 1].d] {
@@ -208,16 +239,16 @@ priv fn joints(d: Drawing, icon: Icon, w: f64, mut r: Report) {
                     // A shape in front clears the end away.
                     if o.halo { if gap < w * 1.5 { best = 0.0 } } else { best = std.f64.min(best, gap) }
                 }
-                if best > w * 0.3 && best < w * 0.75 && !loose.contains(m.layer) { loose.push(m.layer) }
+                if best > w * 0.3 && best < w * 0.75 && !loose.any(|x| x.0 == m.layer) { loose.push((m.layer, p)) }
             }
         }
     }
-    for k in kinked {
-        note(mut r, icon, .Warning, "path.kink", "a curve meets the next piece at a slight angle, which shows as a lump", "make them flow on in one direction, or turn a clear corner")
+    for (k, p, turn) in kinked {
+        note(mut r, icon, .Warning, "path.kink", "a curve meets the next piece at ${short(turn * 57.29578, 0)} degrees near ${written(back, p)}, which shows as a lump", "make them flow on in one direction, or turn a clear corner")
         r.findings[r.findings.len() - 1].line = icon.layers[k].line
     }
-    for k in loose {
-        note(mut r, icon, .Warning, "joint.loose", "a line stops just beside the line it should meet", "end it on the other line's centerline, or keep it 3 units clear")
+    for (k, p) in loose {
+        note(mut r, icon, .Warning, "joint.loose", "a line ends near ${written(back, p)}, just beside the line it should meet", "end it on the other line's centerline, or keep it 3 units clear. Where a corner is rounded, the centerline runs inside the written point")
         r.findings[r.findings.len() - 1].line = icon.layers[k].line
     }
 }
@@ -245,7 +276,8 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
             }
         }
     }
-    joints(main, icon, f.drawn(), mut r)
+    let back = l.root(icon, f.drawn()).undo()
+    joints(main, icon, f.drawn(), back, mut r)
     let c = main.cover(QA_SIZE, .None)
     let unit = QA_SIZE.to_f64() / f.grid
     let box = ink_box(c)
@@ -282,8 +314,8 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
         bold = std.f64.max(bold, w)
     }
     let least = (unit * unit * 0.3).to_u64()
-    let open_light = clear_areas(l.draw(icon, f.style(.Outline, light)).cover(QA_SIZE, .None), least)
-    let open_bold = clear_areas(l.draw(icon, f.style(.Outline, bold)).cover(QA_SIZE, .None), least)
+    let open_light = patches(l.draw(icon, f.style(.Outline, light)).cover(QA_SIZE, .None), least).len()
+    let open_bold = patches(l.draw(icon, f.style(.Outline, bold)).cover(QA_SIZE, .None), least).len()
     if open_bold < open_light { note(mut r, icon, .Warning, "counter.closed", "$open_light openings at the lightest weight, $open_bold at the heaviest", "open up the small gaps") }
     let tight = tight_patch(c, (unit * 0.45).to_u64())
     if tight.to_f64() > unit * unit * 1.6 { note(mut r, icon, .Warning, "detail.tight", "lines run closer together than they can be told apart", "leave at least one line width between them") }
@@ -311,8 +343,14 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
                 let have = folded.path.cover(m, QA_SIZE, QA_SIZE)
                 at = (sure(compare(mut r, stack_cover(plies, m, QA_SIZE, QA_SIZE), have), plies, folded.path, unit), folded.loose)
                 if look is .Filled {
-                    r.fills = folded.path.svg(2) != r.path
+                    r.solid = folded.path.svg(2)
+                    r.fills = r.solid != r.path
                     if ink_box(have).is_empty() { blank = true }
+                    // A quick look first, at whole pixels only; most icons have nothing thin.
+                    if !patches(thin_ink(have, 1, 0.9), 3).is_empty() {
+                        let fine = unit * 2.0
+                        if sliver(folded.path.cover(Affine { a: fine, d: fine }, QA_SIZE * 2, QA_SIZE * 2), fine) is .Some(p) { note(mut r, icon, .Warning, "filled.sliver", "the filled look leaves a sliver of ink near ${written(back, p)}", "move the cut away from the edge, let it run through, or leave it out with only=outline") }
+                    }
                 }
             }
         }
@@ -331,10 +369,12 @@ pub fn copies(reports: Vec<Report>) -> Vec<Finding> {
     for i in 0..reports.len() {
         let r = reports[i]
         if r.path.is_empty() { continue }
-        if first.lookup(r.path) is .Some(j) {
+        // The same lines may still differ in what the filled look cuts out.
+        let whole = "${r.path} ${r.solid}"
+        if first.lookup(whole) is .Some(j) {
             out.push(Finding { level: .Error, code: "duplicate.exact", icon: r.name.clone(), message: "draws the same as `${reports[j].name}`", fix: "remove one, or tell them apart" })
         } else {
-            first.insert(r.path.clone(), i)
+            first.insert(whole, i)
         }
     }
     let ink = [mass(r.signature) for r in reports]
@@ -348,7 +388,7 @@ pub fn copies(reports: Vec<Report>) -> Vec<Finding> {
             let most: f32 = 0.0
             for k in 0..COARSE * COARSE { most += std.f32.min(rough[i][k], rough[j][k]) }
             if most < (ink[i] + ink[j] - most) * 0.91 { continue }
-            if reports[i].path == reports[j].path || (reports[i].signed && reports[j].signed) { continue }
+            if (reports[i].path == reports[j].path && reports[i].solid == reports[j].solid) || (reports[i].signed && reports[j].signed) { continue }
             let s = overlap(reports[i].signature, reports[j].signature)
             if s > 0.92 { out.push(Finding { level: .Warning, code: "duplicate.near", icon: reports[j].name.clone(), message: "covers ${short(s.to_f64() * 100.0, 1)}% of the same ink as `${reports[i].name}`", fix: "make the difference easier to see" }) }
         }

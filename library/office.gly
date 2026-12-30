@@ -217,7 +217,7 @@ icon clipboard-list in=files tags=checklist,survey,form
 icon clipboard-paste in=files tags=insert,document,copy
   rect 3.25 4.25 16 17 2.25
   rect 7.75 2.75 7 4 1.25 over
-  path M13.75 11.25H18L21.25 14.5V19.25A2 2 0 0 1 19.25 21.25H13.75A2 2 0 0 1 11.75 19.25V13.25A2 2 0 0 1 13.75 11.25z body over
+  path M13.75 12.25H18L21.25 15.5V19.25A2 2 0 0 1 19.25 21.25H13.75A2 2 0 0 1 11.75 19.25V14.25A2 2 0 0 1 13.75 12.25z body over
 
 icon bold in=editing tags=text,strong,format fit=auto
   path M7 4H12.75A4 4 0 0 1 12.75 12H7z line w=1.75
