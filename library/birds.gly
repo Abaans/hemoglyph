@@ -553,11 +553,14 @@ icon vulture in=animals tags=buzzard,scavenger,bald,desert,hunched
 
 icon condor in=animals tags=andes,vulture,ruff,bald,head
   motion 2800
-  path M4 10.5C2.75 8.5 3 6 5.25 5.25C6.75 3.25 9 2.5 11.25 2.75c3.25.25 5 2.5 5 5.5 0 1.5.25 2.75 1 4L9.5 14.25C10 12.5 9.5 11 7.75 9.5L5 8.75z
-  key turn 0:0 .15:-8:sine .35:-8 .55:6:sine .75:6 .9:0:sine 1:0 about=13.5,13.5
-  dot 10 6.75
-  key turn 0:0 .15:-8:sine .35:-8 .55:6:sine .75:6 .9:0:sine 1:0 about=13.5,13.5
-  path M5.75 16a2.5 2.5 0 0 1 3.5-2.5 2.75 2.75 0 0 1 4.5-1 2.75 2.75 0 0 1 4.5.25 2.5 2.5 0 0 1 2.75 3.25C21.75 17.5 21.75 19.5 21.75 21.5H5c0-2 0-4 .75-5.5z over
+  path M3.25 10.75C2.25 8.5 3 7 5.25 6.5L7 6.25C8 4.5 9.5 3.75 11.5 3.75C15 3.75 17 6.25 17 9.75V14H9V12C9 10.25 8.5 9.25 7 9C5.25 8.75 4 9.25 3.25 10.75z r=.4
+  key turn 0:0 .15:-7:sine .35:-7 .55:5:sine .75:5 .9:0:sine 1:0 about=13,14
+  path M4.75 6.25C4 3.5 6 1.75 9 2.5L8.25 4.75z full r=.5 w=.5
+  key turn 0:0 .15:-7:sine .35:-7 .55:5:sine .75:5 .9:0:sine 1:0 about=13,14
+  dot 11.5 7 1
+  key turn 0:0 .15:-7:sine .35:-7 .55:5:sine .75:5 .9:0:sine 1:0 about=13,14
+  path M3.75 21.5C3.75 18 5.25 15.25 7.5 14.25H18.5C20.75 15.25 22.25 18 22.25 21.5z full r=.5 w=.5 held
+  ellipse 13 14.5 6.25 2.5 line over held
 
 icon secretary-bird in=animals tags=raptor,africa,snake-hunter,long-legs,crest
   motion 1800
@@ -629,13 +632,15 @@ icon hoopoe in=animals tags=crest,fan,crown,long-bill
 
 icon lyrebird in=animals tags=tail,australia,mimic,lyre,display
   motion 2400
-  path M11 16C8 13.5 3.75 13 3.75 8.5c0-3 1.75-4.75 3.75-4.75 1.75 0 2.75 1.25 2.75 2.5S9.25 8.5 8 8.25 line
-  key turn 0:0 .08:-4:sine .16:3:sine .24:-4:sine .32:3:sine .4:-4:sine .5:0:sine 1:0 about=12,16
-  path M11 16C8 13.5 3.75 13 3.75 8.5c0-3 1.75-4.75 3.75-4.75 1.75 0 2.75 1.25 2.75 2.5S9.25 8.5 8 8.25 line scale=-1,1
-  key turn 0:0 .08:4:sine .16:-3:sine .24:4:sine .32:-3:sine .4:4:sine .5:0:sine 1:0 about=12,16
-  line 12 14 12 2.75 line
-  key turn 0:0 .08:3:sine .16:-3:sine .24:3:sine .32:-3:sine .4:3:sine .5:0:sine 1:0 about=12,16
-  path M12 12C10.75 12 10 13 10 14.25C10 15.5 8.75 16.5 8.75 18.25C8.75 20.25 10.25 21.5 12 21.5C13.75 21.5 15.25 20.25 15.25 18.25C15.25 16.5 14 15.5 14 14.25C14 13 13.25 12 12 12z over
+  path M14.5 15C9.5 12 9 8.5 10.75 6.25C12 4.5 11 2.5 9 3 line
+  key turn 0:0 .08:-4:sine .16:3:sine .24:-4:sine .32:3:sine .4:-4:sine .5:0:sine 1:0 about=14.5,15
+  path M14.5 15C19.5 12 20 8.5 18.25 6.25C17 4.5 18 2.5 20 3 line
+  key turn 0:0 .08:4:sine .16:-3:sine .24:4:sine .32:-3:sine .4:4:sine .5:0:sine 1:0 about=14.5,15
+  line 14.5 14.8 14.5 4.5 line
+  key turn 0:0 .08:3:sine .16:-3:sine .24:3:sine .32:-3:sine .4:3:sine .5:0:sine 1:0 about=14.5,15
+  path M2.25 12.75L4.5 11.25C5 9.75 7.75 9.75 8.25 11.75C8.75 13.75 11 14 14.5 14.75C16.5 15.25 15 19 11 19C7 19 4.75 17 4.75 13.5z r=.4
+  line 9.5 19 9.5 21.75 line
+  line 12.25 19 12.25 21.75 line
 
 icon paradise-bird in=animals tags=bird-of-paradise,plumes,exotic,new-guinea,display
   motion 2400
@@ -755,14 +760,15 @@ icon mallard in=animals tags=wild-duck,drake,pond,waterfowl
   key x 0:0 .5:-1.5:sine 1:0:sine
 
 icon dabbling-duck in=animals tags=upside-down,tail-up,feeding,pond,funny
-  motion 1600
-  use birds-duck-foot
-  key turn 0:0 .08:-16:sine .18:12:sine .28:-16:sine .38:12:sine .5:0:sine 1:0 about=7.5,10.75
-  use birds-duck-foot scale=-1,1
-  key turn 0:0 .08:-16:sine .18:12:sine .28:-16:sine .38:12:sine .5:0:sine 1:0 about=16.5,10.75
-  path M4.75 18.35C4.5 12.25 7.25 9 10.25 8.5L10.75 3 12.25 4.5 14 2.75 14 8.5c3 1 5.5 4 5.25 9.85 body
-  path M2 17c1.75 0 1.75 1.5 3.35 1.5S7 17 8.65 17s1.75 1.5 3.35 1.5S13.75 17 15.35 17s1.75 1.5 3.35 1.5S20.25 17 22 17 line
-  key x 0:0 .5:.5:sine 1:0:sine
+  motion 1800
+  path M8.75 8.5L5.75 6 line
+  key turn 0:0 .08:-16:sine .18:12:sine .28:-16:sine .38:12:sine .5:0:sine 1:0 about=8.75,8.5
+  poly 6 6.5 2.25 6.25 5 2.75 full r=.4 w=.6
+  key turn 0:0 .08:-16:sine .18:12:sine .28:-16:sine .38:12:sine .5:0:sine 1:0 about=8.75,8.5
+  path M13 2.25C18 4 20.25 8 19 12.25C18.25 14.5 16.25 15 16 17.75C15.75 20 14.5 21.75 12.25 21.75C10.75 21.75 9.75 21.25 9 20.25L5.25 20.5L8.25 17.5C10 15.75 9.75 14.5 8.75 12.75C6.75 9 11.5 7 13 2.25z r=.4
+  dot 12.25 18 .9
+  line 1.75 12.75 8.75 12.75 line held
+  line 18.75 12.75 22.25 12.75 line held
 
 icon swan-couple in=animals tags=love,heart,pair,romance,lake
   motion 3600
@@ -797,15 +803,15 @@ icon crossbill in=animals tags=finch,conifer,crossed-beak,head
   key turn 0:0 .08:9:sine .16:0:sine .24:9:sine .32:0:sine 1:0 about=16.5,11
 
 icon guineafowl in=animals tags=guinea-hen,spots,helmet,farm,africa
-  motion 1600
-  path M2 8L4.5 6.75 6 3.75 7.5 6.5C8.25 8 7.75 9.75 9 10.25c1.75-2.25 4-3.25 6.5-2.75 4.5 1 6.25 4.5 5.75 9.25-2.5 1.75-5.75 2-9 1.75-4.75-.5-7.5-4-7.25-8.75z
-  key turn 0:0 .1:-6:in .2:1:out .3:-6:in .42:0:out 1:0 about=13,18.5
-  dot 11.25 12.5 .9
-  dot 15.25 11 .9
-  dot 14.75 15 .9
-  dot 18.25 13.75 .9
-  line 11.75 18.5 11.75 22
-  line 15.25 18.6 15.25 22
+  motion 1800
+  path M2 8.25L4.75 6.5L5.25 3L8 6.25C8.5 8 8 9.5 8.75 11C10 9 12.25 7.5 15 7.5C19.5 7.5 21.75 11 21.75 17C19.5 18.5 16.75 19 13.75 19C8 19 5.25 15.5 5.75 9z r=.4
+  key turn 0:0 .1:-8:in .2:1:out .3:-8:in .42:0:out 1:0 about=13,18.5
+  dot 11.25 13 .9
+  dot 15 11 .9
+  dot 14.75 15.25 .9
+  dot 18.5 14.25 .9
+  line 12 19 12 22
+  line 15.5 18.8 15.5 22
 
 icon speckled-egg in=animals tags=spotted,quail-egg,nest,wild
   motion 2400
@@ -872,30 +878,34 @@ icon egg-incubator in=animals tags=hatchery,heat,warm,eggs,poultry
 
 icon nestlings in=animals tags=baby-birds,feeding,hungry,chicks,mouths
   motion 1400
-  path M4.25 14V9.5C4.25 8 4 6 3 3.75L6.75 6.75 10.75 3.75C9.75 6 9.75 8 9.75 9.5V14 body apart
-  key y 0:0 .2:1.75:sine .35:0:out .55:1.75:sine .75:0:out 1:0
-  path M14.25 14V9.5C14.25 8 14 6 13 3.75l3.75 3 4-3c-1 2.25-1 4.25-1 5.75V14 body apart
-  key y 0:0 .1:0 .3:1.75:sine .45:0:out .65:1.75:sine .85:0:out 1:0
-  dot 7 10 .8 apart
-  key y 0:0 .2:1.75:sine .35:0:out .55:1.75:sine .75:0:out 1:0
-  dot 17 10 .8 apart
-  key y 0:0 .1:0 .3:1.75:sine .45:0:out .65:1.75:sine .85:0:out 1:0
+  path M4.25 14V9.75a3.12 3.12 0 0 1 6.25 0V14 body apart
+  key y 0:0 .2:1.5:sine .35:0:out .55:1.5:sine .75:0:out 1:0
+  poly 4.25 8.25 1.25 9.5 4.25 11 full r=.3 w=.5 apart
+  key y 0:0 .2:1.5:sine .35:0:out .55:1.5:sine .75:0:out 1:0
+  dot 7 9.75 .9 apart
+  key y 0:0 .2:1.5:sine .35:0:out .55:1.5:sine .75:0:out 1:0
+  path M7.25 6.65C7.25 5 6.5 4 5.5 3.5M7.25 6.65C7.5 5 8.5 4 9.75 4 line apart
+  key y 0:0 .2:1.5:sine .35:0:out .55:1.5:sine .75:0:out 1:0
+  path M13.5 14V9.75a3.12 3.12 0 0 1 6.25 0V14 body apart
+  key y 0:0 .1:0 .3:1.5:sine .45:0:out .65:1.5:sine .85:0:out 1:0
+  poly 19.75 8.25 22.75 9.5 19.75 11 full r=.3 w=.5 apart
+  key y 0:0 .1:0 .3:1.5:sine .45:0:out .65:1.5:sine .85:0:out 1:0
+  dot 17 9.75 .9 apart
+  key y 0:0 .1:0 .3:1.5:sine .45:0:out .65:1.5:sine .85:0:out 1:0
+  path M16.75 6.65C16.75 5 17.5 4 18.5 3.5M16.75 6.65C16.5 5 15.5 4 14.25 4 line apart
+  key y 0:0 .1:0 .3:1.5:sine .45:0:out .65:1.5:sine .85:0:out 1:0
   use birds-nest-bowl over held
   line 7.25 17 11 18.25 held
   line 13.5 17.5 17 16.75 held
 
 icon tree-nest in=animals tags=branch,eggs,spring,bird-home,twig
   motion 3000
-  path M6.5 9.5C6.5 6.5 7.75 4.5 9.25 4.5S12 6.5 12 9.5 body
-  play sway by=3 about=2,19
-  path M12 8C12.25 5.75 13.25 4.5 14.75 4.5c1.5 0 2.75 2 2.75 5 body
-  play sway by=3 about=2,19
-  path M3.75 9.5h16.5c-.25 4.5-3.5 7.25-8.25 7.25S4 14 3.75 9.5z over
-  play sway by=3 about=2,19
-  path M2 18.5C5 18.5 8 18.25 12 16.75 line
-  play sway by=3 about=2,19
-  path M7.5 18C11 20.75 16 21 20.5 18.5 line
-  play sway by=3 about=2,19
+  play sway by=2.5 about=2,20
+  path M6.75 8C6.75 5 8 3 9.5 3S12.25 5 12.25 8 body
+  path M12.25 8C12.25 5 13.5 3 15 3S17.5 5 17.5 8 body
+  path M3.75 8H20.25C20 12.75 16.75 15.75 12 15.75S4 12.75 3.75 8z over r=.5
+  path M2 19.5C8 19.5 16 18.5 22.25 15.5 line w=1.4
+  path M14.5 18.4C17 17.75 20 19 20.75 22C17.5 22.25 15 21 14.5 18.4z full r=.4 w=.5
 
 icon weaver-nest in=animals tags=hanging,woven,africa,colony,straw
   motion 2800

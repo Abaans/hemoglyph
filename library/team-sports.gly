@@ -330,32 +330,26 @@ icon ball-carrier in=sport tags=running-back,rush,rugby,american-football,try fi
 
 icon rugby-lineout in=sport tags=lineout,jumper,rugby-union,lift,catch fit=auto
   motion 2600
-  circle 12 5.2 1.5 full w=0
-  key y 0:0 .15:0 .32:2.6:sine .42:2.6 .6:-.3:out .7:0:sine 1:0
-  path M12 9.45L12 12.15 line w=1.64
-  key y 0:0 .15:0 .32:2.6:sine .42:2.6 .6:-.3:out .7:0:sine 1:0
-  path M12 12.6L11 15.6 11.2 19 line r=.5 w=1.15
-  key y 0:0 .15:0 .32:2.6:sine .42:2.6 .6:-.3:out .7:0:sine 1:0
-  path M12 12.6L13 15.6 12.8 19 line r=.5 w=1.15
-  key y 0:0 .15:0 .32:2.6:sine .42:2.6 .6:-.3:out .7:0:sine 1:0
-  path M12 9L8.6 7.4 9 3 line r=.5 w=1.15
-  key y 0:0 .15:0 .32:2.6:sine .42:2.6 .6:-.3:out .7:0:sine 1:0
-  path M12 9L15.4 7.4 15 3 line r=.5 w=1.15
-  key y 0:0 .15:0 .32:2.6:sine .42:2.6 .6:-.3:out .7:0:sine 1:0
-  use team-sports-oval at=0,-11.4 scale=.9
-  key y 0:0 .15:0 .32:2.6:sine .42:2.6 .6:-.3:out .7:0:sine 1:0
-  circle 4.4 10 1.5 full w=0 held
-  path M4.12 14.24L3.68 16.76 line w=1.64 held
-  path M3.6 17.2L2.4 20 2 23 line r=.5 w=1.15 held
-  path M3.6 17.2L5.6 20 5.8 23 line r=.5 w=1.15 held
-  path M4.2 13.8L6.8 14.6 9.2 13.4 line r=.5 w=1.15
-  key turn 0:0 .15:0 .32:20:sine .42:20 .6:-2:out .7:0:sine 1:0 about=4.2,13.8
-  circle 19.6 10 1.5 full w=0 held
-  path M19.88 14.24L20.32 16.76 line w=1.64 held
-  path M20.4 17.2L21.6 20 22 23 line r=.5 w=1.15 held
-  path M20.4 17.2L18.4 20 18.2 23 line r=.5 w=1.15 held
-  path M19.8 13.8L17.2 14.6 14.8 13.4 line r=.5 w=1.15
-  key turn 0:0 .15:0 .32:-20:sine .42:-20 .6:2:out .7:0:sine 1:0 about=19.8,13.8
+  use team-sports-oval at=0,-9.5
+  key y 0:0 .15:0 .32:2:sine .42:2 .6:-.3:out .7:0:sine 1:0
+  circle 12 7.9 1.5 full w=0
+  key y 0:0 .15:0 .32:2:sine .42:2 .6:-.3:out .7:0:sine 1:0
+  line 12 12.25 12 14.5 line w=2
+  key y 0:0 .15:0 .32:2:sine .42:2 .6:-.3:out .7:0:sine 1:0
+  path M12 11.75L8 9.5 8.75 5 line r=.5 w=1.3
+  key y 0:0 .15:0 .32:2:sine .42:2 .6:-.3:out .7:0:sine 1:0
+  path M12 11.75L16 9.5 15.25 5 line r=.5 w=1.3
+  key y 0:0 .15:0 .32:2:sine .42:2 .6:-.3:out .7:0:sine 1:0
+  line 12 15 12 20 line w=1.6
+  key y 0:0 .15:0 .32:2:sine .42:2 .6:-.3:out .7:0:sine 1:0
+  circle 4.25 13.5 1.75 full w=0 held
+  line 4.25 17.75 4.25 21.25 line w=2 held
+  line 4.25 17.25 9.25 16 line w=1.3
+  key turn 0:0 .15:0 .32:16:sine .42:16 .6:-2:out .7:0:sine 1:0 about=4.25,17.25
+  circle 19.75 13.5 1.75 full w=0 held
+  line 19.75 17.75 19.75 21.25 line w=2 held
+  line 19.75 17.25 14.75 16 line w=1.3
+  key turn 0:0 .15:0 .32:-16:sine .42:-16 .6:2:out .7:0:sine 1:0 about=19.75,17.25
 
 icon rugby-scrum in=sport tags=scrum,scrummage,pack,push,rugby-union fit=wide
   motion 2000
@@ -1145,11 +1139,11 @@ icon goalkeeper-glove in=sport tags=goalie,save,grip,keeper,soccer fit=auto
 
 icon shin-guard in=sport tags=shin-pad,soccer,protection,hockey,leg fit=auto
   motion 1900
-  key x 0:0 .15:0 .24:-1:out .34:.7:sine .44:-.4:sine .54:0:sine 1:0
-  path M6 5.25a2.5 2.5 0 0 1 2.5-2.5h7a2.5 2.5 0 0 1 2.5 2.5c0 4.75-.75 9.25-2 13.25-.6 1.9-2 2.75-4 2.75s-3.4-.85-4-2.75C6.75 14.5 6 10 6 5.25z
-  path M9.25 7l.75 9.5M14.75 7L14 16.5 cut
-  line 6.2 9 2.5 8 line
-  line 17.8 9 21.5 8 line
+  path M9.5 2.25H18.75L18.25 14.25C18.25 16 17.75 17.25 16.25 18.25L12 21C9 22.75 5 22.25 4 19.75C3.25 17.75 4.5 16.5 6 15.75L9.25 14.25z r=.75 held
+  line 11 7.75 18.4 7.75 held
+  line 11 11.5 18.25 11.5 held
+  rect 5.75 4.75 6 9.75 2.5 full over w=0
+  key x 0:0 .15:0 .24:.8:out .4:0:sine 1:0
 
 icon shoulder-pads in=sport tags=american-football,armor,gridiron,protection,equipment fit=auto
   motion 1900
@@ -1221,16 +1215,15 @@ icon floorball in=sport tags=whiffle-ball,perforated,holes,unihockey,plastic-bal
 
 icon petanque in=sport tags=boules,bocce,jack,cochonnet,lawn-bowls fit=wide
   motion 2600
-  circle 7.75 15 5
+  circle 8 13 6
   key x 0:0 .1:0 .12:-2:hold .4:.4:out .55:0:sine 1:0
   key fade 0:1 .07:0 .12:0 .2:1 1:1
-  path M5.5 13.75h4.5M5.5 16.5h4.5 cut
+  path M2.5 10.6C5.5 13 10.5 13 13.5 10.6M2.22 14.6C5.5 17 10.5 17 13.78 14.6 cut
   key x 0:0 .1:0 .12:-2:hold .4:.4:out .55:0:sine 1:0
   key fade 0:1 .07:0 .12:0 .2:1 1:1
-  circle 18 11 3.75
-  key x 0:0 .36:0 .55:.6:out .7:0:sine 1:0
-  dot 16.5 18.5 1.6
-  key x 0:0 .38:0 .6:2.4:out .75:2.4 .9:0:sine 1:0
+  dot 18.25 17 2.25
+  key x 0:0 .38:0 .6:2:out .75:2 .9:0:sine 1:0
+  line 1.75 21.75 22.25 21.75 line held
 
 icon hockey-puck in=sport tags=ice-hockey,puck,slapshot,rubber,slide fit=auto
   motion 1500
@@ -1478,14 +1471,14 @@ icon tournament-bracket in=sport tags=playoffs,knockout,bracket,championship,dra
 
 icon umpire-chair in=sport tags=tennis,umpire,high-chair,official,line-judge fit=auto
   motion 2400
-  circle 12 3.75 2 full w=0
-  key x 0:0 .15:-1.1:sine .35:-1.1 .55:1.1:sine .75:1.1 .9:0:sine 1:0
-  path M8.75 11V9.25a2 2 0 0 1 2-2h2.5a2 2 0 0 1 2 2V11z full w=.5 held
-  line 5.5 12.5 18.5 12.5 line w=1.4 held
-  line 6.75 12.5 4.75 22 line held
-  line 17.25 12.5 19.25 22 line held
-  line 6.1 15.75 17.9 15.75 line held
-  line 5.4 19 18.6 19 line held
+  circle 10.5 2.9 1.9 full w=0
+  key x 0:0 .15:-.7:sine .35:-.7 .55:.9:sine .75:.9 .9:0:sine 1:0
+  path M10.5 7V9.5H15.25L16.75 14 line r=.5 w=1.6 held
+  path M10.75 6.75L14.5 7.25 line w=1.2 held
+  path M6.25 4.5L6.75 12.5H12.75L15.5 22 line r=.5 held
+  line 6.75 12.5 4 22 line held
+  line 5.9 15.75 13.7 15.75 line held
+  line 4.9 19 14.65 19 line held
 
 icon foam-finger in=sport tags=number-one,fan,cheer,supporter,glove fit=auto
   motion 1600
@@ -1560,15 +1553,15 @@ icon ball-trophy in=sport tags=soccer-trophy,golden-ball,football-award,world-ch
 
 icon trophy-cabinet in=sport tags=showcase,honours,display-case,silverware,club-room
   motion 2600
-  rect 3.5 2.75 17 18.5 2
-  line 3.5 12.25 20.5 12.25
-  path M9.75 5.5h4.5v1.5a2.25 2.25 0 0 1-1.5 2.1v.9h-1.5v-.9a2.25 2.25 0 0 1-1.5-2.1z full only=outline r=.2 w=0
-  path M9.75 5.5h4.5v1.5a2.25 2.25 0 0 1-1.5 2.1v.9h-1.5v-.9a2.25 2.25 0 0 1-1.5-2.1z full only=duo r=.2 w=0
-  path M9.75 5.5h4.5v1.5a2.25 2.25 0 0 1-1.5 2.1v.9h-1.5v-.9a2.25 2.25 0 0 1-1.5-2.1z hole only=filled
-  star 8.25 16.9 2.1 1 5 full r=.3 w=0
-  key turn 0:0 .1:0 .4:72:sine 1:72 about=8.25,16.9
-  dot 15.75 16.75 1.7
-  key scale 0:1 .4:1 .5:.7:sine .62:1.12:out .74:1:sine 1:1
+  rect 3.25 2.25 17.5 18 2 held
+  line 3.25 14.75 20.75 14.75 held
+  line 12 14.75 12 20.25 held
+  line 6 20.25 6 22 line held
+  line 18 20.25 18 22 line held
+  path M9 4.75h6v2.25c0 2-.75 3-2.1 3.5v.75h1.6v1.25h-5v-1.25h1.6v-.75C9.75 10 9 9 9 7z full r=.3 w=0
+  key turn 0:0 .1:0 .2:-6:sine .32:6:sine .44:0:sine 1:0 about=12,12.5
+  path M9 5.75H7.25C7.25 7.5 8 8.5 9.5 8.75M15 5.75H16.75C16.75 7.5 16 8.5 14.5 8.75 w=.7
+  key turn 0:0 .1:0 .2:-6:sine .32:6:sine .44:0:sine 1:0 about=12,12.5
 
 icon golden-boot in=sport tags=top-scorer,striker,award,cleat,goals fit=auto
   motion 2400

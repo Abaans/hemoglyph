@@ -609,18 +609,19 @@ icon sport-bike in=travel tags=superbike,racing,motorbike,fast fit=auto
 
 icon sidecar in=travel tags=motorcycle,passenger,motorbike,vintage fit=auto
   motion 2200
-  line 11.75 5 13.75 6.75 18.75 6.75 20.75 5 line r=.5
-  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=16.25,20
-  circle 16.25 9 2.75 body
-  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=16.25,20
-  dot 16.25 9 .8
-  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=16.25,20
-  rect 14.85 12.5 2.8 8 1.4 full w=0
-  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=16.25,20
-  path M9.75 15H14.85 line
-  path M1.75 10.75H9.75V14c0 2.25-1.5 3.75-4 3.75S1.75 16.25 1.75 14z body r=.6
-  path M3 10.75L4 7.25H7.5L8.5 10.75 line r=.6
-  line 5.75 17.75 5.75 20.25 line w=1.7
+  path M12 4.25L14.25 6.25H20.25L22.5 4.25 line r=.5
+  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=17.25,21
+  circle 17.25 9.25 3 body
+  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=17.25,21
+  dot 17.25 9.25 1
+  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=17.25,21
+  rect 15.5 14 3.5 7.75 1.5 full w=0
+  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=17.25,21
+  line 11 15.75 15.5 15.75 line held
+  circle 6.25 6 2.4 full w=0
+  key y 0:0 .1:0 .28:.35 .5:-.35 .7:0 1:0 ease=sine
+  path M1.5 11H11V14.25C11 17 9.25 18.5 6.25 18.5S1.5 17 1.5 14.25z body r=1 held
+  rect 4.75 18.5 3 3.25 1 full w=0 held
 
 icon quad-bike in=travel tags=atv,four-wheeler,off-road,all-terrain fit=auto
   motion 2000
@@ -1218,20 +1219,20 @@ icon car-key in=travel tags=flip-key,ignition-key,drive,vehicle,unlock fit=auto
 
 icon tow-hitch in=travel tags=tow-ball,trailer,coupling,towbar,car-part fit=auto
   motion 2600
-  circle 8 9 3.25 full w=0
-  line 8 9 8 15 line w=1.8
-  path M4 15H15V13H21.5V19H15V17.5H4z r=.8
-  path M2.5 9A5.5 5.5 0 0 1 13.5 9 line
-  key y 0:0 .1:0 .35:-2.25:out .58:-2.25 .72:0:fall .78:-.3:throw .84:0:fall 1:0
+  path M1.75 4.5H8.25C9.5 3 11.5 2 14 2C18 2 21 5 21 9V11.25H7V9H1.75z body r=.75 apart
+  key y 0:0 .1:0 .35:-1:out .58:-1 .72:0:fall .78:-.3:throw .84:0:fall 1:0
+  circle 14 10.5 3.5 full over w=0
+  line 14 13 14 17 line w=2 held
+  rect 9.25 17 13 4.25 1.25 full w=.6 held
 
 icon axle in=travel tags=differential,drivetrain,wheels,suspension,car-part fit=auto
   motion 2000
-  rect 2 5 4 14 1.5 full w=0
-  rect 18 5 4 14 1.5 full w=0
-  line 6 12 8.25 12 line w=1.4 held
-  line 15.75 12 18 12 line w=1.4 held
-  circle 12 12 3.75 body
-  line 12 10 12 14
+  rect 1.75 4 4.5 16 1.75 full w=0 held
+  rect 17.75 4 4.5 16 1.75 full w=0 held
+  line 1.75 9.5 6.25 7.5 cut repeat=3 step=0,4 held
+  line 17.75 7.5 22.25 9.5 cut repeat=3 step=0,4 held
+  path M6.25 10.5H8.25C9 8.25 10.25 7 12 7S15 8.25 15.75 10.5H17.75V13.5H15.75C15 15.75 13.75 17 12 17S9 15.75 8.25 13.5H6.25z body r=.5 held
+  line 12 10.25 12 13.75
   play spin about=12,12
 
 icon ignition in=travel tags=start-engine,key-switch,turn-key,car-part fit=auto
@@ -1432,18 +1433,16 @@ icon hill-descent in=travel tags=slope,downhill,driver-assistance,steep,dashboar
 
 icon particulate-filter in=travel tags=dpf,exhaust,soot,emissions,dashboard fit=auto
   motion 2600
-  rect 5.5 6.25 13 11.5 2.5
-  line 1.75 12 5.5 12 line
-  line 18.5 12 22.25 12 line
-  dot 9 9.75 1
+  path M1.75 10H4L7.25 5.75H16.75L20 10H22.25V14H20L16.75 18.25H7.25L4 14H1.75z r=1
+  dot 9 9.5 1.1
   key fade 0:1 .1:1 .22:.1 .6:.1 .75:1 1:1
-  dot 9 14.25 1
+  dot 9 14.5 1.1
   key fade 0:1 .1:1 .22:.1 .6:.1 .75:1 1:1 delay=.07
-  dot 12 12 1
+  dot 12 12 1.1
   key fade 0:1 .1:1 .22:.1 .6:.1 .75:1 1:1 delay=.12
-  dot 15 9.75 1
+  dot 15 9.5 1.1
   key fade 0:1 .1:1 .22:.1 .6:.1 .75:1 1:1 delay=.17
-  dot 15 14.25 1
+  dot 15 14.5 1.1
   key fade 0:1 .1:1 .22:.1 .6:.1 .75:1 1:1 delay=.22
 
 icon combine-harvester in=travel tags=harvester,farm,wheat,crop,agriculture fit=auto
@@ -1599,13 +1598,12 @@ icon carpool in=travel tags=car-sharing,ride-share,passengers,commute,vehicle fi
 
 icon boat-trailer in=travel tags=towing,launch,speedboat,slipway,haul fit=auto
   motion 3000
-  path M2.75 8H20.5C19.5 11.5 17 13.5 13.5 13.5H5.25A2.5 2.5 0 0 1 2.75 11z r=.8
-  key turn 0:0 .25:-2.4 .75:2.4 1:0 ease=sine about=12,16
-  path M8.5 8L10.5 4H12.5 line r=.6
-  key turn 0:0 .25:-2.4 .75:2.4 1:0 ease=sine about=12,16
-  line 3 16.5 22 16.5 line
-  line 18.5 16.5 18.5 20 line
-  line 6 13.5 6 16.5 line
-  line 14 13.5 14 16.5 line
-  use travel-wheel at=-2,5.5
-  use travel-wheel at=-2,5.5
+  path M4.25 7H21.25C20 10.75 17 13 13.5 13H5.75z r=.8
+  key turn 0:0 .25:-2 .75:2 1:0 ease=sine about=12,16
+  path M14.25 7L11.75 3.25H9.75 line r=.5
+  key turn 0:0 .25:-2 .75:2 1:0 ease=sine about=12,16
+  rect 1.5 4.25 3 6 1 full w=0
+  key turn 0:0 .25:-2 .75:2 1:0 ease=sine about=12,16
+  line 3 16.5 22.5 16.5 line
+  line 19.75 16.5 19.75 20.75 line
+  use travel-wheel at=-1.5,5.75
