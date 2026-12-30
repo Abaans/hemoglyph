@@ -625,7 +625,8 @@ priv fn Watch.teeth(w: Watch, mut out: Felt) {
 
 /// What everybody knows about the thing itself: rain falls, steam rises, a bell hangs.
 priv fn Watch.nature(w: Watch, mut out: Felt) {
-    let falls = w.icon.speaks_of(FALLS) && !w.icon.speaks_of("chart")
+    // What measures or clears the rain and the snow does not fall with it.
+    let falls = w.icon.speaks_of(FALLS) && !w.icon.speaks_of("chart gauge depth shovel")
     let rises = w.icon.speaks_of(RISES) && !falls
     let hangs = w.icon.speaks_of(HANGS) && !w.icon.speaks_of("reception desk service")
     let clock = w.icon.speaks_of(CLOCKS)
