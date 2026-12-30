@@ -1,0 +1,966 @@
+part states-commerce-star
+  star 12 12.4 5.7 2.7 5 full r=.7 w=0
+
+part states-commerce-percent
+  circle 12 12 5.1 full w=0
+  line 13.5 10 10.5 14
+  dot 9.6 10.4 .9
+  dot 14.4 13.6 .9
+
+part states-commerce-bag
+  use commerce-bag
+  path M8.25 10V6.5a3.75 3.75 0 0 1 7.5 0V10 invert
+
+part states-commerce-package
+  path M7 3.75h10a2 2 0 0 1 1.8 1.1l1.75 3.5a2 2 0 0 1 .2.9V18a2.25 2.25 0 0 1-2.25 2.25h-13A2.25 2.25 0 0 1 3.25 18V9.25a2 2 0 0 1 .2-.9L5.2 4.85A2 2 0 0 1 7 3.75z
+  line 3.4 8.75 20.6 8.75
+  line 12 3.75 12 8.75
+
+part states-commerce-truck
+  path M4.25 15H2.75a1 1 0 0 1-1-1V4.5a1.5 1.5 0 0 1 1.5-1.5h8.5a1.5 1.5 0 0 1 1.5 1.5V7h3.1a2 2 0 0 1 1.65.9l1.9 2.8a2 2 0 0 1 .35 1.15V14a1 1 0 0 1-1 1H8.25 body
+  line 13.25 7 13.25 15 only=outline
+  line 13.25 7 13.25 15 only=duo
+  line 14.5 6 14.5 16 cut only=filled
+  use travel-wheel at=-5.75,3
+
+part states-commerce-truck-off
+  path M5.25 17H3.75a1 1 0 0 1-1-1V6.5a1.5 1.5 0 0 1 1.5-1.5h8.5a1.5 1.5 0 0 1 1.5 1.5V9h3.1a2 2 0 0 1 1.65.9l1.9 2.8a2 2 0 0 1 .35 1.15V16a1 1 0 0 1-1 1H9.25 body
+  line 14.25 9 14.25 17 only=outline
+  line 14.25 9 14.25 17 only=duo
+  line 15.5 8 15.5 18 cut only=filled
+  circle 7.25 17.25 1.75 full over w=0
+  circle 16.75 17.25 1.75 full over w=0
+
+part states-commerce-card
+  rect 2.25 4 18.5 14 2.5
+  line 2.25 8.75 20.75 8.75
+  line 5.75 14 9.5 14
+
+part states-commerce-card-off
+  rect 2.75 5 18.5 14 2.5
+  line 2.75 9.75 21.25 9.75
+  line 6.25 15 10 15
+
+part states-commerce-wallet
+  path M4 6 15.1 2.15A1.5 1.5 0 0 1 17.1 3.55V6 line
+  rect 2.25 6 18.5 13 2.5
+  dot 16.25 9.25 1.3
+
+part states-commerce-wallet-off
+  path M4.5 7.25 15.6 3.4A1.5 1.5 0 0 1 17.6 4.8V7.25 line
+  rect 2.75 7.25 18.5 13 2.5
+  dot 17 12.25 1.3
+
+part states-commerce-tag
+  path M12.1 3.75H5.75a2 2 0 0 0-2 2V12.1a2 2 0 0 0 .6 1.4l6.4 6.4a2 2 0 0 0 2.8 0l6.35-6.35a2 2 0 0 0 0-2.8L13.5 4.35a2 2 0 0 0-1.4-.6z
+  dot 8.25 8.25 1.4
+
+part states-commerce-tag-off
+  use states-commerce-tag scale=-1,1
+
+part states-commerce-store
+  path M4.75 11.9V18.25a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2V11.9 body
+  path M21.25 9a3.08 3.08 0 0 1-6.17 0 3.08 3.08 0 0 1-6.16 0 3.08 3.08 0 0 1-6.17 0 cut only=filled w=3.25
+  path M6 3.75h12a1.5 1.5 0 0 1 1.4.95L21.25 9a3.08 3.08 0 0 1-6.17 0 3.08 3.08 0 0 1-6.16 0 3.08 3.08 0 0 1-6.17 0L4.6 4.7A1.5 1.5 0 0 1 6 3.75z body
+
+part states-commerce-store-off
+  use states-commerce-store
+  path M9.5 20.25V17.25a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3 cut
+
+part states-commerce-receipt
+  path M4 4.75a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v16l-2.4-1.75-2.45 1.75L11.25 19l-2.4 1.75L6.4 19l-2.4 1.75z
+  line 7.75 7.5 14.75 7.5
+  line 7.75 11 12.25 11
+
+part states-commerce-receipt-off
+  path M4.75 4.75a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v16l-2.4-1.75-2.45 1.75L12 19l-2.4 1.75L7.15 19l-2.4 1.75z
+  line 12.5 7.25 15.5 7.25
+  line 8.25 14.75 11 14.75
+
+part states-commerce-ticket
+  path M4.25 3.5h14.5a2 2 0 0 1 2 2v2.25a2.25 2.25 0 0 0 0 4.5v2.25a2 2 0 0 1-2 2H4.25a2 2 0 0 1-2-2v-2.25a2.25 2.25 0 0 0 0-4.5V5.5a2 2 0 0 1 2-2z
+  star 9 10.2 3.25 1.5 5 full r=.3 w=.4
+  path M15 3.5V5M15 8V10.25 cut
+
+part states-commerce-ticket-off
+  path M4.75 5.5h14.5a2 2 0 0 1 2 2v2.25a2.25 2.25 0 0 0 0 4.5v2.25a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2v-2.25a2.25 2.25 0 0 0 0-4.5V7.5a2 2 0 0 1 2-2z
+  line 15.75 8.5 15.75 15.5
+
+part states-commerce-gift-off
+  path M4.75 11.75V18.5a2.5 2.5 0 0 0 2.5 2.5h9.5a2.5 2.5 0 0 0 2.5-2.5v-6.75 body
+  path M12 7.5C10.5 4.5 9.25 3 7.6 3a2.25 2.25 0 0 0 0 4.5M12 7.5C13.5 4.5 14.75 3 16.4 3a2.25 2.25 0 0 1 0 4.5 line
+  rect 2.75 7.5 18.5 4.25 1.25 body
+  line 3 13.1 21 13.1 cut only=filled
+  line 12 7.5 12 21 cut only=outline
+  line 12 7.5 12 21 cut only=duo
+  line 12 13.1 12 21 cut only=filled
+
+part states-commerce-coin
+  circle 10.5 10.5 8.5
+  path M13 8.65C13 7.4 11.9 6.7 10.5 6.7s-2.5.7-2.5 1.9c0 2.6 5 1.4 5 4 0 1.2-1.1 1.9-2.5 1.9s-2.5-.7-2.5-1.95
+  line 10.5 5 10.5 6.7
+  line 10.5 14.5 10.5 16
+
+part states-commerce-gift
+  use states-commerce-gift-off at=-1.25,-.5
+
+part states-commerce-bag-plain
+  use commerce-bag
+  path M8.5 7.5V6.25a3.5 3.5 0 0 1 7 0V7.5 line
+
+icon cart-minus in=commerce tags=remove,delete,take-out,shopping,checkout
+  motion 1500
+  use commerce-cart held
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon cart-x in=commerce tags=empty,clear,cancel-order,shopping,checkout
+  motion 1500
+  use commerce-cart held
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon cart-alert in=commerce tags=warning,problem,error,shopping,checkout
+  motion 1800
+  use commerce-cart held
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon cart-heart in=commerce tags=wishlist,favorite,saved,shopping,checkout
+  motion 1300
+  use commerce-cart held
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon cart-clock in=commerce tags=abandoned,saved-for-later,pending,shopping,checkout
+  motion 2400
+  use commerce-cart held
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon cart-lock in=commerce tags=secure-checkout,locked,safe,shopping,checkout
+  motion 1800
+  use commerce-cart held
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon cart-search in=commerce tags=find,browse,look-up,shopping,checkout
+  motion 2600
+  use commerce-cart held
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon cart-refresh in=commerce tags=reorder,buy-again,update,shopping,checkout
+  motion 2300
+  use commerce-cart held
+  use sign-reload over at=6.5,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon cart-discount in=commerce tags=percent,sale,offer,shopping,checkout
+  motion 2200
+  use commerce-cart held
+  use states-commerce-percent over at=6.5,6
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=18.5,18
+
+icon cart-user in=commerce tags=customer,shopper,buyer,shopping,checkout
+  motion 2200
+  use commerce-cart held
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon cart-notification in=commerce tags=item-count,unread,badge,shopping,checkout
+  motion 1800
+  use commerce-cart held
+  circle 19.75 5 3.25 full over w=0
+  key scale 0:1 .1:1 .22:1.25:out .36:.9:sine .48:1:sine 1:1
+
+icon cart-edit in=commerce tags=pencil,change,modify-order,shopping,checkout
+  motion 1800
+  use commerce-cart held
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon bag-plus in=commerce tags=add,new,buy,shopping,purchase
+  motion 1500
+  use states-commerce-bag
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon bag-minus in=commerce tags=remove,delete,take-out,shopping,purchase
+  motion 1500
+  use states-commerce-bag
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon bag-x in=commerce tags=empty,cancel-order,failed,shopping,purchase
+  motion 1500
+  use states-commerce-bag
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon bag-off in=commerce tags=unavailable,sold-out,disabled,shopping,purchase
+  motion 1800
+  use states-commerce-bag
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon bag-clock in=commerce tags=saved-for-later,pickup-time,pending,shopping,purchase
+  motion 2400
+  use states-commerce-bag
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon bag-search in=commerce tags=find,browse,products,shopping,purchase
+  motion 2600
+  use states-commerce-bag
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon bag-discount in=commerce tags=percent,sale,offer,shopping,purchase
+  motion 2200
+  use states-commerce-bag
+  use states-commerce-percent over at=6.5,6
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=18.5,18
+
+icon bag-notification in=commerce tags=item-count,unread,badge,shopping,purchase
+  motion 1800
+  use states-commerce-bag-plain
+  circle 20 8.5 3.25 full over w=0
+  key scale 0:1 .1:1 .22:1.25:out .36:.9:sine .48:1:sine 1:1
+
+icon package-plus in=commerce tags=add,new-product,create-shipment,parcel,box
+  motion 1500
+  use states-commerce-package
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon package-minus in=commerce tags=remove,delete,stock-out,parcel,box
+  motion 1500
+  use states-commerce-package
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon package-x in=commerce tags=cancelled,rejected,undelivered,parcel,box
+  motion 1500
+  use states-commerce-package
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon package-off in=commerce tags=out-of-stock,unavailable,disabled,parcel,box
+  motion 1800
+  use states-commerce-package
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon package-alert in=commerce tags=warning,problem,delivery-issue,parcel,box
+  motion 1800
+  use states-commerce-package
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon package-lock in=commerce tags=sealed,secure,locked,parcel,box
+  motion 1800
+  use states-commerce-package
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon package-clock in=commerce tags=pending,scheduled,on-its-way,parcel,box
+  motion 2400
+  use states-commerce-package
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon package-shield in=commerce tags=insured,protected,shipping-insurance,parcel,box
+  motion 2200
+  use states-commerce-package
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon package-refresh in=commerce tags=exchange,replacement,subscription-box,parcel,box
+  motion 2300
+  use states-commerce-package
+  use sign-reload over at=6.5,6 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon package-leaf in=commerce tags=eco-packaging,recyclable,sustainable,parcel,box
+  motion 2600
+  use states-commerce-package
+  use sign-leaf over at=6.5,6
+  play sway by=9 about=13,23.5
+
+icon package-incoming in=commerce tags=receive,import,inbound,parcel,box
+  motion 1500
+  use states-commerce-package
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon package-outgoing in=commerce tags=send,export,outbound,parcel,box
+  motion 1500
+  use states-commerce-package
+  use badge-disc over at=6.5,6
+  path M12 14.5V9.6M9.9 11.6L12 9.5L14.1 11.6 at=6.5,6
+  key y 0:0 .15:.6:sine .35:-.7:in .55:0:sine 1:0
+
+icon package-edit in=commerce tags=pencil,change,edit-product,parcel,box
+  motion 1800
+  use states-commerce-package
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon package-user in=commerce tags=recipient,customer,addressee,parcel,box
+  motion 2200
+  use states-commerce-package
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon truck-plus in=commerce tags=add,new-shipment,schedule-delivery,delivery,shipping
+  motion 1500
+  use states-commerce-truck
+  use badge-plus over at=6.5,5.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon truck-check in=commerce tags=delivered,dispatched,arrived,delivery,shipping
+  motion 1500
+  use states-commerce-truck
+  use badge-check over at=6.5,5.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon truck-x in=commerce tags=cancelled,failed-delivery,undelivered,delivery,shipping
+  motion 1500
+  use states-commerce-truck
+  use badge-x over at=6.5,5.5
+  play shake by=.8 during=.1,.6
+
+icon truck-off in=commerce tags=no-delivery,unavailable,disabled,delivery,shipping
+  motion 1800
+  use states-commerce-truck-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon truck-alert in=commerce tags=delayed,warning,problem,delivery,shipping
+  motion 1800
+  use states-commerce-truck
+  use sign-alert over at=6.5,5.5
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon truck-clock in=commerce tags=scheduled,estimated-arrival,waiting,delivery,shipping
+  motion 2400
+  use states-commerce-truck
+  use badge-disc over at=6.5,5.5
+  line 12 12 13.75 13 at=6.5,5.5 held
+  line 12 9.4 12 12 at=6.5,5.5 apart
+  play tick about=18.5,17.5
+
+icon truck-pin in=commerce tags=track,location,destination,delivery,shipping
+  motion 1700
+  use states-commerce-truck
+  use sign-pin over at=6.5,5.5
+  play bounce by=2.5
+
+icon truck-search in=commerce tags=track-order,find,look-up,delivery,shipping
+  motion 2600
+  use states-commerce-truck
+  use states-devices-lens over at=6.5,5.5
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon truck-bolt in=commerce tags=express,electric,fast,delivery,shipping
+  motion 1700
+  use states-commerce-truck
+  use sign-bolt over at=7.25,6.5
+  key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
+
+icon truck-leaf in=commerce tags=green-delivery,eco,low-emission,delivery,shipping
+  motion 2600
+  use states-commerce-truck
+  use sign-leaf over at=6.5,5.5
+  play sway by=9 about=13,23
+
+icon truck-repair in=commerce tags=maintenance,wrench,service,delivery,shipping
+  motion 2000
+  use states-commerce-truck
+  use sign-wrench over at=6.5,5.5
+  key turn 0:0 .2:-22:sine .42:14:in .62:0:sine 1:0 about=18.5,17.5
+
+icon truck-return in=commerce tags=send-back,returns,reverse-logistics,delivery,shipping
+  motion 1500
+  use states-commerce-truck
+  use badge-disc over at=6.5,5.5
+  path M14.5 12H9.6M11.6 9.9L9.5 12L11.6 14.1 at=6.5,5.5
+  key x 0:0 .15:.6:sine .35:-.7:in .55:0:sine 1:0
+
+icon credit-card-plus in=finance tags=add,new,link-card,payment,debit
+  motion 1500
+  use states-commerce-card
+  use badge-plus over at=6.5,5.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon credit-card-minus in=finance tags=remove,delete,unlink,payment,debit
+  motion 1500
+  use states-commerce-card
+  use badge-minus over at=6.5,5.5
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon credit-card-check in=finance tags=approved,paid,verified,payment,debit
+  motion 1500
+  use states-commerce-card
+  use badge-check over at=6.5,5.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon credit-card-x in=finance tags=declined,failed,rejected,payment,debit
+  motion 1500
+  use states-commerce-card
+  use badge-x over at=6.5,5.5
+  play shake by=.8 during=.1,.6
+
+icon credit-card-off in=finance tags=cashless-unavailable,no-cards,disabled,payment,debit
+  motion 1800
+  use states-commerce-card-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon credit-card-lock in=finance tags=blocked,secure,locked,payment,debit
+  motion 1800
+  use states-commerce-card
+  use badge-lock over at=6.5,5.5
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon credit-card-alert in=finance tags=warning,problem,suspicious,payment,debit
+  motion 1800
+  use states-commerce-card
+  use sign-alert over at=6.5,5.5 apart
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon credit-card-clock in=finance tags=expiring,pending,recurring,payment,debit
+  motion 2400
+  use states-commerce-card
+  use badge-disc over at=6.5,5.5
+  line 12 12 13.75 13 at=6.5,5.5 held
+  line 12 9.4 12 12 at=6.5,5.5
+  play tick about=18.5,17.5
+
+icon credit-card-search in=finance tags=find,look-up,transactions,payment,debit
+  motion 2600
+  use states-commerce-card
+  use states-devices-lens over at=6.5,5.5
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon credit-card-settings in=finance tags=gear,manage,limits,payment,debit
+  motion 2600
+  use states-commerce-card
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,5.5
+  use sign-gear over at=6.5,5.5
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,17.5
+
+icon credit-card-shield in=finance tags=fraud-protection,secure,safe,payment,debit
+  motion 2200
+  use states-commerce-card
+  use sign-shield over at=6.5,5.5
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,5.5
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon credit-card-refresh in=finance tags=renew,replace,autopay,payment,debit
+  motion 2300
+  use states-commerce-card
+  use sign-reload over at=6.5,5.5
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,17.5
+
+icon credit-card-star in=finance tags=rewards,points,premium,payment,debit
+  motion 2200
+  use states-commerce-card
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,5.5
+  use states-commerce-star over at=6.5,5.5
+  key turn 0:0 .12:0 .2:-10:sine .5:72 1:72 about=18.5,17.9
+
+icon credit-card-edit in=finance tags=pencil,change,update-details,payment,debit
+  motion 1800
+  use states-commerce-card
+  use sign-pencil over at=6.5,5.5
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon wallet-plus in=finance tags=add,new,add-funds,money,balance
+  motion 1500
+  use states-commerce-wallet
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon wallet-minus in=finance tags=remove,delete,deduct,money,balance
+  motion 1500
+  use states-commerce-wallet
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon wallet-check in=finance tags=verified,connected,paid,money,balance
+  motion 1500
+  use states-commerce-wallet
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon wallet-x in=finance tags=disconnect,failed,rejected,money,balance
+  motion 1500
+  use states-commerce-wallet
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon wallet-off in=finance tags=disabled,unavailable,disconnected,money,balance
+  motion 1800
+  use states-commerce-wallet-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon wallet-lock in=finance tags=secure,locked,private,money,balance
+  motion 1800
+  use states-commerce-wallet
+  use badge-lock over at=6.5,6.5
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon wallet-alert in=finance tags=low-balance,warning,problem,money,balance
+  motion 1800
+  use states-commerce-wallet
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon wallet-search in=finance tags=find,look-up,transactions,money,balance
+  motion 2600
+  use states-commerce-wallet
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon wallet-settings in=finance tags=gear,manage,configure,money,balance
+  motion 2600
+  use states-commerce-wallet
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon wallet-shield in=finance tags=protected,secure,safe,money,balance
+  motion 2200
+  use states-commerce-wallet
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon wallet-deposit in=finance tags=top-up,receive,cash-in,money,balance
+  motion 1500
+  use states-commerce-wallet
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon wallet-withdraw in=finance tags=send,cash-out,spend,money,balance
+  motion 1500
+  use states-commerce-wallet
+  use badge-disc over at=6.5,6
+  path M12 14.5V9.6M9.9 11.6L12 9.5L14.1 11.6 at=6.5,6
+  key y 0:0 .15:.6:sine .35:-.7:in .55:0:sine 1:0
+
+icon tag-plus in=commerce tags=add,new,create,label,category
+  motion 1500
+  use states-commerce-tag
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon tag-minus in=commerce tags=remove,delete,untag,label,category
+  motion 1500
+  use states-commerce-tag
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon tag-check in=commerce tags=applied,done,approved,label,category
+  motion 1500
+  use states-commerce-tag
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon tag-x in=commerce tags=delete,clear,invalid,label,category
+  motion 1500
+  use states-commerce-tag
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon tag-off in=commerce tags=untagged,no-label,disabled,label,category
+  motion 1800
+  use states-commerce-tag-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon tag-lock in=commerce tags=price-lock,protected,fixed-price,label,category
+  motion 1800
+  use states-commerce-tag
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon tag-search in=commerce tags=find,filter,look-up,label,category
+  motion 2600
+  use states-commerce-tag
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon tag-settings in=commerce tags=gear,manage,configure,label,category
+  motion 2600
+  use states-commerce-tag
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon tag-edit in=commerce tags=pencil,rename,change,label,category
+  motion 1800
+  use states-commerce-tag
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon tag-clock in=commerce tags=limited-time,ending-soon,deal,label,category
+  motion 2400
+  use states-commerce-tag
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon tag-flame in=commerce tags=hot-deal,trending,popular,label,category
+  motion 1300
+  use states-commerce-tag
+  use sign-flame over at=6.5,6
+  play flicker
+
+icon tag-user in=commerce tags=person,mention,people-tag,label,category
+  motion 2200
+  use states-commerce-tag
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon tag-star in=commerce tags=featured,favorite,top-pick,label,category
+  motion 2200
+  use states-commerce-tag
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use states-commerce-star over at=6.5,6
+  key turn 0:0 .12:0 .2:-10:sine .5:72 1:72 about=18.5,18.4
+
+icon store-plus in=commerce tags=add,new,open-branch,shop,storefront
+  motion 1500
+  use states-commerce-store
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon store-minus in=commerce tags=remove,delete,close-branch,shop,storefront
+  motion 1500
+  use states-commerce-store
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon store-check in=commerce tags=open,verified,approved,shop,storefront
+  motion 1500
+  use states-commerce-store
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon store-x in=commerce tags=shut-down,rejected,closed,shop,storefront
+  motion 1500
+  use states-commerce-store
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon store-off in=commerce tags=closed,unavailable,offline,shop,storefront
+  motion 1800
+  use states-commerce-store-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon store-alert in=commerce tags=warning,problem,issue,shop,storefront
+  motion 1800
+  use states-commerce-store
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon store-lock in=commerce tags=closed,locked,secured,shop,storefront
+  motion 1800
+  use states-commerce-store
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon store-clock in=commerce tags=opening-hours,business-hours,open-until,shop,storefront
+  motion 2400
+  use states-commerce-store
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon store-search in=commerce tags=find,look-up,browse,shop,storefront
+  motion 2600
+  use states-commerce-store
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon store-settings in=commerce tags=gear,manage,configure,shop,storefront
+  motion 2600
+  use states-commerce-store
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon store-heart in=commerce tags=favorite,follow,loved,shop,storefront
+  motion 1300
+  use states-commerce-store
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon store-star in=commerce tags=top-rated,featured,review,shop,storefront
+  motion 2200
+  use states-commerce-store
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use states-commerce-star over at=6.5,6
+  key turn 0:0 .12:0 .2:-10:sine .5:72 1:72 about=18.5,18.4
+
+icon store-edit in=commerce tags=pencil,customize,change,shop,storefront
+  motion 1800
+  use states-commerce-store
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon store-user in=commerce tags=owner,merchant,manager,shop,storefront
+  motion 2200
+  use states-commerce-store
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon receipt-plus in=commerce tags=add,new,add-expense,bill,purchase
+  motion 1500
+  use states-commerce-receipt
+  use badge-plus over at=5.75,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon receipt-check in=commerce tags=paid,approved,settled,bill,purchase
+  motion 1500
+  use states-commerce-receipt
+  use badge-check over at=5.75,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon receipt-x in=commerce tags=void,rejected,cancelled,bill,purchase
+  motion 1500
+  use states-commerce-receipt
+  use badge-x over at=5.75,6
+  play shake by=.8 during=.1,.6
+
+icon receipt-off in=commerce tags=paperless,no-receipt,disabled,bill,purchase
+  motion 1800
+  use states-commerce-receipt-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon receipt-alert in=commerce tags=overdue,warning,unpaid,bill,purchase
+  motion 1800
+  use states-commerce-receipt
+  use sign-alert over at=5.75,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon receipt-clock in=commerce tags=pending,history,due,bill,purchase
+  motion 2400
+  use states-commerce-receipt
+  use badge-disc over at=5.75,6
+  line 12 12 13.75 13 at=5.75,6 held
+  line 12 9.4 12 12 at=5.75,6
+  play tick about=17.75,18
+
+icon receipt-search in=commerce tags=find,audit,look-up,bill,purchase
+  motion 2600
+  use states-commerce-receipt
+  use states-devices-lens over at=5.25,5.75
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon receipt-discount in=commerce tags=tax,vat,percent,bill,purchase
+  motion 2200
+  use states-commerce-receipt
+  use states-commerce-percent over at=5.75,6
+  key turn 0:0 .12:-12:sine .5:188 .62:180:sine 1:180 about=17.75,18
+
+icon receipt-refund in=commerce tags=money-back,return,reimburse,bill,purchase
+  motion 1500
+  use states-commerce-receipt
+  use badge-disc over at=5.75,6
+  path M14.5 12H9.6M11.6 9.9L9.5 12L11.6 14.1 at=5.75,6
+  key x 0:0 .15:.6:sine .35:-.7:in .55:0:sine 1:0
+
+icon receipt-download in=commerce tags=save,export,get,bill,purchase
+  motion 1500
+  use states-commerce-receipt
+  use badge-disc over at=5.75,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=5.75,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon ticket-plus in=commerce tags=add,new,book,event,admission
+  motion 1500
+  use states-commerce-ticket
+  use badge-plus over at=6.5,6.75
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon ticket-check in=commerce tags=valid,confirmed,redeemed,event,admission
+  motion 1500
+  use states-commerce-ticket
+  use badge-check over at=6.5,6.75
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon ticket-x in=commerce tags=cancelled,invalid,rejected,event,admission
+  motion 1500
+  use states-commerce-ticket
+  use badge-x over at=6.5,6.75
+  play shake by=.8 during=.1,.6
+
+icon ticket-off in=commerce tags=sold-out,unavailable,disabled,event,admission
+  motion 1800
+  use states-commerce-ticket-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon ticket-alert in=commerce tags=warning,problem,selling-fast,event,admission
+  motion 1800
+  use states-commerce-ticket
+  use sign-alert over at=6.5,6.75 apart
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon ticket-lock in=commerce tags=reserved,held,locked,event,admission
+  motion 1800
+  use states-commerce-ticket
+  use badge-lock over at=6.5,7.25
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon ticket-clock in=commerce tags=upcoming,expiring,time-slot,event,admission
+  motion 2400
+  use states-commerce-ticket
+  use badge-disc over at=6.5,6.75
+  line 12 12 13.75 13 at=6.5,6.75 held
+  line 12 9.4 12 12 at=6.5,6.75
+  play tick about=18.5,18.75
+
+icon ticket-search in=commerce tags=find,look-up,browse,event,admission
+  motion 2600
+  use states-commerce-ticket
+  use states-devices-lens over at=6.5,6.75
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon ticket-transfer in=commerce tags=send,forward,share,event,admission
+  motion 1500
+  use states-commerce-ticket
+  use badge-disc over at=6.5,6.75
+  path M9.5 12H14.4M12.4 9.9L14.5 12L12.4 14.1 at=6.5,6.75
+  key x 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon gift-plus in=commerce tags=add,new,registry,present,reward
+  motion 1500
+  use states-commerce-gift
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon gift-check in=commerce tags=claimed,redeemed,received,present,reward
+  motion 1500
+  use states-commerce-gift
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon gift-x in=commerce tags=declined,expired,cancelled,present,reward
+  motion 1500
+  use states-commerce-gift
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon gift-off in=commerce tags=no-gifts,unavailable,disabled,present,reward
+  motion 1800
+  use states-commerce-gift-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon gift-lock in=commerce tags=locked-reward,not-yet,secret,present,reward
+  motion 1800
+  use states-commerce-gift
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon gift-clock in=commerce tags=scheduled,countdown,expiring,present,reward
+  motion 2400
+  use states-commerce-gift
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6
+  play tick about=18.5,18
+
+icon gift-heart in=commerce tags=wishlist,love,valentine,present,reward
+  motion 1300
+  use states-commerce-gift
+  use sign-heart over at=7,6
+  play beat about=19,18
+
+icon gift-user in=commerce tags=recipient,referral,invite-friend,present,reward
+  motion 2200
+  use states-commerce-gift
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon gift-send in=commerce tags=give,transfer,forward,present,reward
+  motion 1500
+  use states-commerce-gift
+  use badge-disc over at=6.5,6
+  path M9.5 12H14.4M12.4 9.9L14.5 12L12.4 14.1 at=6.5,6
+  key x 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon coin-plus in=finance tags=add,earn,top-up,money,currency
+  motion 1500
+  use states-commerce-coin
+  use badge-plus over at=7,6.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon coin-minus in=finance tags=deduct,spend,remove,money,currency
+  motion 1500
+  use states-commerce-coin
+  use badge-minus over at=7,6.5
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon coin-check in=finance tags=paid,confirmed,received,money,currency
+  motion 1500
+  use states-commerce-coin
+  use badge-check over at=7,6.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon coin-lock in=finance tags=staked,secured,locked,money,currency
+  motion 1800
+  use states-commerce-coin
+  use badge-lock over at=7,6.5
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon coin-clock in=finance tags=pending,time-is-money,scheduled-payment,money,currency
+  motion 2400
+  use states-commerce-coin
+  use badge-disc over at=7,6.5
+  line 12 12 13.75 13 at=7,6.5 held
+  line 12 9.4 12 12 at=7,6.5 apart
+  play tick about=19,18.5
