@@ -99,16 +99,18 @@ icon blouse in=clothing tags=top,bow,puff-sleeve,office,elegant fit=auto
   poly 12.2 7 8.25 4.75 8.25 9.25 full r=.6 w=0 mirror=12
 
 icon halter-top in=clothing tags=halterneck,backless,summer,top fit=auto
-  motion 2300
-  play ring by=7 about=12,2.75
-  path M9.5 5.75L12 2.75l2.5 3 c.5 3 1.75 4.75 4 6L17.5 15l1.25 6H5.25L6.5 15l-1-3.25c2.25-1.25 3.5-3 4-6z r=.75
-  path M9.5 5.75L12 11l2.5-5.25
+  motion 2600
+  path M10 1.5V4.5C10 6.25 8 6.5 5.5 7.25 3.25 8 2.25 9.75 2.25 12.5V17M14 1.5V4.5C14 6.25 16 6.5 18.5 7.25 20.75 8 21.75 9.75 21.75 12.5V17 line held
+  path M8.9 6.5L12 12 15.1 6.5C15.5 9.5 16.25 11 18 12.25V19.5H6V12.25C7.75 11 8.5 9.5 8.9 6.5z full r=.4 w=.5
+  key tall 0:1 .25:1.08 .5:1 .75:1.08 1:1 ease=sine about=12,6.5
+  path M7 21V22.5M17 21V22.5 line held
 
 icon off-shoulder-top in=clothing tags=bardot,ruffle,blouse,summer,romantic fit=auto
-  motion 2200
-  path M6.5 7.5L7 21h10l.5-13.5 body r=1
-  path M3 6.25c5.5-2 12.5-2 18 0l.75 5.5c-1.25 1-2.5 1-3.75 0-1.5 1.25-3 1.25-4.25.25-1 .9-2.5.9-3.5 0-1.25 1-2.75 1-4.25-.25-1.25 1-2.5 1-3.75 0z over r=.5
-  key tall 0:1 .16:1.16:sine .32:.92:sine .48:1.07:sine .64:1:sine 1:1 about=12,5
+  motion 2600
+  path M9.75 1.75V5C9.75 6.5 8 6.75 6 7.25 4 7.75 3 9 2.75 10.5M14.25 1.75V5C14.25 6.5 16 6.75 18 7.25 20 7.75 21 9 21.25 10.5 line held
+  path M2.25 11.25C7 12.75 17 12.75 21.75 11.25L22.25 15C20.5 17 19 17 17.5 15.5 16 17.5 13.5 17.5 12 15.75 10.5 17.5 8 17.5 6.5 15.5 5 17 3.5 17 1.75 15z full r=.4 w=.5
+  key tall 0:1 .25:1.08 .5:1 .75:1.08 1:1 ease=sine about=12,11.25
+  path M6.5 17V22.25H17.5V17 line held
 
 icon raglan-shirt in=clothing tags=baseball-tee,three-quarter-sleeve,sport,contrast fit=auto
   motion 2000
@@ -176,14 +178,23 @@ icon bomber-jacket in=clothing tags=flight-jacket,aviator,zip,outerwear fit=auto
   line 8.75 13.75 9.75 11.5 mirror=12
 
 icon puffer-jacket in=clothing tags=down-jacket,quilted,winter,warm fit=auto
-  motion 2200
-  key wide 0:1 .2:.9:sine .32:.9 .5:1.05:out .64:1:sine 1:1 about=12,12
-  path M9 4.5h6c1 0 2 .1 2.75.5a2.6 2.6 0 0 1 2.5 2.75a2.5 2.5 0 0 1 1.1 3.75a2.6 2.6 0 0 1 .9 4L19 16.5L16.9 11.5a2.4 2.4 0 0 1 .35 3.25a2.4 2.4 0 0 1 0 3.5a2 2 0 0 1-1 2.75H7.75a2 2 0 0 1-1-2.75a2.4 2.4 0 0 1 0-3.5a2.4 2.4 0 0 1 .35-3.25L5 16.5l-3.25-1a2.6 2.6 0 0 1 .9-4a2.5 2.5 0 0 1 1.1-3.75a2.6 2.6 0 0 1 2.5-2.75c.75-.4 1.75-.5 2.75-.5z
-  path M9 4.5V3a1.25 1.25 0 0 1 1.25-1.25h3.5A1.25 1.25 0 0 1 15 3V4.5 body
-  line 9 4.5 15 4.5 cut only=filled
-  line 6.75 14.75 17.25 14.75
-  line 6.75 18.25 17.25 18.25
-  line 7.1 11.25 16.9 11.25
+  motion 2600
+  path M9 5h6l3.1.6a3 3 0 0 1 2 1.9L22.75 15.5 19.5 16.5 17.25 10V18.25a1.5 1.5 0 0 1-1.5 1.5H8.25a1.5 1.5 0 0 1-1.5-1.5V10L4.5 16.5 1.25 15.5 3.9 7.5a3 3 0 0 1 2-1.9z
+  key scale 0:1 .3:1.05 .6:1.05 1:1 ease=sine about=12,12
+  rect 8.75 2.25 6.5 3.5 1.25 full w=0
+  line 6.75 10.5 17.25 10.5
+  key scale 0:1 .3:1.05 .6:1.05 1:1 ease=sine about=12,12
+  line 6.75 15 17.25 15
+  key scale 0:1 .3:1.05 .6:1.05 1:1 ease=sine about=12,12
+  line 2.6 11.5 5.6 12.5 only=outline,duo
+  key scale 0:1 .3:1.05 .6:1.05 1:1 ease=sine about=12,12
+  line 1 12.75 6.25 14.5 cut only=filled
+  key scale 0:1 .3:1.05 .6:1.05 1:1 ease=sine about=12,12
+  line 21.4 11.5 18.4 12.5 only=outline,duo
+  key scale 0:1 .3:1.05 .6:1.05 1:1 ease=sine about=12,12
+  line 23 12.75 17.75 14.5 cut only=filled
+  key scale 0:1 .3:1.05 .6:1.05 1:1 ease=sine about=12,12
+  line 12 5 12 19.75
 
 icon puffer-vest in=clothing tags=gilet,body-warmer,quilted,sleeveless,winter fit=auto
   motion 2200
@@ -313,15 +324,15 @@ icon peacoat in=clothing tags=double-breasted,wool,navy,sailor,winter fit=auto
   key scale 0:1 .1:0:in .54:0 .61:1.3:out .68:1:sine 1:1
 
 icon fur-coat in=clothing tags=faux-fur,fluffy,luxury,winter,glamour fit=auto
-  motion 2600
-  path M8.5 3.5A1.96 1.96 0 0 1 12 3.5A1.96 1.96 0 0 1 15.5 3.5A1.36 1.36 0 0 1 17.5 4.88A1.36 1.36 0 0 1 19.5 6.25A1.79 1.79 0 0 1 20.33 9.33A1.79 1.79 0 0 1 21.17 12.42A1.79 1.79 0 0 1 22 15.5A2.04 2.04 0 0 1 18.5 16.5A2.54 2.54 0 0 1 19 21A1.96 1.96 0 0 1 15.5 21.25A1.96 1.96 0 0 1 12 21.5A1.96 1.96 0 0 1 8.5 21.25A1.96 1.96 0 0 1 5 21A2.54 2.54 0 0 1 5.5 16.5A2.04 2.04 0 0 1 2 15.5A1.79 1.79 0 0 1 2.83 12.42A1.79 1.79 0 0 1 3.67 9.33A1.79 1.79 0 0 1 4.5 6.25A1.36 1.36 0 0 1 6.5 4.88A1.36 1.36 0 0 1 8.5 3.5z
-  play sway by=3 about=12,3.5
-  line 12 10.5 12 21.5
-  play sway by=3 about=12,3.5
-  path M8.5 3.5C8.75 7 10 9.25 12 10.5c2-1.25 3.25-3.5 3.5-7
-  play sway by=3 about=12,3.5
-  line 7.25 11.25 7 14.5 mirror=12
-  play sway by=5 about=12,3.5 delay=.04
+  motion 2800
+  path M8 4L4.5 6 2.25 16.75H5.5L7 12V22H17V12L18.5 16.75H21.75L19.5 6 16 4 12 9.5z
+  line 12 11 12 22 held
+  path M8.5 1.25L12 8 15.5 1.25A2 2 0 0 1 17.75 4 2 2 0 0 1 17.5 7 2 2 0 0 1 15.5 9.25 2 2 0 0 1 13.5 11.25 1.8 1.8 0 0 1 10.5 11.25 2 2 0 0 1 8.5 9.25 2 2 0 0 1 6.5 7 2 2 0 0 1 6.25 4 2 2 0 0 1 8.5 1.25z full over w=.3
+  key scale 0:1 .25:1.08 .5:1 .75:1.08 1:1 ease=sine about=12,6
+  path M1.75 15.75a1.25 1.25 0 0 1 2.25-.25 1.25 1.25 0 0 1 2.25.25 1.25 1.25 0 0 1 0 2.5 1.25 1.25 0 0 1-2.25.25 1.25 1.25 0 0 1-2.25-.25 1.25 1.25 0 0 1 0-2.5z full w=.3
+  path M17.75 15.75a1.25 1.25 0 0 1 2.25-.25 1.25 1.25 0 0 1 2.25.25 1.25 1.25 0 0 1 0 2.5 1.25 1.25 0 0 1-2.25.25 1.25 1.25 0 0 1-2.25-.25 1.25 1.25 0 0 1 0-2.5z full w=.3
+  dot 14.5 15 .75
+  dot 14.5 18.5 .75
 
 icon varsity-jacket in=clothing tags=letterman,college,baseball,school,team fit=auto
   motion 2300
@@ -939,13 +950,12 @@ icon wetsuit in=clothing tags=diving,surfing,neoprene,scuba,triathlon fit=auto
   key draw 0:1 .14:2:in .18:0:hold .58:1:out 1:1
 
 icon modest-swimsuit in=clothing tags=swimwear,muslim,swimsuit,hooded,beach fit=auto
-  motion 2500
-  path M9.25 7.75L6.75 8.5 4.25 14.25 6.5 15.25 8.75 11.5 7.25 16.5H16.75L15.25 11.5 17.5 15.25 19.75 14.25 17.25 8.5 14.75 7.75 body r=.6
-  path M12 1.75c2.5 0 3.75 1.75 3.75 3.75S14.5 9.25 12 10C9.5 9.25 8.25 7.5 8.25 5.5S9.5 1.75 12 1.75z full over w=0
-  ellipse 12 5.4 1.7 1.9 cut full w=0
-  path M9.75 16.5V19M14.25 16.5V19 line w=1.6
-  path M3.75 21.25c1.4 0 1.4-1 2.75-1s1.35 1 2.75 1 1.4-1 2.75-1 1.35 1 2.75 1 1.4-1 2.75-1 1.35 1 2.75 1 line
-  key x 0:0 .5:1 1:0 ease=sine
+  motion 2800
+  path M12 .75A3.5 3.5 0 0 1 15.5 4.25V5.25C17.75 5.75 18.5 7 18.75 9L19.5 14.5H17L15.75 9.25 16.5 14.75H7.5L8.25 9.25 7 14.5H4.5L5.25 9C5.5 7 6.25 5.75 8.5 5.25V4.25A3.5 3.5 0 0 1 12 .75z full w=.3
+  ellipse 12 4.25 1.75 1.9 cut full w=0
+  path M8.5 16H11.25V20H8.9zM12.75 16H15.5L15.1 20H12.75z full w=.3
+  path M.75 22.5c1.4-1.25 2.8-1.25 4.2 0s2.8 1.25 4.2 0 2.8-1.25 4.2 0 2.8 1.25 4.2 0 2.8-1.25 4.2 0 line
+  key x 0:0 .25:-.8 .75:.8 1:0 ease=sine
 
 icon kimono in=clothing tags=japanese,robe,obi,traditional,yukata fit=auto
   motion 2400
@@ -975,16 +985,13 @@ icon hakama in=clothing tags=japanese,pleated,martial-arts,aikido,trousers fit=a
   line 6.75 2.75 17.25 2.75 only=duo
 
 icon hanbok in=clothing tags=korean,jeogori,chima,traditional,ribbon fit=auto
-  motion 2600
-  path M9 3h6l3 1c1.75 1.75 3.25 3.75 3.75 6.75l-3.5 1.25-1.75-2.5H7.5l-1.75 2.5-3.5-1.25C2.75 7.75 4.25 5.75 6 4z body r=.6
-  path M15 3L10.5 9.5
-  path M7.5 9.5h9c3 3 4.75 6.5 5 10.75-3 .85-6.15 1.25-9.5 1.25s-6.5-.4-9.5-1.25C2.75 16 4.5 12.5 7.5 9.5z body r=.6
-  play sway by=2.5 about=12,9.5
-  line 7.5 9.5 16.5 9.5 cut only=filled
-  path M12.5 8L11 17.5
-  play ring by=12 about=12.5,8
-  path M12.5 8L14.25 14.5
-  play ring by=12 about=12.5,8 delay=.05
+  motion 3000
+  path M9 1.75L12 5 15 1.75C18 2.5 20.75 4.5 23 9.5 22 11.25 20.5 12 18.5 12L15.5 8.25V9.5H8.5V8.25L5.5 12C3.5 12 2 11.25 1 9.5 3.25 4.5 6 2.5 9 1.75z held
+  path M9 1.75L13.25 6.5M15 1.75L10.75 6.5 line held
+  path M8 10.75H16C18.75 13.5 20.75 17.25 21.75 21.75 16 23 8 23 2.25 21.75 3.25 17.25 5.25 13.5 8 10.75z full r=.4 w=.3
+  key wide 0:1 .25:1.04 .5:1 .75:1.04 1:1 ease=sine about=12,11
+  path M12 10L14.75 19M12 10L9.75 15.5 cut w=1.3
+  key turn 0:0 .25:6 .5:0 .75:-6 1:0 ease=sine about=12,10
 
 icon cheongsam in=clothing tags=qipao,chinese,mandarin-collar,traditional,dress fit=auto
   motion 2300
@@ -1112,17 +1119,14 @@ icon lederhosen in=clothing tags=bavarian,german,oktoberfest,leather,shorts fit=
   dot 7.9 14.25 .8 mirror=12
 
 icon sarong in=clothing tags=pareo,wrap,beach,malay,skirt fit=auto
-  motion 2500
-  path M6 4.5h12c1.75 5 2.5 10 2 15.5-2.6.85-5.25 1.25-8 1.25S6.6 20.85 4 20c-.5-5.5.25-10.5 2-15.5z r=.6
-  play sway by=2.5 about=12,4.5
-  path M15.5 4.5C15 10 12.5 16.5 8 21
-  play sway by=4 about=15.5,4.5
-  poly 15.7 4.75 19.75 2.5 19.75 7 full r=.5 w=0
-  play ring by=14 about=15.5,4.75
-  dot 8.5 9.5 1
-  play sway by=2.5 about=12,4.5
-  dot 7.25 14 1
-  play sway by=2.5 about=12,4.5
+  motion 2800
+  path M8.25 1.5C8.75 3.25 8.75 5 7.25 7.5M15.75 1.5C15.25 3.25 15.25 5 16.75 7.5 line held
+  path M7.25 7H16.75C18.5 10.5 18.75 14 18.25 18.5H13.5C12.5 14 10.5 10.5 7.25 7z full r=.4 w=.5
+  key wide 0:1 .25:1.08 .5:1 .75:1.08 1:1 ease=sine about=7.25,7
+  path M7.25 7C5.5 10 5.25 13 5.5 16.5H9.5C9.75 13.5 9 10.5 7.25 7z full r=.4 w=.5
+  key turn 0:0 .25:3 .5:0 .75:3 1:0 ease=sine about=7.25,7
+  path M3 5L7.25 7.25 3.25 9.75 line
+  path M8.25 17V22.5M15.25 18V22.5 line held
 
 icon toga in=clothing tags=roman,ancient,greek,draped,costume fit=auto
   motion 2700
@@ -1156,19 +1160,12 @@ icon tang-jacket in=clothing tags=chinese,changshan,frog-buttons,kung-fu,tai-chi
   key turn 0:0 .36:-40 .54:-40 .66:0:out 1:0 about=9.75,17
 
 icon djellaba in=clothing tags=moroccan,hooded,robe,maghreb,berber fit=auto
-  motion 2600
-  path M12 2.5L7.5 6.5 4 9 2 16.5l3.5 1L6.75 14 5.75 21.5h12.5L17.25 14l1.25 3.5 3.5-1L20 9 16.5 6.5z r=.75
-  play sway by=2 about=12,2.5
-  path M7.5 6.5C8 9 9.75 10.75 12 11.5c2.25-.75 4-2.5 4.5-5
-  play sway by=2 about=12,2.5
-  path M12 5.25L9.9 7.25c.35.9 1.1 1.6 2.1 2.1 1-.5 1.75-1.2 2.1-2.1z full r=.4 w=0
-  play sway by=2 about=12,2.5
-  line 12 11.5 12 21.5
-  play sway by=2 about=12,2.5
-  line 9 15.5 8.25 21.5
-  play sway by=4 about=12,2.5 delay=.04
-  line 15 15.5 15.75 21.5
-  play sway by=4 about=12,2.5 delay=.04
+  motion 3000
+  path M12 1C14 2.75 15 4.5 15.5 6.75L20.75 13 17.75 15.5 16 13.5 16.75 22.5H7.25L8 13.5 6.25 15.5 3.25 13 8.5 6.75C9 4.5 10 2.75 12 1z
+  key wide 0:1 .25:1.08 .5:1 .75:1.08 1:1 ease=sine about=12,12
+  ellipse 12 7 1.75 2.5 full only=outline,duo w=0
+  ellipse 12 7 1.75 2.5 cut full only=filled w=0
+  line 12 9 12 22.5
 
 icon guayabera in=clothing tags=cuban,linen,pleated,latin,barong fit=auto
   motion 2200
@@ -1353,15 +1350,15 @@ icon coveralls in=clothing tags=boiler-suit,mechanic,jumpsuit,workwear,overall f
   key draw 0:1 .14:2:in .18:0:hold .58:1:out 1:1
 
 icon sailor-suit in=clothing tags=sailor-collar,school-uniform,marine,navy,seifuku fit=auto
-  motion 2300
-  path M8.5 3h7l2.9 1.3a3 3 0 0 1 1.7 2L22.75 15.5 19.5 16.5 17 10V19.0a1.5 1.5 0 0 1-1.5 1.5H8.5a1.5 1.5 0 0 1-1.5-1.5V10L4.5 16.5 1.25 15.5 3.9 6.3a3 3 0 0 1 1.7-2z r=.75
-  path M8.5 3L6.75 8 12 12.5 17.25 8 15.5 3 r=.5
-  path M12 12.5L10.25 17.5
-  play ring by=16 about=12,12.5
-  path M12 12.5L13.75 17.5
-  play ring by=16 about=12,12.5 delay=.05
-  path M8.5 3L12 8l3.5-5
-  line 5.35 14.25 2 13.25 mirror=12
+  motion 2800
+  path M4.5 4C4.5 1.75 7 .5 12 .5S19.5 1.75 19.5 4z full r=.5 w=.2
+  key turn 0:0 .25:-5 .5:0 .75:5 1:0 ease=sine about=12,5
+  rect 7 5.25 10 2 .6 full w=0
+  key turn 0:0 .25:-5 .5:0 .75:5 1:0 ease=sine about=12,5
+  path M8 9.5H16L22.5 13 21 17 18 15.75V23H6V15.75L3 17 1.5 13z
+  path M8.5 9.5L12 15 15.5 9.5M6.75 10V15.5H10M17.25 10V15.5H14 line only=outline,duo w=1.2
+  path M8.5 9.5L12 14.5 15.5 9.5M6.75 10V16H10M17.25 10V16H14 cut only=filled
+  path M12 15.5L9.5 20.5M12 15.5L14.5 20.5 w=1.6
 
 icon cheerleader-uniform in=clothing tags=cheer,pleated,sport,school,spirit fit=auto
   motion 2100

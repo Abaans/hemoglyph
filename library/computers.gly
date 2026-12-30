@@ -17,6 +17,19 @@ part computers-mouse
 part computers-fan
   path M0 0C-1.35 -1.2 -1.5 -3.6 .3 -3.9C1.95 -4.17 2.4 -2.55 1.35 -1.65C.75 -1.14 .3 -.75 0 0z full w=0 about=0,0 repeat=3
 
+part computers-split-half
+  rect 7 7 10 10 1.75
+  rect 8.8 8.75 1.5 1.5 .3 full w=0 repeat=3 step=2.45,0
+  rect 8.8 11.35 1.5 1.5 .3 full w=0 repeat=3 step=2.45,0
+  rect 9.75 14 4.5 1.4 .5 full w=0
+
+part computers-bent-wing
+  rect 3.25 9.5 1.7 1.7 .3 full w=0 turn=-17 about=7,11
+  rect 6.15 9.5 1.7 1.7 .3 full w=0 turn=-17 about=7,11
+  rect 9.05 9.5 1.7 1.7 .3 full w=0 turn=-17 about=7,11
+  rect 3.25 12.3 1.7 1.7 .3 full w=0 turn=-17 about=7,11
+  rect 6.15 12.3 1.7 1.7 .3 full w=0 turn=-17 about=7,11
+
 icon command-key in=devices tags=command,cmd,looped-square,shortcut,modifier,keyboard
   motion 2200
   path M9 9H15V6a3 3 0 1 1 3 3H15V15H18a3 3 0 1 1-3 3V15H9V18a3 3 0 1 1-3-3H9V9H6a3 3 0 1 1 3-3z line
@@ -80,10 +93,13 @@ icon escape-key in=devices tags=escape,esc,exit,cancel,keyboard
   key y 0:0 .2:1.5:sine .4:-.75:in .55:0:sine 1:0
 
 icon space-bar in=devices tags=space,spacebar,blank,key,keyboard
-  motion 1600
-  key y 0:0 .15:1.25:out .32:-.2:sine .42:0:sine 1:0
-  rect 2.25 7 19.5 10 2.5
-  line 7 10.75 7 13.25 17 13.25 17 10.75 r=.5
+  motion 1500
+  rect 1.75 2 20.5 13 1.75
+  dot 5.5 4.75 .75 repeat=5 step=3.25,0
+  dot 5.5 7.25 .75 repeat=5 step=3.25,0
+  line 5.5 11.5 18.5 11.5 w=2
+  path M11.6 16.9V11.35a1.05 1.05 0 0 1 2.1 0V14.2H16.4a1.95 1.95 0 0 1 1.95 1.95V17.5a3.6 3.6 0 0 1-3.6 3.6H14a3.6 3.6 0 0 1-2.94-1.53L9.26 17.3a1.02 1.02 0 0 1 1.56-1.32z full over w=.3
+  key y 0:0 .3:.75 .42:-.25 .55:.75 1:0 ease=sine
 
 icon keycap in=devices tags=key,letter,press,mechanical,keyboard
   motion 1600
@@ -106,14 +122,22 @@ icon keyboard-shortcut in=devices tags=hotkey,key-combination,chord,keys,quick
 
 icon arrow-keys in=devices tags=cursor-keys,navigate,direction,gaming,keyboard
   motion 2400
-  rect 9.75 5.5 4.5 4.5 1.5
-  key y 0:0 .06:.9:out .14:0:sine 1:0
-  rect 2.5 12.75 4.5 4.5 1.5
-  key y 0:0 .2:0 .26:.9:out .34:0:sine 1:0
-  rect 9.75 12.75 4.5 4.5 1.5
-  key y 0:0 .4:0 .46:.9:out .54:0:sine 1:0
-  rect 17 12.75 4.5 4.5 1.5
-  key y 0:0 .6:0 .66:.9:out .74:0:sine 1:0
+  rect 9 3.5 6 6 1.5
+  key y 0:0 .04:.8:out .14:0:sine 1:0
+  rect 2 12.5 6 6 1.5
+  key y 0:0 .2:0 .24:.8:out .34:0:sine 1:0
+  rect 9 12.5 6 6 1.5
+  key y 0:0 .4:0 .44:.8:out .54:0:sine 1:0
+  rect 16 12.5 6 6 1.5
+  key y 0:0 .6:0 .64:.8:out .74:0:sine 1:0
+  poly 12 5 13.6 7.7 10.4 7.7 full w=0
+  key y 0:0 .04:.8:out .14:0:sine 1:0
+  poly 3.5 15.5 6.2 13.9 6.2 17.1 full w=0
+  key y 0:0 .2:0 .24:.8:out .34:0:sine 1:0
+  poly 12 17 13.6 14.3 10.4 14.3 full w=0
+  key y 0:0 .4:0 .44:.8:out .54:0:sine 1:0
+  poly 20.5 15.5 17.8 13.9 17.8 17.1 full w=0
+  key y 0:0 .6:0 .64:.8:out .74:0:sine 1:0
 
 icon numpad in=devices tags=number-pad,numeric,digits,ten-key,keyboard
   motion 2200
@@ -129,22 +153,18 @@ icon numpad in=devices tags=number-pad,numeric,digits,ten-key,keyboard
 
 icon split-keyboard in=devices tags=ergonomic,two-halves,mechanical,typing,wrist
   motion 2600
-  use computers-half-keyboard
-  key x 0:0 .25:.75:sine .5:.75 .75:0:sine 1:0
-  use computers-half-keyboard scale=-1,1
-  key x 0:0 .25:-.75:sine .5:-.75 .75:0:sine 1:0
+  use computers-split-half at=-6.7,0 turn=12
+  key x 0:0 .15:.4:sine .4:-.6:sine .65:0:sine 1:0
+  use computers-split-half at=6.7,0 turn=-12
+  key x 0:0 .15:-.4:sine .4:.6:sine .65:0:sine 1:0
 
 icon ergonomic-keyboard in=devices tags=curved,wave,natural,typing,wrist
-  motion 1800
-  path M4.4 6.75A24 24 0 0 1 19.6 6.75A2.5 2.5 0 0 1 21.25 9.1V15.9A1.9 1.9 0 0 1 18.75 17.7A22 22 0 0 0 5.25 17.7A1.9 1.9 0 0 1 2.75 15.9V9.1A2.5 2.5 0 0 1 4.4 6.75z
-  dot 6.25 10 .8 mirror=12
-  key scale 0:1 .06:.4:out .14:1:sine 1:1
-  dot 9.1 9.3 .8 mirror=12
-  key scale 0:1 .2:1 .26:.4:out .34:1:sine 1:1
-  dot 12 9.1 .8
-  dot 6.25 13.6 .8 mirror=12
-  path M9.25 12.9A22 22 0 0 1 14.75 12.9
-  key y 0:0 .5:0 .58:.8:out .7:0:sine 1:0
+  motion 2200
+  path M1.5 8.25L9.75 5.5 12 9 14.25 5.5 22.5 8.25V19L15 17.5H9L1.5 19z r=1.25
+  use computers-bent-wing
+  use computers-bent-wing scale=-1,1
+  rect 8.75 13.9 6.5 1.6 .5 full w=0
+  key y 0:0 .15:0 .22:.6:out .34:0:sine 1:0
 
 icon wireless-keyboard in=devices tags=bluetooth,cordless,signal,typing,input
   motion 1700
@@ -169,14 +189,14 @@ icon keyboard-hide in=devices tags=dismiss,close,virtual,collapse,input
   play nudge-down by=1 during=0,.6
 
 icon backlit-keyboard in=devices tags=illuminated,glow,light,rgb,gaming
-  motion 2400
-  use computers-keyboard at=0,-2.75
-  line 12 17 12 20.5
-  key fade 0:1 .1:.1:hold .3:1 1:1
-  line 7 17 5.75 20.25
-  key fade 0:1 .1:.1:hold .22:.1 .42:1 1:1
-  line 17 17 18.25 20.25
-  key fade 0:1 .1:.1:hold .22:.1 .42:1 1:1
+  motion 2200
+  path M3.5 11H20.5L22.5 20.5H1.5z r=1.5
+  dot 7 14 .9 repeat=4 step=3.33,0
+  line 8 17.5 16 17.5
+  line 12 7.75 12 3.25
+  key draw 0:1 .1:1 .16:2:in .18:0:hold .35:0 .55:1:out 1:1
+  line 6.75 7.75 4.75 4.25 mirror=12
+  key draw 0:1 .1:1 .16:2:in .18:0:hold .4:0 .6:1:out 1:1
 
 icon keyboard-off in=devices tags=disabled,no-typing,input-locked,unavailable
   motion 1800
@@ -282,17 +302,20 @@ icon mouse-pad in=devices tags=mousepad,desk-mat,surface,pointer
   key x 0:0 .2:-2.5:sine .5:2.5:sine .75:0:sine 1:0
 
 icon ball-mouse in=devices tags=mechanical-mouse,underside,roller,old-school,pointer
-  motion 2200
-  use computers-mouse
-  circle 12 12.5 3.25
-  dot 11 11.5 .9
-  key x 0:0 .3:2:sine .6:0:sine 1:0
-  key y 0:0 .3:2:sine .6:0:sine 1:0
-  line 10 6.25 14 6.25
+  motion 2600
+  path M8 7.5V5.5A2 2 0 0 1 10 3.5H13V2.25 line
+  rect 2.25 7.5 11.5 14 5.5
+  path M2.25 13H13.75M8 7.5V13
+  circle 19 17.5 3.75 apart
+  key x 0:0 .3:-.6 .7:.4 1:0 ease=sine
+  arc 19 17.5 1.4 190 260 cut apart
+  key turn 0:0 .3:-60 .7:20 1:0 ease=sine about=19,17.5
 
 icon mouse-off in=devices tags=disabled,no-click,unavailable,pointer
   motion 1800
-  use computers-mouse
+  rect 5.25 2.75 13.5 18.5 6.25 held
+  line 5.25 11 18.75 11 held
+  line 12 2.75 12 11 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -364,29 +387,33 @@ icon portable-computer in=devices tags=luggable,suitcase,vintage,field,briefcase
 
 icon mainframe in=devices tags=tape-reels,vintage,big-iron,data-processing,sixties
   motion 2400
-  rect 3.25 2.75 17.5 18.5 2
-  circle 8 8 2.75 full w=0
-  line 8 5.75 8 10.25 cut
-  key turn 0:0 .5:180 .75:180 1:180 about=8,8
-  circle 16 8 2.75 full w=0
-  line 16 5.75 16 10.25 cut
-  key turn 0:0 .5:180 .75:180 1:180 about=16,8
-  line 3.25 13.5 20.75 13.5
-  dot 7.25 17.25
-  play blink
-  line 11 17.25 16.75 17.25
+  rect 1.5 1.5 12 21 1
+  rect 14.75 1.5 7.75 21 1
+  circle 7.5 7.75 3.5 full w=0
+  dot 7.5 5.9 .8 cut turn=120 about=7.5,7.75 repeat=3
+  line 4.5 14.5 10.5 14.5
+  line 4.5 18.5 10.5 18.5
+  dot 17.25 6 .8 repeat=2 step=2.75,0
+  key fade 0:1 .2:.2:hold .35:1 1:1
+  dot 17.25 10 .8 repeat=2 step=2.75,0
+  key fade 0:1 .4:.2:hold .55:1 1:1
+  dot 17.25 14 .8 repeat=2 step=2.75,0
+  key fade 0:1 .6:.2:hold .75:1 1:1
+  dot 17.25 18 .8 repeat=2 step=2.75,0
 
 icon punch-card in=devices tags=punched-card,vintage,data,program,tabulating
-  motion 2600
-  path M6.5 5H19.25A2 2 0 0 1 21.25 7V17A2 2 0 0 1 19.25 19H4.75A2 2 0 0 1 2.75 17V8.75z r=.75
-  rect 6.75 8.75 1.75 3 .3 full w=0
-  key fade 0:1 .08:0:hold .15:1:hold 1:1
-  rect 10.5 12.5 1.75 3 .3 full w=0
-  key fade 0:1 .08:0:hold .25:1:hold 1:1
-  rect 14 8.75 1.75 3 .3 full w=0
-  key fade 0:1 .08:0:hold .35:1:hold 1:1
-  rect 17 12.5 1.75 3 .3 full w=0
-  key fade 0:1 .08:0:hold .45:1:hold 1:1
+  motion 2400
+  path M6.5 4.25H20A1.75 1.75 0 0 1 21.75 6V18A1.75 1.75 0 0 1 20 19.75H4A1.75 1.75 0 0 1 2.25 18V8.5z
+  path M6 11.5v1M6 15.25v1 cut
+  key fade 0:1 .1:1 .15:.1 .2:1 1:1
+  path M9 7.75v1M9 11.5v1 cut
+  key fade 0:1 .2:1 .25:.1 .3:1 1:1
+  path M12 7.75v1M12 15.25v1 cut
+  key fade 0:1 .3:1 .35:.1 .4:1 1:1
+  path M15 11.5v1M15 15.25v1 cut
+  key fade 0:1 .4:1 .45:.1 .5:1 1:1
+  path M18 7.75v1M18 15.25v1 cut
+  key fade 0:1 .5:1 .55:.1 .6:1 1:1
 
 icon quantum-computer in=devices tags=qubit,cryostat,chandelier,superposition,physics
   motion 2600
@@ -422,61 +449,83 @@ icon calculating-machine in=devices tags=mechanical-calculator,adding-machine,cr
 
 icon server-room in=devices tags=data-center,aisle,racks,hosting,corridor
   motion 1800
-  path M2.75 3L8.75 6.5V17.5L2.75 21z r=1
-  path M21.25 3L15.25 6.5V17.5L21.25 21z r=1
-  line 5.75 9 5.75 10
+  rect 1.75 3 20.5 15.75 1.25
+  line 8.6 3 8.6 18.75
+  line 15.4 3 15.4 18.75
+  line 1.75 21.5 22.25 21.5
+  path M4.6 6.5H5.8M4.6 13H5.8 cut
+  dot 5.2 9.75 .8
   play blink
-  line 5.75 14 5.75 15
+  dot 5.2 15.75 .8
   play blink delay=.4
-  line 18.25 9 18.25 10
-  play blink delay=.65
-  line 18.25 14 18.25 15
+  path M11.4 9.75H12.6M11.4 15.75H12.6 cut
+  dot 12 6.5 .8
+  play blink delay=.7
+  dot 12 13 .8
   play blink delay=.2
-  line 8.75 17.5 15.25 17.5
+  path M18.2 6.5H19.4M18.2 13H19.4 cut
+  dot 18.8 9.75 .8
+  play blink delay=.55
+  dot 18.8 15.75 .8
+  play blink delay=.85
 
 icon blade-server in=devices tags=chassis,modules,enclosure,datacenter,hot-swap
-  motion 2400
-  rect 2.25 5.75 19.5 12.5 2.25
-  rect 5.5 8.75 2.25 6.5 .5 full w=0
-  rect 9.1 8.75 2.25 6.5 .5 full w=0
-  key y 0:0 .1:0 .3:3:in .5:3 .7:0:out 1:0
-  rect 12.7 8.75 2.25 6.5 .5 full w=0
-  rect 16.3 8.75 2.25 6.5 .5 full w=0
+  motion 2800
+  rect 1.75 8 20.5 13.5 1.5
+  line 6.85 8 6.85 21.5
+  line 17.15 8 17.15 21.5
+  dot 4.3 11.5 .8
+  dot 19.7 11.5 .8
+  line 4.3 15.25 4.3 18.25
+  line 19.7 15.25 19.7 18.25
+  rect 9.25 2.25 5.5 16 1 over
+  key y 0:0 .15:0 .4:2.5 .6:2.5 .85:0:out 1:0
+  dot 12 5.5 .85
+  key y 0:0 .15:0 .4:2.5 .6:2.5 .85:0:out 1:0
+  line 12 11 12 15
+  key y 0:0 .15:0 .4:2.5 .6:2.5 .85:0:out 1:0
 
 icon rack-server in=devices tags=one-unit,rackmount,ears,drive-bays,hosting
-  motion 1800
-  line 2 7.5 2 16.5
-  line 22 7.5 22 16.5
-  rect 4.75 6.75 14.5 10.5 1.5
-  dot 8 10
+  motion 2400
+  line 3 2.25 3 21.75
+  line 21 2.25 21 21.75
+  rect 3 4.25 18 5.5 .5
+  rect 3 14.25 18 5.5 .5
+  dot 6 7 .85
   play blink
-  dot 8 14
-  play blink delay=.4
-  line 11.25 10 16 10
-  line 11.25 14 16 14
+  dot 9 7 .85
+  play blink delay=.5
+  dot 6 17 .85
+  play blink delay=.3
+  dot 9 17 .85
+  play blink delay=.75
+  line 13.5 7 17.5 7
+  line 13.5 17 17.5 17
 
 icon nas-box in=devices tags=nas,network-storage,home-server,drive-bays,backup
-  motion 2200
-  rect 3.25 3.75 17.5 15 2.5
-  line 8 7 8 12.5
-  line 12 7 12 12.5
-  line 16 7 16 12.5
-  dot 8 15.75 .9
-  key fade 0:1 .1:.1:hold .18:1:hold .3:.1:hold .36:1:hold .7:.1:hold .78:1:hold 1:1
-  dot 12 15.75 .9
-  dot 16 15.75 .9
-  key fade 0:1 .1:.1:hold .18:1:hold .3:.1:hold .36:1:hold .7:.1:hold .78:1:hold 1:1 delay=.45
-  line 6.75 18.75 6.75 20.75 mirror=12
+  motion 2000
+  rect 4.25 2.25 15.5 13.25 1.75
+  line 12 2.25 12 15.5
+  line 7.25 6 9 6
+  line 15 6 16.75 6
+  dot 8.1 12 .85
+  play blink
+  dot 15.9 12 .85
+  play blink delay=.4
+  line 12 15.5 12 18.25
+  path M2.25 19.75H21.75 line
+  dot 12 19.75 2
 
 icon data-center in=devices tags=server-farm,hosting,facility,cloud-provider,building
-  motion 1800
-  path M2.75 9L12 3.25L21.25 9V20.5H2.75z r=1.5
-  dot 7.25 12
-  play blink
-  line 11 12 16.75 12
-  dot 7.25 16.25
-  play blink delay=.45
-  line 11 16.25 16.75 16.25
+  motion 2400
+  path M1.5 8.75L12 1.75 22.5 8.75 line
+  rect 3.25 10 5 11.75 .75
+  rect 9.5 10 5 11.75 .75
+  rect 15.75 10 5 11.75 .75
+  line 5.5 13.5 6 13.5 w=1.2 repeat=3 step=6.25,0
+  key fade 0:1 .2:.2:hold .35:1 1:1
+  line 5.5 18 6 18 w=1.2 repeat=3 step=6.25,0
+  key fade 0:1 .5:.2:hold .65:1 1:1
 
 icon data-terminal in=devices tags=green-screen,vintage,vt,mainframe,text-mode
   motion 2200
@@ -506,35 +555,44 @@ icon computer-repair in=devices tags=fix,service,technician,support,wrench
   key turn 0:0 .2:-22:sine .42:14:in .62:0:sine 1:0 about=17.5,18
 
 icon floppy-disk in=devices tags=diskette,five-inch,vintage,storage,save
-  motion 1900
-  play wobble by=.06 about=12,21.25
-  path M5.25 2.75H18.75A2 2 0 0 1 20.75 4.75V6.5L19.25 7.5L20.75 8.5V19.25A2 2 0 0 1 18.75 21.25H5.25A2 2 0 0 1 3.25 19.25V4.75A2 2 0 0 1 5.25 2.75z r=.4
-  circle 12 10.5 2.75
-  dot 12 10.5 .9
-  line 12 16.5 12 18.25
+  motion 2200
+  path M5 3H17.25L21 6.75V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3z
+  rect 7.25 3 9 5.75 .5 full only=outline,duo w=.4
+  key x 0:0 .15:-1.5 .4:-1.5 .5:0:in 1:0
+  path M7.25 1.5H16.25V8.75H7.25z cut full only=filled w=0
+  key x 0:0 .15:-1.5 .4:-1.5 .5:0:in 1:0
+  rect 12.75 4.25 1.75 3 .3 cut full w=0
+  key x 0:0 .15:-1.5 .4:-1.5 .5:0:in 1:0
+  path M6.5 21V12.5H17.5V21 r=1
+  line 9.5 15.25 14.5 15.25
+  line 9.5 18.25 14.5 18.25
 
 icon floppy-drive in=devices tags=diskette,disk-drive,insert,vintage,storage
-  motion 2800
-  path M7 2.75H17V11H7z r=1.5 inside=0,0,24,11
-  key y 0:0 .3:7:in .5:7 .75:0:out 1:0
-  rect 9.75 5 4.5 2.5 .5 full w=0 inside=0,0,24,11
-  key y 0:0 .3:7:in .5:7 .75:0:out 1:0
-  rect 2.75 11 18.5 10 2.25 body over
-  line 6.5 14.25 17.5 14.25
-  dot 7 17.75 .9
-  key fade 0:1 .3:1 .33:.15:hold .4:1:hold .47:.15:hold .54:1:hold 1:1
+  motion 2600
+  path M4.75 15V3.75A1.25 1.25 0 0 1 6 2.5H18a1.25 1.25 0 0 1 1.25 1.25V15 body inside=0,0,24,15
+  key y 0:0 .3:7 .55:7 .75:0:out 1:0
+  path M8 2.5V7H16V2.5 r=.75 inside=0,0,24,15
+  key y 0:0 .3:7 .55:7 .75:0:out 1:0
+  path M8.25 15V11.25A.75.75 0 0 1 9 10.5H15A.75.75 0 0 1 15.75 11.25V15 inside=0,0,24,15
+  key y 0:0 .3:7 .55:7 .75:0:out 1:0
+  rect 2.25 15 19.5 6.5 1.75
+  line 2.25 15 21.75 15 cut only=filled
+  dot 18 18.25
+  key fade 0:1 .32:1 .36:.2:hold .42:1:hold .48:.2:hold .54:1:hold 1:1
+  line 6 18.25 12 18.25
 
 icon optical-drive in=devices tags=cd-rom,dvd,disc-tray,burner,eject
-  motion 3000
-  path M5.25 9.75V18.75A2 2 0 0 0 7.25 20.75H16.75A2 2 0 0 0 18.75 18.75V9.75 body inside=0,9.75,24,30
-  key y 0:0 .15:0 .35:-9 .55:-9 .8:0 1:0
-  circle 12 14.5 3.25 full w=0 inside=0,9.75,24,30
-  key y 0:0 .15:0 .35:-9 .55:-9 .8:0 1:0
-  dot 12 14.5 1.2 cut inside=0,9.75,24,30
-  key y 0:0 .15:0 .35:-9 .55:-9 .8:0 1:0
-  rect 2.75 3 18.5 6.75 2 body over
-  line 6.5 6.375 11.5 6.375
-  dot 17 6.375 .9
+  motion 2800
+  path M6.6 8.75A7.25 7.25 0 1 0 17.4 8.75 body inside=0,8.75,24,24
+  key y 0:0 .22:-10 .42:-10 .68:0:out 1:0
+  circle 12 13.75 1.75 inside=0,8.75,24,24
+  key y 0:0 .22:-10 .42:-10 .68:0:out 1:0
+  arc 12 13.75 4.5 15 75 cut inside=0,8.75,24,24
+  key y 0:0 .22:-10 .42:-10 .68:0:out 1:0
+  rect 2.5 2.75 19 6 1.75
+  line 6.6 8.75 17.4 8.75 cut only=filled
+  dot 18.25 5.75
+  line 5.75 5.75 9.5 5.75
 
 icon disc-burn in=devices tags=burn-cd,write,flame,record,dvd
   motion 1200
@@ -571,19 +629,26 @@ icon disc-cartridge in=devices tags=magneto-optical,caddy,nineties,recordable,au
   key y 0:0 .15:0 .35:2.25:sine .55:2.25 .75:0:sine 1:0
 
 icon backup-tape in=devices tags=tape-cartridge,archive,data-tape,cold-storage,library
-  motion 2600
-  rect 2.75 3.25 18.5 17.5 2.25
-  circle 12 10 3.5
-  gear 12 10 1.8 1 6 full w=0
-  play spin by=180 about=12,10 during=0,.7
-  line 7 17 17 17
+  motion 2400
+  rect 1.75 2.75 19 14.5 2
+  circle 7 8.25 1.9
+  circle 15.5 8.25 1.9
+  path M5.5 17.25L6.75 13.5H11.5 line only=outline,duo held
+  path M5.5 17.25L6.75 13.5H10.75 cut only=filled held
+  use sign-reload over at=6.5,6.25
+  play spin during=.1,.6
 
 icon ssd in=devices tags=solid-state-drive,flash,storage,disk,fast
   motion 1500
-  rect 4.25 2.75 15.5 18.5 2.25
-  path M13 6.5L9 12.25H12L11 16L15 10.25H12z full r=.3 w=.4
-  key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
-  line 8.5 18.25 15.5 18.25
+  rect 2.5 4 19 14 2.25
+  path M8.25 8.25H6.4a1.4 1.4 0 0 0 0 2.8H6.85a1.4 1.4 0 0 1 0 2.8H5
+  path M13.5 8.25H11.65a1.4 1.4 0 0 0 0 2.8H12.1a1.4 1.4 0 0 1 0 2.8H10.25
+  path M15.75 8.25H16.75a2.25 2.25 0 0 1 2.25 2.25V11.6a2.25 2.25 0 0 1-2.25 2.25H15.75z only=outline,duo
+  path M15.75 8.25H16.75a2.25 2.25 0 0 1 2.25 2.25V11.6a2.25 2.25 0 0 1-2.25 2.25H15.75z cut only=filled
+  rect 5.5 18 8 2.75 .5 full w=0
+  key fade 0:1 .1:.2:hold .18:1:hold .28:.2:hold .36:1:hold 1:1
+  rect 15 18 3.5 2.75 .5 full w=0
+  key fade 0:1 .1:.2:hold .18:1:hold .28:.2:hold .36:1:hold 1:1
 
 icon m2-ssd in=devices tags=nvme,stick,solid-state,module,storage
   motion 1500
@@ -605,15 +670,18 @@ icon hard-disk-platter in=devices tags=open-hdd,actuator-arm,read-head,spinning-
 
 icon drive-dock in=devices tags=docking-station,hot-swap,insert,hard-disk,cloning
   motion 2600
-  rect 6 2.5 12 13 1.75 inside=0,0,24,15.5
-  key y 0:0 .1:-1:sine .3:3:in .55:3 .8:0:out 1:0
-  circle 12 8 3 cut inside=0,0,24,15.5
-  key y 0:0 .1:-1:sine .3:3:in .55:3 .8:0:out 1:0
-  dot 12 8 1 inside=0,0,24,15.5
-  key y 0:0 .1:-1:sine .3:3:in .55:3 .8:0:out 1:0
-  rect 2.75 15.5 18.5 5.75 1.75 body held
-  dot 17.5 18.4 1 held
-  line 6.25 18.4 10 18.4 held
+  path M4 14.5V3.75A1.25 1.25 0 0 1 5.25 2.5H16A1.25 1.25 0 0 1 17.25 3.75V14.5 body inside=0,0,24,14.5
+  key y 0:0 .15:-1.5:sine .3:-1.5 .42:0:fall .5:-.3:throw .56:0:fall 1:0
+  circle 10.6 8.5 3.5 inside=0,0,24,14.5
+  key y 0:0 .15:-1.5:sine .3:-1.5 .42:0:fall .5:-.3:throw .56:0:fall 1:0
+  dot 10.6 8.5 1 inside=0,0,24,14.5
+  key y 0:0 .15:-1.5:sine .3:-1.5 .42:0:fall .5:-.3:throw .56:0:fall 1:0
+  rect 1.75 14.5 17.75 7 1.75
+  line 4 14.5 17.25 14.5 cut only=filled
+  dot 5.5 18
+  key fade 0:1 .42:1 .46:.15:hold .54:1:hold .62:.15:hold .7:1:hold 1:1
+  line 9 18 16 18
+  path M19.5 18H20.25A2 2 0 0 0 22.25 16V9 line
 
 icon card-reader in=devices tags=memory-card,sd-reader,insert,adapter,import
   motion 2600
@@ -650,14 +718,16 @@ icon disk-clone in=devices tags=duplicate-drive,mirror,copy-disk,migrate,raid
 
 icon software-box in=devices tags=boxed-software,installer,shrink-wrap,program,retail
   motion 2600
-  circle 15.75 12 5.75 inside=13,0,24,24
-  key x 0:0 .3:-3:sine .5:-3 .8:0:sine 1:0
-  dot 15.75 12 1 only=outline inside=13,0,24,24
-  key x 0:0 .3:-3:sine .5:-3 .8:0:sine 1:0
-  dot 15.75 12 1 only=duo inside=13,0,24,24
-  key x 0:0 .3:-3:sine .5:-3 .8:0:sine 1:0
-  path M2.25 5.25L5.25 3.25H12.25V20.75H5.25L2.25 18.75z over r=1
-  line 5.25 3.25 5.25 20.75
+  path M13 7.7A6.25 6.25 0 1 1 13 19.3 body inside=13,0,24,24
+  key x 0:0 .25:-6.5 .45:-6.5 .7:0:out 1:0
+  circle 15.75 13.5 1 full w=0 inside=13,0,24,24
+  key x 0:0 .25:-6.5 .45:-6.5 .7:0:out 1:0
+  rect 2.5 6 10.5 15.25 1
+  path M2.5 6.25L5.25 2.75H15.5L13 6.25 body r=.75
+  line 2.5 6 13 6 cut only=filled
+  line 13 7.7 13 19.3 cut only=filled
+  rect 5.25 9 5 4.25 .75
+  line 5.5 17 10 17
 
 icon photocopier in=devices tags=copier,office,duplicate,multifunction,xerography
   motion 2800
@@ -708,13 +778,20 @@ icon photo-printer in=devices tags=snapshot,dye-sublimation,picture,portable,pri
   key y 0:0 .1:0 .12:-9.5:hold .7:0:linear 1:0
 
 icon plotter in=devices tags=wide-format,large-format,blueprint,cad,poster-printer
-  motion 2600
-  rect 2.25 3.25 19.5 5.75 1.75
-  path M5.25 9V16.5H18.75V9 line r=.5
-  line 5.25 16.5 5.25 21
-  line 18.75 16.5 18.75 21
-  path M8.5 13.25Q10.25 10.5 12 12.75T15.5 12.25 line
-  key draw 0:0 .45:1 .9:1 1:2:in
+  motion 3600
+  rect 1.75 4 20.5 16 1
+  path M5 16.5C6.5 9.5 8.5 9.5 9.5 12.5S11.5 15.5 12.5 11 w=1.4
+  key draw 0:1 .06:1:hold .1:0:hold .8:1:linear 1:1
+  path M17 1.5V22.5 line only=outline,duo w=1.6
+  key x 0:0 .06:0 .25:-12:sine .8:0:linear 1:0
+  path M17 4V20 cut only=filled w=1.6
+  key x 0:0 .06:0 .25:-12:sine .8:0:linear 1:0
+  path M17 1.5V4M17 20V22.5 line only=filled w=1.6
+  key x 0:0 .06:0 .25:-12:sine .8:0:linear 1:0
+  rect 14.75 7 4.5 4.5 .75 full only=outline,duo w=0
+  key x 0:0 .06:0 .25:-12:sine .8:0:linear 1:0
+  rect 14.75 7 4.5 4.5 .75 cut full only=filled w=0
+  key x 0:0 .06:0 .25:-12:sine .8:0:linear 1:0
 
 icon flatbed-scanner in=devices tags=scan,digitize,document,lid,glass
   motion 2800
@@ -726,14 +803,13 @@ icon flatbed-scanner in=devices tags=scan,digitize,document,lid,glass
 
 icon document-scanner in=devices tags=sheet-feed,adf,digitize,paperless,scan
   motion 2600
-  path M6.5 12V4.25A1.5 1.5 0 0 1 8 2.75H16A1.5 1.5 0 0 1 17.5 4.25V12 line inside=0,0,24,12
-  key y 0:0 .1:0 .4:9.25:in .42:-10:hold .75:0:out 1:0
-  line 9.75 6 14.25 6 line inside=0,0,24,12
-  key y 0:0 .1:0 .4:9.25:in .42:-10:hold .75:0:out 1:0
-  line 9.75 9 14.25 9 line inside=0,0,24,12
-  key y 0:0 .1:0 .4:9.25:in .42:-10:hold .75:0:out 1:0
-  path M4.25 12H19.75L21.25 16.5V19A2.25 2.25 0 0 1 19 21.25H5A2.25 2.25 0 0 1 2.75 19V16.5z body r=1 held
-  line 7 16.75 17 16.75 held
+  rect 1.75 15.5 20.5 6 1.25
+  line 21 13.75 4 3.75 line w=2
+  key turn 0:0 .3:-6:sine .7:-6 1:0:sine about=21,13.75
+  path M3.5 16L5.25 12.25H12L13.75 16z full r=.2 w=0
+  key fade 0:1 .3:.25 .5:1 .7:.25 1:1 ease=sine
+  dot 18.75 18.5 .9
+  line 5 18.5 12 18.5
 
 icon paper-tape in=devices tags=punched-tape,vintage,program,teleprinter,five-hole
   motion 2000
@@ -760,13 +836,18 @@ icon fax-machine in=devices tags=fax,facsimile,telephone,send-document,office
   dot 11.5 17.25 .8 repeat=3 step=3,0
 
 icon toner-cartridge in=devices tags=laser-toner,refill,drum,replace,powder
-  motion 1800
-  play shake by=1
-  path M9 6.5V5.25A1.25 1.25 0 0 1 10.25 4H13.75A1.25 1.25 0 0 1 15 5.25V6.5 line
-  path M4.25 6.5H19.75A1.75 1.75 0 0 1 21.5 8.25V12.25A2 2 0 0 1 19.5 14.25H4.5A2 2 0 0 1 2.5 12.25V8.25A1.75 1.75 0 0 1 4.25 6.5z
-  line 6.5 10.25 11.5 10.25
-  path M5.25 14.25V16.75A3 3 0 0 0 8.25 19.75H15.75A3 3 0 0 0 18.75 16.75V14.25 body
-  line 4.5 14.25 19.5 14.25 cut only=filled
+  motion 2600
+  path M7 4.75V2.25H17V4.75 line r=.75
+  path M4.25 12.5A2 2 0 0 1 2.25 10.5V6.75A2 2 0 0 1 4.25 4.75H19.75A2 2 0 0 1 21.75 6.75V10.5A2 2 0 0 1 19.75 12.5z
+  dot 18 8.6
+  rect 5 15.75 14 5.5 1
+  key y 0:0 .25:-1.25 .5:-1.25 .8:0:sine 1:0
+  rect 2.5 17.25 2.5 2.5 .5 full w=0
+  key y 0:0 .25:-1.25 .5:-1.25 .8:0:sine 1:0
+  rect 19 17.25 2.5 2.5 .5 full w=0
+  key y 0:0 .25:-1.25 .5:-1.25 .8:0:sine 1:0
+  line 8.25 18.5 15.75 18.5
+  key y 0:0 .25:-1.25 .5:-1.25 .8:0:sine 1:0
 
 icon ink-cartridge in=devices tags=printer-ink,refill,cmyk,replace,color
   motion 2400
@@ -786,13 +867,14 @@ icon print-head in=devices tags=inkjet,nozzle,carriage,ink-drops,printing fit=au
   play drip by=4 delay=.7
 
 icon paper-jam in=devices tags=printer-error,crumpled,stuck,misfeed,office
-  motion 2200
-  path M7 12L5.75 8.5L8 6.5L7.25 3.5L11 4.25L13.75 2.5L15 5L18 5.5L16.75 8.75L18 12 body r=.5 inside=0,0,24,12
-  key y 0:0 .1:0 .2:-1:out .28:.25:in .4:-1:out .48:.25:in .6:0:sine 1:0
-  rect 2.75 12 18.5 8.75 2.25 body over
-  line 6.5 16.5 11.5 16.5
-  dot 17 16.5 .9
-  play blink
+  motion 2400
+  path M6.5 5.5V3.75A1.25 1.25 0 0 1 7.75 2.5H16.25A1.25 1.25 0 0 1 17.5 3.75V5.5 line
+  rect 2.5 5.5 19 7.5 2
+  dot 6 9.25
+  path M7 13L5.25 15 7.75 17 5.75 19 7 21.5H17L18.75 19.5 16.25 17.25 18.25 15.25 17 13z body r=.4
+  play shake by=.5 during=.1,.55
+  line 7.75 17 11 15.75 13 17.75 16.25 17.25 cut r=.3
+  play shake by=.5 during=.1,.55
 
 icon wireless-printer in=devices tags=wifi-printer,network,cordless,print
   motion 1700
@@ -821,25 +903,26 @@ icon network-switch in=devices tags=ethernet-switch,ports,lan,gigabit,hub
   key fade 0:1 .1:.1:hold .18:1:hold .3:.1:hold .36:1:hold 1:1
 
 icon patch-panel in=devices tags=cabling,rack,ports,structured-cabling,network
-  motion 2400
-  rect 1.75 2.75 20.5 8.5 2
-  rect 5 5.5 3 3 .5 full w=0
-  rect 10.5 5.5 3 3 .5 full w=0
-  rect 16 5.5 3 3 .5 full w=0
-  path M6.5 11.25V15.25A5 5 0 0 1 3 20 held
-  path M17.5 11.25V15.25A5 5 0 0 0 21 20 held
-  line 12 11.25 12 20 apart
-  key y 0:0 .1:0 .3:2.75:in .45:2.75 .62:-.4:in .7:0:sine 1:0
+  motion 2600
+  rect 1.5 2 21 10.5 1.25
+  rect 4.25 4.5 2.25 2 .3 full w=0 repeat=5 step=3.3,0
+  path M5.4 9.5V14C5.4 18.5 8 17.5 8 22.25M12 9.5V22.25M18.6 9.5V14C18.6 18.5 16 17.5 16 22.25 line w=1.4
+  key wide 0:1 .25:1.1 .5:.93 .75:1.04 1:1 ease=sine about=12,9.5
 
 icon modem in=devices tags=dsl,broadband,internet-box,gateway,status-lights
   motion 1800
-  path M8.5 2.75H15.5A2 2 0 0 1 17.5 4.75V18H6.5V4.75A2 2 0 0 1 8.5 2.75z
-  dot 12 6.5 .9
-  dot 12 10 .9
-  key fade 0:1 .1:.1:hold .18:1:hold .3:.1:hold .36:1:hold .7:.1:hold .78:1:hold 1:1
-  dot 12 13.5 .9
-  key fade 0:1 .1:.1:hold .18:1:hold .3:.1:hold .36:1:hold .7:.1:hold .78:1:hold 1:1 delay=.45
-  path M4 21.25V20A2 2 0 0 1 6 18H18A2 2 0 0 1 20 20V21.25z body r=.75
+  rect 2.25 13 15.5 7.5 2
+  dot 6 16.75 .9
+  play blink
+  dot 9.5 16.75 .9
+  play blink delay=.35
+  dot 13 16.75 .9
+  play blink delay=.65
+  arc 10 11 3.25 -140 -40
+  play radiate about=10,11
+  arc 10 11 6.5 -140 -40
+  play radiate about=10,11 delay=.12
+  path M17.75 16.75H19.25A2 2 0 0 0 21.25 14.75V3 line
 
 icon acoustic-coupler in=devices tags=dial-up,vintage-modem,handset,telephone,baud
   motion 2200
@@ -944,18 +1027,18 @@ icon remote-desktop in=devices tags=remote-access,screen-control,teleworking,rdp
   key x 0:0 .15:0 .35:-1:out .6:0:sine 1:0
 
 icon ups-battery in=devices tags=uninterruptible-power,backup-power,surge,outage,server
-  motion 3200
-  rect 4.75 2.75 14.5 18.5 2.5
-  rect 7.75 6 2 4 .4 full w=0
-  rect 11 6 2 4 .4 full w=0
-  key fade 0:1 .35:1 .37:.15:hold .65:.15 .67:1:hold 1:1
-  rect 14.25 6 2 4 .4 full w=0
-  key fade 0:1 .15:1 .17:.15:hold .75:.15 .77:1:hold 1:1
-  circle 12 15.75 2.75
-  line 11.1 15.25 11.1 16.25 only=outline w=.8
-  line 12.9 15.25 12.9 16.25 only=outline w=.8
-  line 11.1 15.25 11.1 16.25 only=duo w=.8
-  line 12.9 15.25 12.9 16.25 only=duo w=.8
+  motion 2000
+  rect 2.5 2.75 11.5 18.5 2
+  path M5.75 8.25H10.75V16.25H5.75z r=.75
+  line 7.25 6 9.25 6
+  line 7.25 13.75 9.25 13.75 line
+  line 5.75 13.75 10.75 13.75
+  key fade 0:0 .12:0 .2:1 1:1
+  line 5.75 11 10.75 11
+  key fade 0:0 .35:0 .43:1 1:1
+  path M14 18.25H16.5A2.25 2.25 0 0 0 18.75 16V11.5 line
+  path M16.25 7.5H21.25V9a2.5 2.5 0 0 1-5 0z full
+  line 17.25 4.75 17.25 7.25 line repeat=2 step=3,0
 
 icon game-console in=devices tags=gaming,home-console,living-room,play,controller
   motion 2000
@@ -978,14 +1061,18 @@ icon console-tower in=devices tags=gaming,vertical-console,next-gen,home-console
 
 icon retro-console in=devices tags=cartridge-slot,gaming,eight-bit,nineties,vintage
   motion 2600
-  rect 7 2.75 10 9.5 1.25 inside=0,0,24,11.5
-  key y 0:0 .1:-.75:sine .3:4:in .55:4 .8:0:out 1:0
-  line 10 6.5 14 6.5 inside=0,0,24,11.5
-  key y 0:0 .1:-.75:sine .3:4:in .55:4 .8:0:out 1:0
-  path M4.5 11.5H19.5L21.75 18.5A1.5 1.5 0 0 1 20.25 20.5H3.75A1.5 1.5 0 0 1 2.25 18.5z body over r=1
-  dot 7.25 16.25 .9
-  dot 10.75 16.25 .9
-  line 14.5 16.25 17 16.25
+  path M8 6.75V3.25A.75.75 0 0 1 8.75 2.5H15.25A.75.75 0 0 1 16 3.25V6.75 body inside=0,0,24,6.75
+  key y 0:0 .08:-.75:out .2:-.75 .3:.75:in .4:.75 .5:0:out 1:0
+  rect 2.75 6.75 18.5 5.25 1.5
+  line 8 6.75 16 6.75 cut only=filled
+  dot 6.25 9.4
+  key fade 0:1 .29:1 .31:.15:hold .42:1:hold 1:1
+  line 13.5 9.4 17.75 9.4
+  path M19 12V17A1.75 1.75 0 0 1 17.25 18.75H15.5 line
+  rect 2.25 15.75 13.25 6 1.75
+  path M5.4 17.2H6.8V18.05H7.65V19.45H6.8V20.3H5.4V19.45H4.55V18.05H5.4z full w=0
+  dot 10 18.75 .8
+  dot 12.75 18.75 .8
 
 icon classic-gamepad in=devices tags=retro-controller,two-button,eight-bit,controller,vintage
   motion 1500
@@ -998,23 +1085,27 @@ icon classic-gamepad in=devices tags=retro-controller,two-button,eight-bit,contr
   key scale 0:1 .16:1 .24:.5:out .34:1:sine 1:1
 
 icon paddle-controller in=devices tags=knob,dial,vintage-gaming,rotary,seventies
-  motion 2200
-  path M12 21.25V18.75
-  rect 5.25 2.75 13.5 16 3
-  circle 12 9 3.5
-  line 12 5.5 12 8.5
-  key turn 0:0 .2:80 .5:-60 .75:0 1:0 about=12,9
-  line 9.75 15.75 14.25 15.75
+  motion 2600
+  rect 1.75 2 20.5 11 1.5
+  line 5 5 5 7.5
+  key y 0:0 .15:2.5:sine .35:0:sine .6:2.5:sine .8:0:sine 1:0
+  dot 9.5 6.25 1
+  key x 0:0 .2:6:linear .4:-2:linear .6:0:linear 1:0
+  key y 0:0 .2:2:linear .4:1:linear .6:0:linear 1:0
+  line 19 7.5 19 10
+  rect 8 15.5 10.5 6.5 1.75
+  dot 11.25 18.75 1.6
+  dot 15.75 18.75 .8
+  path M8 18.75H6A2 2 0 0 1 4 16.75V13 line
 
 icon racing-wheel in=devices tags=steering-wheel,sim-racing,driving,force-feedback,controller
-  motion 2200
-  path M8.75 16.5H15.25L17.5 21.25H6.5z r=1
-  circle 12 10 7.25 line over
-  key turn 0:0 .2:-28 .5:28 .75:0 1:0 about=12,10
-  path M4.75 10H19.25M12 10V17.25 line
-  key turn 0:0 .2:-28 .5:28 .75:0 1:0 about=12,10
-  dot 12 10 2.5
-  key turn 0:0 .2:-28 .5:28 .75:0 1:0 about=12,10
+  motion 2600
+  key turn 0:0 .2:-24 .5:20 .72:0 1:0 ease=sine about=12,11.5
+  path M6 18.25A9.25 9.25 0 1 1 18 18.25L17 19H7z line w=1.6
+  path M3 10H21V13L15.5 14.5 14.5 19H9.5L8.5 14.5 3 13z full r=.5 w=.4
+  dot 8.5 12 .9 cut
+  dot 12 12 1.25 cut
+  dot 15.5 12 .9 cut
 
 icon dance-mat in=devices tags=dance-pad,rhythm-game,arrows,footwork,party
   motion 2000
@@ -1029,15 +1120,19 @@ icon dance-mat in=devices tags=dance-pad,rhythm-game,arrows,footwork,party
   key fade 0:1 .7:1 .72:.2:hold .84:1:hold 1:1
 
 icon dual-screen-handheld in=devices tags=clamshell,two-screens,portable-console,folding,gaming
-  motion 2400
-  rect 3.25 2.75 17.5 8.75 2
-  rect 7.75 5.5 8.5 3.25 .5 full w=0
-  rect 3.25 11.5 17.5 9.75 2 body
-  line 3.25 11.5 20.75 11.5 cut only=filled
-  rect 9 14.5 6 3.75 .5 full w=0
-  dot 6.25 16.4 .9
-  dot 17.75 16.4 .9
-  key scale 0:1 .08:.5:out .18:1:sine .26:1 .34:.5:out .44:1:sine 1:1
+  motion 2600
+  rect 3.5 2.25 17 9 1.5
+  rect 7.5 5 9 3.5 .5 full w=0
+  key fade 0:1 .1:.15:hold .25:1:hold 1:1
+  rect 1.75 11.25 20.5 10.5 2
+  line 3.5 11.25 20.5 11.25 cut only=filled
+  rect 9 14.5 6 4.25 .5 full w=0
+  key fade 0:1 .1:.15:hold .35:1:hold 1:1
+  path M4.75 14.75H6.05V15.95H7.25V17.25H6.05V18.45H4.75V17.25H3.55V15.95H4.75z full w=0
+  dot 17.4 17.75 .85
+  key scale 0:1 .5:1 .56:.6 .64:1 1:1
+  dot 19.4 15.25 .85
+  key scale 0:1 .62:1 .68:.6 .76:1 1:1
 
 icon docked-console in=devices tags=dock,handheld,charging-stand,tv-mode,hybrid
   motion 2600
@@ -1054,13 +1149,17 @@ icon docked-console in=devices tags=dock,handheld,charging-stand,tv-mode,hybrid
   path M7 16.25H17L18.25 21H5.75z full r=1 w=.5 apart
 
 icon motion-controller in=devices tags=wand,gesture,tracking,light-ball,gaming
-  motion 2200
-  circle 12 6 3.25
-  play sway by=14 about=12,22
-  path M9.25 9.25H14.75L14.25 19A2.25 2.25 0 0 1 12 21.25A2.25 2.25 0 0 1 9.75 19z body r=.5
-  play sway by=14 about=12,22
-  dot 12 13 1
-  play sway by=14 about=12,22
+  motion 2400
+  rect 9.25 2 6 17.5 1.5 turn=15 about=12,11
+  play shake by=1
+  path M12.25 4.6V6.9M11.1 5.75H13.4 cut turn=15 about=12,11
+  play shake by=1
+  circle 12.25 11 1.25 full w=0 turn=15 about=12,11
+  play shake by=1
+  arc 12 11 9.5 145 205
+  play radiate by=.8 about=12,11
+  arc 12 11 9.5 -30 30
+  play radiate by=.8 about=12,11
 
 icon d-pad in=devices tags=directional-pad,cross,controller,arrows,gaming
   motion 2000
@@ -1080,12 +1179,12 @@ icon action-buttons in=devices tags=face-buttons,controller,diamond,press,gaming
   key scale 0:1 .48:1 .54:.7:out .64:1:sine 1:1
 
 icon thumbstick in=devices tags=analog-stick,controller,joystick,tilt,gaming
-  motion 2200
-  rect 5.25 3 13.5 4.75 2.25
-  key turn 0:0 .15:-14:out .4:14 .55:0:sine .62:-3:sine .7:0:sine 1:0 about=12,18
-  path M10 7.75H14V16H10z full w=0
-  key turn 0:0 .15:-14:out .4:14 .55:0:sine .62:-3:sine .7:0:sine 1:0 about=12,18
-  path M2.75 20.5V19.5A9.25 6.5 0 0 1 21.25 19.5V20.5z over r=.5
+  motion 2400
+  circle 12 12 5.75
+  circle 12 12 3.25 full w=0
+  key x 0:0 .15:1.1 .3:0 .45:-1.1 .6:0 1:0 ease=sine
+  key y 0:0 .15:0 .3:1.1 .45:0 .6:0 1:0 ease=sine
+  poly 12 .75 14.75 3.75 9.25 3.75 full r=.3 w=.3 repeat=4
 
 icon arcade-stick in=devices tags=fight-stick,fighting-game,joystick,buttons,controller
   motion 2000
@@ -1144,12 +1243,12 @@ icon dual-monitors in=devices tags=two-screens,extended-display,multi-monitor,wo
 
 icon monitor-arm in=devices tags=mount,desk-clamp,vesa,adjustable,ergonomic
   motion 2800
-  rect 2.25 2.75 13.5 10 2
-  key y 0:0 .25:4 .5:4 .75:0 1:0
-  line 15.75 7.75 19.5 7.75
-  key y 0:0 .25:4 .5:4 .75:0 1:0
-  line 19.5 4 19.5 21.25
-  line 16.25 21.25 22 21.25
+  rect 8.5 1.75 14 10 1.25
+  key y 0:0 .35:2:sine .5:2 .85:0:sine 1:0
+  path M4 21V9.5 line held
+  path M4 12.5L10 17 15.5 11.75 line r=.4
+  key tall 0:1 .35:.75:sine .5:.75 .85:1:sine 1:1 about=4,17
+  path M1.5 21.25H22.5 line held
 
 icon vertical-monitor in=devices tags=portrait,pivot,rotated-screen,coding,display
   motion 2800

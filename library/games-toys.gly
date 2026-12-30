@@ -88,15 +88,15 @@ icon poker-chips in=games tags=casino,bet,stack,all-in,gambling
   line 15.75 10 15.75 11.9 about=15.75,15.5 repeat=4
 
 icon roulette-wheel in=games tags=casino,gambling,bet,spin,luck
-  motion 4000
-  circle 12 12 9.25
-  circle 12 12 5.75 line
+  motion 3600
+  circle 12 12 9.75
+  poly 10.1 2.9 13.9 2.9 13.1 6.5 10.9 6.5 full w=0 about=12,12 repeat=8
   play spin about=12,12
-  line 12 2.75 12 6.25 about=12,12 repeat=8
+  circle 12 12 5.5 only=outline,duo
+  path M12 9.75V14.25M9.75 12H14.25 only=outline,duo
   play spin about=12,12
-  dot 12 12 1.5 held
-  dot 12 8.6 1.1
-  play spin by=-360 about=12,12
+  path M12 9.75V14.25M9.75 12H14.25 cut only=filled
+  play spin about=12,12
 
 icon slot-machine in=games tags=casino,jackpot,gambling,one-armed-bandit,reels
   motion 2400
@@ -135,15 +135,18 @@ icon dice-pair in=games tags=craps,roll,dices,luck,double
 
 icon dice-cup in=games tags=shaker,roll,throw,dice,tumbler
   motion 2400
-  path M4 4.5h11l-1.4 11.25a2 2 0 0 1-2 1.75H7.4a2 2 0 0 1-2-1.75z r=.6 turn=112 about=9.5,9
-  key turn 0:0 .15:-30:sine .25:-38 .35:-28 .45:0:in 1:0 about=9.5,9
-  line 4.6 8 14.4 8 turn=112 about=9.5,9
-  key turn 0:0 .15:-30:sine .25:-38 .35:-28 .45:0:in 1:0 about=9.5,9
-  rect 15.25 15 5.75 5.75 1.25 turn=12 about=18.1,17.9
-  key y 0:0 .45:0 .54:-1.75:throw .63:0:fall 1:0
-  key turn 0:0 .45:0 .63:90 1:90 about=18.1,17.9
-  dot 18.1 17.9 1
-  key y 0:0 .45:0 .54:-1.75:throw .63:0:fall 1:0
+  path M5 2.25H12L14 11.5C14.5 13.9 2.5 13.9 3 11.5z body r=.6 turn=-45 about=8.5,7.5
+  play sway by=6 about=5,4
+  path M3 11.5C3 9.5 14 9.5 14 11.5 cut turn=-45 about=8.5,7.5
+  play sway by=6 about=5,4
+  rect 14.5 14.5 7.75 7.75 1.5 turn=12 about=18.4,18.4
+  key turn 0:0 .15:0 .4:180:out 1:180 about=18.4,18.4
+  dot 16.7 16.7 .95 turn=12 about=18.4,18.4
+  key turn 0:0 .15:0 .4:180:out 1:180 about=18.4,18.4
+  dot 20.1 20.1 .95 turn=12 about=18.4,18.4
+  key turn 0:0 .15:0 .4:180:out 1:180 about=18.4,18.4
+  rect 5 16 6 6 1.25 turn=-10 about=8,19
+  dot 8 19 1
 
 icon die-d20 in=games tags=twenty-sided,rpg,role-playing,polyhedron,tabletop
   motion 3400
@@ -156,21 +159,13 @@ icon die-d20 in=games tags=twenty-sided,rpg,role-playing,polyhedron,tabletop
   poly 12 9.25 14.6 13.75 9.4 13.75 body only=filled r=.3
 
 icon bingo-card in=games tags=lottery,housie,numbers,daub,win
-  motion 2400
-  rect 3.75 2.75 16.5 18.5 2.5
-  line 3.75 7 20.25 7
-  dot 7.75 10.5 1
-  key scale 0:1 .12:1:sine .22:1.7:out .36:1:sine 1:1
-  dot 12 10.5 1
-  dot 16.25 10.5 1
-  dot 7.75 14.25 1
-  star 12 14.35 2.2 1 5 full w=0
-  key scale 0:1 .24:1:sine .34:1.35:out .48:1:sine 1:1
-  dot 16.25 14.25 1
-  dot 7.75 18 1
-  dot 12 18 1
-  dot 16.25 18 1
-  key scale 0:1 .36:1:sine .46:1.7:out .6:1:sine 1:1
+  motion 2600
+  path M1.5 2V8M1.5 2H3A1.4 1.4 0 0 1 3 4.9H1.5M3 4.9A1.5 1.5 0 0 1 3 8H1.5M6.4 2V8M9 8V2L12.75 8V2M18.25 2.75A2.25 2.25 0 1 0 18.25 7.25V5.25M20.5 3.75A1.25 1.25 0 0 1 23 3.75V6.25A1.25 1.25 0 0 1 20.5 6.25z line w=.9
+  rect 1.75 10.5 20.5 11.75 1
+  dot 5 13.25 .7 repeat=5 step=3.5,0
+  dot 5 16.4 1.3 repeat=5 step=3.5,0 stagger=.3
+  key scale 0:1 .1:0:hold .3:1:out 1:1
+  dot 5 19.5 .7 repeat=5 step=3.5,0
 
 icon domino in=games tags=tile,pips,bones,tabletop
   motion 2400
@@ -250,19 +245,13 @@ icon tic-tac-toe in=games tags=noughts-and-crosses,xo,paper-game,three-in-a-row
 
 icon four-in-a-row in=games tags=connect,discs,drop,grid,board-game
   motion 2400
-  path M4.25 7.25H19.75V19H4.25z r=1.5
-  path M2.5 21.25H6L4.25 18M21.5 21.25H18L19.75 18 line r=.4
-  dot 8 10.25 1.1
-  dot 12 10.25 1.1
-  dot 16 10.25 1.1
-  dot 8 13.25 1.1
-  dot 12 13.25 1.1
-  dot 16 13.25 1.1
-  dot 8 16.25 1.1
-  dot 12 16.25 1.1
-  dot 16 16.25 1.1
-  circle 12 3.25 1.75 full w=0 inside=0,0,24,7.25
-  key y 0:0 .15:-.75:out .22:-.75 .42:6:fall .75:6 .76:-6:hold .95:0:out 1:0
+  rect 1.75 5.75 20.5 14.5 1
+  dot 5.4 8.75 .9 repeat=4 step=4.4,0
+  dot 5.4 12.5 .9 repeat=4 step=4.4,0
+  dot 5.4 16.9 1.6 repeat=4 step=4.4,0
+  dot 18.6 2.6 1.6
+  key y 0:0 .1:-1 .3:0:fall 1:0
+  path M3.5 20.25V22.5M20.5 20.25V22.5 line
 
 icon snakes-and-ladders in=games tags=chutes,board-game,ladder,snake,kids
   motion 3000
@@ -273,36 +262,40 @@ icon snakes-and-ladders in=games tags=chutes,board-game,ladder,snake,kids
 
 icon ludo-board in=games tags=parcheesi,pachisi,board-game,kids,race
   motion 3000
-  rect 2.75 2.75 18.5 18.5 2.5
-  path M9 2.75V9H2.75M15 2.75V9H21.25M9 21.25V15H2.75M15 21.25V15H21.25
-  dot 5.9 5.9 1.3
-  dot 18.1 5.9 1.3
-  dot 5.9 18.1 1.3
-  dot 18.1 18.1 1.3
-  dot 12 18.5 1.3
-  key y 0:0 .1:0 .2:-2.2 .3:-2.2 .4:-4.4 .5:-4.4 .6:-6.5 .8:-6.5 .95:0 1:0 ease=sine
+  rect 1.5 1.5 21 21 2
+  path M9 1.5V9H1.5M15 1.5V9H22.5M9 22.5V15H1.5M15 22.5V15H22.5
+  dot 5.25 5.25 1.6
+  play bounce by=-1.25 during=0,.4
+  dot 18.75 5.25 1.6
+  play bounce by=-1.25 during=.2,.6
+  dot 5.25 18.75 1.6
+  play bounce by=-1.25 during=.6,1
+  dot 18.75 18.75 1.6
+  play bounce by=-1.25 during=.4,.8
+  star 12 12 3 1.5 5 full r=.2 w=0
 
 icon mancala in=games tags=kalaha,oware,seeds,board-game,african
-  motion 2800
-  rect 1.75 6.75 20.5 10.5 4.5
-  ellipse 5.25 12 1 2.25 full w=0
-  ellipse 18.75 12 1 2.25 full w=0
-  dot 9 10 1.1
-  dot 12 10 1.1
-  dot 15 10 1.1
-  dot 9 14 1.1
-  dot 12 14 1.1
-  dot 15 14 1.1
-  dot 9 3.5 1.2
-  key x 0:0 .14:3:sine .2:3 .34:6:sine .4:6 .54:9.75:sine .7:9.75 .95:0:sine 1:0
-  key y 0:0 .07:-1.5:throw .14:0:fall .2:0 .27:-1.5:throw .34:0:fall .4:0 .47:-1.5:throw .54:0:fall 1:0
+  motion 2600
+  rect 1 9.5 22 11.5 3.5
+  dot 8.4 13 1.25 repeat=3 step=3.6,0
+  dot 8.4 17.5 1.25 repeat=3 step=3.6,0
+  line 4.4 14 4.4 16.5 w=1.8
+  line 19.6 14 19.6 16.5 w=1.8
+  path M7.5 6.5C9 1.5 15 1.5 16.25 6M13.75 5L16.25 6.5 18 4 line w=1.4
+  key draw 0:1 .1:0:hold .5:1 1:1
 
 icon chinese-checkers in=games tags=star,marbles,halma,board-game,hexagram
   motion 2600
-  star 12 12 10 5.77 6 r=1
-  dot 12 12 1.1
-  dot 12 7.75 1.1 about=12,12 repeat=6
-  play tick times=6 about=12,12
+  star 12 12 11 6.8 6 r=.5
+  dot 12 12 .6
+  dot 12 9 .6 turn=30 about=12,12 repeat=6
+  dot 12 5.6 1.1
+  key y 0:0 .15:0 .35:3 .6:3 .8:0 1:0
+  dot 17.5 8.8 1.1
+  dot 17.5 15.2 1.1
+  dot 12 18.4 1.1
+  dot 6.5 15.2 1.1
+  dot 6.5 8.8 1.1
 
 icon game-pawn in=games tags=token,playing-piece,board-game,counter,player
   motion 2200
@@ -326,22 +319,16 @@ icon board-game in=games tags=tabletop,family-game,track,property,play
   key y 0:0 .3:0 .42:-2.4:sine .5:-2.4 .62:0:sine 1:0
 
 icon crossword in=games tags=word-puzzle,newspaper,clue,letters,grid
-  motion 2800
-  rect 2.75 7.25 18.5 5 .75
-  path M12 7.25V2.75H16.6V21.25H12V12.25 body r=.75
-  path M7.4 7.25V12.25M12 7.25V12.25M16.6 7.25V12.25M12 7.25H16.6M12 12.25H16.6M12 16.75H16.6 cut
-  dot 4.7 9.75 .8
-  key scale 0:0 .1:0 .16:1.3:out .22:1:sine .92:1 1:0:in
-  dot 9.7 9.75 .8 only=outline
-  key scale 0:0 .22:0 .28:1.3:out .34:1:sine .92:1 1:0:in
-  dot 9.7 9.75 .8 only=duo
-  key scale 0:0 .22:0 .28:1.3:out .34:1:sine .92:1 1:0:in
-  dot 14.3 9.75 1 only=outline
-  key scale 0:0 .34:0 .4:1.3:out .46:1:sine .92:1 1:0:in
-  dot 14.3 9.75 1 only=duo
-  key scale 0:0 .34:0 .4:1.3:out .46:1:sine .92:1 1:0:in
-  dot 19.3 9.75 .8
-  key scale 0:0 .46:0 .52:1.3:out .58:1:sine .92:1 1:0:in
+  motion 2600
+  rect 1.75 1.75 18.4 18.4 1.5
+  path M6.35 1.75V20.15M10.95 1.75V20.15M15.55 1.75V20.15M1.75 6.35H20.15M1.75 10.95H20.15M1.75 15.55H20.15 only=outline,duo
+  path M6.35 1.75V20.15M10.95 1.75V15.55M15.55 1.75V10.95M1.75 6.35H20.15M1.75 10.95H15.55M1.75 15.55H10.95 cut only=filled
+  rect 6.35 1.75 4.6 4.6 full only=outline,duo
+  rect 1.75 10.95 4.6 4.6 full only=outline,duo
+  rect 15.55 6.35 4.6 4.6 full only=outline,duo
+  rect 6.35 6.35 4.6 4.6 full only=outline,duo w=0
+  use sign-pencil over at=6,6 scale=1.2
+  key x 0:0 .15:-.75 .3:.5 .45:-.5 .6:0 1:0 ease=sine
 
 icon sudoku in=games tags=number-puzzle,logic,grid,nine,digits
   motion 2800
@@ -418,16 +405,14 @@ icon marble-run in=games tags=track,ball,ramp,gravity,construction-toy
   circle 18.25 18.4 2 full w=0 held
 
 icon jacks in=games tags=knucklebones,ball,playground,pick-up,retro
-  motion 1800
-  circle 18.75 4.25 2.5
-  play bounce by=2 about=18.75,6.75
-  path M9.5 6.25V20.75M3.25 9.9L15.75 17.1M15.75 9.9L3.25 17.1 line held
-  dot 9.5 6 1.4 held
-  dot 9.5 21 1.4 held
-  dot 3 9.75 1.4 held
-  dot 16 17.25 1.4 held
-  dot 16 9.75 1.4 held
-  dot 3 17.25 1.4 held
+  motion 2000
+  path M9.5 8V20.5M3.5 15L15.5 14M6 18.5L13 10.25 line w=1.6
+  dot 9.5 7 1.9
+  dot 9.5 21 1.9
+  dot 3 15 1.9
+  dot 16.25 14 1.9
+  circle 18.5 5.5 3.75
+  key y 0:0 .3:-1.5:throw .6:0:fall 1:0
 
 icon toy-train in=games tags=wooden,locomotive,choo-choo,railway,kids
   motion 1600
@@ -641,17 +626,19 @@ icon space-hopper in=games tags=bouncy-ball,jump,kids,retro,playground
   play bounce by=1 about=12,21.5
 
 icon pogo-stick in=games tags=jump,bounce,spring,hop,toy
-  motion 1100
-  line 6.75 2.75 17.25 2.75 line w=1.3
-  key y 0:0 .3:1.6:fall .4:1.6 .7:-.4:throw 1:0:fall
-  path M12 2.75V6 line
-  key y 0:0 .3:1.6:fall .4:1.6 .7:-.4:throw 1:0:fall
-  rect 10 6 4 7 1 full w=0
-  key y 0:0 .3:1.6:fall .4:1.6 .7:-.4:throw 1:0:fall
-  line 6.75 12.75 17.25 12.75 line w=1.3
-  key y 0:0 .3:1.6:fall .4:1.6 .7:-.4:throw 1:0:fall
-  path M12 12.75L8.75 14.4 15.25 16.6 8.75 18.8 12 20V22 line r=.4
-  key tall 0:1 .3:.82:fall .4:.82 .7:1.04:throw 1:1:fall about=12,22
+  motion 1200
+  circle 8.25 3.75 2.25 full w=0
+  key y 0:0 .5:-1.25:throw 1:0:fall
+  path M8 7.75L7.5 12.5 line w=2.2
+  key y 0:0 .5:-1.25:throw 1:0:fall
+  path M8.25 7.75H15 line w=1.4
+  key y 0:0 .5:-1.25:throw 1:0:fall
+  path M7.75 12.5L11 13.25 12.75 17 line r=.5 w=1.5
+  key y 0:0 .5:-1.25:throw 1:0:fall
+  path M12.5 7.75H17.5M15 7.75V17M12.75 17H17.25 line
+  key y 0:0 .5:-1.25:throw 1:0:fall
+  path M15 17L12.75 18.25 17.25 19.5 12.75 20.75 15 22 line r=.3
+  key y 0:0 .5:-1.25:throw 1:0:fall
 
 icon flying-disc in=games tags=throw,catch,beach,park,ultimate,frisbee
   motion 1800
@@ -679,13 +666,13 @@ icon fidget-spinner in=games tags=spin,stress-toy,bearing,focus,toy
 
 icon toy-plane in=games tags=wooden,propeller,airplane,kids,fly
   motion 1600
-  path M5.25 11a2.75 2.75 0 0 1 2.75-2.75H13L18 9.75 19.25 5.25H21.5V13a2.75 2.75 0 0 1-2.2 2.7L13 17H8A2.75 2.75 0 0 1 5.25 14.25z r=.8
-  line 9 13 14.75 13 w=1.3
-  circle 10.5 5.25 1.75 full w=0
-  line 5.25 12.5 2.5 12.5 line
-  line 2.5 7.5 2.5 17.5 line
-  key tall 0:1 .125:.1 .25:1 .375:.1 .5:1 .625:.1 .75:1 .875:.1 1:1 ease=sine about=2.5,12.5
-  circle 9.5 20 1.6 full w=0
+  path M2.25 5H5L7.75 8.75H14.5A3.75 3.75 0 0 1 18.25 12.5 3.75 3.75 0 0 1 14.5 16.25H10L3.5 12.25z r=.8
+  rect 6.5 11 7 2.75 1.35 full w=0
+  path M9.5 8.75A2.75 2.75 0 0 1 15 8.75 line
+  path M18.25 12.5H20 line
+  rect 19.75 7.25 2.25 10.5 1.1 full w=0
+  play wink by=.2 times=4 about=20.9,12.5
+  dot 12 18.75 2
 
 icon rc-car in=games tags=remote-control,radio-controlled,toy-car,monster-truck,racing
   motion 1800
@@ -746,14 +733,12 @@ icon kaleidoscope in=games tags=pattern,symmetry,mirror,optical,toy
   play spin about=12,12
 
 icon gyroscope in=games tags=spin,balance,physics-toy,rotor,precession
-  motion 2600
-  circle 12 9.75 7 line
-  key turn 0:0 .25:12 .75:-12 1:0 ease=sine about=12,18.25
-  path M12 2.75V18.25 line
-  key turn 0:0 .25:12 .75:-12 1:0 ease=sine about=12,18.25
-  ellipse 12 9.75 4.75 1.6 full w=0
-  key turn 0:0 .25:12 .75:-12 1:0 ease=sine about=12,18.25
-  path M8.25 21.5H15.75L12 17.75z full r=.4 w=0
+  motion 3000
+  key turn 0:0 .25:6 .75:-6 1:0 ease=sine about=12,20
+  circle 12 9.5 7.25 line turn=16 about=12,20
+  ellipse 12 9.5 11 3 line turn=16 about=12,20
+  ellipse 12 9.5 4.75 1.25 full w=.8 turn=16 about=12,20
+  line 12 .25 12 21 line turn=16 about=12,20
 
 icon plush-bunny in=games tags=stuffed-animal,rabbit,soft-toy,cuddly,kids
   motion 2600
@@ -842,12 +827,14 @@ icon potion in=games tags=elixir,healing,flask,mana,rpg
   play beat by=.85
 
 icon health-bar in=games tags=hp,life,hearts,energy,hud fit=auto
-  motion 3200
-  rect 6.5 8.5 15.5 7 3.5
-  rect 13.5 10.75 6 2.5 1.25 full w=0
-  key wide 0:1 .15:1 .3:.65:out .4:.65 .55:.35:out .7:.35 .9:1:sine 1:1 about=13.5,12
-  use games-toys-heart over at=-5.5,.25 scale=1.5
-  key scale 0:1 .15:1 .2:.85 .3:1 .4:1 .45:.85 .55:1 1:1
+  motion 2600
+  rect 9.5 8.75 15 6.5 1.5
+  path M11 8.75H18.5V15.25H11A1.5 1.5 0 0 1 9.5 13.75V10.25A1.5 1.5 0 0 1 11 8.75z full only=outline,duo w=0
+  key wide 0:1 .2:1 .35:.4:out .65:.4 .85:1:out 1:1 about=9.5,12
+  line 18.5 8.75 18.5 15.25 cut only=filled
+  key x 0:0 .2:0 .35:-3.6:out .65:-3.6 .85:0:out 1:0
+  path M3.75 16.25C.5 14 -.75 12 -.1 10.2S2.6 8.5 3.75 10.2C4.9 8.5 6.95 8.4 7.6 10.2S7 14 3.75 16.25z full w=0
+  play beat by=.88
 
 icon spellbook in=games tags=grimoire,magic,wizard,rpg,witch
   motion 2600
@@ -959,26 +946,30 @@ icon monkey-bars in=games tags=playground,climbing-frame,jungle-gym,hang,overhea
   key turn 0:0 .25:11 .75:-11 1:0 ease=sine about=12,6.25
 
 icon playground-roundabout in=games tags=merry-go-round,spin,park,kids,whirl fit=auto
-  motion 2400
-  ellipse 12 17 9.5 3.75
-  path M12 17V7 line over held
-  path M6.5 17V9a2 2 0 0 1 2-2H15.5a2 2 0 0 1 2 2V17 line only=outline
-  key wide 0:1 .25:0 .5:-1 .75:0 1:1 ease=sine about=12,12
-  path M6.5 17V9a2 2 0 0 1 2-2H15.5a2 2 0 0 1 2 2V17 line only=duo
-  key wide 0:1 .25:0 .5:-1 .75:0 1:1 ease=sine about=12,12
-  path M6.5 17V9a2 2 0 0 1 2-2H15.5a2 2 0 0 1 2 2V17 line over only=filled
-  key wide 0:1 .25:0 .5:-1 .75:0 1:1 ease=sine about=12,12
-  dot 12 6.75 1.5 held
+  motion 2600
+  path M2 13.5H22V14.5C22 16.5 17.5 17.5 12 17.5S2 16.5 2 14.5z full r=.5 w=.5
+  line 12 5.5 12 13.5
+  path M3.75 13.5V9.5A2 2 0 0 1 5.75 7.5H18.25A2 2 0 0 1 20.25 9.5V13.5 line
+  circle 8 2.5 1.9 full w=0
+  key x 0:0 .25:.75:sine .75:-.75:sine 1:0:sine
+  path M8 6V11 line w=2.2
+  key x 0:0 .25:.75:sine .75:-.75:sine 1:0:sine
+  circle 16 2.5 1.9 full w=0
+  key x 0:0 .25:-.75:sine .75:.75:sine 1:0:sine
+  path M16 6V11 line w=2.2
+  key x 0:0 .25:-.75:sine .75:.75:sine 1:0:sine
+  path M4 20C8 22.75 15.5 22.75 19.5 20.25M19.75 23V20H16.75 line
+  key draw 0:1 .1:2:in .12:0:hold .55:1 1:1
 
 icon spring-rider in=games tags=playground,rocker,bouncy,park,fish
   motion 1800
-  path M12 21.25L8.25 19.75 15.75 18 8.25 16 12 13.55 line r=.4 held
-  path M2.75 5L6.5 8C9.25 4 17.5 3.5 21.25 9 17.5 14.75 9.25 14.5 6.5 10.5L2.75 13.25z r=.8
-  key turn 0:0 .25:-9 .75:9 1:0 ease=sine about=12,14.5
-  dot 17 8.5 1
-  key turn 0:0 .25:-9 .75:9 1:0 ease=sine about=12,14.5
-  line 12 5.25 12 2 line w=1.2
-  key turn 0:0 .25:-9 .75:9 1:0 ease=sine about=12,14.5
+  path M3.25 10.5C3.25 9 4.25 8 5.75 8H10.25L14.25 1.75 20.25 4.75 19.25 7.5 16 7.25V11A2.75 2.75 0 0 1 13.25 13.75H6A2.75 2.75 0 0 1 3.25 11z r=.8
+  play swing by=7 about=10,21
+  dot 15.75 4.9 .8
+  play swing by=7 about=10,21
+  path M10.5 13.75L6.75 15.25 13.25 17 6.75 18.75 10 20.25V21.5 line r=.5
+  play swing by=5 about=10,21.5
+  line 4.5 21.75 15.5 21.75
 
 icon bouncy-castle in=games tags=inflatable,jump,party,moonwalk,kids
   motion 1400
@@ -1034,31 +1025,37 @@ icon ring-toss in=games tags=quoits,hoopla,carnival,throw,peg
 
 icon pinball in=games tags=flippers,arcade,ball,tilt,retro
   motion 1800
-  path M2.75 3V13.5L6.25 16M21.25 3V13.5L17.75 16 line r=1 held
-  path M5.4 17.9a2 2 0 0 1 1.9-3.4L11 18.6a1 1 0 0 1-1 1.7z full w=0
-  key turn 0:0 .1:0 .16:-50:out .3:-50 .42:0:sine 1:0 about=6.5,16.25
-  path M18.6 17.9a2 2 0 0 0-1.9-3.4L13 18.6a1 1 0 0 0 1 1.7z full w=0
-  key turn 0:0 .1:0 .16:50:out .3:50 .42:0:sine 1:0 about=17.5,16.25
-  circle 12 13.25 2.25
-  key y 0:0 .13:0 .45:-7:throw .77:0:fall 1:0
+  path M3 22V9.5A9 7.75 0 0 1 21 9.5V22 line
+  circle 8 9 2 full w=0
+  key scale 0:1 .3:1 .36:1.25 .46:1 1:1
+  circle 16 9 2 full w=0
+  key scale 0:1 .5:1 .56:1.25 .66:1 1:1
+  circle 12 13.25 2 full w=0
+  path M3 16L9.75 20.25 line w=1.8
+  key turn 0:0 .08:-35:out .2:0 1:0 about=3,16
+  path M21 16L14.25 20.25 line w=1.8
+  key turn 0:0 .7:0 .78:35:out .9:0 1:0 about=21,16
+  dot 12 5 1.1
+  key x 0:0 .15:0 .33:-1:linear .53:1:linear .75:0:linear 1:0
 
-icon cup-and-ball in=games tags=kendama,skill-toy,catch,string,wooden fit=drawn
-  motion 2600
-  path M4 5.75H12.5V7a4.25 4.25 0 0 1-8.5 0z full r=.4 w=0 held
-  line 8.25 10.5 8.25 17.5 line w=2.2 held
-  path M8.25 14.5C12 17 17.5 17 17.5 13 line apart
-  key fade 0:1 .1:1 .16:0 .9:0 1:1
-  circle 17.5 10.75 2.25
-  key x 0:0 .14:0 .4:-9.25 .68:-9.25 .9:0 1:0
-  key y 0:0 .14:0 .3:-6.6:throw .4:-6:fall .68:-6 .75:-6.6:throw .9:0:fall 1:0
+icon cup-and-ball in=games tags=kendama,skill-toy,catch,string,wooden
+  motion 2000
+  path M8 1.5L9.25 6V11L9.5 21.5H6.5L6.75 11V6z full r=.4 w=.3 held
+  path M2 5.5L4.25 7H11.75L14 5.5V12L11.75 10.5H4.25L2 12z full r=.4 w=.3 held
+  path M9.5 13C13 14.5 18 9 18 14 line w=1.1
+  circle 18 17.5 3.5
+  key turn 0:0 .25:4:sine .5:-4:sine .75:2:sine 1:0:sine about=18,12
 
 icon paddle-ball in=games tags=bat,elastic,bounce,skill-toy,beach
-  motion 1100
-  path M6.75 14.4A6 6 0 1 1 10.25 14.4V20a1.25 1.25 0 0 1-1.25 1.25H8A1.25 1.25 0 0 1 6.75 20z r=.4 held
-  line 14.5 8.75 18 8.75
-  key wide 0:1 .4:.15:in .5:.15 1:1:out about=14.5,8.75
-  circle 19.75 8.75 2.25 full w=0
-  key x 0:0 .4:-2.9:in .5:-2.9 1:0:out
+  motion 1500
+  path M6.6 15.2A6.75 6.75 0 1 1 10.4 15.2L10.25 16.5V20.75A1.25 1.25 0 0 1 9 22H8A1.25 1.25 0 0 1 6.75 20.75V16.5z body
+  line 6.5 16 10.5 16 cut
+  path M8.5 8.75C12 4 19.5 3.5 19.5 11 line only=outline,duo
+  key wide 0:1 .3:.7:in .4:.65 .8:1:out 1:1 about=8.5,8.75
+  path M14 5.25C17 5 19.5 7 19.5 11 line only=filled
+  key wide 0:1 .3:.7:in .4:.65 .8:1:out 1:1 about=8.5,8.75
+  circle 19.5 13.75 3 full w=0
+  key x 0:0 .3:-3.3:in .4:-3.85 .8:0:out 1:0
 
 icon stacking-cups in=games tags=baby-toy,nesting,toddler,tower,sorting
   motion 2600
@@ -1102,12 +1099,20 @@ icon tetherball in=games tags=swingball,pole,rope,playground,summer
   key turn 0:0 .25:-22 .75:22 1:0 ease=sine about=6,3
 
 icon puppet-theater in=games tags=puppet-show,punch-and-judy,stage,booth,curtain
-  motion 2600
-  path M3.25 21.25V7.25L12 2.5 20.75 7.25V21.25z r=1 held
-  rect 6.25 8.5 11.5 7.25 1 hole held
-  circle 12 12.25 1.9 full w=0 inside=0,0,24,15.75
-  key y 0:0 .15:0 .35:6:sine .5:6 .7:0:out 1:0
-  star 12 18.6 1.4 .65 5 full w=0 held
+  motion 2400
+  path M3 22V6C5.5 6 8 5 9.5 2.25H14.5C16 5 18.5 6 21 6V22z r=.75
+  line 3 16 21 16
+  line 7.5 16 7.5 22
+  line 12 16 12 22
+  line 16.5 16 16.5 22
+  circle 8.25 9.5 1.75 full w=0
+  key turn 0:0 .15:12 .3:-8 .45:12 .6:0 1:0 ease=sine about=8.25,16
+  path M6 16L6.75 12.25H9.75L10.5 16z full r=.4 w=0
+  key turn 0:0 .15:12 .3:-8 .45:12 .6:0 1:0 ease=sine about=8.25,16
+  circle 15.75 9.5 1.75 full w=0
+  key turn 0:0 .35:0 .5:-12 .65:8 .8:-10 .95:0 1:0 ease=sine about=15.75,16
+  path M13.5 16L14.25 12.25H17.25L18 16z full r=.4 w=0
+  key turn 0:0 .35:0 .5:-12 .65:8 .8:-10 .95:0 1:0 ease=sine about=15.75,16
 
 icon maze in=games tags=labyrinth,puzzle,path,lost,solve
   motion 7000
@@ -1188,16 +1193,14 @@ icon pop-it in=games tags=fidget,bubble,sensory,silicone,press
   dot 12 6.75 1.7 about=12,12 repeat=6
 
 icon wizard-staff in=games tags=magic,rpg,mage,sorcerer,spell
-  motion 2400
-  path M12 21.75V15.5C12 13 6.75 12.75 6.75 8A5.25 5.25 0 0 1 16.75 5.75 line w=1.5 held
-  dot 12 8.25 2
-  play beat by=.75
-  line 17.5 11 19.75 12.25
-  play radiate about=12,8.25
-  line 18 8 20.75 7.5
-  play radiate about=12,8.25 delay=.12
-  line 15.5 13.25 16.75 15.25
-  play radiate about=12,8.25 delay=.06
+  motion 2600
+  path M3.75 22.5L9.25 14.25C10.75 12 8.75 10.75 8.75 7.75A5.75 5.75 0 1 1 17 13 line w=1.4
+  poly 14.5 4 17.5 7.75 14.5 11.5 11.5 7.75 full r=.3 w=.3
+  play pulse by=.82
+  star 4.5 6 3 1 4 full r=.2 w=0
+  play twinkle
+  star 17.75 19 3 1 4 full r=.2 w=0
+  play twinkle delay=.4
 
 icon water-balloon in=games tags=splash,summer,throw,wet,party-game
   motion 2000
