@@ -467,6 +467,18 @@ test "a sliver left by a cut is found, and a plain point is not" {
     assert !codes(wedge.inspect(wedge.icons[0]).findings).contains("filled.sliver")
 }
 
+test "a hairline too faint to fill a pixel is found" {
+    let l = styled("  rect 3.75 3 16.5 15 2\n  rect 2 15 20 3.7 hole only=filled w=0\n")
+    assert codes(l.inspect(l.icons[0]).findings).contains("filled.sliver")
+}
+
+test "lines that the duo look leaves out are found" {
+    let l = styled("  circle 12 12 9.25\n  line 12 2.75 12 21.25 only=outline\n")
+    assert codes(l.inspect(l.icons[0]).findings).contains("duo.lost")
+    let whole = styled("  circle 12 12 9.25\n  line 12 2.75 12 21.25 only=outline\n  line 12 2.75 12 21.25 only=duo\n")
+    assert !codes(whole.inspect(whole.icons[0]).findings).contains("duo.lost")
+}
+
 test "icons that differ only in the filled look are near copies, not exact ones" {
     let l = styled("  rect 4 4 16 16 2\n  line 12 8 12 16\nicon other in=g tags=t\n  rect 4 4 16 16 2\n  line 12 8 12 16 only=outline\n")
     assert codes(copies([l.inspect(i) for i in l.icons])) == ["duplicate.near"]

@@ -182,9 +182,10 @@ icon binders in=files tags=folders,records,shelf
   dot 17.375 16.25 1.4
 
 icon magazine-holder in=files tags=file,shelf,catalog
-  path M7.25 11.2V4.75A2 2 0 0 1 9.25 2.75H13.5A2 2 0 0 1 15.5 4.75V6.52 line
-  poly 4.5 12.75 19.5 4.25 19.5 21.25 4.5 21.25 r=1.75
-  dot 12 15.5 1.6
+  path M4.75 12.5V6a1.5 1.5 0 0 1 1.5-1.5H8.5V10 line
+  path M8.5 9.75V4.25a1.5 1.5 0 0 1 1.5-1.5h2.5V7.5 line
+  path M4 13.5L16.25 5.25H20V21.25H4z r=1.25
+  rect 8 14.5 8 3 1 full w=0
 
 icon scroll in=files tags=parchment,script,history
   path M4.875 3.25H15.25A2.25 2.25 0 0 1 17.5 5.5V15.75H10.75V18.875A1.875 1.875 0 0 1 7 18.875V5.375A2.125 2.125 0 0 0 4.875 3.25z only=outline
@@ -762,10 +763,11 @@ icon checklist in=office tags=todo,tasks,done
   line 13.25 19 18 19
 
 icon pinboard in=office tags=corkboard,notice,mood,notes
-  rect 2.75 2.75 18.5 18.5 2.5
-  path M7 6h10a1 1 0 0 1 1 1V14.25L14.25 18H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1z
-  poly 9.5 7.75 14.5 7.75 14.5 9 13.5 9 13.75 10.75 15.5 12.75 8.5 12.75 10.25 10.75 10.5 9 9.5 9 full r=.4 w=0
-  line 12 12.5 12 15
+  rect 2.75 3.75 18.5 16.5 2.5
+  rect 5.75 7.25 6 9 .75 full w=0 turn=-7 about=8.75,11.75
+  rect 13.5 7.75 5 6 .75 full w=0 turn=8 about=16,10.75
+  dot 8.5 9.3 .9
+  dot 16.25 9.6 .9
 
 icon desk in=office tags=table,workspace,furniture
   line 2.75 6 21.25 6 line
@@ -775,25 +777,30 @@ icon desk in=office tags=table,workspace,furniture
   line 19.25 14 19.25 19 line
 
 icon office-chair in=office tags=seat,swivel,furniture
-  rect 7.25 2.75 9.5 8 2.5
-  path M3.75 9.25V11.75A2.25 2.25 0 0 0 6 14H18A2.25 2.25 0 0 0 20.25 11.75V9.25 line
-  line 12 10.75 12 18 line
-  path M6 21C6 18.75 7.75 18 12 18S18 18.75 18 21 line
+  rect 7.75 2.5 8.5 7.5 2.5
+  line 12 10 12 21 line
+  path M4 8.25V11.25A2.25 2.25 0 0 0 6.25 13.5H17.75A2.25 2.25 0 0 0 20 11.25V8.25 line
+  rect 6.25 12 11.5 3 1.5 full w=0
+  path M6 20.75L12 18L18 20.75 line
+  dot 6 20.75 1.25
+  dot 12 20.75 1.25
+  dot 18 20.75 1.25
 
 icon lectern in=office tags=podium,speech,conference
-  poly 3.5 8.25 20.5 8.25 19 12.25 5 12.25 r=1.25
-  line 11 8.25 9 4.5 line mirror=12
-  dot 8.7 4 1.5 mirror=12
-  path M7.25 12.25H16.75V21.25H7.25z
-  line 5 12.25 19 12.25 cut only=filled
-  line 4.75 21.25 19.25 21.25 line
-  dot 12 16.75 1.5
+  path M12.75 8V6.25A2.75 2.75 0 0 0 10 3.5H8.75 line
+  dot 8.25 3.5 1.6
+  poly 3.25 8 20.75 8 18.75 12 5.25 12 r=1
+  path M7.5 12h9l-1 9.25h-7z
+  line 5.25 12 18.75 12 cut only=filled
+  line 5.75 21.25 18.25 21.25 line
 
 icon water-cooler in=office tags=dispenser,break,drink
-  path M6.75 2.75H17.25V7.25L14.25 10.25H9.75L6.75 7.25z r=1.75
-  rect 5.75 10.25 12.5 11 1.75
-  line 5 10.25 19 10.25 cut only=filled
-  path M12 13.25C13.2 14.65 13.75 15.45 13.75 16.25A1.75 1.75 0 0 1 10.25 16.25C10.25 15.45 10.8 14.65 12 13.25z full w=0
+  path M9.75 9.75C9.75 8.5 7.5 8.25 7.5 6.25V4.25a1.5 1.5 0 0 1 1.5-1.5h6a1.5 1.5 0 0 1 1.5 1.5v2c0 2-2.25 2.25-2.25 3.5 body
+  rect 6 9.75 12 11.5 1.75
+  line 6 9.75 18 9.75 cut only=filled
+  line 12 9.75 12 12 only=outline
+  line 12 9.75 12 12 only=duo
+  path M10 14h4l-.45 3.1a1 1 0 0 1-1 .9h-1.1a1 1 0 0 1-1-.9z full w=0
 
 icon meeting-room in=office tags=conference,table,seats
   rect 6.5 7.75 11 8.5 2.5

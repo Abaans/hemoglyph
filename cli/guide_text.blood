@@ -297,7 +297,8 @@ Draw your own. Do not copy another set's path data, and leave out logos.
 | `badge.own` | A state is drawn in its own way and not with the shared sign. |
 | `size.drift` | `fit=drawn` leaves the icon much larger or smaller than the others. |
 | `fold.mismatch` | The combined path does not match its layers. |
-| `filled.sliver` | A cut leaves a crumb, a thin bridge or a long needle of ink in the filled look. |
+| `filled.sliver` | A cut leaves a crumb, a thin bridge, a long needle or a hairline of ink in the filled look. |
+| `duo.lost` | The duo look leaves out lines that the outline draws. Copy the `only=outline` layer with `only=duo`. |
 | `filled.empty` | The filled look came out blank. |
 | `duplicate.exact` `duplicate.near` | Two icons draw the same in every look, or nearly the same. |
 | `meta.tags` `meta.group` | Search will not find it. |
