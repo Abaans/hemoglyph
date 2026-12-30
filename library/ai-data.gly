@@ -1,0 +1,1509 @@
+# Robots, assistants, models, agents and data. Original drawings.
+part ai-data-head
+  rect 5 8.5 14 11.75 3
+  line 2.75 12.75 2.75 16 mirror=12
+
+part ai-data-spark
+  path M12 8c.55 2.9 1.1 3.45 4 4-2.9.55-3.45 1.1-4 4-.55-2.9-1.1-3.45-4-4 2.9-.55 3.45-1.1 4-4z full w=.5
+
+part ai-data-head-left
+  rect 5 8.5 14 11.75 3
+  line 2.25 12.75 2.25 16
+  line 12 5 12 8.5
+  dot 12 4 1.5
+
+part ai-data-db-small
+  path M2.75 11.25a4.75 1.9 0 0 1 9.5 0V19.35a4.75 1.9 0 0 1-9.5 0z
+  path M2.75 11.25a4.75 1.9 0 0 0 9.5 0 cut only=outline
+  path M2.75 11.25a4.75 1.9 0 0 0 9.5 0 cut only=duo
+  path M1.25 11.1c1.5 1.75 3.5 2.55 6.25 2.55s4.75-.8 6.25-2.55 cut only=filled
+
+icon humanoid in=development tags=robot,android,ai,wave,assistant
+  motion 2400
+  rect 8 2.75 8 5.25 2
+  dot 10.5 5.4 .9 mirror=12
+  line 12 8 12 10.5
+  rect 8 10.5 8 6.25 1.75
+  line 8 12.25 4.75 13.75 4.75 17.5 r=.75 held
+  line 16 12.25 19.25 10.75
+  line 19.25 10.75 19.25 6.25
+  key turn 0:0 .12:24 .27:-14 .42:24 .57:-14 .7:0 1:0 ease=sine about=19.25,10.75
+  line 10 16.75 10 21.25 mirror=12
+
+icon robot-dog in=development tags=quadruped,four-legged,pet,patrol,walking
+  motion 1100
+  line 7.75 13.5 5.25 16.75 7.25 20.75 r=.5
+  key turn 0:-9 .5:9 1:-9 ease=sine about=7.75,13.5
+  line 14.5 13.5 12 16.75 14 20.75 r=.5
+  key turn 0:9 .5:-9 1:9 ease=sine about=14.5,13.5
+  poly 4.75 8.75 12.25 8.75 14.5 4 21.25 4 21.25 9.25 17.25 9.25 16.75 13.5 4.75 13.5 r=1 held
+  line 4.75 10 2.75 6.5
+  play swing by=14 about=4.75,10
+  dot 17.75 6.6 .9
+
+icon delivery-robot in=development tags=autonomous,courier,parcel,sidewalk,last-mile
+  motion 1400
+  path M5.5 8H18.25A3 3 0 0 1 21.25 11V15.5H2.75V10.75A2.75 2.75 0 0 1 5.5 8z r=1
+  key turn 0:0 .15:-2.5 .35:0 .55:2 .75:0 1:0 ease=sine about=12,15.5
+  line 5.75 8 5.75 2.25
+  key turn 0:0 .15:-9 .35:5 .55:9 .75:-4 1:0 ease=sine about=5.75,8
+  poly 5.75 2.25 10.25 3.75 5.75 5.25 full r=.4
+  key turn 0:0 .15:-9 .35:5 .55:9 .75:-4 1:0 ease=sine about=5.75,8
+  dot 14 11.75 1
+  dot 17.25 11.75 1
+  circle 6 19.25 2 full w=0
+  key y 0:0 .4:0 .55:-.9:out .7:0:in 1:0
+  circle 12 19.25 2 full w=0
+  key y 0:0 .2:0 .35:-.9:out .5:0:in 1:0
+  circle 18 19.25 2 full w=0
+  key y 0:0 .15:-.9:out .3:0:in 1:0
+
+icon robot-happy in=development tags=smile,friendly,bot,joy,cute
+  motion 2200
+  key y 0:0 .1:.5:sine .26:-1.75:throw .42:0:fall .5:-.5:throw .58:0:fall 1:0
+  circle 12 13.25 8
+  line 2.75 11.75 2.75 14.75 mirror=12
+  line 12 2.5 12 5.25
+  path M7.75 12.5a1.6 1.6 0 0 1 3.2 0 cut mirror=12
+  path M8.5 16a4 4 0 0 0 7 0 cut
+
+icon robot-love in=development tags=heart-eyes,like,adore,bot,crush
+  motion 1400
+  use ai-data-head
+  line 12 5 12 8.5
+  dot 12 4 1.5
+  path M9 16.6L6.9 14.4a1.35 1.35 0 0 1 2.1-1.7a1.35 1.35 0 0 1 2.1 1.7z full w=.4
+  play beat by=.78
+  path M15 16.6L12.9 14.4a1.35 1.35 0 0 1 2.1-1.7a1.35 1.35 0 0 1 2.1 1.7z full w=.4
+  play beat by=.78
+
+icon robot-sleeping in=development tags=idle,sleep-mode,standby,bot,zzz
+  motion 3600
+  rect 5.25 10 12.5 11.25 3 held
+  line 2.25 14 2.25 17.25 held
+  line 20.75 14 20.75 17.25 held
+  line 11.5 10 9.75 7 7 6.75 r=1
+  play sway by=5 about=11.5,10
+  path M7.9 14.75a1.25 1.25 0 0 0 2.5 0 cut held
+  path M12.6 14.75a1.25 1.25 0 0 0 2.5 0 cut held
+  path M16.25 2.75H20.25L16.25 7H20.25 line r=.4
+  play rise by=1,-2
+
+icon robot-broken in=development tags=error,crash,malfunction,bot,damaged
+  motion 2400
+  use ai-data-head held
+  line 12 8.5 12 6.25 15 4.25 r=.4
+  play ring by=16 about=12,8.5 during=.1,.7
+  line 7 12 10 15 cut held
+  line 10 12 7 15 cut held
+  dot 15.25 13.5 1.4
+  key fade 0:1 .1:.1:hold .2:1:hold .3:.1:hold .4:1:hold 1:1
+  line 9.5 17.5 11 16.9 13 18 14.5 17.4 cut held
+  line 18 3.25 20.25 1.9
+  play burst by=1.5,-1 during=.1,.5
+  line 18.25 6 20.75 6.5
+  play burst by=1.5,.75 during=.25,.65
+
+icon toy-robot in=development tags=wind-up,tin,retro,vintage,clockwork
+  motion 2400
+  rect 6 2.75 7.5 5.25 1.25
+  key turn 0:0 .15:3 .3:-3 .45:3 .6:-3 .75:0 1:0 ease=sine about=9.75,21
+  dot 8.25 5.4 .85
+  key turn 0:0 .15:3 .3:-3 .45:3 .6:-3 .75:0 1:0 ease=sine about=9.75,21
+  dot 11.25 5.4 .85
+  key turn 0:0 .15:3 .3:-3 .45:3 .6:-3 .75:0 1:0 ease=sine about=9.75,21
+  line 9.75 8 9.75 10.5
+  key turn 0:0 .15:3 .3:-3 .45:3 .6:-3 .75:0 1:0 ease=sine about=9.75,21
+  rect 4.25 10.5 11 8 1.5
+  key turn 0:0 .15:3 .3:-3 .45:3 .6:-3 .75:0 1:0 ease=sine about=9.75,21
+  circle 9.75 14.5 1.75 cut
+  key turn 0:0 .15:3 .3:-3 .45:3 .6:-3 .75:0 1:0 ease=sine about=9.75,21
+  line 7 18.5 7 21.25 4.75 21.25 r=.3 held
+  line 12.5 18.5 12.5 21.25 14.75 21.25 r=.3 held
+  line 15.25 14.5 18.25 14.5
+  key turn 0:0 .15:3 .3:-3 .45:3 .6:-3 .75:0 1:0 ease=sine about=9.75,21
+  path M18.25 14.5C17.5 10.5 21.5 10.25 21.25 12.5C21.2 13.5 20 14.5 18.25 14.5C20 14.5 21.2 15.5 21.25 16.5C21.5 18.75 17.5 18.5 18.25 14.5z
+  key tall 0:1 .19:-1 .38:1 .56:-1 .75:1 1:1 ease=sine about=18.25,14.5
+
+icon hexapod-robot in=development tags=six-legged,crawler,insectoid,walking-robot,legs
+  motion 1100
+  line 7 11 4.5 7.25 2.75 13 r=.5
+  key turn 0:-7 .5:7 1:-7 ease=sine about=7,11
+  line 17 11 19.5 7.25 21.25 13 r=.5
+  key turn 0:-7 .5:7 1:-7 ease=sine about=17,11
+  line 7 13.75 4.5 15.25 4.25 20 r=.5
+  key turn 0:7 .5:-7 1:7 ease=sine about=7,13.75
+  line 17 13.75 19.5 15.25 19.75 20 r=.5
+  key turn 0:7 .5:-7 1:7 ease=sine about=17,13.75
+  line 10 15.25 9.25 20.5
+  key turn 0:-7 .5:7 1:-7 ease=sine about=10,15.25
+  line 14 15.25 14.75 20.5
+  key turn 0:-7 .5:7 1:-7 ease=sine about=14,15.25
+  path M7 10.25a5 5 0 0 1 10 0V13.25a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z held
+  circle 12 10.5 1.5 full
+
+icon robot-waiter in=development tags=service-robot,restaurant,serve,butler,tray
+  motion 3000
+  rect 2.75 5.5 8.5 6.5 2
+  dot 5.5 8.75 .9
+  dot 8.5 8.75 .9
+  path M2.75 21.25V17.5A2.5 2.5 0 0 1 5.25 15H8.75A2.5 2.5 0 0 1 11.25 17.5V21.25z
+  line 11.25 18.25 17.5 18.25 17.5 13 r=1.5
+  path M14.25 13a3.25 3.25 0 0 1 6.5 0z body
+  play swing by=4 about=17.5,13
+  rect 13 12.25 9 1.5 .75 full w=0
+  play swing by=4 about=17.5,13
+  dot 17.5 8.25 .9
+  play swing by=4 about=17.5,13
+
+icon cyborg in=development tags=half-human,android,augmented,implant,machine
+  motion 2800
+  path M5.25 10a6.75 7.25 0 0 1 13.5 0v3.25c0 4-3 8-6.75 8s-6.75-4-6.75-8z
+  line 12 2.75 12 21.25 held
+  dot 8.5 11.5 1.15
+  key tall 0:1 .72:1 .76:.1 .81:1 1:1 about=8.5,11.5
+  dot 15.5 11.5 1.75
+  key x 0:0 .15:.4 .35:.4 .5:-.4 .65:0 1:0 ease=sine
+  line 15 16 16.5 16 held
+  path M5.25 10.5c-3.25-1-3.25 4.5 .25 4.25 line held
+  rect 19 9.75 2.5 5 .75 full held
+
+icon robot-gripper in=development tags=claw,grab,manipulator,pick-and-place,end-effector
+  motion 2600
+  line 12 2.25 12 4
+  rect 8 4 8 3.5 1.25
+  path M9.25 7.5L4.5 11.25V15.5L8 20.5 line r=1
+  key turn 0:0 .2:14:sine .42:14 .6:0:in 1:0 about=9.25,7.5
+  path M14.75 7.5L19.5 11.25V15.5L16 20.5 line r=1
+  key turn 0:0 .2:-14:sine .42:-14 .6:0:in 1:0 about=14.75,7.5
+  circle 12 15.25 3.5 apart
+  key y 0:0 .16:0 .26:1.75:fall .5:1.75 .66:0:out 1:0
+
+icon telepresence-robot in=development tags=remote,video-call,screen-robot,rolling,virtual-visit
+  motion 3200
+  rect 5 2.75 14 9.75 2
+  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,17.75
+  dot 9.25 6.6 1.1
+  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,17.75
+  dot 14.75 6.6 1.1
+  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,17.75
+  line 10.25 9.4 13.75 9.4
+  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,17.75
+  line 12 12.5 12 17.75
+  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,17.75
+  path M6.5 21.25a5.5 3.5 0 0 1 11 0z
+
+icon mech-walker in=development tags=mech,walking-robot,cockpit,giant-robot,pilot
+  motion 1800
+  path M7.5 2.75h9A2.5 2.5 0 0 1 19 5.25V8.5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5.25a2.5 2.5 0 0 1 2.5-2.5z
+  key y 0:0 .25:.75 .5:0 .75:.75 1:0 ease=sine
+  line 8.75 7 15.25 7
+  key y 0:0 .25:.75 .5:0 .75:.75 1:0 ease=sine
+  line 8.5 11.5 5 14.75 8 17.75 7 21.25 r=.5
+  key tall 0:1 .25:.92 .5:1 .75:.92 1:1 ease=sine about=6.5,21.25
+  line 15.5 11.5 19 14.75 16 17.75 17 21.25 r=.5
+  key tall 0:1 .25:.92 .5:1 .75:.92 1:1 ease=sine about=17.5,21.25
+  line 4.25 21.25 9.5 21.25 mirror=12
+
+icon robot-puppet in=development tags=marionette,controlled,strings,human-control,manipulated
+  motion 3000
+  rect 5 2.25 14 2.25 1 full w=0
+  key turn 0:0 .2:6 .45:-6 .7:3 .85:0 1:0 ease=sine about=12,3.25
+  line 12 4.5 12 8
+  rect 8 8 8 5.5 2
+  dot 10.5 10.75 .9 mirror=12
+  line 12 13.5 12 16
+  rect 8.5 16 7 5.25 1.5
+  line 6 4.5 3.5 14
+  key y 0:0 .2:-.65 .45:.65 .7:-.32 .85:0 1:0 ease=sine
+  line 3.5 14 8.5 17.5
+  key tall 0:1 .2:1.18 .45:.82 .7:1.09 .85:1 1:1 ease=sine about=8.5,17.5
+  line 18 4.5 20.5 14
+  key y 0:0 .2:.65 .45:-.65 .7:.32 .85:0 1:0 ease=sine
+  line 20.5 14 15.5 17.5
+  key tall 0:1 .2:.82 .45:1.18 .7:.91 .85:1 1:1 ease=sine about=15.5,17.5
+
+icon support-bot in=development tags=call-center,customer-service,headset,helpdesk,virtual-agent
+  motion 2600
+  rect 5.75 7.5 12.5 11.25 3.5
+  path M4 11.5V10.75a8 8 0 0 1 16 0V11.5 line
+  rect 2.75 11 3 5 1.25 full
+  rect 18.25 11 3 5 1.25 full
+  path M20 16v1.75a3.5 3.5 0 0 1-3.5 3.5H12.5
+  dot 9.5 12.5 1.2
+  key tall 0:1 .72:1 .76:.1 .81:1 1:1 about=9.5,12.5
+  dot 14.5 12.5 1.2
+  key tall 0:1 .72:1 .76:.1 .81:1 1:1 about=14.5,12.5
+  dot 12.5 21.25 1.25
+  play twinkle by=.6 times=2
+
+icon robot-graduate in=development tags=trained-model,machine-learning,mortarboard,education,learned
+  motion 2600
+  path M5.75 8V18.25a3 3 0 0 0 3 3h6.5a3 3 0 0 0 3-3V8z
+  dot 9.25 14 1.25 mirror=12
+  line 10 17.75 14 17.75 held
+  line 3 13.5 3 16.25 held
+  poly 12 2.75 21.25 6.5 12 10.25 2.75 6.5 over r=.5
+  line 20.75 6.75 20.75 12.5
+  play swing by=14 about=20.75,6.75
+  dot 20.75 13.5 1.1
+  play swing by=14 about=20.75,6.75
+
+icon robot-off in=development tags=no-bots,disabled,block-bots,no-ai,automation-off
+  motion 1800
+  use robot held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon robot-plus in=development tags=add-bot,new-agent,create,install,assistant
+  motion 1500
+  use ai-data-head-left
+  dot 9.25 13.5 1.25 mirror=12
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon robot-check in=development tags=verified-bot,agent-ready,approved,done,assistant
+  motion 1500
+  use ai-data-head-left
+  dot 9.25 13.5 1.25 mirror=12
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon robot-settings in=development tags=configure-bot,agent-options,gear,automation,setup
+  motion 2600
+  use ai-data-head-left
+  dot 9.25 13.5 1.25 mirror=12
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon chat-ai in=development tags=assistant,sparkle,bubble,generate,conversation
+  motion 2200
+  use people-bubble
+  use ai-data-spark at=0,-1.5 scale=1.05
+  play twinkle
+
+icon prompt-box in=development tags=composer,ask,input,message-field,chat-input
+  motion 2800
+  rect 2.75 4.25 18.5 15.5 3
+  line 6.5 8.5 17.5 8.5
+  key draw 0:0 .3:1 .6:1 .72:2:in .73:0:hold 1:0
+  line 6.75 15.5 9.75 15.5 held
+  line 8.25 14 8.25 17 held
+  circle 16.75 15 2.25 full
+  key scale 0:1 .5:1 .58:.75 .7:1.08:out .8:1:sine 1:1
+
+icon prompt-template in=development tags=variables,placeholder,reusable,braces,bubble
+  motion 2200
+  use people-bubble
+  path M9.75 6.75C7.5 6.75 9.25 10.5 6.75 10.5C9.25 10.5 7.5 14.25 9.75 14.25 mirror=12
+  dot 12 10.5 1.4
+  key scale 0:1 .12:0:in .3:0 .48:1.25:out .62:1:sine 1:1
+
+icon system-prompt in=development tags=instructions,persona,configuration,gear,bubble
+  motion 2600
+  use people-bubble
+  use sign-gear at=0,-1.5
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=12,10.5
+
+icon prompt-injection in=development tags=attack,jailbreak,exploit,syringe,llm-security
+  motion 2800
+  path M5.25 8.25H12.5A2.5 2.5 0 0 1 15 10.75V15.5A2.5 2.5 0 0 1 12.5 18H9.5L6 21.25V18H5.25A2.5 2.5 0 0 1 2.75 15.5V10.75A2.5 2.5 0 0 1 5.25 8.25z
+  line 12 14.75 12 20 over at=3.5,-3.5 turn=45
+  rect 9.75 7.75 4.5 7 1 over at=3.5,-3.5 turn=45
+  line 12 4.5 12 7.75 at=3.5,-3.5 turn=45 apart
+  key x 0:0 .2:.9:sine .6:0:sine 1:0
+  key y 0:0 .2:-.9:sine .6:0:sine 1:0
+  line 10 4.5 14 4.5 at=3.5,-3.5 turn=45 apart
+  key x 0:0 .2:.9:sine .6:0:sine 1:0
+  key y 0:0 .2:-.9:sine .6:0:sine 1:0
+
+icon prompt-chain in=development tags=chaining,multi-step,sequence,llm,bubbles
+  motion 2600
+  path M4.75 2.75H10.5A2 2 0 0 1 12.5 4.75V7.5A2 2 0 0 1 10.5 9.5H8L5.25 11.75V9.5H4.75A2 2 0 0 1 2.75 7.5V4.75A2 2 0 0 1 4.75 2.75z
+  key scale 0:1 .1:1.08:out .22:1:sine 1:1 about=5.25,11.75
+  path M13.5 12.25H19.25A2 2 0 0 1 21.25 14.25V17A2 2 0 0 1 19.25 19H16.75L14 21.25V19H13.5A2 2 0 0 1 11.5 17V14.25A2 2 0 0 1 13.5 12.25z
+  key scale 0:1 .5:1 .6:1.08:out .74:1:sine 1:1 about=14,21.25
+  path M15.75 6H17A1.75 1.75 0 0 1 18.75 7.75V9.25 held
+  path M4.25 15V16A1.75 1.75 0 0 0 6 17.75H8.25 held
+
+icon voice-chat in=development tags=talk,speech-bubble,audio,waveform,voice-mode
+  motion 1300
+  use people-bubble
+  line 6.75 9.75 6.75 11.25 cut
+  key tall 0:1 .2:2:sine .45:.8:sine .7:1.6:sine 1:1:sine about=6.75,10.5
+  line 10.25 7.5 10.25 13.5 cut
+  key tall 0:1 .25:.5:sine .5:1.1:sine .75:.6:sine 1:1:sine about=10.25,10.5
+  line 13.75 8.75 13.75 12.25 cut
+  key tall 0:1 .2:1.6:sine .45:.7:sine .75:1.5:sine 1:1:sine about=13.75,10.5
+  line 17.25 9.75 17.25 11.25 cut
+  key tall 0:1 .3:1.9:sine .6:.8:sine .8:1.7:sine 1:1:sine about=17.25,10.5
+
+icon voice-assistant in=development tags=orb,listening,hands-free,speech,siren
+  motion 2400
+  circle 12 12 9.25
+  path M5.5 12C7.5 6 9.75 6 12 12S16.5 18 18.5 12 cut
+  key tall 0:1 .15:-.5 .3:.8 .45:-1 .6:.6 .75:-.6 1:1 ease=sine about=12,12
+
+icon text-to-speech in=development tags=tts,read-aloud,narration,voice-over,speak
+  motion 1700
+  path M2.75 8.25V5.25H12.25V8.25 r=.5
+  line 7.5 5.25 7.5 18.75
+  line 5.5 18.75 9.5 18.75
+  arc 11.5 12.5 4 -38 38
+  play radiate by=.6 about=9,12.5
+  arc 11.5 12.5 8.5 -40 40
+  play radiate by=.7 about=9,12.5 delay=.14
+
+icon speech-to-text in=development tags=dictation,transcription,voice-typing,stt,captions
+  motion 2600
+  rect 4.75 2.75 5.5 10.25 2.75 held
+  path M2.25 10.75a5.25 5.25 0 0 0 10.5 0 line held
+  line 7.5 16 7.5 21.25 held
+  line 15.75 5 21.25 5
+  key draw 0:0 .22:1 .88:1 1:2:in
+  line 16.75 10 21.25 10
+  key draw 0:0 .18:0 .42:1 .88:1 1:2:in
+  line 12.5 18 19 18
+  key draw 0:0 .4:0 .68:1 .88:1 1:2:in
+
+icon text-to-image in=development tags=image-generation,prompt,picture,generate,ai-art
+  motion 3000
+  line 2.75 3.5 12 3.5
+  key draw 0:1 .02:0:hold .16:1 1:1
+  line 2.75 7.25 8.25 7.25
+  key draw 0:1 .02:0:hold .14:0 .28:1 1:1
+  path M3.75 11.25V15.25A2 2 0 0 0 5.75 17.25H6.25 held
+  rect 9.25 9.75 12 11.5 2.25
+  path M9.25 18.25L12.25 15.5a1.5 1.5 0 0 1 2 0L20.25 21 inside=9.25,9.75,21.25,21.25
+  key y 0:0 .02:7:hold .34:7 .54:0:out 1:0
+  dot 17.75 13.25 1.35
+  key scale 0:1 .02:0:hold .5:0 .62:1.25:out .72:1:sine 1:1
+
+icon text-to-video in=development tags=video-generation,clip,prompt,generate,film
+  motion 3000
+  line 2.75 3.5 12 3.5
+  key draw 0:1 .02:0:hold .16:1 1:1
+  line 2.75 7.25 8.25 7.25
+  key draw 0:1 .02:0:hold .14:0 .28:1 1:1
+  path M3.75 11.25V14.75A2 2 0 0 0 5.75 16.75H6 held
+  rect 9 11 9 10.25 2.25
+  path M18 14.25L21.25 12.25V20L18 18 r=.5
+  poly 12 13.75 12 18.5 15.75 16.12 full r=.4 w=.5
+  key x 0:0 .34:0 .46:-.6:sine .6:1:out .74:0:sine 1:0
+
+icon ai-search in=development tags=answer-engine,magnifier,sparkle,find,research
+  motion 2600
+  circle 10.75 10.75 8
+  line 16.4 16.4 21.25 21.25
+  use ai-data-spark at=-1.25,-1.25 scale=1.1
+  key turn 0:0 .15:0 .55:90:sine .6:90 1:90
+  key scale 0:1 .1:1 .32:.6:sine .55:1.1:out .68:1:sine 1:1
+
+icon response-stream in=development tags=ai-answer,generating,streaming,typing,completion
+  motion 2800
+  use ai-data-spark at=-6.5,-6.5 scale=.95
+  key scale 0:1 .06:.7:sine .16:1.1:out .26:1:sine 1:1
+  line 12 5.5 21.25 5.5
+  key draw 0:0 .04:0 .28:1 .9:1 1:2:in
+  line 2.75 12 21.25 12
+  key draw 0:0 .28:0 .58:1 .9:1 1:2:in
+  line 2.75 18.5 10 18.5
+  key draw 0:0 .56:0 .72:1 .9:1 1:2:in
+  dot 14 18.5 1.9
+  key fade 0:1 .2:.2:sine .4:1:sine .6:.2:sine .8:1:sine 1:1
+
+icon regenerate in=development tags=try-again,retry,new-answer,refresh,redo
+  motion 3400
+  arc 12 12 7.75 20 325
+  key turn 0:0 .1:-12 .85:360 1:360 about=12,12
+  line 18.35 4.25 18.35 7.55 15 7.55
+  key turn 0:0 .1:-12 .85:360 1:360 about=12,12
+  use ai-data-spark scale=.85
+  key scale 0:1 .3:.55:sine .66:.55 .8:1.15:out .9:1:sine 1:1
+
+icon stop-generating in=development tags=halt,cancel,interrupt,abort,response
+  motion 1600
+  arc 12 12 9.25 -40 230
+  play spin
+  rect 8.25 8.25 7.5 7.5 1.5 full
+  key scale 0:1 .4:1 .5:.82 .62:1.05:out .72:1:sine 1:1
+
+icon quick-replies in=development tags=suggested-replies,smart-reply,chips,choices,bot-menu
+  motion 2600
+  path M5 2.75H14.5A2.25 2.25 0 0 1 16.75 5V9A2.25 2.25 0 0 1 14.5 11.25H8.5L5.5 13.75V11.25H5A2.25 2.25 0 0 1 2.75 9V5A2.25 2.25 0 0 1 5 2.75z held
+  rect 12.25 14.25 9 7 3.5
+  key scale 0:1 .1:0:hold .32:0 .46:1.06:out .56:1:sine .7:1 .76:.88 .86:1:out 1:1
+  rect 2.75 16.75 6.5 4.5 2.25 full
+  key scale 0:1 .1:0:hold .2:0 .34:1.06:out .44:1:sine 1:1
+
+icon rate-response in=development tags=feedback,helpful,thumbs-up,good-answer,bubble
+  motion 2200
+  use people-bubble
+  rect 7.25 9.75 2 4.5 .5 full w=0
+  path M10.75 9.75L12.25 6.6a1.35 1.35 0 0 1 1.5 1.4V9.25H15.5a1.2 1.2 0 0 1 1.2 1.5l-.6 2.3a1.4 1.4 0 0 1-1.35 1H10.75z full r=.3 w=.4
+  key turn 0:0 .12:8:sine .34:-14:sine .5:4:sine .62:0:sine 1:0 about=10.75,14
+
+icon chat-history in=development tags=past-conversations,recent,previous-chats,clock,log
+  motion 3600
+  path M12 2.75a9.25 9.25 0 1 1-4.6 17.27L3.25 21.25L4.35 17.2A9.25 9.25 0 0 1 12 2.75z r=.4
+  line 12 12 12 7
+  key turn 0:0 .08:0 .7:-360 1:-360 about=12,12
+  line 12 12 15.5 13.75
+  key turn 0:0 .08:0 .7:-30 .85:0:out 1:0 about=12,12
+
+icon ask-data in=development tags=natural-language-query,text-to-sql,database,question,insight
+  motion 2400
+  use people-bubble
+  path M8.25 7.75a3.75 1.5 0 0 1 7.5 0V13.25a3.75 1.5 0 0 1-7.5 0z cut
+  path M8.25 7.75a3.75 1.5 0 0 0 7.5 0 cut
+  path M8.25 10.5a3.75 1.5 0 0 0 7.5 0 cut
+  key y 0:0 .1:0 .3:-1.25 .46:0:fall 1:0
+
+icon document-chat in=development tags=chat-with-pdf,ask-document,file,assistant,question
+  motion 1500
+  use office-page at=-1,0
+  use sign-bubble over at=5.25,5.75
+  dot 9.6 11 .8 at=5.25,5.75
+  play bounce by=1 during=.05,.5
+  dot 12 11 .8 at=5.25,5.75
+  play bounce by=1 during=.17,.62
+  dot 14.4 11 .8 at=5.25,5.75
+  play bounce by=1 during=.29,.74
+
+icon citation in=development tags=source,reference,footnote,grounded,bracket-one
+  motion 2400
+  path M8 4.25H4V19.75H8 r=.5
+  key x 0:0 .1:0 .22:1.25:sine .4:0:out 1:0
+  path M16 4.25H20V19.75H16 r=.5
+  key x 0:0 .1:0 .22:-1.25:sine .4:0:out 1:0
+  path M9.75 9.75L12.25 7.75V16.25 r=.4 held
+
+icon chain-of-thought in=development tags=reasoning,thinking,step-by-step,logic,thought-bubble
+  motion 2800
+  path M8 16.25a4.6 4.6 0 0 1-1.6-8.95A4.7 4.7 0 0 1 12 3.4a4.7 4.7 0 0 1 6.4 2.9A4.9 4.9 0 0 1 17.25 16a4.9 4.9 0 0 1-4.7.9A4.8 4.8 0 0 1 8 16.25z held
+  line 7.75 11.75 11.5 8 cut
+  key draw 0:1 .1:0:hold .26:0 .4:1 1:1
+  line 11.5 8 16.25 11.75 cut
+  key draw 0:1 .1:0:hold .48:0 .62:1 1:1
+  dot 7.75 11.75 1.6
+  key scale 0:1 .14:1 .22:1.3:out .34:1:sine 1:1
+  dot 11.5 8 1.6
+  key scale 0:1 .36:1 .44:1.3:out .56:1:sine 1:1
+  dot 16.25 11.75 1.6
+  key scale 0:1 .58:1 .66:1.3:out .78:1:sine 1:1
+  circle 6 19.25 1.25 full held
+  dot 3.25 21.25 .8
+
+icon ai in=development tags=artificial-intelligence,letters,label,generated,machine-learning
+  motion 2600
+  rect 2.75 2.75 18.5 18.5 4 held
+  line 6.75 16.25 9.75 7.75 12.75 16.25 cut r=.5
+  key draw 0:0 .4:1 .88:1 1:2:in
+  line 8 13.5 11.5 13.5 cut
+  key draw 0:0 .34:0 .5:1 .88:1 1:2:in
+  line 16.75 7.75 16.75 16.25 cut
+  key draw 0:0 .46:0 .66:1 .88:1 1:2:in
+
+icon summarize in=development tags=shorten,tldr,condense,abstract,digest
+  motion 2800
+  line 2.75 3.5 21.25 3.5
+  key y 0:0 .1:0 .4:11.5:in .41:0:hold 1:0
+  key wide 0:1 .1:1 .4:.35:in .41:1:hold 1:1
+  key fade 0:1 .32:1 .4:0 .55:0 .75:1 1:1
+  line 5 7.75 19 7.75
+  key y 0:0 .1:0 .36:7.25:in .41:0:hold 1:0
+  key wide 0:1 .1:1 .36:.5:in .41:1:hold 1:1
+  key fade 0:1 .28:1 .36:0 .6:0 .8:1 1:1
+  line 8.5 11.5 12 14 15.5 11.5 r=.4
+  key y 0:0 .1:0 .3:1:sine .5:0:sine 1:0
+  rect 6.25 17 11.5 4.25 1.5 full
+  key scale 0:1 .36:1 .46:1.12:out .6:1:sine 1:1 about=12,19
+
+icon ai-idea in=development tags=light-bulb,suggestion,inspiration,brainstorm,smart
+  motion 2400
+  path M8.75 17.25C8.75 14.5 5 13.25 5 8.9a7 6.5 0 0 1 14 0C19 13.25 15.25 14.5 15.25 17.25z held
+  line 9.5 21 14.5 21 held
+  use ai-data-spark at=0,-2.75 scale=.9
+  key scale 0:1 .08:.3:sine .2:.3 .4:1.2:out .54:1:sine 1:1
+  key turn 0:0 .2:0 .5:90:out 1:90
+
+icon ai-cursor in=development tags=smart-pointer,computer-use,agent,click,copilot-cursor
+  motion 2600
+  use interface-cursor at=3.5,7.5 scale=1.4 about=0,0
+  key x 0:0 .12:-1:sine .34:2:sine .5:2 .7:0:sine 1:0
+  key y 0:0 .12:1:sine .34:-2:sine .5:-2 .7:0:sine 1:0
+  use ai-data-spark at=6.25,-5.75 scale=.85
+  key scale 0:1 .3:1 .42:.45:sine .56:1.15:out .68:1:sine 1:1
+
+icon ai-browser in=development tags=smart-browser,web-agent,window,assistant,internet
+  motion 2400
+  rect 2.75 3.75 18.5 16.5 2.5
+  line 2.75 8.25 21.25 8.25
+  dot 6 6 .85
+  dot 8.75 6 .85
+  use ai-data-spark at=0,2.25 scale=1.05
+  key scale 0:1 .08:.5:sine .3:1.12:out .44:1:sine 1:1
+  key turn 0:0 .08:0 .4:90:out 1:90
+
+icon ai-music in=development tags=music-generation,song-maker,note,compose,generate
+  motion 2000
+  circle 7 17.25 3.25
+  key turn 0:0 .25:-5:sine .5:5:sine .7:0:sine 1:0 about=7,20.5
+  path M10.25 17.25V3.75C10.25 6.5 15 6.5 14.25 11 line
+  key turn 0:0 .25:-5:sine .5:5:sine .7:0:sine 1:0 about=7,20.5
+  use ai-data-spark at=5.75,4 scale=.95
+  play twinkle by=.6
+
+icon generative-fill in=development tags=inpainting,ai-edit,selection,generate,replace-area
+  motion 2400
+  path M2.75 6.5V5a2.25 2.25 0 0 1 2.25-2.25H6.5 about=12,12 repeat=4
+  key fade 0:1 .1:.3:sine .24:1:sine 1:1
+  line 10.25 2.75 13.75 2.75 about=12,12 repeat=4
+  key fade 0:1 .1:.3:sine .24:1:sine 1:1 delay=.14
+  use ai-data-spark scale=1.35
+  key scale 0:1 .2:.25:in .3:.25 .54:1.1:out .68:1:sine 1:1
+
+icon magic-eraser in=development tags=object-removal,clean-up,retouch,erase,photo-fix
+  motion 1800
+  rect 7.75 4 8 13 2 at=2,-.5 turn=45
+  key x 0:0 .1:-1.2:sine .22:1.2:sine .34:-1.2:sine .46:1.2:sine .6:0:sine 1:0
+  line 7.75 11 15.75 11 at=2,-.5 turn=45
+  key x 0:0 .1:-1.2:sine .22:1.2:sine .34:-1.2:sine .46:1.2:sine .6:0:sine 1:0
+  line 12.5 20.5 20.5 20.5 held
+  use ai-data-spark at=-7.25,-6.75 scale=.7
+  play twinkle by=.3
+
+icon artificial-intelligence in=development tags=ai,head,mind,thinking-machine,cognition
+  motion 2400
+  path M7.25 21.25V17.75C4.9 16.4 3.25 13.9 3.25 11A8.25 8.25 0 0 1 19.4 8.4L21.25 13H19.5V15.75A2.5 2.5 0 0 1 17 18.25H14.75V21.25z r=.75 held
+  use ai-data-spark at=-.75,-1.5 scale=1.15
+  play twinkle
+
+icon ai-brain in=development tags=machine-learning,circuit,mind,digital-brain,cognition
+  motion 2600
+  path M12 5C12 3.25 10.5 2.5 9.25 2.5 7.5 2.5 6.5 3.75 6.5 5.25 4.5 5.75 3.5 7.75 4.25 9.75 2.25 11.25 2.25 14.25 4.25 15.75 3.75 18 5 19.5 7 19.5 7.5 21 8.5 21.5 9.5 21.5 11 21.5 12 20.5 12 19z held
+  path M6.75 9.25c1.5.25 2.25-.75 2.25-2.25 cut held
+  path M7 16c2 0 2.75-1.25 2.75-3 cut held
+  line 12 7.25 15 7.25 17.25 5 r=.75
+  key draw 0:1 .1:1 .22:2:in .23:0:hold .42:1:out 1:1
+  dot 18.25 4 1.5
+  key scale 0:1 .36:1 .46:1.35:out .6:1:sine 1:1
+  line 12 12 18 12
+  key draw 0:1 .1:1 .22:2:in .23:0:hold .5:1:out 1:1
+  dot 19.5 12 1.5
+  key scale 0:1 .44:1 .54:1.35:out .68:1:sine 1:1
+  line 12 16.75 15 16.75 17.25 19 r=.75
+  key draw 0:1 .1:1 .22:2:in .23:0:hold .58:1:out 1:1
+  dot 18.25 20 1.5
+  key scale 0:1 .52:1 .62:1.35:out .76:1:sine 1:1
+
+icon computer-vision in=development tags=machine-vision,image-recognition,eye,perception,camera-ai
+  motion 3000
+  path M2.75 9.25C5 5.5 8.25 3.25 12 3.25S19 5.5 21.25 9.25C19 13 15.75 15.25 12 15.25S5 13 2.75 9.25z r=.5
+  dot 12 9.25 2.5
+  key x 0:0 .1:0 .2:-2:sine .36:-2 .5:2:sine .64:2 .76:0:sine 1:0
+  line 12 15.25 12 19
+  key draw 0:1 .1:1 .22:2:in .23:0:hold .4:1:out 1:1
+  dot 12 20 1.25
+  line 7 14 7 17 5.75 18.25 r=.5
+  key draw 0:1 .1:1 .22:2:in .23:0:hold .5:1:out 1:1
+  dot 5 19 1.25
+  line 17 14 17 17 18.25 18.25 r=.5
+  key draw 0:1 .1:1 .22:2:in .23:0:hold .6:1:out 1:1
+  dot 19 19 1.25
+
+icon perceptron in=development tags=neuron,weights,sum,activation,neural-net
+  motion 2400
+  line 4.25 4.75 10.1 9.6
+  key draw 0:1 .06:1 .2:2:in .21:0:hold .36:1:out 1:1
+  line 4.25 12 9.25 12
+  key draw 0:1 .06:1 .2:2:in .21:0:hold .36:1:out 1:1
+  line 4.25 19.25 10.1 14.4
+  key draw 0:1 .06:1 .2:2:in .21:0:hold .36:1:out 1:1
+  dot 4.25 4.75 1.6
+  dot 4.25 12 1.6
+  dot 4.25 19.25 1.6
+  circle 13 12 3.75
+  key scale 0:1 .16:1 .28:1.14:out .44:1:sine 1:1 about=13,12
+  line 16.75 12 21.25 12
+  key draw 0:1 .28:1 .42:2:in .43:0:hold .6:1:out 1:1
+
+icon convolution in=development tags=kernel,filter,sliding-window,cnn,feature-map
+  motion 4000
+  dot 4 4 .9 repeat=4 step=5.33,0
+  dot 4 9.33 .9 repeat=4 step=5.33,0
+  dot 4 14.67 .9 repeat=4 step=5.33,0
+  dot 4 20 .9 repeat=4 step=5.33,0
+  rect 6.67 6.67 10.67 10.67 2 line
+  key x 0:0 .08:0 .22:-5.33:sine .32:-5.33 .46:5.33:sine .56:5.33 .7:0:sine 1:0
+  key y 0:0 .08:0 .22:-5.33:sine .56:-5.33 .7:0:sine 1:0
+
+icon convolutional-network in=development tags=cnn,layers,deep-learning,feature-maps,vision-model
+  motion 2600
+  poly 2.75 7 7.25 2.75 7.25 17 2.75 21.25 r=1
+  key fade 0:1 .1:.25 .28:1 1:1
+  poly 10 9.75 13.5 6.5 13.5 14.25 10 17.5 r=.9
+  key fade 0:1 .1:.25 .28:1 1:1 delay=.2
+  poly 16.25 11.25 18.75 9 18.75 12.75 16.25 15 full r=.6
+  key fade 0:1 .1:.25 .28:1 1:1 delay=.4
+  dot 21.5 12 1.1
+  key scale 0:1 .6:1 .7:1.6:out .84:1:sine 1:1
+
+icon autoencoder in=development tags=encoder-decoder,bottleneck,compression,latent,reconstruction
+  motion 2800
+  poly 2.75 3.25 9 7.75 9 16.25 2.75 20.75 r=1
+  key fade 0:1 .1:.3 .28:1 1:1
+  line 12 9.25 12 14.75
+  key tall 0:1 .2:1 .32:1.35:out .46:1:sine 1:1 about=12,12
+  poly 21.25 3.25 15 7.75 15 16.25 21.25 20.75 r=1
+  key fade 0:1 .1:.3 .28:1 1:1 delay=.34
+
+icon gradient-descent in=development tags=optimizer,minimum,loss-landscape,training,learning-rate
+  motion 3600
+  path M2.75 4V10.75A6.75 6.75 0 0 0 14.6 15.2C16.1 13.4 17.4 13.4 18.5 15L21.25 19
+  circle 6.4 9.9 2.1 full
+  key turn 0:0 .08:0 .26:-108:sine .42:-38:sine .56:-86:sine .68:-65:sine .88:-65 .89:0:hold 1:0 about=9.5,10.75
+  key fade 0:1 .82:1 .88:0 .9:0 .98:1 1:1
+
+icon overfitting in=development tags=high-variance,wiggly-fit,model-error,noise,regression
+  motion 2800
+  path M3.75 14C4.75 9 6 6 7.75 6C10.5 6 9.5 17 12 17S14 7 16.25 7S19.25 12 20.25 18
+  key draw 0:0 .5:1 .88:1 1:2:in
+  dot 3.75 14 1.6
+  dot 7.75 6 1.6
+  dot 12 17 1.6
+  dot 16.25 7 1.6
+  dot 20.25 18 1.6
+
+icon model-training in=development tags=machine-learning,barbell,robot,learn,fit
+  motion 2800
+  line 3.5 5 20.5 5
+  key y 0:0 .1:0 .34:2.5:sine .44:2.5 .7:0:out 1:0
+  rect 1.75 2 2.25 6 .75 full w=0
+  key y 0:0 .1:0 .34:2.5:sine .44:2.5 .7:0:out 1:0
+  rect 20 2 2.25 6 .75 full w=0
+  key y 0:0 .1:0 .34:2.5:sine .44:2.5 .7:0:out 1:0
+  line 5.75 5 5.75 14.75 8.5 14.75
+  key tall 0:1 .1:1 .34:.744:sine .44:.744 .7:1:out 1:1 about=5.75,14.75
+  line 18.25 5 18.25 14.75 15.5 14.75
+  key tall 0:1 .1:1 .34:.744:sine .44:.744 .7:1:out 1:1 about=18.25,14.75
+  rect 8.5 10 7 8 2 held
+  dot 10.75 13.25 .9 mirror=12
+  key tall 0:1 .28:1 .34:.2 .46:.2 .56:1 1:1 about=12,13.25
+  line 10.25 18 10.25 21.25 held mirror=12
+
+icon fine-tuning in=development tags=adjust,dial,calibrate,hyperparameter,optimize
+  motion 2800
+  circle 11 14.25 6
+  line 11 14.25 14.25 11
+  key turn 0:0 .1:0 .3:-100:sine .42:-100 .6:12:sine .7:0:sine 1:0 about=11,14.25
+  dot 2.75 14.25 1.1
+  dot 5.15 8.4 1.1
+  dot 11 6 1.1
+  use ai-data-spark at=6.5,-6.25 scale=.85
+  key scale 0:1 .1:1 .26:.4:sine .5:.4 .64:1.2:out .76:1:sine 1:1
+
+icon ai-model in=development tags=machine-learning,cube,weights,nodes,neural
+  motion 2600
+  poly 12 3.75 19.25 7.75 19.25 16.25 12 20.25 4.75 16.25 4.75 7.75 held
+  line 4.75 7.75 12 12 19.25 7.75 held
+  line 12 12 12 20.25 held
+  dot 12 3.75 1.75
+  key scale 0:1 .08:1 .18:1.4:out .32:1:sine 1:1
+  dot 19.25 7.75 1.75
+  key scale 0:1 .08:1 .18:1.4:out .32:1:sine 1:1 delay=.1
+  dot 19.25 16.25 1.75
+  key scale 0:1 .08:1 .18:1.4:out .32:1:sine 1:1 delay=.2
+  dot 12 20.25 1.75
+  key scale 0:1 .08:1 .18:1.4:out .32:1:sine 1:1 delay=.3
+  dot 4.75 16.25 1.75
+  key scale 0:1 .08:1 .18:1.4:out .32:1:sine 1:1 delay=.4
+  dot 4.75 7.75 1.75
+  key scale 0:1 .08:1 .18:1.4:out .32:1:sine 1:1 delay=.5
+
+icon model-compression in=development tags=pruning,shrink,distillation,smaller-model,squeeze
+  motion 2400
+  poly 12 6.5 16.75 9.25 16.75 14.75 12 17.5 7.25 14.75 7.25 9.25 r=1
+  key wide 0:1 .1:1 .3:.8:in .46:.8 .66:1:sine 1:1 about=12,12
+  line 7.5 9.5 12 12 16.5 9.5
+  key wide 0:1 .1:1 .3:.8:in .46:.8 .66:1:sine 1:1 about=12,12
+  line 12 12 12 17.25
+  line 2 8.5 5 12 2 15.5 r=.4 at=-.5,0
+  key x 0:0 .1:0 .3:1.5:in .46:1.5 .66:0:sine 1:0
+  line 22 8.5 19 12 22 15.5 r=.4 at=.5,0
+  key x 0:0 .1:0 .3:-1.5:in .46:-1.5 .66:0:sine 1:0
+
+icon reinforcement-learning in=development tags=reward,agent,incentive,training,trial-and-error
+  motion 2400
+  rect 2.75 11.25 11.5 9.5 2.75
+  dot 6.5 15.75 1.15
+  key x 0:0 .15:.6 .6:.6 .75:0 1:0 ease=sine
+  dot 10.5 15.75 1.15
+  key x 0:0 .15:.6 .6:.6 .75:0 1:0 ease=sine
+  line 6 11.25 6 6.75 18 2.75 r=.5
+  line 18 2.75 18 7.75
+  play swing by=10 about=18,2.75
+  star 18 11 3.5 1.7 5 full r=.5 w=.5
+  play swing by=10 about=18,2.75
+
+icon data-labeling in=development tags=annotation,ground-truth,tagging,supervised,dataset
+  motion 2200
+  path M13 19.25H5.25a2.5 2.5 0 0 1-2.5-2.5V6.25a2.5 2.5 0 0 1 2.5-2.5h13.5a2.5 2.5 0 0 1 2.5 2.5V9.5 line only=outline
+  path M13 19.25H5.25a2.5 2.5 0 0 1-2.5-2.5V6.25a2.5 2.5 0 0 1 2.5-2.5h13.5a2.5 2.5 0 0 1 2.5 2.5V9.5 line only=duo
+  rect 2.75 3.75 18.5 15.5 2.5 only=filled
+  dot 7.25 8 1.5
+  path M2.75 16L6.75 12.5a1.75 1.75 0 0 1 2.4 .1L11.5 15
+  path M13.25 12H17a1.5 1.5 0 0 1 1.1.45L21.5 15.9a1.5 1.5 0 0 1 0 2.1L18.35 21.1a1.5 1.5 0 0 1-2.1 0L12.7 17.6A1.5 1.5 0 0 1 12.25 16.5V13A1 1 0 0 1 13.25 12z full over w=0
+  play ring by=12 about=14.6,14.4
+  dot 14.75 14.5 .9 cut
+  play ring by=12 about=14.6,14.4
+
+icon object-detection in=development tags=recognition,computer-vision,classify,cat,detect
+  motion 2600
+  path M2.75 7.25V5.25a2.5 2.5 0 0 1 2.5-2.5h2 about=12,12 repeat=4
+  key scale 0:1 .06:1.04 .16:1.04 .34:.86:in .48:1.02:out .6:1:sine 1:1 about=12,12
+  path M6.75 6.75L10 8.5H14L17.25 6.75V12.75a5.25 4.75 0 0 1-10.5 0z r=.5
+  key turn 0:0 .5:0 .6:-6:sine .74:5:sine .86:0:sine 1:0 about=12,17
+  dot 10 12.25 1 mirror=12
+  key turn 0:0 .5:0 .6:-6:sine .74:5:sine .86:0:sine 1:0 about=12,17
+
+icon pose-estimation in=development tags=skeleton,keypoints,motion-capture,body-tracking,joints
+  motion 2200
+  circle 12 4.25 1.9 full w=0
+  line 12 8.75 12 14.25 line
+  line 12 8.75 7 9.5
+  line 7 9.5 4.5 5
+  key turn 0:0 .15:-16 .35:14 .55:-10 .75:0 1:0 ease=sine about=7,9.5
+  line 12 8.75 17 9.5
+  line 17 9.5 19.5 5
+  key turn 0:0 .15:16 .35:-14 .55:10 .75:0 1:0 ease=sine about=17,9.5
+  line 12 14.25 8 20.5
+  line 12 14.25 16 20.5
+  dot 12 8.75 1.4
+  dot 12 14.25 1.4
+  dot 7 9.5 1.4
+  dot 17 9.5 1.4
+  dot 4.5 5 1.4
+  key turn 0:0 .15:-16 .35:14 .55:-10 .75:0 1:0 ease=sine about=7,9.5
+  dot 19.5 5 1.4
+  key turn 0:0 .15:16 .35:-14 .55:10 .75:0 1:0 ease=sine about=17,9.5
+  dot 8 20.5 1.4
+  dot 16 20.5 1.4
+
+icon face-mesh in=development tags=landmarks,face-tracking,facial-keypoints,avatar,depth-map
+  motion 2600
+  path M4.75 9.5a7.25 6.75 0 0 1 14.5 0C19.25 15.5 16 21.25 12 21.25S4.75 15.5 4.75 9.5z
+  line 8.5 9.75 15.5 9.75 12 14.5 8.5 9.75 cut r=.2 held
+  line 12 14.5 12 17.75 cut
+  dot 8.5 9.75 1.35
+  key scale 0:1 .08:1 .16:1.35:out .28:1:sine 1:1
+  dot 15.5 9.75 1.35
+  key scale 0:1 .2:1 .28:1.35:out .4:1:sine 1:1
+  dot 12 14.5 1.35
+  key scale 0:1 .32:1 .4:1.35:out .52:1:sine 1:1
+
+icon ocr in=development tags=text-recognition,scan-text,letter,document-ai,read-image
+  motion 2800
+  path M2.75 7.25V5.25a2.5 2.5 0 0 1 2.5-2.5h2 about=12,12 repeat=4 held
+  line 8.5 14 12 5.75 15.5 14 r=.5 held
+  line 9.75 11.25 14.25 11.25 held
+  line 6.5 17.75 17.5 17.75
+  key y 0:0 .1:0 .4:-12:sine .75:0:sine 1:0
+
+icon sentiment-analysis in=development tags=opinion,mood,emotion,positive-negative,feedback
+  motion 3200
+  use people-bubble
+  dot 9 8.25 1.15 mirror=12
+  path M8 12.25a5 4 0 0 0 8 0 cut
+  key tall 0:1 .2:1 .36:-1:sine .6:-1 .76:1:sine 1:1 about=12,12.75
+
+icon decision-boundary in=development tags=classification,classifier,svm,separate,two-classes
+  motion 2800
+  path M3 20.5C7 19.5 7.5 13.5 12 12S17 4.5 21 3.5
+  key turn 0:0 .12:-9 .3:7 .48:-3 .62:0 1:0 ease=sine about=12,12
+  dot 5 5 1.75
+  dot 10 7 1.75
+  dot 4.5 11.25 1.75
+  rect 17.5 17.5 3.5 3.5 .75 full w=0
+  rect 12.25 15.5 3.5 3.5 .75 full w=0
+  rect 18 11 3.5 3.5 .75 full w=0
+
+icon nearest-neighbors in=development tags=knn,similarity-search,closest,vector-search,distance
+  motion 2800
+  line 12 12 7.5 9
+  key draw 0:0 .1:0 .28:1 .88:1 1:2:in
+  line 12 12 16 8.25
+  key draw 0:0 .22:0 .4:1 .88:1 1:2:in
+  line 12 12 13.25 17
+  key draw 0:0 .34:0 .52:1 .88:1 1:2:in
+  circle 12 12 2.25 full
+  dot 6.75 8.5 1.5
+  dot 16.75 7.5 1.5
+  dot 13.5 18 1.5
+  dot 3.5 15.75 1.5
+  key fade 0:1 .1:1 .3:.25 .85:.25 1:1
+  dot 20.5 15.25 1.5
+  key fade 0:1 .1:1 .3:.25 .85:.25 1:1
+  dot 11.5 3.5 1.5
+  key fade 0:1 .1:1 .3:.25 .85:.25 1:1
+  dot 6 20.5 1.5
+  key fade 0:1 .1:1 .3:.25 .85:.25 1:1
+
+icon embedding in=development tags=vector,features,representation,numbers,dense-vector
+  motion 2600
+  path M8.25 2.75H5V21.25H8.25 r=.5 held
+  path M15.75 2.75H19V21.25H15.75 r=.5 held
+  dot 12 6.5 2
+  key scale 0:1 .2:.55:sine .45:1.1:sine .65:1:sine 1:1
+  dot 12 12 1.1
+  key scale 0:1 .2:1.9:sine .45:.8:sine .65:1:sine 1:1
+  dot 12 17.5 1.6
+  key scale 0:1 .2:.6:sine .45:1.3:sine .65:1:sine 1:1
+
+icon vector-search in=development tags=semantic-search,embeddings,retrieval,nodes,magnifier
+  motion 2600
+  circle 10.75 10.75 8
+  line 16.4 16.4 21.25 21.25
+  line 7.25 12.75 10.5 7.75 cut held
+  line 10.5 7.75 14.25 12.5 cut held
+  dot 7.25 12.75 1.6
+  dot 10.5 7.75 1.6
+  key scale 0:1 .26:1 .36:1.3:out .5:1:sine 1:1
+  dot 14.25 12.5 1.6
+  key scale 0:1 .5:1 .6:1.3:out .74:1:sine 1:1
+
+icon cosine-similarity in=development tags=vectors,angle,distance-metric,compare,embeddings
+  motion 2800
+  line 3.5 20.5 7.5 4.25
+  key turn 0:0 .15:0 .42:18:sine .58:18 .82:0:sine 1:0 about=3.5,20.5
+  line 4.25 6.75 7.5 4.25 9.75 7.75 r=.3
+  key turn 0:0 .15:0 .42:18:sine .58:18 .82:0:sine 1:0 about=3.5,20.5
+  line 3.5 20.5 20.25 17.25 held
+  line 17.25 14.75 20.25 17.25 18 20.5 r=.3 held
+  path M5.6 12.25A8.5 8.5 0 0 1 11.75 18.75 line
+  key fade 0:1 .15:1 .25:.2 .75:.2 .9:1 1:1
+
+icon dimensionality-reduction in=development tags=pca,projection,flatten,3d-to-2d,features
+  motion 2800
+  poly 7.75 2.75 12.5 5.5 12.5 11 7.75 13.75 3 11 3 5.5 r=1
+  line 3.25 5.6 7.75 8.25 12.25 5.6
+  line 7.75 8.25 7.75 13.5
+  path M16 6.5H17A2 2 0 0 1 19 8.5V10
+  key draw 0:1 .1:1 .22:2:in .23:0:hold .42:1:out 1:1
+  rect 13 13 8.25 8.25 1.75
+  key tall 0:1 .1:1 .2:.12:in .36:.12 .6:1.06:out .7:1:sine 1:1 about=17.25,17
+
+icon tokenizer in=development tags=tokens,split-text,word-pieces,chunks,nlp
+  motion 2600
+  rect 2.75 3 18.5 5 1.5 held
+  line 12 8 12 13.5
+  key tall 0:1 .16:1 .28:1.127:out .42:1:sine 1:1 about=12,8
+  rect 2.5 16 3.5 5 1.25 full
+  key x 0:0 .3:0 .42:-.9:out .6:0:sine 1:0
+  rect 9 16 6 5 1.25 full
+  key scale 0:1 .3:1 .42:.88:out .6:1:sine 1:1 about=12,18.5
+  rect 18 16 3.5 5 1.25 full
+  key x 0:0 .3:0 .42:.9:out .6:0:sine 1:0
+  line 9.25 11.5 12 14 14.75 11.5 r=.3
+  key y 0:0 .16:0 .28:.7:out .42:0:sine 1:0
+
+icon context-window in=development tags=token-limit,llm-memory,capacity,context-length,overflow
+  motion 3200
+  path M3.75 5V18.5a2.75 2.75 0 0 0 2.75 2.75h11a2.75 2.75 0 0 0 2.75-2.75V5 line held
+  line 8 16.75 16 16.75
+  key y 0:0 .06:0 .07:-3:hold .12:-3 .28:0:fall 1:0
+  key fade 0:1 .06:0 .12:0 .2:1 1:1
+  line 8 12.5 16 12.5
+  key y 0:0 .06:0 .07:-3:hold .27:-3 .43:0:fall 1:0
+  key fade 0:1 .06:0 .27:0 .35:1 1:1
+  line 8 8.25 16 8.25
+  key y 0:0 .06:0 .07:-3:hold .42:-3 .58:0:fall 1:0
+  key fade 0:1 .06:0 .42:0 .5:1 1:1
+  line 8 4 13 4
+  key y 0:0 .06:0 .07:-3:hold .57:-3 .73:0:fall 1:0
+  key fade 0:1 .06:0 .57:0 .65:1 1:1
+
+icon model-temperature in=development tags=creativity,randomness,sampling,llm-setting,thermometer
+  motion 3000
+  path M4.75 6a3 3 0 0 1 6 0V12.6a5 5 0 1 1-6 0z
+  line 7.75 16.5 7.75 9.5 cut
+  key tall 0:1 .1:1 .32:.35:sine .46:.35 .74:1.2:sine .86:1:sine 1:1 about=7.75,16.5
+  dot 7.75 16.6 1.75
+  use ai-data-spark at=5,-5.5 scale=.95
+  key scale 0:1 .1:1 .32:.4:sine .46:.4 .74:1.15:sine .86:1:sine 1:1
+  dot 17 14 1.25
+  key scale 0:1 .1:1 .32:.3:sine .46:.3 .7:1.2:sine .82:1:sine 1:1
+
+icon next-token in=development tags=prediction,autocomplete,language-model,next-word,completion
+  motion 2400
+  rect 2.75 8.75 4.5 6.5 1.25 full held
+  rect 9.75 8.75 4.5 6.5 1.25 full held
+  path M18 8.75H17.75A1 1 0 0 0 16.75 9.75V10
+  key fade 0:1 .2:.25:sine .4:1:sine 1:1
+  path M20 8.75H20.25A1 1 0 0 1 21.25 9.75V10
+  key fade 0:1 .2:.25:sine .4:1:sine 1:1
+  path M18 15.25H17.75A1 1 0 0 1 16.75 14.25V14
+  key fade 0:1 .2:.25:sine .4:1:sine 1:1
+  path M20 15.25H20.25A1 1 0 0 0 21.25 14.25V14
+  key fade 0:1 .2:.25:sine .4:1:sine 1:1
+
+icon knowledge-graph in=development tags=ontology,entities,relations,semantic-web,hub
+  motion 3000
+  circle 12 12 3.5
+  line 12 8.5 12 5 held
+  line 15 13.75 18 15.5 held
+  line 9 13.75 6 15.5 held
+  dot 12 3.75 2
+  key scale 0:1 .2:1 .3:1.3:out .42:1:sine 1:1
+  rect 17.25 14.25 4 4 1 full w=0
+  key scale 0:1 .2:1 .3:1.3:out .42:1:sine 1:1
+  poly 4.75 13.25 7.5 18.25 2 18.25 full r=.6 w=0
+  key scale 0:1 .2:1 .3:1.3:out .42:1:sine 1:1
+
+icon knowledge-base in=development tags=documentation,wiki,learned,library,retrieval
+  motion 2800
+  key wide 0:1 .3:.76 .45:.76 .75:1 1:1 ease=sine about=5,12
+  path M5 5.25a2.5 2.5 0 0 1 2.5-2.5H19.25v18.5H7.5a2.5 2.5 0 0 1-2.5-2.5z r=.75
+  path M5 18.75a2.5 2.5 0 0 1 2.5-2.5H19.25 only=outline
+  path M5 18.75a2.5 2.5 0 0 1 2.5-2.5H19.25 only=duo
+  path M3.5 17.75C4.75 16.5 6 16.25 7.5 16.25H20.75 cut only=filled
+  line 9 11.75 12 7.25 cut
+  line 12 7.25 15.25 11.75 cut
+  dot 9 11.75 1.4
+  dot 12 7.25 1.4
+  dot 15.25 11.75 1.4
+
+icon tensor in=development tags=multi-dimensional,array,matrix,deep-learning,grid-cube
+  motion 3200
+  poly 2.75 8.75 8.75 2.75 21.25 2.75 21.25 15.25 15.25 21.25 2.75 21.25 r=1 held
+  line 2.75 8.75 15.25 8.75 15.25 21.25 cut held
+  line 15.25 8.75 21.25 2.75 cut held
+  line 9 8.75 9 21.25 cut held
+  line 2.75 15 15.25 15 cut held
+  dot 5.9 11.9 1.25
+  key x 0:0 .1:0 .22:6.25:sine .55:6.25 .67:0:sine 1:0
+  key y 0:0 .32:0 .44:6.25:sine .78:6.25 .9:0:sine 1:0
+
+icon ai-guardrails in=development tags=safety,constraints,boundaries,policy,responsible-ai
+  motion 2600
+  use ai-data-spark at=0,-5.75 scale=1.1
+  key y 0:0 .1:0 .28:3:fall .4:-.75:throw .55:0:fall 1:0
+  line 2.75 13.5 21.25 13.5
+  line 2.75 17.5 21.25 17.5
+  line 6 11.25 6 21.25 mirror=12
+
+icon ai-shield in=development tags=ai-safety,protected-model,secure-ai,trustworthy,guard
+  motion 2400
+  use technology-shield
+  use ai-data-spark at=0,-.5 scale=1.15
+  play twinkle by=.6
+
+icon ai-ethics in=development tags=responsible-ai,fairness,balance,governance,human-values
+  motion 3200
+  line 12 3.25 12 21.25 held
+  line 8 21.25 16 21.25 held
+  line 4.75 6 19.25 6
+  key turn 0:0 .14:-7 .34:6 .52:-3 .68:0 1:0 ease=sine about=12,6
+  line 4.75 6 4.75 11.9
+  key y 0:0 .14:.88 .34:-.76 .52:.38 .68:0 1:0 ease=sine
+  use sign-heart at=-7.25,1.75 scale=.62
+  key y 0:0 .14:.88 .34:-.76 .52:.38 .68:0 1:0 ease=sine
+  line 19.25 6 19.25 9
+  key y 0:0 .14:-.88 .34:.76 .52:-.38 .68:0 1:0 ease=sine
+  use ai-data-spark at=7.25,1.75 scale=.95
+  key y 0:0 .14:-.88 .34:.76 .52:-.38 .68:0 1:0 ease=sine
+
+icon black-box-model in=development tags=opaque,unexplained,unknown,mystery,inputs-outputs
+  motion 2800
+  line 2.5 9.5 4.75 12 2.5 14.5 r=.4
+  key x 0:0 .06:0 .16:-.6:sine .28:.6:out .4:0:sine 1:0
+  rect 7 4.75 10 14.5 2.5 full w=0
+  path M10 10.25a2 2 0 1 1 3.1 1.65C12.35 12.4 12 12.75 12 13.5 cut
+  key turn 0:0 .2:0 .3:-14:sine .42:12:sine .52:0:sine 1:0 about=12,12.5
+  dot 12 16.1 .95 cut held
+  line 19.25 9.5 21.5 12 19.25 14.5 r=.4
+  key x 0:0 .5:0 .6:-.8:out .74:0:sine 1:0
+
+icon explainable-ai in=development tags=interpretable,transparency,xai,open-box,reveal
+  motion 2800
+  path M4 13V18.75A2.5 2.5 0 0 0 6.5 21.25H17.5A2.5 2.5 0 0 0 20 18.75V13z r=.5 held
+  line 4 13 2 9.25
+  key turn 0:0 .08:0 .16:60:in .3:60 .46:-8:out .58:0:sine 1:0 about=4,13
+  line 20 13 22 9.25
+  key turn 0:0 .08:0 .16:-60:in .3:-60 .46:8:out .58:0:sine 1:0 about=20,13
+  use ai-data-spark at=0,-5.75 scale=1.05 inside=0,0,24,13
+  key y 0:0 .02:0 .16:7:in .32:7 .5:-.75:out .64:0:sine 1:0
+
+icon turing-test in=development tags=human-or-machine,imitation-game,indistinguishable,compare,judge
+  motion 3000
+  line 12 2.75 12 21.25 held
+  circle 5.75 9.25 2.75
+  key y 0:0 .1:-.75:out .22:0:in 1:0
+  path M2 20V18.5A3 3 0 0 1 5 15.5H6.5A3 3 0 0 1 9.5 18.5V20z r=.75 held
+  line 18.25 3.75 18.25 6.5
+  key turn 0:0 .4:0 .48:-20:out .58:14:sine .68:-6:sine .78:0:sine 1:0 about=18.25,6.5
+  rect 15.25 6.5 6 5.5 1.25 held
+  rect 14.5 15.5 7.5 4.5 1 held
+
+icon captcha in=development tags=not-a-robot,human-check,verification,bot-test,challenge
+  motion 2600
+  rect 2 8.25 8 8 1.5 held
+  line 4.25 12.4 5.6 13.7 7.9 10.9 cut
+  key draw 0:1 .1:1 .11:0:hold .3:0 .5:1:out 1:1
+  rect 13 8.25 9 8 2 held
+  line 17.5 5 17.5 8.25
+  key turn 0:0 .46:0 .54:-20:out .64:14:sine .74:-6:sine .84:0:sine 1:0 about=17.5,8.25
+  dot 15.9 12.25 .9
+  dot 19.1 12.25 .9
+
+icon agent-tools in=development tags=tool-use,function-calling,robot,wrench,skills
+  motion 2200
+  use ai-data-head-left
+  dot 9.25 13.5 1.25 mirror=12
+  use sign-wrench over at=6.5,6
+  key turn 0:0 .14:-24:sine .36:14:sine .54:-10:sine .7:0:sine 1:0 about=18.5,18
+
+icon agent-loop in=development tags=autonomous,iterate,plan-act-observe,cycle,robot
+  motion 3000
+  path M4.5 7.5A9 9 0 0 1 19.5 7.5
+  key turn 0:0 .1:-12 .62:180 .99:180 1:180:hold about=12,12
+  line 19.75 4.25 19.5 7.5 16.25 7.1
+  key turn 0:0 .1:-12 .62:180 .99:180 1:180:hold about=12,12
+  path M19.5 16.5A9 9 0 0 1 4.5 16.5
+  key turn 0:0 .1:-12 .62:180 .99:180 1:180:hold about=12,12
+  line 4.25 19.75 4.5 16.5 7.75 16.9
+  key turn 0:0 .1:-12 .62:180 .99:180 1:180:hold about=12,12
+  rect 7.5 9.25 9 6 2 held
+  dot 10.4 12.25 .95 mirror=12
+  key tall 0:1 .72:1 .76:.1 .81:1 1:1 about=12,12.25
+
+icon multi-agent in=development tags=swarm,team,robots,collaboration,crew
+  motion 2600
+  rect 1.75 5.75 5.75 5 1.5 full
+  key y 0:0 .3:0 .42:-1:out .54:0:in 1:0
+  line 4.6 3 4.6 5.75
+  key y 0:0 .3:0 .42:-1:out .54:0:in 1:0
+  rect 16.5 5.75 5.75 5 1.5 full
+  key y 0:0 .45:0 .57:-1:out .69:0:in 1:0
+  line 19.4 3 19.4 5.75
+  key y 0:0 .45:0 .57:-1:out .69:0:in 1:0
+  rect 6.5 13 11 8 2.5
+  key y 0:0 .1:0 .22:-1:out .34:0:in 1:0
+  line 12 9.75 12 13
+  key y 0:0 .1:0 .22:-1:out .34:0:in 1:0
+  dot 10 17 1.1
+  key y 0:0 .1:0 .22:-1:out .34:0:in 1:0
+  dot 14 17 1.1
+  key y 0:0 .1:0 .22:-1:out .34:0:in 1:0
+
+icon agent-orchestration in=development tags=supervisor,delegate,sub-agents,coordinate,hierarchy
+  motion 2800
+  line 12 1.75 12 4
+  play ring by=14 about=12,4 during=0,.5
+  rect 7.25 4 9.5 6.75 2
+  dot 10.25 7.4 .95 mirror=12
+  line 12 10.75 12 16.5 held
+  path M8.5 14H6A2 2 0 0 0 4 16V16.5
+  path M15.5 14H18A2 2 0 0 1 20 16V16.5
+  rect 2 16.5 4 4 1 full
+  key scale 0:1 .3:1 .42:1.2:out .56:1:sine 1:1 about=4,18.5
+  rect 10 16.5 4 4 1 full
+  key scale 0:1 .38:1 .5:1.2:out .64:1:sine 1:1 about=12,18.5
+  rect 18 16.5 4 4 1 full
+  key scale 0:1 .46:1 .58:1.2:out .72:1:sine 1:1 about=20,18.5
+
+icon human-handoff in=development tags=escalate,live-agent,transfer,take-over,support
+  motion 2600
+  rect 2 5 7.5 6 1.75
+  line 5.75 2.25 5.75 5
+  play ring by=10 about=5.75,5 during=0,.45
+  path M12.5 5H15.75A2.5 2.5 0 0 1 18.25 7.5V8
+  key x 0:0 .22:0 .36:1:out .52:0:sine 1:0
+  circle 18.25 13 2.25
+  key y 0:0 .42:0 .52:-.8:out .64:0:in 1:0
+  path M14 21.25V20A3 3 0 0 1 17 17.25H19.5A3 3 0 0 1 22.5 20V21.25z r=.75 held
+
+icon human-in-the-loop in=development tags=oversight,approval,review-step,supervised,person
+  motion 3000
+  path M4.5 7.5A9 9 0 0 1 19.5 7.5
+  key turn 0:0 .1:-10 .3:90 .5:90 .74:180 1:180:hold about=12,12
+  line 19.75 4.25 19.5 7.5 16.25 7.1
+  key turn 0:0 .1:-10 .3:90 .5:90 .74:180 1:180:hold about=12,12
+  path M19.5 16.5A9 9 0 0 1 4.5 16.5
+  key turn 0:0 .1:-10 .3:90 .5:90 .74:180 1:180:hold about=12,12
+  line 4.25 19.75 4.5 16.5 7.75 16.9
+  key turn 0:0 .1:-10 .3:90 .5:90 .74:180 1:180:hold about=12,12
+  circle 12 9.5 2.1 full held
+  path M8.25 16a3.75 3 0 0 1 7.5 0z full held
+
+icon autopilot in=development tags=self-driving,steering,hands-free,autonomous,cruise
+  motion 3400
+  circle 12 12 9.25 line
+  key turn 0:0 .25:-30 .35:-26 .65:26 .75:22 .95:0 1:0 about=12,12
+  line 2.75 12 7.5 12
+  key turn 0:0 .25:-30 .35:-26 .65:26 .75:22 .95:0 1:0 about=12,12
+  line 16.5 12 21.25 12
+  key turn 0:0 .25:-30 .35:-26 .65:26 .75:22 .95:0 1:0 about=12,12
+  line 12 16.5 12 21.25
+  key turn 0:0 .25:-30 .35:-26 .65:26 .75:22 .95:0 1:0 about=12,12
+  use ai-data-spark scale=1.05
+  key turn 0:0 .25:-30 .35:-26 .65:26 .75:22 .95:0 1:0 about=12,12
+
+icon chain-reaction in=development tags=dominoes,trigger,cascade,automation,knock-on fit=auto
+  motion 3200
+  line 2 20.75 22 20.75 held
+  rect 2.5 8.5 2.5 11.5 .75 full w=0 turn=30 about=5,20
+  key turn 0:0 .1:0 .2:-30:sine .28:-30 .4:0:fall 1:0 about=5,20
+  rect 8 8.5 2.5 11.5 .75 full w=0 turn=18 about=10.5,20
+  key turn 0:0 .1:0 .2:-18:sine .36:-18 .46:0:fall 1:0 about=10.5,20
+  rect 13 8.5 2.5 11.5 .75 full w=0 turn=8 about=15.5,20
+  key turn 0:0 .1:0 .2:-8:sine .43:-8 .5:0:fall 1:0 about=15.5,20
+  rect 18.25 8.5 2.5 11.5 .75 full w=0
+  key turn 0:0 .5:0 .56:3:out .68:-1.5:sine .78:0:sine 1:0 about=20.75,20
+
+icon if-else in=development tags=condition,branch,decision,rule,logic
+  motion 2800
+  poly 12 2.5 16.25 6.75 12 11 7.75 6.75 r=.75
+  key scale 0:1 .06:1 .16:1.12:out .28:1:sine 1:1 about=12,6.75
+  path M7.75 6.75H6A2 2 0 0 0 4 8.75V13
+  key draw 0:1 .14:1 .24:2:in .25:0:hold .4:1:out 1:1
+  path M16.25 6.75H18A2 2 0 0 1 20 8.75V13
+  key draw 0:1 .54:1 .64:2:in .65:0:hold .8:1:out 1:1
+  line 2 18.75 4 20.75 7 16.75 r=.3
+  key scale 0:1 .34:1 .44:1.25:out .56:1:sine 1:1 about=4.5,18.75
+  path M17.25 16.25L21.75 20.75M21.75 16.25L17.25 20.75
+  key scale 0:1 .74:1 .84:1.25:out .95:1:sine 1:1 about=19.5,18.5
+
+icon scheduled-automation in=development tags=cron,timer,trigger,recurring,run-later
+  motion 2600
+  circle 11 11 8.25
+  line 11 6.75 11 11
+  key turn 0:0 .06:0 .5:360 1:360 about=11,11
+  line 11 11 7.75 12.75 held
+  use sign-bolt over at=6.5,6
+  key fade 0:1 .5:1 .54:.15:hold .6:1:hold .66:.3:hold .72:1:hold 1:1
+
+icon batch-processing in=development tags=bulk,jobs,queue,run-all,stack
+  motion 2600
+  line 7.5 2.75 16.5 2.75
+  key y 0:0 .1:0 .3:3.5:in .31:0:hold 1:0
+  key wide 0:1 .1:1 .3:1.55:in .31:1:hold 1:1
+  key fade 0:1 .3:1 .31:0:hold .6:0 .8:1 1:1
+  line 5 6.25 19 6.25
+  key y 0:0 .1:0 .3:3.5:in .31:0:hold 1:0
+  key fade 0:1 .26:1 .3:0 .31:1:hold 1:1
+  rect 2.75 9.75 18.5 11.5 2.5
+  gear 12 15.5 3.9 2.9 7 full r=.5 w=0
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=12,15.5
+
+icon digital-twin in=development tags=simulation,virtual-copy,replica,mirror-model,iot
+  motion 3000
+  ngon 6.75 12 4.75 6 r=1
+  key turn 0:0 .08:0 .2:-10:sine .45:66:out .54:60:sine 1:60 about=6.75,12
+  dot 6.75 12 1.5 held
+  line 21.4 10.75 21.4 13.25 about=17.25,12 repeat=6
+  key turn 0:0 .2:0 .32:-10:sine .57:66:out .66:60:sine 1:60 about=17.25,12
+  dot 17.25 12 .8 held
+
+icon web-crawler in=development tags=spider,scraper,indexing,bot,search-engine
+  motion 3200
+  rect 2.75 2.75 18.5 18.5 2.5 held
+  line 2.75 6.75 21.25 6.75 held
+  line 12 6.75 12 11.5 cut
+  key tall 0:1 .1:1 .35:.4:sine .5:.4 .8:1:sine 1:1 about=12,6.75
+  ellipse 12 14 2 2.4 full w=0
+  key y 0:0 .1:0 .35:-2.85:sine .5:-2.85 .8:0:sine 1:0
+  path M10.5 13L8 11.75 7 13.25M10.5 15L8 16 7.25 18 cut r=.4 w=.75
+  key y 0:0 .1:0 .35:-2.85:sine .5:-2.85 .8:0:sine 1:0
+  path M13.5 13L16 11.75 17 13.25M13.5 15L16 16 16.75 18 cut r=.4 w=.75
+  key y 0:0 .1:0 .35:-2.85:sine .5:-2.85 .8:0:sine 1:0
+
+icon hologram in=development tags=projection,3d-display,virtual,hovering,futuristic
+  motion 3200
+  poly 12 2.25 16.25 4.75 16.25 9.75 12 12.25 7.75 9.75 7.75 4.75 r=.75
+  key y 0:0 .25:-.4 .75:.6 1:0 ease=sine
+  line 8 5 12 7.25 16 5
+  key y 0:0 .25:-.4 .75:.6 1:0 ease=sine
+  line 12 7.25 12 12
+  key y 0:0 .25:-.4 .75:.6 1:0 ease=sine
+  line 7 18.25 3.75 11.5
+  key fade 0:1 .3:.35 .4:.9 .5:.4 .7:1 1:1
+  line 17 18.25 20.25 11.5
+  key fade 0:1 .3:.35 .4:.9 .5:.4 .7:1 1:1
+  path M4.75 21.25L6 18.25H18L19.25 21.25z r=.6 held
+
+icon dataset in=development tags=samples,training-data,examples,records,collection
+  motion 2800
+  circle 5 5 2 full w=0
+  key scale 0:1 .06:1 .14:1.35:out .26:1:sine 1:1
+  rect 10.25 3.25 3.5 3.5 .75 full w=0
+  key scale 0:1 .14:1 .22:1.35:out .34:1:sine 1:1
+  poly 19 2.75 21.5 7 16.5 7 full r=.6 w=0
+  key scale 0:1 .22:1 .3:1.3:out .42:1:sine 1:1
+  poly 5 9.75 7.5 14 2.5 14 full r=.6 w=0
+  key scale 0:1 .14:1 .22:1.3:out .34:1:sine 1:1
+  circle 12 12 2 full w=0
+  key scale 0:1 .22:1 .3:1.35:out .42:1:sine 1:1
+  rect 17.25 10.25 3.5 3.5 .75 full w=0
+  key scale 0:1 .3:1 .38:1.35:out .5:1:sine 1:1
+  rect 3.25 17.25 3.5 3.5 .75 full w=0
+  key scale 0:1 .22:1 .3:1.35:out .42:1:sine 1:1
+  poly 12 16.75 14.5 21 9.5 21 full r=.6 w=0
+  key scale 0:1 .3:1 .38:1.3:out .5:1:sine 1:1
+  circle 19 19 2 full w=0
+  key scale 0:1 .38:1 .46:1.35:out .58:1:sine 1:1
+
+icon data-lake in=development tags=raw-data,storage,big-data,water,reservoir
+  motion 3000
+  path M4.25 5.5a7.75 2.75 0 0 1 15.5 0v13a7.75 2.75 0 0 1-15.5 0z held
+  path M4.25 5.5a7.75 2.75 0 0 0 15.5 0 cut only=outline held
+  path M4.25 5.5a7.75 2.75 0 0 0 15.5 0 cut only=duo held
+  path M2.5 5.75c2.25 2 5.75 3 9.5 3s7.25-1 9.5-3 cut only=filled held
+  path M7 13.5c1.65-1.75 3.35-1.75 5 0s3.35 1.75 5 0 cut
+  key tall 0:1 .25:-1 .5:1 .75:-1 1:1 ease=sine about=12,13.5
+  path M8.25 17.25c1.25-1.25 2.5-1.25 3.75 0s2.5 1.25 3.75 0 cut
+  key tall 0:1 .25:-1 .5:1 .75:-1 1:1 ease=sine about=12,17.25 delay=.12
+
+icon data-warehouse in=development tags=storage,analytics-store,building,olap,central-data
+  motion 3000
+  path M2.75 21.25V8.5L12 2.75L21.25 8.5V21.25z r=1 held
+  path M8 12a4 1.6 0 0 1 8 0V16.25a4 1.6 0 0 1-8 0z cut
+  key y 0:0 .1:0 .3:-1.5:sine .46:0:fall .54:-.4:throw .62:0:fall 1:0
+  path M8 12a4 1.6 0 0 0 8 0 cut
+  key y 0:0 .1:0 .3:-1.5:sine .46:0:fall .54:-.4:throw .62:0:fall 1:0
+
+icon data-pipeline in=development tags=flow,etl,streaming,pipe,transport
+  motion 1500
+  path M5.75 7H18.25M5.75 17H18.25 held
+  rect 2.25 4.75 3.5 14.5 1 held
+  rect 18.25 4.75 3.5 14.5 1 held
+  rect 7.75 10.25 3.5 3.5 .75 full w=0 inside=5.75,0,18.25,24
+  key x 0:0 .5:10.5:linear .51:-5.5:hold 1:0:linear
+  rect 13.5 10.25 3.5 3.5 .75 full w=0 inside=5.75,0,18.25,24
+  key x 0:0 .3:4.75:linear .31:-11.25:hold 1:0:linear
+
+icon data-transform in=development tags=etl,convert,processing,gear,wrangling
+  motion 2600
+  circle 3 12 1.9 full w=0
+  key x 0:0 .08:0 .3:5:in .31:0:hold 1:0
+  key scale 0:1 .2:1 .3:0:in .75:0 .9:1:out 1:1
+  gear 12 12 4.75 3.5 8 r=.6
+  key turn 0:0 .1:0 .65:90 1:90 about=12,12
+  dot 12 12 1.25 held
+  rect 19.25 10.25 3.5 3.5 .75 full w=0
+  key x 0:0 .06:-5:hold .5:-5 .7:0:out 1:0
+  key scale 0:1 .05:0:in .5:0 .66:1:out 1:1
+
+icon data-cleaning in=development tags=cleansing,sweep,remove-duplicates,broom,tidy
+  motion 1100
+  use broom at=1.75,-1.25 scale=.92
+  rect 2 14 2.5 2.5 .5 full w=0
+  play burst by=-1.5,-1.5
+  rect 4 18.75 2.5 2.5 .5 full w=0
+  play burst by=-2,-.5 delay=.35
+
+icon data-mining in=development tags=pickaxe,extract,dig,discover-patterns,big-data
+  motion 1500
+  use ai-data-db-small held
+  path M3 6.5C5.25 3.25 8.5 1.75 12 1.75s6.75 1.5 9 4.75c-3-1.35-5.75-1.75-9-1.75s-6 .4-9 1.75z full over w=.5 at=4.75,-2.75 scale=.75 turn=-45
+  play strike by=20 about=21,14
+  path M10.5 4.75h3V20.5a1.5 1.5 0 0 1-3 0z full w=.5 at=4.75,-2.75 scale=.75 turn=-45
+  play strike by=20 about=21,14
+
+icon data-stream in=development tags=real-time,event-stream,flow,live-data,packets
+  motion 1200
+  line 2.75 6 8 6
+  play stream by=3.5,0
+  dot 12 6 1.4
+  play stream by=3.5,0 delay=.35
+  line 16 6 20 6
+  play stream by=3.5,0 delay=.7
+  dot 3.5 12 1.4
+  play stream by=3.5,0 delay=.5
+  line 7.5 12 13.5 12
+  play stream by=3.5,0 delay=.85
+  dot 17.5 12 1.4
+  play stream by=3.5,0 delay=.2
+  line 2.75 18 5.5 18
+  play stream by=3.5,0 delay=.25
+  dot 9.5 18 1.4
+  play stream by=3.5,0 delay=.6
+  line 13.5 18 20 18
+  play stream by=3.5,0 delay=.95
+
+icon data-ingestion in=development tags=load,import-data,collect,sources,intake
+  motion 1800
+  path M4.25 13a7.75 2.5 0 0 1 15.5 0V18.75a7.75 2.5 0 0 1-15.5 0z held
+  path M4.25 13a7.75 2.5 0 0 0 15.5 0 cut only=outline held
+  path M4.25 13a7.75 2.5 0 0 0 15.5 0 cut only=duo held
+  path M2.5 13.2c2.25 1.9 5.75 2.8 9.5 2.8s7.25-.9 9.5-2.8 cut only=filled held
+  dot 12 6.75 1.75
+  key y 0:0 .1:-.4:out .35:3.5:fall .36:-5:hold .5:-5 .75:0:out 1:0
+  key fade 0:1 .26:1 .35:0 .5:0 .65:1 1:1
+  rect 5.75 2.75 3.5 3.5 .75 full w=0
+  key y 0:0 .1:-.4:out .35:4:fall .36:-1.5:hold .5:-1.5 .75:0:out 1:0 delay=.2
+  key fade 0:1 .26:1 .35:0 .5:0 .65:1 1:1 delay=.2
+  poly 17 2.5 19.25 6.25 14.75 6.25 full r=.6 w=0
+  key y 0:0 .1:-.4:out .35:4:fall .36:-1.5:hold .5:-1.5 .75:0:out 1:0 delay=.45
+  key fade 0:1 .26:1 .35:0 .5:0 .65:1 1:1 delay=.45
+
+icon data-silo in=development tags=isolated-data,separate-stores,disconnected,storage-towers,barrier
+  motion 3200
+  path M2.75 21.25V7a4.25 4.25 0 0 1 8.5 0V21.25z r=.75 held
+  path M14.25 21.25V12a3.5 3.5 0 0 1 7 0V21.25z r=.75 held
+  line 2.75 8 11.25 8 cut held
+  line 2.75 12.25 11.25 12.25 cut held
+  line 14.25 13 21.25 13 cut held
+  dot 7 17 1.4
+  key y 0:0 .08:0 .24:-1.75:throw .4:0:fall .48:-.5:throw .56:0:fall 1:0
+  dot 17.75 17.25 1.25
+  key y 0:0 .45:0 .59:-1.25:throw .73:0:fall .8:-.4:throw .87:0:fall 1:0
+
+icon missing-data in=development tags=null-values,gap,empty-cell,incomplete,not-available
+  motion 2200
+  rect 2.75 2.75 4.5 4.5 1 full w=0 repeat=3 step=7,0 held
+  rect 2.75 9.75 4.5 4.5 1 full w=0 held
+  rect 16.75 9.75 4.5 4.5 1 full w=0 held
+  rect 2.75 16.75 4.5 4.5 1 full w=0 repeat=3 step=7,0 held
+  line 10.5 10.5 13.5 13.5
+  key draw 0:0 .3:1 .88:1 1:2:in
+  line 13.5 10.5 10.5 13.5
+  key draw 0:0 .2:0 .45:1 .88:1 1:2:in
+
+icon synthetic-data in=development tags=generated-data,simulated,lab,artificial,flask
+  motion 2200
+  path M9.25 2.75V9L3.6 18.1A2.1 2.1 0 0 0 5.4 21.25H18.6A2.1 2.1 0 0 0 20.4 18.1L14.75 9V2.75 body held
+  line 7.5 2.75 16.5 2.75 line held
+  rect 8 15.25 2.75 2.75 .5 hole only=filled w=.8
+  play rise by=0,-2
+  rect 8 15 3 3 .6 full only=outline w=0
+  play rise by=0,-2
+  rect 8 15 3 3 .6 full only=duo w=0
+  play rise by=0,-2
+  dot 14.25 16.75 1.4
+  play rise by=0,-3 delay=.45
+
+icon data-leak in=development tags=breach,exposure,spill,exfiltration,leaking-database fit=auto
+  motion 1700
+  path M4.25 4.75a7.75 2.25 0 0 1 15.5 0V13a7.75 2.25 0 0 1-15.5 0z held
+  path M4.25 4.75a7.75 2.25 0 0 0 15.5 0 cut only=outline held
+  path M4.25 4.75a7.75 2.25 0 0 0 15.5 0 cut only=duo held
+  path M2.5 5c2.25 1.75 5.75 2.5 9.5 2.5s7.25-.75 9.5-2.5 cut only=filled held
+  line 13 6.98 10.75 10.75 13.25 12.25 12 15.25 cut r=.3 held
+  rect 10.75 17.5 2.5 2.5 .5 full w=0
+  play drip by=3
+  dot 7 19.25 1.2
+  play drip by=2.5 delay=.4
+  dot 17 18.5 1.2
+  play drip by=2.75 delay=.7
+
+icon data-mapping in=development tags=field-mapping,match-columns,source-to-target,connect,schema
+  motion 2800
+  path M4.25 4.75C12.5 4.75 11 12 19.5 12
+  key draw 0:1 .06:0:hold .26:1 1:1
+  path M4.25 12C12.5 12 11 4.75 19.5 4.75
+  key draw 0:1 .06:0:hold .24:0 .46:1 1:1
+  line 4.25 19.25 19.5 19.25
+  key draw 0:1 .06:0:hold .44:0 .64:1 1:1
+  dot 4.25 4.75 1.75
+  dot 4.25 12 1.75
+  dot 4.25 19.25 1.75
+  rect 17.75 3 3.5 3.5 .75 full w=0
+  key scale 0:1 .42:1 .52:1.25:out .62:1:sine 1:1
+  rect 17.75 10.25 3.5 3.5 .75 full w=0
+  key scale 0:1 .22:1 .32:1.25:out .42:1:sine 1:1
+  rect 17.75 17.5 3.5 3.5 .75 full w=0
+  key scale 0:1 .6:1 .7:1.25:out .8:1:sine 1:1
+
+icon predictive-analytics in=development tags=crystal-ball,forecast,prediction,future-trend,insight
+  motion 2800
+  circle 12 9.75 7 held
+  line 8 12.25 10.75 9.25 13 11 16 7.25 cut r=.4
+  key draw 0:0 .45:1 .88:1 1:2:in
+  path M8 18.25H16L18 21.25H6z full r=.6 w=0 held
+
+icon session-replay in=development tags=user-recording,cursor-trail,behavior,heatmap,ux-analytics
+  motion 3000
+  rect 2.75 3.75 18.5 16.5 2.5 held
+  line 2.75 8 21.25 8 held
+  path M5.75 16.5C5.75 11.25 7.75 11.25 9.25 14.25 cut
+  key draw 0:1 .08:1 .09:0:hold .5:1:sine 1:1
+  poly 11.25 10.75 18.25 13.4 15 14.6 13.8 17.75 full r=.5 w=.5
+  key fade 0:1 .03:1 .08:0 .09:0 .14:1 1:1
+  key x 0:0 .08:0 .09:-4:hold .2:-3.5 .36:-1.5 .5:0:sine 1:0
+  key y 0:0 .08:0 .09:1.5:hold .2:.5 .36:-.75 .5:0:sine 1:0
+
+icon hallucination in=development tags=ai-mistake,made-up,confused,nonsense,wrong-answer
+  motion 3000
+  use people-bubble held
+  path M11.6 10.5a1.25 1.25 0 0 1 2.5 0a2.65 2.65 0 0 1-5.3 0a3.8 3.8 0 0 1 7.6 0 cut
+  play spin
+
+icon image-upscale in=development tags=enhance,super-resolution,enlarge,sharpen,higher-quality
+  motion 2400
+  path M2.75 10V5.25a2.5 2.5 0 0 1 2.5-2.5h13.5a2.5 2.5 0 0 1 2.5 2.5v13.5a2.5 2.5 0 0 1-2.5 2.5H14 line held
+  rect 2.75 13.5 7.75 7.75 1.75 full
+  key scale 0:1 .1:1 .4:1.3:out .55:1.3 .8:1:sine 1:1 about=2.75,21.25
+  line 12.75 11.25 17 7
+  key x 0:0 .1:0 .4:.75:out .55:.75 .8:0:sine 1:0
+  key y 0:0 .1:0 .4:-.75:out .55:-.75 .8:0:sine 1:0
+  line 13 7 17 7 17 11 r=.3
+  key x 0:0 .1:0 .4:.75:out .55:.75 .8:0:sine 1:0
+  key y 0:0 .1:0 .4:-.75:out .55:-.75 .8:0:sine 1:0
+
+icon brain-chip in=development tags=neural-implant,brain-computer-interface,cyberpunk,head,processor
+  motion 2400
+  path M7.25 21.25V17.75C4.9 16.4 3.25 13.9 3.25 11A8.25 8.25 0 0 1 19.4 8.4L21.25 13H19.5V15.75A2.5 2.5 0 0 1 17 18.25H14.75V21.25z r=.75 held
+  rect 8.75 8 5 5 1 full
+  key scale 0:1 .1:1 .24:.75:sine .4:1.12:out .54:1:sine 1:1
+  path M10 6V7.75M12.5 6V7.75 cut w=.7 about=11.25,10.5 repeat=4
+  key fade 0:1 .3:1 .4:.15 .6:1 1:1
+
+icon background-remover in=development tags=cut-out,transparent,isolate-subject,portrait,photo-edit
+  motion 2800
+  path M12 2.75H5.25a2.5 2.5 0 0 0-2.5 2.5v13.5a2.5 2.5 0 0 0 2.5 2.5H12 line held
+  circle 12 9 3 full held
+  path M5.75 21.25V20A5 5 0 0 1 10.75 15H13.25A5 5 0 0 1 18.25 20V21.25z full r=.5 held
+  rect 15 2.5 2.75 2.75 .5 full w=0
+  key scale 0:1 .08:0:hold .2:0 .34:1:out 1:1
+  rect 18.5 6 2.75 2.75 .5 full w=0
+  key scale 0:1 .08:0:hold .3:0 .44:1:out 1:1
+  rect 18.5 12.25 2.75 2.75 .5 full w=0
+  key scale 0:1 .08:0:hold .4:0 .54:1:out 1:1
+
+icon text-to-3d in=development tags=3d-generation,mesh,prompt,generate,cube
+  motion 3000
+  line 2.75 3.5 12 3.5
+  key draw 0:1 .02:0:hold .16:1 1:1
+  line 2.75 7.25 8.25 7.25
+  key draw 0:1 .02:0:hold .14:0 .28:1 1:1
+  path M3.75 11.25V14A2 2 0 0 0 5.75 16H6.5 held
+  poly 15.25 8.5 20.75 11.5 20.75 18 15.25 21.25 9.75 18 9.75 11.5 r=1
+  key scale 0:1 .3:1 .44:.8:in .6:1.05:out .74:1:sine 1:1 about=15.25,14.75
+  line 10 11.75 15.25 14.75 20.5 11.75
+  key scale 0:1 .3:1 .44:.8:in .6:1.05:out .74:1:sine 1:1 about=15.25,14.75
+  line 15.25 14.75 15.25 21
+  key scale 0:1 .3:1 .44:.8:in .6:1.05:out .74:1:sine 1:1 about=15.25,14.75
+
+icon saved-prompt in=development tags=prompt-library,bookmark,favorite,reuse,snippet
+  motion 1900
+  use people-bubble held
+  path M9 6.25H15V14.25L12 12L9 14.25z full r=.75 w=.5
+  key y 0:0 .1:-1:sine .28:.6:fall .42:-.25:sine .54:0:sine 1:0
+
+icon recommendation in=development tags=suggested,for-you,personalized,top-pick,ranking
+  motion 2600
+  rect 6.75 3 10.5 18 2.25
+  key scale 0:1 .08:1 .24:1.06:out .4:1:sine 1:1 about=12,12
+  star 12 12.25 3.4 1.6 5 full r=.5 w=.5
+  key turn 0:0 .1:0 .5:72:out 1:72
+  line 3.25 6.75 3.25 17.25 held mirror=12
+
+icon ai-credits in=development tags=tokens,usage,balance,coin,billing
+  motion 2600
+  circle 9.75 12 7
+  key wide 0:1 .1:1 .35:0:in .6:1:out 1:1 about=9.75,12
+  use ai-data-spark at=-2.25,0
+  key wide 0:1 .1:1 .35:0:in .6:1:out 1:1 about=9.75,12
+  path M15.25 5.25a7 7 0 0 1 0 13.5
