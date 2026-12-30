@@ -243,21 +243,21 @@ icon tic-tac-toe in=games tags=noughts-and-crosses,xo,paper-game,three-in-a-row
   circle 19 5 1.6 line
   key draw 0:0 .32:0 .5:1 .9:1 1:2:in
 
-icon four-in-a-row in=games tags=connect,discs,drop,grid,board-game
+icon four-in-a-row in=games tags=connect,discs,drop,grid,board-game fit=auto
   motion 2400
-  rect 2 4.75 20 18 1.75 held
-  dot 5.5 7.75 1.7 held
-  dot 9.85 11.75 1.7 held
-  dot 14.15 15.75 1.7 held
-  dot 18.5 19.75 1.7 held
-  dot 9.85 7.75 .7 about=9.85,7.75 repeat=3 step=4.33,0 held
-  dot 5.5 11.75 .7 held
-  dot 14.15 11.75 .7 repeat=2 step=4.35,0 held
-  dot 5.5 15.75 .7 repeat=2 step=4.35,0 held
-  dot 18.5 15.75 .7 held
-  dot 5.5 19.75 .7 repeat=3 step=4.33,0 held
-  dot 18.5 1.9 1.7 inside=0,-2,24,4.75
-  key y 0:0 .2:0 .4:4.75:fall .7:4.75 .95:0:sine 1:0
+  path M.75 22.5V24.5M23.25 22.5V24.5 line w=1.6 held
+  path M.75 6H23.25V22.5H.75z held
+  dot 4.5 9.25 1.6 held
+  circle 9.5 9.25 1.5 w=.65 held
+  circle 14.5 9.25 1.5 w=.65 held
+  circle 19.5 9.25 1.5 w=.65 held
+  circle 4.5 14.25 1.5 w=.65 held
+  circle 9.5 14.25 1.5 w=.65 held
+  circle 14.5 14.25 1.5 w=.65 held
+  circle 19.5 14.25 1.5 w=.65 held
+  dot 4.5 19.25 1.9 repeat=4 step=5,0 held
+  dot 19.5 2.5 1.9 inside=0,-3,26,6
+  key y 0:0 .2:0 .4:5.5:fall .7:5.5 .95:0:sine 1:0
 
 icon snakes-and-ladders in=games tags=chutes,board-game,ladder,snake,kids
   motion 3000
@@ -1036,14 +1036,14 @@ icon pinball in=games tags=flippers,arcade,ball,tilt,retro
   dot 12 5 1.1
   key x 0:0 .15:0 .33:-1:linear .53:1:linear .75:0:linear 1:0
 
-icon cup-and-ball in=games tags=kendama,skill-toy,catch,string,wooden
+icon cup-and-ball in=games tags=kendama,skill-toy,catch,string,wooden fit=auto
   motion 2000
-  path M2.5 11H13.5C13.5 14.75 11.5 17 8 17S2.5 14.75 2.5 11z held
-  path M6.6 17H9.4L10.25 23H5.75z full r=.6 w=.4 held
-  circle 15 4.5 3 full w=0
-  key turn 0:0 .2:5:sine .45:-9:sine .7:3:sine .85:0:sine 1:0 about=9.75,19.5
-  path M9.75 19.5C13 21.5 17.5 21 17.5 17 17.5 14 21 14.5 21 11 21 8.5 19 7.5 16.5 6 line w=.9
-  key turn 0:0 .2:5:sine .45:-9:sine .7:3:sine .85:0:sine 1:0 about=9.75,19.5
+  path M7.5 9H16.5C16.5 12 15 13.75 12 13.75S7.5 12 7.5 9z full w=.6 turn=-20 held
+  path M10.75 13.5H13.25L13 16 14 17.5 13 19 13.75 26H10.25L11 19 10 17.5 11 16z full r=.3 w=.4 turn=-20 held
+  circle 15 1 3 full w=0
+  key turn 0:0 .2:5:sine .45:-9:sine .7:3:sine .85:0:sine 1:0 about=14,17.25
+  path M14 17.25C17 19.5 20.5 18.5 20 15 19.5 12 23 11.5 22.75 8 22.5 5 20.5 3 18 1.75 line w=.8
+  key turn 0:0 .2:5:sine .45:-9:sine .7:3:sine .85:0:sine 1:0 about=14,17.25
 
 icon paddle-ball in=games tags=bat,elastic,bounce,skill-toy,beach
   motion 1500

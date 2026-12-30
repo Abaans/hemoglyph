@@ -724,13 +724,14 @@ icon nodding-head in=people tags=yes,agree,approve,nod,up-and-down
 
 icon see-no-evil in=people tags=cover-eyes,monkey,wise-monkeys,blind-eye,embarrassed
   motion 2600
-  use faces-hands-monkey held
-  dot 10.75 13.75 .7 held
-  dot 13.25 13.75 .7 held
-  path M10.6 16.5C11.4 17.1 12.6 17.1 13.4 16.5 held
-  path M3.5 23L4.25 13V8.75A2 2 0 0 1 6.25 6.75H9.25A2 2 0 0 1 11.25 8.75V10A2 2 0 0 1 9.25 12H7.5L6.75 23z full over r=.3 w=0
-  key turn 0:0 .15:0 .28:-7:sine .5:-7 .62:0:out 1:0 about=5,22.5
-  path M20.5 23L19.75 13V8.75A2 2 0 0 0 17.75 6.75H14.75A2 2 0 0 0 12.75 8.75V10A2 2 0 0 0 14.75 12H16.5L17.25 23z full over r=.3 w=0 held
+  path M4.5 7A3 3 0 1 0 4.5 13M19.5 7A3 3 0 1 1 19.5 13 line held
+  path M4.5 13V9.5C4.5 5 7.5 2 12 2S19.5 5 19.5 9.5V14C19.5 18.5 16.5 22 12 22S4.5 18.5 4.5 14z body held
+  dot 10.9 15.4 .7 held
+  dot 13.1 15.4 .7 held
+  path M9 18.25C10.5 19.4 13.5 19.4 15 18.25 held
+  path M3.25 12.75L9.75 9.25 line over w=2.9
+  key turn 0:0 .15:0 .28:12:sine .5:12 .62:0:out 1:0 about=3.25,12.75
+  path M20.75 12.75L14.25 9.25 line over w=2.9 held
 
 icon hear-no-evil in=people tags=cover-ears,monkey,wise-monkeys,not-listening,noise
   motion 2400

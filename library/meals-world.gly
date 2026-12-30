@@ -806,27 +806,6 @@ icon onion-rings in=food tags=fried,snack,side,battered,calamari fit=auto
   circle 12 6.75 1.75 hole
   key y 0:0 .15:-1.5:throw .3:0:fall .38:-.4:throw .45:0:fall 1:0
 
-icon caprese in=food tags=salad,tomato,mozzarella,basil,italian fit=auto
-  motion 3000
-  circle 7.75 8.25 7 held
-  path M7.75 6.9C6.5 6.2 5.75 5.5 5.75 4.5a2 2 0 0 1 4 0c0 1-.75 1.7-2 2.4z full only=outline,duo w=0 about=7.75,8.25 held
-  dot 7.75 4.6 1.25 hole only=filled about=7.75,8.25 held
-  path M7.75 6.9C6.5 6.2 5.75 5.5 5.75 4.5a2 2 0 0 1 4 0c0 1-.75 1.7-2 2.4z full only=outline,duo w=0 turn=72 about=7.75,8.25 held
-  dot 7.75 4.6 1.25 hole only=filled turn=72 about=7.75,8.25 held
-  path M7.75 6.9C6.5 6.2 5.75 5.5 5.75 4.5a2 2 0 0 1 4 0c0 1-.75 1.7-2 2.4z full only=outline,duo w=0 turn=216 about=7.75,8.25 held
-  dot 7.75 4.6 1.25 hole only=filled turn=228 about=7.75,8.25 held
-  path M7.75 6.9C6.5 6.2 5.75 5.5 5.75 4.5a2 2 0 0 1 4 0c0 1-.75 1.7-2 2.4z full only=outline,duo w=0 turn=288 about=7.75,8.25 held
-  dot 7.75 4.6 1.25 hole only=filled turn=288 about=7.75,8.25 held
-  circle 16.25 16 7.25 over held
-  path M15.9 19.75C12.5 19.25 10.75 16.75 11.25 12.75 14.5 13.25 16.5 15.75 15.9 19.75z full only=outline,duo w=0
-  key turn 0:0 .25:-6 .6:4 .85:0 1:0 ease=sine about=16,20
-  path M17 19.75C16 16 17.5 13.25 21 12.25 22 15.75 20.75 19 17 19.75z full only=outline,duo w=0
-  key turn 0:0 .25:6 .6:-4 .85:0 1:0 ease=sine about=17,20
-  path M15.9 19.75C12.5 19.25 10.75 16.75 11.25 12.75 14.5 13.25 16.5 15.75 15.9 19.75z hole only=filled w=0 scale=.9 about=11.25,14
-  key turn 0:0 .25:-6 .6:4 .85:0 1:0 ease=sine about=16,20
-  path M17 19.75C16 16 17.5 13.25 21 12.25 22 15.75 20.75 19 17 19.75z hole only=filled w=0 scale=.85 about=21.5,14
-  key turn 0:0 .25:6 .6:-4 .85:0 1:0 ease=sine about=17,20
-
 icon roast-beef in=food tags=joint,sunday-roast,tied,meat,sliced fit=auto
   motion 2400
   path M3.25 17.5C2.25 11 5.5 8 11 8h2c5.5 0 8.75 3 7.75 9.5z r=1.5
@@ -876,12 +855,13 @@ icon shrimp-cocktail in=food tags=prawn-cocktail,appetizer,seafood,starter,glass
 
 icon salmon-steak in=food tags=fish,cutlet,seafood,grilled,omega fit=auto
   motion 2600
-  path M1.75 11.5C1.75 7 6 5 11 4.25S20 2.25 21.75 4.25 22.5 9.5 21 12 8 18.5 4.5 17.75 1.75 14 1.75 11.5z held
-  path M7 5.2C9.5 8.75 9.5 13 7.75 17.25M12 4C14.5 7 14.5 11 12.75 15.5M17 3C19.5 5.5 19.5 9.5 17.75 13.5 cut held
-  circle 17.5 17.75 4.75 over
-  key turn 0:0 .3:20:sine .6:0:sine 1:0
-  path M17.5 14.25V21.25M14.5 16L20.5 19.5M20.5 16L14.5 19.5 w=.8
-  key turn 0:0 .3:20:sine .6:0:sine 1:0 about=17.5,17.75
+  path M7.5 6.5C4 7.25 1.25 9.25 0 12C1.25 14.75 4 16.75 7.5 17.5z full r=.4 w=.5 held
+  dot 4.5 11 .9 cut held
+  path M11 6.25C12.75 6 14.5 6.25 16 7V17C14.5 17.75 12.75 18 11 17.75z body r=.6
+  key y 0:0 .15:0 .4:-2:sine .75:0:sine 1:0
+  dot 13.5 12 1.25
+  key y 0:0 .15:0 .4:-2:sine .75:0:sine 1:0
+  path M19.5 8.5L21.5 10 26 6.5C25 10 25 14 26 17.5L21.5 14 19.5 15.5z full r=.4 w=.5 held
 
 icon sardine-tin in=food tags=canned-fish,anchovies,tuna,can,preserved fit=auto
   motion 3000

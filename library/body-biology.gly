@@ -429,13 +429,14 @@ icon mitochondria in=science tags=mitochondrion,organelle,atp,energy,powerhouse
   path M5.12 12V10.25a1.375 1.375 0 0 1 2.75 0V14.5a1.375 1.375 0 0 0 2.75 0V9.5a1.375 1.375 0 0 1 2.75 0V14.5a1.375 1.375 0 0 0 2.75 0V9.5a1.375 1.375 0 0 1 2.75 0V12 turn=-20
   key tall 0:1 .25:.7:sine .5:1:sine .7:.85:sine .85:1:sine 1:1 about=12,12
 
-icon chloroplast in=science tags=photosynthesis,thylakoid,grana,organelle,plant
+icon chloroplast in=science tags=photosynthesis,thylakoid,grana,organelle,plant fit=auto
   motion 2800
-  ellipse 12 12 10.75 8.5 body held
-  line 7.75 12 16.25 12 held
-  path M6 8.75H9.5M6 12H9.5M6 15.25H9.5 w=1.35
+  path M1.5 1.5C10 .5 16.5 3 17.5 11.5 9 12.5 2 10 1.5 1.5z line held
+  line 1.5 1.5 9.5 7 line held
+  ellipse 14.75 16.75 9.5 7.25 body over held
+  path M9.25 13.5H12.5M9.25 16.75H12.5M9.25 20H12.5
   key fade 0:1 .1:1 .2:.35:sine .4:1:sine 1:1
-  path M14.5 8.75H18M14.5 12H18M14.5 15.25H18 w=1.35
+  path M17 13.5H20.25M17 16.75H20.25M17 20H20.25
   key fade 0:1 .25:1 .35:.35:sine .55:1:sine 1:1
 
 icon golgi-apparatus in=science tags=golgi-body,organelle,vesicle,secretion,cell
@@ -778,21 +779,21 @@ icon vibrio in=science tags=cholera,comma,bacteria,flagellum
 
 icon hydra in=science tags=polyp,cnidarian,tentacles,budding,pond
   motion 3400
-  path M9.5 22C9.5 17 9 14 9 11C9 8.75 10.25 7.75 12 7.75S15 8.75 15 11C15 14 14.5 17 14.5 22z body held
-  path M9.5 9C7.5 6.5 4 7.5 3.5 10.5S5 14 4 16.5 line w=.9
-  play sway by=5 about=9.5,9
-  path M10.75 8C10.25 4.5 7.5 5.25 6.25 2.75 line w=.9
-  play sway by=5 about=10.75,8
-  path M12 7.75C12.5 5 11.25 4 12 1 line w=.9
-  play sway by=4 about=12,7.75
-  path M13.25 8C13.75 4.5 16.5 5.25 17.75 2.75 line w=.9
-  play sway by=-5 about=13.25,8
-  path M14.5 9C16.5 6.5 20 7.5 20.5 10.5 line w=.9
-  play sway by=-5 about=14.5,9
-  path M14.75 17.5L18.25 15.5 line w=2
-  path M18.5 15.25L18.25 12.75M18.5 15.25L20.5 13.5M18.5 15.25L21.25 16 line w=.8
-  play pulse by=1.15 about=18.5,15.25
-  line 5.5 22.25 18.5 22.25 line held
+  path M8 22.5C10.5 19.5 8.5 16 9 13C9.25 11 10.5 10.25 12 10.25S14.75 11 15 13C15.5 16 13.5 19.5 16 22.5z body r=.4 held
+  path M9.25 11.75C7 11.5 7 9 5 8.75S3 6.5 1.25 6.25 line
+  play sway by=6 about=9.25,11.75
+  path M10.75 10.5C8.75 8.5 10.25 6.5 8.25 4.75S8 2.25 6.75 1.25 line
+  play sway by=5 about=10.75,10.5
+  path M13.25 10.5C15.25 8.5 13.75 6.5 15.75 4.75S16 2.25 17.25 1.25 line
+  play sway by=-5 about=13.25,10.5
+  path M14.75 11.75C17 11.5 17 9 19 8.75S21 6.5 22.75 6.25 line
+  play sway by=-6 about=14.75,11.75
+  circle 20 14.75 1.75
+  play rise by=1.5
+  dot 4 15.25 1.1
+  play rise by=1.5 delay=.4
+  dot 20.5 20.25 .9
+  play rise by=1.5 delay=.7
 
 icon virus-off in=health tags=virus-free,disinfected,no-virus,sterile
   motion 1800

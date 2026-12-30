@@ -25,16 +25,6 @@ part office-stationery-seesaw
   path M5 9V8a1 1 0 0 1 1-1h.75a1 1 0 0 1 1 1V9 line
   path M17.5 14C14.8 12.15 13.75 10.85 13.75 9.35A2 2 0 0 1 17.5 8.35A2 2 0 0 1 21.25 9.35C21.25 10.85 20.2 12.15 17.5 14z full w=0
 
-icon hole-punch in=office tags=perforator,puncher,paper,two-hole fit=auto
-  motion 2000
-  rect -.75 7 14 16 1.5 held
-  dot 3 11 1 held
-  dot 3 15 1 held
-  dot 3 19 1 held
-  path M7 9.5C7 8 8 7.5 9.5 7.5L15 7 24.75 .5 26 2.5 17.5 9.75 9.5 11z full over r=.8 w=.4
-  key turn 0:0 .15:0 .3:5:in .42:5 .6:0:sine 1:0 about=16,10
-  path M7 14C7 15.5 8 16 9.5 16L15 13.5 25 16.5 25.75 14.25 17.5 9.5 9.5 12.5z full over r=.8 w=.4 held
-
 icon staple in=office tags=wire,fasten,clinch,attach
   motion 2200
   key y 0:0 .15:-.8:sine .3:.6:fall .55:0:sine 1:0
@@ -268,15 +258,6 @@ icon laminator in=office tags=laminate,plastic,seal,sleeve
   rect 2.75 4.25 18.5 7 2
   dot 6.5 7.75 .9
   line 12.5 7.75 17.75 7.75
-
-icon paper-cutter in=office tags=guillotine,trimmer,blade,crop fit=auto
-  motion 2200
-  poly 1.75 21.5 15.5 21.5 21.75 12.5 8 12.5 r=.6 held
-  path M6 21.5L12 12.5M4.75 17H18.5 w=.8 held
-  path M21.75 12.5L8 2.5 line w=2.2
-  key turn 0:0 .15:3 .35:-8:in .5:-8 .7:3:sine 1:0 about=21.75,12.5
-  path M8.5 3L4 1.75 line w=3
-  key turn 0:0 .15:3 .35:-8:in .5:-8 .7:3:sine 1:0 about=21.75,12.5
 
 icon printing-calculator in=office tags=adding-machine,accounting,tape,sum
   motion 2400

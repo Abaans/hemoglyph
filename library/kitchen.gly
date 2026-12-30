@@ -295,15 +295,16 @@ icon cheese-slicer in=home tags=plane,cheese,shave,server fit=auto
 
 icon apple-corer in=home tags=apple,slicer,wedge,cutter fit=auto
   motion 2400
-  path M4.5 9.5C3.5 11 3 12.9 3 14.75C3 19.25 6 23.25 9 23.25 10.25 23.25 10.75 22.5 12 22.5S13.75 23.25 15 23.25C18 23.25 21 19.25 21 14.75 21 12.9 20.5 11 19.5 9.5z held
-  ellipse 12 6.5 9.25 5 over
-  key y 0:0 .15:-1.25:sine .4:.5:in .6:.5 .85:0:sine 1:0
-  path M12 1.5V11.5M4 4L20 9M20 4L4 9 w=.8
-  key y 0:0 .15:-1.25:sine .4:.5:in .6:.5 .85:0:sine 1:0
-  line 0 6.5 1.75 6.5 line w=2.8
-  key y 0:0 .15:-1.25:sine .4:.5:in .6:.5 .85:0:sine 1:0
-  line 22.25 6.5 24 6.5 line w=2.8
-  key y 0:0 .15:-1.25:sine .4:.5:in .6:.5 .85:0:sine 1:0
+  path M12 13.25c-1.2-.8-2.5-1.25-3.9-1.25-3 0-5.1 2.2-5.1 5.2 0 4.2 2.85 8.3 5.85 8.3 1.25 0 2-.7 3.15-.7s1.9.7 3.15.7c3 0 5.85-4.1 5.85-8.3 0-3-2.1-5.2-5.1-5.2-1.4 0-2.7.45-3.9 1.25z held
+  path M12 13.25V11 line held
+  ellipse 12 4.5 9.25 4.5
+  key y 0:0 .15:-1:sine .4:2.5:in .6:2.5 .85:0:sine 1:0
+  path M12 0V9M4.2 2.2L19.8 6.8M19.8 2.2L4.2 6.8 w=.8
+  key y 0:0 .15:-1:sine .4:2.5:in .6:2.5 .85:0:sine 1:0
+  line 0 4.5 1.75 4.5 line w=2.6
+  key y 0:0 .15:-1:sine .4:2.5:in .6:2.5 .85:0:sine 1:0
+  line 22.25 4.5 24 4.5 line w=2.6
+  key y 0:0 .15:-1:sine .4:2.5:in .6:2.5 .85:0:sine 1:0
 
 icon garlic-press in=home tags=crush,mince,clove,squeeze fit=auto
   motion 1900
@@ -320,15 +321,18 @@ icon garlic-press in=home tags=crush,mince,clove,squeeze fit=auto
 
 icon potato-masher in=home tags=mash,puree,utensil,crush fit=auto
   motion 1500
-  rect 10 -8 4 10 1.8 full w=0
+  rect 3 -7 18 4.5 2.25 full w=0
   play press by=1
-  path M12 1V5M2.25 13L4.25 8.5 7 5H17L19.75 8.5 21.75 13 line r=1.25 w=1.3
+  path M7 -3V7M17 -3V7 line w=1.2
   play press by=1
-  ellipse 12 13.5 10 3.5
+  path M2 7H22V11H2z full r=.8 w=0
   play press by=1
-  dot 7 13.5 1.1 repeat=3 step=5,0
+  path M5.5 9H18.5 cut only=outline,duo
   play press by=1
-  path M1.5 23.5C1.5 21 3.5 19.75 5.5 20.25 6.75 18.75 9.5 18.75 10.75 20 12.5 18.5 15.75 18.75 17 20.25 20 19.5 22.5 21 22.5 23.5z full r=.4 w=.5 held
+  path M3.5 14.5C1 16.5 1 20 4 21.5 6.5 22.75 9 22 12 22S17.5 22.75 20 21.5C23 20 23 16.5 20.5 14.5 line held
+  dot 8 17.5 .8 held
+  dot 15 18.5 .8 held
+  dot 12.5 16 .8 held
 
 icon nutcracker in=home tags=walnut,crack,nut,lever fit=auto
   motion 1900
@@ -665,19 +669,6 @@ icon rice-cooker in=home tags=rice,steam,asian,appliance fit=auto
   play rise by=2
   path M14.5 5c-.75-1 .75-1.75 0-2.75 line
   play rise by=2 delay=.4
-
-icon air-fryer in=home tags=fry,crispy,basket,appliance fit=auto
-  motion 2600
-  path M0 9A7 7 0 0 1 7 2 7 7 0 0 1 14 9V19.5A2.5 2.5 0 0 1 11.5 22H2.5A2.5 2.5 0 0 1 0 19.5z held
-  line 5 7.5 9 7.5 w=1.5 held
-  rect 8.5 14.5 14 7.5 1.75 full over w=0
-  key x 0:0 .15:0 .35:-2:sine .55:-2 .8:0:sine 1:0
-  line 22 17.5 24.2 17.5 line w=2
-  key x 0:0 .15:0 .35:-2:sine .55:-2 .8:0:sine 1:0
-  line 17.25 15 17.25 9.5 line w=1.4
-  key x 0:0 .15:0 .35:-2:sine .55:-2 .8:0:sine 1:0
-  line 20.6 15 20.6 11 line w=1.4
-  key x 0:0 .15:0 .35:-2:sine .55:-2 .8:0:sine 1:0
 
 icon toaster-oven in=home tags=mini-oven,bake,countertop,appliance fit=auto
   motion 2200
