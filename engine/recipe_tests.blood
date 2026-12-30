@@ -724,3 +724,13 @@ test "a surface cut out of a solid shows in every look" {
         assert d.ink.len() == 2 && d.ink[1].mode is .Cut
     }
 }
+
+priv fn crumbles(end: str) -> bool {
+    let l = one("  line 12 12 $end 12\n  circle 14 12 6 over full\n  dot 3 3\n")
+    codes(l.inspect(l.icons[0]).findings).contains("ink.crumb")
+}
+
+test "a crumb left by a shape in front is found, and a clear line or a dot is not one" {
+    // The end hides behind the circle, just peeps out of its clearing, then stands well clear.
+    assert !crumbles("9") && crumbles("6.5") && !crumbles("2")
+}

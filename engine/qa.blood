@@ -3,6 +3,8 @@ namespace hemoglyph
 
 /// How finely checks look: pixels per canvas side.
 const QA_SIZE: u64 = 96
+/// Ink smaller than this, in square units, is a leftover. The smallest dot in use covers more.
+const CRUMB: f64 = 0.35
 /// Side of the coverage grid that duplicate detection compares.
 pub const SIGNATURE: u64 = 24
 
@@ -209,7 +211,9 @@ priv fn Library.manners(l: Library, icon: Icon, mut r: Report) {
             let worn = false
             for layer in icon.layers { if layer.shape is .Use(name) && (name == badge || name == "mark-$state") { worn = true } }
             let how = if state == "off" { "use slash over" } else { "use $badge over at=6.5,6" }
-            if !worn { note(mut r, icon, .Warning, "badge.own", "shows its state in its own way", "draw `$base` as it is, then `$how`${if l.part("mark-$state") is .Some(_) { ". A sign in the middle of a shield or a circle is `use mark-$state`" } else { "" }}") }
+            // A door-lock is a kind of lock. Only a drawing made from the thing itself shows a state of it.
+            let kind = state == "lock" && !icon.layers.any(|x| if x.shape is .Use(name) { name == base } else { false })
+            if !worn && !kind { note(mut r, icon, .Warning, "badge.own", "shows its state in its own way", "draw `$base` as it is, then `$how`${if l.part("mark-$state") is .Some(_) { ". A sign in the middle of a shield or a circle is `use mark-$state`" } else { "" }}") }
         }
     }
     if icon.fit is .Drawn && f.size > 0.0 {
@@ -285,7 +289,7 @@ priv fn movement(d: Drawing, icon: Icon, w: f64, back: Affine, mut r: Report) {
         }
     }
     if far > 0.15 {
-        note(mut r, icon, .Warning, "motion.clip", "the motion runs ${short(far, 1)} units off the canvas at ${short(when, 2)} of the loop", "move less with `by=`, or make room for it with a smaller drawing")
+        note(mut r, icon, .Warning, "motion.clip", "${if which < icon.layers.len() { "`${icon.layers[which].text()}`" } else { "the motion" }} runs ${short(far, 1)} units off the canvas at ${short(when, 2)} of the loop", "move less with `by=`, or make room for it with a smaller drawing")
         if which < icon.layers.len() { r.findings[r.findings.len() - 1].line = icon.layers[which].line }
     }
     if !icon.once {
@@ -361,6 +365,21 @@ priv fn joints(d: Drawing, icon: Icon, w: f64, back: Affine, mut r: Report) {
     }
 }
 
+/// A scrap of ink too small to be meant, left where a shape in front cuts a line.
+priv fn crumb(p: Path) -> Option<Pt> {
+    let most: f64 = 0.0
+    for c in p.contours { let a = c.area(); if a.abs() > most.abs() { most = a } }
+    for i in 0..p.contours.len() {
+        let c = p.contours[i]
+        let a = c.area()
+        if a * most <= 0.0 || a.abs() >= CRUMB || a.abs() <= 0.002 { continue }
+        // Folding may leave a tiny loop inside solid ink, where nobody can see it.
+        let at = Path { contours: [c.clone()] }.bounds().center()
+        if winding(outline_points(Path { contours: [p.contours[j].clone() for j in 0..p.contours.len() if j != i] }), at) == 0 { return .Some(at) }
+    }
+    .None
+}
+
 /// Every check that needs only the icon itself.
 pub fn Library.inspect(l: Library, icon: Icon) -> Report {
     let r = Report { name: icon.name.clone() }
@@ -413,13 +432,27 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
         note(mut r, icon, .Error, "bounds.clip", "ink runs ${short(past, 2)} units off the canvas", "move it in, or add fit=auto")
     } else if over > 0.3 {
         note(mut r, icon, .Warning, "bounds.live", "ink runs ${short(over, 2)} units past the live area", "keep ink between ${short(edge, 2)} and ${short(f.grid - edge, 2)}")
+        // The mark that reaches furthest is the one to move.
+        let most: f64 = 0.0
+        for m in main.marks {
+            if m.halo || m.layer >= icon.layers.len() || m.path.is_empty() { continue }
+            let b = m.path.bounds()
+            let half = if m.dot || m.width == 0.0 { 0.0 } else { f.drawn() * m.width * 0.5 }
+            let out = std.f64.max(std.f64.max(edge - b.x0, edge - b.y0), std.f64.max(b.x1, b.y1) - f.grid + edge) + half
+            if out > most {
+                most = out
+                r.findings[r.findings.len() - 1].message = "`${icon.layers[m.layer].text()}` runs ${short(over, 2)} units past the live area"
+                r.findings[r.findings.len() - 1].line = icon.layers[m.layer].line
+            }
+        }
     }
     let reach = std.f64.max(real.w(), real.h())
     let side = if f.size == 0.0 { f.live } else { f.size }
     if reach < side * 0.62 { note(mut r, icon, .Warning, "optical.small", "the drawing spans only ${short(reach, 1)} of ${short(side, 0)} units", "enlarge it, or use fit=circle or fit=square") }
     let mid = f.center()
     let off = real.center().sub(mid)
-    if std.f64.max(off.x.abs(), off.y.abs()) > 0.8 { note(mut r, icon, .Warning, "optical.center", "the drawing sits ${short(off.x, 2)}, ${short(off.y, 2)} from the middle", "shift it, or add fit=auto") }
+    if std.f64.max(off.x.abs(), off.y.abs()) > 0.8 { note(mut r, icon, .Warning, "optical.center", "the drawing sits ${short(off.x, 2)}, ${short(off.y, 2)} from the middle", if icon.fit is .Auto { "one part reaches far out on its own: shorten it, or give the other side something" } else { "shift it, or add fit=auto" }) }
+    if crumb(outline.path) is .Some(p) { note(mut r, icon, .Warning, "ink.crumb", "a crumb of ink is left near ${written(back, p)}", "a shape in front cuts a line almost, but not quite, to its end: shorten that line, or move the shape") }
 
     // Openings that vanish as the lines get heavier.
     let widths = [w.width for w in f.weights]

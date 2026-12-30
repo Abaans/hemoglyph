@@ -429,6 +429,7 @@ It knows forces, joints, teeth, timing and a few things by name, such as rain, s
 | `feel.backwards` | A hand of a clock runs backwards. |
 | `feel.lockstep` | Drops or sparks move as one. |
 | `fold.mismatch` | The combined path does not match its layers. |
+| `ink.crumb` | A shape in front cuts a line almost to its end, and a scrap of ink is left over. |
 | `filled.sliver` | A cut leaves a crumb, a thin bridge, a long needle or a hairline of ink in the filled look. |
 | `duo.lost` | The duo look leaves out lines that the outline draws. Write `only=outline,duo` in place of `only=outline`. |
 | `filled.empty` | The filled look came out blank. |
