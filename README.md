@@ -52,7 +52,45 @@ hemoglyph build icons.gly -o dist --weights all
 - `sheet` draws a labelled contact sheet, so an agent can look at its work.
 - Every verb takes `--json` and answers with one object.
 
-`hemoglyph guide` prints the whole language and workflow. To teach an agent, copy [`skills/hemoglyph`](skills/hemoglyph) into its skills folder.
+`hemoglyph guide` prints the whole language and workflow.
+
+## For your agent
+
+One line installs the command, the 10,431 icons and a skill that teaches your agents to use them:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh
+```
+
+Then ask Claude Code, Codex, Cursor or Gemini CLI for an icon, in any project. The skill tells the agent to look in the library first, to draw what is missing, and to look at its own work before it calls an icon finished. If you have the command already, `hemoglyph skill install` adds the skill alone.
+
+### Icons that match, every time
+
+![Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match](docs/images/consistency.png)
+
+Ask a model for one SVG and it may look fine. Ask for ten and the styles drift. The top row is one model, one prompt an icon, with the first answers unedited. Nothing tells the model that they do not belong together.
+
+With Hemoglyph the agent writes a recipe, and the engine measures it. `apply --strict` does not save an icon that breaks a rule of the family, on line weight, size, gaps, balance or motion. It names the line and the fix, and the agent tries again. The same recipe always gives the same file. Every icon comes in three looks and any weight, and it can move.
+
+What a check cannot judge is whether a drawing looks like its name, so the skill makes the agent look at a sheet of its work.
+
+### Headless, or over MCP
+
+Every verb works without a window and never asks a question, so it fits a script, a build server or an agent. `bundled` stands for the icons that come with the command:
+
+```sh
+hemoglyph list bundled bell
+hemoglyph render bundled bell --format motion --play hover -o bell.svg
+```
+
+`hemoglyph mcp` serves the same work as tools, on stdin and stdout. `icon_apply` is always strict, and `icon_sheet` hands the picture straight to the model.
+
+```sh
+claude mcp add hemoglyph -- hemoglyph mcp
+codex mcp add hemoglyph -- hemoglyph mcp
+```
+
+Any other client takes the command `hemoglyph` with the argument `mcp`.
 
 ## Icons that move
 
@@ -83,11 +121,13 @@ The picture above is one SVG file made from the engine's own exports. It respect
 
 **Mac app.** Download the zip from the [latest release](https://github.com/Abaans/hemoglyph/releases/latest) and move Hemoglyph to Applications. It needs macOS 14 on Apple silicon. The app is not notarized by Apple, so the first time macOS blocks it. Open System Settings, Privacy & Security, and choose Open Anyway.
 
-**Command.** The app carries it:
+**Command.** For macOS on Apple silicon and Linux on x86-64, with the icons and the [agent skill](#for-your-agent):
 
 ```sh
-ln -s /Applications/Hemoglyph.app/Contents/MacOS/hemoglyph /usr/local/bin/hemoglyph
+curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh
 ```
+
+It writes to `~/.local`, and to the skills folders `~/.claude/skills` and `~/.agents/skills`. Put `HEMOGLYPH_SKILL=0` before `sh` to leave your agents alone. The Mac app carries the command too, at `Hemoglyph.app/Contents/MacOS/hemoglyph`.
 
 **From source.** Install [Blood](https://blood-lang.org) 0.0.26, then:
 
@@ -114,7 +154,7 @@ The 10,431 icons are different drawings. Looks and weights are never counted as 
 
 ## Limits
 
-- This is version 0.5. The recipe language may still change.
+- This is version 0.6. The recipe language may still change.
 - SVG import skips style sheets, masks and gradients, and says so.
 - The library leaves out logos and brand marks.
 - Some drawings are weaker than others. [Tell us which](https://github.com/Abaans/hemoglyph/issues/new?template=icon.yml).

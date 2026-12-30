@@ -1,13 +1,17 @@
-/// The guide that `hemoglyph guide` prints, and the program that brings it up to date.
+/// The guide that `hemoglyph guide` prints and the skill that `hemoglyph skill` installs, and the program that brings both up to date.
 namespace hemoglyph.cli.guide
 
 /// The source text of `guide_text.blood` for one version of the guide.
 pub fn source(guide: str) -> str { "/// Generated from docs/guide.md by `blood run hemoglyph.cli.guide.main`.\nnamespace hemoglyph.cli\n\npub const GUIDE: str = r##\"$guide\"##\n" }
 
-/// Copies docs/guide.md into the command. Run it from the repository root after editing the guide.
+/// The source text of `skill_text.blood` for one version of the skill.
+pub fn skill_source(skill: str) -> str { "/// Generated from skills/hemoglyph/SKILL.md by `blood run hemoglyph.cli.guide.main`.\nnamespace hemoglyph.cli\n\npub const SKILL: str = r##\"$skill\"##\n" }
+
+/// Copies docs/guide.md and the skill into the command. Run it from the repository root after editing the guide.
 pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio } {
     try {
         std.sys.write_text("cli/guide_text.blood", source(std.sys.Fs.read_text("docs/guide.md")?))?
+        std.sys.write_text("cli/skill_text.blood", skill_source(std.sys.Fs.read_text("skills/hemoglyph/SKILL.md")?))?
         0
     } catch {
         std.sys.IoError { path, kind } => {
@@ -15,7 +19,7 @@ pub fn main() -> u8 needs { std.sys.Fs, std.sys.Stdio } {
             2
         }
         _ => {
-            std.sys.Stdio.eprintln("docs/guide.md is not UTF-8 text")
+            std.sys.Stdio.eprintln("docs/guide.md or the skill is not UTF-8 text")
             2
         }
     }

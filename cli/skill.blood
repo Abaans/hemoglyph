@@ -1,0 +1,95 @@
+/// `hemoglyph skill`: teaches the agents on this computer to use Hemoglyph. And `bundled`, the library that comes with the command.
+namespace hemoglyph.cli
+
+@derive(cli.Command)
+pub struct SkillOpts {
+    @cli.Command(positional: true, value_name: "install", help: "Write it where your agents look; without it the skill is printed")
+    action: Option<str>,
+    @cli.Command(help: "Only for the project in this folder")
+    project: bool = false,
+    @cli.Command(help: "Replace a skill of this name that somebody else wrote")
+    force: bool = false,
+    json: bool = false,
+}
+@derive(cli.Command)
+pub struct McpOpts {}
+@derive(cli.Command)
+pub struct WhereOpts { json: bool = false }
+
+@derive(std.Json)
+pub struct SkillOut { pub ok: bool, pub files: Vec<str>, pub agents: Vec<str>, pub mcp: Vec<str> }
+@derive(std.Json)
+pub struct WhereOut { pub ok: bool, pub library: str }
+
+/// Claude Code reads its own folder. The others share one.
+const SKILL_HOMES: [(str, str); 2] = [(".claude/skills", "Claude Code"), (".agents/skills", "Codex, Cursor, Gemini CLI and others")]
+const SKILL_MARK: str = "name: hemoglyph\n"
+
+priv fn skill(o: SkillOpts) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { hemoglyph.store.Refused } {
+    let .Some(action) = o.action else {
+        if o.json { say_json(TextOut { ok: true, text: SKILL }) } else { say(SKILL) }
+        return 0
+    }
+    if action != "install" { fail refuse("`$action` is not something the skill can do; use `hemoglyph skill install`") }
+    let root = if o.project { "." } else { std.sys.Env.var("HOME") ?? "" }
+    if root.is_empty() { fail refuse("HOME is not set, so there is no place for the skill; use --project to install it in this folder") }
+    let files = install_skill(root, o.force)?
+    let agents: Vec<str> = [who.clone() for (_, who) in SKILL_HOMES]
+    let mcp: Vec<str> = ["claude mcp add hemoglyph -- hemoglyph mcp", "codex mcp add hemoglyph -- hemoglyph mcp"]
+    if o.json { say_json(SkillOut { ok: true, files, agents, mcp }); return 0 }
+    for i in 0..files.len() { say("${agents[i]}\n  ${files[i]}\n") }
+    say("Now ask your agent for an icon. It needs nothing else.\nIf you would rather connect it over MCP:\n")
+    for m in mcp { say("  $m\n") }
+    0
+}
+
+/// Writes the skill into every agent's folder under `root`, and says where.
+priv fn install_skill(root: str, force: bool) -> Vec<str> needs { std.sys.Fs } fails { hemoglyph.store.Refused } {
+    // Look at every place first, so that either all of them are written or none is.
+    for (dir, _) in SKILL_HOMES {
+        let file = "$root/$dir/hemoglyph/SKILL.md"
+        if !((try std.sys.Fs.exists(file)).ok() ?? false) || force { continue }
+        let old = (try std.sys.Fs.read_text(file)).ok() ?? ""
+        if !old.contains(SKILL_MARK) { fail refuse("`$file` holds another skill; move it away, or use --force to replace it") }
+    }
+    let files: Vec<str> = []
+    for (dir, _) in SKILL_HOMES {
+        let at = "$root/$dir/hemoglyph"
+        try { std.sys.Fs.make_dir_all(at)? } catch { std.sys.IoError { kind, .. } => fail hemoglyph.store.cannot("make", at, kind) }
+        hemoglyph.store.write_whole("$at/SKILL.md", SKILL)?
+        files.push("$at/SKILL.md")
+    }
+    files
+}
+
+/// Where the library that comes with the command is: named by HEMOGLYPH_LIBRARY, inside the app, or beside an installed command.
+priv fn bundled() -> str needs { std.sys.Env, std.sys.Fs } fails { hemoglyph.store.Refused } {
+    let tried: Vec<str> = []
+    if std.sys.Env.var("HEMOGLYPH_LIBRARY") is .Some(p) { if !p.is_empty() { tried.push(p.clone()) } }
+    let me = std.text.from_utf8_lossy(std.sys.Env.arg0_bytes() ?? std.bytes.Bytes.new())
+    let names: Vec<str> = []
+    if me.contains("/") { names.push(me.clone()) } else if !me.is_empty() { for d in (std.sys.Env.var("PATH") ?? "").split(":") { if !d.is_empty() { names.push("$d/$me") } } }
+    for n in names {
+        if !((try std.sys.Fs.exists(n)).ok() ?? false) { continue }
+        let .Some(real) = (try std.sys.Fs.resolve(n)).ok() else { continue }
+        let dir = std.path.parent(real) ?? "."
+        for beside in ["../Resources/library", "../share/hemoglyph/library", "../library"] { tried.push("$dir/$beside") }
+        break
+    }
+    for p in tried { if (try std.sys.Fs.exists("$p/library.gly")).ok() ?? false { return (try std.sys.Fs.resolve(p)).ok() ?? p.clone() } }
+    fail refuse("the library that comes with Hemoglyph is not beside the command; set HEMOGLYPH_LIBRARY to its folder")
+}
+
+priv fn where_is(o: WhereOpts) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio } fails { hemoglyph.store.Refused } {
+    let library = bundled()?
+    if o.json { say_json(WhereOut { ok: true, library }) } else { say("$library\n") }
+    0
+}
+
+/// The path a verb was given, where `bundled` stands for the library that comes with the command.
+priv fn from_library(given: str) -> str needs { std.sys.Env, std.sys.Fs } fails { hemoglyph.store.Refused } { if given == "bundled" { bundled()? } else { given.clone() } }
+/// The same for a verb that would change it. The bundled library is for reading.
+priv fn to_library(given: str) -> str fails { hemoglyph.store.Refused } {
+    if given == "bundled" { fail refuse("the bundled library is for reading; start your own with `hemoglyph new icons.gly`, and copy a recipe over with `hemoglyph show bundled NAME`") }
+    given.clone()
+}

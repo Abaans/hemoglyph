@@ -20,8 +20,14 @@ jobs:
       - run: build/hemoglyph check library --strict
       - run: build/hemoglyph fmt library --check
       - run: build/hemoglyph build library -o build/set --formats svg,motion,png,lottie,sprite --json
+      - run: scripts/pack.sh build/hemoglyph linux-x86_64
+      # The installer and the MCP server, the way somebody meets them.
+      - run: HEMOGLYPH_FROM="file://$PWD/dist" HEMOGLYPH_PREFIX="$RUNNER_TEMP/in" sh install.sh
+      - run: test -s ~/.claude/skills/hemoglyph/SKILL.md && test -s ~/.agents/skills/hemoglyph/SKILL.md
+      - run: |
+          echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"icon_sheet","arguments":{"library":"bundled","only":"bell,"}}}' | "$RUNNER_TEMP/in/bin/hemoglyph" mcp | grep -q '"image/png"'
       - uses: actions/upload-artifact@v4
-        with: { name: hemoglyph-linux-x86_64, path: build/hemoglyph }
+        with: { name: hemoglyph-linux-x86_64, path: dist/ }
 
   # One job for everything on the Mac, because Mac runners can take long to arrive.
   mac:

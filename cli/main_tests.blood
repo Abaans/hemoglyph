@@ -4,7 +4,7 @@ namespace hemoglyph.cli
 priv fn sweep(move dir: std.r#test.TempDir) needs { std.sys.Fs } { let _ = try dir.close() }
 
 /// Run one command line, split at spaces, with `@` standing for the test folder.
-priv fn type_in(dir: str, line: str) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } {
+priv fn type_in(dir: str, line: str) -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } {
     answer([std.bytes.Bytes.from_vec(std.bytes.of_str(w.replace("@", dir))) for w in line.split(" ")])
 }
 
@@ -30,12 +30,12 @@ test "every verb exits as the guide says, with one JSON object" {
             (0, "guide"), (0, "check @/ok.gly"), (0, "list @/ok.gly"), (0, "list @/ok.gly zebra"), (0, "show @/ok.gly bell"),
             (0, "render @/ok.gly bell"), (0, "render @/ok.gly bell --format png -o @/b.png"), (0, "build @/ok.gly -o @/dist"),
             (0, "sheet @/ok.gly -o @/sheet.png"), (0, "fmt @/ok.gly --check"), (0, "new @/new/lib.gly"), (0, "bench @/ok.gly --runs 1"),
-            (0, "import @/ok.gly @/a.svg"), (0, "rename @/ok.gly bell chime"), (0, "remove @/ok.gly chime"),
+            (0, "import @/ok.gly @/a.svg"), (0, "rename @/ok.gly bell chime"), (0, "remove @/ok.gly chime"), (0, "skill"),
             (1, "check @/bad.gly"), (1, "build @/bad.gly -o @/dist2"), (1, "render @/bad.gly bad"),
             (2, "check @/none.gly"), (2, "show @/ok.gly nope"), (2, "render @/ok.gly nope"), (2, "check @/ok.gly --only zebra"),
             (2, "check"), (2, "nope"), (2, "check @/ok.gly --bogus"), (2, "build @/ok.gly -o @/file/dist"), (2, "build @/ok.gly --formats pdf"),
             (2, "render @/ok.gly a --color red"), (2, "render @/ok.gly a --format png"), (2, "new @/ok.gly"), (2, "new @/x.gly --name a#b"),
-            (2, "import @/ok.gly @/none.svg"), (2, "rename @/ok.gly a Bad_Name"), (2, "remove @/ok.gly nope"),
+            (2, "import @/ok.gly @/none.svg"), (2, "rename @/ok.gly a Bad_Name"), (2, "remove @/ok.gly nope"), (2, "skill uninstall"), (2, "remove bundled bell"), (2, "fmt bundled"),
         ]
         for (code, line) in cases {
             std.sys.Stdio.Capture.clear_stdout()
@@ -130,5 +130,36 @@ test "the built-in guide is docs/guide.md, and its recipes are clean" {
         let got = hemoglyph.store.read(recipes)
         assert std.text.join(["${f.code} line ${f.line}: ${f.message}" for f in got.findings], "\n") == ""
         assert got.library.icons.len() >= 10
+    }
+}
+
+test "the built-in skill is skills/hemoglyph/SKILL.md" {
+    provide { std.sys.SystemFs } {
+        // When this fails, run: blood run hemoglyph.cli.guide.main
+        assert SKILL == std.sys.Fs.read_text("skills/hemoglyph/SKILL.md")?
+        assert SKILL.contains(SKILL_MARK)
+    }
+}
+
+test "the skill goes to every agent, and never over somebody else's" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.sys.Stdio.Capture } {
+        let dir = std.r#test.TempDir.with_prefix("gly")?
+        defer sweep(move dir)
+        let at = dir.path().clone()
+        let first = install_skill(at, false)?
+        assert first.len() == 2
+        for f in first { assert std.sys.Fs.read_text(f)? == SKILL }
+        // Installing again brings it up to date.
+        std.sys.write_text(first[0], "---\nname: hemoglyph\n---\nold\n")?
+        assert install_skill(at, false)?.len() == 2
+        assert std.sys.Fs.read_text(first[0])? == SKILL
+        // A file that is not ours stops both, before either is touched.
+        std.sys.write_text(first[0], "---\nname: hemoglyph\n---\nold\n")?
+        std.sys.write_text(first[1], "mine")?
+        assert (try install_skill(at, false)).is_err()
+        assert std.sys.Fs.read_text(first[1])? == "mine"
+        assert std.sys.Fs.read_text(first[0])? != SKILL
+        assert install_skill(at, true)?.len() == 2
+        assert std.sys.Fs.read_text(first[1])? == SKILL
     }
 }

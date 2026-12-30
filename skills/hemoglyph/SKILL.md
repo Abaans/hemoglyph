@@ -1,19 +1,36 @@
 ---
 name: hemoglyph
-description: Draw, edit, check and export icons with the hemoglyph command. Use when asked to make an icon or an icon set, add to or change a .gly library, turn SVG icons into editable recipes, or export icons as SVG, PNG, animated SVG, animated PNG, Lottie or a sprite.
+description: Find, draw, animate, check and export icons with the hemoglyph command, so that every icon of a set follows the same design rules. Use when a page, app or document needs an icon, when asked to make an icon or an icon set, to animate one, to add to or change a .gly library, to turn SVG icons into editable recipes, or to export icons as SVG, PNG, animated SVG, animated PNG, Lottie or a sprite.
 ---
 
 # Hemoglyph
 
 Hemoglyph makes icons from recipes, which are plain text with one shape per line. You draw each icon once, as lines on a 24 unit canvas. The engine derives the outline, filled and duo looks, every weight, the motion and the exports.
 
-Run `hemoglyph guide` first and read all of it. It holds the shapes, modifiers, finding codes and options. This page does not repeat them.
+It runs without a window and never asks a question. Do not draw icon paths by hand or make them up as raw SVG when this command is here: a recipe is measured against the family rules before it is saved, and raw SVG is not.
 
-If the command is missing and you are in the Hemoglyph repository, build it:
+If the command is missing, ask the user before you install it. This is the whole installation, for macOS on Apple silicon and Linux on x86-64:
 
 ```sh
-blood build hemoglyph.cli.main --opt 1 --lto thin -o build/hemoglyph
+curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh
 ```
+
+If `hemoglyph` is connected as an MCP server, the `icon_*` tools do the same work as the verbs below.
+
+## When somebody just needs an icon
+
+10,431 finished icons come with the command, and every one is animated. Look there first. `bundled` stands for that library wherever a verb asks for one:
+
+```sh
+hemoglyph list bundled bell
+hemoglyph render bundled bell -o bell.svg
+hemoglyph render bundled bell --format motion --play hover -o bell.svg
+hemoglyph render bundled bell --look filled --weight bold --format png --size 256 -o bell.png
+```
+
+Take every icon of one product from the same library, in one look and one weight. When the icon you need is not there, draw it in a library of your own, as below. `hemoglyph show bundled NAME` prints a recipe to start from.
+
+Before you draw, run `hemoglyph guide` and read all of it. It holds the shapes, modifiers, finding codes and options. This page does not repeat them.
 
 ## The loop
 

@@ -1,0 +1,203 @@
+/// `hemoglyph mcp`: the same verbs for agents that speak the Model Context Protocol.
+///
+/// One JSON-RPC message to a line on stdin, one answer to a line on stdout, until stdin closes.
+/// A tool call becomes a command line and runs through `answer`, so an agent gets the
+/// same checks and the same JSON whichever way it asks.
+namespace hemoglyph.cli
+
+/// Versions of the protocol this server answers with; the first is the newest.
+const MCP_VERSIONS: [str; 4] = ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05"]
+const MCP_LINE: u64 = 64000000
+
+/// One thing a tool can be told: its name, its JSON type and what it means.
+priv struct Slot { pub name: str, pub kind: str, pub about: str, pub must: bool = false }
+/// A tool: the verb it runs, the slots that stand alone on the line, and those written as options.
+priv struct Tool { pub name: str, pub verb: str, pub about: str, pub reads: bool, pub alone: Vec<Slot>, pub options: Vec<Slot> }
+
+priv fn library_slot() -> Slot { Slot { name: "library", kind: "string", about: "A .gly file, a folder of them, or `bundled` for the 10,431 icons that come with Hemoglyph", must: true } }
+priv fn only_slot() -> Slot { Slot { name: "only", kind: "string", about: "Only icons that match these words, or a comma list of exact names" } }
+
+priv fn tools() -> Vec<Tool> {
+    let weight = Slot { name: "weight", kind: "string", about: "A weight of the library, or a number of units" }
+    let play = Slot { name: "play", kind: "string", about: "When a motion svg moves: loop, hover or press" }
+    let icon = Slot { name: "icon", kind: "string", about: "The icon's name", must: true }
+    [
+        Tool { name: "icon_guide", verb: "guide", reads: true, about: "The recipe language and the workflow. Read it once before you draw.", alone: [], options: [] }
+        Tool { name: "icon_search", verb: "list", reads: true, about: "Find icons by name, tag or group. Look here first: the bundled library may already hold what you need.", alone: [library_slot(), Slot { name: "words", kind: "string", about: "Every word must match, so search for one thing at a time; leave it out to list everything" }], options: [] }
+        Tool { name: "icon_show", verb: "show", reads: true, about: "The recipe and the SVG of one icon.", alone: [library_slot(), icon.clone()], options: [] }
+        Tool { name: "icon_new_library", verb: "new", reads: false, about: "Start a library file with its family rules.", alone: [Slot { name: "file", kind: "string", about: "Where to create it, such as icons.gly", must: true }], options: [Slot { name: "name", kind: "string", about: "Library name, one word" }] }
+        Tool { name: "icon_apply", verb: "apply", reads: false, about: "Add or replace icons from recipe text. Every icon is checked against the family rules, and nothing is saved while one breaks them.", alone: [library_slot()], options: [Slot { name: "into", kind: "string", about: "Put new icons in this file of the library" }, Slot { name: "dry-run", kind: "boolean", about: "Check and report without saving" }] }
+        Tool { name: "icon_check", verb: "check", reads: true, about: "Measure every icon against the family rules. Each finding names a line and a fix.", alone: [library_slot()], options: [only_slot()] }
+        Tool { name: "icon_feel", verb: "feel", reads: true, about: "Say in words what a human would see move, and what looks wrong about it.", alone: [library_slot()], options: [only_slot()] }
+        Tool { name: "icon_sheet", verb: "sheet", reads: true, about: "Draw icons on one labelled picture, so you can look at them. Do this before you call an icon finished.", alone: [library_slot()], options: [only_slot(), Slot { name: "looks", kind: "string", about: "Any of outline,filled,duo" }, weight.clone(), Slot { name: "limit", kind: "integer", about: "Draw at most this many, 48 if you leave it out" }, Slot { name: "skip", kind: "integer", about: "Skip this many icons" }, Slot { name: "moments", kind: "integer", about: "Draw icons that move at this many moments of their motion" }, Slot { name: "dark", kind: "boolean", about: "Light icons on dark" }] }
+        Tool { name: "icon_render", verb: "render", reads: false, about: "One icon as svg, motion, png, apng, lottie or path. Text comes back in `body`, a png as a picture. Name `out` to write a file.", alone: [library_slot(), icon], options: [Slot { name: "format", kind: "string", about: "svg, motion, png, apng, lottie or path" }, Slot { name: "look", kind: "string", about: "outline, filled or duo" }, weight, Slot { name: "size", kind: "integer", about: "Pixels" }, Slot { name: "color", kind: "string", about: "Six hex digits, for png and apng" }, play.clone(), Slot { name: "out", kind: "string", about: "Write the file here" }] }
+        Tool { name: "icon_build", verb: "build", reads: false, about: "Export the library to a folder.", alone: [library_slot()], options: [Slot { name: "out", kind: "string", about: "Output folder", must: true }, Slot { name: "formats", kind: "string", about: "Any of svg,motion,png,apng,lottie,sprite" }, Slot { name: "looks", kind: "string", about: "Any of outline,filled,duo" }, Slot { name: "weights", kind: "string", about: "Weight names, or all" }, Slot { name: "sizes", kind: "string", about: "Pixel sizes for png and apng" }, only_slot(), play] }
+    ]
+}
+
+/// Text as a JSON string, quotes and all.
+priv fn quoted(s: str) -> str { std.json.encode(s) }
+
+priv fn schema(t: Tool) -> str {
+    let all = t.alone.clone()
+    for s in t.options { all.push(s.clone()) }
+    if t.verb == "apply" { all.push(Slot { name: "recipes", kind: "string", about: "Recipe text, one or more `icon` blocks", must: true }) }
+    let fields = std.text.join(["${quoted(key_of(s))}:{\"type\":${quoted(s.kind)},\"description\":${quoted(s.about)}}" for s in all], ",")
+    let must = std.text.join([quoted(key_of(s)) for s in all if s.must], ",")
+    "{\"type\":\"object\",\"properties\":{$fields},\"required\":[$must],\"additionalProperties\":false}"
+}
+/// JSON keys use underscores where the command line has dashes.
+priv fn key_of(s: Slot) -> str { s.name.replace("-", "_") }
+
+priv fn tool_list() -> str {
+    let rows = ["{\"name\":${quoted(t.name)},\"description\":${quoted(t.about)},\"inputSchema\":${schema(t)},\"annotations\":{\"readOnlyHint\":${t.reads},\"openWorldHint\":false}}" for t in tools()]
+    "{\"tools\":[${std.text.join(rows, ",")}]}"
+}
+
+priv fn member(v: std.json.Value, name: str) -> Option<std.json.Value> {
+    if v is .Object { keys, values } { for i in 0..keys.len() { if keys[i] == name { return .Some(values[i].clone()) } } }
+    .None
+}
+/// A value as one word of a command line, or nothing when it is null, false or empty.
+priv fn word(v: std.json.Value) -> Option<str> {
+    match v {
+        .Str { value } => if value.is_empty() { .None } else { .Some(value.clone()) }
+        .Number { value: _ } => .Some(std.json.encode(v))
+        .Bool { value } => if value { .Some("true") } else { .None }
+        _ => .None
+    }
+}
+priv fn text_at(v: std.json.Value, name: str) -> str { if member(v, name) is .Some(x) { word(x) ?? "" } else { "" } }
+
+/// The command line for a call, or what is wrong with it.
+priv struct Line { pub words: Vec<str>, pub wrong: str }
+priv fn line_for(t: Tool, given: std.json.Value) -> Line {
+    let known = [key_of(s) for s in t.alone]
+    for s in t.options { known.push(key_of(s)) }
+    if t.verb == "apply" { known.push("recipes") }
+    if given is .Object { keys, .. } { for i in 0..keys.len() { if !known.contains(keys[i]) { return Line { words: [], wrong: "`${t.name}` has no `${keys[i]}`; it takes ${std.text.join(known, ", ")}" } } } }
+    let words: Vec<str> = [t.verb.clone(), "--json"]
+    for s in t.options {
+        let w = text_at(given, key_of(s))
+        if w.is_empty() { if s.must { return Line { words: [], wrong: "`${key_of(s)}` is missing: ${s.about}" } }; continue }
+        words.push(if s.kind == "boolean" { "--${s.name}" } else { "--${s.name}=$w" })
+    }
+    if t.verb is "apply" | "check" { words.push("--strict") }
+    if t.verb == "sheet" && text_at(given, "limit").is_empty() { words.push("--limit=48") }
+    let alone: Vec<str> = []
+    for s in t.alone {
+        let w = text_at(given, key_of(s))
+        if w.is_empty() { if s.must { return Line { words: [], wrong: "`${key_of(s)}` is missing: ${s.about}" } }; continue }
+        alone.push(w)
+    }
+    words.push("--")
+    for w in alone { words.push(w.clone()) }
+    Line { words, wrong: "" }
+}
+
+const B64: str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+priv fn base64(b: [u8]) -> str {
+    let map: [u8] = B64
+    let out: Vec<u8> = []
+    let i: u64 = 0
+    while i < b.len() {
+        let left = b.len() - i
+        let n = b[i].to_u64() * 65536 + (if left > 1 { b[i + 1].to_u64() * 256 } else { 0 }) + (if left > 2 { b[i + 2].to_u64() } else { 0 })
+        out.push(map[n / 262144])
+        out.push(map[n / 4096 % 64])
+        out.push(if left > 1 { map[n / 64 % 64] } else { '=' })
+        out.push(if left > 2 { map[n % 64] } else { '=' })
+        i += 3
+    }
+    std.text.from_utf8_lossy(out)
+}
+
+priv fn said(text: str, picture: str, bad: bool) -> str {
+    let image = if picture.is_empty() { "" } else { ",{\"type\":\"image\",\"mimeType\":\"image/png\",\"data\":\"$picture\"}" }
+    "{\"content\":[{\"type\":\"text\",\"text\":${quoted(text)}}$image],\"isError\":$bad}"
+}
+
+/// Runs one tool. A picture goes through a file of its own, which is gone again afterwards.
+priv fn call(name: str, given: std.json.Value, turn: u64) -> str needs { std.sys.Env, std.sys.Fs, std.tasks.Tasks } {
+    let all = tools()
+    let found: Option<Tool> = .None
+    for t in all { if t.name == name { found = .Some(t.clone()) } }
+    let .Some(t) = found else { return said("there is no tool named `$name`; try ${std.text.join([x.name.clone() for x in all], ", ")}", "", true) }
+    let line = line_for(t, given)
+    if !line.wrong.is_empty() { return said(line.wrong, "", true) }
+    let picture = ""
+    if t.verb == "sheet" || (t.verb == "render" && text_at(given, "format") is "png" | "apng" && text_at(given, "out").is_empty()) {
+        let dir = try { std.r#test.TempDir.with_prefix("hemoglyph")? } catch { _ => return said("there is no folder for temporary files", "", true) }
+        picture = "${dir.path()}/$turn.png"
+        let words: Vec<str> = [t.verb.clone(), "--out=$picture"]
+        for w in line.words[1..] { words.push(w.clone()) }
+        let (code, text) = spoken(words, "")
+        let data = if code == 0 { base64((try std.sys.Fs.read(picture)).ok() ?? []) } else { "" }
+        let _ = try dir.close()
+        return said(text.replace(picture, "the picture below"), data, code != 0)
+    }
+    let (code, text) = spoken(line.words, text_at(given, "recipes"))
+    said(text, "", code != 0)
+}
+
+/// One command line with its input, and what it printed.
+priv fn spoken(words: Vec<str>, input: str) -> (u8, str) needs { std.sys.Env, std.sys.Fs, std.tasks.Tasks } {
+    provide { std.sys.Stdio.Capture } {
+        std.sys.Stdio.Capture.feed_text(input)
+        let code = answer([std.bytes.Bytes.from_vec(std.bytes.of_str(w)) for w in words])
+        (code, (try std.sys.Stdio.Capture.stdout_text()).ok() ?? "")
+    }
+}
+
+priv fn reply(id: str, body: str) -> str { "{\"jsonrpc\":\"2.0\",\"id\":$id,\"result\":$body}\n" }
+priv fn refusal(id: str, code: i64, why: str) -> str { "{\"jsonrpc\":\"2.0\",\"id\":$id,\"error\":{\"code\":$code,\"message\":${quoted(why)}}}\n" }
+
+/// The answer to one message, or nothing for a notification.
+pub fn mcp_answer(line: str, turn: u64) -> str needs { std.sys.Env, std.sys.Fs, std.tasks.Tasks } {
+    let .Some(m) = (try std.json.decode_value_bytes(std.bytes.of_str(line), 64)).ok() else { return refusal("null", -32700, "that line is not JSON") }
+    if !(m is .Object { .. }) { return refusal("null", -32600, "a message is one JSON object") }
+    let method = text_at(m, "method")
+    let .Some(given_id) = member(m, "id") else { return "" }
+    let id = std.json.encode(given_id)
+    if method.is_empty() { return if member(m, "result") is .Some(_) || member(m, "error") is .Some(_) { "" } else { refusal(id, -32600, "the message names no method") } }
+    let params = member(m, "params") ?? std.json.Value.Null
+    match method {
+        "initialize" => {
+            let asked = text_at(params, "protocolVersion")
+            let version = if [true for v in MCP_VERSIONS if v == asked].len() > 0 { asked } else { MCP_VERSIONS[0].clone() }
+            reply(id, "{\"protocolVersion\":${quoted(version)},\"capabilities\":{\"tools\":{}},\"serverInfo\":{\"name\":\"hemoglyph\",\"title\":\"Hemoglyph\",\"version\":\"$VERSION\"},\"instructions\":${quoted(MCP_HOW)}}")
+        }
+        "ping" => reply(id, "{}")
+        "tools/list" => reply(id, tool_list())
+        "tools/call" => {
+            let name = text_at(params, "name")
+            reply(id, call(name, member(params, "arguments") ?? std.json.Value.Null, turn))
+        }
+        _ => refusal(id, -32601, "there is no method `$method`")
+    }
+}
+const MCP_HOW: str = "Hemoglyph draws icons from short recipes, and every icon must pass the same family rules before it is saved. Search the `bundled` library first with icon_search. To draw your own, read icon_guide once, then use icon_apply, look at the result with icon_sheet, and export it with icon_render or icon_build."
+
+/// Answers until stdin closes.
+priv fn mcp() -> u8 needs { std.sys.Env, std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } {
+    let held: std.bytes.Bytes = std.bytes.Bytes.new()
+    let turn: u64 = 0
+    while true {
+        let got = (try std.sys.Stdio.read_in(mut held)).ok() ?? 0
+        if got == 0 { return 0 }
+        while true {
+            let b: [u8] = held
+            let end = b.len()
+            for i in 0..b.len() { if b[i] == '\n' { end = i; break } }
+            if end == b.len() { break }
+            let line = std.text.from_utf8_lossy(b[0..end]).trim().clone()
+            held = std.bytes.Bytes.from_vec(b[end + 1..b.len()].to_vec())
+            if line.is_empty() { continue }
+            turn += 1
+            let text = mcp_answer(line, turn)
+            if !text.is_empty() { if (try std.sys.Stdio.write_out(std.bytes.of_str(text))) is .Err(_) { return 0 } }
+        }
+        if held.len() > MCP_LINE { std.sys.Stdio.eprintln("hemoglyph: a message is longer than 64 MB"); return 2 }
+    }
+    0
+}

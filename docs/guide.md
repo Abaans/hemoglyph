@@ -455,8 +455,19 @@ A file with lines that cannot be read is never rewritten, because saving would d
 | `import LIB SVG... [--group WORD] [--into FILE]` | Turns SVG files into editable recipes. |
 | `fmt LIB [--check]` | Rewrites files in their canonical form. |
 | `bench LIB [--runs N] [--out DIR] [--markdown]` | Times each stage. |
+| `where` | Prints the folder of the bundled library. |
+| `skill [install] [--project] [--force]` | Prints the agent skill, or writes it where agents look: `~/.claude/skills` and `~/.agents/skills`, or the same folders of this project. |
+| `mcp` | Serves the verbs as tools over the Model Context Protocol, on stdin and stdout. |
 
 Every verb takes `--json`, and `hemoglyph VERB --help` lists its options.
+
+### The bundled library
+
+10,431 icons come with the command. `bundled` stands for them wherever a verb asks for `LIB`, so look there before you draw: `hemoglyph list bundled bell`. It is for reading. To change one of its icons, print the recipe with `show bundled bell` and `apply` it to a library of your own. A command that was moved away from its library finds it through `HEMOGLYPH_LIBRARY`.
+
+### mcp
+
+One JSON-RPC message goes on each line. The tools are `icon_guide`, `icon_search`, `icon_show`, `icon_new_library`, `icon_apply`, `icon_check`, `icon_feel`, `icon_sheet`, `icon_render` and `icon_build`. Each runs the verb it is named for and answers with that verb's JSON. `icon_apply` and `icon_check` are always strict. `icon_sheet` answers with the picture too, and so does `icon_render` for a PNG when you name no `out`. Paths are read from the folder the server was started in.
 
 ### render
 
