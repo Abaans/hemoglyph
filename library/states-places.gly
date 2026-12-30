@@ -1,0 +1,1013 @@
+part states-places-house
+  path M4.25 8.5V17.75a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8.5L10.25 3.25z
+  path M2 10.5L10.25 3.25l8.25 7.25 line
+  line 14.75 7.25 14.75 3.5 line
+  path M6.75 19.75V15a1 1 0 0 1 1-1h1.5a1 1 0 0 1 1 1v4.75
+
+part states-places-house-off
+  path M5 9.75V18.25a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9.75L12 3.75z
+  path M2.75 11.75L12 3.75l9.25 8 line
+  line 17 8 17 4 line
+
+part states-places-building
+  path M4 20.25V4.75a2 2 0 0 1 2-2h6.5a2 2 0 0 1 2 2v15.5z
+  path M14.5 7.75h3a2 2 0 0 1 2 2v10.5h-5z
+  line 16.15 6.25 16.15 19 cut only=filled
+  line 7.5 6.75 11 6.75
+  line 7.5 10.5 11 10.5
+  line 7.5 14.25 11 14.25
+  line 2.25 20.25 20.75 20.25
+
+part states-places-building-off
+  path M4 21.25V5a2 2 0 0 1 2-2h6.5a2 2 0 0 1 2 2v16.25z
+  path M14.5 10h3a2 2 0 0 1 2 2v9.25h-5z
+  line 16.15 8.5 16.15 20 cut only=filled
+  line 7.25 13.25 9.5 13.25
+  line 7.25 17 11 17
+  line 2.25 21.25 21.25 21.25
+
+part states-places-map
+  path M2 6.1a1 1 0 0 1 .65-.95L8.25 3l6 2.5 4.9-1.9a1 1 0 0 1 1.35.95v11.35a1 1 0 0 1-.65.95L14.25 19l-6-2.5-4.9 1.9a1 1 0 0 1-1.35-.95z
+  line 8.25 3 8.25 16.5
+  line 14.25 5.5 14.25 19
+
+part states-places-map-off
+  path M2.75 7.1a1 1 0 0 1 .65-.95L9 4l6 2.5 4.9-1.9a1 1 0 0 1 1.35.95v11.35a1 1 0 0 1-.65.95L15 20l-6-2.5-4.9 1.9a1 1 0 0 1-1.35-.95z
+  line 9 4 9 17.5
+  line 15 6.5 15 20
+
+part states-places-marker
+  path M12 21.25c-4.75-4.25-7.25-7.75-7.25-11.25a7.25 7.25 0 0 1 14.5 0c0 3.5-2.5 7-7.25 11.25z
+  circle 12 10 2.75
+
+part states-places-route
+  circle 4.5 18.75 2.25
+  path M6.75 18.75h2a3.25 3.25 0 0 0 0-6.5h-1a3.25 3.25 0 0 1 0-6.5h2
+  path M15.75 10c-2.2-1.9-3.25-3.1-3.25-4.4a3.25 3.25 0 0 1 6.5 0c0 1.3-1.05 2.5-3.25 4.4z full
+
+part states-places-route-off
+  circle 5.25 18.75 2.25
+  path M7.5 18.75h8.25a3.25 3.25 0 0 0 0-6.5h-7.5a3.25 3.25 0 0 1 0-6.5h2.25
+  path M17 9.75c-2.2-1.9-3-3-3-4.25a3 3 0 0 1 6 0c0 1.25-.8 2.35-3 4.25z full
+
+part states-places-car
+  path M4 9.75L2 8.6 line
+  path M16 9.75L18 8.6 line
+  path M4 10L5.45 5.75A2.25 2.25 0 0 1 7.6 4.25h4.8a2.25 2.25 0 0 1 2.15 1.5L16 10a2.25 2.25 0 0 1 1.5 2.1V16.5a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V12.1A2.25 2.25 0 0 1 4 10z
+  line 4 10 16 10
+  dot 6.5 13.25 1.1
+  dot 13.5 13.25 1.1
+  line 5.25 17.5 5.25 19.75 line
+
+part states-places-car-off
+  path M4.75 10.5L2.5 9.25 line mirror=12
+  path M4.75 11L6.4 6.35A2.5 2.5 0 0 1 8.75 4.75h6.5a2.5 2.5 0 0 1 2.35 1.6L19.25 11a2.5 2.5 0 0 1 1.75 2.4v4.1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4.1A2.5 2.5 0 0 1 4.75 11z
+  line 4.75 11 19.25 11
+  dot 6.5 14.5 1.2
+  dot 17.5 14.5 1.2
+
+part states-places-bicycle
+  circle 5.5 13.5 3.75 line
+  circle 17.75 13.5 3.75 line
+  path M5.5 13.5H11.25L15.4 6.5H8.86 line
+  path M7.75 3.25l3.5 10.25 line
+  path M17.75 13.5L14.25 2.5h2.9a1.6 1.6 0 0 1 0 3.2 line
+  line 6.25 3.25 9.25 3.25
+
+part states-places-airplane-off
+  path M12 2.25c1.35 0 2.1 1.6 2.1 3.25V9.25l6.4 4.2a1.6 1.6 0 0 1 .75 1.35v1.45l-7.15-2v3.25l3 2.35v1.65L12 20l-5.1 1.5V19.85l3-2.35v-3.25l-7.15 2V14.8a1.6 1.6 0 0 1 .75-1.35L9.9 9.25V5.5c0-1.65.75-3.25 2.1-3.25z
+
+part states-places-airplane
+  path M12 2.25c1.35 0 2.1 1.6 2.1 3.25V9.25l6.4 4.2a1.6 1.6 0 0 1 .75 1.35v1.45l-7.15-2v3.25l3 2.35v1.65L12 20l-5.1 1.5V19.85l3-2.35v-3.25l-7.15 2V14.8a1.6 1.6 0 0 1 .75-1.35L9.9 9.25V5.5c0-1.65.75-3.25 2.1-3.25z turn=45
+
+part states-places-train-off
+  rect 5 2.75 14 14.5 3.5
+  line 5 10.75 19 10.75
+  dot 8.25 14
+  line 8 17.25 5.5 21.25 line
+
+part states-places-train
+  rect 5 2.75 14 14.5 3.5
+  line 5 10.75 19 10.75
+  line 12 2.75 12 10.75
+  dot 8.5 14
+  dot 15.5 14
+  line 8 17.25 5.5 21.25 line
+  line 16 17.25 18.5 21.25 line
+
+part states-places-key
+  circle 7.75 16.25 5
+  dot 6.75 17.25 1.4
+  line 11.3 12.7 20.5 3.5
+  line 17 7 20 10
+  line 13.75 10.25 16 12.5
+
+part states-places-lock
+  path M7.75 10.25v-3a4.25 4.25 0 0 1 8.5 0v3 line
+  rect 4.5 10.25 15 11 2.5
+  path M12 14.5v2.5 w=1.2
+
+part states-places-eye
+  path M2.75 12C4.75 7.9 8 5.5 12 5.5s7.25 2.4 9.25 6.5c-2 4.1-5.25 6.5-9.25 6.5S4.75 16.1 2.75 12z
+  circle 12 12 3
+  circle 12 12 3.4 hole only=filled
+  dot 12 12 1.5 body only=filled
+
+part states-places-heart
+  path M12 20.5C6 16.4 2.75 13 2.75 9a5 5 0 0 1 9.25-2.65A5 5 0 0 1 21.25 9c0 4-3.25 7.4-9.25 11.5z
+
+part states-places-star
+  star 12 13 10.5 5.1 5 r=1.25
+
+part states-places-ribbon
+  path M5.75 5.75A2.5 2.5 0 0 1 8.25 3.25h7.5A2.5 2.5 0 0 1 18.25 5.75V20.75L12 16.5 5.75 20.75z
+
+part states-places-sign-star
+  star 12 12.5 5.8 2.8 5 full r=.8 w=0
+
+icon house-plus in=places tags=add,new,list-property,home,property
+  motion 1500
+  use states-places-house
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon house-minus in=places tags=remove,delete,home,property
+  motion 1500
+  use states-places-house
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon house-check in=places tags=sold,approved,mortgage,home,property
+  motion 1500
+  use states-places-house
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon house-x in=places tags=remove,error,rejected,home,property
+  motion 1500
+  use states-places-house
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon house-lock in=places tags=locked,secure,private,home,property
+  motion 1800
+  use states-places-house
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon house-off in=places tags=homeless,not-available,vacant,home,property
+  motion 1800
+  use states-places-house-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon house-alert in=places tags=warning,problem,attention,home,property
+  motion 1800
+  use states-places-house
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon house-settings in=places tags=gear,configure,options,home,property
+  motion 2600
+  use states-places-house
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon house-search in=places tags=find,house-hunting,listing,home,property
+  motion 2600
+  use states-places-house
+  use states-devices-lens over at=6.75,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon house-heart in=places tags=favorite,wishlist,sweet-home,home,property
+  motion 1300
+  use states-places-house
+  use sign-heart over at=6.75,6
+  play beat about=18.75,18
+
+icon house-user in=places tags=homeowner,resident,landlord,home,property
+  motion 2200
+  use states-places-house
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon house-shield in=places tags=home-security,protected,safe,home,property
+  motion 2200
+  use states-places-house
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon house-clock in=places tags=short-stay,viewing,schedule,home,property
+  motion 2400
+  use states-places-house
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon house-edit in=places tags=pencil,change,rename,home,property
+  motion 1800
+  use states-places-house
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon house-repair in=places tags=wrench,fix,maintenance,home,property
+  motion 2000
+  use states-places-house
+  use sign-wrench over at=6.5,6
+  key turn 0:0 .2:-22:sine .42:14:in .62:0:sine 1:0 about=18.5,18
+
+icon house-leak in=places tags=water,drop,flood,home,property
+  motion 2000
+  use states-places-house
+  use sign-drop over at=6.5,6
+  play drip by=3
+
+icon house-power in=places tags=bolt,energy,electricity,home,property
+  motion 1700
+  use states-places-house
+  use sign-bolt over at=6.5,6
+  key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
+
+icon house-key in=places tags=rental,tenant,move-in,home,property
+  motion 2400
+  use states-places-house
+  use sign-key over at=6.5,6
+  key wide 0:1 .15:1 .35:.4:sine .45:.4 .65:1:sine 1:1 about=18.5,18
+
+icon building-plus in=places tags=add,new,office,company
+  motion 1500
+  use states-places-building
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon building-check in=places tags=verified-business,approved,done,office,company
+  motion 1500
+  use states-places-building
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon building-x in=places tags=remove,error,rejected,office,company
+  motion 1500
+  use states-places-building
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon building-lock in=places tags=locked,secure,private,office,company
+  motion 1800
+  use states-places-building
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon building-off in=places tags=disabled,unavailable,none,office,company
+  motion 1800
+  use states-places-building-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon building-alert in=places tags=warning,problem,attention,office,company
+  motion 1800
+  use states-places-building
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon building-settings in=places tags=gear,configure,options,office,company
+  motion 2600
+  use states-places-building
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon building-search in=places tags=find,look-up,browse,office,company
+  motion 2600
+  use states-places-building
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon building-user in=places tags=employee,tenant,manager,office,company
+  motion 2200
+  use states-places-building
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon building-clock in=places tags=opening-hours,business-hours,schedule,office,company
+  motion 2400
+  use states-places-building
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon map-plus in=travel tags=add,new,atlas,navigation
+  motion 1500
+  use states-places-map
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon map-minus in=travel tags=remove,delete,atlas,navigation
+  motion 1500
+  use states-places-map
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon map-check in=travel tags=done,confirmed,ok,atlas,navigation
+  motion 1500
+  use states-places-map
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon map-off in=travel tags=no-map,offline,unavailable,atlas,navigation
+  motion 1800
+  use states-places-map-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon map-alert in=travel tags=warning,problem,attention,atlas,navigation
+  motion 1800
+  use states-places-map
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon map-search in=travel tags=find,look-up,browse,atlas,navigation
+  motion 2600
+  use states-places-map
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon map-refresh in=travel tags=reload,update,sync,atlas,navigation
+  motion 2300
+  use states-places-map
+  use sign-reload over at=6.5,6 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon map-download in=travel tags=offline,save,get,atlas,navigation
+  motion 1500
+  use states-places-map
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon map-edit in=travel tags=pencil,change,rename,atlas,navigation
+  motion 1800
+  use states-places-map
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon map-pin-plus in=travel tags=add,new,location,place,marker
+  motion 1500
+  use states-places-marker at=-2,-.5
+  use badge-plus over at=6,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon map-pin-minus in=travel tags=remove,delete,location,place,marker
+  motion 1500
+  use states-places-marker at=-2,-.5
+  use badge-minus over at=6,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon map-pin-check in=travel tags=arrived,check-in,visited,location,place,marker
+  motion 1500
+  use states-places-marker at=-2,-.5
+  use badge-check over at=6,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon map-pin-x in=travel tags=remove,error,rejected,location,place,marker
+  motion 1500
+  use states-places-marker at=-2,-.5
+  use badge-x over at=6,6
+  play shake by=.8 during=.1,.6
+
+icon map-pin-off in=travel tags=location-off,gps-off,disabled,location,place,marker
+  motion 1800
+  use states-places-marker
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon map-pin-alert in=travel tags=warning,problem,attention,location,place,marker
+  motion 1800
+  use states-places-marker at=-2,-.5
+  use sign-alert over at=6,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon map-pin-search in=travel tags=find,look-up,browse,location,place,marker
+  motion 2600
+  use states-places-marker at=-2,-.5
+  use states-devices-lens over at=6,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon map-pin-edit in=travel tags=pencil,change,rename,location,place,marker
+  motion 1800
+  use states-places-marker at=-2,-.5
+  use sign-pencil over at=6,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon map-pin-heart in=travel tags=favorite,love,like,location,place,marker
+  motion 1300
+  use states-places-marker at=-2,-.5
+  use sign-heart over at=6,6
+  play beat about=18,18
+
+icon map-pin-star in=travel tags=favorite,featured,top,location,place,marker
+  motion 2000
+  use states-places-marker at=-2,-.5
+  circle 12 12 7 cut full only=filled w=0 at=6,6
+  use states-places-sign-star over at=6,6
+  key turn 0:0 .14:-14:sine .5:80:out .64:72:sine 1:72 about=18,18.5
+
+icon map-pin-clock in=travel tags=recent-place,history,arrival,location,place,marker
+  motion 2400
+  use states-places-marker at=-2,-.5
+  use badge-disc over at=6,6
+  line 12 12 13.75 13 at=6,6 held
+  line 12 9.4 12 12 at=6,6 apart
+  play tick about=18,18
+
+icon map-pin-user in=travel tags=my-location,person,nearby,location,place,marker
+  motion 2200
+  use states-places-marker at=-2,-.5
+  circle 12 12 6 cut full only=filled w=0 at=6,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6,6
+  circle 12 8.9 2.25 full over w=0 at=6,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon route-plus in=travel tags=add,new,directions,path,journey
+  motion 1500
+  use states-places-route
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon route-check in=travel tags=arrived,planned,done,directions,path,journey
+  motion 1500
+  use states-places-route
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon route-x in=travel tags=remove,error,rejected,directions,path,journey
+  motion 1500
+  use states-places-route
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon route-alert in=travel tags=traffic,hazard,warning,directions,path,journey
+  motion 1800
+  use states-places-route
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon route-clock in=travel tags=travel-time,eta,duration,directions,path,journey
+  motion 2400
+  use states-places-route
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon route-refresh in=travel tags=reroute,recalculate,detour,directions,path,journey
+  motion 2300
+  use states-places-route
+  use sign-reload over at=6.75,6 scale=1.06 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.75,18
+
+icon car-plus in=travel tags=add,new,vehicle,auto,drive
+  motion 1500
+  use states-places-car
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon car-minus in=travel tags=remove,delete,vehicle,auto,drive
+  motion 1500
+  use states-places-car
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon car-check in=travel tags=done,confirmed,ok,vehicle,auto,drive
+  motion 1500
+  use states-places-car
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon car-x in=travel tags=remove,error,rejected,vehicle,auto,drive
+  motion 1500
+  use states-places-car
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon car-lock in=travel tags=locked,secure,private,vehicle,auto,drive
+  motion 1800
+  use states-places-car
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon car-off in=travel tags=no-cars,car-free,ban,vehicle,auto,drive
+  motion 1800
+  use states-places-car-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon car-alert in=travel tags=warning,problem,attention,vehicle,auto,drive
+  motion 1800
+  use states-places-car
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon car-settings in=travel tags=gear,configure,options,vehicle,auto,drive
+  motion 2600
+  use states-places-car
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon car-search in=travel tags=find,look-up,browse,vehicle,auto,drive
+  motion 2600
+  use states-places-car
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon car-clock in=travel tags=rental-time,pickup,schedule,vehicle,auto,drive
+  motion 2400
+  use states-places-car
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon car-repair in=travel tags=wrench,fix,maintenance,vehicle,auto,drive
+  motion 2000
+  use states-places-car
+  use sign-wrench over at=6.5,6
+  key turn 0:0 .2:-22:sine .42:14:in .62:0:sine 1:0 about=18.5,18
+
+icon car-pin in=travel tags=find-my-car,parked,location,vehicle,auto,drive
+  motion 1700
+  use states-places-car
+  use sign-pin over at=6.5,5.75
+  play bounce by=2.5
+
+icon car-user in=travel tags=driver,chauffeur,owner,vehicle,auto,drive
+  motion 2200
+  use states-places-car
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon bicycle-plus in=travel tags=add,new,bike,cycle,cycling
+  motion 1500
+  use states-places-bicycle
+  use badge-plus over at=6.5,6.25
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon bicycle-lock in=travel tags=locked,secure,private,bike,cycle,cycling
+  motion 1800
+  use states-places-bicycle
+  use badge-lock over at=6.5,6.25
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon bicycle-alert in=travel tags=warning,problem,attention,bike,cycle,cycling
+  motion 1800
+  use states-places-bicycle
+  use sign-alert over at=6.5,6.25
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon bicycle-pin in=travel tags=bike-share,docking,location,bike,cycle,cycling
+  motion 1700
+  use states-places-bicycle
+  use sign-pin over at=6.5,6.25
+  play bounce by=2.5
+
+icon bicycle-repair in=travel tags=wrench,fix,maintenance,bike,cycle,cycling
+  motion 2000
+  use states-places-bicycle
+  use sign-wrench over at=6.5,6.25
+  key turn 0:0 .2:-22:sine .42:14:in .62:0:sine 1:0 about=18.5,18.25
+
+icon airplane-plus in=travel tags=add,new,flight,plane,travel
+  motion 1500
+  use states-places-airplane at=-1.5,-1.5
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon airplane-check in=travel tags=on-time,confirmed,booked,flight,plane,travel
+  motion 1500
+  use states-places-airplane at=-1.5,-1.5
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon airplane-x in=travel tags=cancelled,cancel-flight,rejected,flight,plane,travel
+  motion 1500
+  use states-places-airplane at=-1.5,-1.5
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon airplane-off in=travel tags=no-flights,grounded,disabled,flight,plane,travel
+  motion 1800
+  use states-places-airplane-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon airplane-alert in=travel tags=delay,disruption,warning,flight,plane,travel
+  motion 1800
+  use states-places-airplane at=-1.5,-1.5
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon airplane-clock in=travel tags=delayed,departure-time,schedule,flight,plane,travel
+  motion 2400
+  use states-places-airplane at=-1.5,-1.5
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon airplane-search in=travel tags=find,look-up,browse,flight,plane,travel
+  motion 2600
+  use states-places-airplane at=-1.5,-1.5
+  use states-devices-lens over at=6.5,6.25
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon airplane-shield in=travel tags=travel-insurance,protected,safe,flight,plane,travel
+  motion 2200
+  use states-places-airplane at=-1.5,-1.5
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon train-check in=travel tags=on-time,confirmed,booked,railway,rail,transit
+  motion 1500
+  use states-places-train at=-2,0
+  use badge-check over at=6,6.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon train-x in=travel tags=cancelled,strike,rejected,railway,rail,transit
+  motion 1500
+  use states-places-train at=-2,0
+  use badge-x over at=6,6.5
+  play shake by=.8 during=.1,.6
+
+icon train-off in=travel tags=no-service,out-of-service,disabled,railway,rail,transit
+  motion 1800
+  use states-places-train-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon train-alert in=travel tags=warning,problem,attention,railway,rail,transit
+  motion 1800
+  use states-places-train at=-2,0
+  use sign-alert over at=6.5,6.25
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon train-clock in=travel tags=timetable,delayed,schedule,railway,rail,transit
+  motion 2400
+  use states-places-train at=-2,0
+  use badge-disc over at=6,6.5
+  line 12 12 13.75 13 at=6,6.5 held
+  line 12 9.4 12 12 at=6,6.5 apart
+  play tick about=18,18.5
+
+icon train-repair in=travel tags=engineering-works,maintenance,fix,railway,rail,transit
+  motion 2000
+  use states-places-train at=-2,0
+  use sign-wrench over at=6,6
+  key turn 0:0 .2:-22:sine .42:14:in .62:0:sine 1:0 about=18,18
+
+icon key-plus in=security tags=add,new,access,password
+  motion 1500
+  use states-places-key at=-1,-1 held
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon key-check in=security tags=done,confirmed,ok,access,password
+  motion 1500
+  use states-places-key at=-1,-1 held
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon key-x in=security tags=revoke,invalid,rejected,access,password
+  motion 1500
+  use states-places-key at=-1,-1 held
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon key-off in=security tags=passwordless,revoked,disabled,access,password
+  motion 1800
+  use states-places-key held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon key-alert in=security tags=warning,problem,attention,access,password
+  motion 1800
+  use states-places-key at=-1,-1 held
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon key-refresh in=security tags=rotate-key,renew,regenerate,access,password
+  motion 2300
+  use states-places-key at=-1,-1 held
+  use sign-reload over at=6.25,6 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.25,18
+
+icon key-clock in=security tags=expiring,temporary-access,time,access,password
+  motion 2400
+  use states-places-key at=-1,-1 held
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon key-user in=security tags=account-access,credentials,person,access,password
+  motion 2200
+  use states-places-key at=-1,-1 held
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon lock-check in=security tags=secured,verified,ok,padlock,security
+  motion 1500
+  use states-places-lock at=-1.75,-.75
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon lock-x in=security tags=remove,error,rejected,padlock,security
+  motion 1500
+  use states-places-lock at=-1.75,-.75
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon lock-off in=security tags=unprotected,insecure,disabled,padlock,security
+  motion 1800
+  use states-places-lock
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon lock-alert in=security tags=warning,problem,attention,padlock,security
+  motion 1800
+  use states-places-lock at=-1.75,-.75
+  use sign-alert over at=7,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon lock-settings in=security tags=gear,configure,options,padlock,security
+  motion 2600
+  use states-places-lock at=-1.75,-.75
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon lock-refresh in=security tags=reset-password,rotate,update,padlock,security
+  motion 2300
+  use states-places-lock at=-1.75,-.75
+  use sign-reload over at=6.5,6 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon lock-user in=security tags=account-locked,private,person,padlock,security
+  motion 2200
+  use states-places-lock at=-1.75,-.75
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon shield-plus in=security tags=add,new,protection,security
+  motion 1500
+  use technology-shield
+  use mark-plus at=0,.25
+  key draw 0:0 .04:0 .36:1 .88:1 1:2
+
+icon shield-minus in=security tags=remove,delete,protection,security
+  motion 1500
+  use technology-shield
+  use mark-minus at=0,.25
+  key draw 0:0 .04:0 .36:1 .88:1 1:2
+
+icon shield-x in=security tags=remove,error,rejected,protection,security
+  motion 1500
+  use technology-shield
+  use mark-x at=0,.25
+  play shake by=.8 during=.1,.6
+
+icon shield-off in=security tags=unprotected,disabled,insecure,protection,security
+  motion 1800
+  use technology-shield
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon shield-lock in=security tags=data-privacy,encrypted,safe,protection,security
+  motion 1800
+  use technology-shield
+  use badge-lock at=0,.25
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+  path M9.75 10.75V9.5a2.25 2.25 0 0 1 4.5 0V10.75 cut only=filled
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon shield-settings in=security tags=gear,configure,options,protection,security
+  motion 2600
+  use technology-shield at=-2,-.5
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon shield-search in=security tags=security-scan,audit,inspect,protection,security
+  motion 2600
+  use technology-shield at=-2,-.5
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon shield-bolt in=security tags=instant,power,ddos,protection,security
+  motion 1700
+  use technology-shield
+  use sign-bolt
+  key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
+
+icon shield-bug in=security tags=virus,malware,threat,protection,security
+  motion 1500
+  use technology-shield
+  use sign-bug at=0,-.25
+  play shake by=.75 during=.1,.65
+
+icon shield-refresh in=security tags=update,definitions,renew,protection,security
+  motion 2300
+  use technology-shield at=-2,-.5
+  use sign-reload over at=6.25,6 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.25,18
+
+icon shield-clock in=security tags=warranty,expiring,time,protection,security
+  motion 2400
+  use technology-shield at=-2,-.5
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon shield-heart in=security tags=health-insurance,care,love,protection,security
+  motion 1300
+  use technology-shield
+  use sign-heart at=0,.25
+  play beat about=12,12
+
+icon shield-star in=security tags=sheriff,police,badge,protection,security
+  motion 2000
+  use technology-shield
+  use states-places-sign-star at=0,-.5
+  key turn 0:0 .14:-14:sine .5:80:out .64:72:sine 1:72 about=12,12
+
+icon eye-plus in=interface tags=follow,watchlist,add,view,visible,watch
+  motion 1500
+  use states-places-eye at=-.75,-1.5
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon eye-minus in=interface tags=unfollow,unwatch,remove,view,visible,watch
+  motion 1500
+  use states-places-eye at=-.75,-1.5
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon eye-check in=interface tags=seen,viewed,watched,view,visible,watch
+  motion 1500
+  use states-places-eye at=-.75,-1.5
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon eye-lock in=interface tags=private,restricted,view-only,view,visible,watch
+  motion 1800
+  use states-places-eye at=-.75,-1.5
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon eye-settings in=interface tags=gear,configure,options,view,visible,watch
+  motion 2600
+  use states-places-eye at=-.75,-1.5
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon eye-search in=interface tags=inspect,find,discover,view,visible,watch
+  motion 2600
+  use states-places-eye at=-.75,-1.5
+  use states-devices-lens over at=6.75,6.25
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon eye-clock in=interface tags=watch-later,recently-viewed,history,view,visible,watch
+  motion 2400
+  use states-places-eye at=-.75,-1.5
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon heart-plus in=interface tags=add,new,love,like,favorite
+  motion 1500
+  use states-places-heart at=-.75,-1
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon heart-minus in=interface tags=remove,delete,love,like,favorite
+  motion 1500
+  use states-places-heart at=-.75,-1
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon heart-check in=interface tags=donor,liked,healthy,love,like,favorite
+  motion 1500
+  use states-places-heart at=-.75,-1
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon heart-off in=interface tags=dislike,unlike,disabled,love,like,favorite
+  motion 1800
+  use states-places-heart
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon heart-alert in=interface tags=heart-risk,health-warning,problem,love,like,favorite
+  motion 1800
+  use states-places-heart at=-.75,-1
+  use sign-alert over at=6.5,5.75
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon star-plus in=interface tags=rate,add,favorite-add,favorite,rating
+  motion 1500
+  use states-places-star at=-1,-1
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon star-minus in=interface tags=remove,delete,favorite,rating
+  motion 1500
+  use states-places-star at=-1,-1
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon star-check in=interface tags=top-rated,featured,verified,favorite,rating
+  motion 1500
+  use states-places-star at=-1,-1
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon star-off in=interface tags=unstar,unfavorite,no-rating,favorite,rating
+  motion 1800
+  use states-places-star
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon bookmark-minus in=interface tags=remove,delete,save,read-later
+  motion 1500
+  use states-places-ribbon
+  use badge-minus over at=5.5,-5.5
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon bookmark-check in=interface tags=saved,done,read,save,read-later
+  motion 1500
+  use states-places-ribbon
+  use badge-check over at=5.5,-5.5
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon bookmark-x in=interface tags=remove,error,rejected,save,read-later
+  motion 1500
+  use states-places-ribbon
+  use badge-x over at=5.5,-5.5
+  play shake by=.8 during=.1,.6
+
+icon bookmark-lock in=interface tags=private,locked,secure,save,read-later
+  motion 1800
+  use states-places-ribbon
+  use badge-lock over at=5.5,-5.5
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon bookmark-search in=interface tags=find,saved-items,browse,save,read-later
+  motion 2600
+  use states-places-ribbon
+  use states-devices-lens over at=5.5,-5.5
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:1 .42:3 .62:0 1:0 ease=sine
+
+icon bookmark-clock in=interface tags=read-later,reminder,history,save
+  motion 2400
+  use states-places-ribbon
+  use badge-disc over at=5.5,-5.5
+  line 12 12 13.75 13 at=5.5,-5.5 held
+  line 12 9.4 12 12 at=5.5,-5.5 apart
+  play tick about=17.5,6.5
+
+icon bookmark-star in=interface tags=favorite,featured,top,save,read-later
+  motion 2000
+  use states-places-ribbon
+  circle 12 12 7 cut full only=filled w=0 at=5.5,-5.5
+  use states-places-sign-star over at=5.5,-5.5
+  key turn 0:0 .14:-14:sine .5:80:out .64:72:sine 1:72 about=17.5,7
