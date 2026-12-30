@@ -1,0 +1,1457 @@
+part faces-hands-roller
+  circle 12 11.5 8.75
+  path M7.25 7.25l3 1.75-3 1.75M16.75 7.25l-3 1.75 3 1.75
+  path M7.75 13.25h8.5a4.25 4.25 0 0 1-8.5 0z
+
+part faces-hands-monkey
+  circle 3.5 10.5 2.4 body
+  circle 20.5 10.5 2.4 body
+  circle 12 11.75 8 over
+
+part faces-hands-mien
+  dot 9.9 13.5 1
+  dot 14.1 13.5 1
+  path M10.5 16.75c.9.75 2.1.75 3 0
+
+part faces-hands-skull
+  path M12 2.75c4.5 0 7 3 7 7.25v.75h.25a2.25 2.25 0 0 1 0 4.5H18.9C18.4 18.9 15.7 21.25 12 21.25S5.6 18.9 5.1 15.25H4.75a2.25 2.25 0 0 1 0-4.5H5V10c0-4.25 2.5-7.25 7-7.25z r=.5
+
+part faces-hands-mini
+  path M1.75 8a1.35 1.35 0 0 1 2.7 0V6a1.35 1.35 0 0 1 2.7 0V7.25a1.35 1.35 0 0 1 2.7 0V13.25L10.75 12a1.2 1.2 0 0 1 2 1.4L9.75 18C9 19 8.5 19.5 8.5 21.25H3.5C3.5 18.75 1.75 18 1.75 15.25z r=.4
+  path M4.45 8V12M7.15 7.25V12
+
+part faces-hands-profile
+  path M6.5 21.25v-4.5C4.25 15.25 3.25 13 3.25 10.75a8 8 0 0 1 8-8c4.25 0 7.75 2.75 8 7l1.4 3.1c.25.6 0 1.15-.6 1.15h-.8v2.25a2.5 2.5 0 0 1-2.5 2.5H14v2.5 body
+
+part faces-hands-ear
+  path M5.75 9a6.25 6.25 0 0 1 12.5 0c0 3-1.4 4.4-2.75 5.8-.95 1-1.3 1.9-1.5 3.2a3.9 3.9 0 0 1-7.7-.4C5.9 15 5.75 12 5.75 9z
+  path M9.25 9.5a2.75 2.75 0 0 1 5.5-.25c0 1.9-1.9 2.25-2.25 4-.2 1-.9 1.5-2 1.5
+
+part faces-hands-nose
+  path M15.75 2.75C15 8 9.5 10.25 6.25 14C4.75 15.75 5.5 18 7.75 18.25L10.5 18.5C11 20.25 12.5 21.25 14.5 21.25H18.5 body
+  path M10.5 18.5C10 16 11.5 14.25 13.75 14.25C15 14.25 16 15 16.25 16 cut
+
+icon sneezing in=people tags=face,achoo,tissue,cold,emoji
+  motion 1900
+  path M2.75 12a9.25 9.25 0 1 1 18.5 0 9.25 9.25 0 1 1-18.5 0z
+  key turn 0:0 .3:-9:sine .42:7:in .55:4 .75:0:sine 1:0 about=12,21
+  path M6.75 7l3.25 1.75-3.25 1.75M17.25 7l-3.25 1.75 3.25 1.75
+  key turn 0:0 .3:-9:sine .42:7:in .55:4 .75:0:sine 1:0 about=12,21
+  path M12 13.25L15.25 14.5 18.5 14 17.75 17.25 19.25 20.25 15.5 20.5 12 22 8.5 20.5 4.75 20.25 6.25 17.25 5.5 14 8.75 14.5z over r=.75
+  key turn 0:0 .3:-9:sine .42:7:in .55:4 .75:0:sine 1:0 about=12,21
+  key scale 0:1 .3:1 .42:1.12:in .75:1:sine 1:1 about=12,17.5
+  line 12 16.5 12 18.75
+  key turn 0:0 .3:-9:sine .42:7:in .55:4 .75:0:sine 1:0 about=12,21
+
+icon hot-face in=people tags=face,sweating,heat,summer,emoji
+  motion 1300
+  use people-face
+  path M7 9.25c1.1-.1 2-.5 2.75-1.25M17 9.25c-1.1-.1-2-.5-2.75-1.25 held
+  path M8 13.25h8 held
+  path M9.75 13.25v3a2.25 2.25 0 0 0 4.5 0v-3z hole full
+  key tall 0:1 .25:1.3 .5:1 .75:1.3 1:1 ease=sine about=12,13.25
+  use sign-drop over at=8,-5.5 scale=.8
+  key y 0:0 .6:0 .95:1.5:in 1:0:hold
+  key fade 0:0 .15:1 .75:1 .92:0 1:0
+
+icon cold-face in=people tags=face,freezing,shivering,winter,emoji
+  motion 1500
+  play vibrate by=.45
+  path M4.75 10.5a8 8 0 1 0 14.5 0z
+  path M4.25 8.5C4.25 4.75 7.5 2.75 12 2.75s7.75 2 7.75 5.75z
+  rect 2.75 7.5 18.5 3 1.25 full
+  line 2.75 11.5 21.25 11.5 cut only=filled
+  dot 8.75 13.25 1.1
+  dot 15.25 13.25 1.1
+  rect 7.5 15.75 9 3.25 1.25
+  line 10.5 15.75 10.5 19
+  line 13.5 15.75 13.5 19
+
+icon mind-blown in=people tags=face,exploding-head,shocked,amazed,emoji
+  motion 2200
+  path M3 13.25h18a9 8.5 0 0 1-18 0z
+  dot 8.75 16 1.1
+  dot 15.25 16 1.1
+  circle 12 19 1.1 full w=0
+  key scale 0:1 .12:.7:sine .24:1.35:out .6:1.2 .8:1:sine 1:1
+  path M10 13.25V9.5H7.75a3 3 0 0 1-.6-5.95 5 5 0 0 1 9.7 0A3 3 0 0 1 16.25 9.5H14v3.75
+  key tall 0:1 .12:.88 .26:1.08:out .4:1 1:1 ease=sine about=12,13.25
+  line 5 10.75 3 9.5
+  play burst by=.5
+  line 19 10.75 21 9.5
+  play burst by=.5
+
+icon party-face in=people tags=celebrate,birthday,horn-blower,festive,emoji
+  motion 2000
+  path M14.6 7.9A7 7 0 1 1 6.6 8.3
+  path M6.5 9.25L8.5 2.5 14.75 7.5C12 7 9 7.5 6.5 9.25z r=.6
+  key turn 0:0 .2:-5:sine .45:4:sine .65:0:sine 1:0 about=10,13
+  path M6.5 13c.5-1 1.9-1 2.4 0M11.6 13c.5-1 1.9-1 2.4 0 held
+  path M12 17.75L18 16.25C21 15.5 22.25 18.75 19.75 19.5
+  key wide 0:1 .15:.55:sine .3:1.05:out .6:1 1:1 about=12,17.75
+  dot 18.25 4 1
+  play burst by=1,3
+  dot 20.5 9 1
+  play burst by=1,3 delay=.12
+
+icon zipped-mouth in=people tags=face,secret,quiet,zipper,emoji
+  motion 2600
+  use people-face
+  dot 8.75 9.25 1.15
+  play wink
+  dot 15.25 9.25 1.15
+  play wink
+  line 6.5 15.25 17.5 15.25 held
+  line 9 13.9 9 16.6 repeat=3 step=2.75,0 held
+  rect 15.75 13.75 2.25 5 1 full
+  key x 0:0 .2:-9:sine .32:-9 .6:0:sine 1:0
+
+icon money-face in=people tags=rich,greedy,dollar,cash,emoji
+  motion 1900
+  use people-face
+  path M10.25 7.9C9.75 7.1 9 6.75 8.15 6.75c-1.3 0-2.1.7-2.1 1.6 0 2.3 4.4 1 4.4 3.3 0 .95-.9 1.6-2.2 1.6-1 0-1.85-.35-2.35-1.1M8.25 6.75V5.5M8.25 13.25V14.5 w=.8
+  key wide 0:1 .15:0 .3:-1 .45:0 .6:1 1:1 ease=sine about=8.25,10
+  path M17.75 7.9C17.25 7.1 16.5 6.75 15.65 6.75c-1.3 0-2.1.7-2.1 1.6 0 2.3 4.4 1 4.4 3.3 0 .95-.9 1.6-2.2 1.6-1 0-1.85-.35-2.35-1.1M15.75 6.75V5.5M15.75 13.25V14.5 w=.8
+  key wide 0:1 .15:0 .3:-1 .45:0 .6:1 1:1 ease=sine about=15.75,10
+  path M8.75 17.25c.9.75 2 1.1 3.25 1.1s2.35-.35 3.25-1.1 held
+
+icon nerd-face in=people tags=geek,glasses,smart,buck-teeth,emoji
+  motion 2600
+  use people-face
+  circle 8.5 10 2.5
+  key y 0:0 .25:.9:sine .4:-.4:out .5:0:sine 1:0
+  circle 15.5 10 2.5
+  key y 0:0 .25:.9:sine .4:-.4:out .5:0:sine 1:0
+  line 11 10 13 10
+  key y 0:0 .25:.9:sine .4:-.4:out .5:0:sine 1:0
+  line 8 15.25 16 15.25 held
+  rect 10.25 15.25 3.5 2.75 .6 full w=0
+
+icon monocle-face in=people tags=inspect,fancy,curious,gentleman,emoji
+  motion 2600
+  use people-face
+  dot 8 10.75 1.15
+  key x 0:0 .15:.6:sine .5:.6 .65:0:sine 1:0
+  path M6.25 7.75c.8-.6 1.9-.7 3-.25
+  key y 0:0 .15:-1:out .5:-1 .65:0:sine 1:0
+  circle 15 10 2.9
+  dot 15 10 1.15
+  key x 0:0 .15:.6:sine .5:.6 .65:0:sine 1:0
+  path M16.75 12.4C17.5 14.75 16.25 17 17.75 19.25 held
+  line 8.75 16.5 13 16.5 held
+
+icon cowboy-face in=people tags=hat,western,rodeo,howdy,emoji
+  motion 2400
+  path M5 9.5a8 8 0 1 0 14 0z
+  dot 9 13 1.15
+  dot 15 13 1.15
+  path M8.5 16.25c.9 1.25 2.1 1.75 3.5 1.75s2.6-.5 3.5-1.75
+  path M1.75 6.75C4 8 5.5 8 7 7.5L7.75 3.75C8.25 1.5 10.5 2.25 12 3c1.5-.75 3.75-1.5 4.25.75L17 7.5c1.5.5 3 .5 5.25-.75-1.5 3-5 4.25-10.25 4.25S3.25 9.75 1.75 6.75z over r=.5
+  key turn 0:0 .2:-9:sine .5:-9 .68:0:sine 1:0 about=19,9
+  key y 0:0 .2:-.75:sine .5:-.75 .68:0:sine 1:0
+
+icon shushing-face in=people tags=quiet,silence,hush,secret,emoji
+  motion 2400
+  use people-face
+  dot 7.75 8.75 1.15
+  play wink
+  dot 16.25 8.75 1.15
+  play wink
+  path M8 14.75h8 held
+  path M10.5 18V12.75a1.5 1.5 0 0 1 3 0V17h2.25a2 2 0 0 1 2 2v3H8.25V20z over r=.5
+  key y 0:0 .15:1.5:sine .32:-.4:out .42:0:sine 1:0
+
+icon yawning-face in=people tags=tired,sleepy,bored,yawn,emoji
+  motion 3000
+  use people-face
+  path M6.75 8.5c.6 1 2.4 1 3 0M14.25 8.5c.6 1 2.4 1 3 0 held
+  ellipse 12 14.75 2.75 3.25 full w=0
+  key tall 0:1 .15:.5:sine .45:1.15:sine .65:1.15 .85:1:sine 1:1 about=12,17.5
+  path M11.5 22V18.75L14.75 15.5a1.4 1.4 0 0 1 2 2l3.5-1.25a1.4 1.4 0 0 1 1.1 2.6L18.5 22z over
+  key x 0:0 .15:1:sine .45:-.5:sine .65:-.5 .85:0:sine 1:0
+  key y 0:0 .15:1.5:sine .45:0:sine .65:0 .85:0:sine 1:0
+
+icon giggling-face in=people tags=oops,hand-over-mouth,titter,hehe,emoji
+  motion 1700
+  use people-face
+  path M6.5 8.25c.6-1.2 2.4-1.2 3 0M14.5 8.25c.6-1.2 2.4-1.2 3 0
+  key y 0:0 .08:-.5 .16:.3 .24:-.5 .32:.3 .4:-.5 .5:0 1:0 ease=sine
+  path M8.75 15.5H8a1.4 1.4 0 0 1 0-2.8h6.5a1.4 1.4 0 0 1 2.2-1.6l3.8 3.4V21H10a1.4 1.4 0 0 1 0-2.8H8.75a1.35 1.35 0 0 1 0-2.7z over at=.5,1.25
+  key y 0:0 .08:-.5 .16:.3 .24:-.5 .32:.3 .4:-.5 .5:0 1:0 ease=sine
+
+icon rolling-eyes in=people tags=face,annoyed,whatever,emoji,eye-roll
+  motion 2400
+  use people-face
+  circle 8.25 9.75 2.4
+  circle 15.75 9.75 2.4
+  dot 8.25 8.6 1.15
+  key turn 0:0 .15:-95:sine .5:95:sine .65:0:sine 1:0 about=8.25,9.75
+  dot 15.75 8.6 1.15
+  key turn 0:0 .15:-95:sine .5:95:sine .65:0:sine 1:0 about=15.75,9.75
+  line 9 16.25 15 16.25
+
+icon star-struck in=people tags=face,starry-eyes,amazed,fan,emoji
+  motion 1800
+  use people-face
+  star 8 9.25 3 1.35 5 full r=.3 w=0
+  key scale 0:1 .14:.7:sine .28:1.2:out .42:.95:sine .54:1:sine 1:1 about=8,9.25
+  star 16 9.25 3 1.35 5 full r=.3 w=0
+  key scale 0:1 .14:.7:sine .28:1.2:out .42:.95:sine .54:1:sine 1:1 about=16,9.25 delay=.06
+  path M7.5 14.25h9a4.5 4.5 0 0 1-9 0z
+
+icon joy-tears in=people tags=face,lol,laughing,tears-of-joy,emoji
+  motion 1500
+  use people-face
+  key y 0:0 .1:-.5 .2:.4 .3:-.5 .4:.4 .5:-.5 .6:0 1:0 ease=sine
+  path M7.25 9.25c.6-1.2 2.4-1.2 3 0M13.75 9.25c.6-1.2 2.4-1.2 3 0
+  key y 0:0 .1:-.5 .2:.4 .3:-.5 .4:.4 .5:-.5 .6:0 1:0 ease=sine
+  path M8 12.75h8a4 4 0 0 1-8 0z
+  key y 0:0 .1:-.5 .2:.4 .3:-.5 .4:.4 .5:-.5 .6:0 1:0 ease=sine
+  path M5.5 11.25c.5 3-.25 5-1.75 5.75a2.1 2.1 0 0 1-2.4-3.25c1-1.5 2.4-1.75 4.15-2.5z full over w=0 at=-.5,.75
+  key x 0:0 .3:-.35:out .6:0:sine 1:0
+  key scale 0:1 .3:1.2:out .6:1:sine 1:1 about=5.5,11.25
+  path M18.5 11.25c-.5 3 .25 5 1.75 5.75a2.1 2.1 0 0 0 2.4-3.25c-1-1.5-2.4-1.75-4.15-2.5z full over w=0 at=.5,.75
+  key x 0:0 .3:.35:out .6:0:sine 1:0 delay=.08
+  key scale 0:1 .3:1.2:out .6:1:sine 1:1 about=18.5,11.25 delay=.08
+
+icon rolling-laughing in=people tags=face,rofl,hilarious,floor,emoji
+  motion 1900
+  use faces-hands-roller turn=-24 about=12,11.5
+  key x 0:0 .2:-1.6:sine .45:1.6:sine .65:-.7:sine .8:0:sine 1:0
+  key turn 0:0 .2:-11:sine .45:11:sine .65:-5:sine .8:0:sine 1:0 about=12,11.5
+  line 2.25 20.25 21.75 20.25 held
+
+icon smirk in=people tags=face,smug,sly,confident,emoji
+  motion 2200
+  use people-face
+  line 6.75 9 10.25 9
+  line 13.75 9 17.25 9
+  key y 0:0 .2:-1:out .55:-1 .75:0:sine 1:0
+  dot 9 10.25 1.15
+  key x 0:0 .2:.5:out .55:.5 .75:0:sine 1:0
+  dot 16 10.25 1.15
+  key x 0:0 .2:.5:out .55:.5 .75:0:sine 1:0
+  key y 0:0 .2:-1:out .55:-1 .75:0:sine 1:0
+  path M8.75 16c3 .4 5.75-.4 7.5-2.75
+  key turn 0:0 .2:-9:out .55:-9 .75:0:sine 1:0 about=8.75,16
+
+icon unamused in=people tags=face,bored,unimpressed,side-look,emoji
+  motion 2600
+  use people-face
+  line 6.5 9.25 10.25 9.25
+  line 13.75 9.25 17.5 9.25
+  dot 7.75 10.5 1.15
+  key x 0:0 .15:1.5:sine .4:1.5 .55:0:sine 1:0
+  dot 15 10.5 1.15
+  key x 0:0 .15:1.5:sine .4:1.5 .55:0:sine 1:0
+  path M8.5 16.5c.9-1.1 2-1.5 3.5-1.5s2.6.4 3.5 1.5 held
+
+icon screaming in=people tags=face,scared,horror,fear,emoji
+  motion 1800
+  use people-face
+  dot 8.75 8.75 1.4
+  key scale 0:1 .2:1.25:out .6:1.25 .78:1:sine 1:1
+  dot 15.25 8.75 1.4
+  key scale 0:1 .2:1.25:out .6:1.25 .78:1:sine 1:1
+  ellipse 12 15.25 1.6 2.9 full w=0
+  key tall 0:1 .2:1.2:out .3:1.1 .4:1.2 .5:1.1 .6:1.2 .78:1:sine 1:1 about=12,15.25
+  path M3.25 21.75V15a1.5 1.5 0 0 1 3 0V13a1.5 1.5 0 0 1 3 0c0 4-.5 7-2.25 8.75z over at=-2,0
+  key turn 0:0 .2:4:out .6:4 .78:0:sine 1:0 about=4,21.75
+  path M20.75 21.75V15a1.5 1.5 0 0 0-3 0V13a1.5 1.5 0 0 0-3 0c0 4 .5 7 2.25 8.75z over at=2,0
+  key turn 0:0 .2:-4:out .6:-4 .78:0:sine 1:0 about=20,21.75
+
+icon nauseated in=people tags=face,sick,queasy,ill,emoji
+  motion 2400
+  use people-face
+  path M7 9.75c1.25-.1 2.25-.6 3-1.5M17 9.75c-1.25-.1-2.25-.6-3-1.5 held
+  path M9.25 15.5c.9-1.1 1.8-1.1 2.75 0s1.85 1.1 2.75 0
+  key wide 0:1 .2:.8:sine .4:1.05:sine .6:.85:sine .8:1:sine 1:1 about=12,15.5
+  path M7 13.25c-1.1 1.5-1.1 3 0 4.5
+  key x 0:0 .2:-.8:sine .4:0:sine .6:-.8:sine .8:0:sine 1:0
+  path M17 13.25c1.1 1.5 1.1 3 0 4.5
+  key x 0:0 .2:.8:sine .4:0:sine .6:.8:sine .8:0:sine 1:0
+
+icon vomiting in=people tags=face,puke,throw-up,sick,emoji
+  motion 1800
+  use people-face
+  path M6.75 7.25l3 1.75-3 1.75M17.25 7.25l-3 1.75 3 1.75
+  key y 0:0 .14:-.5:sine .26:.5:out .7:.5 .85:0:sine 1:0
+  path M8.75 16a3.25 3.25 0 0 1 6.5 0v3.25c0 1.5 1.75.9 1.75 2.25a1.25 1.25 0 0 1-1.25 1.25h-7.5A1.25 1.25 0 0 1 7 21.5c0-1.35 1.75-.75 1.75-2.25z over
+  key tall 0:1 .14:.85:sine .26:1.05:out .4:.98 .54:1.05 .7:1:sine 1:1 about=12,12.75
+  line 12 15.75 12 19.75
+  play flow
+
+icon fever-face in=people tags=face,sick,temperature,ill,emoji
+  motion 2400
+  use people-face
+  path M7 8.25c1.1-.1 2-.5 2.75-1.25M17 8.25c-1.1-.1-2-.5-2.75-1.25 held
+  dot 8.5 11.25 1.1
+  play wink
+  dot 15.5 11.25 1.1
+  play wink
+  line 7.75 16.5 10.75 16.5
+  rect 13.5 14.75 9 3.25 1.6 over turn=24 about=12,16.25
+  key turn 0:0 .15:-5:sine .3:4:sine .45:-3:sine .6:0:sine 1:0 about=12,16.25
+  line 16.25 16.375 19.5 16.375 turn=24 about=12,16.25
+  key turn 0:0 .15:-5:sine .3:4:sine .45:-3:sine .6:0:sine 1:0 about=12,16.25
+
+icon bandaged-head in=people tags=face,injured,hurt,accident,bandage
+  motion 2000
+  use people-face
+  path M3.1 8.75C8 8.5 13 6.75 16.75 4M2.9 12C9 11.75 15 9.75 19.25 6.25 held
+  path M7 14.75c.6 1 2.2 1 2.8 0M14 13.75c.6 1 2.2 1 2.8 0
+  play wink
+  path M10 18.25c.8-.7 2.5-1 4-.6
+  play vibrate by=.35
+
+icon saluting-face in=people tags=salute,respect,yes-sir,soldier,emoji
+  motion 2300
+  use people-face
+  dot 7 12.5 1.15
+  dot 12.25 12.5 1.15
+  path M8 16.5h6 held
+  poly 11.75 7 18.25 3 22.5 4.5 22.5 14.5 18.75 14.5 18.75 8.25 14.5 8.75 over r=1
+  key turn 0:0 .12:-18:sine .26:-18 .36:4:in .46:0:out 1:0 about=20.5,14
+
+icon melting-face in=people tags=melt,hot,sarcasm,dissolve,emoji
+  motion 3200
+  path M3.5 21.25a1.7 1.7 0 0 1 0-3.4C5 17.85 5.75 17 4.75 15A8.25 8.25 0 1 1 19.5 14.5C18.5 17 19 17.75 20.5 17.75A1.75 1.75 0 0 1 20.5 21.25z r=.5
+  key tall 0:1 .5:.86:sine .7:.86 1:1:sine about=12,21.25
+  key wide 0:1 .5:1.04:sine .7:1.04 1:1:sine about=12,21.25
+  dot 9 9.5 1.15
+  key y 0:0 .5:2:sine .7:2 1:0:sine
+  dot 15.25 10.75 1.15
+  key y 0:0 .5:2.25:sine .7:2.25 1:0:sine
+  path M8.25 14c.75 2.25 5.5 3.75 7.5 1.25
+  key y 0:0 .5:1.25:sine .7:1.25 1:0:sine
+
+icon face-in-clouds in=people tags=absent-minded,foggy,daydream,head-in-clouds,emoji
+  motion 4000
+  circle 12 10.5 7.75
+  path M8 10c.6 1 2.2 1 2.8 0M13.2 10c.6 1 2.2 1 2.8 0 held
+  path M4.25 21.25a2.75 2.75 0 0 1-.25-5.5 3.75 3.75 0 0 1 7-.75 3.25 3.25 0 0 1 1.25 6.25z over
+  key x 0:0 .5:1.5 1:0 ease=sine
+  path M15.75 19.5a2.2 2.2 0 0 1 .25-4.4 2.9 2.9 0 0 1 5.4.6 1.95 1.95 0 0 1-.4 3.8z over
+  key x 0:0 .5:-1.25 1:0 ease=sine
+
+icon lying-face in=people tags=liar,long-nose,lie,fib,emoji fit=auto
+  motion 2600
+  circle 10.5 12 8.75
+  dot 7 8.75 1.15
+  play wink
+  dot 13 8.75 1.15
+  play wink
+  path M5.75 16.75c1.25.9 2.6 1.25 4 1 held
+  path M11.75 11.25H21.5a1.5 1.5 0 0 1 0 3H11.75a1.5 1.5 0 0 1 0-3z over
+  key wide 0:1 .12:.4:sine .3:.4 .62:1.04:out .7:1:sine 1:1 about=10.25,12.75
+
+icon drooling-face in=people tags=hungry,delicious,want,craving,emoji
+  motion 2200
+  use people-face
+  path M6.75 9.75c.6-1.2 2.4-1.2 3 0M14.25 9.75c.6-1.2 2.4-1.2 3 0 held
+  path M7.5 13.75c1 1.5 2.5 2.25 4.5 2.25s3.5-.75 4.5-2.25 held
+  path M15 15.5c1.5 2 2.25 3.2 2.25 4.4a2.25 2.25 0 0 1-4.5 0c0-1.2.75-2.4 2.25-4.4z full over w=0 at=.25,0
+  key tall 0:0 .35:1:out .6:1.12:sine .78:1 1:1 about=15.25,15.5
+  key fade 0:0 .04:1 .9:1 1:0
+
+icon yummy-face in=people tags=tasty,delicious,licking-lips,savoring,emoji
+  motion 2000
+  use people-face
+  path M6.75 9.75c.6-1.2 2.4-1.2 3 0M14.25 9.75c.6-1.2 2.4-1.2 3 0 held
+  path M7.25 13.75c1 2 2.6 3 4.75 3s3.75-1 4.75-3 held
+  path M13.25 16.5c1.6-.4 2.75-1.25 3.5-2.6 1.5.4 1.9 2.2.9 3.4-1.1 1.4-3.4 1.2-4.4-.8z full w=0
+  key turn 0:0 .15:14:sine .32:-12:sine .48:10:sine .62:0:sine 1:0 about=14.5,15
+
+icon halo-face in=people tags=angel,innocent,good,saint,emoji
+  motion 2600
+  circle 12 13.5 8
+  ellipse 12 4.75 6 2.1 line over
+  key y 0:0 .5:-.75 1:0 ease=sine
+  path M7.5 13c.6-1.2 2.4-1.2 3 0M13.5 13c.6-1.2 2.4-1.2 3 0 held
+  path M8.5 16.5c.9 1.25 2.1 1.75 3.5 1.75s2.6-.5 3.5-1.75 held
+
+icon upside-down-face in=people tags=silly,sarcastic,irony,flipped,emoji
+  motion 2400
+  use people-face
+  path M7.75 10c1-1.75 2.4-2.6 4.25-2.6s3.25.85 4.25 2.6
+  key turn 0:0 .15:-15:sine .42:190:sine .5:180:sine .66:180 .92:360:sine 1:360 about=12,12
+  dot 8.75 14.25 1.15
+  key turn 0:0 .15:-15:sine .42:190:sine .5:180:sine .66:180 .92:360:sine 1:360 about=12,12
+  dot 15.25 14.25 1.15
+  key turn 0:0 .15:-15:sine .42:190:sine .5:180:sine .66:180 .92:360:sine 1:360 about=12,12
+
+icon hugging-face in=people tags=hug,embrace,warm,friendly,emoji
+  motion 2200
+  use people-face
+  path M7 9.25c.6-1.2 2.4-1.2 3 0M14 9.25c.6-1.2 2.4-1.2 3 0 held
+  path M9 12c.75.9 1.75 1.25 3 1.25s2.25-.35 3-1.25 held
+  path M1.75 18.5V15a1.4 1.4 0 0 1 2.8 0L7.75 16a1.4 1.4 0 0 1-.83 2.67l.9.28a1.4 1.4 0 0 1-.83 2.67c-.7-.22-1 .38-1.74.38A3.5 3.5 0 0 1 1.75 18.5z over r=.5 at=-.5,.25
+  key turn 0:0 .2:-14:sine .45:8:sine .7:0:sine 1:0 about=2.5,21.5
+  path M22.25 18.5V15a1.4 1.4 0 0 0-2.8 0L16.25 16a1.4 1.4 0 0 0 .83 2.67l-.9.28a1.4 1.4 0 0 0 .83 2.67c.7-.22 1 .38 1.74.38A3.5 3.5 0 0 0 22.25 18.5z over r=.5 at=.5,.25
+  key turn 0:0 .2:14:sine .45:-8:sine .7:0:sine 1:0 about=21.5,21.5
+
+icon peeking in=people tags=peek,hide,lurk,shy,over-the-wall fit=auto
+  motion 2800
+  path M5.25 16V10.25a6.75 6.75 0 0 1 13.5 0V16 body inside=0,0,24,16
+  key y 0:0 .12:6:sine .4:6 .55:-.4:out .63:0:sine 1:0
+  dot 9.5 10 1.15 inside=0,0,24,16
+  key y 0:0 .12:6:sine .4:6 .55:-.4:out .63:0:sine 1:0
+  key x 0:0 .66:0 .72:.8 .85:.8 .92:0 1:0
+  dot 14.5 10 1.15 inside=0,0,24,16
+  key y 0:0 .12:6:sine .4:6 .55:-.4:out .63:0:sine 1:0
+  key x 0:0 .66:0 .72:.8 .85:.8 .92:0 1:0
+  line 1.75 16 22.25 16 held
+  rect 3 14 2.75 5.25 1.35 full w=0
+  rect 6.25 14 2.75 5.25 1.35 full w=0
+  rect 15 14 2.75 5.25 1.35 full w=0
+  rect 18.25 14 2.75 5.25 1.35 full w=0
+
+icon fuming-face in=people tags=face,steam,frustrated,huffing,emoji
+  motion 1800
+  circle 12 14.25 7.25
+  path M7.75 11.5l2.75 1.25M16.25 11.5l-2.75 1.25
+  key y 0:0 .15:.5:out .6:.5 .8:0:sine 1:0
+  dot 9.25 15.25 1
+  dot 14.75 15.25 1
+  path M10 18.75c.6-.5 1.2-.75 2-.75s1.4.25 2 .75 held
+  path M8.5 4.75c-1.1-1.1-1.1-2.1 0-3.25
+  play rise by=1.2
+  path M12 4.25c-1.1-1.1-1.1-2.1 0-3.25
+  play rise by=1.2 delay=.35
+  path M15.5 4.75c-1.1-1.1-1.1-2.1 0-3.25
+  play rise by=1.2 delay=.65
+
+icon swearing-face in=people tags=cursing,rude,censored,furious,emoji
+  motion 1700
+  use people-face
+  path M6.75 6.75l3.25 1.5M17.25 6.75l-3.25 1.5
+  key y 0:0 .12:.6:out .6:.6 .78:0:sine 1:0
+  dot 8.75 10.5 1
+  dot 15.25 10.5 1
+  rect 1.75 15 20.5 6 1.5 full over
+  path M7 15l-1.5 3M10 15.25v2.5M8.75 16.5h2.5M13.75 15v.75M13.75 18v.01M17 15.25l1.75 2.5M18.75 15.25l-1.75 2.5 cut at=0,1.5
+  play shake by=.7 during=.12,.7
+
+icon pleading-face in=people tags=puppy-eyes,begging,please,cute,emoji
+  motion 2600
+  use people-face
+  path M6 6.75c1-.1 1.9-.5 2.6-1.25M18 6.75c-1-.1-1.9-.5-2.6-1.25
+  key y 0:0 .3:-.5:sine .65:-.5 .9:0:sine 1:0
+  circle 8.25 11.25 2.75 full w=0
+  key scale 0:1 .3:1.12:sine .65:1.12 .9:1:sine 1:1
+  circle 15.75 11.25 2.75 full w=0
+  key scale 0:1 .3:1.12:sine .65:1.12 .9:1:sine 1:1
+  dot 9 10.4 .85 cut only=outline
+  play twinkle by=.6
+  dot 9 10.4 .85 cut only=duo
+  play twinkle by=.6
+  dot 9 10.4 .85 body only=filled
+  play twinkle by=.6
+  dot 16.5 10.4 .85 cut only=outline
+  play twinkle by=.6
+  dot 16.5 10.4 .85 cut only=duo
+  play twinkle by=.6
+  dot 16.5 10.4 .85 body only=filled
+  play twinkle by=.6
+  path M10.25 17.25c.5-.5 1.1-.75 1.75-.75s1.25.25 1.75.75 held
+
+icon sobbing-face in=people tags=crying-loudly,bawling,tears,sad,emoji
+  motion 1500
+  use people-face
+  path M5.75 9.25h4M14.25 9.25h4 held
+  rect 6.5 9.25 2.5 9.25 1.25 hole full w=0
+  key tall 0:1 .2:.8:sine .4:1 .6:.8:sine .8:1 1:1 about=12,9.25
+  rect 15 9.25 2.5 9.25 1.25 hole full w=0
+  key tall 0:.8 .2:1:sine .4:.8 .6:1:sine .8:.8 1:.8 about=12,9.25
+  ellipse 12 15.75 2 2.5 full w=0
+  key scale 0:1 .2:1.15 .4:.9 .6:1.15 .8:1 1:1 ease=sine
+
+icon cold-sweat in=people tags=face,nervous,anxious,phew,emoji
+  motion 2300
+  use people-face
+  path M6.75 8.25c1.1-.1 2-.5 2.75-1.25M15.75 8.25c-1.1-.1-2-.5-2.75-1.25 held
+  dot 8.25 11 1.1
+  play wink
+  dot 14.25 11 1.1
+  play wink
+  path M7.75 16.25c1.1-1.25 2.1-1.25 3.25 0s2.15 1.25 3.25 0 held
+  path M19 4.25c1.9 2.4 2.9 3.9 2.9 5.4a2.9 2.9 0 0 1-5.8 0c0-1.5 1-3 2.9-5.4z full over w=0
+  key y 0:-1 .55:2:in .7:2 1:2
+  key fade 0:0 .12:1 .7:1 .85:0 1:0
+
+icon flushed-face in=people tags=embarrassed,blush,ashamed,awkward,emoji
+  motion 2400
+  use people-face
+  circle 8.25 9.5 2.5
+  circle 15.75 9.5 2.5
+  dot 8.25 9.5 1
+  dot 15.75 9.5 1
+  line 10.5 18 13.5 18 held
+  line 6.9 14.75 6.15 16.25 repeat=2 step=2.75,0
+  key fade 0:1 .2:.15:sine .45:1:sine .65:.15:sine .85:1:sine 1:1
+  line 15.25 14.75 14.5 16.25 repeat=2 step=2.75,0
+  key fade 0:1 .2:.15:sine .45:1:sine .65:.15:sine .85:1:sine 1:1
+
+icon speechless in=people tags=face,no-mouth,silent,mute,emoji
+  motion 2600
+  use people-face
+  dot 8.5 11 1.3
+  key tall 0:1 .1:.1:in .2:1:out .3:.1:in .4:1:out 1:1
+  dot 15.5 11 1.3
+  key tall 0:1 .1:.1:in .2:1:out .3:.1:in .4:1:out 1:1
+
+icon zany-face in=people tags=crazy,goofy,wild,silly,emoji
+  motion 2000
+  use people-face
+  circle 8.25 9.25 2.9
+  key scale 0:1 .25:1.15:out .5:1.15 .75:1:sine 1:1
+  dot 8.25 8.25 1
+  key turn 0:0 .6:360 1:360 about=8.25,9.25
+  dot 15.75 9.75 1.15
+  key scale 0:1 .25:.6:out .5:.6 .75:1:sine 1:1
+  path M7.75 15.25c3 .6 6 .3 8.5-1 held
+  path M10.9 15.5l.5 2.2a1.9 1.9 0 0 0 3.7-.85l-.5-2.1z hole full
+  key turn 0:0 .15:14:sine .35:-14:sine .55:12:sine .75:0:sine 1:0 about=12.75,15.25
+
+icon blowing-kiss in=people tags=face,kiss,love,heart,emoji
+  motion 2200
+  circle 10.5 11.75 8.75
+  dot 7 9.5 1.15
+  play wink
+  path M11.75 9.75c.6-1 2.2-1 2.8 0 held
+  path M9 13.25c2 0 2 1.9.25 1.9 1.75 0 1.75 1.9-.25 1.9
+  key scale 0:1 .16:.72:sine .3:1.3:out .46:1:sine 1:1 about=9.5,15.25
+  use people-heart-solid over at=6.25,6.5 scale=.95
+  key x 0:0 .16:-4:hold .5:0:out 1:0
+  key y 0:0 .16:0:hold .5:0:out 1:0
+  key scale 0:1 .1:0:in .16:0 .5:1.1:out .62:1:sine 1:1 about=18.25,17.75
+
+icon disguised-face in=people tags=incognito,fake-nose,glasses-mustache,undercover,emoji
+  motion 2200
+  use people-face
+  path M6.75 6.6c1-.9 2.2-.9 3.2 0M14.05 6.6c1-.9 2.2-.9 3.2 0
+  key y 0:0 .1:-.7:out .2:0:sine .3:-.7:out .4:0:sine 1:0
+  circle 8 10.5 2.25
+  circle 16 10.5 2.25
+  line 10.25 10.25 13.75 10.25
+  dot 8 10.5 .85 body only=filled
+  dot 16 10.5 .85 body only=filled
+  ellipse 12 12.4 1.35 2.15 full w=0
+  path M12 16.1c1.2-.9 2.4-.6 3.2.1.7.6 1.6.6 2.4.1-.5 1.7-1.7 2.4-3.1 2.4-1.1 0-2-.4-2.5-1.1-.5.7-1.4 1.1-2.5 1.1-1.4 0-2.6-.7-3.1-2.4.8.5 1.7.5 2.4-.1.8-.7 2-1 3.2-.1z full w=0
+  key turn 0:0 .1:5:sine .2:-5:sine .3:5:sine .4:0:sine 1:0 about=12,16.5
+
+icon sighing-face in=people tags=exhale,relief,phew,breath,emoji fit=auto
+  motion 2800
+  circle 10.5 11.75 8.75
+  path M6.25 10.25c.6 1 2.2 1 2.8 0M11.9 10.25c.6 1 2.2 1 2.8 0 held
+  circle 10.5 15.75 1.2 full w=0
+  key scale 0:1 .15:.6:sine .3:1.3:out .7:1 1:1
+  path M14 20.5a1.96 1.96 0 0 1-.2-3.9 2.9 2.9 0 0 1 5.3-.9 2.45 2.45 0 1 1 .7 4.8z over
+  key x 0:0 .12:-3:hold .6:.2:out .72:.4 .8:0:hold 1:0
+  key scale 0:1 .1:1 .12:.3:hold .5:1.05:out .7:1.1 .8:1:hold 1:1 about=13,17.5
+  key fade 0:1 .06:0 .14:0 .24:1 .58:1 .72:0 .84:0 1:1
+
+icon hypnotized-face in=people tags=hypnosis,spiral-eyes,trance,dazed,emoji
+  motion 2200
+  use people-face
+  path M8 10.25c.8-.5 1.7.3 1.4 1.2-.5 1.4-2.8 1.3-3.5-.2C5 9.1 6.8 7 8.9 7.4
+  play spin about=8,10
+  path M16 10.25c-.8-.5-1.7.3-1.4 1.2.5 1.4 2.8 1.3 3.5-.2.9-2.1-.9-4.2-3-3.8
+  play spin by=-360 about=16,10
+  circle 12 16.75 1.4 full w=0
+
+icon blushing-face in=people tags=shy,bashful,flattered,rosy-cheeks,emoji
+  motion 2600
+  use people-face
+  path M7 9.75c.6-1.2 2.4-1.2 3 0M14 9.75c.6-1.2 2.4-1.2 3 0
+  key y 0:0 .25:-.4:sine .65:-.4 .9:0:sine 1:0
+  path M9.5 15.75c.7.75 1.5 1.1 2.5 1.1s1.8-.35 2.5-1.1
+  key wide 0:1 .25:1.2:sine .65:1.2 .9:1:sine 1:1 about=12,16
+  ellipse 6.75 13.4 1.7 1.1 full w=0
+  key scale 0:1 .25:1.25:sine .65:1.25 .9:1:sine 1:1
+  ellipse 17.25 13.4 1.7 1.1 full w=0
+  key scale 0:1 .25:1.25:sine .65:1.25 .9:1:sine 1:1
+
+icon facepalm in=people tags=face,embarrassed,disbelief,smh,emoji
+  motion 2400
+  use people-face
+  path M17 10.75c.4.5 1 .6 1.6.4 held
+  path M4.5 20.5V8.75a1.5 1.5 0 0 1 3 0V7.25a1.5 1.5 0 0 1 3 0V8.25a1.5 1.5 0 0 1 3 0V17c0 1.75-1 2.5-1 5H5.5z over r=.5 turn=8 about=9,22
+  key turn 0:0 .15:-13:sine .28:2:fall .4:0:out 1:0 about=9,22
+  path M7.5 8.75V12M10.5 8.25V12 turn=8 about=9,22
+  key turn 0:0 .15:-13:sine .28:2:fall .4:0:out 1:0 about=9,22
+
+icon masked-face in=people tags=face,mask,covid,ill,emoji
+  motion 2800
+  use people-face
+  dot 8.5 8.75 1.15
+  play wink
+  dot 15.5 8.75 1.15
+  play wink
+  path M2.9 11.5L7 12.5M21.1 11.5L17 12.5M4.25 17L7 15.5M19.75 17L17 15.5 held
+  path M7 12.5C9 12.4 10.5 11.75 12 11.75s3 .65 5 .75V15.25c0 2.25-2.5 3-5 3s-5-.75-5-3z full
+  key scale 0:1 .3:.94 .6:1.05 1:1 ease=sine about=12,15.5
+  line 9.75 15 14.25 15 cut
+
+icon skeptical-face in=people tags=raised-eyebrow,doubt,suspicious,really,emoji
+  motion 2300
+  use people-face
+  line 6.75 8 10 8 held
+  path M13.75 7.5c.7-1.4 2.4-1.7 3.75-.6
+  key y 0:0 .15:-1.1:out .55:-1.1 .72:0:sine 1:0
+  dot 8.5 11.25 1.15
+  dot 15.5 11.25 1.15
+  path M9 16.5l6-.9 held
+
+icon whistling-face in=people tags=whistle,tune,innocent,carefree,emoji
+  motion 2000
+  use people-face
+  path M6.75 9.5c.6-1.2 2.4-1.2 3 0M12.75 9.5c.6-1.2 2.4-1.2 3 0 held
+  circle 11.25 15.25 1.35 full w=0
+  key scale 0:1 .15:1.3 .3:.9 .45:1.3 .6:1 1:1 ease=sine
+  path M17.25 17.5V11.5l4.25-1V16 over at=1.25,-4
+  key y 0:0 .15:-.9 .3:0 .45:-.9 .6:0 1:0 ease=sine
+  key turn 0:0 .15:-6 .3:5 .45:-6 .6:0 1:0 ease=sine about=18,14
+  ellipse 15.9 17.75 1.75 1.35 body full w=0 at=1.25,-4
+  key y 0:0 .15:-.9 .3:0 .45:-.9 .6:0 1:0 ease=sine
+  key turn 0:0 .15:-6 .3:5 .45:-6 .6:0 1:0 ease=sine about=18,14
+  ellipse 20.15 16.25 1.75 1.35 full w=0 at=1.25,-4
+  key y 0:0 .15:-.9 .3:0 .45:-.9 .6:0 1:0 ease=sine
+  key turn 0:0 .15:-6 .3:5 .45:-6 .6:0 1:0 ease=sine about=18,14
+
+icon bubble-gum-face in=people tags=gum,chewing,blow-bubble,candy,emoji
+  motion 2600
+  use people-face
+  dot 8 8.75 1.15
+  play wink
+  dot 16 8.75 1.15
+  play wink
+  circle 12 16.5 4 over
+  key scale 0:1 .08:1.06:sine .14:.12:in .22:.12 .7:1.03:out .8:1:sine 1:1 about=12,13.5
+  dot 10.9 15.3 .7
+  key scale 0:1 .08:1.06:sine .14:.12:in .22:.12 .7:1.03:out .8:1:sine 1:1 about=12,13.5
+
+icon beaming-face in=people tags=grin,teeth,big-smile,happy,emoji
+  motion 2000
+  use people-face
+  path M6.75 9.5c.6-1.2 2.4-1.2 3 0M14.25 9.5c.6-1.2 2.4-1.2 3 0
+  key y 0:0 .2:-.5:out .55:-.5 .75:0:sine 1:0
+  path M6.75 12.75h10.5a5.25 5.25 0 0 1-10.5 0z
+  key wide 0:1 .2:1.1:out .55:1.1 .75:1:sine 1:1 about=12,12.75
+  key tall 0:1 .2:1.1:out .55:1.1 .75:1:sine 1:1 about=12,12.75
+  line 8 15.5 16 15.5
+  key wide 0:1 .2:1.1:out .55:1.1 .75:1:sine 1:1 about=12,12.75
+  key tall 0:1 .2:1.1:out .55:1.1 .75:1:sine 1:1 about=12,12.75
+
+icon gap-tooth-face in=people tags=missing-tooth,kid,tooth-fairy,grin,emoji
+  motion 2200
+  use people-face
+  dot 8.25 8.75 1.15
+  play wink
+  dot 15.75 8.75 1.15
+  play wink
+  path M6.5 13.25c3.5 1.1 7.5 1.1 11 0c-.25 3-2.25 5-5.5 5s-5.25-2-5.5-5z
+  rect 11 14 2.75 4.25 full only=outline w=0
+  rect 11 14 2.75 4.25 full only=duo w=0
+  rect 11 13 2.75 5.5 body only=filled w=0
+
+icon woozy-face in=people tags=drunk,tipsy,lightheaded,dazed,emoji
+  motion 3000
+  key turn 0:0 .25:-8 .6:8 .9:0 1:0 ease=sine about=12,21
+  use people-face
+  path M6.5 9c1.2-.2 2.4-.1 3.5.4
+  dot 8.25 10.75 1.15
+  path M14 8.25c1-.7 2.2-.9 3.5-.6
+  dot 15.75 9.75 1.4
+  path M7.75 15.25c1.25-1.4 2.5-1.4 3.75 0s2.75 2.25 4.75.5
+
+icon mood-swing in=people tags=happy-sad,bipolar,emotions,mixed-feelings,half
+  motion 3200
+  key wide 0:1 .22:-1:sine .55:-1 .77:1:sine 1:1 about=12,12
+  use people-face
+  path M12 2.75A9.25 9.25 0 0 1 12 21.25z full only=outline w=0
+  path M12 2.75A9.25 9.25 0 0 1 12 21.25z full only=duo w=0
+  path M12 2.75A9.25 9.25 0 0 1 12 21.25z hole only=filled w=0
+  circle 12 12 9.25 line only=filled
+  dot 8 9.75 1.15
+  dot 16 9.75 1.15 cut only=outline
+  dot 16 9.75 1.15 cut only=duo
+  dot 16 9.75 1.15 body only=filled
+  path M7 14c.75 1.6 1.75 2.4 3 2.6
+  path M17 17c-.75-1.4-1.75-2.1-3-2.3 cut only=outline
+  path M17 17c-.75-1.4-1.75-2.1-3-2.3 cut only=duo
+  path M17 17c-.75-1.4-1.75-2.1-3-2.3 line only=filled
+
+icon shaking-head in=people tags=no,disagree,refuse,decline,side-to-side
+  motion 2000
+  circle 12 12 7.25 held
+  dot 9.75 10.75 1.1
+  key x 0:0 .1:-1.75:sine .24:1.75:sine .38:-1.75:sine .52:1.25:sine .64:0:sine 1:0
+  dot 14.25 10.75 1.1
+  key x 0:0 .1:-1.75:sine .24:1.75:sine .38:-1.75:sine .52:1.25:sine .64:0:sine 1:0
+  line 10 15 14 15
+  key x 0:0 .1:-1.75:sine .24:1.75:sine .38:-1.75:sine .52:1.25:sine .64:0:sine 1:0
+  path M3.25 9.25a9.5 9.5 0 0 0 0 5.5
+  key x 0:0 .1:-.75:sine .24:0:sine .38:-.75:sine .52:0:sine 1:0
+  path M20.75 9.25a9.5 9.5 0 0 1 0 5.5
+  key x 0:0 .1:0 .24:.75:sine .38:0:sine .52:.75:sine .64:0:sine 1:0
+
+icon nodding-head in=people tags=yes,agree,approve,nod,up-and-down
+  motion 1900
+  circle 12 12 7.25 held
+  dot 9.5 10.5 1.1
+  key y 0:0 .12:-1.25:sine .26:2:sine .4:-.75:sine .54:1.5:sine .68:0:sine 1:0
+  dot 14.5 10.5 1.1
+  key y 0:0 .12:-1.25:sine .26:2:sine .4:-.75:sine .54:1.5:sine .68:0:sine 1:0
+  path M9.75 14.25c.6.7 1.35 1 2.25 1s1.65-.3 2.25-1
+  key y 0:0 .12:-1.25:sine .26:1.5:sine .4:-.75:sine .54:1.25:sine .68:0:sine 1:0
+  path M9.25 2.75a9.5 9.5 0 0 1 5.5 0
+  key y 0:0 .12:-1:sine .26:0:sine .4:-1:sine .54:0:sine 1:0
+  path M9.25 21.25a9.5 9.5 0 0 0 5.5 0
+  key y 0:0 .12:0 .26:1:sine .4:0:sine .54:1:sine .68:0:sine 1:0
+
+icon see-no-evil in=people tags=cover-eyes,monkey,wise-monkeys,blind-eye,embarrassed
+  motion 2600
+  use faces-hands-monkey
+  path M10 16c.6.6 1.25.85 2 .85s1.4-.25 2-.85 held
+  path M2.75 21.25V17L6.75 9.75a2 2 0 0 1 1.75-1h1.25a1.75 1.75 0 0 1 1.75 1.75V12a2 2 0 0 1-2 2L6.75 21.25z over
+  key turn 0:0 .15:0 .28:-9:sine .5:-9 .62:0:out 1:0 about=4,21.25
+  path M21.25 21.25V17L17.25 9.75a2 2 0 0 0-1.75-1h-1.25a1.75 1.75 0 0 0-1.75 1.75V12a2 2 0 0 0 2 2L17.25 21.25z over
+
+icon hear-no-evil in=people tags=cover-ears,monkey,wise-monkeys,not-listening,noise
+  motion 2400
+  use faces-hands-monkey
+  dot 9.25 10.5 1.15
+  play wink
+  dot 14.75 10.5 1.15
+  play wink
+  line 10.25 15 13.75 15 held
+  path M1.75 21.25V10.25a2.5 2.5 0 0 1 5 0V12.5a2.5 2.5 0 0 1-1 2V21.25z over
+  key x 0:0 .12:-.6:sine .22:.4:in .34:-.3:sine .44:.4:in .56:0:out 1:0
+  path M22.25 21.25V10.25a2.5 2.5 0 0 0-5 0V12.5a2.5 2.5 0 0 0 1 2V21.25z over
+  key x 0:0 .12:.6:sine .22:-.4:in .34:.3:sine .44:-.4:in .56:0:out 1:0
+
+icon speak-no-evil in=people tags=cover-mouth,monkey,wise-monkeys,secret,quiet
+  motion 2600
+  use faces-hands-monkey
+  dot 9 9.5 1.15
+  play wink
+  dot 15 9.5 1.15
+  play wink
+  path M3 21.75V18.75L8 14.25a2.25 2.25 0 0 1 1.5-.5H13.25a1.75 1.75 0 0 1 0 3.5H11L7 21.75z over
+  key y 0:0 .12:1.5:sine .26:-.4:out .4:0:sine 1:0
+  path M21 21.75V18.75L17.5 15.5H15.5a1.5 1.5 0 0 0-1.5 1.5v.25a1.75 1.75 0 0 0 1.25 1.75L17 21.75z over
+  key y 0:0 .16:1.5:sine .3:-.4:out .44:0:sine 1:0
+
+icon thinking-face in=people tags=hmm,ponder,consider,wondering,emoji
+  motion 2600
+  use people-face
+  line 6.5 7.5 9.75 7.5 held
+  path M13.75 6.75c.8-1.2 2.3-1.4 3.5-.5
+  key y 0:0 .2:-.7:out .6:-.7 .8:0:sine 1:0
+  dot 8.5 10.5 1.15
+  key y 0:0 .2:-.6:sine .6:-.6 .8:0:sine 1:0
+  key x 0:0 .2:.5:sine .6:.5 .8:0:sine 1:0
+  dot 15.5 10.5 1.15
+  key y 0:0 .2:-.6:sine .6:-.6 .8:0:sine 1:0
+  key x 0:0 .2:.5:sine .6:.5 .8:0:sine 1:0
+  path M10.5 14.75c1.75-.5 3.25-.5 4.75.25 held
+  path M3 22V16.5a1.4 1.4 0 0 1 2.8 0V18L11.4 15.9a1.4 1.4 0 0 1 .98 2.62L9.75 19.5V20.5a2 2 0 0 1-2 2H3.5z over r=.5 at=-.5,-.25
+  key x 0:0 .2:0 .32:.5 .44:-.3 .56:.5 .7:0 1:0 ease=sine
+
+icon afro in=people tags=hair,hairstyle,natural-hair,curls,black-hair
+  motion 1900
+  circle 12 9.75 8.75 full w=0
+  play wobble by=.05
+  path M7 11.75C8.5 10.75 10 10.25 12 10.25s3.5.5 5 1.5V15a5 5 0 0 1-10 0z over held
+  use faces-hands-mien held
+
+icon curly-hair in=people tags=curls,hairstyle,ringlets,perm,frizzy
+  motion 2000
+  circle 12 9.75 7 full w=0
+  circle 4.6 14.6 2.6 full w=0
+  play ring by=8 about=12,8
+  circle 19.4 14.6 2.6 full w=0
+  play ring by=-8 about=12,8
+  circle 4.9 9.9 2.9 full w=0
+  circle 19.1 9.9 2.9 full w=0
+  circle 7.6 5.75 2.9 full w=0
+  play bounce by=1
+  circle 16.4 5.75 2.9 full w=0
+  play bounce by=1 delay=.1
+  circle 12 4.6 3.1 full w=0
+  play bounce by=1 delay=.05
+  path M7 12.25L9 10.25 10.75 11.5 12.75 9.75 14.75 11.25 17 10.5V15a5 5 0 0 1-10 0z over r=.75 held
+  use faces-hands-mien held
+
+icon long-hair in=people tags=straight-hair,hairstyle,center-part,woman,tresses
+  motion 2600
+  path M12 2.5C17.25 2.5 20.5 5.75 20.5 10.75V21.5H15.75L12 12 8.25 21.5H3.5V10.75C3.5 5.75 6.75 2.5 12 2.5z full r=.75 w=0
+  key turn 0:0 .25:-3 .55:3 .8:0 1:0 ease=sine about=12,3
+  path M12 7.5C11 9.75 9 11.25 7 11.75V15a5 5 0 0 0 10 0V11.75C15 11.25 13 9.75 12 7.5z over r=.5 held
+  use faces-hands-mien held
+
+icon bangs in=people tags=fringe,bob,hairstyle,haircut,straight
+  motion 2200
+  path M12 2.75c5 0 8.25 3.25 8.25 8.25v6.5a1 1 0 0 1-1 1H4.75a1 1 0 0 1-1-1V11c0-5 3.25-8.25 8.25-8.25z full w=0
+  key turn 0:0 .15:-3 .35:3 .55:-1.5 .75:0 1:0 ease=sine about=12,3
+  path M7 11h10v4a5 5 0 0 1-10 0z over r=.75 held
+  use faces-hands-mien held
+  line 9.75 5.75 9.75 9.75 cut
+  key tall 0:1 .2:.85 .4:1.05 .6:1 1:1 ease=sine about=12,5.75
+  line 14.25 5.75 14.25 9.75 cut
+  key tall 0:1 .2:.85 .4:1.05 .6:1 1:1 ease=sine about=12,5.75
+
+icon wavy-hair in=people tags=waves,hairstyle,beach-waves,long-hair,blowout
+  motion 2800
+  path M12 2.5c4.5 0 7.5 2.5 7.75 6 .15 2 2 2.5 2 4.75 0 1.75-1.5 2.25-1.5 3.75s1.5 1.75 1.5 3.5c-1.5 1.5-4.5 1.25-6.25-.5L12 12 9 20c-1.75 1.75-4.75 2-6.25.5 0-1.75 1-2 1-3.5S2.25 15 2.25 13.25C2.25 11 4.1 10.5 4.25 8.5c.25-3.5 3.25-6 7.75-6z full r=.5 w=0
+  key wide 0:1 .25:1.05 .5:.96 .75:1 1:1 ease=sine about=12,3
+  path M9.5 7.75C9.25 9.75 8.25 11 7 11.75V15a5 5 0 0 0 10 0V12.25C13.5 12 10.75 10.5 9.5 7.75z over r=.5 held
+  use faces-hands-mien held
+
+icon space-buns in=people tags=hair-buns,double-bun,hairstyle,updo,cute
+  motion 1900
+  circle 5.5 5.5 3.25 full w=0
+  play ring by=10 about=8,8
+  circle 18.5 5.5 3.25 full w=0
+  play ring by=-10 about=16,8
+  path M12 4.25c4.5 0 7.25 3 7.25 7.25v2H4.75v-2C4.75 7.25 7.5 4.25 12 4.25z full over w=0
+  path M12 8.75C11 10.75 9 12 7 12.25V15a5 5 0 0 0 10 0V12.25C15 12 13 10.75 12 8.75z over r=.5 held
+  use faces-hands-mien held
+
+icon braids in=people tags=plaits,braided-hair,hairstyle,girl,cornrows
+  motion 2200
+  path M12 2.75c4.75 0 7.75 3 7.75 7.5v2.25H4.25v-2.25c0-4.5 3-7.5 7.75-7.5z full w=0
+  path M3.75 11.25c1.75 0 2.5 1 2.5 2.1s-.9 1.9-2.5 1.9-2.5-.8-2.5-1.9.75-2.1 2.5-2.1zM3.75 14.75c1.6 0 2.25.8 2.25 1.75s-.75 1.75-2.25 1.75S1.5 17.45 1.5 16.5s.65-1.75 2.25-1.75zM3.75 17.5L6 22H1.5z full w=0
+  play ring by=9 about=5,11
+  path M20.25 11.25c1.75 0 2.5 1 2.5 2.1s-.9 1.9-2.5 1.9-2.5-.8-2.5-1.9.75-2.1 2.5-2.1zM20.25 14.75c1.6 0 2.25.8 2.25 1.75s-.75 1.75-2.25 1.75S18 17.45 18 16.5s.65-1.75 2.25-1.75zM20.25 17.5L22.5 22H18z full w=0
+  play ring by=9 about=19,11 delay=.05
+  path M12 7.25C11 9.5 9.25 10.75 7.75 11V14.75a4.25 4.5 0 0 0 8.5 0V11C14.75 10.75 13 9.5 12 7.25z over r=.5 held
+  use faces-hands-mien at=0,-1 held
+
+icon pigtails in=people tags=bunches,hairstyle,girl,hair-ties,ponytails
+  motion 2000
+  path M12 3c4.25 0 7 2.75 7 7v3H5v-3c0-4.25 2.75-7 7-7z full w=0
+  path M4.75 7.5C2 6.75.9 9.5 1.6 12c.65 2.25.4 3.75-.35 5.5 3 .25 4.75-2.25 4.5-5C5.6 10.75 5.75 9 4.75 7.5z full r=.3 w=0
+  play ring by=9 about=5,7.5
+  path M19.25 7.5c2.75-.75 3.85 2 3.15 4.5-.65 2.25-.4 3.75.35 5.5-3 .25-4.75-2.25-4.5-5 .15-1.75 0-3.5 1-5z full r=.3 w=0
+  play ring by=-9 about=19,7.5
+  path M7.25 11.5C10 11.25 12.5 10 13.75 7.75 14.25 9.5 15.25 10.75 16.75 11.5V15a4.75 4.75 0 0 1-9.5 0z over r=.5 held
+  use faces-hands-mien at=0,-.25 held
+
+icon mohawk in=people tags=punk,hairstyle,spikes,rebel,shaved
+  motion 1800
+  use faces-hands-skull at=0,1 held
+  use faces-hands-mien at=0,1 held
+  path M9.75 10.5L8 5.5 9.75 5.75 9 1.5 11.25 3 12 .75 12.75 3 15 1.5 14.25 5.75 16 5.5 14.25 10.5z full over r=.3 w=0
+  key tall 0:1 .14:.78:sine .28:1.02:out .4:.95:sine .5:1:sine 1:1 about=12,10.5
+
+icon bald in=people tags=head,shaved,no-hair,hairless,shiny
+  motion 2400
+  use faces-hands-skull held
+  use faces-hands-mien held
+  path M8 8.75c.35-1.5 1.25-2.5 2.75-3
+  key draw 0:0 .3:1 .85:1 1:2:in
+
+icon dreadlocks in=people tags=dreads,locs,rasta,hairstyle,twists
+  motion 2200
+  path M12 2.25c5.75 0 9.5 3.5 9.5 8.25v1H2.5v-1C2.5 5.75 6.25 2.25 12 2.25z full w=0
+  line 3.1 10.5 2.6 18.5 full w=1.1
+  play ring by=8 about=3.6,10
+  line 5.6 11 5.5 21.25 full w=1.1
+  play ring by=6 about=6.9,10 delay=.04
+  line 20.9 10.5 21.4 18.5 full w=1.1
+  play ring by=8 about=20.4,10 delay=.03
+  line 18.4 11 18.5 21.25 full w=1.1
+  play ring by=6 about=17.1,10 delay=.06
+  path M8.5 11C9.25 10 10.4 9.5 12 9.5s2.75.5 3.5 1.5V15.5a3.5 3.75 0 0 1-7 0z over held
+  dot 10.4 13 .9 held
+  dot 13.6 13 .9 held
+  line 11.25 16 12.75 16 held
+
+icon spiky-hair in=people tags=spikes,hairstyle,anime-hair,messy,gel
+  motion 1700
+  path M4.5 12.5L2.5 8.5 5.5 8.25 4.75 4.25 8.5 5.25 10 1.5 13 4.5 16.5 2.25 17 5.75 20.75 5.25 19.25 8.75 21.75 10.75 19.5 12.5z full r=.4 w=0
+  key tall 0:1 .14:.82:sine .28:1.06:out .4:.97:sine .5:1:sine 1:1 about=12,12.5
+  path M6.75 12L9.25 9.75 11 11.5 13.25 9.25 14.75 11.25 17.25 10.5V14.75a5.25 5.25 0 0 1-10.5 0z over r=.6 held
+  use faces-hands-mien held
+
+icon quiff in=people tags=pompadour,rockabilly,hairstyle,greaser,volume
+  motion 2000
+  use faces-hands-skull at=0,1.25 held
+  path M5 11.25C4.5 9 4 6.5 5 4.25 6.5 1 12 .5 16 1.5c3.75 1 4.75 3.75 3.75 6.75-.35 1-.6 2-.75 3L16.75 9C13.5 10 10 9.75 7 9z full only=outline r=.4 w=0
+  key turn 0:0 .16:-5:sine .32:4:sine .46:-2:sine .58:0:sine 1:0 about=9,10
+  path M5 11.25C4.5 9 4 6.5 5 4.25 6.5 1 12 .5 16 1.5c3.75 1 4.75 3.75 3.75 6.75-.35 1-.6 2-.75 3L16.75 9C13.5 10 10 9.75 7 9z full only=duo r=.4 w=0
+  key turn 0:0 .16:-5:sine .32:4:sine .46:-2:sine .58:0:sine 1:0 about=9,10
+  path M5 11.25C4.5 9 4 6.5 5 4.25 6.5 1 12 .5 16 1.5c3.75 1 4.75 3.75 3.75 6.75-.35 1-.6 2-.75 3L16.75 9C13.5 10 10 9.75 7 9z body full over only=filled r=.4 w=0
+  key turn 0:0 .16:-5:sine .32:4:sine .46:-2:sine .58:0:sine 1:0 about=9,10
+  path M4.5 6.25C9 7.25 13.5 7 15.5 5 cut
+  key turn 0:0 .16:-5:sine .32:4:sine .46:-2:sine .58:0:sine 1:0 about=9,10
+  use faces-hands-mien at=0,1 held
+
+icon bowl-cut in=people tags=mushroom-cut,hairstyle,haircut,fringe,retro
+  motion 2000
+  path M12 2.25c5.25 0 9 3 9 7.5a.75.75 0 0 1-.75.75H3.75A.75.75 0 0 1 3 9.75c0-4.5 3.75-7.5 9-7.5z full w=0
+  key y 0:0 .14:-.8:out .26:.3:in .36:0:out 1:0
+  path M6.25 12.25h11.5V15.5a5.75 5.75 0 0 1-11.5 0z over r=.5 held
+  use faces-hands-mien at=0,1.25 held
+
+icon mullet in=people tags=eighties,business-in-front,hairstyle,long-back,retro
+  motion 2200
+  path M4.75 13C4.75 17 4 19.25 1.75 21.75H8L12 18 16 21.75h6.25C20 19.25 19.25 17 19.25 13z full r=.4 w=0
+  key wide 0:1 .2:1.05:sine .45:.94:sine .7:1:sine 1:1 about=12,13
+  use faces-hands-skull over at=0,-1 scale=.92 held
+  path M5.9 10.5C5.25 5 7.75 2 12 2s6.75 3 6.1 8.5L16.25 8 13.75 8.75 12 7.5 10 8.75 7.5 8z full only=outline r=.4 w=0 held
+  path M5.9 10.5C5.25 5 7.75 2 12 2s6.75 3 6.1 8.5L16.25 8 13.75 8.75 12 7.5 10 8.75 7.5 8z full only=duo r=.4 w=0 held
+  path M5.9 10.5C5.25 5 7.75 2 12 2s6.75 3 6.1 8.5L16.25 8 13.75 8.75 12 7.5 10 8.75 7.5 8z body full over only=filled r=.4 w=0 held
+  use faces-hands-mien at=0,-1.25 scale=.95 held
+
+icon receding-hairline in=people tags=balding,hair-loss,widows-peak,thinning,aging
+  motion 3200
+  use faces-hands-skull held
+  path M5 11C4.25 5.25 7 2 12 2s7.75 3.25 7 9L17.5 9.75C17.5 7.5 17.25 5.75 15.75 5.5 14.25 5.25 13.5 7.75 12 7.75S9.75 5.25 8.25 5.5C6.75 5.75 6.5 7.5 6.5 9.75z full only=outline r=.4 w=0
+  key tall 0:1 .4:.72:sine .7:.72 1:1:sine about=12,2
+  path M5 11C4.25 5.25 7 2 12 2s7.75 3.25 7 9L17.5 9.75C17.5 7.5 17.25 5.75 15.75 5.5 14.25 5.25 13.5 7.75 12 7.75S9.75 5.25 8.25 5.5C6.75 5.75 6.5 7.5 6.5 9.75z full only=duo r=.4 w=0
+  key tall 0:1 .4:.72:sine .7:.72 1:1:sine about=12,2
+  path M5 11C4.25 5.25 7 2 12 2s7.75 3.25 7 9L17.5 9.75C17.5 7.5 17.25 5.75 15.75 5.5 14.25 5.25 13.5 7.75 12 7.75S9.75 5.25 8.25 5.5C6.75 5.75 6.5 7.5 6.5 9.75z body full over only=filled r=.4 w=0
+  key tall 0:1 .4:.72:sine .7:.72 1:1:sine about=12,2
+  use faces-hands-mien held
+
+icon side-part in=people tags=comb-over,hairstyle,neat,gentleman,haircut
+  motion 2200
+  path M4.25 13V9.75C4.25 5 7.5 2.5 12.25 2.5c4.75 0 7.5 3 7.5 7.25V13z full r=.4 w=0 held
+  path M7.75 3.25C8.25 5.25 10.5 6 15 5.75 cut
+  key draw 0:0 .4:1 .88:1 1:2:in
+  path M7 11.25C8 10.75 8.5 10 8.75 8.75 11 10.75 14 11 17 10.5V15a5 5 0 0 1-10 0z over r=.5 held
+  use faces-hands-mien held
+
+icon full-beard in=people tags=beard,facial-hair,bearded-man,lumberjack,hipster
+  motion 2400
+  use faces-hands-skull held
+  dot 9.5 9.5 1 held
+  dot 14.5 9.5 1 held
+  path M4.75 13.5C6.5 14.25 7 15.5 8.5 14c1-1 2.3-1.35 3.5-1.35s2.5.35 3.5 1.35c1.5 1.5 2 .25 3.75-.5C19.5 19 16.5 22.75 12 22.75S4.5 19 4.75 13.5z full only=outline r=.4 w=0
+  key tall 0:1 .2:1.08:sine .4:.96:sine .58:1:sine 1:1 about=12,13
+  path M4.75 13.5C6.5 14.25 7 15.5 8.5 14c1-1 2.3-1.35 3.5-1.35s2.5.35 3.5 1.35c1.5 1.5 2 .25 3.75-.5C19.5 19 16.5 22.75 12 22.75S4.5 19 4.75 13.5z full only=duo r=.4 w=0
+  key tall 0:1 .2:1.08:sine .4:.96:sine .58:1:sine 1:1 about=12,13
+  path M4.75 13.5C6.5 14.25 7 15.5 8.5 14c1-1 2.3-1.35 3.5-1.35s2.5.35 3.5 1.35c1.5 1.5 2 .25 3.75-.5C19.5 19 16.5 22.75 12 22.75S4.5 19 4.75 13.5z body full over only=filled r=.4 w=0
+  key tall 0:1 .2:1.08:sine .4:.96:sine .58:1:sine 1:1 about=12,13
+  path M10.25 16.5c1 .75 2.5.75 3.5 0 cut
+  key tall 0:1 .2:1.08:sine .4:.96:sine .58:1:sine 1:1 about=12,13
+
+icon goatee in=people tags=chin-beard,facial-hair,circle-beard,van-dyke,trim
+  motion 2300
+  use faces-hands-skull held
+  dot 9.5 10 1 held
+  dot 14.5 10 1 held
+  path M12 13.25c2.25 0 3.5 1 3.5 3.25 0 3-1.25 6-3.5 6s-3.5-3-3.5-6c0-2.25 1.25-3.25 3.5-3.25z full only=outline w=0
+  key tall 0:1 .2:1.08:sine .4:.95:sine .58:1:sine 1:1 about=12,13
+  path M12 13.25c2.25 0 3.5 1 3.5 3.25 0 3-1.25 6-3.5 6s-3.5-3-3.5-6c0-2.25 1.25-3.25 3.5-3.25z full only=duo w=0
+  key tall 0:1 .2:1.08:sine .4:.95:sine .58:1:sine 1:1 about=12,13
+  path M12 13.25c2.25 0 3.5 1 3.5 3.25 0 3-1.25 6-3.5 6s-3.5-3-3.5-6c0-2.25 1.25-3.25 3.5-3.25z body full over only=filled w=0
+  key tall 0:1 .2:1.08:sine .4:.95:sine .58:1:sine 1:1 about=12,13
+  line 11 16.5 13 16.5 cut
+
+icon long-beard in=people tags=wizard-beard,facial-hair,old-man,sage,bearded
+  motion 2800
+  path M7.25 9.5V7.5C7.25 4.5 9 2.5 12 2.5s4.75 2 4.75 5V9.5 body held
+  dot 10.25 6.5 .9 held
+  dot 13.75 6.5 .9 held
+  path M6.25 8.5C7.5 9 8 10.5 9.25 10c.75-.35 1.75-.5 2.75-.5s2 .15 2.75.5c1.25.5 1.75-1 3-1.5C19 13 17 19 12 22.5 7 19 5 13 6.25 8.5z full only=outline r=.4 w=0
+  key turn 0:0 .2:-5:sine .45:5:sine .68:-2:sine .82:0:sine 1:0 about=12,9
+  path M6.25 8.5C7.5 9 8 10.5 9.25 10c.75-.35 1.75-.5 2.75-.5s2 .15 2.75.5c1.25.5 1.75-1 3-1.5C19 13 17 19 12 22.5 7 19 5 13 6.25 8.5z full only=duo r=.4 w=0
+  key turn 0:0 .2:-5:sine .45:5:sine .68:-2:sine .82:0:sine 1:0 about=12,9
+  path M6.25 8.5C7.5 9 8 10.5 9.25 10c.75-.35 1.75-.5 2.75-.5s2 .15 2.75.5c1.25.5 1.75-1 3-1.5C19 13 17 19 12 22.5 7 19 5 13 6.25 8.5z body full over only=filled r=.4 w=0
+  key turn 0:0 .2:-5:sine .45:5:sine .68:-2:sine .82:0:sine 1:0 about=12,9
+  path M10.75 12.25c.75.5 1.75.5 2.5 0 cut
+  key turn 0:0 .2:-5:sine .45:5:sine .68:-2:sine .82:0:sine 1:0 about=12,9
+
+icon stubble in=people tags=five-oclock-shadow,unshaven,facial-hair,beard,designer-stubble
+  motion 2600
+  use faces-hands-skull held
+  dot 9.5 9.5 1 held
+  dot 14.5 9.5 1 held
+  line 10.5 14.75 13.5 14.75 held
+  dot 7.25 14 .6
+  key scale 0:1 .06:0:in .4:0 .5:1:out 1:1
+  dot 16.75 14 .6
+  key scale 0:1 .06:0:in .4:0 .5:1:out 1:1 delay=.08
+  dot 8.5 16.75 .6
+  key scale 0:1 .06:0:in .4:0 .5:1:out 1:1 delay=.04
+  dot 15.5 16.75 .6
+  key scale 0:1 .06:0:in .4:0 .5:1:out 1:1 delay=.1
+  dot 10.75 18.5 .6
+  key scale 0:1 .06:0:in .4:0 .5:1:out 1:1 delay=.06
+  dot 13.25 18.5 .6
+  key scale 0:1 .06:0:in .4:0 .5:1:out 1:1 delay=.02
+
+icon handlebar-mustache in=people tags=curled-moustache,dapper,barber,hipster,gentleman fit=auto
+  motion 2300
+  path M12 10.5C12.75 8.75 14.25 8 15.75 8.25 18 8.75 18.25 11 20 10.5 21 10.25 20.75 8.75 19.75 9 18.75 7.25 21.5 6 22.5 8.25 23.5 11 21.25 13.75 18 14 15 14.25 12.75 13.5 12 12.25z full r=.3 w=0
+  key turn 0:0 .14:-9:sine .28:5:sine .42:-6:sine .56:0:sine 1:0 about=12,11.5
+  path M12 10.5C11.25 8.75 9.75 8 8.25 8.25 6 8.75 5.75 11 4 10.5 3 10.25 3.25 8.75 4.25 9 5.25 7.25 2.5 6 1.5 8.25.5 11 2.75 13.75 6 14c3 .25 5.25-.5 6-1.75z full r=.3 w=0
+  key turn 0:0 .14:9:sine .28:-5:sine .42:6:sine .56:0:sine 1:0 about=12,11.5
+
+icon three-fingers in=people tags=three,count,number,w-hand,sign-language fit=auto
+  motion 1900
+  key y 0:0 .14:1.5:sine .28:-.75:out .4:0:sine 1:0
+  path M5.5 4.38a1.63 1.63 0 0 1 3.25 0V3.75a1.63 1.63 0 0 1 3.25 0V4.38a1.63 1.63 0 0 1 3.25 0V9.75a1.63 1.63 0 0 1 3.25 0v5a6.5 6.5 0 0 1-13 0z only=outline
+  path M8.75 4.38V11.5M12 4.38V11.5M15.25 9.75V13 only=outline
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 only=outline
+  path M5.5 4.38a1.63 1.63 0 0 1 3.25 0V3.75a1.63 1.63 0 0 1 3.25 0V4.38a1.63 1.63 0 0 1 3.25 0V9.75a1.63 1.63 0 0 1 3.25 0v5a6.5 6.5 0 0 1-13 0z only=duo
+  path M8.75 4.38V11.5M12 4.38V11.5M15.25 9.75V13 only=duo
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 only=duo
+  rect 4.75 2.03 2.875 12.47 1.8 body only=filled w=0
+  rect 8.625 1.4 2.875 13.1 1.8 body only=filled w=0
+  rect 12.5 2.03 2.875 12.47 1.8 body only=filled w=0
+  rect 16.375 7.4 2.875 7.1 1.8 body only=filled w=0
+  path M5.5 13.4H18.5v1.35a6.5 6.5 0 0 1-13 0z only=filled
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 cut only=filled
+
+icon four-fingers in=people tags=four,count,number,b-hand,sign-language fit=auto
+  motion 1900
+  key y 0:0 .14:1.5:sine .28:-.75:out .4:.3:sine .5:0:sine 1:0
+  path M5.5 5a1.63 1.63 0 0 1 3.25 0V4a1.63 1.63 0 0 1 3.25 0V4.38a1.63 1.63 0 0 1 3.25 0V6a1.63 1.63 0 0 1 3.25 0V14.75a6.5 6.5 0 0 1-13 0z only=outline
+  path M8.75 5V11.5M12 4.38V11.5M15.25 6V11.5 only=outline
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 only=outline
+  path M5.5 5a1.63 1.63 0 0 1 3.25 0V4a1.63 1.63 0 0 1 3.25 0V4.38a1.63 1.63 0 0 1 3.25 0V6a1.63 1.63 0 0 1 3.25 0V14.75a6.5 6.5 0 0 1-13 0z only=duo
+  path M8.75 5V11.5M12 4.38V11.5M15.25 6V11.5 only=duo
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 only=duo
+  rect 4.75 2.65 2.875 11.85 1.8 body only=filled w=0
+  rect 8.625 1.65 2.875 12.85 1.8 body only=filled w=0
+  rect 12.5 2.03 2.875 12.47 1.8 body only=filled w=0
+  rect 16.375 3.65 2.875 10.85 1.8 body only=filled w=0
+  path M5.5 13.4H18.5v1.35a6.5 6.5 0 0 1-13 0z only=filled
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 cut only=filled
+
+icon pinky-finger in=people tags=little-finger,small,dainty,i-hand,sign-language fit=auto
+  motion 2000
+  key turn 0:0 .16:-8 .32:8 .48:-4 .62:0 1:0 ease=sine about=12,21
+  path M5.5 9.75a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0V4.38a1.63 1.63 0 0 1 3.25 0V14.75a6.5 6.5 0 0 1-13 0z only=outline
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=outline
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 only=outline
+  path M5.5 9.75a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0V4.38a1.63 1.63 0 0 1 3.25 0V14.75a6.5 6.5 0 0 1-13 0z only=duo
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=duo
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 only=duo
+  rect 4.75 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 8.625 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 12.5 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 16.375 2.03 2.875 12.47 1.8 body only=filled w=0
+  path M5.5 13.4H18.5v1.35a6.5 6.5 0 0 1-13 0z only=filled
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 cut only=filled
+
+icon love-you-hand in=people tags=i-love-you,ily,sign-language,rock,gesture fit=auto
+  motion 1800
+  key turn 0:0 .16:-10 .32:10 .48:-5 .62:0 1:0 ease=sine about=12,21
+  path M5.5 4.38a1.63 1.63 0 0 1 3.25 0V9.75a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0V5a1.63 1.63 0 0 1 3.25 0V14.75a6.5 6.5 0 0 1-6.5 6.5C9.25 21.25 7.75 20 6.5 18.25L2.4 13a1.6 1.6 0 0 1 2.4-2.1L5.5 11.65z only=outline
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=outline
+  path M5.5 4.38a1.63 1.63 0 0 1 3.25 0V9.75a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0V5a1.63 1.63 0 0 1 3.25 0V14.75a6.5 6.5 0 0 1-6.5 6.5C9.25 21.25 7.75 20 6.5 18.25L2.4 13a1.6 1.6 0 0 1 2.4-2.1L5.5 11.65z only=duo
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=duo
+  rect 4.75 2.03 2.875 12.47 1.8 body only=filled w=0
+  rect 8.625 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 12.5 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 16.375 2.65 2.875 11.85 1.8 body only=filled w=0
+  path M5.5 13.4H18.5V14.75a6.5 6.5 0 0 1-6.5 6.5C9.25 21.25 7.75 20 6.5 18.25L2.4 13a1.6 1.6 0 0 1 2.4-2.1L6.5 12.8z only=filled
+
+icon l-hand in=people tags=letter-l,finger-spelling,sign-language,thumb-and-index,frame fit=auto
+  motion 2000
+  key turn 0:0 .16:-8 .32:8 .48:-4 .62:0 1:0 ease=sine about=12,21
+  path M5.5 4.38a1.63 1.63 0 0 1 3.25 0V9.75a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0V14.75a6.5 6.5 0 0 1-6.5 6.5C9.25 21.25 7.75 20 6.5 18.25L2.4 13a1.6 1.6 0 0 1 2.4-2.1L5.5 11.65z only=outline
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=outline
+  path M5.5 4.38a1.63 1.63 0 0 1 3.25 0V9.75a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0V14.75a6.5 6.5 0 0 1-6.5 6.5C9.25 21.25 7.75 20 6.5 18.25L2.4 13a1.6 1.6 0 0 1 2.4-2.1L5.5 11.65z only=duo
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=duo
+  rect 4.75 2.03 2.875 12.47 1.8 body only=filled w=0
+  rect 8.625 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 12.5 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 16.375 7.4 2.875 7.1 1.8 body only=filled w=0
+  path M5.5 13.4H18.5V14.75a6.5 6.5 0 0 1-6.5 6.5C9.25 21.25 7.75 20 6.5 18.25L2.4 13a1.6 1.6 0 0 1 2.4-2.1L6.5 12.8z only=filled
+
+icon two-fingers in=people tags=scout,peel-off,u-hand,sign-language,together fit=auto
+  motion 2100
+  key turn 0:0 .14:-14:sine .3:16:out .46:0:sine 1:0 about=12,21
+  path M7 5a1.63 1.63 0 0 1 3.25 0V4.38a1.63 1.63 0 0 1 3.25 0V10.4H15.5a3 3 0 0 1 3 3V15a6.25 6.25 0 0 1-6.25 6.25H11.5A6 6 0 0 1 5.5 15.25V13.5C5.5 11.75 6 11 7 10.5z
+  path M10.25 5V10.5 only=outline
+  path M10.25 5V10.5 only=duo
+  path M10.25 2V10.5 cut only=filled
+  path M5.75 13.9h6a1.7 1.7 0 0 1 0 3.4H9.5
+
+icon fingers-crossed in=people tags=luck,hope,good-luck,wish,r-hand fit=auto
+  motion 2200
+  key turn 0:0 .14:-7 .28:7 .42:-4 .56:0 1:0 ease=sine about=12,21
+  path M13.5 11.5L8.1 5.2a1.6 1.6 0 0 1 2.5-2L14 7.25
+  path M10.25 11L14.4 3.4a1.6 1.6 0 0 1 2.85 1.45L14 11 body over
+  path M6 15.25V13.5a3 3 0 0 1 3-3H15.5a3 3 0 0 1 3 3V15a6.25 6.25 0 0 1-6.25 6.25H12A6 6 0 0 1 6 15.25z
+  path M6 14.25h6a1.7 1.7 0 0 1 0 3.4H9.75
+
+icon finger-heart in=people tags=love,korean,k-pop,snap-heart,gesture fit=auto
+  motion 1700
+  path M9 21.25V18.5C7 17.25 5.75 15.5 5.75 13.25a2.25 2.25 0 0 1 2.25-2.25L12.25 7.5a1.6 1.6 0 0 1 2.4 2.1L12.5 12.25 15.5 10.1a1.6 1.6 0 0 1 2.1 2.35L15.75 14.5V17.5c0 1-.5 1.75-.5 3.75z r=.5 held
+  path M9.25 14.75h3 held
+  use people-heart-solid at=5,-8 scale=.75
+  play beat by=.75
+
+icon pinch in=people tags=small-amount,little-bit,tiny,pinching-hand,gesture fit=auto
+  motion 1900
+  path M20.5 11.5V10.5C20.5 7 18 4 14.75 5L5.25 7.5a1.5 1.5 0 0 0 .75 2.9L13 9.25C14 10.25 14 11.75 13 13 body
+  key turn 0:0 .2:-6:sine .35:0:sine .5:-6:sine .7:0:sine 1:0 about=17,11.5
+  path M20.5 11.5V21.25H13.5C13.5 19.25 13 18.25 12 17L6.5 16.5a1.6 1.6 0 0 1 0-3.2L13 13 body
+  key turn 0:0 .2:2:sine .35:0:sine .5:2:sine .7:0:sine 1:0 about=17,12.5
+
+icon grab-hand in=people tags=grabbing,drag,hold,closed-hand,cursor fit=auto
+  motion 2200
+  key x 0:0 .1:0 .4:1.4 .55:1.4 .85:0 1:0
+  key y 0:0 .1:.75:out .55:.75 .65:0:sine 1:0
+  path M5.5 9.75a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0V14.75a6.5 6.5 0 0 1-6.5 6.5C9.25 21.25 7.75 20 6.5 18.25L2.4 13a1.6 1.6 0 0 1 2.4-2.1L5.5 11.65z only=outline
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=outline
+  path M5.5 9.75a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0V14.75a6.5 6.5 0 0 1-6.5 6.5C9.25 21.25 7.75 20 6.5 18.25L2.4 13a1.6 1.6 0 0 1 2.4-2.1L5.5 11.65z only=duo
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=duo
+  rect 4.75 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 8.625 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 12.5 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 16.375 7.4 2.875 7.1 1.8 body only=filled w=0
+  path M5.5 13.4H18.5V14.75a6.5 6.5 0 0 1-6.5 6.5C9.25 21.25 7.75 20 6.5 18.25L2.4 13a1.6 1.6 0 0 1 2.4-2.1L6.5 12.8z only=filled
+
+icon reminder-string in=people tags=string-on-finger,remember,dont-forget,bow,memory fit=auto
+  motion 2200
+  path M5.5 4.38a1.63 1.63 0 0 1 3.25 0V9.75a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0v5a6.5 6.5 0 0 1-13 0z only=outline
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=outline
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 only=outline
+  path M5.5 4.38a1.63 1.63 0 0 1 3.25 0V9.75a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0a1.63 1.63 0 0 1 3.25 0v5a6.5 6.5 0 0 1-13 0z only=duo
+  path M8.75 9.75V13M12 9.75V13M15.25 9.75V13 only=duo
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 only=duo
+  rect 4.75 2.03 2.875 12.47 1.8 body only=filled w=0
+  rect 8.625 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 12.5 7.4 2.875 7.1 1.8 body only=filled w=0
+  rect 16.375 7.4 2.875 7.1 1.8 body only=filled w=0
+  path M5.5 13.4H18.5v1.35a6.5 6.5 0 0 1-13 0z only=filled
+  path M5.5 13h6.5a1.75 1.75 0 0 1 0 3.5H9.5 cut only=filled
+  path M7.1 8.25C4.5 5.75 2.75 6.5 2.75 8.25S4.5 10.75 7.1 8.25C9.7 5.75 11.45 6.5 11.45 8.25S9.7 10.75 7.1 8.25z full over w=0
+  key wide 0:1 .15:.6:sine .32:1.12:out .45:.96:sine .56:1:sine 1:1 about=7.1,8.25
+
+icon pinched-fingers in=people tags=italian,what,chef-kiss,gesture,fingertips fit=auto
+  motion 1700
+  key y 0:0 .12:-1:throw .24:0:fall .36:-1:throw .48:0:fall 1:0
+  key turn 0:0 .12:-3:sine .24:3:sine .36:-3:sine .48:3:sine .6:0:sine 1:0 about=12,21
+  path M8 21.25V18.75C5.25 16.5 5 13.5 6.5 10.5L10.1 3.75a1.5 1.5 0 0 1 2.4-.4 1.5 1.5 0 0 1 2.5.9C15.75 7.5 18.5 9.75 18.5 13.5c0 3-2 3.75-2 5.75v2z r=.5
+  path M11.75 6.75L9.9 12.75c-.75 2.5 2.35 3.5 3.25 1.25.75-1.9.85-4.25.6-6.5
+
+icon so-so-hand in=people tags=meh,maybe,fifty-fifty,wavering,palm-down
+  motion 1900
+  use people-palm scale=.75 turn=90
+  key tall 0:1 .14:.68:sine .3:1.05:sine .46:.72:sine .62:1:sine 1:1 about=12,12
+  path M9.5 3a9.5 9.5 0 0 1 5 0
+  key x 0:0 .14:-1:sine .3:1:sine .46:-1:sine .62:0:sine 1:0
+  path M9.5 21a9.5 9.5 0 0 0 5 0
+  key x 0:0 .14:1:sine .3:-1:sine .46:1:sine .62:0:sine 1:0
+
+icon fist-bump in=people tags=bro-fist,knuckles,respect,teamwork,greeting fit=auto
+  motion 1800
+  path M1.5 10.25H3.75L5.25 9H8.75a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H5.25L3.75 17.25H1.5 body r=.75
+  key x 0:0 .2:-1.5:sine .32:.35:fall .42:0:out 1:0
+  path M10.75 13.75H7.5
+  key x 0:0 .2:-1.5:sine .32:.35:fall .42:0:out 1:0
+  path M22.5 10.25H20.25L18.75 9H15.25a2 2 0 0 0-2 2v5.5a2 2 0 0 0 2 2h3.5L20.25 17.25H22.5 body r=.75
+  key x 0:0 .2:1.5:sine .32:-.35:fall .42:0:out 1:0
+  path M13.25 13.75H16.5
+  key x 0:0 .2:1.5:sine .32:-.35:fall .42:0:out 1:0
+  line 12 6 12 3.25
+  key draw 0:1 .1:1 .2:2:in .3:0:hold .42:1:out 1:1
+  line 8.75 6 7.25 4.25
+  key draw 0:1 .1:1 .2:2:in .3:0:hold .42:1:out 1:1
+  line 15.25 6 16.75 4.25
+  key draw 0:1 .1:1 .2:2:in .3:0:hold .42:1:out 1:1
+
+icon punch in=people tags=oncoming-fist,knuckles,hit,boxing,strike fit=auto
+  motion 1600
+  key scale 0:1 .22:.8:sine .34:1.06:in .44:.98:out .54:1:sine 1:1 about=12,12
+  path M4.5 7.5a1.88 1.88 0 0 1 3.75 0 1.88 1.88 0 0 1 3.75 0 1.88 1.88 0 0 1 3.75 0 1.88 1.88 0 0 1 3.75 0V14.5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5z
+  path M8.25 7.5V12.5M12 7.5V12.5M15.75 7.5V12.5
+  path M19.5 12.5H9.25a1.75 1.75 0 0 0 0 3.5H14.5
+
+icon raised-hands in=people tags=hooray,hallelujah,praise,celebration,yay fit=auto
+  motion 1500
+  use faces-hands-mini at=-1.25,0
+  key y 0:0 .12:1.25:sine .28:-1:out .4:.75:sine .54:-.75:out .68:0:sine 1:0
+  use faces-hands-mini at=1.25,0 scale=-1,1
+  key y 0:0 .12:1.25:sine .28:-1:out .4:.75:sine .54:-.75:out .68:0:sine 1:0 delay=.04
+  line 12 5.75 12 2.75
+  play radiate by=.7 about=12,10
+  line 9.25 3.5 8.5 1.75
+  play radiate by=.8 about=12,10
+  line 14.75 3.5 15.5 1.75
+  play radiate by=.8 about=12,10
+
+icon heart-hands in=people tags=love,support,care,hand-heart-shape,gesture fit=auto
+  motion 1600
+  key scale 0:1 .12:.92:sine .24:1.05:out .36:.95:sine .5:1:sine 1:1 about=12,12
+  path M12 6.25C10 2.75 4.75 3 3 7.25 1.75 11 3.25 14.25 5.25 16.5L4.5 21.75H9.75L10.75 19.25h2.5l1 2.5H19.5L18.75 16.5C20.75 14.25 22.25 11 21 7.25 19.25 3 14 2.75 12 6.25z r=.5
+  use people-heart hole at=0,-.75
+  line 12 6.25 12 8.5
+  line 12 15.5 12 19.25
+
+icon biceps in=people tags=muscle,strong,flex,arm,gym fit=auto
+  motion 1900
+  path M4.75 9L5.75 4.5A2.25 2.25 0 0 1 8 2.75h3.25a1.75 1.75 0 0 1 1.7 2.2L12.5 6.75a1.5 1.5 0 0 1-1.5 1.15H9.75L10 12.5C11.75 9.5 16.5 9 18.75 11.75 20.5 13.75 21.25 15.75 21.25 18V20C16.5 21.75 7.25 21.75 4.25 18.75 2.75 17 3.75 12.25 4.75 9z r=.4
+  key turn 0:0 .2:-3:sine .36:2:out .6:2 .78:0:sine 1:0 about=5,20
+  key tall 0:1 .2:.97:sine .36:1.04:out .6:1.04 .78:1:sine 1:1 about=12,21
+  path M12.25 16.25C13 14.75 14.5 14 16.25 14.25
+  key turn 0:0 .2:-3:sine .36:2:out .6:2 .78:0:sine 1:0 about=5,20
+  key tall 0:1 .2:.97:sine .36:1.04:out .6:1.04 .78:1:sine 1:1 about=12,21
+
+icon fingers-touching in=people tags=shy,point-together,hesitant,timid,two-fingers fit=auto
+  motion 2000
+  path M1.5 6.75L4.25 5.75C5 5.5 6 6 6.5 7.25L7 8.5H9a1.5 1.5 0 0 1 0 3H7.5V15a2.25 2.25 0 0 1-2.25 2.25H1.5z r=.5
+  key x 0:0 .14:-.5:sine .28:1.1:sine .42:-.5:sine .56:1.1:sine .7:0:sine 1:0
+  path M22.5 6.75L19.75 5.75C19 5.5 18 6 17.5 7.25L17 8.5H15a1.5 1.5 0 0 0 0 3H16.5V15a2.25 2.25 0 0 0 2.25 2.25H22.5z r=.5
+  key x 0:0 .14:.5:sine .28:-1.1:sine .42:.5:sine .56:-1.1:sine .7:0:sine 1:0
+  path M7.5 11.5H4.75M16.5 11.5H19.25 held
+
+icon handprint in=people tags=palm-print,kids-paint,hand,high-five,mark fit=auto
+  motion 2200
+  key scale 0:1 .12:1.12:sine .26:.94:fall .36:1:out 1:1 about=12,13
+  rect 7 3.25 2.75 8.5 1.35 full w=0 turn=-12 about=8.4,11.75
+  rect 10.6 2 2.75 9 1.35 full w=0
+  rect 14.2 3.25 2.75 8.5 1.35 full w=0 turn=12 about=15.6,11.75
+  rect 17.6 7 2.5 7.5 1.25 full w=0 turn=28 about=18,14.25
+  rect 3.4 9.5 2.75 7.5 1.35 full w=0 turn=-42 about=5.5,16.5
+  path M12 12.25c3.25 0 5.75 1.25 5.75 4.25 0 3.25-2.25 5.75-5.5 5.75S6.5 19.75 6.5 16.75c0-3 2.25-4.5 5.5-4.5z full w=0
+
+icon c-hand in=people tags=letter-c,finger-spelling,sign-language,grip,holding-shape fit=auto
+  motion 2200
+  path M18.4 6.4C14.5 2 5.75 3.25 5.25 10.5 5 14 6.75 15.75 6.75 18V21.25H12.75V18.5C15 18.5 17.25 17.5 18.6 15.6a1.6 1.6 0 0 0-2.6-1.9C14.5 15.75 10.5 14.75 10.5 11.25 10.5 8 13.75 6.5 16.1 8.6a1.6 1.6 0 0 0 2.3-2.2z
+  key wide 0:1 .2:.9:sine .5:.9 .7:1:sine 1:1 about=5.25,12
+
+icon o-hand in=people tags=letter-o,zero,finger-spelling,sign-language,circle fit=auto
+  motion 2200
+  path M12.5 3C17.25 3 20 6 20 9.75S17.5 16.5 13.75 16.75V21.25H7V18C5 16 4.5 13.5 4.5 11 4.5 6 7.75 3 12.5 3z r=.5
+  ellipse 12.75 9.9 3 3.3
+  key scale 0:1 .2:.75:sine .45:.75 .65:1.05:out .75:1:sine 1:1 about=12.75,9.9
+  line 15.75 9.9 20 9.9
+
+icon head-profile in=people tags=side-view,face,silhouette,person,side-face
+  motion 2800
+  use faces-hands-profile held
+  dot 15.75 9.75 1.15
+  play wink
+  path M8.75 13.5a2 2 0 1 1 .6-3.6c.8.55.75 1.6 0 2.2
+  key turn 0:0 .5:0 .56:-8:out .62:6 .68:0:sine 1:0 about=8.5,11.5
+
+icon head-question in=people tags=wonder,puzzled,quiz,unknown,mystery
+  motion 2300
+  use faces-hands-profile held
+  path M9 8.75a2.4 2.4 0 1 1 3.75 2c-.9.6-1.4 1-1.4 2
+  key turn 0:0 .14:-14:sine .3:12:sine .46:-7:sine .6:0:sine 1:0 about=11.35,15.5
+  dot 11.35 15.5 1
+
+icon head-gear in=people tags=thinking,mindset,process,psychology,logic
+  motion 3200
+  use faces-hands-profile held
+  gear 11.25 10.5 4.6 3.4 8 full r=.4 w=0
+  play spin about=11.25,10.5
+  circle 11.25 10.5 1.4 cut w=0
+
+icon overthinking in=people tags=stressed,messy-mind,anxiety,scribble,overwhelmed
+  motion 2800
+  use faces-hands-profile held
+  path M11.5 10.75c-.6-1.4 1.6-2 2.4-.5 1 2-1 4.25-3.25 3.75C7.5 13.25 6.75 9.75 8.5 7.75c1.5-1.75 4.25-2.25 6.25-1
+  key draw 0:0 .55:1 .88:1 1:2:in
+
+icon open-mind in=people tags=open-minded,learning,receptive,head-lid,ideas
+  motion 2600
+  path M6.5 21.25V17.5C4.25 16 3.25 14 3.25 12H19.75l.9 1.9c.25.6 0 1.1-.6 1.1h-.8v1.75a2.25 2.25 0 0 1-2.25 2.25H14v2.25 body r=.5
+  path M3.5 9a8 8 0 0 1 15.25-.25z turn=-14 about=3.5,9 apart
+  key turn 0:0 .15:12:sine .4:-10:out .65:-10 .85:0:sine 1:0 about=3.5,9
+
+icon headache in=people tags=migraine,pain,throbbing,stress,head
+  motion 1500
+  use faces-hands-profile at=-1,1 scale=.88
+  path M10.5 13L8.25 9.75h3L9.5 6.75
+  play flash
+  path M17.75 5.25l1.75-1.75
+  play radiate by=.7 about=11,10
+  path M14 2.75l.6-1.75
+  play radiate by=.7 about=11,10 delay=.12
+  path M20 9l2.25-.6
+  play radiate by=.7 about=11,10 delay=.2
+
+icon face-to-face in=people tags=two-heads,eye-contact,conversation,dialogue,facing fit=auto
+  motion 2600
+  use faces-hands-profile at=-5.9,0 scale=.54
+  key turn 0:0 .15:7:sine .3:0:sine 1:0 about=5,17
+  use faces-hands-profile at=5.9,0 scale=-.54,.54
+  key turn 0:0 .4:0 .55:-7:sine .7:0:sine 1:0 about=19,17
+
+icon earworm in=people tags=stuck-song,music-in-head,melody,humming,tune
+  motion 1900
+  use faces-hands-profile held
+  path M9.5 13.25V7.5L14 6.5v5.5
+  key y 0:0 .15:-.7 .3:0 .45:-.7 .6:0 1:0 ease=sine
+  ellipse 8.25 13.4 1.6 1.2 full w=0
+  key y 0:0 .15:-.7 .3:0 .45:-.7 .6:0 1:0 ease=sine
+  ellipse 12.75 12.15 1.6 1.2 full w=0
+  key y 0:0 .15:-.7 .3:0 .45:-.7 .6:0 1:0 ease=sine
+
+icon wide-eyes in=people tags=eyes,looking,watching,peeping,see fit=auto
+  motion 2400
+  ellipse 6.25 12 4 6
+  ellipse 17.75 12 4 6
+  ellipse 7.75 12.5 1.7 2.4 full w=0
+  key x 0:0 .15:0 .3:-3 .55:-3 .7:0 1:0
+  ellipse 19.25 12.5 1.7 2.4 full w=0
+  key x 0:0 .15:0 .3:-3 .55:-3 .7:0 1:0
+
+icon teary-eye in=people tags=tear,sad,crying,emotional,weep fit=auto
+  motion 2200
+  path M2.75 9.5C4.75 5.9 8 3.75 12 3.75s7.25 2.15 9.25 5.75c-2 3.6-5.25 5.75-9.25 5.75S4.75 13.1 2.75 9.5z
+  play wink about=12,9.5 during=0,.3
+  dot 12 9.5 2.25
+  play wink about=12,9.5 during=0,.3
+  path M17.25 15.25c1.6 2 2.35 3.1 2.35 4.35a2.35 2.35 0 0 1-4.7 0c0-1.25.75-2.35 2.35-4.35z full over w=0
+  key y 0:-1.5:hold .3:-1.5 .6:0:out .75:0 1:1.5:in
+  key scale 0:0 .3:0 .5:1:out 1:1 about=17.25,15.25
+  key fade 0:0 .3:0 .34:1 .85:1 1:0
+
+icon tired-eye in=people tags=eye-bags,sleepy,exhausted,droopy,dark-circles fit=auto
+  motion 3200
+  path M2.75 9.5C5.5 8.25 8.75 8.75 12 8.75s6.5-.5 9.25.75C19.5 13 16 15 12 15S4.5 13 2.75 9.5z
+  key tall 0:1 .3:.35:sine .45:.35 .55:1.05:out .65:1:sine 1:1 about=12,15
+  path M9.25 9.25a2.75 2.75 0 1 0 5.5 0z full w=0
+  key tall 0:1 .3:.35:sine .45:.35 .55:1.05:out .65:1:sine 1:1 about=12,15
+  path M5.5 17.5c1.75 1.5 4 2.25 6.5 2.25s4.75-.75 6.5-2.25 held
+  line 3.5 5.75 20.5 5.75 held
+
+icon bloodshot-eye in=people tags=red-eye,irritated,allergy,veins,sleepless
+  motion 2600
+  path M2.25 12C4.5 7.5 7.75 5 12 5s7.5 2.5 9.75 7c-2.25 4.5-5.5 7-9.75 7S4.5 16.5 2.25 12z
+  dot 12 12 2.5
+  play vibrate by=.35
+  path M4.75 12h2l1.25-1.25M8.25 7.75l1.25 1M19.25 12h-2L16 13.25M15.75 16.25l-1.25-1
+  key fade 0:1 .2:.25:sine .4:1:sine .6:.25:sine .8:1:sine 1:1
+
+icon eye-profile in=people tags=side-view-eye,eyeball,looking,sideways,cornea fit=auto
+  motion 2400
+  path M20.75 5C14.5 5.75 9.5 7.25 6 9.5C4.5 9.5 3.25 8.75 2.5 7.25 r=.5 apart
+  key turn 0:0 .1:-14:in .16:-14 .28:0:out 1:0 about=20.75,5
+  path M20.75 18.25C15.75 18 11.75 17.1 8.4 15.2 held
+  path M7.6 8.6A8.5 8.5 0 0 0 8.4 15.2 held apart
+  path M8 8.45C10 9 11 10.4 11 12s-.85 2.9-2.5 3.6C7.1 13.5 7 10.75 8 8.45z full w=0 held apart
+
+icon third-eye in=people tags=spiritual,intuition,chakra,insight,mystic
+  motion 3200
+  use people-face
+  path M6.5 13.5c.7 1 2.8 1 3.5 0M14 13.5c.7 1 2.8 1 3.5 0 held
+  path M9.75 17.75c.6.5 1.4.75 2.25.75s1.65-.25 2.25-.75 held
+  path M12 4.75c1.5 1.25 2.1 2.5 2.1 3.75S13.5 11 12 12.25C10.5 11 9.9 9.75 9.9 8.5S10.5 6 12 4.75z full w=0
+  key wide 0:1 .2:.15:sine .35:.15 .6:1.15:out .75:1:sine 1:1 about=12,8.5
+
+icon blindfold in=people tags=cover-eyes,blind,surprise,hide-and-seek,trust fit=auto
+  motion 2400
+  path M18 9.5L22.75 6.5V11.25z full r=.4 w=0
+  key turn 0:0 .15:-12:sine .35:10:sine .55:-6:sine .75:0:sine 1:0 about=18,9.75
+  path M18 9.75L22.75 13 20.5 17z full r=.4 w=0
+  key turn 0:0 .15:-16:sine .35:14:sine .55:-8:sine .75:0:sine 1:0 about=18,9.75 delay=.04
+  circle 10.5 12 8.5 held
+  path M2.4 7.5H18.6C19.2 9.25 19.2 10.75 18.9 12.5H2.1C1.8 10.75 1.8 9.25 2.4 7.5z full only=outline r=.3 w=.3 held
+  path M2.4 7.5H18.6C19.2 9.25 19.2 10.75 18.9 12.5H2.1C1.8 10.75 1.8 9.25 2.4 7.5z full only=duo r=.3 w=.3 held
+  path M2.4 7.5H18.6C19.2 9.25 19.2 10.75 18.9 12.5H2.1C1.8 10.75 1.8 9.25 2.4 7.5z body full over only=filled r=.3 w=.3 held
+  path M8.25 16.25c.6.6 1.4.9 2.25.9s1.65-.3 2.25-.9 held
+
+icon angry-eyes in=people tags=glare,evil-look,menacing,mean,stare fit=auto
+  motion 2400
+  path M1.75 7.5L10.75 11.25C10.75 14.5 9 16.75 6.25 16.75S1.75 14 1.75 7.5z r=.6
+  key y 0:0 .2:.6:out .6:.6 .8:0:sine 1:0
+  path M22.25 7.5L13.25 11.25C13.25 14.5 15 16.75 17.75 16.75S22.25 14 22.25 7.5z r=.6
+  key y 0:0 .2:.6:out .6:.6 .8:0:sine 1:0
+  dot 6.75 13 1.25
+  key x 0:0 .2:-1:out .4:-1 .5:1:out .7:1 .85:0:sine 1:0
+  dot 17.25 13 1.25
+  key x 0:0 .2:-1:out .4:-1 .5:1:out .7:1 .85:0:sine 1:0
+
+icon open-mouth in=people tags=shout,talk,yell,sing,say-aah fit=auto
+  motion 1900
+  path M2.75 10C5.25 5.5 8.25 4 12 4s6.75 1.5 9.25 6C20.5 16.25 17 20 12 20S3.5 16.25 2.75 10z
+  key tall 0:1 .12:.6:sine .26:1.05:out .38:.8:sine .5:1.05:out .62:1:sine 1:1 about=12,4
+  path M5.75 8.75H18.25
+  key tall 0:1 .12:.6:sine .26:1.05:out .38:.8:sine .5:1.05:out .62:1:sine 1:1 about=12,4
+  path M6 17.4C7.25 15 9.25 13.5 12 13.5s4.75 1.5 6 3.9C16.4 19.1 14.4 20 12 20S7.6 19.1 6 17.4z full only=outline w=0
+  key tall 0:1 .12:.6:sine .26:1.05:out .38:.8:sine .5:1.05:out .62:1:sine 1:1 about=12,4
+  path M6 17.4C7.25 15 9.25 13.5 12 13.5s4.75 1.5 6 3.9C16.4 19.1 14.4 20 12 20S7.6 19.1 6 17.4z full only=duo w=0
+  key tall 0:1 .12:.6:sine .26:1.05:out .38:.8:sine .5:1.05:out .62:1:sine 1:1 about=12,4
+  path M7.25 16.6C8.25 14.4 9.9 13.25 12 13.25s3.75 1.15 4.75 3.35C15.5 17.75 13.8 18.4 12 18.4S8.5 17.75 7.25 16.6z hole only=filled w=0
+  key tall 0:1 .12:.6:sine .26:1.05:out .38:.8:sine .5:1.05:out .62:1:sine 1:1 about=12,4
+
+icon toothy-smile in=people tags=smiling-mouth,teeth,grin,white-teeth,dental fit=auto
+  motion 2300
+  path M2.75 6.75C8.5 9.25 15.5 9.25 21.25 6.75 20.5 13.5 17 17.75 12 17.75S3.5 13.5 2.75 6.75z r=.5
+  key wide 0:1 .2:.9:sine .4:1.03:out .55:1:sine 1:1 about=12,12
+  path M4 11.75C9 13.75 15 13.75 20 11.75
+  key wide 0:1 .2:.9:sine .4:1.03:out .55:1:sine 1:1 about=12,12
+  path M9 8.4V17.2M15 8.4V17.2
+  key wide 0:1 .2:.9:sine .4:1.03:out .55:1:sine 1:1 about=12,12
+
+icon tongue in=people tags=taste,lick,mouth,stick-out,flavor fit=auto
+  motion 1900
+  path M6.75 6.5V14.5a5.25 5.25 0 0 0 10.5 0V6.5z r=.3
+  key tall 0:1 .16:.62:sine .34:1.06:out .5:.95:sine .62:1:sine 1:1 about=12,6.5
+  line 12 6.5 12 13
+  key tall 0:1 .16:.62:sine .34:1.06:out .5:.95:sine .62:1:sine 1:1 about=12,6.5
+  line 2.75 6.5 21.25 6.5
+
+icon kiss-mark in=people tags=lipstick-print,smooch,love,lips,xoxo fit=auto
+  motion 2300
+  key scale 0:1 .14:.75:sine .24:1.08:fall .36:1:out 1:1 about=12,12
+  path M2.5 11C4.75 9 6.75 5 9.25 5c1.2 0 1.8 1.1 2.75 1.1S13.55 5 14.75 5C17.25 5 19.25 9 21.5 11 17.5 11.25 16.5 10 14.75 10c-1.1 0-1.65.7-2.75.7S10.35 10 9.25 10C7.5 10 6.5 11.25 2.5 11z full w=0 turn=-12
+  path M4 13C7.25 13.25 8 12.25 9.5 12.25c1 0 1.5.7 2.5.7s1.5-.7 2.5-.7c1.5 0 2.25 1 5.5.75-1.75 3.75-4.5 6-8 6s-6.25-2.25-8-6z full w=0 turn=-12
+  line 9 14.5 9.25 16.25 cut turn=-12
+  line 12 14.75 12 17 cut turn=-12
+  line 15 14.5 14.75 16.25 cut turn=-12
+
+icon fangs in=people tags=vampire,teeth,bite,halloween,dracula-smile fit=auto
+  motion 2200
+  path M2.75 7C8.5 8.75 15.5 8.75 21.25 7 20.5 13.25 17 17 12 17S3.5 13.25 2.75 7z r=.5
+  path M5.75 8L10 8.4 8 14z full r=.4 w=0
+  key tall 0:1 .1:.2:in .3:.2 .5:1.12:out .6:1:sine 1:1 about=7.9,8
+  path M18.25 8L14 8.4 16 14z full r=.4 w=0
+  key tall 0:1 .1:.2:in .3:.2 .5:1.12:out .6:1:sine 1:1 about=16.1,8
+
+icon taped-mouth in=people tags=silenced,censored,gagged,no-speech,muzzled
+  motion 2300
+  use people-face held
+  dot 8.25 9 1.15
+  play wink
+  dot 15.75 9 1.15
+  play wink
+  path M8 13.5L16 17.75M16 13.5L8 17.75 w=1.8
+  play vibrate by=.4
+
+icon hearing in=people tags=listen,sound,ear,noise,audio fit=auto
+  motion 1500
+  use faces-hands-ear at=3.5,0 held
+  path M6.25 8.5a6.5 6.5 0 0 0 0 5
+  play radiate by=.8 about=-4,11
+  path M3 6.25a11 11 0 0 0 0 9.5
+  play radiate by=.8 about=-4,11 delay=.15
+
+icon elf-ear in=people tags=pointed-ear,fairy,fantasy,goblin,pixie fit=auto
+  motion 2000
+  path M6 10.5C6.5 7.5 9 6 12 5.25 15.5 4.5 18.5 3.75 21.25 2 21.5 7.5 19 11.75 16.25 14.75 15 16.15 14.5 17 14.25 18.5 14 20.75 12.4 22 10.4 22 8.25 22 6.75 20.4 6.5 18 6.2 15.5 5.6 13 6 10.5z r=.4
+  key turn 0:0 .12:-8:out .24:2:sine .36:-6:out .5:0:sine 1:0 about=9,19
+  path M9.25 11.25c.75-2 3-2.5 5.75-3-.25 2.75-2.25 3.75-2.75 5.75-.25 1-.75 1.5-1.75 1.5
+  key turn 0:0 .12:-8:out .24:2:sine .36:-6:out .5:0:sine 1:0 about=9,19
+
+icon runny-nose in=people tags=cold,snot,flu,sniffles,allergy fit=auto
+  motion 2000
+  use faces-hands-nose at=1,-1.75 held
+  path M8 19c1.6 2 2.2 2.6 2.2 3.4a2.2 2.2 0 0 1-4.4 0c0-.8.6-1.4 2.2-3.4z full w=0
+  key scale 0:.2 .35:1:sine .45:1 1:1 about=8,19
+  key y 0:0 .45:0 .75:2:fall 1:2
+  key fade 0:0 .06:1 .65:1 .75:0 1:0
+
+icon smelling in=people tags=scent,aroma,sniff,odor,fragrance fit=auto
+  motion 2000
+  use faces-hands-nose at=3,0
+  key turn 0:0 .15:-5:sine .3:0:sine .45:-5:sine .6:0:sine 1:0 about=20,21
+  path M5 21.75c-2-2 1.5-3.25 0-5.25
+  play rise by=2
+  path M4 13c-2-2 1.5-3.25 0-5.25
+  play rise by=2 delay=.4
