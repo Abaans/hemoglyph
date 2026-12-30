@@ -25,7 +25,7 @@ Draw your own work. We cannot take path data from other sets, or logos.
 
 ## Change the code
 
-[AGENTS.md](AGENTS.md) lists the folders and the commands to run before you finish. It is written for agents and works for people too. Terms are in [GLOSSARY.md](GLOSSARY.md), and past decisions in [docs/adr](docs/adr).
+[AGENTS.md](AGENTS.md) lists the folders and the commands to run before you finish. It is written for agents and works for humans too. Terms are in [GLOSSARY.md](GLOSSARY.md), and past decisions in [docs/adr](docs/adr).
 
 Keep pull requests to one subject. Say what was wrong, what you changed, and how you know it works.
 

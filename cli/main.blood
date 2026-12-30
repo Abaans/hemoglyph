@@ -2,11 +2,11 @@
 /// and exits 0 when it did the work, 1 when the recipes have errors, 2 when it could not run.
 namespace hemoglyph.cli
 
-pub const VERSION: str = "0.3.0"
+pub const VERSION: str = "0.3.1"
 
 /// Make, check and export icon libraries.
 @derive(cli.Command)
-@cli.Command(name: "hemoglyph", about: "Native icon maker for people and agents", after_help: "Start with `hemoglyph guide`. Add --json to any verb for one JSON object on stdout.")
+@cli.Command(name: "hemoglyph", about: "Native icon maker for humans and agents", after_help: "Start with `hemoglyph guide`. Add --json to any verb for one JSON object on stdout.")
 pub enum Verb {
     @cli.Command(help: "Print the recipe language and workflow, written for agents")
     Guide { opts: GuideOpts },
@@ -14,7 +14,7 @@ pub enum Verb {
     New { opts: NewOpts },
     @cli.Command(help: "Check recipes and measure every icon")
     Check { opts: CheckOpts },
-    @cli.Command(help: "Say what a person would see move, and what looks wrong about it")
+    @cli.Command(help: "Say what a human would see move, and what looks wrong about it")
     Feel { opts: FeelOpts },
     @cli.Command(help: "List or search icons")
     List { opts: ListOpts },

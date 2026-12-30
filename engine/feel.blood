@@ -1,7 +1,7 @@
 /// Watches a motion the way an eye does, without drawing a pixel.
 ///
 /// Every mark is followed through the loop at the rate a screen shows it. What comes out is a short
-/// account of what a person would see, and a finding where it breaks a law of motion or a limit of sight.
+/// account of what a human would see, and a finding where it breaks a law of motion or a limit of sight.
 namespace hemoglyph
 
 /// What one icon looks like in motion.
@@ -301,7 +301,7 @@ priv fn Icon.speaks_of(i: Icon, list: str) -> bool {
     false
 }
 
-/// Follows an icon through its motion and says what a person would see.
+/// Follows an icon through its motion and says what a human would see.
 pub fn Library.feel(l: Library, icon: Icon) -> Felt {
     let ms = icon.motion_ms.to_f64()
     let out = Felt { name: icon.name.clone(), ms }
@@ -342,7 +342,7 @@ priv fn Watch.say(w: Watch, mut out: Felt, layer: u64, code: str, move message: 
 
 priv fn Watch.when(w: Watch, k: u64) -> str { "${short(k.to_f64() * w.frame, 0)} ms" }
 
-/// The layer a trail belongs to, as a person would point at it.
+/// The layer a trail belongs to, as a human would point at it.
 priv fn Watch.name(w: Watch, t: Trail) -> str {
     if t.layer >= w.icon.layers.len() { return "shape" }
     let l = w.icon.layers[t.layer]

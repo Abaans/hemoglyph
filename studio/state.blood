@@ -584,7 +584,7 @@ pub fn App.read(a: App, slot: Slot) -> str {
     spelled(a.measure(slot))
 }
 
-/// A number for people. Recipes drop the zero before the point; people expect it.
+/// A number for humans. Recipes drop the zero before the point; humans expect it.
 pub fn spelled(x: f64) -> str {
     let n: str = hemoglyph.short(x, 2)
     if n.starts_with(".") { "0$n" } else if n.starts_with("-.") { "-0${n[1..]}" } else { n }

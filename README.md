@@ -1,4 +1,4 @@
-<p align="center"><a href="https://github.com/Abaans/hemoglyph/releases/latest"><img src="docs/images/hero.png" alt="hemoglyph. Native icon maker for people and agents."></a></p>
+<p align="center"><a href="https://github.com/Abaans/hemoglyph/releases/latest"><img src="docs/images/hero.png" alt="hemoglyph. Native icon maker for humans and agents."></a></p>
 
 <p align="center">
   <a href="https://github.com/Abaans/hemoglyph/releases/latest"><b>Download</b></a> ·
@@ -10,7 +10,7 @@
 
 Hemoglyph draws icons from short text recipes. You draw an icon once, as lines on a 24 unit canvas. The engine works out the outline, filled and duo looks, every weight, the motion and the exports.
 
-There is a native Mac app for people and a command for agents. Both use the same engine and the same files, so you can fix by hand what an agent drew, and the other way round.
+There is a native Mac app for humans and a command for agents. Both use the same engine and the same files, so you can fix by hand what an agent drew, and the other way round.
 
 It comes with **1,618 icons**, 349 of them animated. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 2.8 MB download.
 
@@ -48,7 +48,7 @@ hemoglyph build icons.gly -o dist --weights all
 
 - `apply --strict` saves nothing while a recipe holds an error or breaks a rule of the family.
 - `check` measures every icon: live area, gaps, line weight, balance, copies, and whether the folded path matches its layers. Each finding names a file, a line and a fix.
-- `feel` follows an animation without drawing it, and says in words what a person would see and which laws of motion it breaks.
+- `feel` follows an animation without drawing it, and says in words what a human would see and which laws of motion it breaks.
 - `sheet` draws a labelled contact sheet, so an agent can look at its work.
 - Every verb takes `--json` and answers with one object.
 

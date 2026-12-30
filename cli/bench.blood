@@ -1,7 +1,7 @@
 /// Times the engine a stage at a time, and keeps what was authored apart from what was derived.
 namespace hemoglyph.cli
 
-/// What people and agents wrote.
+/// What humans and agents wrote.
 @derive(std.Json)
 pub struct AuthoredOut { pub files: u64, pub bytes: u64, pub icons: u64, pub parts: u64, pub layers: u64, pub groups: u64, pub moving: u64 }
 

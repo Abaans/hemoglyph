@@ -32,7 +32,7 @@
 
 **Finding.** One problem reported by a check, with a code, a place, a message and a fix. An error stops a save. A warning does not.
 
-**Account.** What `feel` says a person would see an icon do: one line for each part that moves, worked out from the recipe without drawing it.
+**Account.** What `feel` says a human would see an icon do: one line for each part that moves, worked out from the recipe without drawing it.
 
 **Sheet.** A labelled picture of many icons, for looking at them together.
 
