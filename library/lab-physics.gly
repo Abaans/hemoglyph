@@ -1,0 +1,1495 @@
+part lab-physics-flame
+  path M12.5 8.25c.3 1.6 2.5 2.4 2.5 4.6a3 3 0 0 1-6 0c0-1.2.5-2 1.2-2.6.15.6.5.9.9.9.2-1.1.5-2 1.4-2.9z full r=.25 w=0
+
+icon volumetric-flask in=science tags=lab,chemistry,solution,glassware,measuring fit=auto
+  motion 2600
+  rect 9.75 2.5 4.5 2.5 .75 full w=0 apart
+  key y 0:0 .15:-1.5:out .4:-1.5 .52:0:fall 1:0
+  path M10.25 5V9.5c0 1.6-.9 2.25-2 3.25A6 6 0 0 0 6 17.25c0 2.25 1.25 4 3.25 4h5.5c2 0 3.25-1.75 3.25-4a6 6 0 0 0-2.25-4.5c-1.1-1-2-1.65-2-3.25V5z body
+  path M6 17.25c2-1 4 .75 6 0s4-1 6 0
+  key turn 0:0 .52:0 .58:5 .68:-4 .78:2 .88:0 1:0 ease=sine about=12,17.25
+
+icon graduated-cylinder in=science tags=measuring-cylinder,lab,volume,glassware,millilitre fit=auto
+  motion 3200
+  path M6.5 2.75H15.75V21.25H8.5V5.75z body r=.75
+  line 5.5 21.25 18.75 21.25
+  line 8.5 7 15.75 7
+  key y 0:0 .08:0 .24:11.5:in .34:11.5 .7:0:out 1:0
+  line 12.75 10.75 15.75 10.75
+  line 12.75 14.25 15.75 14.25
+  line 12.75 17.75 15.75 17.75
+
+icon burette in=science tags=titration,lab,glassware,drop,volume fit=auto
+  motion 2400
+  path M10 2.75H14V13L13 15H11L10 13z body r=.5
+  line 10 6 14 6
+  key y 0:0 .2:0 .6:2.25 .8:0 1:0 ease=sine
+  line 12 15 12 19 line
+  rect 10.25 15.75 3.5 2.25 .75 full w=0
+  line 13.5 16.9 17 16.9 line
+  line 17 15 17 18.75 line w=1.3
+  key tall 0:1 .12:.15 .6:.15 .72:1 1:1 ease=sine about=17,16.9
+  dot 12 21.25 1
+  key y 0:-1.5 .2:-1.5 .42:1:fall 1:1
+  key fade 0:0 .15:0 .22:1 .38:1 .43:0 1:0
+  key scale 0:.3 .14:.3 .25:1 1:1 about=12,20.2
+
+icon titration in=science tags=burette,acid-base,lab,chemistry,endpoint
+  motion 2800
+  line 4.75 2.75 4.75 21.25 11 21.25 r=1
+  line 4.75 6 12.5 6
+  rect 12.5 2.5 3.5 7.25 .5 full w=0
+  line 14.25 9.5 14.25 11 line
+  dot 14.25 12.75 .9
+  key y 0:-1 .1:-1 .3:3:fall 1:3
+  key fade 0:0 .06:0 .12:1 .27:1 .31:0 1:0
+  path M12.5 14.25H16V15.75L19.75 21.25H8.75L12.5 15.75z r=.75
+  key x 0:0 .35:0 .45:.6 .6:-.6 .75:.4 .88:0 1:0 ease=sine
+
+icon separating-funnel in=science tags=separatory-funnel,extraction,layers,lab,immiscible fit=auto
+  motion 3200
+  rect 9.75 1.75 4.5 2.25 .75 full w=0
+  path M10.25 4v1.25C7.25 6 5.5 8 5.5 10.25c0 3 3.5 4.25 5 7.25h3c1.5-3 5-4.25 5-7.25 0-2.25-1.75-4.25-4.75-5V4z body
+  line 5.5 10.25 18.5 10.25
+  key y 0:0 .15:0 .6:3 .8:0 1:0 ease=sine
+  key wide 0:1 .15:1 .6:.66 .8:1 1:1 ease=sine about=12,10.25
+  line 12 17.5 12 20.25 line
+  line 9 18.9 15 18.9 line
+  dot 12 22 .9
+  key y 0:-1 .15:-1 .32:1:fall .33:-1:hold .5:1:fall 1:1
+  key fade 0:0 .12:0 .16:1 .3:1 .32:0 .34:1 .48:1 .5:0 1:0
+
+icon condenser in=science tags=liebig,distillation,cooling,glassware,lab
+  motion 2200
+  rect 5.25 8.25 13.5 7.5 2.5 turn=30
+  line 1.75 12 22.25 12 invert turn=30
+  line 8.25 8.25 8.25 4.75 turn=30
+  line 15.75 15.75 15.75 19.25 turn=30
+  dot 21.25 20 1.1
+  key y 0:-1.6 .25:-1.6 .6:1:fall 1:1
+  key scale 0:.2 .05:.2 .25:1 1:1 about=21.25,19
+  key fade 0:0 .04:0 .1:1 .52:1 .6:0 1:0
+
+icon distillation in=science tags=distil,boiling,condense,lab,separation
+  motion 2400
+  path M5.75 3.5h3.5v3.7a4.4 4.4 0 1 1-3.5 0z body
+  line 9.25 5 19 10.25 line
+  path M16.5 15h4M17.25 15v1.75l-2 3.25a.85.85 0 0 0 .75 1.25h5a.85.85 0 0 0 .75-1.25l-2-3.25V15 body
+  dot 19 12.75 .9
+  key y 0:-1.25 .2:-1.25 .5:2:fall 1:2
+  key fade 0:0 .1:0 .2:1 .44:1 .5:0 1:0
+  use lab-physics-flame at=-4.5,6.5 scale=.75
+  play flicker about=7.5,21.5
+
+icon retort in=science tags=alchemy,distillation,vintage,glass,chemistry
+  motion 2400
+  path M8.75 5.5C13.75 5.5 18.25 8.25 21.5 13.25L19.25 15C17.5 12.75 16.25 11.75 14.75 11.5A6 6 0 1 1 8.75 5.5z r=.5
+  path M2.85 12c2-1 3.9.75 5.9 0s3.9-1 5.9 0
+  key turn 0:0 .2:-4 .4:4 .6:-2 .8:0 1:0 ease=sine about=8.75,11.5
+  dot 20.25 18 1.1
+  key y 0:-1.25 .25:-1.25 .55:2:fall 1:2
+  key scale 0:.2 .06:.2 .25:1 1:1 about=20.25,16.75
+  key fade 0:0 .05:0 .1:1 .48:1 .55:0 1:0
+
+icon retort-stand in=science tags=ring-stand,clamp,lab,support,apparatus
+  motion 2200
+  line 5.5 2.75 5.5 21.25
+  line 2.75 21.25 14.5 21.25
+  line 5.5 7 13.25 7
+  rect 3.75 5.5 3.5 3 .75 full w=0
+  path M13.25 3.75h3.5v5.1a4.5 4.5 0 1 1-3.5 0z body
+  dot 13.75 14.25 .9
+  key y 0:1.25 1:-2 ease=in
+  key fade 0:0 .15:1 .8:1 1:0
+  dot 16.5 14 .9
+  key y 0:1.5 1:-2 ease=in delay=.55
+  key fade 0:0 .15:1 .8:1 1:0 delay=.55
+
+icon lab-tripod in=science tags=heating,wire-gauze,beaker,burner,boil
+  motion 2000
+  path M6.75 2.75h9.5v7.75a1.5 1.5 0 0 1-1.5 1.5h-5a1.5 1.5 0 0 1-1.5-1.5V4.5z r=.5
+  line 8.25 7 16.25 7
+  key turn 0:0 .12:5 .25:-5 .38:5 .5:-4 .62:3 .75:-2 .88:0 1:0 ease=sine about=12.25,7
+  line 4.5 12 19.5 12
+  line 6 12 4 21.25
+  line 18 12 20 21.25
+  use lab-physics-flame at=0,5.75
+  play flicker about=12,22
+
+icon crucible-tongs in=science tags=grip,hot,lab,hold,pincers fit=auto
+  motion 2400
+  path M7.75 6.5C8.5 8 10.75 9 12 10.25c2.25 2 4.75 3 4.75 5.5l-1.25 1.75 line
+  key turn 0:0 .15:-9 .35:-9 .5:0:fall 1:0 ease=sine about=12,10.25
+  circle 6.75 4.5 2 line
+  key turn 0:0 .15:-9 .35:-9 .5:0:fall 1:0 ease=sine about=12,10.25
+  path M16.25 6.5C15.5 8 13.25 9 12 10.25c-2.25 2-4.75 3-4.75 5.5l1.25 1.75 line
+  key turn 0:0 .15:9 .35:9 .5:0:fall 1:0 ease=sine about=12,10.25
+  circle 17.25 4.5 2 line
+  key turn 0:0 .15:9 .35:9 .5:0:fall 1:0 ease=sine about=12,10.25
+  poly 8.5 16.25 15.5 16.25 14.25 21.5 9.75 21.5 full r=1
+
+icon wash-bottle in=science tags=distilled-water,squeeze,rinse,lab,squirt fit=auto
+  motion 2000
+  path M12 9.5h4.5c2 .75 3 2 3 4V19a2.25 2.25 0 0 1-2.25 2.25h-6A2.25 2.25 0 0 1 9 19v-5.5c0-2 1-3.25 3-4z
+  key wide 0:1 .15:.82 .5:.82 .7:1 1:1 ease=sine about=14.25,15.5
+  rect 11.25 7 6 2.75 .75 full w=0
+  line 14.25 9.5 14.25 17.75 cut held
+  line 14.25 7.25 14.25 3.25 9.5 3.25 6 6.25 line r=1.25
+  dot 4.5 8.5 .85
+  key x 0:1 .1:1 .3:-1.5 1:-1.5 ease=linear
+  key y 0:-1.5 .1:-1.5 .3:4:fall 1:4
+  key fade 0:0 .1:0 .12:1 .26:1 .3:0 1:0
+  dot 3.75 12 .85
+  key x 0:1.5 .24:1.5 .46:-.5 1:-.5 ease=linear
+  key y 0:-4.5 .24:-4.5 .46:3:fall 1:3
+  key fade 0:0 .24:0 .27:1 .42:1 .46:0 1:0
+
+icon reagent-bottle in=science tags=chemical,stopper,label,glass,lab fit=auto
+  motion 2600
+  path M8.75 3.75h6.5l-1 2.25h-4.5z full r=.75 w=0 apart
+  key y 0:0 .15:-1.5:out .45:-1.5 .57:0:fall 1:0
+  key turn 0:0 .15:0 .28:6 .45:0 1:0 ease=sine about=12,4
+  path M9.5 7.5h5v1.25c0 1.25 3.5 1.5 3.5 4.25v5.75a2.5 2.5 0 0 1-2.5 2.5h-7a2.5 2.5 0 0 1-2.5-2.5V13c0-2.75 3.5-3 3.5-4.25z r=.5
+  rect 9 13.75 6 4 .75
+
+icon filter-flask in=science tags=buchner,vacuum,suction,filtration,lab fit=auto
+  motion 1800
+  path M6 2h10v3.25c0 1.5-1.75 2.25-3.25 3h-3.5C7.75 7.5 6 6.75 6 5.25z r=.75
+  line 6 5 16 5
+  rect 9.25 8.5 3.5 2.25 .5 full w=0
+  path M9 10.75v2.5L5.25 19.25a1.35 1.35 0 0 0 1.15 2h9.2a1.35 1.35 0 0 0 1.15-2L13 13.25V10.75z r=.5
+  dot 11 16 .9
+  key y 0:-2 .1:-2 .45:2.5:fall 1:2.5
+  key fade 0:0 .1:1 .4:1 .46:0 1:0
+  line 13 12.75 17.25 12.75 line
+  line 19.25 12.75 21.5 12.75
+  play stream by=2,0
+
+icon filter-funnel in=science tags=filtration,filter-paper,strain,lab,residue fit=auto
+  motion 2400
+  path M7.25 5.25 8.5 1.75h7l1.25 3.5 line r=.5
+  path M5 5.25h14l-5.25 5.5V13h-3.5v-2.25z r=.75
+  path M5.75 13.5V19a2.25 2.25 0 0 0 2.25 2.25h8A2.25 2.25 0 0 0 18.25 19V13.5 line
+  dot 12 16.25 .9
+  key y 0:-1.25 .1:-1.25 .4:2.25:fall 1:2.25
+  key fade 0:0 .08:1 .36:1 .41:0 1:0
+
+icon desiccator in=science tags=dry,storage,vacuum-jar,lab,moisture
+  motion 3200
+  path M4.75 10.75c0-3.75 3.25-6 7.25-6s7.25 2.25 7.25 6z apart
+  key x 0:0 .1:0 .35:3 .6:3 .85:0 1:0 ease=sine
+  rect 10 1.75 4 3 .75 full w=0
+  key x 0:0 .1:0 .35:3 .6:3 .85:0 1:0 ease=sine
+  path M4.75 10.75h14.5v4.5L17 17.25v1.75a2.25 2.25 0 0 1-2.25 2.25h-5.5A2.25 2.25 0 0 1 7 19v-1.75l-2.25-2z r=.5
+  line 4.75 15 19.25 15
+  line 4.75 10.75 19.25 10.75 cut only=filled held
+
+icon bell-jar in=science tags=vacuum,pressure,dome,balloon,experiment
+  motion 3600
+  path M4.75 18.5V11a7.25 7.25 0 0 1 14.5 0v7.5z line
+  line 2.75 18.5 21.25 18.5
+  line 12 18.5 12 21.5 line
+  circle 12 10 2.9 full w=0
+  key scale 0:1 .1:1 .5:1.45 .7:1.45 .85:1 1:1 ease=sine about=12,13.5
+  poly 12 12.25 13.5 15 10.5 15 full r=.25 w=0
+  dot 12 2.4 1.25
+
+icon three-neck-flask in=science tags=round-bottom,reaction,synthesis,glassware,lab
+  motion 2600
+  path M13.75 3V7.73A6.75 6.75 0 0 1 16.06 8.86L18.62 6.86 20.77 9.61 18.21 11.61A6.75 6.75 0 1 1 5.79 11.61L3.23 9.61 5.38 6.86 7.94 8.86A6.75 6.75 0 0 1 10.25 7.73V3z body
+  path M5.4 14.75c2.25-1.25 4.35.9 6.6 0s4.35-1.25 6.6 0
+  key turn 0:0 .15:-7 .3:7 .45:-6 .6:5 .75:-2 .85:0 1:0 ease=sine about=12,14.25
+
+icon cuvette in=science tags=spectrophotometer,absorbance,light-beam,sample,cell
+  motion 2400
+  line 1.75 13 8 13 line
+  key draw 0:0 .22:1:linear .8:1 .95:2:linear 1:2
+  path M8 3v16a2.25 2.25 0 0 0 2.25 2.25h3.5A2.25 2.25 0 0 0 16 19V3z body r=.25
+  line 8 7.5 16 7.5
+  path M16 13h6M19.75 10.75 22 13l-2.25 2.25 line
+  key draw 0:0 .35:0 .57:1:linear .8:1 .95:2:linear 1:2
+
+icon micropipette in=science tags=pipettor,lab,volume,dispense,biology fit=auto
+  motion 2000
+  rect 9.75 1.75 4.5 1.75 .75 full w=0
+  key y 0:0 .15:1.75:in .5:1.75 .7:0:out 1:0
+  line 12 2.6 12 6.5 line apart
+  key y 0:0 .15:1.75:in .5:1.75 .7:0:out 1:0
+  path M9 6.5h6v6.25L13.25 16.5h-2.5L9 12.75z r=.75
+  path M15 7.5h1.75a1.5 1.5 0 0 1 1.5 1.5v1.25 line
+  line 12 16.5 12 19 line
+  dot 12 21.5 1
+  key y 0:-1.75 .15:-1.75 .45:.75:fall 1:.75
+  key scale 0:.2 .1:.2 .22:1 1:1 about=12,20.4
+  key fade 0:0 .08:0 .14:1 .38:1 .45:0 1:0
+
+icon multichannel-pipette in=science tags=pipettor,assay,row,dispense,lab
+  motion 2200
+  rect 9.25 2 5.5 7.25 1.75
+  rect 3 9.25 18 4.75 1.5
+  line 6 14 6 17.25 line repeat=4 step=4,0
+  dot 6 20.25 .95
+  key y 0:-1.25 .15:-1.25 .45:1:fall 1:1
+  key fade 0:0 .08:0 .15:1 .39:1 .45:0 1:0
+  dot 10 20.25 .95
+  key y 0:-1.25 .15:-1.25 .45:1:fall 1:1 delay=.05
+  key fade 0:0 .08:0 .15:1 .39:1 .45:0 1:0 delay=.05
+  dot 14 20.25 .95
+  key y 0:-1.25 .15:-1.25 .45:1:fall 1:1 delay=.02
+  key fade 0:0 .08:0 .15:1 .39:1 .45:0 1:0 delay=.02
+  dot 18 20.25 .95
+  key y 0:-1.25 .15:-1.25 .45:1:fall 1:1 delay=.08
+  key fade 0:0 .08:0 .15:1 .39:1 .45:0 1:0 delay=.08
+
+icon microtube in=science tags=centrifuge-tube,snap-cap,sample,pcr,vial
+  motion 2400
+  path M6 8.5h8.5V14l-2.75 6.5a1.6 1.6 0 0 1-3 0L6 14z r=.5
+  line 4.5 8.5 16.5 8.5
+  line 7.75 13.5 12.75 13.5
+  rect 5.75 5 9 2.25 .75 full w=0 turn=65 about=16.5,8.5
+  key turn 0:0 .2:-65:fall .23:-60:throw .27:-65:fall .65:-65 .85:0:sine 1:0 about=16.5,8.5
+
+icon well-plate in=science tags=microplate,assay,screening,lab,samples
+  motion 2800
+  path M5.25 4.75h13.5a2.5 2.5 0 0 1 2.5 2.5v9.5a2.5 2.5 0 0 1-2.5 2.5H2.75v-12a2.5 2.5 0 0 1 2.5-2.5z r=.75
+  dot 6.5 8.5 1.15 repeat=4 step=3.67,0 stagger=.05
+  key scale 0:1 .06:.4 .2:1:out 1:1
+  dot 6.5 12 1.15 repeat=4 step=3.67,0 stagger=.05
+  key scale 0:1 .06:.4 .2:1:out 1:1 delay=.22
+  dot 6.5 15.5 1.15 repeat=4 step=3.67,0 stagger=.05
+  key scale 0:1 .06:.4 .2:1:out 1:1 delay=.44
+
+icon lab-spatula in=science tags=powder,weighing,scoop,chemical,lab-spoon
+  motion 2000
+  path M20.25 3.5 11.5 8.75C9.5 7.75 5.25 9.5 3.5 12.25c2.75 2.25 8 1.25 9.25-1.5L21.5 5.5 20.25 3.5z r=.75
+  key turn 0:0 .1:-6 .2:3 .3:-6 .4:3 .5:0 1:0 ease=sine about=20.5,4.5
+  dot 5 16 .85
+  key y 0:-1.5 .1:-1.5 .4:2.5:fall 1:2.5
+  key fade 0:0 .1:0 .15:1 .34:1 .4:0 1:0
+  dot 7.75 17.25 .85
+  key y 0:-2.5 .3:-2.5 .6:1.5:fall 1:1.5
+  key fade 0:0 .3:0 .35:1 .54:1 .6:0 1:0
+  line 3 20.5 12 20.5
+
+icon stirring-rod in=science tags=stir,mix,glass-rod,beaker,dissolve fit=auto
+  motion 2000
+  path M3.25 6h15.5v12.75a2.5 2.5 0 0 1-2.5 2.5h-8a2.5 2.5 0 0 1-2.5-2.5V9z r=.5
+  path M5.75 12.25c2.25-1 4.25.75 6.5 0s4.25-1 6.5 0
+  key turn 0:0 .15:4 .35:-5 .55:5 .75:-3 .88:0 1:0 ease=sine about=12.25,12.25
+  line 10 17.75 16.5 1.75 over
+  key turn 0:0 .15:-9 .35:9 .55:-9 .75:7 .88:0 1:0 ease=sine about=14.75,6
+
+icon magnetic-stirrer in=science tags=stir-bar,hotplate,mixing,beaker,vortex
+  motion 1500
+  path M7 2.75v11a1.75 1.75 0 0 0 1.75 1.75h6.5A1.75 1.75 0 0 0 17 13.75v-11
+  path M7 6c3 0 3.5 2.75 5 2.75S14 6 17 6 line
+  rect 9 11.5 6 1.75 .8 full w=0
+  key wide 0:1 .25:.2 .5:1 .75:.2 1:1 ease=sine about=12,12.4
+  rect 3.5 15.5 17 5.75 2
+  dot 7.25 18.4 1
+  line 14 18.4 17 18.4
+
+icon vortex-mixer in=science tags=shaker,agitate,test-tube,lab,mixing fit=auto
+  motion 1600
+  path M10 2.25V9.5a2 2 0 0 0 4 0V2.25z body turn=12 about=12,11.5
+  key turn 0:0 .05:-22 .1:0 .15:-22 .2:0 .25:-22 .3:0 .35:-22 .4:0 .45:-22 .5:0 .55:-15 .6:0 1:0 ease=sine about=12,12.5
+  path M8 13h8 line w=1.6
+  line 12 13 12 15.25 line
+  path M8 15.25h8l2.25 4.25a1.25 1.25 0 0 1-1.25 1.75H7a1.25 1.25 0 0 1-1.25-1.75z r=1
+  dot 12 18.4 1
+
+icon lab-centrifuge in=science tags=rotor,spin,separate,sample,blood
+  motion 1600
+  circle 12 12 9.25
+  line 12 5.75 12 8.25 w=1.75 repeat=6
+  play spin about=12,12
+  dot 12 12 1.5
+
+icon fume-hood in=science tags=ventilation,cabinet,extraction,lab-safety,sash
+  motion 3200
+  path M8.75 5V2.25M15.25 5V2.25 line
+  path M5.25 5h13.5a2 2 0 0 1 2 2v14.25H3.25V7a2 2 0 0 1 2-2z r=.75
+  line 3.25 9 20.75 9
+  key y 0:0 .15:0 .35:4.5 .6:4.5 .8:0 1:0 ease=sine
+  path M10.75 13.5h2.5v1.75l2 3.5h-6.5l2-3.5z full r=.5 w=0
+  line 12 2.75 12 .75 line
+  play rise by=-1.5
+
+icon safety-shower in=science tags=emergency,drench,lab-safety,rinse,chemical-splash
+  motion 2400
+  line 3.5 21.25 3.5 3 20 3 r=1.25
+  path M6.75 9.25a4.75 4 0 0 1 9.5 0z r=.5
+  line 11.5 3 11.5 5.25 line
+  line 20 3 20 8
+  key turn 0:0 .08:9 .24:-7 .4:5 .56:-3 .72:0 1:0 ease=sine about=20,3
+  poly 20 7.75 22 11.5 18 11.5 full r=.5
+  key turn 0:0 .08:9 .24:-7 .4:5 .56:-3 .72:0 1:0 ease=sine about=20,3
+  line 8.5 12.5 8 15
+  play stream by=-.5,5 times=2 during=.2,.9
+  line 11.5 13.5 11.5 16
+  play stream by=0,5 times=2 during=.2,.9 delay=.13
+  line 14.5 12.5 15 15
+  play stream by=.5,5 times=2 during=.2,.9 delay=.21
+
+icon eyewash in=science tags=eye-wash-station,emergency,lab-safety,rinse,splash
+  motion 1800
+  path M6 5.5c1.5-2 3.5-3 6-3s4.5 1 6 3c-1.5 2-3.5 3-6 3s-4.5-1-6-3z r=.5
+  dot 12 5.5 1.4
+  line 8.5 14.5 8.5 11
+  play flow
+  line 15.5 14.5 15.5 11
+  play flow delay=.3
+  path M3 14.5h18c0 2.75-2.25 4.25-5 4.25H8c-2.75 0-5-1.5-5-4.25z r=.5
+  line 12 18.75 12 21.75
+
+icon litmus-paper in=science tags=ph-test,acid,base,indicator,strip fit=auto
+  motion 3000
+  path M4.5 9v9.75a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5V9
+  line 4.5 13 9.5 13 line
+  line 14.5 13 19.5 13 line
+  rect 9.5 1.75 5 15.5 1
+  rect 9.5 9.5 5 7.75 1 full only=outline w=0
+  key tall 0:1 .08:1 .2:.45 .6:1:out 1:1 about=12,17.25
+  rect 9.5 9.5 5 7.75 1 full only=duo w=0
+  key tall 0:1 .08:1 .2:.45 .6:1:out 1:1 about=12,17.25
+  line 9.5 9.25 14.5 9.25 cut only=filled
+  key y 0:0 .08:0 .2:4 .6:0:out 1:0
+
+icon ph-scale in=science tags=acidity,alkaline,acid,base,ph-value
+  motion 3000
+  path M5 3.75V12.25M5 6.5a2.75 2.75 0 1 1 5.5 0a2.75 2.75 0 1 1-5.5 0 line
+  line 14 2.75 14 9.5
+  line 19 2.75 19 9.5
+  line 14 6 19 6
+  rect 2.75 17.25 18.5 4 1.5
+  line 9 17.25 9 21.25
+  line 15 17.25 15 21.25
+  poly 12 15.75 10.25 13 13.75 13 full r=.5 w=0
+  key x 0:0 .15:-6 .35:7 .5:-2 .62:1 .72:0 1:0 ease=sine
+
+icon paper-chromatography in=science tags=separation,solvent,spots,ink,lab fit=auto
+  motion 4000
+  path M5 4v14.75a2.5 2.5 0 0 0 2.5 2.5h9a2.5 2.5 0 0 0 2.5-2.5V4
+  line 2.75 4 21.25 4
+  rect 8.75 4 6.5 13.5 .75
+  dot 12 7.5 1
+  key y 0:0 .08:6:in .15:6 .7:0:out 1:0
+  dot 12 10.75 1
+  key y 0:0 .08:2.75:in .15:2.75 .7:0:out 1:0
+  dot 12 14 1
+
+icon chromatography-column in=science tags=separation,elution,bands,purify,silica fit=auto
+  motion 3600
+  path M8 2.25h8v11.5l-2.75 3.5h-2.5L8 13.75z r=1
+  rect 8 5 8 1.75 cut full w=0
+  key y 0:0 .1:0 .7:4:linear .9:0 1:0 ease=sine
+  rect 8 9.5 8 1.75 cut full w=0
+  key y 0:0 .1:0 .7:1.5:linear .9:0 1:0 ease=sine
+  line 12 17.25 12 19.25 line
+  line 9.25 18 14.75 18 line
+  dot 12 21.5 .95
+  play drip by=1
+
+icon mass-spectrum in=science tags=spectrometry,peaks,analysis,nmr,ions
+  motion 3800
+  line 2.75 2.75 2.75 20.75 21.25 20.75 r=1
+  line 6.5 20.75 6.5 15.5
+  key tall 0:1 .12:.1:sine .16:.1 .3:1:out 1:1 about=6.5,20.75
+  line 9.5 20.75 9.5 5
+  key tall 0:1 .12:.05:sine .24:.05 .42:1:out 1:1 about=9.5,20.75
+  line 12.5 20.75 12.5 13
+  key tall 0:1 .12:.1:sine .32:.1 .46:1:out 1:1 about=12.5,20.75
+  line 15.5 20.75 15.5 9
+  key tall 0:1 .12:.05:sine .4:.05 .56:1:out 1:1 about=15.5,20.75
+  line 18.5 20.75 18.5 16.5
+  key tall 0:1 .12:.1:sine .48:.1 .6:1:out 1:1 about=18.5,20.75
+
+icon flame-test in=science tags=metal-salt,wire-loop,colour,bunsen,ion-test
+  motion 2600
+  path M14.5 2.25c.5 3 5 4.75 5 8.75a5 5 0 0 1-10 0c0-2 .9-3.35 2-4.4.3 1 .8 1.5 1.4 1.5C12.9 6 13.25 4 14.5 2.25z r=.5
+  key tall 0:1 .1:.95 .2:1.02 .3:.96 .42:1.04 .55:.95 .7:1.03 .85:.97 1:1 ease=sine about=14.5,15.9
+  rect 12 17.5 5 3.75 .75 full w=0
+  line 3 11.25 13.25 11.25 invert
+  key x 0:0 .1:-1.75 .25:-1.75 .4:0 1:0 ease=sine
+  dot 14.5 11.25 1.6
+  key x 0:0 .1:-1.75 .25:-1.75 .4:0 1:0 ease=sine
+
+icon gas-collection in=science tags=pneumatic-trough,bubbles,downward,hydrogen,experiment
+  motion 2400
+  path M11.5 14.75V5.25a3 3 0 0 1 6 0v9.5 line
+  line 11.5 8.5 17.5 8.5
+  key y 0:0 .3:0 .7:2 .9:0 1:0 ease=sine
+  path M2.75 11.5v7.25a2.5 2.5 0 0 0 2.5 2.5h13.5a2.5 2.5 0 0 0 2.5-2.5V11.5
+  line 1.75 4 6.25 4 6.25 17.75 14.5 17.75 line r=1.25
+  dot 14.5 14.75 1
+  key y 0:0 .3:-5:linear 1:-5
+  key fade 0:1 .24:1 .3:0 1:0
+  dot 14.5 11.75 1
+  key y 0:3 .25:3 .55:-2:linear 1:-2
+  key fade 0:0 .25:0 .3:1 .49:1 .55:0 1:0
+
+icon electrolysis in=science tags=electrodes,anode,cathode,water-splitting,hydrogen
+  motion 2000
+  path M3.25 9.5v9.25a2.5 2.5 0 0 0 2.5 2.5h12.5a2.5 2.5 0 0 0 2.5-2.5V9.5
+  path M7.75 1.5v4M5.75 3.5h4 line
+  line 14.25 3.5 18.25 3.5
+  rect 6.5 8.5 2.5 9 .75 full w=0
+  rect 15 8.5 2.5 9 .75 full w=0
+  dot 11 16.25 .8
+  play rise by=-5
+  dot 13 12.5 .8
+  play rise by=-5 delay=.55
+  dot 11 11 .8
+  play rise by=-4 delay=.3
+
+icon galvanic-cell in=science tags=voltaic,battery,electrochemistry,electrodes,lamp
+  motion 2400
+  path M3.25 11v7.75a2.5 2.5 0 0 0 2.5 2.5h12.5a2.5 2.5 0 0 0 2.5-2.5V11
+  line 12 21.25 12 13 line
+  rect 6 9.5 2.5 8.25 .75 full w=0
+  rect 15.5 9.5 2.5 8.25 .75 full w=0
+  path M7.25 9.5V5.75h2M16.75 9.5V5.75h-2 line
+  key draw 0:1 .1:2:in .11:0:hold .3:1:out 1:1
+  circle 12 5.75 2.75
+  path M12 1.25v-.5M7.9 2l-.4-.4M16.1 2l.4-.4 line
+  key fade 0:1 .1:0 .28:0 .34:1 .4:.3 .46:1 1:1
+
+icon precipitate in=science tags=sediment,settle,insoluble,test-tube,reaction fit=auto
+  motion 2600
+  line 5 2.75 19 2.75
+  path M7 2.75V16.25a5 5 0 0 0 10 0V2.75
+  line 7 15.25 17 15.25
+  key y 0:0 .1:1.25 .7:0 1:0 ease=sine
+  dot 10.25 6 .9
+  play stream by=0,5
+  dot 13.75 8 .9
+  play stream by=0,5 delay=.35
+  dot 11 11.25 .9
+  play stream by=0,3 delay=.7
+
+icon osmosis in=science tags=membrane,concentration,diffusion,solvent,permeable
+  motion 3000
+  path M2.75 5v13.5a2.75 2.75 0 0 0 2.75 2.75h13a2.75 2.75 0 0 0 2.75-2.75V5
+  line 12 3 12 5.5 repeat=4 step=0,4.75
+  dot 6 10.5 1.1
+  key x 0:0 .15:0 .55:10 .8:10 .9:10 1:10 ease=sine
+  key fade 0:1 .8:1 .88:0 .99:0 1:1
+  key x 0:0 .88:0 .89:-10:hold 1:-10
+  dot 7.5 15.5 1.1
+  key x 0:0 .5:.8 1:0 ease=sine
+  dot 17.75 14.75 1.1
+  key y 0:0 .5:-.8 1:0 ease=sine
+
+icon crystal-growing in=science tags=crystallization,seed,thread,supersaturated,experiment
+  motion 4000
+  path M4.25 7v11.75a2.5 2.5 0 0 0 2.5 2.5h10.5a2.5 2.5 0 0 0 2.5-2.5V7
+  line 2.75 3.75 21.25 3.75
+  line 12 3.75 12 9
+  poly 12 9 15.5 11.5 15.5 14.75 12 17.75 8.5 14.75 8.5 11.5 full r=.5 w=0
+  key scale 0:1 .08:.45:in .16:.45 .75:1:out 1:1 about=12,9
+
+icon foam-eruption in=science tags=elephant-toothpaste,peroxide,overflow,experiment,catalyst
+  motion 2600
+  path M10 10.25v3.25L6.25 19.4a1.25 1.25 0 0 0 1 1.85h9.5a1.25 1.25 0 0 0 1-1.85L14 13.5v-3.25z
+  path M6.25 14.5a1.9 1.9 0 0 1-1.9-2V7.75a3 3 0 0 1 3.4-3 4.5 4.5 0 0 1 8.5 0 3 3 0 0 1 3.4 3v2.5a1.75 1.75 0 0 1-3.5 0h-8v2.25a1.9 1.9 0 0 1-1.9 2z full w=0
+  key tall 0:1 .1:.25:in .22:.25 .5:1.08:out .65:.98 .78:1:sine 1:1 about=12,11.5
+  key wide 0:1 .1:.4:in .22:.4 .5:1.05:out .65:.98 .78:1:sine 1:1 about=12,11.5
+
+icon stopcock in=science tags=tap,valve,glass-tap,burette-tap,three-way
+  motion 2600
+  path M1.75 9.5h4M1.75 14.5h4M18.25 9.5h4M18.25 14.5h4 line
+  circle 12 12 6.5
+  path M8 12h8M12 12v4 cut w=1.3
+  key turn 0:0 .15:0 .32:90 .6:90 .78:0 1:0 ease=sine about=12,12
+
+icon calorimeter in=science tags=heat,specific-heat,insulated,thermometer,energy
+  motion 2200
+  line 2.75 7.5 21.25 7.5
+  path M4.25 7.5h15.5v11.25a2.5 2.5 0 0 1-2.5 2.5H6.75a2.5 2.5 0 0 1-2.5-2.5z
+  line 9 2 9 16 invert
+  dot 9 16 1.6
+  path M15 2v11.5M12.75 15.75h4.5M15 13.5v2.25 invert
+  key y 0:0 .15:-2 .3:0 .45:-2 .6:0 1:0 ease=sine
+
+icon gel-electrophoresis in=science tags=dna-bands,gel,lanes,genetics,western-blot
+  motion 3600
+  rect 3.25 2.75 17.5 18.5 2.5
+  line 6 6 7.5 6 repeat=3 step=5.25,0
+  line 6 12 7.5 12
+  key y 0:0 .08:-3:sine .14:-3 .7:0:out 1:0
+  line 6 17.25 7.5 17.25
+  key y 0:0 .08:-5.5:sine .14:-5.5 .7:0:out 1:0
+  line 11.25 14.75 12.75 14.75
+  key y 0:0 .08:-5.75:sine .14:-5.75 .7:0:out 1:0
+  line 16.5 10.75 18 10.75
+  key y 0:0 .08:-1.75:sine .14:-1.75 .7:0:out 1:0
+  line 16.5 16 18 16
+  key y 0:0 .08:-4:sine .14:-4 .7:0:out 1:0
+
+icon microscope-slide in=science tags=specimen,cover-slip,glass-slide,histology,sample
+  motion 2600
+  rect 2.25 7.25 19.5 9.5 1.5
+  line 6.75 7.25 6.75 16.75
+  path M12.25 12c-.25-1.75 1-2.75 2.25-2.25 1 .4 2-.1 2.5 1 .75 1.75-.5 3.75-2.25 3.25-1.25-.35-2.35-.5-2.5-2z full w=0
+  key wide 0:1 .15:.7 .3:.7 .5:1.12 .65:1 1:1 ease=sine about=14.5,12
+  key tall 0:1 .15:1.15 .3:1.15 .5:.94 .65:1 1:1 ease=sine about=14.5,12
+
+icon electron-microscope in=science tags=sem,tem,scanning,imaging,nanoscale
+  motion 2400
+  path M5.75 2h3.5v3.25h2V10h-1v4.5h-5.5V10h-1V5.25h2z r=.75
+  line 3.75 5.25 11.25 5.25
+  line 3.75 10 11.25 10
+  rect 13.75 4.25 7.5 7.25 1.25
+  line 15.5 7.25 19.5 7.25
+  key y 0:0 .7:1.5:linear .85:0:sine 1:0
+  line 17.5 11.5 17.5 14.5 line
+  rect 2.75 14.5 18.5 6.75 1.5
+  dot 6.5 17.9 1
+
+icon lab-notebook in=science tags=research,record,science-journal,experiment,findings
+  motion 2200
+  path M6.5 2.75h11.25a2.5 2.5 0 0 1 2.5 2.5v13.5a2.5 2.5 0 0 1-2.5 2.5H6.5a1.25 1.25 0 0 1-1.25-1.25V4A1.25 1.25 0 0 1 6.5 2.75z
+  line 3 7.25 7 7.25 invert
+  line 3 12 7 12 invert
+  line 3 16.75 7 16.75 invert
+  path M11.75 7h4v1h-.6v2.75l2.4 4.25a1 1 0 0 1-.9 1.5h-5.8a1 1 0 0 1-.9-1.5l2.4-4.25V8h-.6z full r=.25 w=0
+  key turn 0:0 .15:-10 .3:9 .45:-7 .6:4 .75:0 1:0 ease=sine about=13.75,16.5
+
+icon state-solid in=science tags=solid,states-of-matter,particles,phase,packed
+  motion 1400
+  rect 2.75 2.75 18.5 18.5 2.5
+  dot 7.25 7.25 1.6 repeat=3 step=4.75,0 stagger=.13
+  play vibrate by=.45
+  dot 7.25 12 1.6 repeat=3 step=4.75,0 stagger=.17
+  play vibrate by=-.45 delay=.4
+  dot 7.25 16.75 1.6 repeat=3 step=4.75,0 stagger=.11
+  play vibrate by=.45 delay=.7
+
+icon state-liquid in=science tags=liquid,states-of-matter,particles,phase,fluid
+  motion 3200
+  path M3.25 3.5v14.5a3.25 3.25 0 0 0 3.25 3.25h11A3.25 3.25 0 0 0 20.75 18V3.5
+  dot 7 17.25 1.5
+  key x 0:0 .5:1 1:0 ease=sine
+  dot 11.75 17 1.5
+  key x 0:0 .35:-.5 .7:.75 1:0 ease=sine
+  dot 16.75 17.25 1.5
+  key x 0:0 .6:-1.25 1:0 ease=sine
+  dot 7.5 12.5 1.5
+  key y 0:0 .4:-1.25 .8:.25 1:0 ease=sine
+  dot 12.25 11.75 1.5
+  key x 0:0 .3:.75 .65:-.75 1:0 ease=sine
+  key y 0:0 .5:.75 1:0 ease=sine
+  dot 17 12.25 1.5
+  key y 0:0 .55:-1.25 1:0 ease=sine
+
+icon state-gas in=science tags=gas,states-of-matter,particles,phase,kinetic
+  motion 2800
+  rect 2.75 2.75 18.5 18.5 2.5
+  dot 6.5 9.25 1.4
+  key x 0:0 .45:10 .8:2 1:0 ease=sine
+  key y 0:0 .3:7 .7:-2.5 1:0 ease=sine
+  dot 12.25 6.25 1.4
+  key x 0:0 .3:5 .75:-5.5 1:0 ease=sine
+  key y 0:0 .5:10.5 1:0 ease=sine
+  dot 17.75 9 1.4
+  key x 0:0 .6:-11 1:0 ease=sine
+  key y 0:0 .25:-2.5 .7:8.5 1:0 ease=sine
+  dot 9.25 16.5 1.4
+  key x 0:0 .2:-2.5 .65:8 1:0 ease=sine
+  key y 0:0 .4:-9.5 .85:1 1:0 ease=sine
+  dot 16.25 17.25 1.4
+  key x 0:0 .55:-8 .85:1.5 1:0 ease=sine
+  key y 0:0 .4:-6 .7:-10.5 1:0 ease=sine
+
+icon water-molecule in=science tags=h2o,chemistry,hydrogen,oxygen,compound
+  motion 2000
+  circle 12 9.25 4.75
+  circle 5 15.25 2.75 over
+  key turn 0:0 .25:6 .75:-8 1:0 ease=sine about=12,9.25
+  circle 19 15.25 2.75 over
+  key turn 0:0 .25:-6 .75:8 1:0 ease=sine about=12,9.25
+
+icon carbon-dioxide in=science tags=co2,molecule,greenhouse-gas,chemistry,double-bond
+  motion 1800
+  dot 12 12 2.75
+  line 7.25 12 10 12 w=1.7
+  key turn 0:0 .25:9 .75:-9 1:0 ease=sine about=12,12
+  circle 4.5 12 2.75
+  key turn 0:0 .25:9 .75:-9 1:0 ease=sine about=12,12
+  line 14 12 16.75 12 w=1.7
+  key turn 0:0 .25:-9 .75:9 1:0 ease=sine about=12,12
+  circle 19.5 12 2.75
+  key turn 0:0 .25:-9 .75:9 1:0 ease=sine about=12,12
+
+icon skeletal-formula in=science tags=structural-formula,organic-chemistry,bond,carbon-chain,acid
+  motion 3000
+  line 2.5 14.5 6.75 12 11 14.5 15.25 12 18 13.6 r=.25
+  key draw 0:0 .4:1 .88:1 1:2 ease=linear
+  line 14 11.5 14 8
+  key draw 0:0 .35:0 .5:1 .88:1 1:2 ease=linear
+  line 16.5 11.5 16.5 8
+  key draw 0:0 .35:0 .5:1 .88:1 1:2 ease=linear
+  circle 15.25 4.75 2.1 held
+  circle 20 15 2.1 held
+
+icon covalent-bond in=science tags=shared-electrons,chemistry,atoms,molecule,shell
+  motion 3000
+  circle 8 12 6.25 line
+  circle 16 12 6.25 line
+  dot 5.5 12 1.6
+  dot 18.5 12 1.6
+  dot 12 10.25 .9
+  key y 0:0 .5:3.5 1:0 ease=sine
+  key x 0:0 .25:.8 .5:0 .75:.8 1:0 ease=sine
+  dot 12 13.75 .9
+  key y 0:0 .5:-3.5 1:0 ease=sine
+  key x 0:0 .25:-.8 .5:0 .75:-.8 1:0 ease=sine
+
+icon ionic-bond in=science tags=ions,electron-transfer,salt,charge,chemistry
+  motion 2600
+  circle 6.75 15 4.25
+  circle 17.25 15 4.25
+  path M6.75 13.25v3.5M5 15h3.5 cut
+  key fade 0:1 .1:0 .6:0 .72:1 1:1
+  line 15.5 15 19 15 cut
+  key fade 0:1 .1:0 .6:0 .72:1 1:1
+  path M6.75 8C8 3.5 16 3.5 17.25 8 line
+  key draw 0:1 .12:1 .2:0:hold .55:1:sine 1:1
+  key fade 0:1 .1:1 .16:0 .2:0 .23:1 1:1
+  dot 17.25 8 1.25
+  key x 0:0 .1:0 .2:-10.5:hold .375:-5.25:linear .55:0:linear 1:0
+  key y 0:0 .2:0 .375:-3.4:out .55:0:in 1:0
+  key fade 0:1 .1:1 .16:0 .2:0 .23:1 1:1
+
+icon crystal-lattice in=science tags=salt,unit-cell,solid,structure,ionic
+  motion 2000
+  line 4 8.75 14.75 8.75 14.75 19.5 4 19.5 4 8.75 line
+  line 4 8.75 9.25 4.25 20 4.25 20 15 14.75 19.5 line
+  line 14.75 8.75 20 4.25 line
+  dot 4 8.75 1.75
+  play vibrate by=.4
+  dot 14.75 8.75 1.75
+  play vibrate by=.4 delay=.3
+  dot 4 19.5 1.75
+  play vibrate by=-.4 delay=.55
+  dot 14.75 19.5 1.75
+  play vibrate by=.4 delay=.15
+  dot 9.25 4.25 1.75
+  play vibrate by=-.4 delay=.7
+  dot 20 4.25 1.75
+  play vibrate by=.4 delay=.45
+  dot 20 15 1.75
+  play vibrate by=-.4 delay=.85
+
+icon polymer in=science tags=repeat-unit,plastic,monomer,chain,macromolecule
+  motion 2800
+  line 8 4.25 5.25 4.25 5.25 17.75 8 17.75 line r=.5
+  line 15.25 4.25 18 4.25 18 17.75 15.25 17.75 line r=.5
+  line 1.75 11 8 11 11.5 7.5 15 11 21.5 11 r=.5
+  key draw 0:0 .45:1 .88:1 1:2 ease=linear
+  path M18.75 21.75v-1.5a1.4 1.4 0 0 1 2.8 0v1.5 line w=.8 held
+
+icon naphthalene in=science tags=aromatic,fused-rings,hydrocarbon,mothballs,organic-chemistry
+  motion 2800
+  poly 12 9 12 15 6.8 18 1.6 15 1.6 9 6.8 6 r=.5
+  poly 12 9 12 15 17.2 18 22.4 15 22.4 9 17.2 6 r=.5
+  line 6.8 9.1 4.3 10.55
+  key turn 0:0 .2:0 .4:-120 .65:-120 .85:0 1:0 ease=sine about=6.8,12
+  line 6.8 14.9 4.3 13.45
+  key turn 0:0 .2:0 .4:-120 .65:-120 .85:0 1:0 ease=sine about=6.8,12
+  line 17.2 9.1 19.7 10.55
+  key turn 0:0 .2:0 .4:120 .65:120 .85:0 1:0 ease=sine about=17.2,12
+  line 17.2 14.9 19.7 13.45
+  key turn 0:0 .2:0 .4:120 .65:120 .85:0 1:0 ease=sine about=17.2,12
+
+icon caffeine-molecule in=science tags=coffee-chemistry,stimulant,structure,alkaloid,compound
+  motion 2400
+  poly 9 8 13.33 10.5 13.33 15.5 9 18 4.67 15.5 4.67 10.5 r=.5
+  poly 13.33 10.5 18.09 8.95 21.03 13 18.09 17.05 13.33 15.5 r=.5
+  line 13.33 10.5 13.33 15.5 cut only=filled held
+  line 9 8 9 3.75 line
+  key turn 0:0 .15:-12 .4:12 .6:-6 .8:0 1:0 ease=sine about=9,8
+  line 4.67 15.5 1.75 17.2 line
+  key turn 0:0 .15:12 .4:-12 .6:6 .8:0 1:0 ease=sine about=4.67,15.5 delay=.08
+  line 9 18 9 21.75 line
+  key turn 0:0 .15:12 .4:-12 .6:6 .8:0 1:0 ease=sine about=9,18 delay=.04
+  line 18.09 8.95 19.25 5.25 line
+  key turn 0:0 .15:-12 .4:12 .6:-6 .8:0 1:0 ease=sine about=18.09,8.95 delay=.1
+
+icon chemical-reaction in=science tags=equation,reactants,product,synthesis,combine
+  motion 2800
+  circle 4.75 7.5 2.25
+  key y 0:0 .1:0 .25:1.5:sine .8:1.5 .95:0:sine 1:0
+  circle 4.75 16.5 2.25 full w=0
+  key y 0:0 .1:0 .25:-1.5:sine .8:-1.5 .95:0:sine 1:0
+  path M9.25 12h5.25M12.25 9.5l2.5 2.5-2.5 2.5
+  key x 0:0 .25:0 .4:1 .55:0 1:0 ease=sine
+  circle 19.25 9.4 2.25
+  key y 0:0 .2:-2.5:sine .4:-2.5 .55:0:in 1:0
+  circle 19.25 14.5 2.25 full w=0
+  key y 0:0 .2:2.5:sine .4:2.5 .55:0:in 1:0
+
+icon activation-energy in=science tags=energy-barrier,reaction-coordinate,catalyst,enthalpy,exothermic
+  motion 3000
+  line 3 2.75 3 21 21.25 21 r=1.25
+  path M6 14.25h1.25c2.75 0 2.75-6.75 5.25-6.75s2.5 10 7.75 10
+  dot 7 11.25 1.4
+  key x 0:0 .1:0 .25:2.25:linear .42:5.5:out .55:8:in .7:12.5:linear .9:12.5 .91:0:hold 1:0
+  key y 0:0 .1:0 .25:-3:in .42:-6.5:out .55:-3.75:in .7:3:out .9:3 .91:0:hold 1:0
+  key fade 0:1 .82:1 .9:0 .92:0 1:1
+
+icon ion in=science tags=charged-atom,cation,electron,positive,ionize
+  motion 2400
+  circle 10 14 7.25 line
+  dot 10 14 2
+  dot 10 6.75 1.6
+  play spin about=10,14
+  path M19.25 2.25v5M16.75 4.75h5 line
+
+icon atomic-nucleus in=science tags=protons,neutrons,alpha-particle,nuclear,helium
+  motion 1200
+  circle 12 5.5 3.6
+  play vibrate by=.5
+  path M12 4v3M10.5 5.5h3 cut
+  play vibrate by=.5
+  circle 12 18.5 3.6
+  play vibrate by=.5 delay=.5
+  path M12 17v3M10.5 18.5h3 cut
+  play vibrate by=.5 delay=.5
+  circle 5.5 12 3.6 full
+  play vibrate by=-.5 delay=.25
+  circle 18.5 12 3.6 full
+  play vibrate by=-.5 delay=.75
+
+icon p-orbital in=science tags=electron-cloud,quantum,dumbbell,lobes,chemistry
+  motion 2600
+  line 2.75 12 21.25 12 line
+  path M12 12C6.75 9 7.25 2.5 12 2.5S17.25 9 12 12z r=.25
+  key scale 0:1 .25:.8 .5:1 .75:1.06 1:1 ease=sine about=12,12
+  path M12 12c-5.25 3-4.75 9.5 0 9.5S17.25 15 12 12z full r=.25 w=0
+  key scale 0:1 .25:1.06 .5:1 .75:.8 1:1 ease=sine about=12,12
+
+icon bohr-model in=science tags=electron-shells,atom,nucleus,orbit,chemistry
+  motion 4000
+  circle 12 12 9.25 line
+  circle 12 12 5.25 line
+  dot 12 12 1.75
+  dot 12 6.75 1.4
+  play spin times=2 about=12,12
+  dot 18.54 5.46 1.6
+  play spin about=12,12
+  dot 5.46 18.54 1.6
+  play spin about=12,12
+
+icon energy-level in=science tags=quantum-leap,electron,excited-state,photon,emission
+  motion 2800
+  line 2.75 20 12.75 20
+  line 2.75 13 12.75 13
+  line 2.75 8 12.75 8
+  line 2.75 4.25 12.75 4.25
+  dot 7.75 17.25 1.5 apart
+  key y 0:0 .12:0 .3:-12:throw .45:-12 .58:0:fall 1:0
+  path M15.25 14.5c1.25-2 1.75-2 2.75 0s1.75 2 3.5 0 line
+  key draw 0:1 .1:2:in .11:0:hold .58:0 .78:1:linear 1:1
+
+icon nuclear-fission in=science tags=split-atom,uranium,neutron,chain-reaction,reactor
+  motion 2600
+  dot 3.25 12 1.5
+  key x 0:0 .1:-1.5 .24:4:in 1:4
+  key fade 0:1 .22:1 .26:0 .9:0 1:1
+  key x 0:0 .88:0 .89:-4:hold 1:-4
+  circle 12.5 7 4
+  key y 0:0 .08:0 .16:2.75:sine .25:2.75 .42:0:out 1:0
+  circle 12.5 17 4
+  key y 0:0 .08:0 .16:-2.75:sine .25:-2.75 .42:0:out 1:0
+  line 18.5 12 21.5 12
+  play stream by=3,0 during=.25,.8
+  line 18.25 7.5 20.5 5.75
+  play stream by=2.25,-1.75 during=.28,.85
+  line 18.25 16.5 20.5 18.25
+  play stream by=2.25,1.75 during=.23,.75
+
+icon nuclear-fusion in=science tags=combine,hydrogen,star-energy,plasma,reactor
+  motion 2400
+  circle 7.25 12 4
+  key x 0:0 .12:-1.25:sine .28:1.25:in .42:0:out 1:0
+  path M7.25 10.25v3.5M5.5 12H9 cut
+  key x 0:0 .12:-1.25:sine .28:1.25:in .42:0:out 1:0
+  circle 16.75 12 4
+  key x 0:0 .12:1.25:sine .28:-1.25:in .42:0:out 1:0
+  path M16.75 10.25v3.5M15 12h3.5 cut
+  key x 0:0 .12:1.25:sine .28:-1.25:in .42:0:out 1:0
+  line 12 6.75 12 2.75
+  play radiate about=12,12 during=.27,.95
+  line 15.75 5.5 17.25 3.25
+  play radiate about=12,12 during=.27,.9
+  line 8.25 5.5 6.75 3.25
+  play radiate about=12,12 during=.27,.9
+  line 12 17.25 12 21.25
+  play radiate about=12,12 during=.27,.95
+  line 15.75 18.5 17.25 20.75
+  play radiate about=12,12 during=.27,.9
+  line 8.25 18.5 6.75 20.75
+  play radiate about=12,12 during=.27,.9
+
+icon radioactive-decay in=science tags=alpha,beta,gamma,emission,half-life
+  motion 2400
+  circle 7 12 4.25
+  key scale 0:1 .06:.93 .14:1.08:out .24:1 .4:.94 .5:1.06:out .6:1 1:1 ease=sine about=7,12
+  dot 7 12 1.4
+  line 14.5 12 21.5 12
+  play stream by=4,0
+  line 13.25 7.5 16.5 5.25
+  play stream by=3,-2 delay=.4
+  dot 19.25 3.5 1.5
+  play stream by=3,-2 delay=.4
+  line 13.25 16.5 16.5 18.75
+  play stream by=3,2 delay=.7
+  dot 19.25 20.5 1.5
+  play stream by=3,2 delay=.7
+
+icon quark in=science tags=proton,gluon,particle-physics,hadron,strong-force
+  motion 2200
+  circle 12 12 9.25 line
+  poly 12 7.75 16 14.5 8 14.5 line r=.25
+  dot 12 7.5 2.4
+  play vibrate by=.5
+  dot 16.1 14.6 2.4
+  play vibrate by=.5 delay=.35
+  dot 7.9 14.6 2.4
+  play vibrate by=-.5 delay=.65
+
+icon particle-collision in=science tags=collider,smash,particle-physics,tracks,proton
+  motion 2600
+  line 1.75 12 6 12
+  key x 0:0 .1:-1:sine .25:3:in .27:3 1:3
+  key fade 0:1 .22:1 .28:0 .85:0 .95:1 1:1
+  key x 0:0 .8:0 .81:-3:hold 1:-3
+  line 22.25 12 18 12
+  key x 0:0 .1:1:sine .25:-3:in .27:-3 1:-3
+  key fade 0:1 .22:1 .28:0 .85:0 .95:1 1:1
+  key x 0:0 .8:0 .81:3:hold 1:3
+  star 12 12 4 1.75 4 full r=.4 w=0
+  key scale 0:1 .2:.4 .26:.4 .36:1.3:out .5:1 1:1 ease=sine about=12,12
+  path M13.25 7.75c.5-3.25 2.75-5 5.5-4 2.25 1 1.75 4-.5 3.75 line
+  key draw 0:1 .1:2 .11:0:hold .26:0 .55:1:out 1:1
+  path M10.5 7.25C9.75 5 8 3.25 5.25 2.75 line
+  key draw 0:1 .1:2 .11:0:hold .26:0 .5:1:out 1:1
+  path M10.75 16.25c-.5 3.25-2.75 5-5.5 4-2.25-1-1.75-4 .5-3.75 line
+  key draw 0:1 .1:2 .11:0:hold .26:0 .55:1:out 1:1
+  path M13.5 16.75c.75 2.25 2.5 4 5.25 4.5 line
+  key draw 0:1 .1:2 .11:0:hold .26:0 .5:1:out 1:1
+
+icon particle-accelerator in=science tags=synchrotron,collider,ring,beamline,cyclotron
+  motion 1600
+  circle 12 12 7.25 line
+  rect 9.5 2.75 5 4 .75 full w=0
+  rect 9.5 17.25 5 4 .75 full w=0
+  rect 2.75 9.5 4 5 .75 full w=0
+  rect 17.25 9.5 4 5 .75 full w=0
+  dot 12 8.25 1.25
+  play spin about=12,12
+  dot 12 15.75 1.25
+  play spin about=12,12
+
+icon cloud-chamber in=science tags=particle-track,cosmic-ray,detector,vapour-trail,spiral
+  motion 3000
+  rect 2.75 2.75 18.5 18.5 2.5
+  path M6.25 17.25C8 9 12.5 5.75 15.5 7.5c2.75 1.75 1.25 5.5-1.25 5-2-.4-1.75-2.75-.25-2.6 cut
+  key draw 0:0 .4:1:out .85:1 1:2:in
+  line 13.25 17.5 18 15.25 cut
+  key draw 0:0 .45:0 .62:1:out .85:1 1:2:in
+
+icon geiger-counter in=science tags=radiation-detector,dosimeter,counter,radioactive,meter fit=auto
+  motion 2000
+  rect 2.25 8.25 13.5 13 2.25
+  path M5.5 8.25V7a1.75 1.75 0 0 1 1.75-1.75h3.5A1.75 1.75 0 0 1 12.5 7v1.25 line
+  path M5 14a4.5 4.5 0 0 1 8 0 held
+  line 9 18 9 14.75
+  key turn 0:-50 .1:25:out .18:5 .28:45:out .36:10 .46:35:out .6:-20 .8:-50 1:-50 ease=sine about=9,18
+  path M15.75 17.5h.75A2.5 2.5 0 0 0 19 15v-2.75 line
+  rect 17.25 4.75 3.5 7.5 1.25 full w=0
+  line 19 3 19 1.5
+  play radiate about=19,8
+
+icon feynman-diagram in=science tags=particle-physics,interaction,electron,photon,quantum
+  motion 3000
+  line 2.75 3.75 7.25 12 2.75 20.25
+  key draw 0:0 .3:1:linear .88:1 1:2:linear
+  path M7.25 12c1-2.25 2-2.25 3.1 0s2.1 2.25 3.2 0 2.1-2.25 3.2 0
+  key draw 0:0 .2:0 .5:1:linear .88:1 1:2:linear
+  line 21.25 3.75 16.75 12 21.25 20.25
+  key draw 0:0 .42:0 .7:1:linear .88:1 1:2:linear
+  dot 7.25 12 1.4 held
+  dot 16.75 12 1.4 held
+
+icon schrodinger-cat in=science tags=quantum,superposition,thought-experiment,box,paradox
+  motion 3000
+  path M6.5 12.5V4.25L9.75 6.5h4.5L17.5 4.25V12.5 body r=.75 inside=0,0,24,12.5
+  key y 0:0 .2:0 .4:6.5:in .55:6.5 .75:0:out 1:0
+  dot 9.6 9.5 1
+  key y 0:0 .2:0 .4:6.5:in .55:6.5 .75:0:out 1:0
+  key fade 0:1 .32:1 .36:0 .6:0 .64:1 1:1
+  path M13.4 8.5l2 2M15.4 8.5l-2 2 cut
+  key y 0:0 .2:0 .4:6.5:in .55:6.5 .75:0:out 1:0
+  key fade 0:1 .32:1 .36:0 .6:0 .64:1 1:1
+  path M4.25 12.5h15.5v6.25a2.5 2.5 0 0 1-2.5 2.5H6.75a2.5 2.5 0 0 1-2.5-2.5z r=.5
+  line 4.25 12.5 1.75 15.75
+  key turn 0:0 .2:0 .4:-25:in .55:-25 .75:0:out 1:0 about=4.25,12.5
+  line 19.75 12.5 22.25 15.75
+  key turn 0:0 .2:0 .4:25:in .55:25 .75:0:out 1:0 about=19.75,12.5
+
+icon double-slit in=science tags=interference,diffraction,quantum,wave-particle,experiment
+  motion 2400
+  line 4 2.75 4 6 w=1.5
+  line 4 10 4 14 w=1.5
+  line 4 18 4 21.25 w=1.5
+  arc 4 8 4 -45 45
+  play radiate about=4,8
+  arc 4 8 7.75 -36 34
+  play radiate about=4,8 delay=.14
+  arc 4 16 4 -45 45
+  play radiate about=4,16
+  arc 4 16 7.75 -34 36
+  play radiate about=4,16 delay=.14
+  line 20 4 20 5.25 w=1.3
+  line 20 9 20 15 w=1.3
+  line 20 18.75 20 20 w=1.3
+
+icon concave-lens in=science tags=diverging,optics,biconcave,refraction,spread
+  motion 2600
+  path M8.25 2.75h7.5c-2.75 5.75-2.75 12.75 0 18.5h-7.5c2.75-5.75 2.75-12.75 0-18.5z r=.75
+  line 1.75 8.5 6.75 8.5
+  key draw 0:0 .2:1 .75:1 .9:2 1:2 ease=linear
+  line 1.75 15.5 6.75 15.5
+  key draw 0:0 .2:1 .75:1 .9:2 1:2 ease=linear
+  line 17 8 22.25 4.5
+  key draw 0:0 .25:0 .45:1 .8:1 .95:2 1:2 ease=linear
+  line 17 16 22.25 19.5
+  key draw 0:0 .25:0 .45:1 .8:1 .95:2 1:2 ease=linear
+
+icon refraction in=science tags=light-bending,snells-law,optics,ray,glass
+  motion 2600
+  path M2.75 11.5h18.5v7.25a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5z r=.5
+  line 3.25 2.75 12 11.5 line
+  key draw 0:0 .3:1 .78:1 .92:2 1:2 ease=linear
+  line 12 11.5 14.5 18
+  key draw 0:0 .3:0 .55:1 .78:1 .95:2 1:2 ease=linear
+  line 12 2.75 12 4
+  line 12 7 12 8.25
+
+icon concave-mirror in=science tags=focal-point,optics,parabolic,focus,rays
+  motion 2600
+  path M16.75 2.75c4 5.5 4 13 0 18.5
+  line 2.75 6 18.5 6 9 12
+  key draw 0:0 .5:1 .8:1 1:2 ease=linear
+  line 2.75 18 18.5 18 9 12
+  key draw 0:0 .5:1 .8:1 1:2 ease=linear
+  dot 9 12 1.75
+  key scale 0:.5 .46:.5 .56:1.25:out .66:1 .85:1 1:.5 ease=sine about=9,12
+
+icon diffraction-grating in=science tags=slits,spectrum,optics,orders,light
+  motion 2600
+  line 9.25 2.75 9.25 4.5 w=1.3 repeat=5 step=0,4.19
+  line 1.75 12 6 12
+  key draw 0:0 .2:1 .8:1 1:2 ease=linear
+  line 13 12 19 12
+  key draw 0:0 .25:0 .5:1 .8:1 1:2 ease=linear
+  line 12.75 9.5 18.25 6.25
+  key draw 0:0 .29:0 .54:1 .8:1 1:2 ease=linear
+  line 12.75 14.5 18.25 17.75
+  key draw 0:0 .29:0 .54:1 .8:1 1:2 ease=linear
+  dot 21.5 12 1
+  dot 20.75 4.75 1
+  dot 20.75 19.25 1
+
+icon laser in=science tags=beam,laser-light,optics,cutting,coherent
+  motion 2000
+  rect 1.75 8.5 9 7 1.75
+  rect 10.75 10.25 2 3.5 .5 full w=0
+  line 12.75 12 20.75 12 line
+  key draw 0:0 .12:0 .28:1:linear .85:1 .95:2:linear 1:2
+  line 21 3.5 21 20.5
+  line 17.75 8.75 15.75 6.5
+  play radiate about=21,12 during=.28,.9
+  line 17.75 15.25 15.75 17.5
+  play radiate about=21,12 during=.28,.9
+
+icon polarizer in=science tags=polarized-light,filter,optics,glare,wave-plate
+  motion 3200
+  circle 12 12 9.25
+  line 7.75 6.5 7.75 17.5
+  key turn 0:0 .15:0 .4:90 .6:90 .85:180 1:180 ease=sine about=12,12
+  line 12 5.5 12 18.5
+  key turn 0:0 .15:0 .4:90 .6:90 .85:180 1:180 ease=sine about=12,12
+  line 16.25 6.5 16.25 17.5
+  key turn 0:0 .15:0 .4:90 .6:90 .85:180 1:180 ease=sine about=12,12
+
+icon burning-glass in=science tags=magnifier,focus-sunlight,fire-starter,lens,ignite
+  motion 2400
+  circle 9.75 7.75 5.25
+  path M7 7.75A2.75 2.75 0 0 1 9.75 5 held
+  line 15 7.75 21 7.75 line w=1.8
+  line 5.5 13.25 9.75 20.5 14 13.25 line r=.25
+  key draw 0:0 .25:1 .85:1 1:2 ease=sine
+  path M14.25 19.75c-1-1.5 1-2.25 0-4 line
+  play rise
+  path M17.75 19.75c-1-1.5 1-2.25 0-4 line
+  play rise delay=.45
+  line 3.5 21 18.5 21
+
+icon pencil-in-water in=science tags=refraction,glass,optical-illusion,bent,experiment fit=auto
+  motion 3000
+  path M4.25 6h15.5l-1.25 13.1a2.35 2.35 0 0 1-2.35 2.15h-8.3a2.35 2.35 0 0 1-2.35-2.15z r=.5
+  line 4.7 11 19.3 11
+  key turn 0:0 .2:2 .5:-2 .8:1 1:0 ease=sine about=12,11
+  line 18.75 1.75 14.75 10.75 over w=1.8 held
+  line 12 11 8.9 18 cut w=1.8
+  key x 0:0 .2:.5 .5:-.75 .8:.3 1:0 ease=sine
+
+icon bar-magnet in=science tags=north,south,poles,magnetism,compass
+  motion 2600
+  rect 2.25 8 19.5 8 1.5
+  key turn 0:0 .15:22:sine .25:22 .38:-10:sine .5:5:sine .62:-2:sine .74:0:sine 1:0 about=12,12
+  line 12 8 12 16
+  key turn 0:0 .15:22:sine .25:22 .38:-10:sine .5:5:sine .62:-2:sine .74:0:sine 1:0 about=12,12
+  line 5.5 13.75 5.5 10.25 8.5 13.75 8.5 10.25 r=.1
+  key turn 0:0 .15:22:sine .25:22 .38:-10:sine .5:5:sine .62:-2:sine .74:0:sine 1:0 about=12,12
+  path M18.5 10.25h-1.75a.9.9 0 0 0 0 1.8h.75a.9.9 0 0 1 0 1.8h-1.75 cut
+  key turn 0:0 .15:22:sine .25:22 .38:-10:sine .5:5:sine .62:-2:sine .74:0:sine 1:0 about=12,12
+
+icon iron-filings in=science tags=magnetism,attract,poles,experiment,metal-shavings
+  motion 2600
+  path M5 14.5V9a7 7 0 0 1 14 0v5.5h-4.5V9a2.5 2.5 0 0 0-5 0v5.5z r=.5
+  line 5 10.75 9.5 10.75
+  line 14.5 10.75 19 10.75
+  line 7.25 17 7.25 19.75 apart
+  key y 0:0 .08:2.25:in .3:2.25 .4:0:in 1:0
+  line 4.5 16.75 2.75 18.75 apart
+  key y 0:0 .08:2.25:in .34:2.25 .44:0:in 1:0
+  line 10 17 11 19 apart
+  key y 0:0 .08:2.25:in .37:2.25 .47:0:in 1:0
+  line 16.75 17 16.75 19.75 apart
+  key y 0:0 .08:2.25:in .32:2.25 .42:0:in 1:0
+  line 19.5 16.75 21.25 18.75 apart
+  key y 0:0 .08:2.25:in .35:2.25 .45:0:in 1:0
+  line 14 17 13 19 apart
+  key y 0:0 .08:2.25:in .39:2.25 .49:0:in 1:0
+
+icon magnetic-levitation in=science tags=maglev,hover,superconductor,repel,floating fit=auto
+  motion 2800
+  rect 3 16.5 18 4.75 1.5
+  line 12 16.5 12 21.25
+  rect 6.5 5 11 4 1.25 full w=0
+  play float by=1.25
+  path M8.25 13.75c-.75-.9-.75-1.75 0-2.5M12 13.75v-2.5M15.75 13.75c.75-.9.75-1.75 0-2.5 held
+
+icon magnet-repel in=science tags=repulsion,like-poles,push-apart,magnetism,force
+  motion 2200
+  rect 1.75 8 6.5 8 1.25
+  key x 0:0 .2:1.5:sine .3:1.5 .45:-.75:out .65:0:sine 1:0
+  rect 1.75 8 2.75 8 1 full only=outline w=0
+  key x 0:0 .2:1.5:sine .3:1.5 .45:-.75:out .65:0:sine 1:0
+  rect 1.75 8 2.75 8 1 full only=duo w=0
+  key x 0:0 .2:1.5:sine .3:1.5 .45:-.75:out .65:0:sine 1:0
+  line 4.75 8 4.75 16 cut only=filled
+  key x 0:0 .2:1.5:sine .3:1.5 .45:-.75:out .65:0:sine 1:0
+  rect 15.75 8 6.5 8 1.25
+  key x 0:0 .2:-1.5:sine .3:-1.5 .45:.75:out .65:0:sine 1:0
+  rect 19.5 8 2.75 8 1 full only=outline w=0
+  key x 0:0 .2:-1.5:sine .3:-1.5 .45:.75:out .65:0:sine 1:0
+  rect 19.5 8 2.75 8 1 full only=duo w=0
+  key x 0:0 .2:-1.5:sine .3:-1.5 .45:.75:out .65:0:sine 1:0
+  line 19.25 8 19.25 16 cut only=filled
+  key x 0:0 .2:-1.5:sine .3:-1.5 .45:.75:out .65:0:sine 1:0
+  path M6.75 4.25C9.5 4.25 10.5 6 10.5 8.5M6.75 19.75c2.75 0 3.75-1.75 3.75-4.25 line held
+  path M17.25 4.25C14.5 4.25 13.5 6 13.5 8.5M17.25 19.75c-2.75 0-3.75-1.75-3.75-4.25 line held
+
+icon electric-field in=science tags=charge,dipole,positive,negative,field-lines
+  motion 2800
+  circle 5 12 3
+  path M5 10.75v2.5M3.75 12h2.5 cut w=.8
+  circle 19 12 3
+  line 17.75 12 20.25 12 cut w=.8
+  line 9.5 12 14.5 12
+  play flow
+  path M6.5 6.5C9.5 2.75 14.5 2.75 17.5 6.5 line
+  play flow delay=.12
+  path M6.5 17.5c3 3.75 8 3.75 11 0 line
+  play flow delay=.2
+
+icon inclined-plane in=science tags=ramp,slope,simple-machine,slide,mechanics
+  motion 2400
+  poly 2 20 22 20 22 9.5 r=1
+  rect 14.25 4.25 6 6 1 at=-.35,-.65 turn=-27.7 about=17.25,10.25 apart
+  key x 0:0 .15:0 .5:-9.5:in .8:-9.5 .81:0:hold 1:0
+  key y 0:0 .15:0 .5:5:in .8:5 .81:0:hold 1:0
+  key fade 0:1 .7:1 .79:0 .84:0 .94:1 1:1
+
+icon lever-and-fulcrum in=science tags=lever,simple-machine,pivot,leverage,archimedes
+  motion 2600
+  poly 9 14 12.5 20.75 5.5 20.75 r=.75
+  line 2.25 16.5 22 9 w=1.3
+  key turn 0:0 .15:0 .4:20:sine .65:20 .85:0:sine 1:0 about=9,13.9
+  rect 1 10.25 5.25 5 1 full w=0 turn=-20.8 about=3.6,16
+  key turn 0:0 .15:0 .4:20:sine .65:20 .85:0:sine 1:0 about=9,13.9
+  path M20 1.75v4M18 4l2 2 2-2
+  key y 0:0 .15:0 .4:4:sine .65:4 .85:0:sine 1:0
+
+icon block-and-tackle in=science tags=pulleys,hoist,lifting,mechanical-advantage,rope
+  motion 2800
+  line 7 2.75 17 2.75
+  circle 12 6 3.25
+  dot 12 6 .9
+  line 8.75 6 8.75 14 line
+  key tall 0:1 .1:1 .4:.55 .65:.55 .9:1 1:1 ease=sine about=8.75,6
+  line 15.25 6 15.25 14 line
+  key tall 0:1 .1:1 .4:.55 .65:.55 .9:1 1:1 ease=sine about=15.25,6
+  circle 12 14 3.25
+  key y 0:0 .1:0 .4:-3.6 .65:-3.6 .9:0 1:0 ease=sine
+  dot 12 14 .9
+  key y 0:0 .1:0 .4:-3.6 .65:-3.6 .9:0 1:0 ease=sine
+  path M12 17.25v1.5a1.6 1.6 0 1 1-1.6 1.6 line
+  key y 0:0 .1:0 .4:-3.6 .65:-3.6 .9:0 1:0 ease=sine
+
+icon projectile-motion in=science tags=trajectory,parabolic,launch,ballistics,arc
+  motion 2600
+  line 2 20.25 22 20.25
+  line 4 16.5 4.6 13.25 held
+  line 6.25 8.5 8.25 5.75 held
+  line 15.75 5.75 17.75 8.5 held
+  line 19.4 13.25 20 16.5 held
+  dot 12 4.25 2
+  key x 0:-8.5 .1:-8.5 .4:0:linear .7:8.5:linear .9:8.5 .91:-8.5:hold 1:-8.5
+  key y 0:13.25 .1:13.25 .4:0:throw .7:13.25:fall .9:13.25 .91:13.25:hold 1:13.25
+  key fade 0:0 .04:1 .8:1 .9:0 1:0
+
+icon friction in=science tags=rough-surface,force,drag,block,resistance
+  motion 2400
+  rect 9 6 9 8.75 1.5
+  key x 0:0 .15:0 .22:1.25:out .4:1.25 .47:2.5:out .7:2.5 .9:0:sine 1:0
+  path M1.75 10.25h4.75M4.5 8l2.25 2.25L4.5 12.5
+  key x 0:0 .15:0 .22:1.25:out .4:1.25 .47:2.5:out .7:2.5 .9:0:sine 1:0
+  line 2.25 17.5 4.5 15.75 6.75 17.5 9 15.75 11.25 17.5 13.5 15.75 15.75 17.5 18 15.75 20.25 17.5 21.75 16.25 r=.2
+  line 2.25 21 21.75 21
+
+icon centripetal-force in=science tags=circular-motion,whirl,string,orbit,rotation
+  motion 1800
+  dot 12 12 1.75
+  line 12 12 17.5 6.5 line
+  play spin about=12,12
+  circle 18.5 5.5 2.6 full w=0
+  play spin about=12,12
+  path M13.5 2.85A9.25 9.25 0 1 0 21.15 10.5 line held
+
+icon spring-scale in=science tags=newton-meter,force-gauge,dynamometer,hanging-scale,weigh fit=auto
+  motion 2400
+  circle 12 3 1.5 line
+  rect 8 4.5 8 10.5 2
+  line 10.25 7.75 13.75 7.75 w=1.3
+  key y 0:0 .12:0 .28:4:in .38:2.5:sine .48:3.5:sine .58:3 .75:3 .9:0:sine 1:0
+  line 12 15 12 17 line apart
+  key y 0:0 .12:0 .28:.45:in .38:.25:sine .48:.4:sine .58:.3 .75:.3 .9:0:sine 1:0
+  path M12 17v.5a1.75 1.75 0 1 1-1.75 1.75 line
+  key y 0:0 .12:0 .28:.45:in .38:.25:sine .48:.4:sine .58:.3 .75:.3 .9:0:sine 1:0
+
+icon mass-on-spring in=science tags=oscillation,hookes-law,harmonic-motion,elastic,bob
+  motion 1500
+  line 5 2.75 19 2.75
+  line 12 2.75 12 4 16 5.25 8 7.25 16 9.25 8 11.25 12 12.5 12 13.75 r=.5
+  key tall 0:1 .25:1.18 .5:1 .75:.8 1:1 ease=sine about=12,2.75
+  rect 7.75 13.75 8.5 7 1.5
+  key y 0:0 .25:1.98 .5:0 .75:-2.2 1:0 ease=sine
+
+icon double-pendulum in=science tags=chaos,swing,chaotic-motion,physics,oscillation fit=drawn
+  motion 3200
+  line 6 3.75 18 3.75
+  line 12 3.75 8.25 10.75 line
+  key turn 0:0 .25:-56 .45:-8 .65:-44 .82:-14 1:0 ease=sine about=12,3.75
+  circle 8.25 10.75 1.75 full w=0
+  key turn 0:0 .25:-56 .45:-8 .65:-44 .82:-14 1:0 ease=sine about=12,3.75
+  line 8.25 10.75 12.75 15.25 line
+  key turn 0:0 .25:-56 .45:-8 .65:-44 .82:-14 1:0 ease=sine about=12,3.75
+  key turn 0:0 .25:70 .45:35 .65:50 .82:15 1:0 ease=sine about=8.25,10.75
+  circle 14.35 16.85 2.25
+  key turn 0:0 .25:-56 .45:-8 .65:-44 .82:-14 1:0 ease=sine about=12,3.75
+  key turn 0:0 .25:70 .45:35 .65:50 .82:15 1:0 ease=sine about=8.25,10.75
+
+icon triple-beam-balance in=science tags=weighing,mass,lab-scale,rider,measure fit=auto
+  motion 2800
+  line 2 4.5 9.5 4.5 w=1.7
+  key y 0:0 .1:0 .22:1:in .34:-.5:sine .46:.3:sine .58:0:sine 1:0
+  line 5.75 4.5 5.75 8 line
+  key y 0:0 .1:0 .22:1:in .34:-.5:sine .46:.3:sine .58:0:sine 1:0
+  rect 4 8 17.75 4 1.25
+  key turn 0:0 .1:0 .22:-7:in .34:3.5:sine .46:-2:sine .58:0:sine 1:0 about=13,12
+  rect 14.5 6.25 3 7.5 1 full w=0
+  key turn 0:0 .1:0 .22:-7:in .34:3.5:sine .46:-2:sine .58:0:sine 1:0 about=13,12
+  path M10.5 12.75l2.25 4.75h-4.5z full r=.25 w=0 held
+  rect 4 17 17.5 3.5 1.25
+
+icon analytical-balance in=science tags=digital-scale,weighing,precision,lab-scale,draft-shield
+  motion 2400
+  path M5.5 13.5V5a2.25 2.25 0 0 1 2.25-2.25h8.5A2.25 2.25 0 0 1 18.5 5v8.5 line
+  line 8.75 9.75 15.25 9.75 w=1.4
+  key y 0:0 .12:0 .24:.75:in .36:0:sine 1:0
+  rect 10.25 5.5 3.5 3.5 .75 full w=0 apart
+  key y 0:0 .02:-1.25:sine .1:-1.25 .24:.75:in .36:0:sine 1:0
+  rect 2.75 13.5 18.5 7.75 2
+  line 12 9.75 12 13.5 line
+  line 7 17.4 11 17.4
+  key draw 0:1 .1:1 .14:0:hold .3:0 .5:1:out 1:1
+  dot 16.75 17.4 1.1
+
+icon dial-indicator in=science tags=gauge,precision,runout,machinist,measure fit=auto
+  motion 2600
+  circle 12 9 6.25
+  line 12 9 12 5.5
+  key turn 0:0 .2:140:sine .35:70:sine .5:110:sine .65:90 .8:0:sine 1:0 about=12,9
+  dot 8 9 .8
+  dot 16 9 .8
+  dot 12 13 .8
+  rect 10.25 15.25 3.5 3 .5 full w=0
+  line 12 18 12 21
+  key y 0:0 .2:-1.5:sine .35:-.75:sine .5:-1.2:sine .65:-1 .8:0:sine 1:0
+
+icon calibration-weight in=science tags=brass-weight,mass,grams,balance,standard fit=auto
+  motion 2600
+  rect 2.75 10 10 11.25 1.75
+  line 7.75 8 7.75 10 line w=1.6
+  rect 4.75 4.75 6 3 1.25 full w=0
+  rect 15.5 15 5.75 6.25 1.25
+  key y 0:0 .1:0 .28:-4:sine .42:-4 .56:0:fall 1:0
+  line 18.4 13 18.4 15 line w=1.4
+  key y 0:0 .1:0 .28:-4:sine .42:-4 .56:0:fall 1:0
+  rect 16.5 10.75 3.75 2.25 1 full w=0
+  key y 0:0 .1:0 .28:-4:sine .42:-4 .56:0:fall 1:0
+
+icon wave-packet in=science tags=quantum,wavefunction,pulse,modulated,envelope
+  motion 2600
+  path M2 12C2.9 12 3.1 10.25 4 10.25C5.125 10.25 5.375 15.5 6.5 15.5C7.7375 15.5 8.0125 6 9.25 6C10.4875 6 10.7625 20 12 20C13.2375 20 13.5125 6 14.75 6C15.9875 6 16.2625 15.5 17.5 15.5C18.625 15.5 18.875 10.25 20 10.25C20.9 10.25 21.1 12 22 12
+  key tall 0:1 .5:-1 1:1 ease=sine about=12,12
+
+icon buoyancy in=science tags=floating,archimedes,upthrust,density,water fit=auto
+  motion 2800
+  rect 7.25 3 9.5 9.5 1.5
+  play float by=1.25
+  path M1.75 9.25c1.25-1 2.5-1 3.75 0M18.5 9.25c1.25-1 2.5-1 3.75 0 line held
+  path M12 21.75v-5M9.5 18.5l2.5-2.5 2.5 2.5
+  play float by=1.25
+
+icon archimedes-screw in=science tags=water-screw,irrigation,helix,pump,simple-machine
+  motion 2100
+  rect 2.5 8.5 17.5 7 2 turn=-32
+  line 7.25 8.5 5 15.5 turn=-32
+  play stream by=3.4,-2.1
+  line 12 8.5 9.75 15.5 turn=-32
+  play stream by=3.4,-2.1 delay=.33
+  line 16.75 8.5 14.5 15.5 turn=-32
+  play stream by=3.4,-2.1 delay=.66
+  dot 21.25 13 1.1
+  play drip by=5
+
+icon hydraulic-lift in=science tags=pascals-law,piston,pressure,fluid,jack
+  motion 2800
+  path M2.75 9V19a2.25 2.25 0 0 0 2.25 2.25h14A2.25 2.25 0 0 0 21.25 19V12M7.25 9v8.25h3.5V12 line
+  rect 3.4 11 3.2 2 .25 full w=0
+  key y 0:0 .15:0 .4:3:sine .65:3 .9:0:sine 1:0
+  line 5 3.5 5 12 line
+  key y 0:0 .15:0 .4:3:sine .65:3 .9:0:sine 1:0
+  line 2.75 3.25 7.25 3.25 w=1.3
+  key y 0:0 .15:0 .4:3:sine .65:3 .9:0:sine 1:0
+  rect 11.4 13.75 9.2 2 .25 full w=0
+  key y 0:0 .15:0 .4:-1.5:sine .65:-1.5 .9:0:sine 1:0
+  rect 12.5 6 7 7.75 1.25
+  key y 0:0 .15:0 .4:-1.5:sine .65:-1.5 .9:0:sine 1:0
+
+icon venturi-tube in=science tags=bernoulli,fluid-flow,constriction,nozzle,pressure
+  motion 1500
+  path M2 5h4.5c3 0 2.75 3.5 5.5 3.5S14.5 5 17.5 5H22v14h-4.5c-3 0-2.75-3.5-5.5-3.5S9.5 19 6.5 19H2z r=1
+  line 5 9.5 7 9.5
+  play stream by=3,1
+  line 5 14.5 7 14.5
+  play stream by=3,-1 delay=.3
+  line 10.75 12 13.25 12
+  play stream by=5,0 delay=.15
+  line 17 9.5 19 9.5
+  play stream by=3,-.5 delay=.55
+  line 17 14.5 19 14.5
+  play stream by=3,.5 delay=.8
+
+icon magdeburg-hemispheres in=science tags=vacuum,atmospheric-pressure,sphere,pull,suction fit=drawn
+  motion 2600
+  path M10.6 5.75a6.25 6.25 0 0 0 0 12.5z r=.5
+  key x 0:0 .1:-.3 .15:.1 .2:-.3 .25:.1 .3:-.3 .35:.1 .42:-1:out .65:-1 .8:0:in 1:0
+  line 2.25 12 4.35 12 line w=1.5
+  key x 0:0 .1:-.3 .15:.1 .2:-.3 .25:.1 .3:-.3 .35:.1 .42:-1:out .65:-1 .8:0:in 1:0
+  path M13.4 5.75a6.25 6.25 0 0 1 0 12.5z r=.5
+  key x 0:0 .1:.3 .15:-.1 .2:.3 .25:-.1 .3:.3 .35:-.1 .42:1:out .65:1 .8:0:in 1:0
+  line 21.75 12 19.65 12 line w=1.5
+  key x 0:0 .1:.3 .15:-.1 .2:.3 .25:-.1 .3:.3 .35:-.1 .42:1:out .65:1 .8:0:in 1:0
+
+icon drinking-bird in=science tags=dippy-bird,toy,evaporation,heat-engine,novelty
+  motion 3400
+  path M2.25 13.5h5.5l-.75 7.75H3z r=.75
+  line 14.5 12.5 11.25 21.25 line
+  line 14.5 12.5 19.5 21.25 line
+  path M13.6 8 15.2 16.5 line w=1.3
+  key turn 0:0 .1:8 .2:-6 .3:10 .5:-72:in .56:-68:sine .62:-72:sine .72:-72 .9:6:sine 1:0:sine about=14.5,12.5
+  circle 13.25 5.25 2.6 full w=0
+  key turn 0:0 .1:8 .2:-6 .3:10 .5:-72:in .56:-68:sine .62:-72:sine .72:-72 .9:6:sine 1:0:sine about=14.5,12.5
+  poly 11.5 3.75 8 6 11.75 6.75 full r=.25 w=0
+  key turn 0:0 .1:8 .2:-6 .3:10 .5:-72:in .56:-68:sine .62:-72:sine .72:-72 .9:6:sine 1:0:sine about=14.5,12.5
+  circle 15.4 17.4 2 full w=0
+  key turn 0:0 .1:8 .2:-6 .3:10 .5:-72:in .56:-68:sine .62:-72:sine .72:-72 .9:6:sine 1:0:sine about=14.5,12.5
+
+icon radiometer in=science tags=light-mill,crookes,vanes,bulb,solar fit=auto
+  motion 1600
+  path M10 15.6a7 7 0 1 1 4 0V18h-4z r=.5
+  line 12 5.5 12 15.5
+  poly 8.75 6.5 10.75 9 8.75 11.5 6.75 9 full r=.25 w=0
+  key wide 0:1 .25:.05 .5:1 .75:.05 1:1 ease=sine about=12,9
+  poly 15.25 6.5 17.25 9 15.25 11.5 13.25 9 full r=.25 w=0
+  key wide 0:1 .25:.05 .5:1 .75:.05 1:1 ease=sine about=12,9
+  line 7.5 21 16.5 21 w=1.3
+  line 12 18 12 21 line
+
+icon resonance in=science tags=shattering-glass,sound-wave,vibration,frequency,opera fit=auto
+  motion 2200
+  path M9.5 2.75h9.5c.75 5.5-1 9.25-4.75 9.25S8.75 8.25 9.5 2.75z r=.5
+  play vibrate by=.5 during=.2,.8
+  line 14.25 12 14.25 21.25
+  play vibrate by=.5 during=.2,.8
+  line 10.5 21.25 18 21.25
+  line 15.25 2.75 13.25 5.75 15.5 7.25 14 9.25 r=.1
+  key draw 0:1 .1:1 .18:2:in .19:0:hold .45:0 .6:1:out 1:1
+  path M5.75 4.75c-.9 1.75-.9 3.75 0 5.5
+  play radiate about=0,7.5
+  path M2.5 5.75c-.5 1.25-.5 2.25 0 3.5
+  play radiate about=0,7.5 delay=.82
+
+icon chladni-plate in=science tags=vibration-pattern,cymatics,nodal-lines,sand,resonance
+  motion 3200
+  rect 2.75 2.75 18.5 18.5 1.5
+  path M9 2.75A6.25 6.25 0 0 1 2.75 9
+  key scale 0:1 .15:1 .35:.7 .6:.7 .8:1 1:1 ease=sine about=2.75,2.75
+  path M15 2.75A6.25 6.25 0 0 0 21.25 9
+  key scale 0:1 .15:1 .35:.7 .6:.7 .8:1 1:1 ease=sine about=21.25,2.75
+  path M9 21.25A6.25 6.25 0 0 0 2.75 15
+  key scale 0:1 .15:1 .35:.7 .6:.7 .8:1 1:1 ease=sine about=2.75,21.25
+  path M15 21.25A6.25 6.25 0 0 1 21.25 15
+  key scale 0:1 .15:1 .35:.7 .6:.7 .8:1 1:1 ease=sine about=21.25,21.25
+  circle 12 12 2.75 cut
+  key scale 0:1 .15:1 .35:1.6 .6:1.6 .8:1 1:1 ease=sine about=12,12
+
+icon longitudinal-wave in=science tags=compression,rarefaction,sound,pressure-wave,slinky
+  motion 2000
+  line 2.5 3 2.5 14.5
+  key x 0:0 .25:.6 .75:-.6 1:0 ease=sine
+  line 5.25 3 5.25 14.5
+  key x 0:0 .25:.6 .75:-.6 1:0 ease=sine delay=.12
+  line 8 3 8 14.5
+  key x 0:0 .25:.6 .75:-.6 1:0 ease=sine delay=.24
+  line 12.5 3 12.5 14.5
+  key x 0:0 .25:1 .75:-1 1:0 ease=sine delay=.42
+  line 16.75 3 16.75 14.5
+  key x 0:0 .25:.6 .75:-.6 1:0 ease=sine delay=.6
+  line 19.5 3 19.5 14.5
+  key x 0:0 .25:.6 .75:-.6 1:0 ease=sine delay=.72
+  line 22.25 3 22.25 14.5
+  key x 0:0 .25:.6 .75:-.6 1:0 ease=sine delay=.84
+  path M7.5 19.25h9M14 16.75l2.5 2.5-2.5 2.5
+  play nudge-right by=1.5
+
+icon van-de-graaff in=science tags=static-generator,electrostatic,high-voltage,spark,sphere
+  motion 2200
+  circle 9.25 7.75 5
+  path M7.25 12.4V18h4v-5.6 line
+  rect 4 18 10.5 3.25 1 full w=0
+  line 14.25 7.75 16.25 6.25 17 9.25 19 7.75 line r=.1
+  play flash
+  circle 20.75 7.75 1.6 full w=0
+  line 20.75 7.75 20.75 21.25 17.5 21.25 line r=1
+
+icon plasma-ball in=science tags=plasma-globe,lightning-ball,tesla,electric,novelty
+  motion 1800
+  circle 12 9.5 7.5
+  path M7.5 18.75h9l1 2.75H6.5z full r=.75 w=0
+  dot 12 10 1.6
+  line 11.25 9 9.75 7.5 10 5.75 8.75 4.5 cut r=.1
+  key turn 0:0 .2:-8 .45:10 .7:-6 1:0 ease=sine about=12,10
+  line 13.25 9.25 14.75 8.25 15.75 8.75 17.5 7 cut r=.1
+  key turn 0:0 .2:10 .45:-10 .7:6 1:0 ease=sine about=12,10
+  line 12.75 11.25 13.25 12.75 14.75 13.5 15 15 cut r=.1
+  key turn 0:0 .2:-10 .45:8 .7:-8 1:0 ease=sine about=12,10
+  line 10.5 10.75 9 11 8 12.5 6.5 12.5 cut r=.1
+  key turn 0:0 .2:8 .45:-8 .7:8 1:0 ease=sine about=12,10
+
+icon electroscope in=science tags=static-charge,gold-leaf,electrostatics,detector,electricity
+  motion 3000
+  dot 12 3 1.6
+  path M9.75 7h4.5v1.6a6.9 6.9 0 1 1-4.5 0z r=.25
+  line 12 3 12 7 line
+  line 12 7 12 11.5 only=outline
+  line 12 7 12 11.5 only=duo
+  line 12 10 12 11.5 cut only=filled
+  line 12 11.5 9.25 17.25
+  key turn 0:0 .1:0 .3:-22:sine .4:-22 .55:3:out .7:0:sine 1:0 about=12,11.5
+  line 12 11.5 14.75 17.25
+  key turn 0:0 .1:0 .3:22:sine .4:22 .55:-3:out .7:0:sine 1:0 about=12,11.5
+
+icon static-electricity in=science tags=balloon,static-cling,charge,attract,paper-bits
+  motion 2600
+  path M12 14.25c-3.5 0-6-3.25-6-6.25a6 5.5 0 0 1 12 0c0 3-2.5 6.25-6 6.25z
+  key turn 0:0 .08:-6 .16:6 .24:-5 .32:0 1:0 ease=sine about=12,8
+  path M9 8A3 2.75 0 0 1 12 5.25 held
+  poly 12 14 13.4 16 10.6 16 full r=.25 w=0
+  key turn 0:0 .08:-6 .16:6 .24:-5 .32:0 1:0 ease=sine about=12,8
+  rect 6 18.5 2.75 2.75 .5 full w=0 turn=15 about=7.4,19.9 apart
+  key y 0:0 .32:0 .45:-3.5:in .7:-3.5 .82:0:fall 1:0
+  key turn 0:0 .32:0 .45:35 .7:35 .82:0 1:0 about=7.4,19.9
+  rect 10.75 18.5 2.75 2.75 .5 full w=0 apart
+  key y 0:0 .36:0 .47:-2.5:in .74:-2.5 .85:0:fall 1:0
+  key turn 0:0 .36:0 .47:-30 .74:-30 .85:0 1:0 about=12.1,19.9
+  rect 15.5 18.5 2.75 2.75 .5 full w=0 turn=-20 about=16.9,19.9 apart
+  key y 0:0 .34:0 .5:-3.5:in .72:-3.5 .84:0:fall 1:0
+  key turn 0:0 .34:0 .5:25 .72:25 .84:0 1:0 about=16.9,19.9
+
+icon jacobs-ladder in=science tags=climbing-arc,spark-gap,high-voltage,electric-arc,plasma
+  motion 1800
+  line 9.75 17 9.75 14 5.5 2.75 r=1.5
+  line 14.25 17 14.25 14 18.5 2.75 r=1.5
+  rect 4.5 17 15 4.25 1.5
+  line 8.4 9.5 10.75 8.25 13 10.75 15.6 9.5 line r=.1
+  key y 0:4 .8:-5.5:linear 1:-5.5
+  key wide 0:.6 .8:1.5:linear 1:1.5 about=12,9.5
+  key fade 0:0 .06:1 .68:1 .8:0 1:0
+
+icon ohms-law in=science tags=voltage,current,resistance,triangle,formula
+  motion 3000
+  poly 12 1.5 23 21.25 1 21.25 r=1.25
+  line 5.9 12.5 18.1 12.5
+  line 12 12.5 12 21.25
+  line 10.75 7.25 12 9.75 13.25 7.25 r=.1 w=.8
+  key scale 0:1 .08:1.2 .22:1 1:1 ease=sine about=12,8.5
+  line 7.75 15.25 7.75 18.75 w=.85
+  key scale 0:1 .28:1 .36:1.25 .5:1 1:1 ease=sine about=7.75,17
+  path M15.1 18.75V15.25h1.4a1.1 1.1 0 0 1 0 2.2H15.1M16.4 17.45l1.2 1.3 cut w=.75
+  key scale 0:1 .56:1 .64:1.2 .78:1 1:1 ease=sine about=16.25,17
+
+icon cathode-ray-tube in=science tags=crt,electron-beam,vacuum-tube,deflection,screen
+  motion 2600
+  path M2.25 9.5H9l6.5-5.75h3.25a3 3 0 0 1 3 3v10.5a3 3 0 0 1-3 3H15.5L9 14.5H2.25z r=.75
+  line 4.75 12 10.5 12 17.5 9 r=.5
+  key draw 0:0 .3:1:linear .85:1 1:2:linear
+  line 17.5 3.75 17.5 20.25
+
+icon phase-diagram in=science tags=triple-point,solid-liquid-gas,pressure,temperature,thermodynamics
+  motion 3400
+  line 2.75 2.75 2.75 21.25 21.25 21.25 r=1.25
+  path M6 18.25c2.5-.5 4.25-2 5.25-4.75M11.25 13.5C11.75 10 12 7 12 3.25M11.25 13.5c3.75-.75 6.75-2.75 8.5-6.25 line
+  dot 11.25 13.5 1.6
+  dot 7.75 8.5 1.4
+  key x 0:0 .15:0 .75:12:linear .9:12 .91:0:hold 1:0
+  key y 0:0 .15:0 .45:-1.5:sine .75:7:sine .9:7 .91:0:hold 1:0
+  key fade 0:1 .82:1 .9:0 .92:0 1:1
