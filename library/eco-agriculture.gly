@@ -1,0 +1,1251 @@
+part eco-agriculture-sprout
+  line 12 16 12 11.5
+  path M12 12.75C9.25 12.75 7.75 11.5 7.5 8.75 10.25 8.75 12 10 12 12.75z full w=0
+  path M12 11.25C12 8.5 13.75 7.25 16.5 7.25 16.5 10 14.75 11.25 12 11.25z full w=0
+
+part eco-agriculture-drop
+  path M12 9.5c1.25 1.4 1.9 2.3 1.9 3.25a1.9 1.9 0 0 1-3.8 0c0-.95.65-1.85 1.9-3.25z full w=0
+
+part eco-agriculture-ear
+  line 12 21 12 7
+  path M12 2.75c1.25 1.5 1.25 3 0 4.5-1.25-1.5-1.25-3 0-4.5z full w=0
+  path M11.6 11C9.9 11 8.9 9.75 8.9 7.5 10.6 7.75 11.6 9 11.6 11z full w=0 mirror=12
+  path M11.6 15C9.9 15 8.9 13.75 8.9 11.5 10.6 11.75 11.6 13 11.6 15z full w=0 mirror=12
+
+part eco-agriculture-plow
+  path M3 5h2c1.75 0 2.75 1 3.5 2.75L12 16.5 line
+  path M9.75 11.25C11.5 8.75 14.5 8.75 16.5 10.5c1.25 1 2.5 1.25 4.5 1.25 line
+  path M9.5 14c3 .25 5.5 2 9 5.75H9.5z full r=.5
+
+part eco-agriculture-pine
+  path M12 3.25L16.5 10.5H7.5z full r=.6
+  path M12 7.5L17.75 16.25H6.25z full r=.6
+  line 12 16 12 20.5
+
+part eco-agriculture-stump
+  path M8.75 14.5h6.5c0 3 .5 4.5 2 6H6.75c1.5-1.5 2-3 2-6z full r=.4 w=.5
+
+part eco-agriculture-loop
+  line 10.4 9.5 12 7 13.25 9 r=.6 about=12,12 repeat=3
+  poly 12.2 9.85 15 8.2 14.6 10.9 full r=.2 w=0 about=12,12 repeat=3
+
+part eco-agriculture-earth
+  circle 12 12 5.75
+  path M6.6 10H8.75a1.75 1.75 0 0 1 1.75 1.75A1.4 1.4 0 0 0 11.9 13.15a1.6 1.6 0 0 1 1.6 1.6c0 1.25-1.5 1.5-1.75 3
+  path M12.75 6.3v.7a2 2 0 0 0 2 2h2.15
+
+part eco-agriculture-leaf
+  path M16.75 7C10.5 7 7.5 9.25 7.5 12.75c0 2.25 1.5 3.75 3.75 3.75c3.5 0 5.5-3.5 5.5-9.5z
+  line 6 18 13 11 invert
+
+part eco-agriculture-bat
+  path M12 14.5l-1.5-1.75C9.75 11.75 8.5 11.5 7.5 12.25 6.75 11 5.5 11 4.25 12c0-3 1.25-5 3-6.25.25 1.5 1 2.25 2.25 2.5L10.25 6l1 1h1.5l1-1 .75 2.25C15.75 8 16.5 7.25 16.75 5.75 18.5 7 19.75 9 19.75 12c-1.25-1-2.5-1-3.25.25-1-.75-2.25-.5-3 .5z full w=0
+
+part eco-agriculture-tree
+  path M12 3L15.75 8.75H14.25L18 14.75H13.1V18.5H10.9V14.75H6L9.75 8.75H8.25z full r=.4 w=0
+
+icon scarecrow in=nature tags=farm,crows,field,straw,harvest
+  motion 3000
+  play sway by=5 about=12,21.5
+  line 12 18 12 21.5
+  circle 12 7.25 3
+  path M8.75 5.5L10.25 2.5h3.5L15.25 5.5z full
+  line 6.25 5.5 17.75 5.5 line
+  path M8 5.5h8 cut only=filled at=0,1.4
+  path M5.5 11.75H18.5V14.75H15.75V18.25H8.25V14.75H5.5z over r=.75
+  path M5.5 13.25H2.75M18.5 13.25h2.75 line
+
+icon plow in=nature tags=plough,farm,till,soil,furrow
+  motion 2800
+  line 2.75 19.75 21.25 19.75
+  use eco-agriculture-plow
+  key x 0:0 .1:0 .6:.75:sine .85:0:sine 1:0
+  key turn 0:0 .1:-1.5:sine .3:2:sine .45:-1.5:sine .6:1:sine .85:0:sine 1:0 about=13,19.75
+  dot 6 16.5 1
+  play burst by=2 during=.2,.6
+  dot 3.75 15.5 .8
+  play burst by=2 during=.3,.7
+
+icon scythe in=nature tags=mow,grass,harvest,reaper,blade fit=auto
+  motion 2600
+  key turn 0:0 .3:12:sine .5:-14:in .58:-14 .85:0:sine 1:0 about=9.5,21.25
+  line 17 2.75 9.5 21.25
+  path M17 2.75C10 2 4.5 4.75 2.75 11 6.5 7.5 10.5 6.5 15.5 6.5z body r=.5
+  line 12.75 13.25 15.75 14.5
+
+icon sickle in=nature tags=harvest,reaping,blade,cut,crop fit=auto
+  motion 2200
+  key turn 0:0 .3:14:sine .48:-16:in .56:-16 .85:0:sine 1:0 about=5,20
+  path M7.25 14.75A7.75 7.75 0 1 1 20.75 12.25 A6 6 0 1 0 9.75 13z body r=.5
+  path M7.5 13.25L10 15.75 6 20.5a1.75 1.75 0 0 1-2.75-2.75z full
+
+icon pitchfork in=nature tags=hayfork,farm,hay,tool,tines fit=auto
+  motion 2200
+  key y 0:0 .3:1.5:sine .45:-1:in .52:-.6:sine .85:0:sine 1:0
+  path M6.5 2.75V7a3.5 3.5 0 0 0 3.5 3.5h4A3.5 3.5 0 0 0 17.5 7V2.75
+  line 12 2.75 12 21.25
+  line 12 16.5 12 21.25 w=1.7
+
+icon crop-rows in=nature tags=field,farmland,furrows,agriculture,plantation
+  motion 4000
+  circle 17.5 5.75 2.75 full w=0
+  key y 0:0 .1:0 .4:1.5:sine .8:0:sine 1:0
+  poly 7 10.75 13.5 10.75 21.25 20.75 2.75 20.75 r=1
+  line 9.25 10.75 9 20.75
+  key draw 0:0 .3:1 .9:1 1:2:in
+  line 11.25 10.75 15.25 20.75
+  key draw 0:0 .15:0 .45:1 .9:1 1:2:in
+
+icon terraced-field in=nature tags=rice-terrace,hillside,steps,farming,slope
+  motion 3400
+  path M2.75 9h6v4.25h6V17.5h6.5v3.75H2.75z r=1
+  use eco-agriculture-sprout at=-6.25,-7 scale=.7 about=12,16
+  key scale 0:1 .05:1 .15:0:in .25:0 .45:1.1:out .55:1:sine 1:1 about=5.75,9
+  use eco-agriculture-sprout at=-.25,-2.75 scale=.7 about=12,16
+  key scale 0:1 .05:1 .15:0:in .35:0 .55:1.1:out .65:1:sine 1:1 about=11.75,13.25
+  use eco-agriculture-sprout at=6,1.5 scale=.7 about=12,16
+  key scale 0:1 .05:1 .15:0:in .45:0 .65:1.1:out .75:1:sine 1:1 about=18,17.5
+
+icon rice-paddy in=nature tags=rice,seedlings,wetland,field,asia
+  motion 3200
+  path M5.5 14V6M5.5 14C5.5 11 4.5 9.5 2.75 8.5M5.5 14c0-3 1-4.5 2.75-5.5 line
+  play sway by=5 about=5.5,14
+  path M12 14V3.75M12 14c0-4-1-5.75-2.75-7M12 14c0-4 1-5.75 2.75-7 line
+  play sway by=5 about=12,14 delay=.06
+  path M18.5 14V6M18.5 14c0-3-1-4.5-2.75-5.5M18.5 14c0-3 1-4.5 2.75-5.5 line
+  play sway by=5 about=18.5,14 delay=.12
+  path M2.75 16.5q2.3-1.5 4.6 0t4.65 0 4.65 0 4.6 0 line
+  key x 0:0 .25:.6 .5:0 .75:-.6 1:0 ease=sine
+  path M5 20.25q2.3-1.5 4.65 0t4.7 0 4.65 0 line
+  key x 0:0 .25:-.6 .5:0 .75:.6 1:0 ease=sine
+
+icon pivot-irrigation in=nature tags=center-pivot,sprinkler,field,watering,farm
+  motion 2800
+  key x 0:0 .25:.6:sine .75:-.6:sine 1:0:sine
+  path M2.75 9Q12 1 21.25 9z body
+  line 5.75 9 5.75 18
+  line 18.25 9 18.25 18
+  circle 5.75 18.5 2.5 full w=0
+  circle 18.25 18.5 2.5 full w=0
+  line 9.75 12.5 9.25 15
+  play stream by=-.75,4 times=3
+  line 14.25 12.5 14.75 15
+  play stream by=.75,4 times=3 delay=.17
+
+icon drip-irrigation in=nature tags=drip-hose,watering,save-water,garden,crop
+  motion 2200
+  rect 2.75 3 18.5 3 1.5 full w=0
+  rect 10.75 5 2.5 2.5 .5 full w=0
+  use eco-agriculture-drop at=0,.25
+  play drip by=4 during=0,.55
+  use eco-agriculture-sprout at=-5.5,4.75 scale=.85 about=12,16
+  key tall 0:1 .55:1 .7:1.12:out .85:1:sine 1:1 about=6.5,20.75
+  use eco-agriculture-sprout at=5.75,4.75 scale=.85 about=12,16
+  key tall 0:1 .6:1 .75:1.12:out .9:1:sine 1:1 about=17.75,20.75
+  line 2.75 20.75 21.25 20.75
+
+icon irrigation-canal in=nature tags=ditch,channel,water,trench,farmland
+  motion 2800
+  poly 2.75 11.5 6 11.5 7.75 20.75 2.75 20.75 r=.75
+  poly 21.25 11.5 18 11.5 16.25 20.75 21.25 20.75 r=.75
+  path M9.5 14.5q1.25-1.5 2.5 0t2.5 0 line
+  key x 0:0 .25:.5 .5:0 .75:-.5 1:0 ease=sine
+  line 7.75 20.75 16.25 20.75
+  use eco-agriculture-sprout at=-7.5,-4.5 scale=.9 about=12,16
+  play sway by=7 about=4.5,11.5
+  use eco-agriculture-sprout at=7.5,-4.5 scale=.9 about=12,16
+  play sway by=7 about=19.5,11.5 delay=.08
+
+icon sluice-gate in=nature tags=weir,floodgate,canal,water-control,lock
+  motion 3400
+  line 4.75 21.25 4.75 8.5 19.25 8.5 19.25 21.25 r=1
+  line 12 3.5 12 12
+  key y 0:0 .1:0 .4:-1.5 .7:-1.5 .95:0 1:0
+  line 8.75 3.5 15.25 3.5 w=1.5
+  key y 0:0 .1:0 .4:-1.5 .7:-1.5 .95:0 1:0
+  rect 8 11.75 8 6 1
+  key y 0:0 .1:0 .4:-1.5 .7:-1.5 .95:0 1:0
+  path M7.75 21q2.1-1.25 4.25 0t4.25 0 line
+  key x 0:0 .25:0 .4:.7:sine .55:-.7:sine .7:.7:sine .85:0:sine 1:0
+
+icon wheat-field in=nature tags=grain,crop,cereal,harvest,farm
+  motion 3000
+  line 2.75 21 21.25 21
+  use eco-agriculture-ear at=-6.5,0 scale=.8 about=12,21
+  play sway by=7 about=5.5,21
+  use eco-agriculture-ear
+  play sway by=7 about=12,21 delay=.08
+  use eco-agriculture-ear at=6.5,0 scale=.8 about=12,21
+  play sway by=7 about=18.5,21 delay=.16
+
+icon wheat-sheaf in=nature tags=bundle,harvest,straw,grain,thanksgiving fit=auto
+  motion 2600
+  use eco-agriculture-ear at=0,-2 scale=.85 turn=-32 about=12,17
+  play sway by=5 about=12,15
+  use eco-agriculture-ear at=0,-2 scale=.85 turn=32 about=12,17
+  play sway by=5 about=12,15 delay=.1
+  use eco-agriculture-ear at=0,-2 scale=.85 about=12,17
+  play sway by=4 about=12,15 delay=.05
+  poly 9.5 14 14.5 14 17 21 7 21 full r=.75
+  line 9 16.5 15 16.5 cut
+
+icon haystack in=nature tags=hay,straw,farm,needle,rick
+  motion 2600
+  line 12 2.75 12 6.5
+  path M2.75 20.5h1C4 13 7.25 6.5 12 6.5s8 6.5 8.25 14h1 body
+  key tall 0:1 .3:1 .38:.94:out .5:1.02:sine .6:1:sine 1:1 about=12,20.5
+  path M11.75 10.5L10 13M14 13.5l1.5 2.5M8.5 15.5L7.5 17.5M11.25 16.5l1.25 1.25 held
+  line 15.5 4.25 17.75 6
+  key y 0:0 .3:3:fall .31:3 1:0
+  key fade 0:1 .28:1 .34:0 .8:0 1:1
+
+icon grain-sack in=nature tags=flour,wheat,feed-bag,cereal,harvest
+  motion 1800
+  dot 9.5 3.25 1
+  play stream by=0,3 times=2
+  dot 14 3.5 1
+  play stream by=0,3 times=2 delay=.2
+  path M6 9C4.5 11.5 3.75 14 3.75 17a4 4 0 0 0 4 4.25h8.5a4 4 0 0 0 4-4.25c0-3-.75-5.5-2.25-8z
+  rect 4.75 6 14.5 3 1.5 over
+  path M12 11.25c1 1 1 2.25 0 3.25-1-1-1-2.25 0-3.25zM11.5 18C9.5 18 8.25 17 8.25 15c2 0 3.25 1 3.25 3zM12.5 18c2 0 3.25-1 3.25-3-2 0-3.25 1-3.25 3z full w=0
+
+icon grain-bin in=nature tags=silo,storage,elevator,corn,farm
+  motion 2800
+  rect 9.5 2.5 5 2.5 .75 full w=0 apart
+  key turn 0:0 .12:0 .32:55:out .6:55 .72:0:fall .78:8:throw .84:0:fall 1:0 about=14.25,5
+  path M3.25 9.75L9.5 5.25h5l6.25 4.5z r=.75
+  rect 5 9.75 14 11.25 1
+  line 5 13.5 19 13.5
+  line 5 17.25 19 17.25
+
+icon rice-plant in=nature tags=rice,paddy,grain,panicle,crop fit=auto
+  motion 3000
+  play sway by=5 about=7.5,21.25
+  path M7.5 21.25C7.5 11 9.5 4 14.5 4c3 0 4.5 1.75 5 4.5 line
+  path M7.75 17C6.75 13 5.25 10.75 2.75 9.5 line
+  path M11 7.75c1.75 1.25 2 3 1 5-1.5-1.25-1.75-3-1-5z full w=0
+  key turn 0:0 .25:8 .75:-8 1:0 ease=sine about=11,7.75
+  path M14.5 5.5c1.75 1.25 2 3 1 5-1.5-1.25-1.75-3-1-5z full w=0
+  key turn 0:0 .25:8 .75:-8 1:0 ease=sine about=14.5,5.5 delay=.05
+  path M13.75 11c1.75 1.25 2 3 1 5-1.5-1.25-1.75-3-1-5z full w=0 at=.75,.5
+  key turn 0:0 .25:8 .75:-8 1:0 ease=sine about=14.5,11 delay=.08
+  path M17.5 7.75c1.75 1.25 2 3 1 5-1.5-1.25-1.75-3-1-5z full w=0
+  key turn 0:0 .25:8 .75:-8 1:0 ease=sine about=17.5,7.75 delay=.1
+  path M20 8.5c1.75 1.5 2 3.25 1 5.25-1.5-1.25-1.75-3.25-1-5.25z full w=0
+  key turn 0:0 .25:8 .75:-8 1:0 ease=sine about=20,8.5 delay=.12
+
+icon barley in=nature tags=malt,grain,cereal,beer,awns fit=auto
+  motion 3000
+  play sway by=6 about=12,21.25
+  line 12 21.25 12 2.75
+  path M8.75 9.25L6.5 3M15.25 9.25L17.5 3M8.75 13L4 6.5M15.25 13L20 6.5 line
+  path M11.5 11.75C9.5 11.75 8.25 10.5 8.25 8.25 10.25 8.25 11.5 9.5 11.5 11.75z full w=0 mirror=12
+  path M11.5 15.5C9.5 15.5 8.25 14.25 8.25 12 10.25 12 11.5 13.25 11.5 15.5z full w=0 mirror=12
+  path M11.5 19.25C9.5 19.25 8.25 18 8.25 15.75 10.25 15.75 11.5 17 11.5 19.25z full w=0 mirror=12
+
+icon potato-plant in=nature tags=potatoes,tubers,crop,underground,harvest
+  motion 3200
+  use eco-agriculture-sprout at=0,-5.25 scale=1.1 about=12,16
+  play sway by=6 about=12,10.75
+  line 2.75 10.75 21.25 10.75
+  path M12 10.75V16M12 12.5c-2 0-4 .5-5.25 2M12 12.5c2 0 4 .5 5.25 2 line
+  ellipse 6.5 16 2.5 2 full w=0 turn=-20 about=6.5,16
+  key scale 0:1 .06:1 .16:.55:in .5:1.06:out .6:1:sine 1:1 about=6.75,14.5
+  ellipse 17.5 16 2.5 2 full w=0 turn=20 about=17.5,16
+  key scale 0:1 .1:1 .2:.55:in .56:1.06:out .66:1:sine 1:1 about=17.25,14.5
+  ellipse 12 18.75 3 2.25 full w=0
+  key scale 0:1 .14:1 .24:.55:in .62:1.06:out .72:1:sine 1:1 about=12,16.5
+
+icon carrot-bed in=nature tags=carrots,vegetable-garden,root,harvest,row
+  motion 2600
+  line 2.75 10 21.25 10
+  path M4.25 10h5.5L7 20.75z body r=1
+  path M7 10C7 7.5 6 6 4 5.25M7 10c0-2.5 1-4 3-4.75 line
+  play sway by=5 about=7,10
+  path M14.25 10h5.5L17 20.75z body r=1 apart
+  key y 0:0 .1:0 .2:-.6:out .3:-.4:sine .5:-3:out .75:-3 .88:0:sine 1:0
+  path M17 10C17 7.5 16 6 14 5.25M17 10c0-2.5 1-4 3-4.75 line apart
+  key y 0:0 .1:0 .2:-.6:out .3:-.4:sine .5:-3:out .75:-3 .88:0:sine 1:0
+  line 6.75 13.5 8.88 13.5
+  line 16.75 13.5 18.88 13.5
+  key y 0:0 .1:0 .2:-.6:out .3:-.4:sine .5:-3:out .75:-3 .88:0:sine 1:0
+
+icon milking in=nature tags=cow,udder,dairy,milk,farm fit=auto
+  motion 1300
+  path M4.25 2.75C4.25 6.5 6.5 8 12 8s7.75-1.5 7.75-5.25 body
+  rect 7.25 7 2.5 4 1.25 full w=0
+  key tall 0:1 .2:1.2:sine .45:1:sine 1:1 about=8.5,7
+  rect 14.25 7 2.5 4 1.25 full w=0
+  key tall 0:1 .5:1 .7:1.2:sine .95:1:sine 1:1 about=15.5,7
+  line 8.75 13 9.5 16.25
+  play stream by=.5,1.5 during=.1,.55
+  line 15.25 13 14.5 16.25
+  play stream by=-.5,1.5 during=.55,1
+  path M5.75 16.25h12.5L17.25 21.75H6.75z r=1
+
+icon wind-pump in=nature tags=windmill,ranch,water-pump,farm,prairie fit=auto
+  motion 4000
+  path M8.5 15.25L6 21.25M12.5 15.25l2.5 6M7.5 18.25h6 line
+  path M17 7.75H19M19 5.5h2.75V10H19z line r=.5
+  path M9.5 1.75h2L11 6.25h-1z full w=0 about=10.5,8 repeat=8
+  play spin about=10.5,8
+  dot 10.5 8 1.5
+
+icon ox-yoke in=nature tags=oxen,plough,harness,cattle,team
+  motion 3000
+  key turn 0:0 .25:4 .75:-4 1:0 ease=sine about=12,8
+  path M2.75 9.5C3 6.75 4.5 5.25 7 5.25c2.25 0 3 1.25 5 1.25s2.75-1.25 5-1.25c2.5 0 4 1.5 4.25 4.25-1.25-1-2.5-1.25-4.25-1.25-2.25 0-3 1.75-5 1.75S9.25 8.25 7 8.25c-1.75 0-3 .25-4.25 1.25z full w=.5
+  path M4.25 8V15.75a2.75 2.75 0 0 0 5.5 0V8.5M14.25 8.5V15.75a2.75 2.75 0 0 0 5.5 0V8 line
+
+icon fruit-press in=nature tags=cider,wine-press,grapes,juice,apple
+  motion 3200
+  path M4 18.5V6.25H20V18.5 line r=1
+  line 12 3 12 10.75
+  key y 0:0 .1:0 .5:1.5 .75:1.5 .95:0 1:0
+  line 8.5 3 15.5 3 w=1.3
+  key y 0:0 .1:0 .5:1.5 .75:1.5 .95:0 1:0
+  rect 7.25 10.75 9.5 7.75 1
+  line 10.5 13.5 10.5 18.5
+  line 13.5 13.5 13.5 18.5
+  line 2.75 18.5 21.25 18.5
+  use eco-agriculture-drop at=0,9.25 scale=.8 about=12,9.5
+  play drip by=1.25 during=.35,.8
+
+icon bee-smoker in=nature tags=beekeeping,smoke,bellows,apiary,honey
+  motion 2400
+  path M9.5 11h9v8.25a1.5 1.5 0 0 1-1.5 1.5h-6a1.5 1.5 0 0 1-1.5-1.5z
+  path M9.5 11C9.5 8.25 10.75 7.4 13.5 6L16.75 4.25 18.5 7.25V11z r=.5
+  path M9.5 11H18.5 cut only=filled
+  rect 3 11.5 4 9 1 full w=0
+  key wide 0:1 .15:.55:sine .35:1:sine 1:1 about=7,16
+  line 6.5 15 9.25 15 line
+  dot 18.75 3 1
+  play rise by=1.5,-1.5 during=.12,.7
+  dot 21 5 .9
+  play rise by=1.5,-2 during=.2,.8
+
+icon honey-extractor in=nature tags=beekeeping,centrifuge,drum,harvest,crank
+  motion 2400
+  rect 4.75 7.5 12.5 10.25 1.5
+  line 4.75 10.75 17.25 10.75
+  path M6.5 17.75V21.25M15.5 17.75V21.25 line
+  line 11 7.5 11 4.5
+  path M11 4.5h5V2.5 line r=.5
+  key wide 0:1 .25:0:sine .5:-1:sine .75:0:sine 1:1:sine about=11,4.5
+  rect 17.25 13.5 3.5 2.5 .75 full w=0
+  use eco-agriculture-drop at=7.25,8 scale=.85 about=12,9.5
+  play drip by=2 during=.2,.9
+
+icon bee-veil in=nature tags=beekeeper,hat,net,protection,apiary
+  motion 2400
+  path M7.75 7.25C7.75 4.25 9 3 12 3s4.25 1.25 4.25 4.25z full
+  line 2.75 7.25 21.25 7.25 line
+  path M5 7.25C5 12 4.5 15.5 4.75 19.25a1.5 1.5 0 0 0 1.5 1.5h11.5a1.5 1.5 0 0 0 1.5-1.5C19.5 15.5 19 12 19 7.25 body
+  path M9.5 7.25V20.75M14.5 7.25V20.75M4.75 14h14.5
+  key x 0:0 .25:.4 .75:-.4 1:0 ease=sine
+
+icon honey-drip in=nature tags=honeycomb,beeswax,sweet,comb,golden fit=auto
+  motion 2600
+  ngon 7.25 6.75 4 6
+  ngon 14.25 6.75 4 6 full
+  ngon 10.75 12.8 4 6
+  path M10.75 4.5V8.8L7 10.95M10.75 8.8L14.5 10.95 cut only=filled
+  path M14.25 10V13.5a1.25 1.25 0 0 0 2.5 0V9z full w=0
+  use eco-agriculture-drop at=3.5,7.5
+  play drip by=2
+
+icon log-hive in=nature tags=beekeeping,traditional,bee,hollow-log,africa
+  motion 2800
+  line 2.75 3.25 21.25 3.25
+  path M5.75 3.25V11M12.25 3.25V11 line
+  key turn 0:0 .25:4 .75:-4 1:0 ease=sine about=9,3.25
+  rect 2.75 11 12.5 8.5 3
+  key turn 0:0 .25:4 .75:-4 1:0 ease=sine about=9,3.25
+  dot 9 15.25 1.6
+  key turn 0:0 .25:4 .75:-4 1:0 ease=sine about=9,3.25
+  use insects-bee at=7,-1 scale=.75
+  key x 0:0 .25:-.5 .5:.4 .75:-.4 1:0 ease=sine
+  key y 0:0 .2:-1.5 .45:.5 .7:-1 1:0 ease=sine
+
+icon apiary in=nature tags=beehives,bee-yard,honey,skep,beekeeping
+  motion 3000
+  path M3 17.75V15a4 4 0 0 1 8 0v2.75z
+  path M13 17.75V15a4 4 0 0 1 8 0v2.75z
+  line 2.75 17.75 21.25 17.75
+  path M5.5 17.75v3.5M18.5 17.75v3.5 line
+  dot 7 15 1
+  dot 17 15 1
+  use insects-bee at=0,-6 scale=.75
+  key x 0:0 .25:-3 .75:3 1:0 ease=sine
+  key y 0:0 .125:-.6 .25:1 .5:-.6 .75:1 1:0 ease=sine
+
+icon millstone in=nature tags=mill,flour,grinding,quern,stone
+  motion 6000
+  play spin about=12,12
+  circle 12 12 9.25
+  circle 12 12 2 full w=0
+  path M12 6.75C13.75 6 14.75 4.75 15 3.25 about=12,12 repeat=6
+
+icon sowing in=nature tags=seeds,planting,hand,farming,sow fit=auto
+  motion 2000
+  use bath-laundry-hand
+  key x 0:0 .25:-1:sine .75:1:sine 1:0:sine
+  dot 9 17.5 .9
+  play drip by=3.5 during=0,.5
+  dot 12.25 16.75 .9
+  play drip by=4 during=.2,.75
+  dot 15.25 17.5 .9
+  play drip by=3.5 during=.4,.95
+  line 3.75 21.75 20.25 21.75
+
+icon hand-sprout in=nature tags=grow,sustainability,plant,care,seedling fit=auto
+  motion 2600
+  use people-open-hand
+  use eco-agriculture-sprout at=0,-4.25 scale=1.15 about=12,16
+  key scale 0:1 .08:1 .16:.45:in .5:1.06:out .62:1:sine 1:1 about=12,12
+
+icon farmstead in=nature tags=farm,barn,silo,ranch,homestead fit=auto
+  motion 2800
+  path M14.25 20.5V7.5a3.5 3.5 0 0 1 7 0V20.5z
+  line 14.25 11 21.25 11
+  path M2.75 20.5V11.75L5 8 8.5 6.25 12 8 14.25 11.75V20.5z body r=.5
+  path M14.25 11.75V20.5 cut only=filled
+  path M6 20.5V14.25h5V20.5
+  path M6 14.25L11 20.5M11 14.25L6 20.5 only=outline
+  path M6 14.25L11 20.5M11 14.25L6 20.5 only=duo
+  path M8 10.75h1
+  key fade 0:1 .15:1 .25:.1 .5:.1 .6:1 1:1
+
+icon vertical-farm in=nature tags=indoor-farming,led,hydroponic,shelves,urban
+  motion 3200
+  rect 3.75 2.75 16.5 18.5 2 line
+  line 3.75 12 20.25 12
+  use eco-agriculture-sprout at=-4,-4 scale=.75 about=12,16
+  key scale 0:1 .08:.5:in .3:1.06:out .4:1:sine 1:1 about=8,12
+  use eco-agriculture-sprout at=4,-4 scale=.75 about=12,16
+  key scale 0:1 .08:1 .16:.5:in .38:1.06:out .48:1:sine 1:1 about=16,12
+  use eco-agriculture-sprout at=-4,5.25 scale=.75 about=12,16
+  key scale 0:1 .16:1 .24:.5:in .46:1.06:out .56:1:sine 1:1 about=8,21.25
+  use eco-agriculture-sprout at=4,5.25 scale=.75 about=12,16
+  key scale 0:1 .24:1 .32:.5:in .54:1.06:out .64:1:sine 1:1 about=16,21.25
+
+icon hydroponics in=nature tags=soilless,water,roots,jar,nutrient
+  motion 2800
+  path M5 10.5H19L17.75 19.25a2 2 0 0 1-2 1.75h-7.5a2 2 0 0 1-2-1.75z r=.5
+  path M12 10.5c-1 2 1 3 0 5.25M9.25 10.5c0 1.75-1 2.25-.5 4.25M14.75 10.5c0 1.75 1 2.25.5 4.25
+  key x 0:0 .25:.4 .5:0 .75:-.4 1:0 ease=sine
+  line 3.75 10.5 20.25 10.5
+  use eco-agriculture-sprout at=0,-5.5 scale=1.1 about=12,16
+  play sway by=6 about=12,10.5
+
+icon aquaponics in=nature tags=fish-farm,plants,tank,hydroponics,circular
+  motion 3200
+  rect 2.75 10.5 18.5 10.5 2
+  use sea-life-minnow at=0,4 scale=1.35 about=12,12
+  key x 0:0 .35:-2.75:sine .65:-2.75 1:0:sine
+  use eco-agriculture-sprout at=-5,-5.5 scale=.9 about=12,16
+  play sway by=6 about=7,10.5
+  use eco-agriculture-sprout at=5,-5.5 scale=.9 about=12,16
+  play sway by=6 about=17,10.5 delay=.08
+
+icon soil-moisture in=nature tags=watering,humidity,ground,plant,roots
+  motion 2600
+  rect 2.75 11.5 18.5 9.5 1.75
+  use eco-agriculture-drop at=0,4 inside=2.75,11.5,21.25,21
+  key y 0:0 .5:0 .7:7:in .71:-7:hold 1:0:out
+  dot 6.75 15 .8 held
+  dot 17.25 15 .8 held
+  use eco-agriculture-sprout at=0,-4.5 scale=1.05 about=12,16
+  play sway by=6 about=12,11.5
+
+icon crop-rotation in=nature tags=cycle,wheat,seasons,farming,soil
+  motion 3600
+  path M4.25 7A9.25 9.25 0 0 1 21.25 12M19.75 17A9.25 9.25 0 0 1 2.75 12 line
+  play spin by=180 about=12,12 during=0,.6
+  path M4.25 2.75V7H8.5M19.75 21.25V17H15.5 line
+  play spin by=180 about=12,12 during=0,.6
+  use eco-agriculture-ear scale=.62 about=12,12
+
+icon crop-disease in=nature tags=blight,leaf-spot,fungus,sick-plant,rust
+  motion 3000
+  path M20.75 3.25C9.5 3.25 3.75 7 3.75 13.5c0 4 2.75 6.75 6.75 6.75 6.5 0 10.25-6 10.25-17z
+  line 3 21 5.75 18.25 line held
+  dot 9 12.25 1.5
+  key scale 0:1 .06:0:in .2:0 .35:1.1:out .42:1:sine 1:1
+  dot 14.75 8 1.75
+  key scale 0:1 .06:0:in .35:0 .5:1.1:out .57:1:sine 1:1
+  dot 13.5 14 1.1
+  key scale 0:1 .06:0:in .5:0 .65:1.1:out .72:1:sine 1:1
+
+icon crop-insurance in=nature tags=harvest,protection,shield,wheat,cover
+  motion 2200
+  use technology-shield
+  use eco-agriculture-ear scale=.66 about=12,12
+  play sway by=8 about=12,18
+
+icon orchard in=nature tags=fruit-trees,apples,grove,farm,harvest
+  motion 2800
+  circle 7 8 4.25
+  circle 17 8 4.25
+  line 7 12.25 7 20.75
+  line 17 12.25 17 20.75
+  line 2.75 20.75 21.25 20.75
+  dot 5.75 7 1
+  dot 8.5 9 1
+  dot 18.25 7 1
+  dot 15.5 9 1
+  key y 0:0 .15:0 .35:10.5:fall .43:9:throw .51:10.5:fall 1:10.5
+  key fade 0:1 .7:1 .8:0 .98:0 1:1
+
+icon vineyard in=nature tags=grapes,winery,vines,trellis,wine
+  motion 2600
+  path M3.75 3.5V21M20.25 3.5V21M2.75 21h18.5M3.75 6h16.5 line
+  path M12 6C9.75 6.5 9.25 8 9.75 10c2 .25 4.25-1.25 2.25-4z full w=0
+  play sway by=9 about=12,6
+  line 6.75 6 6.75 11
+  play sway by=7 about=6.75,6
+  path M6.75 10.25a1.6 1.6 0 1 0 .01 0z full w=0
+  play sway by=7 about=6.75,6
+  line 16 6 16 9
+  play sway by=7 about=16,6 delay=.1
+  dot 14.25 10.75 1.6
+  play sway by=7 about=16,6 delay=.1
+  dot 17.75 10.75 1.6
+  play sway by=7 about=16,6 delay=.1
+  dot 16 14 1.6
+  play sway by=7 about=16,6 delay=.1
+
+icon orchard-ladder in=nature tags=fruit-picking,apple-tree,harvest,climb,orchard
+  motion 2600
+  circle 14.75 8.5 5.75
+  line 14.75 14.25 14.75 21.25
+  dot 16.5 7 1.1
+  dot 16 11 1.1
+  key y 0:0 .15:0 .38:9.25:fall .46:8:throw .54:9.25:fall 1:9.25
+  key fade 0:1 .7:1 .8:0 .98:0 1:1
+  path M3 21.25L8.5 5.25M7 21.25L11.75 7.5M4.75 16.25H8.75M6.25 11.75H10.25 line over
+
+icon corn-stalk in=nature tags=maize,corn,plant,field,crop
+  motion 3000
+  play sway by=5 about=9.5,21.25
+  path M9.5 21.25V3M9.5 7.5L6.5 4M9.5 7.5l3-3.5 line
+  path M9.5 13C8.75 10.5 6.5 9.75 3.5 11.5M9.5 18.25C8.5 15.75 6 15.25 3 17 line
+  path M9.5 19.75C12 19.75 13.5 19 14.5 17.5 line
+  ellipse 15.75 12.75 2.75 5.25 turn=24 about=15.75,12.75
+  path M14.75 10.5h2M14.75 13h2M14.75 15.25h2 turn=24 about=15.75,12.5
+
+icon sugarcane in=nature tags=cane,sugar,crop,ethanol,tropical
+  motion 3000
+  play sway by=4 about=12,21.25
+  path M8 8C7.5 5.25 6 3.75 3.5 3.5M16 6.5c.5-2 2-3.5 4.5-3.75M16 6.5C15.5 4.5 14 3 11.5 2.75 line
+  rect 6 8 4 13.25 1
+  rect 14 6.5 4 14.75 1
+  line 6 12.25 10 12.25
+  line 6 16.75 10 16.75
+  line 14 11.25 18 11.25
+  line 14 16 18 16
+
+icon cocoa-pod in=nature tags=cacao,chocolate,beans,cocoa,tropical fit=auto
+  motion 2400
+  play ring by=8 about=12,2.75
+  line 12 2.75 12 5
+  path M12 5C18.75 7.25 19 15.5 12 21.25 5 15.5 5.25 7.25 12 5z body
+  dot 12 9.25 1.25
+  dot 10 12.5 1.25
+  dot 14 12.5 1.25
+  dot 12 15.75 1.25
+
+icon log-pile in=nature tags=logs,timber,lumber,firewood,wood
+  motion 2200
+  circle 7.5 16.25 4.5 only=outline
+  circle 16.5 16.25 4.5 only=outline
+  circle 12 8.5 4.5 only=outline apart
+  key y 0:0 .25:-1.75:throw .45:0:fall .53:-.4:throw .61:0:fall 1:0
+  circle 7.5 16.25 4.5 body only=duo
+  circle 16.5 16.25 4.5 body only=duo
+  circle 12 8.5 4.5 body only=duo apart
+  key y 0:0 .25:-1.75:throw .45:0:fall .53:-.4:throw .61:0:fall 1:0
+  circle 7.2 16.5 4.2 body only=filled
+  circle 16.8 16.5 4.2 body only=filled
+  circle 12 8 4.2 body only=filled
+  key y 0:0 .25:-1.75:throw .45:0:fall .53:-.4:throw .61:0:fall 1:0
+  dot 7.5 16.25 1.4
+  dot 16.5 16.25 1.4
+  dot 12 8.5 1.4
+  key y 0:0 .25:-1.75:throw .45:0:fall .53:-.4:throw .61:0:fall 1:0
+
+icon tree-felling in=nature tags=timber,logging,falling-tree,lumber,forestry
+  motion 3400
+  line 2.75 20.75 21.25 20.75
+  path M4.25 20.5C5 19.5 5.25 18.25 5.25 16.5h4.5c0 1.75.25 3 1 4z full r=.3
+  use eco-agriculture-pine at=-4,-5.25 scale=.85 turn=38 about=12,20.5
+  key turn 0:0 .12:-6:sine .5:42:fall .58:36:throw .66:42:fall .84:42 .85:0:hold 1:0 about=8,15.25
+  key fade 0:1 .74:1 .83:0 .87:0 1:1
+
+icon crosscut-saw in=nature tags=two-man-saw,logging,timber,lumberjack,teeth
+  motion 1600
+  circle 12 14.75 6.5
+  circle 12 16.75 1.5 full w=0
+  path M3.5 6.75H20.5V9.75L18.4 11.75 16.25 9.75 14.1 11.75 12 9.75 9.9 11.75 7.75 9.75 5.6 11.75 3.5 9.75z full over r=.3
+  key x 0:0 .25:1 .75:-1 1:0 ease=sine
+  path M3.5 9V3.75M20.5 9V3.75 line
+  key x 0:0 .25:1 .75:-1 1:0 ease=sine
+
+icon axe-in-stump in=nature tags=chop,firewood,hatchet,lumberjack,camping
+  motion 2400
+  path M5 14.5h14c0 2.75.5 4.75 2 6.75H3c1.5-2 2-4 2-6.75z r=.5
+  line 9 18 9 19.5
+  line 14.5 17.5 14.5 19
+  path M7.25 5L10.75 3.75l2.5 7.25c-1.75 2.25-4.25 3.25-7.25 3.25C7.25 11.5 7.75 8.25 7.25 5z full r=.5 apart
+  key turn 0:0 .3:18:sine .42:0:in .48:2.5 .54:0 1:0 about=20.5,3.25
+  line 11 6.75 20.5 3.25 apart
+  key turn 0:0 .3:18:sine .42:0:in .48:2.5 .54:0 1:0 about=20.5,3.25
+
+icon log-grapple in=nature tags=forestry,claw,crane,timber,loader
+  motion 2600
+  line 12 2.75 12 6
+  rect 9 5.25 6 3 1 full w=0
+  path M9.75 7.25L5.25 9.5C3.75 13 4.75 17.5 9 20.75 line r=1
+  key turn 0:0 .2:16:sine .45:16 .65:0:in 1:0 about=9.75,7.25
+  path M14.25 7.25L18.75 9.5c1.5 3.5.5 8-3.75 11.25 line r=1
+  key turn 0:0 .2:-16:sine .45:-16 .65:0:in 1:0 about=14.25,7.25
+  circle 12 15 3.75
+  dot 12 15 1
+
+icon sawmill in=nature tags=lumber,timber,round-saw,planks,wood fit=auto
+  motion 2600
+  gear 15.5 10.5 5.75 4.5 12 r=.3
+  play spin about=15.5,10.5
+  dot 15.5 10.5 1.25
+  rect 2 9 10.25 5 1.5 over
+  key x 0:0 .1:0 .6:2:sine .75:2 .95:0:sine 1:0
+  line 5 11.5 8.75 11.5
+  key x 0:0 .1:0 .6:2:sine .75:2 .95:0:sine 1:0
+  line 2 18.75 21.25 18.75
+  path M4.75 18.75V21.5M18.5 18.75V21.5 line
+
+icon fire-lookout in=nature tags=watchtower,forest-fire,ranger,tower,wildfire
+  motion 2800
+  path M4.75 7.5L12 2.75l7.25 4.75z full r=.5
+  rect 6.5 7.5 11 5.5 .75
+  line 12 9.25 12 11
+  key x 0:0 .2:-2.5:sine .45:-2.5 .7:2.5:sine .88:2.5 1:0:sine
+  path M8 13L5.75 21.25M16 13l2.25 8.25M7.25 16l10 3.5M16.75 16L6.5 19.5 line
+
+icon wood-chipper in=nature tags=mulch,branches,shredder,chips,forestry
+  motion 1300
+  path M9.5 9L3 6.75v10.5L9.5 15z r=.75
+  rect 9.5 8 7.5 8.5 1.25
+  path M13.25 8V6a2.75 2.75 0 0 1 2.75-2.75h2 line w=1.4
+  dot 20.5 4.5 .9
+  play burst by=1.5,3.5
+  dot 20.75 7.5 .9
+  play burst by=1,3 delay=.35
+  dot 19.5 6.5 .8
+  play burst by=1.5,4 delay=.7
+  circle 13.25 18.75 2.25 full over w=0
+  line 3 20.75 21.25 20.75
+
+icon firewood-rack in=nature tags=logs,wood-store,stack,fuel,kindling
+  motion 2400
+  path M3 3.75V17.5H21V3.75M5.5 17.5v3.5M18.5 17.5v3.5 line
+  dot 7 14 2.25
+  dot 12 14 2.25
+  dot 17 14 2.25
+  dot 9.5 9.75 2.25
+  dot 14.5 9.75 2.25
+  dot 12 5.5 2.25 apart
+  key y 0:0 .25:-1.25:throw .42:0:fall .5:-.3:throw .58:0:fall 1:0
+
+icon deforestation in=nature tags=clear-cutting,logging,stumps,forest-loss,trees
+  motion 3400
+  line 2.75 20.5 21.25 20.5
+  use eco-agriculture-pine at=-4.5,0
+  key turn 0:0 .15:0 .45:-14:in .55:-14 .56:0:hold 1:0 about=8,20.5
+  key fade 0:1 .3:1 .5:0 .75:0 .95:1 1:1
+  poly 13.75 16.5 15.75 16.5 16.25 20.5 13.25 20.5 full r=.4
+  poly 18.75 16.5 20.75 16.5 21.25 20.5 18.25 20.5 full r=.4
+
+icon stump-regrowth in=nature tags=reforestation,new-growth,renewal,hope,sprout
+  motion 3000
+  path M5.75 12.5h12.5c0 3.5.5 6 2.5 8.25H3.25c2-2.25 2.5-4.75 2.5-8.25z r=.5
+  line 9.25 16.5 9.25 18.75
+  line 14.25 15.5 14.25 18
+  use eco-agriculture-sprout at=0,-3.5 scale=1.1 about=12,16
+  key scale 0:1 .08:1 .18:.3:in .55:1.06:out .66:1:sine 1:1 about=12,12.5
+
+icon rubber-tapping in=nature tags=latex,rubber-tree,plantation,sap,harvest
+  motion 2400
+  path M4 2.75V21.25H13.5V2.75z r=.5
+  line 4 5.5 13.5 9.25
+  line 4 10 13.5 13.75
+  path M13.5 13.25H16.75 line
+  use eco-agriculture-drop at=4.75,4.25 scale=.65 about=12,12
+  play drip by=1.5
+  path M13.75 18.75h6.5a3.25 3.25 0 0 1-6.5 0z full r=.4
+
+icon tree-guard in=nature tags=sapling,stake,tree-planting,shelter,reforestation
+  motion 3000
+  line 2.75 20.75 21.25 20.75
+  rect 7.75 10.5 7 10.25 1
+  line 18.25 7.5 18.25 20.75
+  line 14.75 13.75 18.25 13.75
+  use eco-agriculture-sprout at=-.75,-5.5 scale=1.1 about=12,16
+  play sway by=7 about=11.25,10.5
+
+icon fishing-boat in=nature tags=trawler,fishery,vessel,harbor,catch
+  motion 3000
+  path M2.75 13.5H21.25L19 18.75H5.5z r=1
+  key turn 0:0 .25:3 .75:-3 1:0 ease=sine about=12,16
+  path M5.75 13.5V8.25h5L12.25 13.5 body r=.75
+  key turn 0:0 .25:3 .75:-3 1:0 ease=sine about=12,16
+  path M16.5 13.5V3.25L11.5 5.5M16.5 3.25L21 9.5 line r=.4
+  key turn 0:0 .25:3 .75:-3 1:0 ease=sine about=12,16
+  dot 8.25 10.9 .9
+  key turn 0:0 .25:3 .75:-3 1:0 ease=sine about=12,16
+  path M2.75 21.5q2.3-1.4 4.6 0t4.65 0 4.65 0 4.6 0 line
+  key x 0:0 .25:.6 .5:0 .75:-.6 1:0 ease=sine
+
+icon landing-net in=nature tags=fishing,scoop-net,angling,catch,dip-net fit=auto
+  motion 2200
+  key turn 0:0 .3:-2:sine .5:6:out .65:0:sine 1:0 about=20.5,20.5
+  path M2.75 5.5C3 12.5 5 17.5 9 17.5s6-5 6.25-12z
+  line 2.75 5.5 16.5 5.5
+  path M7 5.5L8 17.5M11 5.5L10 17.5M3.6 11.25H14.6
+  line 15.25 5.5 20.75 20.5
+
+icon crab-pot in=nature tags=crab-trap,fishing,shellfish,cage,rope
+  motion 3000
+  key y 0:0 .3:-.75:sine .7:.75:sine 1:0:sine
+  path M4 14L12 8.5L20 14M12 8.5V2.75 line r=.5
+  rect 2.75 12.75 18.5 8.25 1.5
+  path M8.9 12.75V21M15.1 12.75V21M2.75 16.85H21.25
+
+icon lobster-trap in=nature tags=lobster-pot,creel,fishing,shellfish,cage
+  motion 3000
+  key y 0:0 .3:-.6:sine .7:.6:sine 1:0:sine
+  path M3 20.5V13.25a9 9 0 0 1 18 0V20.5z r=.75
+  path M7.75 5.5V20.5M16.25 5.5V20.5
+  circle 12 14.75 2.25 full w=0
+
+icon fishing-net in=nature tags=trawl,mesh,catch,fishery,haul
+  motion 3200
+  play swing by=4 about=12,2.75
+  line 12 2.75 12 6.5
+  path M9 6.5h6C15.5 9 20.25 11 20.25 15.25c0 3.75-3.5 5.75-8.25 5.75s-8.25-2-8.25-5.75C3.75 11 8.5 9 9 6.5z r=.5
+  path M4.9 11.75L13.5 20.95M9 7.5L19.25 18.4M19.1 11.75L10.5 20.95M15 7.5L4.75 18.4
+
+icon tackle-box in=nature tags=fishing,gear,storage,lures,angling
+  motion 2600
+  rect 2.75 10 18.5 10.75 1.75
+  path M2.75 10V8a2 2 0 0 1 2-2h14.5a2 2 0 0 1 2 2v2z body apart
+  key turn 0:0 .1:0 .35:-14:out .6:-14 .75:0:fall .81:-2:throw .87:0:fall 1:0 about=2.75,10
+  path M9 6V4.5a1.5 1.5 0 0 1 1.5-1.5h3a1.5 1.5 0 0 1 1.5 1.5V6 line apart
+  key turn 0:0 .1:0 .35:-14:out .6:-14 .75:0:fall .81:-2:throw .87:0:fall 1:0 about=2.75,10
+  path M13.75 12.75V15.75a2.15 2.15 0 0 1-4.3 0v-1.25L11 15.75 held
+
+icon fish-crate in=nature tags=catch,seafood,fish-market,harbor,box
+  motion 2200
+  path M3.75 7.5C6 4.25 11.75 3 15.5 6.75L20 3.75V11.25L15.5 8.25C13 10.75 11.75 11 9.5 11 7 11 5 9.75 3.75 7.5z full r=.4 w=0
+  key turn 0:0 .1:-6:sine .2:5:sine .3:-4:sine .42:2:sine .52:0:sine 1:0 about=9,10
+  dot 7.75 6.9 .8 cut w=0
+  rect 2.75 12.5 18.5 8 1.25
+  line 2.75 16.5 21.25 16.5
+
+icon fish-drying in=nature tags=stockfish,dried-fish,rack,preserve,fishery
+  motion 2600
+  path M2.75 4H21.25M4 4V21.25M20 4V21.25 line
+  use sea-life-minnow at=-3.75,.75 scale=1.5 turn=90 about=12,12
+  play sway by=6 about=8.25,4
+  use sea-life-minnow at=3.75,.75 scale=1.5 turn=90 about=12,12
+  play sway by=6 about=15.75,4 delay=.12
+  line 8.25 4 8.25 8.5
+  play sway by=6 about=8.25,4
+  line 15.75 4 15.75 8.5
+  play sway by=6 about=15.75,4 delay=.12
+
+icon fish-farm in=nature tags=aquaculture,net-pen,salmon,cage,fishery
+  motion 3400
+  path M4.75 7.5V3.75M12 7.5V3.75M19.25 7.5V3.75M4.75 3.75h14.5 line
+  line 2.75 7.5 21.25 7.5 w=1.6
+  path M4 7.5V15c0 3.75 3 6 8 6s8-2.25 8-6V7.5 line
+  use sea-life-minnow at=-.5,0 scale=1.3 about=12,12
+  key x 0:0 .3:-2:sine .45:-2 .8:3:sine .9:3 1:0:sine
+  key wide 0:1 .35:1 .45:-1:sine .85:-1 .95:1:sine 1:1 about=11.5,12
+  use sea-life-minnow at=1,4.75 scale=-1.1,1.1 about=12,12
+  key x 0:0 .4:1.25:sine .8:-1.5:sine 1:0:sine
+
+icon fish-weighing in=nature tags=fish-scale,catch,hook,weight,angling
+  motion 2400
+  circle 12 6.5 3.75
+  line 12 6.5 12 4.75
+  key turn 0:0 .15:70:out .3:45:sine .45:62:sine .6:55:sine .85:55 1:0:sine about=12,6.5
+  line 12 10.25 12 13
+  key tall 0:1 .15:1.2:out .3:1:sine .45:1.1:sine .6:1.05:sine .85:1.05 1:1:sine about=12,10.25
+  use sea-life-minnow at=0,4.75 scale=1.5 turn=90 about=12,12
+  key y 0:0 .15:.6:out .3:0:sine .45:.3:sine .6:.15:sine .85:.15 1:0:sine
+
+icon fish-ladder in=nature tags=fishway,salmon-run,dam,migration,steps
+  motion 2400
+  path M21.25 9.75h-5.5v4h-6V17.75h-7v3.5h18.5z r=.75
+  use sea-life-minnow at=-4,-3.5 scale=-1.5,1.5 turn=-35 about=12,12
+  key x 0:0 .1:0 .35:4:sine .6:8:sine .61:-1.5:hold .85:0:sine 1:0
+  key y 0:0 .1:0 .35:-3:throw .6:-1:fall .61:2.5:hold .85:0:throw 1:0
+  key fade 0:1 .5:1 .6:0 .62:0 .72:1 1:1
+
+icon fishing-spear in=nature tags=trident,harpoon,spearfishing,gig,barbs fit=auto
+  motion 2200
+  path M12 21.25V2.75M9.75 5L12 2.75 14.25 5M6.5 4.25V8.5a3 3 0 0 0 3 3h5a3 3 0 0 0 3-3V4.25M4.5 6.25l2-2 2 2M15.5 6.25l2-2 2 2 line turn=40
+  key x 0:0 .3:-1:sine .42:1:in .5:.6:sine .8:0:sine 1:0
+  key y 0:0 .3:1.2:sine .42:-1.2:in .5:-.7:sine .8:0:sine 1:0
+
+icon fishing-buoy in=nature tags=marker-buoy,flag,net-marker,sea,float
+  motion 2800
+  path M12 10.75V2.75L18.5 5.25 12 7.75 line r=.4
+  play swing by=9 about=12,16
+  path M7 15.75a5 5 0 0 1 10 0c0 .85-.25 1.6-.75 2.25h-8.5C7.25 17.35 7 16.6 7 15.75z
+  play swing by=9 about=12,16
+  path M2.75 20.75q2.3-1.5 4.6 0t4.65 0 4.65 0 4.6 0 line
+  key x 0:0 .25:.6 .5:0 .75:-.6 1:0 ease=sine
+
+icon fish-finder in=nature tags=sonar,echo-sounder,depth,screen,angling
+  motion 2800
+  rect 2.75 3.75 18.5 13 2.25
+  use sea-life-minnow at=0,-3.25 scale=1.25 about=12,12
+  key x 0:0 .25:2.75 .75:-2.75 1:0 ease=sine
+  path M5.75 13.75C8 13.75 8.5 12 10.5 12.5s3.5 1.75 7.75.5
+  path M12 16.75V20.5M8 20.5h8 line
+
+icon paper-recycling in=nature tags=recycled-paper,sheet,eco,reuse,office
+  motion 3000
+  path M6.75 2.75H14L19 7.75v11.75a1.75 1.75 0 0 1-1.75 1.75H6.75A1.75 1.75 0 0 1 5 19.5v-15A1.75 1.75 0 0 1 6.75 2.75z
+  use eco-agriculture-loop at=0,2.25
+  key turn 0:0 .4:120:sine 1:120 about=12,14.25
+
+icon can-recycling in=nature tags=aluminium,tin,metal,reuse,drink-can
+  motion 3000
+  path M7.75 2.75h8.5L18.5 5.75v12.5l-2.25 3h-8.5l-2.25-3V5.75z r=1
+  line 5.5 6 18.5 6
+  use eco-agriculture-loop at=0,1.75
+  key turn 0:0 .4:120:sine 1:120 about=12,13.75
+
+icon e-waste in=nature tags=electronics,weee,plug,recycling,bin
+  motion 2600
+  use smart-home-plug at=0,-3
+  key y 0:0 .1:0 .4:7:fall .41:-6:hold .7:0:out 1:0
+  key fade 0:1 .3:1 .4:0 .42:0 .6:1 1:1
+  path M5.25 13.5L6.25 19.5a2 2 0 0 0 2 1.75h7.5a2 2 0 0 0 2-1.75l1-6z
+  line 3.75 13.5 20.25 13.5
+  path M10 16.5v2M14 16.5v2
+
+icon landfill in=nature tags=dump,garbage,waste,rubbish-tip,gulls
+  motion 2400
+  path M2.75 20.5C4.5 15 6.5 14 8.5 13.75 9.5 11 11 9.75 13 9.75c2.5 0 4 1.75 5 5 1.5.75 2.5 2.75 3.25 5.75z r=.5
+  line 9.5 17 12 16 held
+  dot 14 13.25 1
+  line 15.5 17.25 17 17.75 held
+  path M3 7C4.5 5 5.75 5 6.5 6.75 7.25 5 8.5 5 10 7 line
+  play flap by=.6 times=4 about=6.5,6.5
+  path M14.5 4.5c1.25-1.5 2.25-1.5 3 0 .75-1.5 1.75-1.5 3 0 line
+  play flap by=.6 times=4 about=17.5,4.5 delay=.1
+
+icon incinerator in=nature tags=waste-to-energy,burn,garbage,furnace,smoke
+  motion 2000
+  path M2.75 20.75V11.5h11.5V8h4.5l2 12.75z r=.75
+  use sign-flame at=-3.5,4 scale=.7 about=12,12
+  play flicker times=2
+  dot 16.25 4.75 1.4
+  play rise by=1.5,-2.5
+  dot 19 3 1.2
+  play rise by=1.25,-1.5 delay=.4
+
+icon scrap-magnet in=nature tags=scrapyard,metal,junkyard,crane,recycling
+  motion 2800
+  path M12 2.75V4.5M12 4.5L6.5 8.5M12 4.5l5.5 4 line
+  rect 4.5 8 15 3.75 1.25 full w=0
+  gear 8.25 16 3.25 2.3 7 full r=.3 w=0
+  key y 0:0 .1:0 .35:3:fall .42:2.6:throw .49:3:fall .6:3 .72:0:in 1:0
+  poly 13.5 13.25 19 13.25 18 17 14.5 18.5 full r=.6
+  key y 0:0 .1:0 .35:2.5:fall .42:2.1:throw .49:2.5:fall .6:2.5 .72:0:in 1:0
+  line 2.75 21.5 21.25 21.5
+
+icon ocean-plastic in=nature tags=plastic-bottle,sea,pollution,litter,floating
+  motion 3000
+  path M10 3h4v2.5c0 1.25 2.5 1.75 2.5 4.5v9.5a1.5 1.5 0 0 1-1.5 1.5H9a1.5 1.5 0 0 1-1.5-1.5V10c0-2.75 2.5-3.25 2.5-4.5z at=0,-3 scale=.9 turn=68 about=12,12
+  key turn 0:0 .25:5 .75:-5 1:0 ease=sine about=12,10
+  key y 0:0 .25:-.5 .75:.5 1:0 ease=sine
+  path M2.75 17q2.3-1.5 4.6 0t4.65 0 4.65 0 4.6 0 line
+  key x 0:0 .25:.6 .5:0 .75:-.6 1:0 ease=sine
+  path M7.35 20.75q2.3-1.5 4.65 0t4.65 0 line
+  key x 0:0 .25:-.6 .5:0 .75:.6 1:0 ease=sine
+
+icon microplastics in=nature tags=water-pollution,particles,plastic,drop,contamination
+  motion 3600
+  use nature-drop
+  rect 8.5 12.5 2.5 2.5 .4 full w=0
+  key y 0:0 .5:-1.25:sine 1:0:sine
+  key turn 0:0 .5:40:sine 1:0:sine
+  poly 14.5 10.5 16 13 13 13 full r=.3 w=0
+  key y 0:0 .4:1.25:sine 1:0:sine
+  key turn 0:0 .4:-40:sine 1:0:sine
+  dot 13.25 17 1.2
+  key x 0:0 .3:1:sine .7:-1:sine 1:0:sine
+
+icon six-pack-rings in=nature tags=plastic,wildlife,pollution,beverage,litter
+  motion 2400
+  play wobble by=.07
+  circle 5.75 8.9 3.1 line repeat=3 step=6.2,0
+  circle 5.75 15.1 3.1 line repeat=3 step=6.2,0
+
+icon bamboo-toothbrush in=nature tags=zero-waste,eco,plastic-free,bathroom,sustainable
+  motion 1800
+  use sign-leaf at=-5.5,-5.75 scale=.9 about=12,12
+  play sway by=7 about=2.5,10.5
+  rect 2.75 15.5 18.5 3.25 1.6
+  key x 0:0 .12:.7:sine .24:-.7:sine .36:.7:sine .48:-.7:sine .6:0:sine 1:0
+  rect 13.5 11.5 6.5 4 .75 full w=0
+  key x 0:0 .12:.7:sine .24:-.7:sine .36:.7:sine .48:-.7:sine .6:0:sine 1:0
+  line 7.25 15.5 7.25 18.75
+  key x 0:0 .12:.7:sine .24:-.7:sine .36:.7:sine .48:-.7:sine .6:0:sine 1:0
+
+icon sorting-conveyor in=nature tags=recycling-plant,belt,waste-sorting,materials,line fit=auto
+  motion 2600
+  rect 2.75 14.5 18.5 5.5 2.75
+  dot 6 17.25 1
+  dot 12 17.25 1
+  dot 18 17.25 1
+  rect 4 8.5 4 4.75 .75 full w=0
+  play stream by=3,0
+  path M12.75 6.5h1.5v1.25c1 .5 1.5 1.25 1.5 2.25v3.25h-4.5V10c0-1 .5-1.75 1.5-2.25z full r=.3 w=0
+  play stream by=3,0 delay=.33
+  poly 18 9 20.5 10.25 20 13.25 17.25 13.25 full r=.4 w=0
+  play stream by=1,0 delay=.66
+
+icon bottle-recycling in=nature tags=plastic,pet,glass,reuse,deposit
+  motion 3000
+  path M10 4.25h4C14 7 17.75 7.5 17.75 11v8.5A1.75 1.75 0 0 1 16 21.25H8A1.75 1.75 0 0 1 6.25 19.5V11C6.25 7.5 10 7 10 4.25z r=.5
+  rect 9 2 6 2.5 .75 full w=0
+  use eco-agriculture-loop at=0,2.75 scale=.95 about=12,12
+  key turn 0:0 .4:120:sine 1:120 about=12,14.75
+
+icon co2-cloud in=nature tags=carbon-dioxide,emissions,greenhouse-gas,climate,pollution
+  motion 3000
+  play float by=.8
+  use nature-cloud
+  path M8.9 12.9A2.1 2.1 0 1 0 8.9 15.9
+  circle 12.25 14.4 1.75 cut
+  path M16.25 14.9c.4-.9 1.9-.7 1.75.4-.1.6-1 1.2-1.75 1.85h1.9 w=.7
+
+icon carbon-footprint in=nature tags=emissions,climate,co2,impact,foot
+  motion 2600
+  path M12.5 8.25c3 0 4.75 1.75 4.5 4.5-.2 2-1.5 2.75-1.5 4.5 0 2.25-1.25 4-3.25 4S9 19.75 8.75 17.5c-.25-2.5-2-3.25-2-5.75 0-2.25 2.75-3.5 5.75-3.5z
+  key scale 0:1 .15:1.08:sine .3:.95:in .42:1:sine 1:1 about=12,15
+  dot 8 5.25 1.6
+  key scale 0:1 .15:1.1:sine .3:.9:in .42:1:sine 1:1
+  dot 11.75 4 1.25
+  key scale 0:1 .15:1.1:sine .3:.9:in .42:1:sine 1:1 delay=.02
+  dot 14.75 4.5 1.1
+  key scale 0:1 .15:1.1:sine .3:.9:in .42:1:sine 1:1 delay=.04
+  dot 17.25 6.25 1
+  key scale 0:1 .15:1.1:sine .3:.9:in .42:1:sine 1:1 delay=.06
+  path M4.4 12.5h3.4a1.75 1.75 0 0 0 .2-3.45A2.4 2.4 0 0 0 3.5 9.4a1.6 1.6 0 0 0 .9 3.1z full w=0 at=5.9,1.9
+  key scale 0:1 .15:1.08:sine .3:.95:in .42:1:sine 1:1 about=12,15
+
+icon global-warming in=nature tags=climate-change,heating,planet,temperature,crisis
+  motion 3000
+  use eco-agriculture-earth at=-1.75,0 scale=1.3 about=12,12
+  path M15.75 14.5V6a2.25 2.25 0 0 1 4.5 0v8.5a3.75 3.75 0 1 1-4.5 0z over
+  line 18 16.5 18 9.5
+  key draw 0:1 .15:.35:sine .6:1:sine 1:1
+  dot 18 17.5 1.5
+
+icon sea-level-rise in=nature tags=climate-change,flood,coast,house,ocean
+  motion 3400
+  path M3.75 10.25L9 5.5l5.25 4.75V16.5H3.75z r=1
+  path M18.75 13.5V4.5M16 7.25L18.75 4.5 21.5 7.25 line
+  key y 0:0 .3:0 .6:-1.25:out .8:0:sine 1:0
+  path M2.75 17q2.3-1.5 4.6 0t4.65 0 4.65 0 4.6 0 line over
+  key y 0:0 .3:0 .6:-1.5:sine .8:0:sine 1:0
+  path M2.75 20.75q2.3-1.5 4.6 0t4.65 0 4.65 0 4.6 0 line
+  key x 0:0 .25:.6 .5:0 .75:-.6 1:0 ease=sine
+
+icon net-zero in=nature tags=carbon-neutral,balance,emissions,climate,offset
+  motion 3200
+  line 12 4 12 20.5
+  line 7.5 20.5 16.5 20.5
+  line 4.75 6.5 19 6.5
+  key turn 0:0 .15:0 .35:-8:sine .55:5:sine .72:-2:sine .85:0:sine 1:0 about=12,6.5
+  path M3.2 14.25h4a2 2 0 0 0 .3-4A2.85 2.85 0 0 0 2.15 10.7a1.85 1.85 0 0 0 1.05 3.55z full w=0
+  key y 0:0 .15:0 .35:1:sine .55:-.65:sine .72:.25:sine .85:0:sine 1:0
+  line 4.75 6.5 4.75 9 line
+  key y 0:0 .15:0 .35:1:sine .55:-.65:sine .72:.25:sine .85:0:sine 1:0
+  path M22 9.25C17.5 9.25 15.75 10.75 15.75 13c0 1.5 1 2.25 2.25 2.25 2.75 0 4-2.25 4-6z full w=0
+  key y 0:0 .15:0 .35:-1:sine .55:.65:sine .72:-.25:sine .85:0:sine 1:0
+  line 19 6.5 19 10 line
+  key y 0:0 .15:0 .35:-1:sine .55:.65:sine .72:-.25:sine .85:0:sine 1:0
+
+icon cracked-soil in=nature tags=drought,dry,arid,desertification,wilted
+  motion 3000
+  rect 2.75 12 18.5 8.75 1.75
+  path M8 12L9.25 15 6.75 17.5 7.5 20.75
+  key draw 0:0 .4:1 .92:1 1:2:in
+  path M16.5 12L14.75 15.25 17.25 17.5 16 20.75
+  key draw 0:0 .15:0 .55:1 .92:1 1:2:in
+  path M12 12V7.5C12 4.5 10.5 3 8.25 3.5 line
+  play sway by=5 about=12,12
+  path M8.5 3C6.25 3.5 5.25 5.5 5.75 8.25 8 7.75 9 5.75 8.5 3z full w=0
+  play sway by=5 about=12,12
+
+icon burning-earth in=nature tags=climate-crisis,global-warming,fire,planet,emergency
+  motion 1800
+  path M12.5 2.5C13 6 20 8 20 14a8 8 0 0 1-16 0c0-3 1.25-5.25 3-6.75.25 1.5 1 2.25 2 2.5C9 7 10.5 4.25 12.5 2.5z r=.5
+  play flicker by=.05 times=3
+  circle 12 14.5 4.9 hole only=filled w=0
+  circle 12 14.5 3.75 line only=outline
+  circle 12 14.5 3.75 line only=duo
+  circle 12 14.5 3.6 body only=filled w=0
+  path M8.5 13.25h2.25a1.25 1.25 0 0 1 1.25 1.25c0 .75 1 .75 1 1.75s-1 1-1.25 1.75c-2-.25-3.5-1.75-3.25-4.75z full only=outline w=0
+  path M8.5 13.25h2.25a1.25 1.25 0 0 1 1.25 1.25c0 .75 1 .75 1 1.75s-1 1-1.25 1.75c-2-.25-3.5-1.75-3.25-4.75z full only=duo w=0
+  path M8 13.75h2.75a1.25 1.25 0 0 1 1.25 1.25 1.25 1.25 0 0 0 1.25 1.25c.75 0 .5 1 0 2.5 cut only=filled w=.8
+
+icon earth-hand in=nature tags=save-the-planet,environment,care,earth-day,sustainability fit=auto
+  motion 2600
+  use people-open-hand
+  circle 14.25 6.75 5.5
+  key y 0:.3 .5:-.6 1:.3 ease=sine
+  path M9 5.25h2.25A1.75 1.75 0 0 1 13 7a1.5 1.5 0 0 0 1.5 1.5 1.5 1.5 0 0 1 1.5 1.5c0 .75-.5 1.25-.75 2
+  key y 0:.3 .5:-.6 1:.3 ease=sine
+
+icon earth-heart in=nature tags=love-the-planet,earth-day,environment,care,climate
+  motion 2000
+  use earth
+  use sign-heart over at=6.5,6
+  play beat
+
+icon water-pollution in=nature tags=sewage,outfall,contamination,river,waste-water fit=auto
+  motion 2200
+  rect 2.75 4 8.5 6 1
+  rect 10.25 2.75 3 8.5 1 full w=0
+  path M13 5.25C17.25 5.25 19 7.5 19 11.5V15M13 8.75c1.75 0 2.5 1 2.5 3V15 line
+  key draw 0:0 .35:1 .85:1 1:2:in
+  path M2.75 18.25q2.3-1.5 4.6 0t4.65 0 4.65 0 4.6 0 line
+  key x 0:0 .25:.6 .5:0 .75:-.6 1:0 ease=sine
+  dot 5 13.75 1
+  key y 0:0 .5:-.75:sine 1:0:sine
+  dot 9.5 14.5 1
+  key y 0:0 .5:.75:sine 1:0:sine
+  path M7.35 21.75q2.3-1.25 4.65 0t4.65 0 line
+
+icon green-factory in=nature tags=clean-industry,sustainable,leaf,low-carbon,manufacturing
+  motion 2800
+  poly 2.75 21 2.75 10.75 7 10.75 7 14.75 14 11.5 14 14.75 21.25 11.5 21.25 21 r=.75
+  line 7 17.75 7.5 17.75 w=1.3
+  line 11.75 17.75 12.25 17.75 w=1.3
+  line 16.5 17.75 17 17.75 w=1.3
+  use sign-leaf at=-1.25,-8.5 scale=.9 about=12,12
+  play sway by=9 about=5.5,8.25
+
+icon rainwater-harvesting in=nature tags=rain,water-butt,gutter,roof,collect
+  motion 2000
+  path M2.75 9.5L8.5 4l5.75 5.5V20.75H2.75z r=1
+  path M6.5 20.75V15h4v5.75
+  path M14.25 9.5h2.5a1.5 1.5 0 0 1 1.5 1.5v.25 line
+  rect 15.75 16.25 5.5 4.5 1 full w=0
+  use eco-agriculture-drop at=6.25,1.75 scale=.8 about=12,12 apart
+  play drip by=2.5
+  line 14.5 2.75 13.75 5
+  play stream by=-.75,2.25
+  line 18.75 3.5 18 5.75
+  play stream by=-.75,2.25 delay=.45
+
+icon eco-house in=nature tags=green-home,sustainable,passive-house,leaf,energy-saving
+  motion 2600
+  use smart-home-house
+  use eco-agriculture-leaf at=0,1.25
+  key scale 0:1 .08:1 .16:.4:in .5:1.06:out .6:1:sine 1:1 about=6.5,19
+
+icon eco-car in=nature tags=green-car,low-emission,electric,leaf,clean
+  motion 2400
+  use road-vehicles-sedan at=0,2
+  circle 7.25 19 2 line
+  circle 16.75 19 2 line
+  use sign-leaf at=-6.25,-6.25 scale=.75 about=12,12
+  play sway by=10 about=2,9.5
+
+icon eco-plug in=nature tags=green-energy,renewable,electricity,sprout,power
+  motion 2600
+  use smart-home-plug at=0,3.25 turn=180 about=12,12
+  use eco-agriculture-sprout at=0,-4 scale=1.15 about=12,16
+  key scale 0:1 .08:1 .16:.45:in .5:1.06:out .62:1:sine 1:1 about=12,12
+
+icon green-roof in=nature tags=living-roof,garden,building,insulation,sustainable
+  motion 3000
+  rect 4.25 11.5 15.5 9.5 1.25
+  line 2.75 11 21.25 11 w=1.4
+  path M10 21V16h4v5
+  use eco-agriculture-sprout at=-5,-5 scale=.85 about=12,16
+  play sway by=7 about=7,11
+  use eco-agriculture-sprout at=5,-5 scale=.85 about=12,16
+  play sway by=7 about=17,11 delay=.12
+  path M12 11V7 line
+  play sway by=9 about=12,11 delay=.06
+
+icon save-water in=nature tags=conserve,hand,drop,drinking-water,sustainability fit=auto
+  motion 2200
+  use people-open-hand
+  path M12.25 2.25c2.5 2.75 4 4.75 4 6.75a4 4 0 0 1-8 0c0-2 1.5-4 4-6.75z
+  play drip by=2.5 during=0,.8
+
+icon green-city in=nature tags=eco-city,urban-trees,skyline,sustainable,park
+  motion 3200
+  path M2.75 20.75V9.5L8.25 6.5V20.75M8.25 20.75V3.5h6V9.4 line r=.5
+  line 5.5 12.5 5.5 12.75
+  line 11.25 7 11.25 7.25
+  circle 16.5 13 4.25
+  play sway by=3 about=16.5,20.75
+  line 16.5 17.25 16.5 20.75
+  line 2.75 20.75 21.25 20.75
+
+icon seed-bank in=nature tags=seed-vault,jar,heirloom,biodiversity,storage
+  motion 2400
+  rect 6.25 2.75 11.5 3.25 1 full w=0
+  path M7.25 6h9.5c0 1.25 2 1.75 2 4v9a2 2 0 0 1-2 2h-9.5a2 2 0 0 1-2-2v-9c0-2.25 2-2.75 2-4z
+  path M9 13c1.5 1 1.75 2.25.75 3.75C8.25 15.75 8 14.5 9 13z full w=0
+  key y 0:0 .1:0 .2:-1.5:throw .34:0:fall 1:0
+  path M14.5 11c1.5 1 1.75 2.25.75 3.75-1.5-1-1.75-2.25-.75-3.75z full w=0
+  key y 0:0 .15:0 .25:-1.25:throw .37:0:fall 1:0
+  path M12.5 15c1.5 1 1.75 2.25.75 3.75-1.5-1-1.75-2.25-.75-3.75z full w=0
+  key y 0:0 .1:0 .17:-.75:throw .25:0:fall 1:0
+
+icon eco-bag in=nature tags=reusable-bag,tote,leaf,plastic-free,shopping
+  motion 2600
+  path M4.75 8h14.5l1 11a2 2 0 0 1-2 2.25H5.75a2 2 0 0 1-2-2.25z r=.75
+  path M8.5 8V6.25a3.5 3.5 0 0 1 7 0V8 line
+  use eco-agriculture-leaf at=0,2
+  play sway by=8 about=6.5,20
+
+icon bat-box in=nature tags=bat-house,roost,wildlife,habitat,conservation
+  motion 2400
+  path M5 5.5h14V19.5L16.5 21H7.5L5 19.5z r=.75
+  line 3.25 4.5 20.75 4.5 w=1.6
+  use eco-agriculture-bat at=0,1 scale=.7 about=12,10
+  key wide 0:1 .06:.55:sine .12:1:sine .18:.55:sine .24:1:sine .3:.55:sine .36:1:sine 1:1 about=12,11
+  key y 0:0 .18:-1:sine .45:0:sine 1:0
+  line 9.5 17.25 14.5 17.25
+
+icon wildlife-crossing in=nature tags=green-bridge,ecoduct,animals,highway,overpass
+  motion 3000
+  path M2.75 12.75H21.25V20.75H17.75a5.75 5.75 0 0 0-11.5 0H2.75z r=.6
+  use eco-agriculture-tree at=-6.25,-5.9 scale=.62 about=12,18.5
+  play sway by=5 about=5.75,12.75
+  use farm-pets-paw at=2.5,-7.25 about=12,14
+  key x 0:0 .1:0 .5:2:sine .9:0:sine 1:0
+  key y 0:0 .1:0 .2:-.75:sine .3:0:sine .4:-.75:sine .5:0:sine .6:0 .7:-.75:sine .8:0:sine 1:0
+
+icon paw-hand in=nature tags=animal-care,wildlife,rescue,kindness,volunteer fit=auto
+  motion 2000
+  use people-open-hand
+  use farm-pets-paw at=2,-7.25 scale=1.25 about=12,14
+  play beat by=.86
+
+icon wildlife-protection in=nature tags=conservation,animals,shield,endangered,paw
+  motion 2000
+  use technology-shield
+  use farm-pets-paw at=0,-2.25 scale=1.15 about=12,14
+  play beat by=.86
+
+icon no-hunting in=nature tags=deer,forbidden,poaching,wildlife,reserve
+  motion 1800
+  use deer held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon nature-reserve in=nature tags=national-park,sign,protected-area,forest,trail
+  motion 3000
+  rect 2.75 3 18.5 12.5 1.75
+  use eco-agriculture-tree at=-3.75,-2.25 scale=.6 about=12,12
+  play sway by=5 about=8.25,13
+  path M13.5 7.5h4M13.5 11h4
+  key draw 0:0 .4:1 .9:1 1:2:in
+  path M7 15.5V21.25M17 15.5V21.25 line
+
+icon endangered-species in=nature tags=extinction,threatened,wildlife,red-list,paw
+  motion 1800
+  use farm-pets-paw at=-1.5,-4 scale=1.75 about=12,14
+  use sign-alert over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon wildlife-rescue in=nature tags=animal-rescue,paw,lifebuoy,sanctuary,help
+  motion 3000
+  key turn 0:0 .25:8 .75:-8 1:0 ease=sine about=12,12
+  circle 12 12 9.25
+  circle 12 12 5
+  use farm-pets-paw at=0,-2 scale=.85 about=12,14
+  path M10.5 3h3l-.25 4h-2.5z full only=outline w=.4 turn=45 about=12,12 repeat=4
+  path M10.5 3h3l-.25 4h-2.5z full only=duo w=.4 turn=45 about=12,12 repeat=4
+  line 12 2.75 12 5.75 cut only=filled w=1.5 turn=45 about=12,12 repeat=4
+
+icon smart-farming in=nature tags=precision-agriculture,sensor,iot,wireless,crop
+  motion 2000
+  line 2.75 20.75 21.25 20.75
+  use eco-agriculture-sprout at=0,4.75 scale=1.05 about=12,16
+  path M8.75 9a4.75 4.75 0 0 1 6.5 0 line
+  play radiate about=12,12 during=0,.6
+  path M5.75 5.75a9.25 9.25 0 0 1 12.5 0 line
+  play radiate about=12,12 during=.12,.72
+
+icon biofuel in=nature tags=biodiesel,ethanol,green-fuel,drop,renewable
+  motion 2600
+  use nature-drop
+  use eco-agriculture-leaf at=.5,2.25 scale=.6 about=12,12
+  play sway by=8 about=9,18
+
+icon green-planet in=nature tags=earth-day,sprout,ecology,growth,environment
+  motion 3000
+  circle 12 14.25 7
+  path M5.25 12.5H7.75A2 2 0 0 1 9.75 14.5a1.6 1.6 0 0 0 1.6 1.6 1.75 1.75 0 0 1 1.75 1.75c0 1.5-1 1.75-1.25 3.4
+  use eco-agriculture-sprout at=0,-8.75 scale=.85 about=12,16
+  key scale 0:1 .08:1 .18:.35:in .5:1.06:out .62:1:sine 1:1 about=12,7.25
+
+icon crop-inspection in=nature tags=field-scouting,magnifier,wheat,quality,agronomy
+  motion 2600
+  circle 10.25 10.25 7.5
+  line 15.75 15.75 21 21 line
+  use eco-agriculture-ear at=-1.75,-1.6 scale=.55 about=12,12
+  play sway by=8 about=10.25,15.25
+
+icon harvest-calendar in=nature tags=planting-schedule,season,wheat,farming,date
+  motion 2800
+  use office-calendar
+  use eco-agriculture-ear at=-4.25,3.25 scale=.45 about=12,12
+  play sway by=9 about=7.75,19.25
+  use eco-agriculture-ear at=0,3.25 scale=.45 about=12,12
+  play sway by=9 about=12,19.25 delay=.08
+  use eco-agriculture-ear at=4.25,3.25 scale=.45 about=12,12
+  play sway by=9 about=16.25,19.25 delay=.16
+
+icon reusable-cup in=nature tags=keep-cup,zero-waste,coffee,leaf,eco fit=auto
+  motion 2600
+  path M5.25 8h13.5L17.5 19.5a2 2 0 0 1-2 1.75h-7a2 2 0 0 1-2-1.75z r=.5
+  rect 4 3.75 16 4.25 1.5 full w=0 apart
+  key y 0:0 .1:0 .3:-1.25:out .6:-1.25 .75:0:fall 1:0
+  use eco-agriculture-leaf at=.25,2.5 scale=.6 about=12,12 held
+
+icon clean-air in=nature tags=fresh-air,air-quality,cloud,leaf,breathe
+  motion 3000
+  use nature-cloud
+  use eco-agriculture-leaf at=.5,2.25 scale=.62 about=12,12
+  key turn 0:0 .25:9 .75:-9 1:0 ease=sine about=9,18
+
+icon green-battery in=nature tags=eco,renewable,energy-storage,leaf,charge
+  motion 2600
+  rect 2.75 6.25 16 11.5 2.5
+  line 21.5 10.5 21.5 13.5 w=1.3
+  use eco-agriculture-leaf at=-1,.25 scale=.75 about=12,12
+  key scale 0:1 .08:1 .16:.4:in .5:1.08:out .6:1:sine 1:1 about=7,16.5
+
+icon farm-location in=nature tags=map-pin,local-produce,farm-shop,sprout,place
+  motion 2200
+  key y 0:0 .25:-1:throw .42:0:fall .5:-.25:throw .57:0:fall 1:0
+  path M12 21.5C7.25 17 4.5 13.5 4.5 10a7.5 7.5 0 0 1 15 0c0 3.5-2.75 7-7.5 11.5z r=.5
+  use eco-agriculture-sprout at=0,-1.5 scale=.95 about=12,16
