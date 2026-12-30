@@ -828,3 +828,391 @@ icon no-phones in=places tags=phone-off,switch-off-phone,no-mobiles,no-calls,for
   use people-handset scale=-1,1 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
+
+icon do-not-touch in=places tags=hands-off,no-touching,forbidden,exhibit,prohibited
+  motion 1800
+  path M7.25 7a1.15 1.15 0 0 1 2.3 0V11h.8V4.4a1.15 1.15 0 0 1 2.3 0V11h.8V5a1.15 1.15 0 0 1 2.3 0V11.5h.8V7.5a1.15 1.15 0 0 1 2.3 0V15a6 6 0 0 1-6 6c-2.6 0-4.2-1-5.5-3L3.6 14.6a1.3 1.3 0 0 1 2.1-1.5l1.55 1.6z full w=0 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon no-running in=places tags=do-not-run,walk-slowly,poolside,corridor,forbidden fit=auto
+  motion 1800
+  circle 15.9 4 1.9 full w=0 at=.75,0 held
+  path M12.82 9.01L11.18 12.79 line w=2 at=.75,0 held
+  path M11 13.2L14.4 16.2 13.2 21 line r=.5 w=1.4 at=.75,0 held
+  path M11 13.2L8.9 17.8H4.4 line r=.5 w=1.4 at=.75,0 held
+  path M13 8.6L8.8 7.3 6 9.9 line r=.5 w=1.4 at=.75,0 held
+  path M13 8.6L15.4 11.4 19 11.6 line r=.5 w=1.4 at=.75,0 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon no-camping in=places tags=no-tents,no-overnight-stay,forbidden,campsite,prohibited
+  motion 1800
+  path M2.75 19.25C3.5 11 7.5 5.75 12 5.75s8.5 5.25 9.25 13.5z r=.75 held
+  path M9.25 19.25L12 12.5 13 15 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon no-fishing in=places tags=angling-prohibited,forbidden,fish-hook,lake,harbour
+  motion 1800
+  path M15 2.75V9.5 line held
+  path M15 9.5V16a4.5 4.5 0 0 1-9 0V13.25L8.25 15.5 line held
+  circle 15 8 1.4 full w=0 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon waiting-room in=places tags=waiting-area,seated,clock,lounge,appointment fit=auto
+  motion 3600
+  circle 8.4 4.7 1.9 full w=0
+  path M7.36 9.75L7.04 13.85 line w=2 held
+  path M7.4 9.3L9.2 12.5 12.6 12.5 line r=.5 w=1.4 held
+  path M7 14.3L12 14.7 12.2 21.5 line r=.5 w=1.4 held
+  path M3.5 8V17.75H9.25 line r=.6 held
+  line 4 17.75 4 22 line held
+  circle 18 6.5 3.75 held
+  line 18 6.5 18 4.5
+  play spin about=18,6.5
+  line 18 6.5 19.4 6.5 held
+
+icon lost-and-found in=places tags=lost-property,umbrella,question,missing-item,box
+  motion 2400
+  path M8 11V5.25a2.25 2.25 0 0 0-4.5 0 line
+  key y 0:0 .1:0 .3:-1:out .55:0:sine 1:0
+  path M13 11V6.25a3 3 0 0 1 6 0V11z full w=0
+  key y 0:0 .2:0 .4:-1:out .65:0:sine 1:0
+  path M3.75 11H20.25a1 1 0 0 1 1 1.1l-.75 7.4a2 2 0 0 1-2 1.75H5.5a2 2 0 0 1-2-1.75L2.75 12.1a1 1 0 0 1 1-1.1z over
+  path M10.4 14.75a1.65 1.65 0 1 1 2.5 1.4c-.6.35-.9.6-.9 1.1 cut
+  dot 12 19 .75
+
+icon picnic-area in=places tags=picnic-site,rest-area,park,table-and-tree,outdoors
+  motion 3000
+  path M17 11.5V20.25 line held
+  circle 17 7.25 4.25
+  play sway by=5 about=17,20.25
+  line 3.5 13 12.5 13 line w=1.4 held
+  line 2.25 16.25 13.75 16.25 line w=1.4 held
+  line 6.25 13 4.25 20.25 line held
+  line 9.75 13 11.75 20.25 line held
+
+icon viewpoint in=places tags=scenic-overlook,coin-binoculars,observation-deck,lookout,tower-viewer fit=auto
+  motion 3200
+  path M7 4.5h10a3.5 3.5 0 0 1 3.5 3.5v0A3.5 3.5 0 0 1 17 11.5H7A3.5 3.5 0 0 1 3.5 8v0A3.5 3.5 0 0 1 7 4.5z
+  key turn 0:0 .1:0 .3:-9:sine .45:-9 .7:6:sine .85:0:sine 1:0 about=12,13.5
+  circle 7.75 8 1.4 full w=0
+  key turn 0:0 .1:0 .3:-9:sine .45:-9 .7:6:sine .85:0:sine 1:0 about=12,13.5
+  circle 16.25 8 1.4 full w=0
+  key turn 0:0 .1:0 .3:-9:sine .45:-9 .7:6:sine .85:0:sine 1:0 about=12,13.5
+  path M10 11.5h4l-.75 4h-2.5z full w=0
+  key turn 0:0 .1:0 .3:-9:sine .45:-9 .7:6:sine .85:0:sine 1:0 about=12,13.5
+  line 12 14.5 12 21.25 line held
+  line 8 21.25 16 21.25 line held
+
+icon information-desk in=places tags=help-desk,reception,front-desk,enquiries,receptionist
+  motion 2400
+  circle 12 5 2.5 full w=0
+  key turn 0:0 .15:10:sine .35:-10:sine .55:0:sine 1:0 about=12,11
+  path M6.25 13.5c0-3.25 2.25-4.75 5.75-4.75s5.75 1.5 5.75 4.75z full w=0
+  path M2.75 13.5H21.25 line
+  path M4.25 13.5H19.75V20.25a1 1 0 0 1-1 1H5.25a1 1 0 0 1-1-1z
+  dot 12 15.9 .9
+  line 12 18 12 19
+
+icon floor-directory in=places tags=store-guide,building-directory,level-list,mall-map,floors
+  motion 3000
+  rect 4.25 2.75 15.5 18.5 2.5
+  poly 7.25 8.25 9 6 10.75 8.25 full r=.2 w=0
+  key y 0:0 .1:.4:sine .22:-.75:out .4:0:sine 1:0
+  poly 7.25 15.75 9 18 10.75 15.75 full r=.2 w=0
+  key y 0:0 .5:0 .6:-.4:sine .72:.75:out .9:0:sine 1:0
+  line 13.25 7 16.5 7 held
+  line 7.5 12 16.5 12 w=1.6 held
+  line 13.25 17 16.5 17 held
+
+icon no-matches in=places tags=no-open-flame,no-naked-lights,fire-ban,forbidden,flammable-area
+  motion 1800
+  path M12 2.25c.5 2.25 3.75 3.25 3.75 6a3.75 3.5 0 0 1-7.5 0c0-1.5.7-2.4 1.5-3.1.2.8.6 1.2 1.15 1.4-.1-1.55.2-3 1.1-4.3z held
+  rect 10.5 13.75 3 8 .75 full w=0 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon location-arrow in=places tags=navigation,my-position,gps,heading,direction
+  motion 2200
+  poly 21 3 14.25 21 11 13 3 9.75 r=1.25
+  key x 0:0 .12:-.6:sine .32:1:out .55:0:sine 1:0
+  key y 0:0 .12:.6:sine .32:-1:out .55:0:sine 1:0
+
+icon current-location in=places tags=heading,facing-direction,blue-dot,gps,position fit=auto
+  motion 3200
+  circle 12 14 6.25
+  dot 12 14 2.75
+  key scale 0:1 .25:.85:sine .5:1:sine .75:.85:sine 1:1:sine
+  poly 9 5.25 12 1.75 15 5.25 full r=.5 w=0
+  key turn 0:0 .2:-50:sine .4:-50 .65:28:sine .85:0:sine 1:0 about=12,14
+
+icon street-view in=places tags=panorama,stand-here,person-on-map,360,ground-level
+  motion 2600
+  circle 12 4.5 2.25 full w=0
+  key y 0:0 .1:0 .28:-1.25:throw .44:0:fall .52:-.3:throw .6:0:fall 1:0
+  path M12 8.25c2.25 0 3.25 1.25 3.25 3.25 0 1.25-.4 2-1.25 2.5l-.4 4.25h-3.2L10 14c-.85-.5-1.25-1.25-1.25-2.5 0-2 1-3.25 3.25-3.25z full r=.4 w=0
+  key y 0:0 .1:0 .28:-1.25:throw .44:0:fall .52:-.3:throw .6:0:fall 1:0
+  path M7.5 15.75c-2.75.5-4.75 1.4-4.75 2.5 0 1.65 4.15 3 9.25 3s9.25-1.35 9.25-3c0-1.1-2-2-4.75-2.5 line
+  key wide 0:1 .44:1 .54:1.06:out .7:1:sine 1:1 about=12,18
+
+icon compass-rose in=places tags=cardinal-directions,north-south-east-west,wind-star,cartography,nautical
+  motion 3200
+  poly 12 4.75 13.5 8 10.5 8 full r=.3 w=0 turn=45 about=12,12 repeat=4
+  key turn 0:0 .12:35:sine .3:-20:sine .46:11:sine .6:-5:sine .74:0:sine 1:0 about=12,12
+  star 12 12 10 3.75 4 r=.5
+  key turn 0:0 .12:35:sine .3:-20:sine .46:11:sine .6:-5:sine .74:0:sine 1:0 about=12,12
+  dot 12 12 1.5
+
+icon baseplate-compass in=places tags=orienteering,hiking-compass,bearing,map-reading,scouting
+  motion 3000
+  rect 5.25 2.25 13.5 19.5 2.25
+  circle 12 14.5 4.25
+  poly 12 11.75 13.1 14.5 12 17.25 10.9 14.5 full r=.2 w=0
+  key turn 0:0 .1:60:sine .28:-32:sine .45:17:sine .6:-7:sine .75:0:sine 1:0 about=12,14.5
+  poly 9.75 7.5 12 4.75 14.25 7.5 full r=.3 w=0
+
+icon map-scale in=places tags=scale-bar,distance-ruler,kilometres,cartography,measure
+  motion 2600
+  rect 2.75 11 18.5 5.5 1
+  rect 3 11.25 5.75 5 .5 full w=0
+  key fade 0:1 .1:0:in .25:0 .3:1 1:1
+  rect 15 11.25 5.75 5 .5 full w=0
+  key fade 0:1 .1:0:in .5:0 .55:1 1:1
+  line 2.75 7.5 2.75 11 line
+  line 8.9 8.5 8.9 11 line
+  line 15.1 8.5 15.1 11 line
+  line 21.25 7.5 21.25 11 line
+
+icon route-map in=places tags=itinerary,directions,trip-plan,path-on-map,journey
+  motion 2800
+  path M2.75 7.1a1 1 0 0 1 .65-.95L9 4l6 2.5 4.9-1.9a1 1 0 0 1 1.35.95v11.35a1 1 0 0 1-.65.95L15 20l-6-2.5-4.9 1.9a1 1 0 0 1-1.35-.95z
+  path M6.25 14C9.75 14 7.75 9 10.5 9S11.5 14.75 14 14.75H16.5 cut
+  key draw 0:0 .5:1 .88:1 1:2:in
+  path M16.75 12.75c-1.4-1.3-2.1-2.3-2.1-3.3a2.1 2.1 0 0 1 4.2 0c0 1-.7 2-2.1 3.3z full w=0
+  key y 0:0 .5:0 .62:-.9:throw .72:0:fall 1:0
+
+icon you-are-here in=places tags=map-board,visitor-map,mall-map,wayfinding,location
+  motion 2200
+  rect 2.75 2.75 18.5 14 2.25
+  line 6.5 16.75 6.5 21.25 line
+  line 17.5 16.75 17.5 21.25 line
+  path M12 14.25C9.75 12.2 8.6 10.7 8.6 9.1a3.4 3.4 0 0 1 6.8 0C15.4 10.7 14.25 12.2 12 14.25z full w=0
+  key y 0:0 .1:0 .28:-1.5:throw .44:0:fall .52:-.4:throw .6:0:fall 1:0
+
+icon street-map in=places tags=city-map,blocks,town-plan,roads,neighbourhood
+  motion 2400
+  rect 2.75 2.75 18.5 18.5 2.5
+  line 2.75 15.5 21.25 15.5
+  line 9 15.5 9 21.25
+  line 6.75 2.75 6.75 15.5
+  path M14.5 14C12.25 12 11 10.5 11 8.9a3.5 3.5 0 0 1 7 0C18 10.5 16.75 12 14.5 14z full w=0
+  key y 0:0 .1:0 .28:-1.25:throw .44:0:fall .52:-.4:throw .6:0:fall 1:0
+
+icon route-alternatives in=places tags=other-route,two-ways,fastest-route,compare-routes,detour
+  motion 2600
+  circle 4.75 19.25 2 full w=0
+  circle 19.25 4.75 2 full w=0
+  path M4.75 16V11.25a6.5 6.5 0 0 1 6.5-6.5H16 line
+  key draw 0:0 .45:1 .88:1 1:2:in
+  line 8.5 19.25 10.5 19.25 line held
+  path M14 19.1a6.5 6.5 0 0 0 5.1-5.1 line held
+  line 19.25 10.5 19.25 8.5 line held
+
+icon route-stops in=places tags=waypoints,multi-stop,itinerary,stopovers,delivery-route
+  motion 3000
+  path M6 5H16.25a3.5 3.5 0 0 1 0 7H7.75a3.5 3.5 0 0 0 0 7H18 line
+  key draw 0:0 .55:1 .88:1 1:2:in
+  circle 4.5 5 1.9 full w=0
+  circle 12 12 1.9 full over w=0
+  key scale 0:1 .25:1 .35:1.3:out .5:1:sine 1:1
+  circle 19.5 19 1.9 full w=0
+
+icon fork-in-the-road in=places tags=y-junction,decision,split-path,choose-a-way,bifurcation
+  motion 2800
+  path M8 21.25V15.75L2.75 8 line r=1.5
+  path M16 21.25V15.75L21.25 8 line r=1.5
+  path M8 3.25L12 9.25 16 3.25 line r=1
+  dot 12 18.25 1.4
+  key y 0:0 .1:0 .35:-4:in .6:-10:linear .62:-10.3 .85:2 .86:2 1:0:out
+  key x 0:0 .35:0 .6:4 .62:4.2 .85:4.2 .86:0:hold 1:0
+  key fade 0:1 .5:1 .6:0 .87:0 .95:1 1:1
+
+icon arrow-sign in=places tags=wooden-sign,direction-board,this-way,waymark,trail-sign
+  motion 2400
+  path M4 5H16l4.5 4L16 13H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z r=.75
+  key turn 0:0 .08:-7:out .24:5:sine .4:-3:sine .55:1.5:sine .68:0:sine 1:0 about=11,9
+  line 7 9 14.5 9
+  key turn 0:0 .08:-7:out .24:5:sine .4:-3:sine .55:1.5:sine .68:0:sine 1:0 about=11,9
+  line 11 13 11 21.25 line
+  line 11 2.5 11 5 line
+
+icon drop-pin in=places tags=place-pin,add-location,map-marker,landing-spot,here
+  motion 2400
+  path M12 17C8.5 13.9 6.75 11.4 6.75 8.75a5.25 5.25 0 0 1 10.5 0C17.25 11.4 15.5 13.9 12 17z
+  key y 0:0 .08:0 .28:-1:throw .42:0:fall .5:-.4:throw .58:0:fall 1:0
+  dot 12 8.75 1.75
+  key y 0:0 .08:0 .28:-1:throw .42:0:fall .5:-.4:throw .58:0:fall 1:0
+  path M7 15.75c-2.6.5-4.25 1.35-4.25 2.4 0 1.7 4.15 3.1 9.25 3.1s9.25-1.4 9.25-3.1c0-1.05-1.65-1.9-4.25-2.4 line
+  key scale 0:1 .42:1 .52:1.06:out .7:1:sine 1:1 about=12,18
+
+icon distance-between in=places tags=point-to-point,how-far,two-pins,trip-distance,separation
+  motion 2600
+  path M6.25 14C3.6 11.4 2.5 9.5 2.5 7.5a3.75 3.75 0 0 1 7.5 0C10 9.5 8.9 11.4 6.25 14z
+  path M17.75 14C15.1 11.4 14 9.5 14 7.5a3.75 3.75 0 0 1 7.5 0c0 2-1.1 3.9-3.75 6.5z
+  path M6.25 19H17.75 line
+  key wide 0:1 .1:1 .3:.65:sine .6:1:sine 1:1 about=12,19
+  path M8.5 16.75L6.25 19 8.5 21.25 line
+  key x 0:0 .1:0 .3:2:sine .6:0:sine 1:0
+  path M15.5 16.75L17.75 19 15.5 21.25 line
+  key x 0:0 .1:0 .3:-2:sine .6:0:sine 1:0
+
+icon geofence in=places tags=virtual-boundary,zone,radius,area-alert,perimeter
+  motion 4000
+  arc 12 12 9.25 -85 -65 about=12,12 repeat=8
+  play spin by=45 about=12,12
+  path M12 17C8.9 14.2 7.5 12.3 7.5 10.4a4.5 4.5 0 0 1 9 0C16.5 12.3 15.1 14.2 12 17z body
+  dot 12 10.4 1.4
+
+icon pin-cluster in=places tags=several-places,nearby-results,grouped-markers,locations,many-pins
+  motion 2400
+  path M5 21.25c-1.75-1.9-2.6-3.2-2.6-4.6a2.6 2.6 0 0 1 5.2 0c0 1.4-.85 2.7-2.6 4.6z full w=0
+  key y 0:0 .05:0 .2:-1.5:throw .32:0:fall 1:0
+  path M19 21.25c-1.75-1.9-2.6-3.2-2.6-4.6a2.6 2.6 0 0 1 5.2 0c0 1.4-.85 2.7-2.6 4.6z full w=0
+  key y 0:0 .15:0 .3:-1.5:throw .42:0:fall 1:0
+  path M12 17.25C8.25 13.9 6.5 11.4 6.5 8.25a5.5 5.5 0 0 1 11 0c0 3.15-1.75 5.65-5.5 9z
+  key y 0:0 .28:0 .43:-1:throw .55:0:fall 1:0
+  dot 12 8.25 1.75
+  key y 0:0 .28:0 .43:-1:throw .55:0:fall 1:0
+
+icon pin-home in=places tags=home-address,house-location,my-place,residence,map-marker
+  motion 2200
+  path M12 21.75C7 17.4 4 14 4 10.25a8 8 0 0 1 16 0C20 14 17 17.4 12 21.75z
+  path M12 5.75L16 9.25V14H8V9.25z full r=.4 w=0
+  key y 0:0 .1:0 .28:-.75:throw .42:0:fall .5:-.25:throw .56:0:fall 1:0
+  rect 11.1 11.5 1.8 2.75 .2 cut w=0
+
+icon pin-restaurant in=places tags=food-location,dining,eat-here,cafe,map-marker
+  motion 2000
+  path M12 21.75C7 17.4 4 14 4 10.25a8 8 0 0 1 16 0C20 14 17 17.4 12 21.75z
+  path M7.5 5.75v2.25a1.9 1.9 0 0 0 3.8 0V5.75M9.4 9.9V14.5
+  key turn 0:0 .15:-9:sine .35:7:sine .55:0:sine 1:0 about=9.4,14.5
+  path M14 5.5c1.75.75 2.25 2.75 2 5.5H14z full w=0
+  key turn 0:0 .15:9:sine .35:-7:sine .55:0:sine 1:0 about=14.5,14.5
+  line 14.75 10.5 14.75 14.25
+  key turn 0:0 .15:9:sine .35:-7:sine .55:0:sine 1:0 about=14.5,14.5
+
+icon pin-hospital in=places tags=medical-location,clinic,emergency-room,pharmacy,map-marker
+  motion 1700
+  path M12 21.75C7 17.4 4 14 4 10.25a8 8 0 0 1 16 0C20 14 17 17.4 12 21.75z
+  path M10.75 6.5h2.5v2.5h2.5v2.5h-2.5V14h-2.5V11.5h-2.5V9h2.5z full r=.2 w=0
+  play beat about=12,10.25
+
+icon pin-hotel in=places tags=lodging,accommodation,place-to-stay,bed,map-marker
+  motion 2600
+  path M12 21.75C7 17.4 4 14 4 10.25a8 8 0 0 1 16 0C20 14 17 17.4 12 21.75z
+  path M7.5 6.75V14M7.5 12.5H16.5V14
+  dot 10.1 9.25 1
+  path M12.25 12.5V9.5a1 1 0 0 1 1-1H14.75a2.5 2.5 0 0 1 2.5 2.5V12.5z full w=0
+  key tall 0:1 .3:1.35:sine .6:1:sine 1:1 about=12,12.5
+
+icon pin-park in=places tags=green-space,tree,nature-spot,garden,map-marker
+  motion 2800
+  path M12 21.75C7 17.4 4 14 4 10.25a8 8 0 0 1 16 0C20 14 17 17.4 12 21.75z
+  path M12 5.5L15.75 11.75H8.25z full r=.5 w=0
+  play sway by=5 about=12,14.5
+  line 12 11.5 12 14.5
+
+icon pin-person in=places tags=share-location,live-location,find-friends,where-am-i,map-marker
+  motion 2200
+  path M12 21.75C7 17.4 4 14 4 10.25a8 8 0 0 1 16 0C20 14 17 17.4 12 21.75z
+  circle 12 7.75 1.75 full w=0
+  key y 0:0 .1:0 .25:-.6:throw .4:0:fall 1:0
+  path M8.5 13.75c0-2 1.25-3 3.5-3s3.5 1 3.5 3z full r=.3 w=0
+
+icon grid-reference in=places tags=map-grid,coordinates,map-square,sector,find-cell
+  motion 3200
+  rect 2.75 2.75 18.5 18.5 2.5
+  line 8.9 2.75 8.9 21.25
+  line 15.1 2.75 15.1 21.25
+  line 2.75 8.9 21.25 8.9
+  line 2.75 15.1 21.25 15.1
+  rect 8.9 8.9 6.2 6.2 full over w=0
+  key x 0:0 .1:0 .3:-6.2:sine .5:-6.2 .7:0:sine 1:0
+  key y 0:0 .3:0 .5:6.2:sine .7:6.2 .9:0:sine 1:0
+
+icon north-arrow in=places tags=north-indicator,map-orientation,plan-symbol,bearing,cartography
+  motion 2800
+  path M12 3.25L18 20.25 12 16.75 6 20.25z r=.75
+  key turn 0:0 .12:22:sine .3:-14:sine .46:8:sine .6:-4:sine .74:0:sine 1:0 about=12,13
+  poly 12 3.25 12 16.75 6 20.25 full only=outline r=.75
+  key turn 0:0 .12:22:sine .3:-14:sine .46:8:sine .6:-4:sine .74:0:sine 1:0 about=12,13
+  poly 12 3.25 12 16.75 6 20.25 full only=duo r=.75
+  key turn 0:0 .12:22:sine .3:-14:sine .46:8:sine .6:-4:sine .74:0:sine 1:0 about=12,13
+  line 12 8 12 17.5 cut only=filled
+  key turn 0:0 .12:22:sine .3:-14:sine .46:8:sine .6:-4:sine .74:0:sine 1:0 about=12,13
+
+icon house-number in=places tags=address-plate,door-number,street-number,plaque,home-address
+  motion 2400
+  rect 2.75 5 18.5 14 2.5
+  play ring by=4 about=12,5
+  line 7.25 10 9.25 8.5 9.25 15.5
+  play ring by=4 about=12,5
+  path M12.75 10.25A2.1 2.1 0 1 1 16.33 11.73L12.75 15.5H17
+  play ring by=4 about=12,5
+
+icon trailhead in=places tags=trail-map-board,noticeboard,hiking,park-entrance,information-board
+  motion 2800
+  path M2.75 6.25L12 2.75 21.25 6.25 line
+  rect 4.75 8 14.5 9 1
+  line 6.75 17 6.75 21.25 line
+  line 17.25 17 17.25 21.25 line
+  path M7.75 14.25C10.5 14.25 9.75 10.75 12 10.75S13.5 14.25 16.25 11
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon elevation-profile in=places tags=height-profile,climb,gradient-chart,cycling-route,ascent
+  motion 4000
+  path M2.75 19.75V14l4-3.5 3.25 2 5.25-6.75 6 7.25v6.75z r=1
+  circle 15.25 5.75 1.75 full over w=0
+  key x 0:0 .08:0 .3:-5.25 .4:-8.5 .5:-8.5 .6:-5.25 .82:0 1:0 ease=linear
+  key y 0:0 .08:0 .3:6.75 .4:4.75 .5:4.75 .6:6.75 .82:0 1:0 ease=linear
+
+icon turn-by-turn in=places tags=driving-directions,next-turn,navigation-app,phone,guidance
+  motion 2200
+  rect 6 2.5 12 19 2.5
+  path M9.5 16.5V12a2.25 2.25 0 0 1 2.25-2.25H14.5
+  key draw 0:0 .4:1 .88:1 1:2:in
+  line 12.75 7.5 15 9.75 12.75 12
+  key fade 0:0 .33:0 .4:1 .92:1 1:0
+
+icon pin-parking in=places tags=car-park-location,where-i-parked,parking-spot,garage,map-marker
+  motion 2200
+  path M12 21.75C7 17.4 4 14 4 10.25a8 8 0 0 1 16 0C20 14 17 17.4 12 21.75z
+  path M10.25 14.25V6.25H12.5a2.5 2.5 0 0 1 0 5H10.25
+  key draw 0:0 .4:1 .88:1 1:2:in
+
+icon pin-charging in=places tags=ev-charger,charging-point,electric-car,plug-in,map-marker
+  motion 1800
+  path M12 21.75C7 17.4 4 14 4 10.25a8 8 0 0 1 16 0C20 14 17 17.4 12 21.75z
+  poly 13.25 5.25 8.5 11 11.5 11 10.75 15.25 15.5 9.5 12.5 9.5 full r=.4 w=0
+  play flash
+
+icon kangaroo-crossing in=places tags=wildlife-warning,australia,road-sign,animals-ahead,outback
+  motion 1400
+  use signs-maps-diamond
+  path M22.25 18.75C21.75 19.96 20.56 20.75 19.25 20.75C17.83 20.75 16.64 19.84 15.5 19C14.97 18.61 14.34 18.24 13.75 18.5C12.68 18.96 12.85 20.53 14 20.75L7 20.75C8.14 20.62 9.15 19.98 9.75 19C10.31 18.09 10.44 16.97 10 16C9.6 15.11 8.73 14.46 8.5 13.5C8.26 12.51 8.76 11.41 8.25 10.5C7.86 9.81 7.05 9.52 6.25 9.5C5.35 9.47 4.31 9.55 4 8.75C3.68 7.93 4.47 7.12 5.5 7C6.52 6.88 7.75 7.15 8.25 6.25C8.75 5.35 7.87 4.45 7.5 3.5C7.16 2.63 7.45 1.64 8.25 1.5C9.16 1.34 9.73 2.39 9.75 3.5C9.77 4.33 9.67 5.17 9.75 6C9.87 7.22 10.39 8.38 11.25 9.25C12.35 10.36 13.91 10.89 15 12C15.9 12.91 16.4 14.12 17 15.25C17.57 16.31 18.25 17.33 19.25 18C20.13 18.59 21.19 18.86 22.25 18.75z full w=0 at=-.4,.4 scale=.56
+  key y 0:0 .1:.3:sine .3:-1.25:throw .5:.3:fall .6:0:sine 1:0
+
+icon camel-crossing in=places tags=wildlife-warning,desert,road-sign,animals-ahead,dromedary
+  motion 2400
+  use signs-maps-triangle
+  path M20.25 21L17.5 21C18.23 19.45 17.82 17.6 16.5 16.5C15.12 15.35 13.11 15.33 11.75 16.5C10.44 17.62 10.13 19.52 11 21L8.25 21C9.28 19.42 9.07 17.34 7.75 16C6.87 15.11 5.54 14.65 5 13.5C4.41 12.24 5.05 10.66 4.25 9.5C3.88 8.96 3.26 8.66 2.75 8.25C2.19 7.81 1.74 7.21 1.75 6.5C1.76 5.68 2.37 5.04 3 4.5C3.58 4 4.23 3.52 5 3.5C5.85 3.47 6.6 3.99 7 4.75C7.52 5.74 7.34 6.89 7.25 8C7.15 9.22 7.42 10.53 8.5 10.75C9.4 10.93 10.13 10.15 10.5 9.25C11.23 7.46 11.65 5.14 13.5 5.25C15.28 5.35 15.5 7.67 16.75 8.75C17.55 9.44 18.7 9.56 19.5 10.25C20.29 10.93 20.58 11.97 20.75 13C21.2 15.67 21.03 18.41 20.25 21z full w=0 at=.4,1.9 scale=.47
+  key turn 0:0 .15:4:sine .35:-4:sine .55:4:sine .75:0:sine 1:0 about=12,17.75
+
+icon globe-africa in=places tags=world,earth,europe,continent,planet
+  motion 3600
+  circle 12 12 9.25
+  path M8.25 7.5L12 6.5l3 1 1 2.25 2 .75-2.25 2.75-.5 2.5-1.75 2.25-1.25-.25-1-3.25.25-2-.75-1.25H8.5L7 9.75z full r=.5 w=0
+  key x 0:0 .12:0 .35:-1.75:sine .65:1.75:sine .88:0:sine 1:0
