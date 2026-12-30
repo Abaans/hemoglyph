@@ -82,8 +82,8 @@ part sign-shield
 
 part sign-reload
   circle 12 12 5 full w=0
-  arc 12 12.2 2.5 15 265
-  poly 12 8.7 13.4 9.7 12 10.7 cut
+  arc 12 12 2.7 60 330 w=.8
+  poly 14.8 8.75 14.8 11.45 12.1 11.45 cut full w=0
 
 part sign-moon
   path M17 13.4A5 5 0 1 1 10.6 7a4.6 4.6 0 0 0 6.4 6.4z full w=0
