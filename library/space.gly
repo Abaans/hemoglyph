@@ -97,7 +97,7 @@ icon binary-star in=space tags=double-star,two-suns,twin,orbit,pair
 icon black-hole in=space tags=singularity,event-horizon,accretion-disk,gravity,void
   motion 3600
   dot 12 12 3.75
-  arc 12 12 7.25 -172 172
+  arc 12 12 7.25 -165 165
   play spin about=12,12
   path M20.75 11.75A10.25 2.5 0 1 1 3.25 11.75 line over
 

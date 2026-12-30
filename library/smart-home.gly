@@ -278,10 +278,10 @@ icon fan-speed in=home tags=ventilation,level,airflow,setting,strength fit=auto
 
 icon heating-off in=home tags=radiator,cold,disabled,summer,no-heat fit=auto
   motion 1800
-  rect 3.5 4.75 17 14 2
-  line 8 4.75 8 18.75
-  line 12 4.75 12 18.75
-  line 16 4.75 16 18.75
+  rect 3.5 4.75 17 14 2 at=.5,-.5
+  line 8 4.75 8 18.75 at=.5,-.5
+  line 12 4.75 12 18.75 at=.5,-.5
+  line 16 4.75 16 18.75 at=.5,-.5
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -722,7 +722,7 @@ icon electricity-meter in=home tags=power,kwh,consumption,utility,reading fit=au
   motion 3000
   circle 12 10 7.25
   rect 7.75 6.75 8.5 3 .75 full w=.5
-  line 7.25 13.25 16.75 13.25
+  line 7.5 13.25 16.5 13.25
   dot 9 13.25 1.1 over
   key x 0:0 .7:6:sine 1:0:sine
   path M8.75 16.5v4.75h6.5V16.5 line
@@ -1338,10 +1338,10 @@ icon fan-off in=home tags=no-ventilation,stop,disabled,still,cooling fit=auto
 
 icon air-conditioner-off in=home tags=ac-off,no-cooling,disabled,climate fit=auto
   motion 1800
-  rect 2.75 5.25 18.5 8.5 2.25
-  line 6.5 10 14.5 10
-  line 6.5 17 6.5 19.75 line
-  line 11.5 17 11.5 19.75 line
+  rect 2.75 5.25 18.5 8.5 2.25 at=.25,.75
+  line 10 10 17 10 at=.25,.75
+  line 6.5 17 6.5 19.75 line at=.25,.75
+  line 11.5 17 11.5 19.75 line at=.25,.75
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 

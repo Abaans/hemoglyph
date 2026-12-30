@@ -1136,7 +1136,12 @@ icon wildlife-protection in=nature tags=conservation,animals,shield,endangered,p
 
 icon no-hunting in=nature tags=deer,forbidden,poaching,wildlife,reserve
   motion 1800
-  use deer held
+  path M12 9.25C14.25 9.25 15.75 10.5 15.75 12.5 15.75 14.5 15 15.75 14.5 17.75 14 20 13.5 21.5 12 21.5S10 20 9.5 17.75C9 15.75 8.25 14.5 8.25 12.5 8.25 10.5 9.75 9.25 12 9.25z at=-.5,.25 held
+  path M8.25 11.5C6.5 9.75 4.25 9.75 2.75 10.75 4 12.75 6 13.5 8.25 13 body at=-.5,.25 held
+  path M8.25 11.5C6.5 9.75 4.25 9.75 2.75 10.75 4 12.75 6 13.5 8.25 13 body at=-.5,.25 scale=-1,1 held
+  path M10.5 9.25C7.25 8.5 5.25 6.25 5.25 2.75 at=-.5,.25 held mirror=11.5
+  path M8 8C8.75 7 9 5.75 8.75 4 at=-.5,.25 held mirror=11.5
+  dot 12 18 .9 at=-.5,.25 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 

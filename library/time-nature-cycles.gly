@@ -1157,8 +1157,8 @@ icon foot-tapping in=time tags=impatient,waiting,shoe,bored,rhythm
 
 icon quiet-hours in=time tags=do-not-disturb,silence,bell,night,mute
   motion 3000
-  use people-bell at=-2.25,0
-  path M7.25 20.25a2.75 2.75 0 0 0 5 0 line held
+  use people-bell at=-3.5,0
+  path M6 20.25a2.75 2.75 0 0 0 5 0 line held
   circle 12 12 6 cut full only=filled w=0 at=6.5,5.5
   use sign-moon over at=6.5,5.5
   key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=18.5,17.5

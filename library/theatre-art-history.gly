@@ -1227,7 +1227,7 @@ icon catapult in=culture tags=siege-engine,trebuchet,medieval,launch,projectile 
 
 icon siege-tower in=culture tags=belfry,assault-tower,medieval,castle,drawbridge
   motion 3200
-  path M8.75 19V4H11V6H13.25V4H15.5V6H17.75V4H20V19z r=.5
+  path M8.75 19V4H11V6H13.25V4H15.5V6H17.75V4H20V19 body r=.5
   line 8.75 11 20 11
   line 14.4 13.75 14.4 15.75
   line 8.75 11 3.25 11 w=1.4

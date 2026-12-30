@@ -530,7 +530,7 @@ icon optical-drive in=devices tags=cd-rom,dvd,disc-tray,burner,eject
   key y 0:0 .15:0 .35:-9 .55:-9 .8:0 1:0
   circle 12 14.5 3.25 full w=0 inside=0,9.75,24,30
   key y 0:0 .15:0 .35:-9 .55:-9 .8:0 1:0
-  circle 12 14.5 .5 cut inside=0,9.75,24,30
+  dot 12 14.5 1.2 cut inside=0,9.75,24,30
   key y 0:0 .15:0 .35:-9 .55:-9 .8:0 1:0
   rect 2.75 3 18.5 6.75 2 body over
   line 6.5 6.375 11.5 6.375

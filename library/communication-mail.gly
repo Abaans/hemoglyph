@@ -1113,9 +1113,9 @@ icon question-answer in=communication tags=q&a,faq,interview,ask,discussion
   motion 2800
   path M5 2.75h8a2.25 2.25 0 0 1 2.25 2.25v5.5a2.25 2.25 0 0 1-2.25 2.25H8.25L5 15.25v-2.5a2.25 2.25 0 0 1-2.25-2.25V5A2.25 2.25 0 0 1 5 2.75z
   key scale 0:1 .08:.86:sine .18:1.05:out .27:.98:sine .35:1:sine 1:1 about=5,15.25
-  path M7.6 6.35a1.45 1.45 0 1 1 2.1 1.3c-.5.25-.7.5-.7.95
+  path M5.35 6a1.45 1.45 0 1 1 2.1 1.3c-.5.25-.7.5-.7.95
   key scale 0:1 .08:.86:sine .18:1.05:out .27:.98:sine .35:1:sine 1:1 about=5,15.25
-  dot 9 10.75 .8
+  dot 6.75 10.25 .8
   key scale 0:1 .08:.86:sine .18:1.05:out .27:.98:sine .35:1:sine 1:1 about=5,15.25
   path M12.5 10h6.75a2.25 2.25 0 0 1 2.25 2.25v4.5a2.25 2.25 0 0 1-2.25 2.25v2.5L16.75 19H12.5a2.25 2.25 0 0 1-2.25-2.25v-4.5A2.25 2.25 0 0 1 12.5 10z over
   key scale 0:1 .38:1 .46:.86:sine .56:1.05:out .65:.98:sine .73:1:sine 1:1 about=19.25,21.5

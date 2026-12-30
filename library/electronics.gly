@@ -220,9 +220,9 @@ icon trimmer in=technology tags=trimpot,adjust,calibrate,variable-resistor,compo
 
 icon variable-resistor in=technology tags=rheostat,adjustable,circuit-symbol,schematic,ohm
   motion 2200
-  line 1.75 12 5 12 6.5 8 9.5 16 12.5 8 15.5 16 17 12 22.25 12 r=.5
+  line 1.75 12 5 12 6.5 8 9.5 16 12.5 8 15.5 16 17 12 22.25 12 r=.5 at=.5,0
   path M5.5 20L17.75 4M13.25 4.25L17.75 4L18.75 8.25 line over r=.5
-  key turn 0:0 .1:0 .3:-16 .5:12 .7:0 1:0 about=11.6,12
+  key turn 0:0 .1:0 .3:-16 .5:2 .7:0 1:0 about=11.6,12
 
 icon quartz-crystal in=technology tags=resonator,oscillator,circuit-symbol,schematic,frequency
   motion 1600

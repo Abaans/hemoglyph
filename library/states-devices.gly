@@ -20,9 +20,7 @@ part states-devices-tablet
   line 6 9.75 6 12.75
 
 part states-devices-printer
-  path M6.75 7.5V4.25A1.5 1.5 0 0 1 8.25 2.75H15.75A1.5 1.5 0 0 1 17.25 4.25V7.5 line
-  path M6.75 17.5H5A2.25 2.25 0 0 1 2.75 15.25V9.75A2.25 2.25 0 0 1 5 7.5H19A2.25 2.25 0 0 1 21.25 9.75V15.25A2.25 2.25 0 0 1 19 17.5H17.25 body
-  rect 6.75 14 10.5 7.25 1.5 body over
+  use states-devices-printer-case
   dot 6.25 10.25 .9
 
 part states-devices-camera
@@ -41,9 +39,7 @@ part states-devices-speaker
   dot 10.5 6.75
 
 part states-devices-watch
-  path M7 6.75l.55-2.6a1.75 1.75 0 0 1 1.7-1.4h3a1.75 1.75 0 0 1 1.7 1.4l.55 2.6 line
-  path M7 17.25l.55 2.6a1.75 1.75 0 0 0 1.7 1.4h3a1.75 1.75 0 0 0 1.7-1.4l.55-2.6 line
-  rect 4.5 6.75 12.5 10.5 3
+  use states-devices-watch-case
   line 10.75 9.25 10.75 12 8.75 12 held
 
 part states-devices-server
@@ -74,6 +70,16 @@ part states-devices-speaker-off
   rect 5 2.75 14 18.5 2.5
   circle 12 14.75 3.5
   dot 13.75 7
+
+part states-devices-watch-case
+  path M7 6.75l.55-2.6a1.75 1.75 0 0 1 1.7-1.4h3a1.75 1.75 0 0 1 1.7 1.4l.55 2.6 line
+  path M7 17.25l.55 2.6a1.75 1.75 0 0 0 1.7 1.4h3a1.75 1.75 0 0 0 1.7-1.4l.55-2.6 line
+  rect 4.5 6.75 12.5 10.5 3
+
+part states-devices-printer-case
+  path M6.75 7.5V4.25A1.5 1.5 0 0 1 8.25 2.75H15.75A1.5 1.5 0 0 1 17.25 4.25V7.5 line
+  path M6.75 17.5H5A2.25 2.25 0 0 1 2.75 15.25V9.75A2.25 2.25 0 0 1 5 7.5H19A2.25 2.25 0 0 1 21.25 9.75V15.25A2.25 2.25 0 0 1 19 17.5H17.25 body
+  rect 6.75 14 10.5 7.25 1.5 body over
 
 icon smartphone-plus in=devices tags=add,new,mobile,phone
   motion 1500
@@ -172,7 +178,7 @@ icon smartphone-notification in=devices tags=alert,unread,badge,mobile,phone
 
 icon smartphone-sleep in=devices tags=moon,night,do-not-disturb,mobile,phone
   motion 3200
-  use states-devices-phone
+  use states-devices-phone at=-.75,0
   circle 12 12 6 cut full only=filled w=0 at=5.5,6
   use sign-moon over at=5.5,6
   key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=17.5,18
@@ -220,7 +226,7 @@ icon laptop-lock in=devices tags=locked,secure,private,computer,notebook
 
 icon laptop-off in=devices tags=disabled,unavailable,switched-off,computer,notebook
   motion 1800
-  use laptop
+  use laptop at=.5,-.25
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -427,7 +433,7 @@ icon printer-lock in=devices tags=locked,secure,private,print,paper
 
 icon printer-off in=devices tags=disabled,unavailable,switched-off,print,paper
   motion 1800
-  use states-devices-printer at=.5,0
+  use states-devices-printer-case at=-.25,.5
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -439,7 +445,7 @@ icon printer-alert in=devices tags=warning,problem,error,print,paper
 
 icon printer-settings in=devices tags=gear,configure,options,print,paper
   motion 2600
-  use states-devices-printer
+  use states-devices-printer at=0,-.5
   circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
   use sign-gear over at=6.5,6
   key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
@@ -597,7 +603,7 @@ icon speaker-check in=devices tags=done,ready,ok,sound,audio
 
 icon speaker-off in=devices tags=disabled,unavailable,switched-off,sound,audio
   motion 1800
-  use states-devices-speaker-off
+  use states-devices-speaker-off at=-.25,.25
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -655,7 +661,7 @@ icon smartwatch-lock in=devices tags=locked,secure,private,wearable,wrist
 
 icon smartwatch-off in=devices tags=disabled,unavailable,switched-off,wearable,wrist
   motion 1800
-  use states-devices-watch at=1,0
+  use states-devices-watch-case at=1,0
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -728,7 +734,7 @@ icon server-lock in=devices tags=locked,secure,private,host,backend
 
 icon server-off in=devices tags=disabled,unavailable,switched-off,host,backend
   motion 1800
-  use server
+  use server at=-.5,.25
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 

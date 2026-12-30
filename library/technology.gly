@@ -1092,7 +1092,7 @@ icon vpn in=security tags=tunnel,private,network,proxy
   ellipse 12 12 4 9.25 only=outline at=-.5,-.5
   ellipse 12 12 4 9.25 only=duo at=-.5,-.5
   ellipse 12 12 4 9.6 cut only=filled at=-.5,-.5
-  line 2.75 12 21.25 12 at=-.5,-.5
+  line 2.75 12 17 12 at=-.5,-.5
   use badge-lock over at=5,4.5
   key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
 

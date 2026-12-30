@@ -803,8 +803,8 @@ icon virus-off in=health tags=virus-free,disinfected,no-virus,sterile
 
 icon virus-search in=health tags=pathogen,detect,screening,diagnosis
   motion 2600
-  use body-biology-virus held
-  use states-devices-lens over at=6.5,6
+  use body-biology-virus at=.75,0 held
+  use states-devices-lens over at=6.5,6 apart
   key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
   key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
 

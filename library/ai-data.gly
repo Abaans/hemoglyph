@@ -249,28 +249,31 @@ icon robot-graduate in=development tags=trained-model,machine-learning,mortarboa
 
 icon robot-off in=development tags=no-bots,disabled,block-bots,no-ai,automation-off
   motion 1800
-  use robot held
+  use robot at=-.5,.25 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
 icon robot-plus in=development tags=add-bot,new-agent,create,install,assistant
   motion 1500
   use ai-data-head-left
-  dot 9.25 13.5 1.25 mirror=12
+  dot 8.25 12 1.25
+  dot 12.75 12 1.25
   use badge-plus over at=6.5,6
   key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
 
 icon robot-check in=development tags=verified-bot,agent-ready,approved,done,assistant
   motion 1500
   use ai-data-head-left
-  dot 9.25 13.5 1.25 mirror=12
+  dot 8.25 12 1.25
+  dot 12.75 12 1.25
   use badge-check over at=6.5,6
   key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
 
 icon robot-settings in=development tags=configure-bot,agent-options,gear,automation,setup
   motion 2600
   use ai-data-head-left
-  dot 9.25 13.5 1.25 mirror=12
+  dot 8.25 12 1.25
+  dot 12.75 12 1.25
   circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
   use sign-gear over at=6.5,6
   key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18

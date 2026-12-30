@@ -55,8 +55,8 @@ part states-places-car
   path M16 9.75L18 8.6 line
   path M4 10L5.45 5.75A2.25 2.25 0 0 1 7.6 4.25h4.8a2.25 2.25 0 0 1 2.15 1.5L16 10a2.25 2.25 0 0 1 1.5 2.1V16.5a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1V12.1A2.25 2.25 0 0 1 4 10z
   line 4 10 16 10
-  dot 6.5 13.25 1.1
-  dot 13.5 13.25 1.1
+  dot 7.25 12.75 1.1
+  dot 12.25 12.75 1.1
   line 5.25 17.5 5.25 19.75 line
 
 part states-places-car-off
@@ -189,7 +189,7 @@ icon house-heart in=places tags=favorite,wishlist,sweet-home,home,property
 
 icon house-user in=places tags=homeowner,resident,landlord,home,property
   motion 2200
-  use states-places-house
+  use states-places-house at=.75,0
   circle 12 12 6 cut full only=filled w=0 at=6.5,6
   path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
   circle 12 8.9 2.25 full over w=0 at=6.5,6
@@ -231,7 +231,7 @@ icon house-leak in=places tags=water,drop,flood,home,property
 
 icon house-power in=places tags=bolt,energy,electricity,home,property
   motion 1700
-  use states-places-house
+  use states-places-house at=0,-.25
   use sign-bolt over at=6.5,6
   key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
 
@@ -390,7 +390,7 @@ icon map-pin-x in=travel tags=remove,error,rejected,location,place,marker
 
 icon map-pin-off in=travel tags=location-off,gps-off,disabled,location,place,marker
   motion 1800
-  use states-places-marker
+  use states-places-marker at=.25,-.25
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -534,7 +534,7 @@ icon car-settings in=travel tags=gear,configure,options,vehicle,auto,drive
 
 icon car-search in=travel tags=find,look-up,browse,vehicle,auto,drive
   motion 2600
-  use states-places-car
+  use states-places-car at=-.25,-.25
   use states-devices-lens over at=6.5,6
   key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
   key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
@@ -555,7 +555,7 @@ icon car-repair in=travel tags=wrench,fix,maintenance,vehicle,auto,drive
 
 icon car-pin in=travel tags=find-my-car,parked,location,vehicle,auto,drive
   motion 1700
-  use states-places-car
+  use states-places-car at=-.5,-.25
   use sign-pin over at=6.5,5.75
   play bounce by=2.5
 

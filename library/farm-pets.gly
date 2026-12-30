@@ -1123,20 +1123,20 @@ icon chicken-coop in=animals tags=hen-house,henhouse,poultry,farm,ramp
   path M1.75 10.5L10.5 3.25 19.25 10.5 line
   path M6.75 17.5V13.25A3.75 3.75 0 0 1 14.25 13.25V17.5z full only=outline w=0
   path M6.75 17.5V13.25A3.75 3.75 0 0 1 14.25 13.25V17.5z full only=duo w=0
-  path M6.75 19V13.25A3.75 3.75 0 0 1 14.25 13.25V19z hole only=filled
+  path M6.75 19V13.25A3.75 3.75 0 0 1 14.25 13.25V19z hole full only=filled
   path M5.5 17.5V21.25 line
   path M14.5 17.5L22 21.25M16 21.5L17.25 18.9M19 21.75L19.6 20 line
   dot 9 12.75 .8 cut only=outline
   key tall 0:1 .2:1 .25:.1 .3:1 .38:1 .43:.1 .48:1 1:1 about=12,13
   dot 12 12.75 .8 cut only=outline
   key tall 0:1 .2:1 .25:.1 .3:1 .38:1 .43:.1 .48:1 1:1 about=12,13
-  path M9.5 14.5H11.5L10.5 16.25z hole only=outline w=.7
+  path M9.5 14.5H11.5L10.5 16.25z hole full only=outline w=.7
   key turn 0:0 .55:0 .62:20:sine .7:0:sine .78:20:sine .88:0:sine 1:0 about=10.5,14.5
   dot 9 12.75 .8 cut only=duo
   key tall 0:1 .2:1 .25:.1 .3:1 .38:1 .43:.1 .48:1 1:1 about=12,13
   dot 12 12.75 .8 cut only=duo
   key tall 0:1 .2:1 .25:.1 .3:1 .38:1 .43:.1 .48:1 1:1 about=12,13
-  path M9.5 14.5H11.5L10.5 16.25z hole only=duo w=.7
+  path M9.5 14.5H11.5L10.5 16.25z hole full only=duo w=.7
   key turn 0:0 .55:0 .62:20:sine .7:0:sine .78:20:sine .88:0:sine 1:0 about=10.5,14.5
   dot 9 12.75 .8 only=filled
   key tall 0:1 .2:1 .25:.1 .3:1 .38:1 .43:.1 .48:1 1:1 about=12,13

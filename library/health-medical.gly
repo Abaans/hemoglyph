@@ -860,7 +860,7 @@ icon vaccine-card in=health tags=immunization-record,vaccination-pass,booklet,ce
   key draw 0:0 .15:0 .4:1 .9:1 1:2:in
   line 6.25 15 8.5 15
   key draw 0:0 .3:0 .55:1 .9:1 1:2:in
-  use syringe over at=4.75,4.25 scale=.66
+  use syringe over at=5,4.5 scale=.66
 
 icon vaccination in=health tags=vaccine,jab,injection,arm,flu-shot
   motion 2400

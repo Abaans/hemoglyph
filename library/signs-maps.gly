@@ -270,8 +270,8 @@ icon low-clearance in=places tags=height-limit,headroom,bridge-height,road-sign,
 icon no-trucks in=places tags=no-lorries,no-heavy-vehicles,road-sign,forbidden,weight-ban fit=auto
   motion 1800
   use road-vehicles-box-truck at=0,.5 held
-  use travel-wheel at=-4.75,5.5 held
-  use travel-wheel at=4.75,5.5 held
+  circle 7.25 17.25 1.75 full over w=0 held
+  circle 17 17.25 1.75 full over w=0 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -799,9 +799,9 @@ icon smoking-area in=places tags=smoking-allowed,cigarette,designated-area,smoke
 
 icon no-food in=places tags=no-eating,forbidden,burger,prohibited,do-not-eat
   motion 1800
-  path M3.75 10.5c0-3.75 3.5-6 8.25-6s8.25 2.25 8.25 6z r=1 held
-  path M3.25 13.75H20.75 line held
-  path M3.75 17H20.25v.5a2.5 2.5 0 0 1-2.5 2.5H6.25a2.5 2.5 0 0 1-2.5-2.5z body held
+  path M3.75 10.5c0-3.75 3.5-6 8.25-6s8.25 2.25 8.25 6z r=1 at=.25,-.25 held
+  path M3.25 13.75H20.75 line at=.25,-.25 held
+  path M3.75 17H20.25v.5a2.5 2.5 0 0 1-2.5 2.5H6.25a2.5 2.5 0 0 1-2.5-2.5z body at=.25,-.25 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -822,25 +822,25 @@ icon no-phones in=places tags=phone-off,switch-off-phone,no-mobiles,no-calls,for
 
 icon do-not-touch in=places tags=hands-off,no-touching,forbidden,exhibit,prohibited
   motion 1800
-  path M7.25 7a1.15 1.15 0 0 1 2.3 0V11h.8V4.4a1.15 1.15 0 0 1 2.3 0V11h.8V5a1.15 1.15 0 0 1 2.3 0V11.5h.8V7.5a1.15 1.15 0 0 1 2.3 0V15a6 6 0 0 1-6 6c-2.6 0-4.2-1-5.5-3L3.6 14.6a1.3 1.3 0 0 1 2.1-1.5l1.55 1.6z full w=0 held
+  path M7.25 7a1.15 1.15 0 0 1 2.3 0V11h.8V4.4a1.15 1.15 0 0 1 2.3 0V11h.8V5a1.15 1.15 0 0 1 2.3 0V11.5h.8V7.5a1.15 1.15 0 0 1 2.3 0V15a6 6 0 0 1-6 6c-2.6 0-4.2-1-5.5-3L3.6 14.6a1.3 1.3 0 0 1 2.1-1.5l1.55 1.6z full w=0 at=-.25,.25 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
 icon no-running in=places tags=do-not-run,walk-slowly,poolside,corridor,forbidden fit=auto
   motion 1800
-  circle 15.9 4 1.9 full w=0 at=.75,0 held
-  path M12.82 9.01L11.18 12.79 line w=2 at=.75,0 held
-  path M11 13.2L14.4 16.2 13.2 21 line r=.5 w=1.4 at=.75,0 held
-  path M11 13.2L8.9 17.8H4.4 line r=.5 w=1.4 at=.75,0 held
-  path M13 8.6L8.8 7.3 6 9.9 line r=.5 w=1.4 at=.75,0 held
-  path M13 8.6L15.4 11.4 19 11.6 line r=.5 w=1.4 at=.75,0 held
+  circle 15.9 4 1.9 full w=0 at=1,-.25 held
+  path M12.82 9.01L11.18 12.79 line w=2 at=1,-.25 held
+  path M11 13.2L14.4 16.2 13.2 21 line r=.5 w=1.4 at=1,-.25 held
+  path M11 13.2L8.9 17.8H4.4 line r=.5 w=1.4 at=1,-.25 held
+  path M13 8.6L8.8 7.3 6.9 9.1 line r=.5 w=1.4 at=1,-.25 held
+  path M13 8.6L15.4 11.4 19 11.6 line r=.5 w=1.4 at=1,-.25 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
 icon no-camping in=places tags=no-tents,no-overnight-stay,forbidden,campsite,prohibited
   motion 1800
-  path M2.75 19.25C3.5 11 7.5 5.75 12 5.75s8.5 5.25 9.25 13.5z r=.75 held
-  path M9.25 19.25L12 12.5 13 15 held
+  path M2.75 19.25C3.5 11 7.5 5.75 12 5.75s8.5 5.25 9.25 13.5z r=.75 at=.25,-.25 held
+  path M9.25 19.25L12 12.5 13 15 at=.25,-.25 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 

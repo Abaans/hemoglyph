@@ -586,9 +586,9 @@ icon holly in=nature tags=christmas,berries,winter,mistletoe,festive
   use trees-plants-holly over turn=52 about=12,14 held
   dot 12 13 2.1 over
   play ring by=8 about=12,8
-  dot 9.5 17.25 2.1 over
+  dot 9.25 17 2.1 over
   play ring by=10 about=12,12 delay=.05
-  dot 14.5 17.25 2.1 over
+  dot 14.75 17 2.1 over
   play ring by=-10 about=12,12 delay=.08
 
 icon eucalyptus in=nature tags=silver-dollar,gum-tree,koala,foliage,australia

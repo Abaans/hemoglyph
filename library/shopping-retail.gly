@@ -885,7 +885,7 @@ icon keep-dry in=commerce tags=protect-from-rain,umbrella,shipping-mark,packagin
 icon do-not-stack in=commerce tags=packaging-symbol,no-stacking,shipping-mark,crush fit=auto
   motion 1800
   rect 3.75 12 16.5 9.25 1.5 held
-  line 12 12 12 15 held
+  line 12 12 12 13.75 held
   rect 6.75 2.75 10.5 9.25 1.5 held
   line 12 2.75 12 5.75 held
   line 5 12 19 12 cut only=filled held

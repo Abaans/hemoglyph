@@ -4,7 +4,6 @@ part states-people-user
 
 part states-people-users
   circle 16 8 3
-  path M9 20c0-3.6 2.6-6 6.6-6 3.4 0 5.65 1.9 5.65 4.75A1.25 1.25 0 0 1 20 20z
   circle 8.5 7.25 3.5 over
   path M2.75 19c0-3.2 2.2-5.25 5.75-5.25s5.75 2.05 5.75 5.25a1.25 1.25 0 0 1-1.25 1.25H4A1.25 1.25 0 0 1 2.75 19z over
 
@@ -122,7 +121,8 @@ icon user-lock in=people tags=private,locked,secure,person,account
 
 icon user-off in=people tags=disabled,inactive,deactivated,person,account
   motion 1800
-  use states-people-user at=0,1
+  circle 12.5 7.5 4.25
+  path M4.25 19c0-3.1 3.2-4.75 7.75-4.75s7.75 1.65 7.75 4.75a2.25 2.25 0 0 1-2.25 2.25h-11A2.25 2.25 0 0 1 4.25 19z at=0,1
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -681,7 +681,7 @@ icon video-call-lock in=communication tags=private,secure,encrypted,meeting,conf
 
 icon video-call-off in=communication tags=disabled,no-video,unavailable,meeting,conference
   motion 1800
-  use states-people-call
+  use states-people-call at=.5,-.25
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -796,7 +796,7 @@ icon calendar-lock in=office tags=private,blocked,busy,date,event
 
 icon calendar-off in=office tags=disabled,no-date,unavailable,date,event
   motion 1800
-  use office-calendar
+  use office-calendar at=-.25,.25
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -828,7 +828,7 @@ icon calendar-refresh in=office tags=recurring,repeat,sync,date,event
 
 icon calendar-edit in=office tags=reschedule,change,pencil,date,event
   motion 1800
-  use office-calendar
+  use office-calendar at=-.25,-.25
   use sign-pencil over at=6.5,6
   key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
   key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
@@ -841,7 +841,7 @@ icon calendar-heart in=office tags=anniversary,wedding,favorite,date,event
 
 icon calendar-user in=office tags=appointment,shift,booking,date,event
   motion 2200
-  use office-calendar
+  use office-calendar at=-.75,0
   circle 12 12 6 cut full only=filled w=0 at=6.5,7
   use states-people-person over at=6.5,7
   key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0

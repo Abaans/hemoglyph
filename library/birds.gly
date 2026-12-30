@@ -528,8 +528,8 @@ icon night-owl in=animals tags=late,insomnia,branch,moonlight,nocturnal
 
 icon falconry in=animals tags=falcon,glove,hawk,trained,raptor
   motion 2600
-  use birds-falcon-perched
-  key turn 0:0 .1:-5:sine .2:5:sine .3:-4:sine .4:3:sine .52:0:sine 1:0 about=9,14.25
+  use birds-falcon-perched at=.25,.5
+  key turn 0:0 .1:-5:sine .2:5:sine .3:-4:sine .4:3:sine .52:0:sine 1:0 about=9.25,14.75
   path M7.75 15.25h6c1.25 0 2.25.5 3 1.25l5.25.5v5L16 21.75c-2 0-3-2.5-4.75-2.5H7.75a2 2 0 0 1 0-4z over
   line 17.75 16.75 17.5 21.75
 

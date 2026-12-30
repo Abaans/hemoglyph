@@ -206,7 +206,7 @@ icon bag-x in=commerce tags=empty,cancel-order,failed,shopping,purchase
 
 icon bag-off in=commerce tags=unavailable,sold-out,disabled,shopping,purchase
   motion 1800
-  use states-commerce-bag
+  use states-commerce-bag at=.25,-.25
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -220,7 +220,7 @@ icon bag-clock in=commerce tags=saved-for-later,pickup-time,pending,shopping,pur
 
 icon bag-search in=commerce tags=find,browse,products,shopping,purchase
   motion 2600
-  use states-commerce-bag
+  use states-commerce-bag at=0,-.25
   use states-devices-lens over at=6.5,6
   key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
   key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
@@ -323,7 +323,7 @@ icon package-edit in=commerce tags=pencil,change,edit-product,parcel,box
 
 icon package-user in=commerce tags=recipient,customer,addressee,parcel,box
   motion 2200
-  use states-commerce-package
+  use states-commerce-package at=-.75,0
   circle 12 12 6 cut full only=filled w=0 at=6.5,6
   path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
   circle 12 8.9 2.25 full over w=0 at=6.5,6
