@@ -234,16 +234,17 @@ icon magazine in=education tags=glossy,cover,periodical,issue,press
   key scale 0:1 .3:1 .42:.7:sine .54:1.12:out .64:1:sine 1:1 about=9.875,13.75
 
 icon composition-notebook in=education tags=marbled,notebook,school,writing,label
-  motion 2400
-  rect 4.5 2.75 15 18.5 2
-  line 8 2.75 8 21.25
-  rect 10.75 6 6 4.5 .5 full w=0
-  ellipse 12 14.5 1.4 .8 full w=0 turn=30 about=12,14.5
-  key scale 0:1 .15:1.4:sine .3:1:sine 1:1
-  ellipse 16 14 1 .75 full w=0 turn=-40 about=16,14
-  key scale 0:1 .15:1.4:sine .3:1:sine 1:1 delay=.12
-  ellipse 14.75 17.75 1.5 .8 full w=0 turn=-20 about=14.75,17.75
-  key scale 0:1 .15:1.4:sine .3:1:sine 1:1 delay=.24
+  motion 2800
+  rect 3 1.75 18 20.5 2 held
+  rect 3 1.75 3.75 20.5 1.5 full only=outline,duo w=0 held
+  line 7 1.75 7 22.25 cut only=filled held
+  rect 10 8.75 7.75 6.5 .75 held
+  line 12.25 12 15.5 12
+  key draw 0:0 .4:1 .88:1 1:2:in
+  path M10.25 4C11.25 3.5 13 3.75 12.75 5S11 6.5 10.25 6 9.75 4.5 10.25 4z full w=0 held
+  path M15.5 4.25C16 3.5 18 3.75 18.25 5.25S16 6 15.5 6 15 4.75 15.5 4.25z full w=0 held
+  path M10.25 17.75C11.25 17 13.25 17.5 13 18.5S11.75 20 11 20 9.75 19.75 9.75 19 9.75 18.25 10.25 17.75z full w=0 held
+  path M15.5 17.75C16.5 17.25 18.75 17 18.75 18.5S18 20.25 16.75 20 14.75 18.25 15.5 17.75z full w=0 held
 
 icon coffee-and-book in=education tags=reading,study-break,cozy,mug,cafe
   motion 2400
@@ -522,20 +523,19 @@ icon homework in=education tags=assignment,home,study,school,task
   key wide 0:1 .1:1 .35:.3 .5:.3 .75:1 1:1 about=12,14
 
 icon answer-sheet in=education tags=multiple-choice,exam,bubble-sheet,test,scantron
-  motion 2800
-  rect 3.75 2.75 16.5 18.5 2.5
-  dot 7.75 7 1.6
-  key scale 0:0 .1:0 .2:1.2:out .27:1 .88:1 1:0:in
-  dot 12 7 .8 held
-  dot 16.25 7 .8 held
-  dot 7.75 12 .8 held
-  dot 12 12 .8 held
-  dot 16.25 12 1.6
-  key scale 0:0 .3:0 .4:1.2:out .47:1 .88:1 1:0:in
-  dot 7.75 17 .8 held
-  dot 12 17 1.6
-  key scale 0:0 .5:0 .6:1.2:out .67:1 .88:1 1:0:in
-  dot 16.25 17 .8 held
+  motion 2600
+  rect 2 1.75 17.5 20.5 1.75 held
+  circle 6 6.5 1.45 cut w=.7 held
+  dot 10.75 6.5 1.6 held
+  circle 15.5 6.5 1.45 cut w=.7 held
+  dot 6 12 1.6 held
+  circle 10.75 12 1.45 cut w=.7 held
+  circle 6 17.5 1.45 cut w=.7 held
+  dot 10.75 17.5 1.6
+  key scale 0:1 .1:0 .2:0 .45:1:out 1:1
+  path M13.25 18.5L19.25 9.5 22 11.25 16 20.25 12.75 21.75z full over r=.3 w=0
+  key x 0:0 .15:-.6 .25:0 .35:-.6 .45:0 1:0 ease=sine
+  key y 0:0 .5:0 .65:-.8:sine .8:0:sine 1:0
 
 icon flash-cards in=education tags=study-cards,memorize,revision,question,flip
   motion 2600
@@ -620,15 +620,15 @@ icon graduation-gown in=education tags=robe,academic-dress,commencement,ceremony
   path M9.25 2.75v13.5l2.75-2.25 2.75 2.25V2.75
 
 icon graduation-tassel in=education tags=commencement,cap-tassel,cord,ceremony,university
-  motion 2000
-  path M12 7.5V5a2.25 2.25 0 1 0-2.25-2.25 line
-  play ring by=12 about=12,2.5
-  rect 9.25 7 5.5 3.5 1.25 full w=0
-  play ring by=12 about=12,2.5
-  path M10 12h4l2.25 9.25h-8.5z r=.75
-  play ring by=16 about=12,2.5 delay=.04
-  line 12 15 12 21.25
-  play ring by=16 about=12,2.5 delay=.04
+  motion 2400
+  path M1.75 7L11 2.25 20.25 7 11 11.75z r=.6 held
+  path M5 10.5V15.5C8 18 11 17.75 13 17 line held
+  path M11 7L18.5 9.5V13 line
+  play sway by=5 about=18.5,9.5
+  rect 16.75 12 3.5 2.5 .75 full w=0
+  play sway by=5 about=18.5,9.5
+  path M17 15H20L21.75 22.25H15.25z full r=.3 w=0
+  play sway by=5 about=18.5,9.5
 
 icon doctoral-cap in=education tags=phd,tam,doctorate,professor,academic
   motion 2200
@@ -975,16 +975,16 @@ icon paper-airplane in=education tags=dart,fold,fly,origami,loop
   key draw 0:1 .1:1 .35:2:in .36:0:hold .7:1:out 1:1
 
 icon paper-bag-puppet in=education tags=craft,hand-puppet,kids,brown-bag,face
-  motion 1500
-  path M5.5 10.75V19.5a1.75 1.75 0 0 0 1.75 1.75h9.5a1.75 1.75 0 0 0 1.75-1.75V10.75 body
-  rect 4.25 2.75 15.5 8 1.75 apart
-  key turn 0:0 .15:-9:out .3:0:in .45:-9:out .6:0:in 1:0 about=19.75,10.75
-  dot 9 6.75 1.4
-  key turn 0:0 .15:-9:out .3:0:in .45:-9:out .6:0:in 1:0 about=19.75,10.75
-  dot 15 6.75 1.4
-  key turn 0:0 .15:-9:out .3:0:in .45:-9:out .6:0:in 1:0 about=19.75,10.75
-  line 3 10.75 21 10.75 cut only=filled
-  path M10 10.75v2.5a2 2 0 0 0 4 0v-2.5 full w=0 held
+  motion 2000
+  path M5 9V18.5H19V9 body r=.5 held
+  path M8 11.5H16V12A4 4 0 0 1 8 12z full w=0 held
+  rect 5 1.75 14 9.25 .5 over
+  key tall 0:1 .15:1 .25:.88:sine .35:1:sine .45:.88:sine .55:1:sine 1:1 about=12,1.75
+  dot 9 6.5 1.75
+  key tall 0:1 .15:1 .25:.88:sine .35:1:sine .45:.88:sine .55:1:sine 1:1 about=12,1.75
+  dot 15 6.5 1.75
+  key tall 0:1 .15:1 .25:.88:sine .35:1:sine .45:.88:sine .55:1:sine 1:1 about=12,1.75
+  path M8.5 18.5H15.5V22.75H8.5z full w=0 held
 
 icon googly-eyes in=education tags=craft,wiggle-eyes,funny,kids,sticker
   motion 2000
@@ -1008,12 +1008,13 @@ icon glue-bottle in=education tags=school-glue,craft,paste,adhesive,squeeze
 
 icon paper-plate-mask in=education tags=craft,kids,face-mask,costume,stick
   motion 2200
-  play ring by=8 about=12,21.5
-  star 12 9.25 7 6 14 r=.6
-  circle 9.25 8 1.35 full w=0
-  circle 14.75 8 1.35 full w=0
-  path M9.25 11.25a3 2 0 0 0 5.5 0
-  line 12 16 12 21.75 line
+  key turn 0:0 .2:-5:sine .5:5:sine .75:0:sine 1:0 about=17,22
+  path M5 7L3.5 1.5L9 3.5zM19 7L20.5 1.5L15 3.5z full r=.4 w=0
+  circle 12 9.75 8 full w=0
+  ellipse 8.75 8.5 1.8 2.1 cut full w=0
+  ellipse 15.25 8.5 1.8 2.1 cut full w=0
+  path M10.75 12.5H13.25L12 14z cut full w=0
+  line 16.5 16 18.5 22.25 line w=2.2
 
 icon origami-fox in=education tags=paper-folding,craft,animal,kids,japan
   motion 2400
@@ -1023,14 +1024,20 @@ icon origami-fox in=education tags=paper-folding,craft,animal,kids,japan
 
 icon crayon-box in=education tags=coloring,wax-crayons,kids,art-supplies,school-supplies
   motion 2400
-  path M5.5 11V6.25L6.75 3h1l1.25 3.25V11 body r=.4
-  key y 0:0 .05:0 .15:-1:out .28:0:in 1:0
-  path M10.25 11V6.25L11.5 3h1l1.25 3.25V11 body r=.4
-  key y 0:0 .2:0 .3:-1:out .43:0:in 1:0
-  path M15 11V6.25L16.25 3h1l1.25 3.25V11 body r=.4
-  key y 0:0 .35:0 .45:-1:out .58:0:in 1:0
-  rect 3.75 11 16.5 10.25 2 over
-  line 8.5 16 15.5 16
+  path M5.6 7L6.35 2.75H7.4L8.15 7z full r=.3 w=.4
+  key y 0:0 .05:0 .15:-.6:out .28:0:in 1:0
+  path M4.6 12V7H9.15V12 body
+  key y 0:0 .05:0 .15:-.6:out .28:0:in 1:0
+  path M10.7 7L11.45 2.75H12.55L13.3 7z full r=.3 w=.4
+  key y 0:0 .2:0 .3:-.6:out .43:0:in 1:0
+  path M9.7 12V7H14.3V12 body
+  key y 0:0 .2:0 .3:-.6:out .43:0:in 1:0
+  path M15.85 7L16.6 2.75H17.65L18.4 7z full r=.3 w=.4
+  key y 0:0 .35:0 .45:-.6:out .58:0:in 1:0
+  path M14.85 12V7H19.4V12 body
+  key y 0:0 .35:0 .45:-.6:out .58:0:in 1:0
+  rect 2.75 11.25 18.5 10.75 1.5 over
+  path M6 17C7 15.25 8.5 15.25 9.75 17S12.5 18.5 13.75 17 17 15.25 18 17 w=1.4
 
 icon kids-drawing in=education tags=child-art,fridge,doodle,stick-figure,sun
   motion 2800
@@ -1148,12 +1155,14 @@ icon story-time in=education tags=read-aloud,parent-child,storytelling,reading-t
   line 12 13.75 12 21
 
 icon face-down-book in=education tags=pause-reading,break,tent,upside-down,later
-  motion 2400
-  path M12 5.5L2.75 17l2.75 2.25L12 11.25l6.5 8L21.25 17z r=1
-  key tall 0:1 .1:1 .28:.86:sine .48:1.05:sine .62:1:sine 1:1 about=12,19.25
-  line 12 4 12 13 cut only=filled
-  key tall 0:1 .1:1 .28:.86:sine .48:1.05:sine .62:1:sine 1:1 about=12,19.25
-  line 2.75 21.5 21.25 21.5 held
+  motion 2800
+  path M8.5 2.75H18.5L22.25 18.5H12.25z r=.5 held
+  line 12.75 7 16.75 7 held
+  line 13.75 11 17.5 11 held
+  line 8.5 2.75 2 18.5 line held
+  path M8.5 2.75C8 9 7 14 5.25 18.5M8.5 2.75C9.75 9 9.5 14 8.75 18.5 line
+  key wide 0:1 .3:.8:sine .6:1.05:sine .85:1:sine 1:1 about=9,12
+  line 1.75 21.75 22.25 21.75 line held
 
 icon soroban in=education tags=japanese-abacus,counting,maths,beads,calculate
   motion 2800

@@ -330,15 +330,16 @@ icon inbox-full in=communication tags=unread,overflow,backlog,letters,tray
   key fade 0:1 .1:0 .12:0 .24:1 1:1
 
 icon conference-phone in=communication tags=speakerphone,meeting,call,table,room
-  motion 2400
-  path M9.5 5a2.5 2.5 0 0 1 5 0c0 4 2 7 5.35 8.9a2.5 2.5 0 0 1-2.5 4.35c-3.3-1.9-7.4-1.9-10.7 0a2.5 2.5 0 0 1-2.5-4.35C7.5 12 9.5 9 9.5 5z
-  circle 12 12.5 2
-  dot 12 5.5 1.1
-  key scale 0:1 .08:1.6:out .28:1:sine 1:1
-  dot 18 15.9 1.1
-  key scale 0:1 .28:1 .36:1.6:out .56:1:sine 1:1
-  dot 6 15.9 1.1
-  key scale 0:1 .5:1 .58:1.6:out .78:1:sine 1:1
+  motion 2200
+  path M12 7.25C14 7.25 14.75 9 15.25 10.75C16 13 18 14.5 20.25 16C22.5 17.75 21.5 21 18.75 21C16.25 21 14.25 19.75 12 19.75S7.75 21 5.25 21C2.5 21 1.5 17.75 3.75 16C6 14.5 8 13 8.75 10.75C9.25 9 10 7.25 12 7.25z held
+  line 10 12.75 14 12.75 held
+  dot 9.75 16.25 .9 held
+  dot 12 16.25 .9 held
+  dot 14.25 16.25 .9 held
+  path M9 4.25A5 5 0 0 1 15 4.25 line
+  play blink
+  path M6.5 1.75A9 9 0 0 1 17.5 1.75 line
+  play blink delay=.12
 
 icon dial-number in=communication tags=dialpad,keypad,call,phone,digits
   motion 2000
@@ -372,13 +373,15 @@ icon corded-handset in=communication tags=landline,cord,receiver,phone,cable
   key tall 0:1 .18:1.08:sine .3:.92:sine .42:1.05:sine .54:.98:sine .66:1:sine 1:1 about=12,21.25
 
 icon candlestick-phone in=communication tags=antique,vintage,telephone,1920s,old
-  motion 1600
-  path M7.5 21.25c0-2 2-3 5-3s5 1 5 3z
-  poly 11.75 8 13.25 8 14 18.25 11 18.25 full w=0
-  path M10.75 4.5h2.25c2 0 3.5-.6 4.5-1.75v7.5C16.5 9.1 15 8.5 13 8.5h-2.25a2 2 0 0 1 0-4z
-  line 12.5 12.5 6 12.5 line
-  path M5 6.75h2.25V12l1 3.5H4L5 12z full r=.4 w=0
-  play ring by=8 about=6.1,9
+  motion 2000
+  circle 9 5 3.25 held
+  dot 9 5 1 held
+  line 9 8.25 9 17 line w=2 held
+  path M2 22.25C2 18.75 5.5 16.75 9 16.75S15 18.75 15 22.25z full r=.4 w=0 held
+  line 9 11.5 17 11.5 line held
+  path M15.75 4H19.25V10L21 14.25H14L15.75 10z full r=.4 w=0
+  play ring by=6 about=17.5,5 during=.05,.6
+  path M17.5 4C17.5 1.5 21.5 1.5 21.5 5 line only=outline,duo
 
 icon wall-phone in=communication tags=antique,crank,vintage,telephone,wooden
   motion 2200
@@ -484,18 +487,18 @@ icon invitation in=communication tags=rsvp,event,party,card,envelope,party-invit
 
 icon postmark in=communication tags=cancellation,stamp,post-office,date,franked
   motion 2200
-  circle 8.25 12 5.5
-  key scale 0:1 .22:1.08:sine .34:1.08 .44:.95:fall .54:1:out 1:1 about=8.25,12
-  line 3 10.25 13.5 10.25
-  key scale 0:1 .22:1.08:sine .34:1.08 .44:.95:fall .54:1:out 1:1 about=8.25,12
-  line 3 13.75 13.5 13.75
-  key scale 0:1 .22:1.08:sine .34:1.08 .44:.95:fall .54:1:out 1:1 about=8.25,12
-  path M16 8.25c.9-1 1.85-1 2.75 0s1.85 1 2.75 0 line
-  key draw 0:0 .4:0 .56:1 .9:1 1:2:in
-  path M16.5 12c.9-1 1.85-1 2.75 0s1.85 1 2.75 0 line
-  key draw 0:0 .44:0 .6:1 .9:1 1:2:in
-  path M16 15.75c.9-1 1.85-1 2.75 0s1.85 1 2.75 0 line
-  key draw 0:0 .48:0 .64:1 .9:1 1:2:in
+  circle 8 12 6.25
+  key scale 0:1 .1:1 .25:1.1:sine .4:1:fall 1:1 about=8,12
+  line 5 10.5 11 10.5
+  key scale 0:1 .1:1 .25:1.1:sine .4:1:fall 1:1 about=8,12
+  line 5 13.75 11 13.75
+  key scale 0:1 .1:1 .25:1.1:sine .4:1:fall 1:1 about=8,12
+  path M14.5 7.5C15.75 6.25 17 6.25 18.25 7.5S21 8.75 22.25 7.5 line
+  key draw 0:1 .1:1 .25:0 .6:1 1:1
+  path M17 12C18 11 18.75 11 19.6 12S21.25 13 22.25 12 line
+  key draw 0:1 .1:1 .25:0 .6:1 1:1
+  path M14.5 16.5C15.75 15.25 17 15.25 18.25 16.5S21 17.75 22.25 16.5 line
+  key draw 0:1 .1:1 .25:0 .6:1 1:1
 
 icon letter-slot in=communication tags=door,mail-flap,letterbox,delivery,post
   motion 2800
@@ -667,10 +670,12 @@ icon announcement in=communication tags=megaphone,news,speech,notice,campaign
 
 icon suggestion-box in=communication tags=feedback,ideas,comments,anonymous,ballot
   motion 2800
-  rect 3.5 10.75 17 10.5 2.25
-  use sign-bubble at=0,4.25 scale=.7
-  rect 8.25 3 7.5 7.75 1 inside=0,0,24,10.75
-  key y 0:0 .1:0 .4:8.5:in .42:-9:hold .5:-9 .78:0:out 1:0
+  path M3 11.5L6 7.25H18L21 11.5z r=.5 held
+  rect 3 11.5 18 10.75 1 held
+  line 8 9.5 16 9.5 line w=1.3 held
+  path M8.75 9.5V2.75A1 1 0 0 1 9.75 1.75H14.25A1 1 0 0 1 15.25 2.75V9.5z over inside=0,0,24,9.5
+  key y 0:0 .1:0 .4:9:in .42:-10:hold .5:-10 .78:0:out 1:0
+  use sign-bubble at=0,5 scale=.75 held
 
 icon contact-card in=communication tags=vcard,business-card,details,phone,person
   motion 2400
@@ -700,13 +705,17 @@ icon dialogue in=communication tags=talk,conversation,two-people,interview,face-
   key scale 0:1 .5:1 .56:.6 .66:1.12 .76:1 1:1 ease=sine about=19,9
 
 icon cb-radio in=communication tags=ham-radio,trucker,two-way,transceiver,mobile
-  motion 1900
-  rect 2.75 3.5 18.5 9 2
-  circle 7 8 2 cut
-  rect 11.5 6.25 6.75 3.5 .75 full w=0
-  key wide 0:1 .12:.35:out .24:.85 .36:.5 .48:.95 .6:.7 .74:1 1:1 ease=sine about=11.5,8
-  path M17.5 12.5c0 1.5 2.5 1 2.5 2.75s-2.5 1.25-2.5 2.75-1 2.5-3 2.5h-2.5 line held
-  rect 5.5 15 6 6.25 1.75 full w=0
+  motion 2200
+  rect 1.75 1.75 20.5 7 1.5 held
+  dot 6 5.25 1.6 held
+  line 11 5.25 18.5 5.25 w=1.6 held
+  path M3 11.25H11A1.5 1.5 0 0 1 12.5 12.75V16L10.5 22.25H3.5L1.75 16V12.5A1.25 1.25 0 0 1 3 11.25z r=.3
+  play shake by=.6 during=.1,.5
+  line 4.75 14.25 9.5 14.25
+  play shake by=.6 during=.1,.5
+  line 4.75 17.25 9.5 17.25
+  play shake by=.6 during=.1,.5
+  path M19 8.75C19 11 21.5 10.75 21.5 12.25S16.5 13.25 16.5 14.75 21.5 15.75 21.5 17.25 18 19.5 11.25 19.5 line held
 
 icon signal-hoist in=communication tags=flags,nautical,halyard,ship,message fit=auto
   motion 3200
@@ -844,13 +853,18 @@ icon call-agent in=communication tags=support,customer-service,operator,headset,
 
 icon switchboard in=communication tags=operator,exchange,patch,telephone,cords
   motion 2600
-  rect 2.75 2.75 18.5 11.5 2.25
-  dot 7 6.25 1.1
-  dot 12 6.25 1.1
-  dot 17 6.25 1.1
-  dot 12 10.5 1.1
-  path M7 10.5V16.25a5 5 0 0 0 10 0V10.5
-  key tall 0:1 .16:.88:sine .3:1.05:out .44:.97:sine .56:1:sine 1:1 about=12,10.5
+  rect 1.75 1.75 20.5 11 1.5 held
+  dot 6 5 1.1 held
+  dot 10 5 1.1 held
+  dot 14 5 1.1 held
+  dot 18 5 1.1 held
+  dot 6 9.25 1.1 held
+  dot 18 9.25 1.1 held
+  path M10 9.25C10 15 5 13 5 18
+  key draw 0:0 .4:1 .88:1 1:2:in
+  path M14 9.25C14 15 9.75 13.5 9.75 18
+  key draw 0:0 .15:0 .55:1 .88:1 1:2:in
+  rect 1.75 18.5 20.5 3.75 1 full w=0 held
 
 icon answering-machine in=communication tags=voicemail,tape,recorder,message,phone
   motion 2000
@@ -959,16 +973,21 @@ icon livestream in=communication tags=live-video,streaming,play,broadcast,webcas
   play radiate by=.8 about=12,12 delay=.14
 
 icon morse-key in=communication tags=telegraph,code,tapper,signal,sos fit=auto
-  motion 1700
-  rect 2.75 16.5 18.5 4.25 1.5
-  line 14.5 16.5 14.5 11 line w=1.4
-  line 5.75 11 20.5 11 line w=1.3
-  key turn 0:0 .06:-8:in .14:0:out .2:-8:in .28:0:out .34:-8:in .56:-8 .64:0:out 1:0 about=14.5,11
-  line 5.75 11 5.75 8.5 line
-  key turn 0:0 .06:-8:in .14:0:out .2:-8:in .28:0:out .34:-8:in .56:-8 .64:0:out 1:0 about=14.5,11
-  rect 3 5.75 5.5 3 1.25 full w=0
-  key turn 0:0 .06:-8:in .14:0:out .2:-8:in .28:0:out .34:-8:in .56:-8 .64:0:out 1:0 about=14.5,11
-  line 5.75 14.25 5.75 16.5 line
+  motion 1800
+  rect 1.75 18.5 20.5 3.5 1 full w=0 held
+  path M13 18.5L15.25 12.5 17.5 18.5z full r=.3 w=0 held
+  line 6 13 21.5 13 line w=1.6
+  key turn 0:0 .1:0 .16:-7:in .22:-7 .28:0 .4:0 .46:-7:in .66:-7 .72:0 1:0 about=15.25,13
+  line 6 13 6 11 line w=1.6
+  key turn 0:0 .1:0 .16:-7:in .22:-7 .28:0 .4:0 .46:-7:in .66:-7 .72:0 1:0 about=15.25,13
+  dot 6 9.25 2.25
+  key turn 0:0 .1:0 .16:-7:in .22:-7 .28:0 .4:0 .46:-7:in .66:-7 .72:0 1:0 about=15.25,13
+  dot 3.25 3.25 1.5
+  key fade 0:1 .1:.15 .16:1 1:1
+  line 8.25 3.25 14 3.25 line w=2.6
+  key fade 0:1 .4:.15 .46:1 1:1
+  dot 19 3.25 1.5
+  key fade 0:1 .7:.15 .76:1 1:1
 
 icon morse-code in=communication tags=dots,dashes,telegraph,sos,signal
   motion 2800
@@ -986,15 +1005,22 @@ icon morse-code in=communication tags=dots,dashes,telegraph,sos,signal
   key scale 0:1 .7:1 .75:1.5:out .82:1:sine 1:1
 
 icon telegraph-pole in=communication tags=telephone-pole,wires,utility,line,cable
-  motion 2800
-  line 5 3 5 21.25 line w=1.2
-  line 19 3 19 21.25 line w=1.2
-  line 2.25 6 7.75 6 line
-  line 16.25 6 21.75 6 line
-  path M7.75 6c2.5 2.75 6 2.75 8.5 0 line
-  key tall 0:1 .2:1.3:sine .45:.75:sine .7:1.12:sine .9:1:sine 1:1 about=12,6
-  path M5 10.5c4 4 10 4 14 0 line
-  key tall 0:1 .25:1.2:sine .5:.82:sine .75:1.08:sine .92:1:sine 1:1 about=12,10.5
+  motion 2600
+  line 12 1.75 12 22.25 line w=1.9 held
+  line 4.5 7.5 19.5 7.5 line w=1.5 held
+  line 6.5 13 17.5 13 line w=1.5 held
+  dot 5.25 5.25 1.2 held
+  dot 9 5.25 1.2 held
+  dot 15 5.25 1.2 held
+  dot 18.75 5.25 1.2 held
+  path M5.25 5C4 6.5 3 7 1.5 7.25 line w=.8
+  key tall 0:1 .3:1.3:sine .7:.8:sine 1:1:sine about=5.25,5
+  path M18.75 5C20 6.5 21 7 22.5 7.25 line w=.8
+  key tall 0:1 .3:1.3:sine .7:.8:sine 1:1:sine about=18.75,5
+  path M6.5 13C5 15 3.5 15.75 1.5 16 line w=.8
+  key tall 0:1 .3:1.2:sine .7:.8:sine 1:1:sine about=6.5,13
+  path M17.5 13C19 15 20.5 15.75 22.5 16 line w=.8
+  key tall 0:1 .3:1.2:sine .7:.8:sine 1:1:sine about=17.5,13
 
 icon smoke-signal in=communication tags=fire,puffs,message,campfire,ancient fit=auto
   motion 3000
@@ -1163,11 +1189,10 @@ icon airmail in=communication tags=par-avion,international,envelope,stripes,lett
 
 icon window-envelope in=communication tags=bill,business-letter,address,post
   motion 2600
-  use people-envelope
-  line 6.25 8.5 10.25 8.5
-  rect 6.25 11.25 9.5 4.75 1
-  line 9 13.6 13 13.6 line
-  key x 0:0 .12:0 .24:.75:sine .4:-.75:sine .54:.3:sine .64:0:sine 1:0
+  rect 1.75 4 20.5 16 2 held
+  path M2.4 4.75L12 11 21.6 4.75 held
+  rect 4.75 13.75 8 3.25 .6 full w=0
+  key x 0:0 .15:0 .35:-.6:sine .55:.6:sine .75:0:sine 1:0
 
 icon folded-letter in=communication tags=leaflet,paper,trifold,accordion,note
   motion 2800
