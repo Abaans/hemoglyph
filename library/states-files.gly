@@ -1,0 +1,970 @@
+part states-files-page-off
+  path M7.25 2.75H13.9L19 7.85V19A2.25 2.25 0 0 1 16.75 21.25H7.25A2.25 2.25 0 0 1 5 19V5A2.25 2.25 0 0 1 7.25 2.75z r=.5
+  path M13.75 3V6.5A1.5 1.5 0 0 0 15.25 8H18.75 cut
+
+part states-files-board
+  rect 3.5 4.25 15 17 2.25
+  rect 7.5 2.75 7 4 1.25 over
+
+part states-files-image
+  rect 2.75 3.75 18.5 16 2.5
+  path M2.75 15.25l2.85-2.85a1.75 1.75 0 0 1 2.5 0L15.45 19.75
+  dot 15 8.25 1.5
+
+part states-files-image-off
+  rect 2.75 4 18.5 16 2.5
+  path M2.75 16.5L6 13.25L10.25 20 r=1.5
+  dot 16 8.75 1.5
+
+part states-files-note
+  path M17.5 3.25H5.5A2.25 2.25 0 0 0 3.25 5.5V13.75L9.25 19.75H17.5A2.25 2.25 0 0 0 19.75 17.5V5.5A2.25 2.25 0 0 0 17.5 3.25z
+  path M3.5 13.75H7.25A2 2 0 0 1 9.25 15.75V19.5 cut
+  line 7.5 8 15.5 8
+
+part states-files-note-off
+  path M18 3.75H6A2.25 2.25 0 0 0 3.75 6V14.25L9.75 20.25H18A2.25 2.25 0 0 0 20.25 18V6A2.25 2.25 0 0 0 18 3.75z
+  path M4 14.25H7.75A2 2 0 0 1 9.75 16.25V20 cut
+
+part states-files-cover
+  path M4.25 5.25a2.5 2.5 0 0 1 2.5-2.5H18.5v18.5H6.75a2.5 2.5 0 0 1-2.5-2.5z
+  path M4.25 18.75a2.5 2.5 0 0 1 2.5-2.5H15.5 only=outline
+  path M4.25 18.75a2.5 2.5 0 0 1 2.5-2.5H15.5 only=duo
+  path M2.75 17.75C4 16.5 5.25 16.25 6.75 16.25H20 cut only=filled
+
+part states-files-cover-off
+  path M4.75 5.25a2.5 2.5 0 0 1 2.5-2.5H19v18.5H7.25a2.5 2.5 0 0 1-2.5-2.5z
+  path M4.75 18.75a2.5 2.5 0 0 1 2.5-2.5H19 only=outline
+  path M4.75 18.75a2.5 2.5 0 0 1 2.5-2.5H19 only=duo
+  path M3.25 17.75C4.5 16.5 5.75 16.25 7.25 16.25H20.5 cut only=filled
+
+part states-files-book
+  use states-files-cover
+  line 8.5 7 14.25 7
+
+part states-files-crate
+  rect 2.75 3.75 18.5 5 1.5
+  path M4.5 8.75V18A2.25 2.25 0 0 0 6.75 20.25H17.25A2.25 2.25 0 0 0 19.5 18V8.75 body
+  line 2.75 8.75 21.25 8.75 cut only=filled
+
+part states-files-archive
+  use states-files-crate
+  line 9.25 12.75 12.5 12.75
+
+part states-files-document
+  rect 4 2.75 15 18.5 2.25
+  rect 7.25 6 8.5 3 .75 full w=0
+  line 7.75 12.25 11.75 12.25
+  line 7.75 16 10 16
+
+part states-files-star
+  star 12 12.5 5.8 2.8 5 full r=.8 w=0
+
+part states-files-eye
+  path M5.75 12C7.25 9.1 9.4 7.6 12 7.6s4.75 1.5 6.25 4.4c-1.5 2.9-3.65 4.4-6.25 4.4S7.25 14.9 5.75 12z full r=.5 w=0
+  dot 12 12 1.7
+
+icon file-minus in=files tags=remove,delete,take-away,document,page
+  motion 1500
+  use office-page
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon file-lock in=files tags=locked,secure,private,document,page
+  motion 1800
+  use office-page
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon file-off in=files tags=disabled,unavailable,none,document,page
+  motion 1800
+  use states-files-page-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon file-alert in=files tags=warning,problem,attention,document,page
+  motion 1800
+  use office-page
+  use sign-alert over at=5.75,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon file-clock in=files tags=recent,history,pending,document,page
+  motion 2400
+  use office-page
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon file-key in=files tags=password,access,permission,document,page
+  motion 2400
+  use office-page
+  use sign-key over at=5.75,6.25
+  key wide 0:1 .15:1 .35:.4:sine .45:.4 .65:1:sine 1:1 about=17.75,18.25
+
+icon file-shield in=files tags=protected,secure,safe,document,page
+  motion 2200
+  use office-page
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon file-refresh in=files tags=reload,sync,update,document,page
+  motion 2300
+  use office-page
+  use sign-reload over at=6.5,6 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon file-user in=files tags=person,owner,personal,document,page
+  motion 2200
+  use office-page
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon file-edit in=files tags=pencil,write,change,document,page
+  motion 1800
+  use office-page
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon file-download in=files tags=save,get,arrow-down,document,page
+  motion 1500
+  use office-page
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon file-upload in=files tags=send,publish,arrow-up,document,page
+  motion 1500
+  use office-page
+  use badge-disc over at=6.5,6
+  path M12 14.5V9.6M9.9 11.6L12 9.5L14.1 11.6 at=6.5,6
+  key y 0:0 .15:.6:sine .35:-.7:in .55:0:sine 1:0
+
+icon file-ai in=files tags=sparkle,generate,smart,assistant,document,page
+  motion 2000
+  use office-page
+  circle 12 12 7.2 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon file-star in=files tags=favorite,featured,starred,document,page
+  motion 2000
+  use office-page
+  circle 12 12.4 7 cut full only=filled w=0 at=6.5,6
+  use states-files-star over at=6.5,6
+  key turn 0:0 .14:-14:sine .5:80:out .64:72:sine 1:72 about=18.5,18.5
+
+icon file-info in=files tags=details,properties,about,document,page
+  motion 1700
+  use office-page
+  use badge-disc over at=6.5,6
+  line 12 11.9 12 14.4 at=6.5,6 held
+  dot 12 9.7 .85 at=6.5,6
+  key y 0:0 .1:.2:sine .26:-.9:throw .42:0:fall .5:-.25:throw .58:0:fall 1:0
+
+icon file-question in=files tags=unknown-type,help,missing,document,page
+  motion 2000
+  use office-page
+  circle 12 12 5 full over w=0 at=6.5,6
+  path M10.2 10.7a1.8 1.8 0 1 1 2.8 1.5C12.35 12.6 12 12.8 12 13.1 w=.75 at=6.5,6
+  key turn 0:0 .16:-16:sine .34:14:sine .5:-8:sine .64:0:sine 1:0 about=18.5,20.8
+  dot 12 15 .8 at=6.5,6
+
+icon file-eye in=files tags=view,preview,visible,document,page
+  motion 2600
+  use office-page
+  use states-files-eye over at=6.5,6
+  play wink about=18.5,18
+
+icon folder-minus in=files tags=remove,delete,take-away,directory,storage
+  motion 1500
+  use office-folder
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon folder-x in=files tags=delete,error,rejected,directory,storage
+  motion 1500
+  use office-folder
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon folder-lock in=files tags=locked,secure,private,directory,storage
+  motion 1800
+  use office-folder
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon folder-off in=files tags=disabled,unavailable,none,directory,storage
+  motion 1800
+  use office-folder
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon folder-alert in=files tags=warning,problem,attention,directory,storage
+  motion 1800
+  use office-folder
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon folder-clock in=files tags=recent,history,pending,directory,storage
+  motion 2400
+  use office-folder
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon folder-key in=files tags=password,access,permission,directory,storage
+  motion 2400
+  use office-folder
+  use sign-key over at=8,6
+  key wide 0:1 .15:1 .35:.4:sine .45:.4 .65:1:sine 1:1 about=20,18
+
+icon folder-shield in=files tags=protected,secure,safe,directory,storage
+  motion 2200
+  use office-folder
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon folder-refresh in=files tags=reload,sync,update,directory,storage
+  motion 2300
+  use office-folder
+  use sign-reload over at=6.5,6 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon folder-user in=files tags=personal,owner,home-directory,directory,storage
+  motion 2200
+  use office-folder
+  circle 12 12 6 cut full only=filled w=0 at=7.75,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=7.75,6
+  circle 12 8.9 2.25 full over w=0 at=7.75,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon folder-download in=files tags=save,get,arrow-down,directory,storage
+  motion 1500
+  use office-folder
+  path M12 9.75V17M8.25 13.75L12 17.5L15.75 13.75 inside=3.5,8.5,20.5,18.5
+  key y 0:0 .12:-.5 .42:11:in .45:-11.5:hold .82:0:out 1:0
+
+icon folder-settings in=files tags=gear,configure,options,directory,storage
+  motion 2600
+  use office-folder
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon folder-star in=files tags=favorite,featured,starred,directory,storage
+  motion 2000
+  use office-folder
+  circle 12 12.4 7 cut full only=filled w=0 at=6.5,6
+  use states-files-star over at=6.5,6
+  key turn 0:0 .14:-14:sine .5:80:out .64:72:sine 1:72 about=18.5,18.5
+
+icon folder-edit in=files tags=pencil,write,change,directory,storage
+  motion 1800
+  use office-folder
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon folder-eye in=files tags=view,preview,visible,directory,storage
+  motion 2600
+  use office-folder
+  use states-files-eye over at=6.5,6
+  play wink about=18.5,18
+
+icon folder-ai in=files tags=sparkle,generate,smart,assistant,directory,storage
+  motion 2000
+  use office-folder
+  circle 12 12 7.2 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon folder-info in=files tags=details,properties,about,directory,storage
+  motion 1700
+  use office-folder
+  use badge-disc over at=6.5,6
+  line 12 11.9 12 14.4 at=6.5,6 held
+  dot 12 9.7 .85 at=6.5,6
+  key y 0:0 .1:.2:sine .26:-.9:throw .42:0:fall .5:-.25:throw .58:0:fall 1:0
+
+icon folder-question in=files tags=unknown,help,missing,directory,storage
+  motion 2000
+  use office-folder
+  circle 12 12 5 full over w=0 at=6.5,6
+  path M10.2 10.7a1.8 1.8 0 1 1 2.8 1.5C12.35 12.6 12 12.8 12 13.1 w=.75 at=6.5,6
+  key turn 0:0 .16:-16:sine .34:14:sine .5:-8:sine .64:0:sine 1:0 about=18.5,20.8
+  dot 12 15 .8 at=6.5,6
+
+icon clipboard-plus in=files tags=add,new,create,board,form
+  motion 1500
+  use states-files-board
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon clipboard-minus in=files tags=remove,delete,take-away,board,form
+  motion 1500
+  use states-files-board
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon clipboard-x in=files tags=delete,error,rejected,board,form
+  motion 1500
+  use states-files-board
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon clipboard-lock in=files tags=locked,secure,private,board,form
+  motion 1800
+  use states-files-board
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon clipboard-off in=files tags=cannot-copy,disabled,blocked,board,form
+  motion 1800
+  use office-board
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon clipboard-alert in=files tags=warning,problem,attention,board,form
+  motion 1800
+  use states-files-board
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon clipboard-clock in=files tags=deadline,pending,timesheet,board,form
+  motion 2400
+  use states-files-board
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon clipboard-user in=files tags=resume,patient,personnel,board,form
+  motion 2200
+  use states-files-board
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon clipboard-edit in=files tags=pencil,write,change,board,form
+  motion 1800
+  use states-files-board
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon clipboard-search in=files tags=find,look-up,browse,board,form
+  motion 2600
+  use states-files-board
+  use states-devices-lens over at=7,6.75
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon clipboard-heart in=files tags=health-record,medical,care,board,form
+  motion 1300
+  use states-files-board
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon clipboard-question in=files tags=quiz,survey,questionnaire,board,form
+  motion 2000
+  use states-files-board
+  circle 12 12 5 full over w=0 at=6.5,6
+  path M10.2 10.7a1.8 1.8 0 1 1 2.8 1.5C12.35 12.6 12 12.8 12 13.1 w=.75 at=6.5,6
+  key turn 0:0 .16:-16:sine .34:14:sine .5:-8:sine .64:0:sine 1:0 about=18.5,20.8
+  dot 12 15 .8 at=6.5,6
+
+icon clipboard-ai in=files tags=sparkle,generate,smart,assistant,board,form
+  motion 2000
+  use states-files-board
+  circle 12 12 7.2 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon clipboard-refresh in=files tags=reset,redo,update,board,form
+  motion 2300
+  use states-files-board
+  use sign-reload over at=6.5,6 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon clipboard-shield in=files tags=audit,insurance,compliance,board,form
+  motion 2200
+  use states-files-board
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon image-plus in=files tags=add,new,create,picture,photo
+  motion 1500
+  use states-files-image
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon image-minus in=files tags=remove,delete,take-away,picture,photo
+  motion 1500
+  use states-files-image
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon image-check in=files tags=done,approved,ok,picture,photo
+  motion 1500
+  use states-files-image
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon image-x in=files tags=delete,error,rejected,picture,photo
+  motion 1500
+  use states-files-image
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon image-lock in=files tags=locked,secure,private,picture,photo
+  motion 1800
+  use states-files-image
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon image-off in=files tags=no-image,hidden,disabled,picture,photo
+  motion 1800
+  use states-files-image-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon image-alert in=files tags=warning,problem,attention,picture,photo
+  motion 1800
+  use states-files-image
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon image-edit in=files tags=pencil,retouch,change,picture,photo
+  motion 1800
+  use states-files-image
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon image-search in=files tags=find,look-up,browse,picture,photo
+  motion 2600
+  use states-files-image
+  use states-devices-lens over at=7.5,6.25
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon image-download in=files tags=save,get,arrow-down,picture,photo
+  motion 1500
+  use states-files-image
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon image-upload in=files tags=send,publish,arrow-up,picture,photo
+  motion 1500
+  use states-files-image
+  use badge-disc over at=6.5,6
+  path M12 14.5V9.6M9.9 11.6L12 9.5L14.1 11.6 at=6.5,6
+  key y 0:0 .15:.6:sine .35:-.7:in .55:0:sine 1:0
+
+icon image-ai in=files tags=generate,sparkle,ai-art,picture,photo
+  motion 2000
+  use states-files-image
+  circle 12 12 7.2 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon image-heart in=files tags=favorite,love,like,picture,photo
+  motion 1300
+  use states-files-image
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon image-user in=files tags=person,owner,personal,picture,photo
+  motion 2200
+  use states-files-image
+  circle 12 12 6 cut full only=filled w=0 at=7.75,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=7.75,6
+  circle 12 8.9 2.25 full over w=0 at=7.75,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon image-star in=files tags=favorite,featured,starred,picture,photo
+  motion 2000
+  use states-files-image
+  circle 12 12.4 7 cut full only=filled w=0 at=6.5,6
+  use states-files-star over at=6.5,6
+  key turn 0:0 .14:-14:sine .5:80:out .64:72:sine 1:72 about=18.5,18.5
+
+icon image-refresh in=files tags=reload,sync,update,picture,photo
+  motion 2300
+  use states-files-image
+  use sign-reload over at=6.5,6 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon image-settings in=files tags=gear,configure,options,picture,photo
+  motion 2600
+  use states-files-image
+  circle 12 12 6.2 cut full only=filled w=0 at=7,6
+  use sign-gear over at=7,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=19,18
+
+icon image-info in=files tags=details,properties,about,picture,photo
+  motion 1700
+  use states-files-image
+  use badge-disc over at=6.5,6
+  line 12 11.9 12 14.4 at=6.5,6 held
+  dot 12 9.7 .85 at=6.5,6
+  key y 0:0 .1:.2:sine .26:-.9:throw .42:0:fall .5:-.25:throw .58:0:fall 1:0
+
+icon image-pin in=files tags=geotag,location,place,picture,photo
+  motion 1700
+  use states-files-image
+  use sign-pin over at=6.5,6
+  play bounce by=2.5
+
+icon image-eye in=files tags=preview,view,visible,picture,photo
+  motion 2600
+  use states-files-image
+  use states-files-eye over at=6.5,6
+  play wink about=18.5,18
+
+icon image-clock in=files tags=scheduled,recent,history,picture,photo
+  motion 2400
+  use states-files-image
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon image-comment in=files tags=speech-bubble,feedback,reply,picture,photo
+  motion 1500
+  use states-files-image
+  use sign-bubble over at=6.5,6
+  dot 9.6 11 .8 at=6.5,6
+  play bounce by=1 during=.05,.5
+  dot 12 11 .8 at=6.5,6
+  play bounce by=1 during=.17,.62
+  dot 14.4 11 .8 at=6.5,6
+  play bounce by=1 during=.29,.74
+
+icon note-plus in=files tags=add,new,create,sticky-note,memo
+  motion 1500
+  use states-files-note
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon note-minus in=files tags=remove,delete,take-away,sticky-note,memo
+  motion 1500
+  use states-files-note
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon note-check in=files tags=done,approved,ok,sticky-note,memo
+  motion 1500
+  use states-files-note
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon note-x in=files tags=delete,error,rejected,sticky-note,memo
+  motion 1500
+  use states-files-note
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon note-lock in=files tags=locked,secure,private,sticky-note,memo
+  motion 1800
+  use states-files-note
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon note-off in=files tags=disabled,unavailable,none,sticky-note,memo
+  motion 1800
+  use states-files-note-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon note-alert in=files tags=warning,problem,attention,sticky-note,memo
+  motion 1800
+  use states-files-note
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon note-edit in=files tags=pencil,write,change,sticky-note,memo
+  motion 1800
+  use states-files-note
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon note-clock in=files tags=reminder,later,scheduled,sticky-note,memo
+  motion 2400
+  use states-files-note
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon note-heart in=files tags=favorite,love,like,sticky-note,memo
+  motion 1300
+  use states-files-note
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon note-search in=files tags=find,look-up,browse,sticky-note,memo
+  motion 2600
+  use states-files-note
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon note-star in=files tags=favorite,featured,starred,sticky-note,memo
+  motion 2000
+  use states-files-note
+  circle 12 12.4 7 cut full only=filled w=0 at=6.5,6
+  use states-files-star over at=6.5,6
+  key turn 0:0 .14:-14:sine .5:80:out .64:72:sine 1:72 about=18.5,18.5
+
+icon note-ai in=files tags=sparkle,generate,smart,assistant,sticky-note,memo
+  motion 2000
+  use states-files-note
+  circle 12 12 7.2 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon note-user in=files tags=person,owner,personal,sticky-note,memo
+  motion 2200
+  use states-files-note
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon note-question in=files tags=unknown,help,missing,sticky-note,memo
+  motion 2000
+  use states-files-note
+  circle 12 12 5 full over w=0 at=6.5,6
+  path M10.2 10.7a1.8 1.8 0 1 1 2.8 1.5C12.35 12.6 12 12.8 12 13.1 w=.75 at=6.5,6
+  key turn 0:0 .16:-16:sine .34:14:sine .5:-8:sine .64:0:sine 1:0 about=18.5,20.8
+  dot 12 15 .8 at=6.5,6
+
+icon note-download in=files tags=save,get,arrow-down,sticky-note,memo
+  motion 1500
+  use states-files-note
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon book-plus in=files tags=add,new,create,reading,library
+  motion 1500
+  use states-files-book
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon book-minus in=files tags=remove,delete,take-away,reading,library
+  motion 1500
+  use states-files-book
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon book-check in=files tags=read,finished,done,reading,library
+  motion 1500
+  use states-files-book
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon book-x in=files tags=unavailable,return,remove,reading,library
+  motion 1500
+  use states-files-book
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon book-lock in=files tags=locked,secure,private,reading,library
+  motion 1800
+  use states-files-book
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon book-off in=files tags=disabled,unavailable,none,reading,library
+  motion 1800
+  use states-files-cover-off
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon book-alert in=files tags=warning,problem,attention,reading,library
+  motion 1800
+  use states-files-book
+  use sign-alert over at=5.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon book-search in=files tags=find,look-up,browse,reading,library
+  motion 2600
+  use states-files-book
+  use states-devices-lens over at=7,6.75
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon book-clock in=files tags=overdue,due-date,reading-time,reading,library
+  motion 2400
+  use states-files-book
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon book-heart in=files tags=favorite,love,like,reading,library
+  motion 1300
+  use states-files-book
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon book-star in=files tags=favorite,featured,starred,reading,library
+  motion 2000
+  use states-files-book
+  circle 12 12.4 7 cut full only=filled w=0 at=6.5,6
+  use states-files-star over at=6.5,6
+  key turn 0:0 .14:-14:sine .5:80:out .64:72:sine 1:72 about=18.5,18.5
+
+icon book-user in=files tags=biography,author,reader,reading,library
+  motion 2200
+  use states-files-book
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon book-download in=files tags=save,get,arrow-down,reading,library
+  motion 1500
+  use states-files-book
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon book-ai in=files tags=sparkle,generate,smart,assistant,reading,library
+  motion 2000
+  use states-files-book
+  circle 12 12 7.2 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon book-key in=files tags=answer-key,glossary,access,reading,library
+  motion 2400
+  use states-files-book
+  use sign-key over at=6.5,6
+  key wide 0:1 .15:1 .35:.4:sine .45:.4 .65:1:sine 1:1 about=18.5,18
+
+icon book-question in=files tags=unknown,help,missing,reading,library
+  motion 2000
+  use states-files-book
+  circle 12 12 5 full over w=0 at=7,6
+  path M10.2 10.7a1.8 1.8 0 1 1 2.8 1.5C12.35 12.6 12 12.8 12 13.1 w=.75 at=7,6
+  key turn 0:0 .16:-16:sine .34:14:sine .5:-8:sine .64:0:sine 1:0 about=18.5,20.8
+  dot 12 15 .8 at=7,6
+
+icon book-refresh in=files tags=renew,loan,extend,reading,library
+  motion 2300
+  use states-files-book
+  use sign-reload over at=6.5,6 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon book-info in=files tags=details,properties,about,reading,library
+  motion 1700
+  use states-files-book
+  use badge-disc over at=6.5,6
+  line 12 11.9 12 14.4 at=6.5,6 held
+  dot 12 9.7 .85 at=6.5,6
+  key y 0:0 .1:.2:sine .26:-.9:throw .42:0:fall .5:-.25:throw .58:0:fall 1:0
+
+icon book-edit in=files tags=author,write,annotate,reading,library
+  motion 1800
+  use states-files-book
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon book-pin in=files tags=travel-guide,guidebook,places,reading,library
+  motion 1700
+  use states-files-book
+  use sign-pin over at=6.5,6
+  play bounce by=2.5
+
+icon archive-plus in=files tags=add,new,create,box,storage
+  motion 1500
+  use states-files-archive
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon archive-minus in=files tags=remove,delete,take-away,box,storage
+  motion 1500
+  use states-files-archive
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon archive-check in=files tags=archived,done,stored,box,storage
+  motion 1500
+  use states-files-archive
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon archive-x in=files tags=delete,error,rejected,box,storage
+  motion 1500
+  use states-files-archive
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon archive-lock in=files tags=locked,secure,private,box,storage
+  motion 1800
+  use states-files-archive
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon archive-off in=files tags=disabled,unavailable,none,box,storage
+  motion 1800
+  use states-files-crate
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon archive-alert in=files tags=warning,problem,attention,box,storage
+  motion 1800
+  use states-files-archive
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon archive-search in=files tags=find,look-up,browse,box,storage
+  motion 2600
+  use states-files-archive
+  use states-devices-lens over at=6.75,6.25
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon archive-clock in=files tags=retention,history,old,box,storage
+  motion 2400
+  use states-files-archive
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon archive-restore in=files tags=unarchive,bring-back,arrow-up,box,storage
+  motion 1500
+  use states-files-archive
+  use badge-disc over at=6.5,6
+  path M12 14.5V9.6M9.9 11.6L12 9.5L14.1 11.6 at=6.5,6
+  key y 0:0 .15:.6:sine .35:-.7:in .55:0:sine 1:0
+
+icon archive-download in=files tags=save,get,arrow-down,box,storage
+  motion 1500
+  use states-files-archive
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
+
+icon archive-shield in=files tags=protected,secure,safe,box,storage
+  motion 2200
+  use states-files-archive
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon archive-refresh in=files tags=reload,sync,update,box,storage
+  motion 2300
+  use states-files-archive
+  use sign-reload over at=6.5,6 apart
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon archive-info in=files tags=details,properties,about,box,storage
+  motion 1700
+  use states-files-archive
+  use badge-disc over at=6.5,6
+  line 12 11.9 12 14.4 at=6.5,6 held
+  dot 12 9.7 .85 at=6.5,6
+  key y 0:0 .1:.2:sine .26:-.9:throw .42:0:fall .5:-.25:throw .58:0:fall 1:0
+
+icon document-plus in=files tags=add,new,create,page,text
+  motion 1500
+  use states-files-document
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon document-minus in=files tags=remove,delete,take-away,page,text
+  motion 1500
+  use states-files-document
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon document-check in=files tags=done,approved,ok,page,text
+  motion 1500
+  use states-files-document
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon document-x in=files tags=delete,error,rejected,page,text
+  motion 1500
+  use states-files-document
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon document-lock in=files tags=locked,secure,private,page,text
+  motion 1800
+  use states-files-document
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon document-alert in=files tags=warning,problem,attention,page,text
+  motion 1800
+  use states-files-document
+  use sign-alert over at=5.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon document-edit in=files tags=pencil,write,change,page,text
+  motion 1800
+  use states-files-document
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon document-search in=files tags=find,look-up,browse,page,text
+  motion 2600
+  use states-files-document
+  use states-devices-lens over at=7,6.75
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon document-clock in=files tags=draft,pending,history,page,text
+  motion 2400
+  use states-files-document
+  use badge-disc over at=6.5,6
+  line 12 12 13.75 13 at=6.5,6 held
+  line 12 9.4 12 12 at=6.5,6 apart
+  play tick about=18.5,18
+
+icon document-shield in=files tags=policy,insurance,protected,page,text
+  motion 2200
+  use states-files-document
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon document-user in=files tags=resume,cv,profile,page,text
+  motion 2200
+  use states-files-document
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon document-ai in=files tags=sparkle,generate,smart,assistant,page,text
+  motion 2000
+  use states-files-document
+  circle 12 12 7.2 cut full only=filled w=0 at=6.5,6
+  use sign-sparkle over at=6.5,6
+  key scale 0:1 .08:1 .28:.5:sine .5:1.12:out .64:1:sine 1:1 about=18.5,18
+
+icon document-download in=files tags=save-pdf,get,arrow-down,page,text
+  motion 1500
+  use states-files-document
+  use badge-disc over at=6.5,6
+  path M12 9.5V14.4M9.9 12.4L12 14.5L14.1 12.4 at=6.5,6
+  key y 0:0 .15:-.6:sine .35:.7:in .55:0:sine 1:0
