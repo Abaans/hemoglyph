@@ -331,10 +331,14 @@ priv fn Project.new_file(p: Project, path: str) -> str fails { Refused } {
     "$root$path"
 }
 
-/// Adds icons and parts, replacing those whose names exist. New ones go to `into`, or the last file.
+/// Adds icons and parts, replacing those whose names exist. New ones go to `into`,
+/// or beside the icons they came with when those all live in one file, or to the last file.
 pub fn Project.upsert(mut p: Project, extra: glyphemia.Library, into: Option<str>) -> Change fails { Refused } {
     let c = Change {}
     let home = p.sources.len() - 1
+    let beside: Vec<u64> = []
+    for icon in extra.icons { if p.locate(icon.name) is .Some(spot) && !beside.contains(spot.0) { beside.push(spot.0) } }
+    if beside.len() == 1 { home = beside[0] }
     if into is .Some(path) {
         let hit = false
         for i in 0..p.sources.len() {

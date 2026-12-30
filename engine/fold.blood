@@ -552,6 +552,64 @@ priv fn emit_run(w: Bench, r: Run, mut out: Vec<(u32, f64, f64)>) {
     }
 }
 
+/// The circle a curve is a piece of, as its middle and radius.
+priv fn circle_of(s: Seg) -> Option<(Pt, f64)> {
+    if s.line { return .None }
+    let m = s.at(0.5)
+    let u = m.sub(s.a)
+    let v = s.d.sub(s.a)
+    let k = 2.0 * u.cross(v)
+    if k.abs() < 0.0001 { return .None }
+    let uu = u.dot(u)
+    let vv = v.dot(v)
+    let c = s.a.add(pt((v.y * uu - u.y * vv) / k, (u.x * vv - v.x * uu) / k))
+    let r = c.dist(m)
+    if (c.dist(s.at(0.25)) - r).abs() > 0.002 || (c.dist(s.at(0.75)) - r).abs() > 0.002 { return .None }
+    .Some((c, r))
+}
+
+/// The curves of a loop. Pieces of one circle that follow each other become one arc: where round ends
+/// share a point their circles lie on each other, and the loop hops between them in crumbs.
+priv fn joined(w: Bench, bits: Vec<(u32, f64, f64)>) -> Vec<Seg> {
+    let n = bits.len()
+    let parts = [w.segs[b.0.to_u64()].part(b.1, b.2) for b in bits]
+    let rounds = [circle_of(w.segs[b.0.to_u64()]) for b in bits]
+    let same = Vec.filled<bool>(n, false)
+    let start: u64 = 0
+    let any = false
+    for i in 0..n {
+        let p = if i == 0 { n - 1 } else { i - 1 }
+        if n > 1 && rounds[i] is .Some(a) && rounds[p] is .Some(b) && a.0.dist(b.0) < 0.004 && (a.1 - b.1).abs() < 0.004 {
+            same[i] = true
+            any = true
+        } else {
+            start = i
+        }
+    }
+    if !any { return parts }
+    let out = Vec.with_capacity<Seg>(n)
+    let i: u64 = 0
+    while i < n {
+        let at = (start + i) % n
+        let end = i + 1
+        while end < n && same[(start + end) % n] { end += 1 }
+        if end == i + 1 {
+            out.push(parts[at])
+        } else if rounds[at] is .Some(c) {
+            let sweep: f64 = 0.0
+            for k in i..end {
+                let s = parts[(start + k) % n]
+                let u = s.a.sub(c.0)
+                let v = s.d.sub(c.0)
+                sweep += u.cross(v).atan2(u.dot(v))
+            }
+            if sweep.abs() > 0.0001 { round_into(mut out, c.0, parts[at].a, parts[(start + end - 1) % n].d, sweep) }
+        }
+        i = end
+    }
+    out
+}
+
 priv fn close_loop(w: Bench, move bits: Vec<(u32, f64, f64)>, mut out: Path) {
     // The loop may start in the middle of a cubic.
     if bits.len() > 1 {
@@ -563,8 +621,8 @@ priv fn close_loop(w: Bench, move bits: Vec<(u32, f64, f64)>, mut out: Path) {
         }
     }
     let segs = Vec.with_capacity<Seg>(bits.len())
-    for b in bits {
-        let s = w.segs[b.0.to_u64()].part(b.1, b.2)
+    for piece in joined(w, bits) {
+        let s = piece
         if s.a.dist(s.d) < 0.0004 && (s.line || s.b.dist(s.c) < 0.0004) { continue }
         let n = segs.len()
         if n > 0 {

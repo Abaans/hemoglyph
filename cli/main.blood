@@ -336,6 +336,17 @@ priv fn need(p: glyphemia.store.Project, name: str) -> u64 fails { glyphemia.sto
 
 priv fn picked(p: glyphemia.store.Project, only: Option<str>) -> Vec<u64> fails { glyphemia.store.Refused } {
     let .Some(q) = only else { return [i for i in 0..p.library.icons.len()] }
+    if q.contains(",") {
+        // A list of names, in the order given.
+        let out: Vec<u64> = []
+        for name in q.split(",") {
+            let n = name.trim()
+            if n.is_empty() { continue }
+            let .Some(i) = p.library.find(n) else { fail refuse("no icon is called `$n`; `glyphemia list ${p.root}` shows the names") }
+            out.push(i)
+        }
+        return out
+    }
     let hits = glyphemia.store.search(p.library, q)
     if hits.is_empty() { fail refuse("nothing matches `$q`; `glyphemia list ${p.root}` shows names, groups and tags") }
     hits

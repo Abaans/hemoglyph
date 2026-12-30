@@ -24,6 +24,8 @@ glyphemia build icons.gly -o dist --weights all
 3. `sheet` draws icons with labels on one PNG. Look at it. Checks measure. They do not see whether a drawing reads as a bell.
 4. Repeat until the sheet is right, then `build`.
 
+`--only` takes words that every icon must match, or a list of names with commas: `--only bell,lock,`. `sheet`, `check` and `build` all take it.
+
 To change an icon, print its recipe with `show`, edit the text, and send it back through `apply`. The whole icon is replaced, so send every line of it.
 
 ### Exit codes and JSON
@@ -252,7 +254,7 @@ One hand draws the whole set. The engine keeps line width, corner shape, gaps an
 
 **Make small parts solid.** A knob, a pupil, a wheel hub, a pushpin head, the stripe of a card: anything under about 4 units across is `dot`, or `full w=0`, and not a ring. A solid accent also tells a part from the body, as in the header of a calendar or the pocket of a wallet. Use one or two at most.
 
-**Put things in front with `over`.** Only for a separate thing that covers another: a badge, a hand holding a card, a second window. Parts of one object join without a gap.
+**Put things in front with `over`.** Only for a separate thing that covers another: a badge, a hand holding a card, a second window. Parts of one object join without a gap: they share a line. Where the filled look should still tell them apart, run a cut along that line with `cut only=filled`.
 
 **Make the filled look read by itself.** The body is solid and the details are cut out of it. The gaps between solid parts are as wide as a line. A shape that only an outline can tell needs a role or an `only=filled` layer.
 
@@ -344,5 +346,5 @@ The file name becomes the icon name. The reader takes paths, basic shapes, group
 
 ### Several files
 
-New icons go to the last file of a folder, unless `--into arrows.gly` names another. A file that does not exist yet is made inside the library folder. Icons that already exist are replaced where they are. When two files share an icon name, `rename` and `remove` stop. Name one file as the library to change only that one.
+New icons and parts go to the last file of a folder, or beside the icons sent with them when those all live in one file, unless `--into arrows.gly` names another. A file that does not exist yet is made inside the library folder. Icons that already exist are replaced where they are. When two files share an icon name, `rename` and `remove` stop. Name one file as the library to change only that one.
 "##

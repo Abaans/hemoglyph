@@ -80,13 +80,15 @@ priv fn memory(texts: Vec<str>) -> Project {
     p
 }
 
-test "upsert replaces in place, adds to the last file or the named one" {
+test "upsert replaces in place, and adds beside what it came with, to the last file or to the named one" {
     let p = memory([BELL, "icon star in=a tags=b\n  dot 12 12\n"])
     let more = read("icon bell in=alerts tags=ring\n  circle 12 12 8\nicon moon in=a tags=b\n  circle 12 12 7\npart leg\n  line 1 1 2 2\n").library
     let c = p.upsert(more, .None)?
-    assert c.replaced == ["bell"] && c.added == ["leg", "moon"] && c.touched.contains(0) && c.touched.contains(1)
+    assert c.replaced == ["bell"] && c.added == ["leg", "moon"] && c.touched == [0]
     assert p.sources[0].library.icons[0].layers[0].text() == "circle 12 12 8"
-    assert p.sources[1].library.icons.len() == 2 && p.library.icons.len() == 3
+    assert p.sources[0].library.icons.len() == 2 && p.library.icons.len() == 3
+    let last = p.upsert(read("icon comet in=a tags=b\n  circle 12 12 6\n").library, .None)?
+    assert last.touched == [1]
     let d = p.upsert(read("icon sun in=a tags=b\n  circle 12 12 4\n").library, .Some("sky.gly"))?
     assert d.touched == [2] && p.sources[2].path == "lib/sky.gly"
     for bad in ["sky", "/tmp/sky.gly", "../sky.gly"] { assert (try p.upsert(glyphemia.Library {}, .Some(bad.clone()))).is_err() }

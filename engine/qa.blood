@@ -171,6 +171,13 @@ priv fn Library.manners(l: Library, icon: Icon, mut r: Report) {
     }
 }
 
+/// Whether the point of `path` nearest to `p` lies under a shape in front.
+priv fn covered(d: Drawing, at: u64, path: Path, p: Pt) -> bool {
+    let q = edge_point(outline_points(path), p).0
+    for i in at + 1..d.marks.len() { if d.marks[i].halo && d.marks[i].path.is_closed() && winding(outline_points(d.marks[i].path), q) != 0 { return true } }
+    false
+}
+
 /// How lines meet: curves that flow into what follows, and ends that reach the line they stop at.
 priv fn joints(d: Drawing, icon: Icon, w: f64, mut r: Report) {
     let kinked: Vec<u64> = []
@@ -197,6 +204,7 @@ priv fn joints(d: Drawing, icon: Icon, w: f64, mut r: Report) {
                     let o = d.marks[j]
                     if j == i || o.dot || o.full || o.width == 0.0 { continue }
                     let gap = centerline_gap(o.path, p)
+                    if !o.halo && covered(d, j, o.path, p) { continue }
                     // A shape in front clears the end away.
                     if o.halo { if gap < w * 1.5 { best = 0.0 } } else { best = std.f64.min(best, gap) }
                 }
@@ -289,7 +297,7 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
     for look in looks {
         let at: (u64, u64) = (0, 0)
         if look is .Outline {
-            at = (compare(mut r, c, outline.path.cover(m, QA_SIZE, QA_SIZE)), outline.loose)
+            at = (sure(compare(mut r, c, outline.path.cover(m, QA_SIZE, QA_SIZE)), plain, outline.path, unit), outline.loose)
             first = at
             r.path = outline.path.svg(2)
         } else {
@@ -301,7 +309,7 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
                 let plies = d.ink_plies(.None)
                 let folded = fold(plies, mut bench)
                 let have = folded.path.cover(m, QA_SIZE, QA_SIZE)
-                at = (compare(mut r, stack_cover(plies, m, QA_SIZE, QA_SIZE), have), folded.loose)
+                at = (sure(compare(mut r, stack_cover(plies, m, QA_SIZE, QA_SIZE), have), plies, folded.path, unit), folded.loose)
                 if look is .Filled {
                     r.fills = folded.path.svg(2) != r.path
                     if ink_box(have).is_empty() { blank = true }
@@ -377,20 +385,34 @@ priv fn overlap(a: Vec<f32>, b: Vec<f32>) -> f32 {
 }
 
 /// Counts the pixels where two covers part, and keeps the widest gap.
-///
-/// Layers whose edges lie on each other cover an edge pixel twice, so a stack may read darker there
-/// than the one path does. That is only counted where the path has no ink at all.
 priv fn compare(mut r: Report, want: Cover, have: Cover) -> u64 {
     let worst: f32 = 0.0
     let odd: u64 = 0
     for i in 0..want.px.len() {
         let gap = (want.px[i] - have.px[i]).abs()
-        if want.px[i] > have.px[i] && have.px[i] > 0.15 { continue }
         if gap > 0.35 { odd += 1 }
         worst = std.f32.max(worst, gap)
     }
     r.worst = std.f64.max(r.worst, worst.to_f64())
     odd
+}
+
+/// Looks again four times as close when pixels part. Layers that meet inside a pixel blend differently from
+/// one path, which leaves a trail one pixel thin at any size. A real difference has an inside.
+priv fn sure(odd: u64, plies: Vec<Ply>, path: Path, unit: f64) -> u64 {
+    if odd <= 2 { return odd }
+    let m = Affine { a: unit * 4.0, d: unit * 4.0 }
+    let n = QA_SIZE * 4
+    let want = stack_cover(plies, m, n, n)
+    let have = path.cover(m, n, n)
+    let parted = [(want.px[i] - have.px[i]).abs() > 0.35 for i in 0..n * n]
+    for y in 1..n - 1 {
+        for x in 1..n - 1 {
+            let i = y * n + x
+            if parted[i] && parted[i - 1] && parted[i + 1] && parted[i - n] && parted[i + n] { return odd }
+        }
+    }
+    0
 }
 
 /// Whether nothing in a drawing belongs to one look only.

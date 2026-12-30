@@ -412,18 +412,36 @@ priv fn winding(shape: Vec<Vec<Pt>>, p: Pt) -> i64 {
     n
 }
 
-priv fn edge_distance(shape: Vec<Vec<Pt>>, p: Pt) -> f64 {
+priv fn edge_distance(shape: Vec<Vec<Pt>>, p: Pt) -> f64 { edge_point(shape, p).1 }
+
+/// The nearest point of the outline to `p`, and how far away it is.
+priv fn edge_point(shape: Vec<Vec<Pt>>, p: Pt) -> (Pt, f64) {
     let best: f64 = 1000000.0
+    let at = p
     for pts in shape {
         for i in 0..pts.len() {
             let a = pts[i]
             let ab = pts[if i + 1 == pts.len() { 0 } else { i + 1 }].sub(a)
             let t = std.f64.clamp(p.sub(a).dot(ab) / std.f64.max(ab.dot(ab), 0.000000000001), 0.0, 1.0)
-            best = std.f64.min(best, p.dist(a.add(ab.mul(t))))
+            let q = a.add(ab.mul(t))
+            if p.dist(q) < best {
+                best = p.dist(q)
+                at = q
+            }
         }
     }
-    best
+    (at, best)
 }
+
+/// How far `p` is from the edge of region `i`. An edge that a later region covers is not there to be near.
+priv fn edge_near(regions: [Region], i: u64, p: Pt) -> f64 {
+    let (at, far) = edge_point(regions[i].shape, p)
+    for j in i + 1..regions.len() { if !regions[j].ink && winding(regions[j].shape, at) != 0 { return 1000000.0 } }
+    far
+}
+
+/// The outline of a shape as a region. A line that encloses nothing has no edge.
+priv fn ground(p: Path, ink: bool) -> Region { Region { shape: outline_points(Path { contours: [c.clone() for c in p.shut().contours if c.shut().area().abs() > 0.001] }), ink } }
 
 /// A region the filled look has inked or cleared so far.
 priv struct Region { shape: Vec<Vec<Pt>>, ink: bool }
@@ -447,7 +465,7 @@ priv fn infer(m: Mark, regions: [Region], width: f64) -> Role {
             for i in 0..=8u64 {
                 let p = s.at(i.to_f64() / 8.0)
                 let near = false
-                for r in regions { if edge_distance(r.shape, p) < width * 0.55 { near = true } }
+                for i in 0..regions.len() { if edge_near(regions, i, p) < width * 0.55 { near = true } }
                 if near { continue }
                 if is_inked(regions, p) { within += 1 } else { outside += 1 }
             }
@@ -464,7 +482,7 @@ priv fn infer(m: Mark, regions: [Region], width: f64) -> Role {
 }
 
 priv fn stops_at(regions: Vec<Region>, p: Pt, width: f64) -> bool {
-    for r in regions { if r.ink && edge_distance(r.shape, p) < width * 0.75 { return true } }
+    for i in 0..regions.len() { if regions[i].ink && edge_near(regions.view_of(), i, p) < width * 0.75 { return true } }
     false
 }
 
@@ -487,8 +505,24 @@ priv fn centerline_gap(path: Path, p: Pt) -> f64 {
     best
 }
 
+/// The way a cut that stops at `p` leaves the shape: straight on, or sideways when it arrives along the edge,
+/// as the rim of a cylinder does. A straight line along an edge stays where it ends.
+priv fn way_out(regions: Vec<Region>, p: Pt, dir: Pt, width: f64, curved: bool) -> Pt {
+    for i in 0..regions.len() {
+        if !regions[i].ink || edge_near(regions.view_of(), i, p) >= width * 0.75 { continue }
+        if edge_near(regions.view_of(), i, p.add(dir.mul(width))) < width * 0.25 && edge_near(regions.view_of(), i, p.add(dir.mul(width * 0.5))) < width * 0.2 {
+            let side = dir.normal()
+            let left = winding(regions[i].shape, p.add(side.mul(width))) != 0
+            let right = winding(regions[i].shape, p.sub(side.mul(width))) != 0
+            return if !curved || left == right { Pt {} } else if right { side } else { side.mul(-1.0) }
+        }
+    }
+    dir
+}
+
 /// How far a cut of radius `r` may run on from `p` before it nicks a layer it does not meet yet.
 priv fn room(d: Drawing, p: Pt, dir: Pt, width: f64, r: f64, gap: f64) -> f64 {
+    if dir.len() == 0.0 { return 0.0 }
     let far = width
     for s in d.ink {
         let m = d.marks[s.mark]
@@ -516,7 +550,8 @@ priv fn room(d: Drawing, p: Pt, dir: Pt, width: f64, r: f64, gap: f64) -> f64 {
 }
 
 /// Runs the ends of a cut of radius `r` past the silhouette when they stop at it, so no sliver is left.
-priv fn reach(p: Path, d: Drawing, regions: Vec<Region>, width: f64, r: f64, gap: f64) -> Path {
+/// `onward` cuts take over from the outline, and go straight on.
+priv fn reach(p: Path, d: Drawing, regions: Vec<Region>, width: f64, r: f64, gap: f64, onward: bool) -> Path {
     let out = Path {}
     for c in p.contours {
         let k = c.clone()
@@ -524,11 +559,11 @@ priv fn reach(p: Path, d: Drawing, regions: Vec<Region>, width: f64, r: f64, gap
             let last = c.segs[c.segs.len() - 1]
             let first = c.segs[0]
             let tail = stops_at(regions, last.d, width)
-            let on = last.heading(true)
+            let on = if onward { last.heading(true) } else { way_out(regions, last.d, last.heading(true), width, !last.line) }
             let end = last.d.add(on.mul(if tail { room(d, last.d, on, width, r, gap) } else { 0.0 }))
             if tail { k.segs.push(Seg.straight(last.d, end)) }
             if stops_at(regions, first.a, width) {
-                let back = first.heading(false).mul(-1.0)
+                let back = if onward { first.heading(false).mul(-1.0) } else { way_out(regions, first.a, first.heading(false).mul(-1.0), width, !first.line) }
                 k.segs = []
                 k.segs.push(Seg.straight(first.a.add(back.mul(room(d, first.a, back, width, r, gap))), first.a))
                 for s in c.segs { k.segs.push(s) }
@@ -698,8 +733,8 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
         let knocked = !(style.look is .Filled) && !m.halo && !m.full && inside(m, solids, lw)
         if style.look is .Outline {
             if knocked { d.ink.push(Stroke { mode: .Cut, paint: within_paint(m), width: lw, mark: i }) } else if shows_line(m) { d.ink.push(line_look(m, i, lw, fam.gap)) }
-            if m.halo && m.path.is_closed() { solids.push(Region { shape: outline_points(m.path), ink: false }) }
-            if m.full && !m.halo { solids.push(Region { shape: outline_points(m.path.shut()), ink: true }) }
+            if m.halo && m.path.is_closed() { solids.push(ground(m.path, false)) }
+            if m.full && !m.halo { solids.push(ground(m.path, true)) }
             d.marks.push(move m)
             continue
         }
@@ -707,14 +742,14 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
             if floors[m.front] == std.u64.MAX { floors[m.front] = regions.len() }
             // A halo clears whatever its layer covers.
             if role is .Body || m.dot || m.path.is_closed() {
-                regions.push(Region { shape: outline_points(m.path.shut()), ink: false })
+                regions.push(ground(m.path, false))
             }
         } else if role is .Auto {
-            role = infer(m, regions.view_of()[floors[m.front]..], lw)
+            role = infer(m, regions.view_of()[floors[m.front]..], if lw == 0.0 { w } else { lw })
         }
         if style.look is .Duo {
-            if m.halo && m.path.is_closed() { solids.push(Region { shape: outline_points(m.path), ink: false }) }
-            if m.full && !m.halo { solids.push(Region { shape: outline_points(m.path.shut()), ink: true }) }
+            if m.halo && m.path.is_closed() { solids.push(ground(m.path, false)) }
+            if m.full && !m.halo { solids.push(ground(m.path, true)) }
             if knocked {
                 d.ink.push(Stroke { mode: .Cut, paint: within_paint(m), width: lw, mark: i })
             } else if shows_line(m) { d.ink.push(line_look(m, i, lw, fam.gap)) }
@@ -742,16 +777,16 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
                     // One that meets the edge parts two solids, and needs less than a line that is read by itself.
                     // Only what lies in the same front counts. A sign on a badge knows nothing of the shape behind it.
                     let near = [regions[j].clone() for j in std.num.min(floors[m.front], regions.len())..regions.len()]
-                    let parts = !m.full && meets_edge(m.path, near, lw)
+                    let parts = !m.full && (meets_edge(m.path, near, lw) || meets_line(all, at, lw, style.look))
                     let cw = if follows_edge(m.path, near, lw) { lw + 0.1 } else if parts { std.f64.min(lw, w * m.width * fam.cut) } else { lw }
-                    if !m.full { m.path = reach(m.path, d, near, lw, cw * 0.5, fam.gap) }
+                    if !m.full { m.path = reach(m.path, d, near, lw, cw * 0.5, fam.gap, carries_on(all, at, w)) }
                     d.ink.push(Stroke { mode: .Cut, paint: within_paint(m), width: cw, mark: i })
                 }
                 .Invert => d.ink.push(Stroke { mode: .Invert, paint: within_paint(m), width: lw, mark: i })
                 _ => if shows_line(m) { d.ink.push(Stroke { mode: .Add, paint: paint_for(m, m.full), width: lw, mark: i }) }
             }
         }
-        if !m.halo && (role is .Body | .Hole) { regions.push(Region { shape: outline_points(m.path.shut()), ink: role is .Body }) }
+        if !m.halo && (role is .Body | .Hole) { regions.push(ground(m.path, role is .Body)) }
         m.role = role
         d.marks.push(move m)
     }
@@ -772,15 +807,37 @@ priv fn details(all: Vec<Mark>, look: Look, fam: Family, w: f64) -> Vec<f64> {
         if m.only is .Some(k) && k != look { continue }
         if m.halo { continue }
         if m.path.is_closed() {
-            if !m.dot { bodies.push(Region { shape: outline_points(m.path), ink: true }) }
+            if !m.dot { bodies.push(ground(m.path, true)) }
             continue
         }
         if m.width != 1.0 || m.full || m.role is .Line | .Body | .Invert || !inside(m, bodies, w) { continue }
+        if carries_on(all, i, w) { continue }
         found.push(i)
         for c in m.path.contours { lines += c.segs.len() }
     }
     for i in found { out[i] = if lines > 4 { fam.detail } else { (1.0 + fam.detail) * 0.5 } }
     out
+}
+
+/// Whether a line takes over from an outline, as the gap between two fingers does. It is as heavy as what it goes on from.
+priv fn carries_on(all: Vec<Mark>, at: u64, w: f64) -> bool {
+    for c in all[at].path.contours {
+        if c.closed || c.segs.is_empty() { continue }
+        let last = c.segs[c.segs.len() - 1]
+        for end in [(c.segs[0].a, c.segs[0].heading(false)), (last.d, last.heading(true).mul(-1.0))] {
+            for i in 0..all.len() {
+                let o = all[i]
+                if i == at || o.halo || o.dot || !o.path.is_closed() { continue }
+                for k in o.path.contours {
+                    for s in k.segs {
+                        if s.a.dist(end.0) < w * 0.3 && s.heading(false).dot(end.1) < -0.985 { return true }
+                        if s.d.dist(end.0) < w * 0.3 && s.heading(true).dot(end.1) > 0.985 { return true }
+                    }
+                }
+            }
+        }
+    }
+    false
 }
 
 /// Whether a mark lies wholly on the given shapes.
@@ -796,6 +853,21 @@ priv fn meets_edge(p: Path, regions: Vec<Region>, width: f64) -> bool {
     false
 }
 
+/// Whether a line ends on another open line in the same front. Both are then cut equally wide, or the end would poke through.
+priv fn meets_line(all: Vec<Mark>, at: u64, width: f64, look: Look) -> bool {
+    for c in all[at].path.contours {
+        if c.closed || c.segs.is_empty() { continue }
+        for p in [c.segs[0].a, c.segs[c.segs.len() - 1].d] {
+            for i in 0..all.len() {
+                let o = all[i]
+                if i == at || o.halo || o.dot || o.full || o.front != all[at].front || o.path.is_closed() || (o.only is .Some(k) && k != look) { continue }
+                if centerline_gap(o.path, p) < width * 0.3 { return true }
+            }
+        }
+    }
+    false
+}
+
 /// Whether a cut runs along the edge of a solid, or touches it from inside. It then takes the whole
 /// line that marks the edge and a hair more, or a sliver of it would stay.
 priv fn follows_edge(p: Path, regions: Vec<Region>, width: f64) -> bool {
@@ -804,7 +876,7 @@ priv fn follows_edge(p: Path, regions: Vec<Region>, width: f64) -> bool {
             for i in 0..5u64 {
                 if i == 0 && !c.closed { continue }
                 let at = s.at(i.to_f64() * 0.2)
-                for r in regions { if r.ink && edge_distance(r.shape, at) < width * 0.15 { return true } }
+                for k in 0..regions.len() { if regions[k].ink && edge_near(regions.view_of(), k, at) < width * 0.15 { return true } }
             }
         }
     }
