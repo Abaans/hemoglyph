@@ -1566,13 +1566,13 @@ icon running in=sport tags=run,jog,sprint,athlete fit=auto
   circle 15.9 4 1.9 full w=0
   path M12.82 9.01L11.18 12.79 line w=2
   path M11 13.2L14.4 16.2 13.2 21 line r=.5 w=1.4
-  key turn 0:0 .5:52 1:0 ease=sine about=11,13.2
+  key turn 0:0 .5:18 1:0 ease=sine about=11,13.2
   path M11 13.2L8.9 17.8H4.4 line r=.5 w=1.4
-  key turn 0:0 .5:-52 1:0 ease=sine about=11,13.2
+  key turn 0:0 .5:-18 1:0 ease=sine about=11,13.2
   path M13 8.6L8.8 7.3 6 9.9 line r=.5 w=1.4
-  key turn 0:0 .5:-52 1:0 ease=sine about=13,8.6
+  key turn 0:0 .5:-18 1:0 ease=sine about=13,8.6
   path M13 8.6L15.4 11.4 19 11.6 line r=.5 w=1.4
-  key turn 0:0 .5:52 1:0 ease=sine about=13,8.6
+  key turn 0:0 .5:18 1:0 ease=sine about=13,8.6
 
 icon carabiner in=sport tags=climbing,clip,hook,mountaineering
   motion 2000

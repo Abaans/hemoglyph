@@ -1020,13 +1020,13 @@ icon charity-run in=society tags=fun-run,fundraiser,marathon,race,sponsored-run 
   path M12.8 8.9L10.9 12.6 line w=2.1
   key y 0:0 .25:-.7 .5:0 .75:-.7 1:0 ease=sine
   path M10.7 13L14.4 15 13.6 19.5 line r=.5 w=1.4
-  key turn 0:0 .5:52 1:0 ease=sine about=10.7,13
+  key turn 0:0 .5:18 1:0 ease=sine about=10.7,13
   path M10.7 13L8.6 16.8 4.4 17.2 line r=.5 w=1.4
-  key turn 0:0 .5:-48 1:0 ease=sine about=10.7,13
+  key turn 0:0 .5:-18 1:0 ease=sine about=10.7,13
   path M13 8.6L9 8.2 6.8 11.2 line r=.5 w=1.4
-  key turn 0:0 .5:-60 1:0 ease=sine about=13,8.6
+  key turn 0:0 .5:-18 1:0 ease=sine about=13,8.6
   path M13 8.6L15.4 11.6 18.8 10.4 line r=.5 w=1.4
-  key turn 0:0 .5:60 1:0 ease=sine about=13,8.6
+  key turn 0:0 .5:18 1:0 ease=sine about=13,8.6
   path M4.75 7.75c-1.9-1.25-2.6-2-2.6-3a1.35 1.35 0 0 1 2.6-.5 1.35 1.35 0 0 1 2.6.5c0 1-.7 1.75-2.6 3z full w=0
   play beat by=.8
 
