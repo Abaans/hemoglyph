@@ -440,8 +440,8 @@ A file with lines that cannot be read is never rewritten, because saving would d
 | `apply LIB [--into FILE] [--strict] [--dry-run] [--force]` | Adds or replaces icons and parts from stdin. `--strict` turns away warnings too. |
 | `remove LIB ICON...` | Removes icons or parts nothing else uses. |
 | `rename LIB FROM TO` | Renames an icon or part, and updates every `use`. |
-| `render LIB ICON [-o FILE] [--format] [--look] [--weight] [--size] [--color] [--fps] [--expand]` | Writes one file, or text to stdout. |
-| `build LIB [-o DIR] [--formats] [--looks] [--weights] [--sizes] [--only] [--fps] [--expand]` | Writes everything, in parallel, with a manifest. |
+| `render LIB ICON [-o FILE] [--format] [--look] [--weight] [--size] [--color] [--fps] [--play] [--expand]` | Writes one file, or text to stdout. |
+| `build LIB [-o DIR] [--formats] [--looks] [--weights] [--sizes] [--only] [--fps] [--play] [--expand]` | Writes everything, in parallel, with a manifest. |
 | `sheet LIB [-o FILE] [--only] [--looks] [--weight] [--size] [--columns] [--skip] [--limit] [--moments N] [--dark]` | Draws a labelled overview. `--moments` draws only icons that move, each at rest and at that many moments of its motion. |
 | `import LIB SVG... [--group WORD] [--into FILE]` | Turns SVG files into editable recipes. |
 | `fmt LIB [--check]` | Rewrites files in their canonical form. |
@@ -455,10 +455,13 @@ Every verb takes `--json`, and `hemoglyph VERB --help` lists its options.
 
 A plain SVG keeps live strokes where it can, so its `stroke-width` can still be changed. `--expand` folds them into one filled path. `--format path` prints that path's data alone.
 
+`--play` says when a `motion` file moves. `loop` never stops. `hover` moves while the pointer or the keyboard focus is on the icon, or on the link or button around it. `press` moves while one of them is held down. Until then the plain drawing shows. Put the SVG inline in the page for this, because a browser sends no pointer to an `<img>`.
+
 ```sh
 hemoglyph render icons.gly bell > bell.svg
 hemoglyph render icons.gly bell --look filled --weight bold --expand -o bell-filled.svg
 hemoglyph render icons.gly bell --format png --size 256 --color ff0055 -o bell.png
+hemoglyph render icons.gly bell --format motion --play hover -o bell-hover.svg
 ```
 
 ### build

@@ -11,6 +11,8 @@ pub struct Plan {
     pub sizes: Vec<u64> = [96]
     pub expand: bool = false
     pub fps: u64 = 30
+    /// When the `motion` files move.
+    pub play: hemoglyph.Cue = .Loop
 }
 
 priv fn Plan.has(p: Plan, f: str) -> bool { p.formats.contains(f) }
@@ -110,7 +112,7 @@ priv fn one(l: hemoglyph.Library, icon: hemoglyph.Icon, kinds: Vec<(hemoglyph.Lo
             match f {
                 "svg" => put(mut d, "${p.out}/svg/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, hemoglyph.SvgOptions { expand: p.expand, digits: l.family.digits })))
                 "png" => for s in p.sizes { put(mut d, "${p.out}/png/$dir-$s/${icon.name}.png", drawing.cover(s, .None).canvas(ink).png()) }
-                "motion" if icon.moves() => put(mut d, "${p.out}/motion/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, hemoglyph.SvgOptions { motion: true, digits: l.family.digits })))
+                "motion" if icon.moves() => put(mut d, "${p.out}/motion/$dir/${icon.name}.svg", std.bytes.of_str(drawing.svg(icon, look, hemoglyph.SvgOptions { motion: true, play: p.play, digits: l.family.digits })))
                 "lottie" if icon.moves() => put(mut d, "${p.out}/lottie/$dir/${icon.name}.json", std.bytes.of_str(drawing.lottie(icon, 240)))
                 "apng" if icon.moves() => for s in p.sizes { put(mut d, "${p.out}/apng/$dir-$s/${icon.name}.png", drawing.apng(icon, s, p.fps, ink)) }
                 "sprite" => {

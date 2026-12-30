@@ -12,7 +12,7 @@ Hemoglyph draws icons from short text recipes. You draw an icon once, as lines o
 
 There is a native Mac app for humans and a command for agents. Both use the same engine and the same files, so you can fix by hand what an agent drew, and the other way round.
 
-It comes with **1,618 icons**, 349 of them animated. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 2.8 MB download.
+It comes with **1,618 icons**, 349 of them animated so far. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 2.8 MB download.
 
 ![One recipe drawn in three looks and three weights](docs/images/looks.svg)
 
@@ -74,7 +74,7 @@ The picture above is one SVG file made from the engine's own exports. It respect
 | Export | What you get |
 | --- | --- |
 | `svg` | Live strokes, or one clean outline with `--expand` |
-| `motion` | Animated SVG with CSS, no script |
+| `motion` | Animated SVG with CSS, no script. `--play hover` or `--play press` makes it answer to the pointer |
 | `png`, `apng` | Still and animated pixels at any size |
 | `lottie` | Lottie JSON |
 | `sprite` | One SVG file with a symbol for each icon |
@@ -114,7 +114,7 @@ The 1,618 icons are different drawings. Looks and weights are never counted as i
 
 ## Limits
 
-- This is version 0.3. The recipe language may still change.
+- This is version 0.4. The recipe language may still change.
 - SVG import skips style sheets, masks and gradients, and says so.
 - The library leaves out logos and brand marks.
 - Some drawings are weaker than others. [Tell us which](https://github.com/Abaans/hemoglyph/issues/new?template=icon.yml).

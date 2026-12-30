@@ -1,7 +1,7 @@
 /// The `hemoglyph` command: files, threads and exit codes around the engine.
 Package {
     name: "hemoglyph.cli"
-    version: "0.3.1"
+    version: "0.4.0"
     entry: "hemoglyph.cli.main"
     caps: [.Env, .Fs, .Stdio, .Scheduler]
     deps: [

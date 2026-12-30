@@ -2,7 +2,7 @@
 /// and exits 0 when it did the work, 1 when the recipes have errors, 2 when it could not run.
 namespace hemoglyph.cli
 
-pub const VERSION: str = "0.3.1"
+pub const VERSION: str = "0.4.0"
 
 /// Make, check and export icon libraries.
 @derive(cli.Command)
@@ -149,6 +149,8 @@ pub struct RenderOpts {
     color: str = "000000",
     @cli.Command(value_name: "N", help: "Frames per second for apng")
     fps: u64 = 30,
+    @cli.Command(value_name: "CUE", help: "When a motion svg moves: loop, hover or press")
+    play: str = "loop",
     @cli.Command(help: "Fold live strokes into filled outlines")
     expand: bool = false,
     @cli.Command(help: "Describe the file, or carry text formats in `body`")
@@ -173,6 +175,8 @@ pub struct BuildOpts {
     only: Option<str>,
     @cli.Command(value_name: "N")
     fps: u64 = 30,
+    @cli.Command(value_name: "CUE", help: "When a motion svg moves: loop, hover or press")
+    play: str = "loop",
     @cli.Command(help: "Fold live strokes into filled outlines")
     expand: bool = false,
     json: bool = false,
@@ -694,6 +698,11 @@ priv fn hex(s: str) -> hemoglyph.Ink fails { hemoglyph.store.Refused } {
     hemoglyph.Ink { r: v[0] * 16 + v[1], g: v[2] * 16 + v[3], b: v[4] * 16 + v[5] }
 }
 
+priv fn cue_of(s: str) -> hemoglyph.Cue fails { hemoglyph.store.Refused } {
+    let .Some(c) = hemoglyph.cue_named(s) else { fail refuse("`$s` is not a cue; use loop, hover or press") }
+    c
+}
+
 priv fn render(o: RenderOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { hemoglyph.store.Refused, Faulty } {
     let p = hemoglyph.store.open(o.library)?
     let l = p.library
@@ -716,7 +725,7 @@ priv fn render(o: RenderOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { 
     let digits = l.family.digits
     let body = match o.format {
         "svg" => std.bytes.of_str(d.svg(icon, look, hemoglyph.SvgOptions { expand: o.expand, size: o.size, digits }))
-        "motion" => std.bytes.of_str(d.svg(icon, look, hemoglyph.SvgOptions { motion: true, size: o.size, digits }))
+        "motion" => std.bytes.of_str(d.svg(icon, look, hemoglyph.SvgOptions { motion: true, play: cue_of(o.play)?, size: o.size, digits }))
         "path" => std.bytes.of_str("${hemoglyph.fold_all(d.ink_plies(.None)).path.svg(digits)}\n")
         "png" => d.cover(size, .None).canvas(ink).png()
         "apng" => d.apng(icon, size, o.fps, ink)
@@ -753,7 +762,7 @@ priv fn build(o: BuildOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
     if o.fps == 0 || o.fps > 120 { fail refuse("fps must be from 1 to 120") }
     let weights = items(o.weights ?? "")
     if weights.len() == 1 && weights[0] == "all" { weights = [x.name.clone() for x in l.family.weights] }
-    let plan = hemoglyph.store.Plan { out: o.out.clone(), looks: looks_of(o.looks)?, weights, formats, sizes: numbers_of(o.sizes)?, expand: o.expand, fps: o.fps }
+    let plan = hemoglyph.store.Plan { out: o.out.clone(), looks: looks_of(o.looks)?, weights, formats, sizes: numbers_of(o.sizes)?, expand: o.expand, fps: o.fps, play: cue_of(o.play)? }
     if l.icons.is_empty() { fail refuse("`${o.library}` holds no icons; add some with `hemoglyph apply`") }
     let only = picked(p, o.only)?
     let bad = [f.clone() for f in p.findings if f.level is .Error]

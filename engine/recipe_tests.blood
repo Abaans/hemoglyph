@@ -95,6 +95,18 @@ test "motion passes through its keys and rests where the recipe drew it" {
     assert s.contains("rotate(90deg)") && s.contains("transform-origin:12px 12px") && s.contains("prefers-reduced-motion")
 }
 
+test "an interactive icon rests until its cue" {
+    let l = one("  rect 4 4 16 16 2\n  play pulse\n")
+    let i = l.icons[0]
+    let d = l.draw(i, l.family.style(.Outline, 1.5))
+    let id = "g-${i.name}-outline"
+    let hover = d.svg(i, .Outline, SvgOptions { motion: true, play: .Hover })
+    assert hover.contains("class=\"$id\"") && hover.contains(".$id:not(:hover,:focus-visible,") && hover.contains(":is(.$id-0){animation:none}")
+    let press = d.svg(i, .Outline, SvgOptions { motion: true, play: .Press })
+    assert press.contains(":not(:active,") && !press.contains(":hover")
+    assert !d.svg(i, .Outline, SvgOptions { motion: true }).contains(":not(")
+}
+
 test "moving cutouts stay holes" {
     let l = one("  rect 4 4 16 16 2\n  circle 12 12 3\n  play pulse\n")
     let i = l.icons[0]

@@ -2,7 +2,7 @@
 /// It never touches the host. The CLI and the studio both call this package.
 Package {
     name: "hemoglyph"
-    version: "0.3.1"
+    version: "0.4.0"
     caps: []
     deps: [
         Dep { name: "xml", source: .Blood, caps: [] }

@@ -156,6 +156,21 @@ pub fn Path.svg(p: Path, digits: u64) -> str {
     std.text.from_utf8_lossy(q.out)
 }
 
+/// When an animated SVG moves.
+@derive(Copy)
+pub enum Cue {
+    /// All the time.
+    Loop
+    /// While the pointer or the keyboard focus is on it, or on the button or link around it.
+    Hover
+    /// While it, or the button or link around it, is held down.
+    Press
+}
+
+pub fn cue_named(s: str) -> Option<Cue> {
+    match s { "loop" => .Some(.Loop), "hover" => .Some(.Hover), "press" => .Some(.Press), _ => .None }
+}
+
 @derive(Copy)
 pub struct SvgOptions {
     /// Fold everything into filled outlines, even where live strokes would do.
@@ -164,6 +179,7 @@ pub struct SvgOptions {
     pub size: Option<u64> = .None
     /// Include the motion, when the icon has one.
     pub motion: bool = false
+    pub play: Cue = .Loop
     pub digits: u64 = 2
 }
 
@@ -187,7 +203,10 @@ pub fn Drawing.svg(d: Drawing, icon: Icon, look: Look, o: SvgOptions) -> str {
     let g = short(d.grid, 2)
     let px = match o.size { .Some(n) => "$n", .None => g.clone() }
     let head = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"$px\" height=\"$px\" viewBox=\"0 0 $g $g\""
-    if o.motion && icon.moves() { return "$head fill=\"currentColor\">${motion_body(d, icon, look, o)}</svg>\n" }
+    if o.motion && icon.moves() { 
+        let root = match o.play { .Loop => "", _ => " class=\"${motion_id(icon, look)}\"" }
+        return "$head$root fill=\"currentColor\">${motion_body(d, icon, look, o)}</svg>\n"
+    }
     let tint = ""
     if !d.tint.is_empty() {
         let f = fold_all(d.tint_plies(.None))
@@ -222,6 +241,7 @@ priv struct Sheet {
     clips: Vec<str> = []
     timing: str
     seconds: f64
+    play: Cue = .Loop
 }
 
 /// An ease as CSS spells it.
@@ -266,6 +286,9 @@ priv fn Sheet.css(s: Sheet) -> str {
         out = "$out@keyframes $n${s.rules[i][0..cut + 1]}.$n{animation:$n ${s.rules[i][cut + 2..]}}"
         all = if i == 0 { ".$n" } else { "$all,.$n" }
     }
+    // Off cue nothing is animated, so the plain drawing shows.
+    let states = match s.play { .Loop => "", .Hover => ":hover,:focus-visible", .Press => ":active" }
+    if !states.is_empty() { out = "$out.${s.id}:not($states,:is(a,button,label,summary,[role=button]):is($states) *) :is($all){animation:none}" }
     "<style>$out@media(prefers-reduced-motion:reduce){$all{animation:none}}</style>"
 }
 
@@ -358,9 +381,11 @@ priv fn strokes_body(d: Drawing, strokes: Vec<Stroke>, icon: Icon, o: SvgOptions
     "<mask id=\"$mask_id\" maskUnits=\"userSpaceOnUse\" x=\"0\" y=\"0\" width=\"$g\" height=\"$g\">$out</mask><path mask=\"url(#$mask_id)\" d=\"M0 0h${g}v${g}H0z\"/>"
 }
 
+priv fn motion_id(icon: Icon, look: Look) -> str { "g-${icon.name}-${look.name()}" }
+
 priv fn motion_body(d: Drawing, icon: Icon, look: Look, o: SvgOptions) -> str {
     let ms = icon.motion_ms.to_f64()
-    let sheet = Sheet { id: "g-${icon.name}-${look.name()}", timing: "${short(ms / 1000.0, 3)}s ${if icon.once { "both" } else { "infinite" }}", seconds: ms / 1000.0 }
+    let sheet = Sheet { id: motion_id(icon, look), play: o.play, timing: "${short(ms / 1000.0, 3)}s ${if icon.once { "both" } else { "infinite" }}", seconds: ms / 1000.0 }
     let tint = if d.tint.is_empty() { "" } else { "<g opacity=\".2\">${strokes_body(d, d.tint, icon, o, "${sheet.id}-t", mut sheet)}</g>" }
     let ink = strokes_body(d, d.ink, icon, o, "${sheet.id}-m", mut sheet)
     "${sheet.css()}${sheet.windows()}$tint$ink"
