@@ -999,12 +999,18 @@ icon tab-bar in=layout tags=navigation,mobile,bottom
   key scale 0:1 .44:1 .52:1.6:out .66:1.6 .74:1 1:1:sine
 
 icon toast in=layout tags=snackbar,notice,message
-  motion 2200
-  key y 0:0 .1:0 .24:4:in .3:4 .48:-.75:out .58:0:sine 1:0
-  rect 2.75 7 18.5 10 3
-  line 6.5 12.25 8.25 14 11.25 10.25
-  key draw 0:1 .1:1 .22:2:in .44:0:hold .66:1:out 1:1
-  line 14.25 12 17.5 12
+  motion 3000
+  path M22 10V5A2 2 0 0 0 20 3H4A2 2 0 0 0 2 5V18a2 2 0 0 0 2 2H6 line
+  line 2 7.25 22 7.25 line
+  rect 7.5 13 15 7.5 1.75 full
+  key y 0:1.25 .15:0:out 1:0
+  key fade 0:0 .1:1 .92:1 1:0
+  path M10 16.75l1.5 1.5 2.75-3 cut
+  key y 0:1.25 .15:0:out 1:0
+  key fade 0:0 .1:1 .92:1 1:0
+  line 17 16.75 19.75 16.75 cut
+  key y 0:1.25 .15:0:out 1:0
+  key fade 0:0 .1:1 .92:1 1:0
 
 icon align-objects-center in=layout tags=objects,middle,arrange
   motion 2000
@@ -1149,11 +1155,19 @@ icon divider in=layout tags=separator,rule,section
   key y 0:0 .1:0 .28:-1:sine .36:-1 .52:.75:out .66:0:sine 1:0
 
 icon scrollbar in=layout tags=scroll,track,overflow
-  motion 2400
-  rect 3.5 3.5 17 17 2.5
-  line 14.75 3.5 14.75 20.5
-  line 17.6 7.25 17.6 11
-  key y 0:0 .16:3:out .3:3 .46:6:out .64:6 .9:0 1:0
+  motion 2600
+  line 2.25 5.5 11.5 5.5 line
+  key y 0:0 .35:-1 .5:-1 .8:0 1:0
+  line 2.25 10 11.5 10 line
+  key y 0:0 .35:-1 .5:-1 .8:0 1:0
+  line 2.25 14.5 11.5 14.5 line
+  key y 0:0 .35:-1 .5:-1 .8:0 1:0
+  line 2.25 19 8 19 line
+  key y 0:0 .35:-1 .5:-1 .8:0 1:0
+  rect 15.5 2.25 6 19.5 2
+  path M17 6.25L18.5 4.5 20 6.25M17 17.75l1.5 1.75 1.5-1.75
+  rect 17.25 8.75 2.5 4 1 full w=0
+  key y 0:0 .35:2.5 .5:2.5 .8:0 1:0
 
 icon placeholder in=layout tags=wireframe,empty,image
   motion 2200

@@ -214,15 +214,16 @@ icon donut-box in=food tags=doughnuts,dozen,takeaway,bakery,pack fit=auto
 
 icon brownie in=food tags=chocolate,fudge,square,baked,dessert fit=auto
   motion 2200
-  path M5.75 5.5h8.5a3.5 3.5 0 0 0 6.5 3.25v7.75a2.5 2.5 0 0 1-2.5 2.5H5.75a2.5 2.5 0 0 1-2.5-2.5V8a2.5 2.5 0 0 1 2.5-2.5z
-  path M3.25 12c1.45-1 2.9 1 4.4 0s2.9 1 4.35 0 2.9 1 4.35 0 2.95 1 4.4 0
-  line 7 16 8.25 15 held
-  line 11.75 15 12.75 16.25 held
-  line 16.25 15.5 17.5 16 held
-  dot 18.5 4.75 1.1
-  key x 0:0 .05:0 .4:2 .41:0:hold 1:0
-  key y 0:0 .05:0 .4:4.5:fall .41:0:hold 1:0
-  key fade 0:1 .28:1 .4:0 .6:0 .75:1 1:1
+  path M2 8.75L12 4 17.5 6.75C15.5 7.5 15.25 9 17.25 9.5 16.75 10.5 16.25 11 16.25 11.75L12 13.75z full w=0
+  path M2 10.5L11.25 15.1V21L2 16.25z full r=.3 w=0
+  path M12.75 15.1L16.75 13.25C16 15 17.75 15.25 17.25 18L12.75 20.75z full w=0
+  path M6 9l2.75.5 1-2 2.5 1.75 2.25-1.25 cut
+  dot 20 14 1
+  play burst by=1
+  dot 21 18 1
+  play burst by=1 delay=.4
+  dot 18.75 20.5 .8
+  play burst by=1 delay=.7
 
 icon macaron in=food tags=french,almond,cookie,meringue,pastry fit=auto
   motion 2000
@@ -334,13 +335,17 @@ icon souffle in=food tags=french,ramekin,egg,baked,dessert fit=auto
   line 2 12 22 12 cut only=filled w=1.5
 
 icon creme-brulee in=food tags=custard,caramel,ramekin,french,spoon fit=auto
-  motion 2400
-  path M2.75 10.5c0-2.6 4-4.5 9.25-4.5s9.25 1.9 9.25 4.5v4.75c0 2.6-4 4.5-9.25 4.5s-9.25-1.9-9.25-4.5z
-  path M2.75 10.5c0 2.6 4 4.5 9.25 4.5s9.25-1.9 9.25-4.5 only=outline
-  path M2.75 10.5c0 2.6 4 4.5 9.25 4.5s9.25-1.9 9.25-4.5 only=duo
-  path M4.75 13c1.6 1.25 4.2 2 7.25 2s5.65-.75 7.25-2 cut only=filled
-  line 6 10.25 8.75 11 10.5 9 13 11.25 14.75 9.5 18 10.5 r=.2
-  key draw 0:1 .1:1 .16:0:hold .5:1:out 1:1
+  motion 2200
+  path M3 12.5L4.25 20a1.5 1.5 0 0 0 1.5 1.25h12.5A1.5 1.5 0 0 0 19.75 20L21 12.5 line
+  line 7.5 15.75 8 21.25
+  line 12 16.25 12 21.25
+  line 16.5 15.75 16 21.25
+  ellipse 12 12.5 9.25 3.75
+  path M5.5 12.75l3-1 1.75 1.75 3-1.25 line
+  ellipse 15 10.75 2.5 2 full w=0
+  key turn 0:0 .2:9:out .32:0:in .5:5:out .6:0:in 1:0 about=21,2
+  line 15 10.5 21 2 line w=1.5
+  key turn 0:0 .2:9:out .32:0:in .5:5:out .6:0:in 1:0 about=21,2
 
 icon flan in=food tags=pudding,caramel,custard,creme-caramel,wobble fit=auto
   motion 1500
@@ -384,15 +389,14 @@ icon sundae in=food tags=ice-cream,cherry,sauce,glass,dessert fit=auto
   line 8.25 21 15.75 21 line
 
 icon banana-split in=food tags=ice-cream,sundae,boat,dessert,cherry fit=auto
-  motion 2200
-  circle 7.5 9.5 3 body
-  key y 0:0 .1:-1:throw .2:0:fall 1:0
-  circle 16.5 9.5 3 body
-  key y 0:0 .2:0 .3:-1:throw .4:0:fall 1:0
-  circle 12 8 3.5 over
-  key y 0:0 .1:0 .2:-1.25:throw .32:0:fall 1:0
-  path M2.25 9.25c.5 2.25 1.25 3.25 2.25 3.75h15c1-.5 1.75-1.5 2.25-3.75 1.5 5-2.25 9-6.75 9H9c-4.5 0-8.25-4-6.75-9z over
-  line 8.5 20.75 15.5 20.75 line
+  motion 2400
+  play ring by=4 about=12,21.75
+  circle 6.75 8 2.75
+  circle 17.25 8 2.75
+  circle 12 6.9 3.4 over
+  dot 12 2 1.4
+  path M.9 9.75L2.5 8.75C4 13 7.5 14 12 14S20 13 21.5 8.75L23.1 9.75C22.5 14.75 18 17 12 17S1.5 14.75 .9 9.75z full over r=.3
+  path M5 18.5C6.5 21 9 21.75 12 21.75S17.5 21 19 18.5 line w=1.2
 
 icon churros in=food tags=spanish,cinnamon,fried-dough,chocolate-dip,snack fit=auto
   motion 2600
@@ -409,21 +413,24 @@ icon churros in=food tags=spanish,cinnamon,fried-dough,chocolate-dip,snack fit=a
   path M17.25 14.25h1a2 2 0 0 1 0 4.5h-1.75 line
 
 icon baklava in=food tags=turkish,phyllo,pistachio,honey,layers fit=auto
-  motion 2600
-  path M12 4l9.25 5v6.5L12 20.5l-9.25-5V9z
-  path M2.75 9L12 14l9.25-5
-  path M2.75 12.25L12 17.25l9.25-5
-  key draw 0:1 .1:1 .16:0:hold .6:1:sine 1:1
-  circle 12 9 1.6 full w=0
+  motion 2400
+  path M12 5L22 9.75 12 14.5 2 9.75z r=.5
+  path M2 9.75V15.5L12 20.5 22 15.5V9.75
+  line 6 12 6 17.25
+  line 18 12 18 17.25
+  path M2 12.6L12 17.5 22 12.6 w=.8
+  path M9.5 10.25a1.4 1.4 0 1 1 1.5-2.25 1.5 1.5 0 0 1 2.5 0 1.4 1.4 0 1 1 1 2.25c-1.5 1.25-3.5 1.25-5 0z full w=0
+  key y 0:-3 .28:0:fall 1:0
+  key fade 0:0 .08:1 .94:1 1:0
 
 icon fortune-cookie in=food tags=chinese,message,paper,luck,fold fit=auto
   motion 2600
-  path M2.5 11.75C2.5 5.75 6.75 2.25 12 2.25S21.5 5.75 21.5 11.75C21.5 14.25 19.5 15.5 17.25 14.75C15 14 13 12.25 12 9.75C11 12.25 9 14 6.75 14.75C4.5 15.5 2.5 14.25 2.5 11.75z r=.5 held
-  path M12 9.75C11.75 7.75 10.5 6.25 8.5 5.5 held
-  rect 5 17.5 14 4.5 .5 full w=0
-  key wide 0:1 .08:1 .2:.1:in .3:.1 .6:1:out 1:1 about=12,19.75
-  line 8 19.75 16 19.75 cut w=.9
-  key wide 0:1 .08:1 .2:.1:in .3:.1 .6:1:out 1:1 about=12,19.75
+  path M2 11.5C2 6 6.5 2.25 12 2.25S22 6 22 11.5C22 15.5 18.5 16.75 16.25 14L12 9 7.75 14C5.5 16.75 2 15.5 2 11.5z r=.4
+  path M12 9C13 7 12.5 5.25 11 4.25
+  path M10.25 15.5L21.75 17.75 21 21.75 9.5 19.5z full r=.3 w=0
+  key x 0:0 .3:-1.5 .65:0 1:0
+  line 12 18 18.75 19.35 cut
+  key x 0:0 .3:-1.5 .65:0 1:0
 
 icon gingerbread-man in=food tags=christmas,cookie,holiday,biscuit,person fit=auto
   motion 1800
@@ -443,15 +450,14 @@ icon gingerbread-house in=food tags=christmas,holiday,icing,candy,cookie fit=aut
   key scale 0:1 .15:1.35:sine .3:1:sine 1:1
 
 icon sandwich-cookie in=food tags=cream,chocolate,biscuit,snack,filled fit=auto
-  motion 2200
-  circle 14.75 9.25 6.5 held
-  circle 9.5 14.5 6.75 over apart
-  key x 0:0 .3:-.6:sine .6:-.6 .85:0:sine 1:0
-  key y 0:0 .3:.6:sine .6:.6 .85:0:sine 1:0
-  dot 9.5 11 .75 about=9.5,14.5 repeat=8
-  key x 0:0 .3:-.6:sine .6:-.6 .85:0:sine 1:0
-  key y 0:0 .3:.6:sine .6:.6 .85:0:sine 1:0
-  key turn 0:0 .3:-45:sine .6:-45 .85:0:sine 1:0 about=9.5,14.5
+  motion 2600
+  circle 14.75 9.25 7 full
+  gear 9.25 14.75 7.5 6.75 18 full over w=0
+  key turn 0:0 .35:-40 .75:0 1:0 about=9.25,14.75
+  dot 9.25 14.75 1.5 cut full w=0
+  key turn 0:0 .35:-40 .75:0 1:0 about=9.25,14.75
+  dot 9.25 11 .8 cut full w=0 about=9.25,14.75 repeat=6
+  key turn 0:0 .35:-40 .75:0 1:0 about=9.25,14.75
 
 icon linzer-cookie in=food tags=jam,heart,valentine,biscuit,christmas fit=auto
   motion 1600
@@ -474,10 +480,14 @@ icon cooling-rack in=food tags=cookies,wire,baking,fresh,steam fit=auto
 
 icon mooncake in=food tags=mid-autumn,chinese,festival,pastry,lotus fit=auto
   motion 2200
-  path M8.9 4.52A3.35 3.35 0 0 1 15.1 4.52A3.35 3.35 0 0 1 19.48 8.9A3.35 3.35 0 0 1 19.48 15.1A3.35 3.35 0 0 1 15.1 19.48A3.35 3.35 0 0 1 8.9 19.48A3.35 3.35 0 0 1 4.52 15.1A3.35 3.35 0 0 1 4.52 8.9A3.35 3.35 0 0 1 8.9 4.52z
-  circle 12 12 5.5
-  path M12 8.6c1.9 1.2 1.9 2.2 0 3.4-1.9-1.2-1.9-2.2 0-3.4z full w=0 repeat=4
-  key scale 0:1 .2:.6:sine .45:1.1:out .55:1:sine 1:1 about=12,12
+  play bounce by=1.5
+  path M2.5 9V16.5a1.6 1.6 0 0 0 3 1.25 1.75 1.75 0 0 0 3.25 1.25 1.75 1.75 0 0 0 3.25.25 1.75 1.75 0 0 0 3.25-.25 1.75 1.75 0 0 0 3.25-1.25 1.6 1.6 0 0 0 3-1.25V9 line
+  line 5.5 13.25 5.5 17.75
+  line 9.75 14.25 9.75 19.6
+  line 14.25 14.25 14.25 19.6
+  line 18.5 13.25 18.5 17.75
+  ellipse 12 9 9.5 5.25
+  path M12 8.25C10.5 7.75 10.5 5.75 12 5.75S13.5 7.75 12 8.25zM12 9.75C10.5 10.25 10.5 12.25 12 12.25S13.5 10.25 12 9.75zM11 9C10 7.5 6.5 7.75 6.5 9S10 10.5 11 9zM13 9C14 7.5 17.5 7.75 17.5 9S14 10.5 13 9z full w=0
 
 icon dango in=food tags=japanese,skewer,mochi,rice-dumpling,sweet fit=auto
   motion 1600
@@ -488,13 +498,14 @@ icon dango in=food tags=japanese,skewer,mochi,rice-dumpling,sweet fit=auto
   circle 14.5 14.5 3
 
 icon taiyaki in=food tags=japanese,fish,waffle,red-bean,street-food fit=auto
-  motion 2400
-  key tall 0:1 .3:1.12:sine .5:1.12 .7:1:sine 1:1 about=12,12
-  path M2.75 12c1.5-3.75 4.75-6 8.5-6 3 0 5.25 1.75 7 4.25l3-2.75v9l-3-2.75c-1.75 2.5-4 4.25-7 4.25-3.75 0-7-2.25-8.5-6z r=.75
-  dot 6.5 10.75 1
-  arc 10 9.75 1.75 -80 80
-  arc 10 14.25 1.75 -80 80
-  arc 13.5 12 1.75 -80 80
+  motion 2200
+  play ring by=5 about=12,12.5
+  path M1.75 12.5C3.5 8.25 7 6 10.75 6c3.25 0 5.5 1.75 7 4.25L21.5 7.75C22 9.75 21.5 11 20.5 12.5 21.5 14 22 15.25 21.5 17.25L17.75 14.75C16.25 17.25 14 19 10.75 19 7 19 3.5 16.75 1.75 12.5z r=.6
+  dot 5.75 11.25 1
+  path M8.25 8.75a5.5 5.5 0 0 1 0 7.5
+  path M11.75 9.25a2 2 0 0 1 0 3.25 2 2 0 0 1 0 3.25
+  path M15 10.75a2 2 0 0 1 0 3.5
+  path M8 6.6C9 3.5 11.5 2.75 14 3.5L13.75 6.9 line r=.4
 
 icon jelly-donut in=food tags=jam,filled,sufganiyah,berliner,doughnut fit=auto
   motion 2600
@@ -504,11 +515,19 @@ icon jelly-donut in=food tags=jam,filled,sufganiyah,berliner,doughnut fit=auto
   key tall 0:.75 .4:1.1:sine .55:1:sine .8:1 1:.75:sine about=12,4
 
 icon cruller in=food tags=twisted,donut,french,glazed,pastry fit=auto
-  motion 2600
-  key turn 0:0 .25:40:sine .5:40 .75:0:sine 1:0 about=12,12
-  gear 12 12 9.6 8.4 9 r=1.6
-  circle 12 12 2.5
-  path M12 6.75c1.25-.75 2-1.75 2.25-3 repeat=9
+  motion 3000
+  key turn 0:0 .4:36 .8:0 1:0 about=12,12
+  path M21.00 12.00Q22.52 15.28 18.89 16.89Q17.60 20.31 13.56 19.48Q10.06 21.45 7.50 18.58Q3.42 18.17 3.54 14.60Q0.80 12.00 3.54 9.40Q3.42 5.83 7.50 5.42Q10.06 2.55 13.56 4.52Q17.60 3.69 18.89 7.11Q22.52 8.72 21.00 12.00z
+  ellipse 12 11.5 3.5 2.25
+  path M21.00 12.00Q17.99 12.35 14.76 10.11
+  path M18.89 16.89Q16.32 15.47 15.50 11.58
+  path M13.56 19.48Q12.63 16.97 14.60 13.01
+  path M7.50 18.58Q8.64 16.15 12.49 13.73
+  path M3.54 14.60Q6.23 13.38 10.15 13.41
+  path M3.54 9.40Q6.52 9.97 8.67 12.20
+  path M7.50 5.42Q9.37 7.51 8.75 10.66
+  path M13.56 4.52Q13.45 7.15 10.36 9.51
+  path M18.89 7.11Q16.85 9.06 12.73 9.30
 
 icon milk-and-cookies in=food tags=glass,snack,santa,biscuit,treat fit=auto
   motion 2000
@@ -654,10 +673,11 @@ icon candy-bag in=food tags=treats,sweets,party-favor,ribbon,goodie fit=auto
 
 icon candy-bar in=food tags=chocolate,snack,wrapper,nougat,bite fit=auto
   motion 2400
-  path M12 8.25H4.5c-1 0-1.75.75-1.75 1.75a1.75 1.75 0 0 1 0 2.75A1.5 1.5 0 0 1 2.75 14.75c.25.65.9 1 1.75 1H12z turn=-35
-  path M10.25 7.5l1.75 1.5-1.75 1.5L12 12l-1.75 1.5L12 15l-1.75 1.5h9.25l-1-1.5 1-1.5-1-1.5 1-1.5-1-1.5 1-1.5z over r=.4 turn=-35 apart
-  key x 0:0 .3:1:out .6:1 .85:0:sine 1:0
-  key y 0:0 .3:-.7:out .6:-.7 .85:0:sine 1:0
+  path M2 7.5l1.25 1.5L2 10.5l1.25 1.5L2 13.5l1.25 1.5L2 16.5H12l1.25-1.5L12 13.5l1.25-1.5L12 10.5l1.25-1.5L12 7.5z full r=.3 turn=-20
+  path M13 8.5h6.5c1.5 0 1.5 2 .25 2.25 1.75.5 1.75 2.25 0 2.75 1.25.25 1.25 2-.25 2H13 line turn=-20 apart
+  key x 0:0 .3:-1.25 .6:0 1:0
+  line 15 12 17.25 12 turn=-20
+  key x 0:0 .3:-1.25 .6:0 1:0
 
 icon chocolate-chip in=food tags=morsels,drops,cocoa,baking,chips fit=auto
   motion 2000
@@ -791,35 +811,47 @@ icon springform-pan in=food tags=cake-tin,cheesecake,bakeware,clasp,round fit=au
   key turn 0:0 .25:-25:sine .5:-25 .62:0:fall 1:0 about=12.75,15.25
 
 icon piping-bag in=food tags=icing,frosting,pastry-bag,decorate,cream fit=auto
-  motion 2200
-  path M10.75 5C8.75 7 7.53 9.25 8.25 11.25L10.5 17.5h3L15.75 11.25C16.47 9.25 15.25 7 13.25 5z r=.6 turn=40
-  key wide 0:1 .2:.86:sine .55:.86 .75:1:sine 1:1 about=12,12
-  path M10.75 5L9 1.75l3 .75 3-.75L13.25 5z full r=.3 w=.75 turn=40
-  path M10.5 17.5h3l-.75 2.75h-1.5z full w=.75 turn=40
-  path M3.25 21.25h4.5c1.5 0 1.5-2.25 3-2.25s1.5 2.25 3 2.25 1.5-2.25 3-2.25 1.5 2.25 3 2.25h1.5 line
-  key draw 0:1 .1:1 .15:0:hold .6:1:sine 1:1
+  motion 2600
+  path M4 3.25C5.5 1.75 6.5 1.75 8 2.75S10.75 3.75 12 2.75 14.5 1.75 16 2.75 18.5 4 20 3.25L14 10.5H10z r=.4
+  key wide 0:1 .3:.88 .6:1 1:1 about=12,6
+  line 9.5 5.75 11 8
+  key wide 0:1 .3:.88 .6:1 1:1 about=12,6
+  path M10 10.5h4l-1 2.25h-2z full r=.2
+  path M12 13.5C14 13.5 13.5 14.75 15.25 15S18.5 16 18 17.75H6C5.5 16 7 15.25 8.75 15S10 13.5 12 13.5z full w=.4
+  key tall 0:1 .1:.8 .5:1 1:1 about=12,17.75
+  path M6.75 17.75h10.5L16 22H8z full r=.4
+  line 10.5 19.25 10.75 21 cut
+  line 13.5 19.25 13.25 21 cut
 
 icon cookie-cutter in=food tags=star,dough,shape,christmas,biscuit fit=auto
-  motion 2200
-  path M6 4.5c3-1.5 9.5-1.5 12.25.25 3 2 3.25 5.25 3 8.25-.25 4.25-3 7-7.75 7.25-5.5.5-10-1-10.5-6C2.5 9.75 2.75 6 6 4.5z
-  star 12 12.4 5.75 2.9 5 r=.75
-  key scale 0:1 .15:1.12:sine .3:.92:fall .42:1:out 1:1 about=12,12
+  motion 2000
+  path M2 13C2 9 4.5 8 8 8.25S14 11 17 11 22 12.5 22 16 19.5 21.25 15 21.25 2 21.25 2 13z full
+  star 9 15.25 4.75 2.2 5 cut full w=0
+  star 16.5 6.75 5 2.4 5 over r=.3
+  key y 0:0 .25:1.25:in .5:0 1:0
 
 icon pastry-blender in=food tags=dough-cutter,butter,wires,pie-crust,tool fit=auto
-  motion 1800
-  play swing by=8 about=12,21
-  rect 2.75 3 18.5 4 2 full w=0
-  path M4.25 6.5v5.25a7.75 7.75 0 0 0 15.5 0V6.5 line
-  path M8.25 6.5v5.25a3.75 3.75 0 0 0 7.5 0V6.5 line
+  motion 2200
+  key turn 0:0 .2:-6 .5:6 .75:0 1:0 ease=sine about=12,21
+  rect 3 2 18 4 2 full w=0
+  path M4.25 5.5V13.5a7.75 7.75 0 0 0 15.5 0V5.5 line
+  path M8 5.5V14.5C8 17.5 9.5 19.5 12 21.25 14.5 19.5 16 17.5 16 14.5V5.5 line
+  line 12 5.5 12 21.25 line
 
 icon dough-scraper in=food tags=bench-knife,cutter,baker,blade,bread fit=auto
   motion 2000
-  key x 0:0 .2:-1.5:sine .5:1.5:sine .7:0:sine 1:0
-  path M4 8.75h16v9.75a.75.75 0 0 1-.75.75H4.75A.75.75 0 0 1 4 18.5z
-  rect 2.75 4.25 18.5 4.5 2 full w=0
-  line 8 15.75 8 19.25
-  line 12 15.75 12 19.25
-  line 16 15.75 16 19.25
+  rect 1.75 2 13.5 4 2 full w=0
+  key y 0:0 .25:1.75:in .5:0 1:0
+  path M2.75 6H14.25V18H2.75z r=.5
+  key y 0:0 .25:1.75:in .5:0 1:0
+  line 5.75 15.25 5.75 18
+  key y 0:0 .25:1.75:in .5:0 1:0
+  line 8.5 14.25 8.5 18
+  key y 0:0 .25:1.75:in .5:0 1:0
+  line 11.25 15.25 11.25 18
+  key y 0:0 .25:1.75:in .5:0 1:0
+  path M16.5 21.25C16.5 16.5 17.5 14 19.25 14S22 16.5 22 21.25z full r=.4
+  line 1.75 21.25 22.25 21.25 line
 
 icon flour-sifter in=food tags=sieve,crank,baking,sugar,strainer fit=auto
   motion 1400
@@ -834,11 +866,16 @@ icon flour-sifter in=food tags=sieve,crank,baking,sugar,strainer fit=auto
   play stream by=0,3 delay=.65
 
 icon icing-spatula in=food tags=palette-knife,frosting,spread,offset,cake fit=auto
-  motion 2000
-  key turn 0:0 .2:-5:sine .5:3:sine .7:0:sine 1:0 about=19,5
-  path M13 11L6.5 17.5a2.475 2.475 0 0 1-3.5-3.5L9.5 7.5h3.5z body r=.75
-  path M13 9.25l3-1.5 line
-  rect 14 3.85 9 4 1.9 full w=0 turn=-45 about=18.5,5.85
+  motion 2600
+  path M3 17.75V11h13.5v6.75 line
+  path M2.25 9.5H17.25v2.5c0 1.75-2.25 1.75-2.25 0s-2.5-1.5-2.5 0v1c0 1.75-2.5 1.75-2.5 0v-1c0-1.5-2.5-1.5-2.5 0s-2.5 1.75-2.5 0H2.25z full r=.3
+  line 1.5 18 18 18 line w=1.4
+  line 9.75 18 9.75 21.75 line
+  line 6.5 21.75 13 21.75 line
+  line 5 6.75 15.25 6.75 16.5 4 line r=.5 w=1.3
+  key x 0:0 .3:-2 .6:1 .8:0 1:0 ease=sine
+  line 17 3.75 22 2 line w=2.3
+  key x 0:0 .3:-2 .6:1 .8:0 1:0 ease=sine
 
 icon kitchen-torch in=food tags=blowtorch,caramelize,creme-brulee,flame,butane fit=auto
   motion 900
@@ -849,15 +886,22 @@ icon kitchen-torch in=food tags=blowtorch,caramelize,creme-brulee,flame,butane f
   key wide 0:1 .2:1.15:sine .4:.85:sine .6:1.1:sine .8:.9:sine 1:1:sine about=8,7.1
 
 icon sprinkles in=food tags=shaker,decorate,topping,cupcake,hundreds-and-thousands fit=auto
-  motion 1200
-  path M7.5 11.25V4.75a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v6.5z held
-  path M6 11.25h12v1.25a1.75 1.75 0 0 1-1.75 1.75h-8.5A1.75 1.75 0 0 1 6 12.5z full w=.5 held
-  line 7 17 7.75 18.5
-  play stream by=0,3
-  line 12.5 17 11.5 18.5
-  play stream by=0,3 delay=.4
-  line 16.25 17 17 18.5
-  play stream by=0,3 delay=.7
+  motion 2600
+  path M2.25 21.5C2.25 15 6.5 11 12 11S21.75 15 21.75 21.5z body r=1.5 held
+  line 6.5 17 8 18.75 w=1.2 held
+  line 10.5 14.5 13 14.5 w=1.2 held
+  line 11.5 18.75 13.25 18 w=1.2 held
+  line 17 16 17 18.25 w=1.2 held
+  line 4 4.5 6 6.25 line w=1.5
+  play drift by=0,2
+  line 9.5 2.5 9 5 line w=1.5
+  play drift by=0,2 delay=.4
+  line 13.25 6.25 15.75 5.5 line w=1.5
+  play drift by=0,2 delay=.7
+  line 18.5 2.75 20.5 4.5 line w=1.5
+  play drift by=0,2 delay=.2
+  line 19 8.5 21.5 8.25 line w=1.5
+  play drift by=0,1.5 delay=.55
 
 icon food-coloring in=food tags=dye,drops,icing,colour,bottle fit=auto
   motion 1600
@@ -876,14 +920,13 @@ icon cupcake-liner in=food tags=paper-cup,muffin-case,baking,wrapper,pleats fit=
   line 12 11 12 19.75
 
 icon sugar in=food tags=sweetener,granulated,bowl,spoon,baking fit=auto
-  motion 2400
-  path M6.75 10c0-2.5 2.25-4.25 5.25-4.25S17.25 7.5 17.25 10z body
-  path M4.75 10h14.5v5a5.25 5.25 0 0 1-5.25 5.25h-4A5.25 5.25 0 0 1 4.75 15z
-  line 3 10 21 10 cut only=filled w=1.5
-  path M4.75 12H4a1.75 1.75 0 0 0 0 3.5h.9M19.25 12H20a1.75 1.75 0 0 1 0 3.5h-.9 line
-  line 14.25 6.25 17.5 2.75 line w=1.6
-  key x 0:0 .25:.75:out .4:.75 .6:0:in 1:0
-  key y 0:0 .25:-.85:out .4:-.85 .6:0:in 1:0
+  motion 2200
+  path M2.75 12.5h18.5C21.25 18 18.5 21 15 21H9C5.5 21 2.75 18 2.75 12.5z body r=.4
+  rect 5 7.25 5 5 .5 full w=.5
+  rect 11 7.25 5 5 .5 line
+  rect 8 1.75 5 5 .5 turn=12 about=10.5,4.25 apart
+  play bounce by=.8
+  line 16.5 12 21 4.5 line w=1.5
 
 icon cake-server in=food tags=pie,slice,spatula,serving,wedding fit=auto
   motion 2200
@@ -1007,14 +1050,19 @@ icon chewing-gum in=food tags=stick,bubblegum,mint,wrapper,foil fit=auto
 
 icon popsicle-mold in=food tags=ice-lolly,tray,freezer,homemade,maker fit=auto
   motion 2600
-  path M3 9v7a2.25 2.25 0 0 0 4.5 0V9z body
-  path M9.75 9v7a2.25 2.25 0 0 0 4.5 0V9z body
-  path M16.5 9v7a2.25 2.25 0 0 0 4.5 0V9z body
-  rect 1.75 6.75 20.5 3 1.25 full w=0
-  line 5.25 6.75 5.25 3.5 line w=1.4
-  line 12 6.75 12 3.5 line w=1.4 inside=0,0,24,7
-  key y 0:0 .25:-1.25:out .5:-1.25 .7:0:in 1:0
-  line 18.75 6.75 18.75 3.5 line w=1.4
+  rect 1.75 2.5 20.5 14.5 2
+  path M4.75 14V8a1.75 1.75 0 0 1 3.5 0v6z full w=0
+  key y 0:0 .15:-.9:out .3:0:in 1:0
+  path M10.25 14V8a1.75 1.75 0 0 1 3.5 0v6z full w=0
+  key y 0:0 .15:-.9:out .3:0:in 1:0 delay=.12
+  path M15.75 14V8a1.75 1.75 0 0 1 3.5 0v6z full w=0
+  key y 0:0 .15:-.9:out .3:0:in 1:0 delay=.24
+  line 6.5 17 6.5 21.5 line w=1.4
+  key y 0:0 .15:-.9:out .3:0:in 1:0
+  line 12 17 12 21.5 line w=1.4
+  key y 0:0 .15:-.9:out .3:0:in 1:0 delay=.12
+  line 17.5 17 17.5 21.5 line w=1.4
+  key y 0:0 .15:-.9:out .3:0:in 1:0 delay=.24
 
 icon heart-lollipop in=food tags=candy,valentine,love,sucker,sweet fit=auto
   motion 1600
@@ -1069,17 +1117,18 @@ icon chocolate-melting in=food tags=melted,drip,cocoa,bar,ganache fit=auto
   line 3.75 7.5 20.25 7.5
 
 icon ice-cream-scoop in=food tags=scooper,gelato,server,utensil,ball fit=auto
-  motion 2400
-  path M2.5 11a6.25 6.25 0 0 1 12.5 0a1.56 1.56 0 0 1-3.125 0a1.56 1.56 0 0 1-3.125 0a1.56 1.56 0 0 1-3.125 0a1.56 1.56 0 0 1-3.125 0z turn=-20
-  key y 0:0 .2:-1.5:throw .4:0:fall .48:-.35:throw .56:0:fall 1:0
-  path M2.75 14.5C3.25 17.25 5.75 19 8.75 19C12 19 14.25 17 15 14H17 line r=.5 turn=-20 held
-  rect 16.5 12 8 4 1.75 full w=0 turn=-20 held
+  motion 2000
+  circle 8.5 8 5.75
+  path M2 8.5h13a6.5 6.5 0 0 1-13 0z full
+  line 13 12.5 20 19.5 line w=2.4
+  line 5.5 16.5 5.5 18 line
+  play drip by=3
 
 icon kaiser-roll in=food tags=bun,bread,bakery,sandwich,crusty fit=auto
-  motion 2600
-  key turn 0:0 .3:36:sine .5:36 .8:0:sine 1:0 about=12,12
-  circle 12 12 9.25
-  path M12 12c-.25-3.5 1-6.25 4-8 repeat=5
+  motion 3200
+  play breathe by=.94 about=12,19
+  path M2.25 15.5C2.25 9 6.5 5 12 5s9.75 4 9.75 10.5c0 2.25-1.5 3.75-3.75 3.75H6c-2.25 0-3.75-1.5-3.75-3.75z
+  path M12 8.5C9 8.75 6 10.5 5.5 14.5M12 8.5C10.25 10.5 10 12.5 10.75 15.5M12 8.5C15 9 16 11.5 15.75 15.5M12 8.5C15 7.5 17.5 8.5 19.25 10.75
 
 icon charlotte-cake in=food tags=ladyfingers,ribbon,berries,french,royale fit=auto
   motion 2200

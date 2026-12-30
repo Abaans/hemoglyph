@@ -280,13 +280,13 @@ icon binders in=files tags=folders,records,shelf
   key y 0:0 .08:0 .32:-2:out .46:-2 .62:0:fall .7:-.3:throw .77:0:fall 1:0
 
 icon magazine-holder in=files tags=file,shelf,catalog
-  motion 2200
-  path M4.75 12.5V6a1.5 1.5 0 0 1 1.5-1.5H8.5V10 line
-  key tall 0:1 .08:1 .24:1.22:out .32:1.22 .46:1:in 1:1 about=6.6,12.5
-  path M8.5 9.75V4.25a1.5 1.5 0 0 1 1.5-1.5h2.5V7.5 line
-  key tall 0:1 .36:1 .52:1.22:out .6:1.22 .74:1:in 1:1 about=10.5,9.75
-  path M4 13.5L16.25 5.25H20V21.25H4z r=1.25
-  rect 8 14.5 8 3 1 full w=0
+  motion 2400
+  path M5 12V3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1V9 line apart
+  key y 0:0 .3:1.5 .6:0 1:0
+  line 8.5 5.5 15.5 5.5 line w=1.6 apart
+  key y 0:0 .3:1.5 .6:0 1:0
+  path M3 14.5L21 8V20.5a1.25 1.25 0 0 1-1.25 1.25H4.25A1.25 1.25 0 0 1 3 20.5z over r=.6 apart
+  rect 8.5 15.5 7 3 .8 full w=0
 
 icon scroll in=files tags=parchment,script,history
   motion 2600
@@ -992,12 +992,13 @@ icon stapler in=office tags=staple,fasten,desk
   path M5 14V17.5a2 2 0 0 0 2 2H21.25 line
 
 icon binder-clip in=office tags=bulldog,fasten,paper
-  motion 1800
-  rect 4 10.75 16 10.5 2
-  line 8 17.25 16 17.25 cut
-  path M10.5 8C10.5 6.75 9 6.25 9 4.75A2 2 0 0 1 11 2.75H13A2 2 0 0 1 15 4.75C15 6.25 13.5 6.75 13.5 8 line
-  key tall 0:1 .08:1 .28:.68:out .42:.68 .54:1.06:in .64:1:sine 1:1 about=12,8
-  poly 9 8 15 8 17 13 7 13 full over r=.5
+  motion 2200
+  path M6.5 9.5H4.5V22H19.5V9.5H17.5 line r=.6
+  line 8.5 16 15.5 16 line
+  line 8.5 19 13 19 line
+  path M10 5.5C10 4.5 8.75 4 8.75 2.75 8.75 1.75 9.5 1.5 10.25 1.5H13.75C14.5 1.5 15.25 1.75 15.25 2.75 15.25 4 14 4.5 14 5.5 line w=1.1
+  key wide 0:1 .25:.72 .5:1 1:1 about=12,4
+  path M8.5 5.5h7L18 12.5H6z full r=.4
 
 icon color-mix in=editing tags=rgb,blend,channels
   motion 2400
@@ -1114,27 +1115,22 @@ icon printer in=office tags=print,paper,output
   play blink
 
 icon shredder in=office tags=destroy,paper,confidential
-  motion 1800
-  path M6.5 9V5A2.25 2.25 0 0 1 8.75 2.75H15.25A2.25 2.25 0 0 1 17.5 5V9 line inside=0,-4,24,9
-  key y 0:0 .06:0 .62:7:linear .78:7 .8:0:hold 1:0
-  key fade 0:1 .62:1 .63:0 .8:0 .95:1 1:1
-  rect 2.75 9 18.5 5 1.75
-  line 6.5 17 6.5 20
-  key draw 0:0 .1:0 .5:1:linear 1:1
-  key y 0:0 .6:0 .9:2:fall 1:2
-  key fade 0:1 .7:1 .88:0 1:0
-  line 10.17 17 10.17 21.25
-  key draw 0:0 .06:0 .55:1:linear 1:1
-  key y 0:0 .64:0 .94:1.5:fall 1:1.5
-  key fade 0:1 .74:1 .92:0 1:0
-  line 13.83 17 13.83 20
-  key draw 0:0 .12:0 .52:1:linear 1:1
-  key y 0:0 .57:0 .87:2:fall 1:2
-  key fade 0:1 .67:1 .85:0 1:0
-  line 17.5 17 17.5 21.25
-  key draw 0:0 .08:0 .56:1:linear 1:1
-  key y 0:0 .66:0 .96:1.5:fall 1:1.5
-  key fade 0:1 .76:1 .94:0 1:0
+  motion 2400
+  path M6.75 9V1.75h7.5l3 3V9 line r=.5
+  key y 0:0 .4:1.75:linear .75:0 1:0
+  line 9.5 5 12 5 line
+  key y 0:0 .4:1.75:linear .75:0 1:0
+  rect 2 9 20 4 1.25 full w=0
+  dot 18.75 11 .8 cut full w=0
+  path M3.5 13V20.5a1.25 1.25 0 0 0 1.25 1.25h14.5a1.25 1.25 0 0 0 1.25-1.25V13 line
+  path M7 13q1 1.5 0 3t0 3 line w=.9
+  key tall 0:1 .1:.6 .4:1:linear 1:1 about=12,13
+  path M10.25 13q1 1.5 0 3t0 3 line w=.9
+  key tall 0:1 .1:.6 .4:1:linear 1:1 about=12,13
+  path M13.5 13q1 1.5 0 3t0 3 line w=.9
+  key tall 0:1 .1:.6 .4:1:linear 1:1 about=12,13
+  path M16.75 13q1 1.5 0 3t0 3 line w=.9
+  key tall 0:1 .1:.6 .4:1:linear 1:1 about=12,13
 
 icon pencil-cup in=office tags=holder,stationery,desk
   motion 2200
@@ -1221,14 +1217,16 @@ icon checklist in=office tags=todo,tasks,done
   line 13.25 19 18 19
 
 icon pinboard in=office tags=corkboard,notice,mood,notes
-  motion 1900
-  rect 2.75 3.75 18.5 16.5 2.5
-  rect 5.75 7.25 6 9 .75 full w=0 turn=-7 about=8.75,11.75
-  play ring by=9 about=8.5,9.3
-  rect 13.5 7.75 5 6 .75 full w=0 turn=8 about=16,10.75
-  play ring by=11 about=16.25,9.6 delay=.12
-  dot 8.5 9.3 .9
-  dot 16.25 9.6 .9
+  motion 2600
+  rect 1.5 2.5 21 19 1.5 w=1.4
+  rect 5 7.5 6 10 .4
+  line 7 11.5 9 11.5
+  line 7 14.25 9 14.25
+  poly 14 8.5 19.25 7.5 20.25 13 15 14 r=.4
+  play ring by=6 about=16.5,8
+  dot 8 7.25 1.5 full w=0
+  dot 16.5 8 1.5 full w=0
+  play ring by=6 about=16.5,8
 
 icon desk in=office tags=table,workspace,furniture
   motion 2000
@@ -1265,15 +1263,14 @@ icon lectern in=office tags=podium,speech,conference
   line 5.75 21.25 18.25 21.25 line
 
 icon water-cooler in=office tags=dispenser,break,drink
-  motion 2000
-  path M9.75 9.75C9.75 8.5 7.5 8.25 7.5 6.25V4.25a1.5 1.5 0 0 1 1.5-1.5h6a1.5 1.5 0 0 1 1.5 1.5v2c0 2-2.25 2.25-2.25 3.5 body
-  key wide 0:1 .1:1.14:sine .2:.92:sine .3:1.09:sine .4:.97:sine .52:1:sine 1:1 about=12,9.75
-  key tall 0:1 .1:.85:sine .2:1.06:sine .3:.92:sine .4:1.03:sine .52:1:sine 1:1 about=12,9.75
-  rect 6 9.75 12 11.5 1.75
-  line 6 9.75 18 9.75 cut only=filled
-  line 12 9.75 12 12 only=outline
-  line 12 9.75 12 12 only=duo
-  path M10 14h4l-.45 3.1a1 1 0 0 1-1 .9h-1.1a1 1 0 0 1-1-.9z full w=0
+  motion 2600
+  path M9.5 10V9C7.5 8.5 6.5 7.5 6.5 6V3.25a1.5 1.5 0 0 1 1.5-1.5h8a1.5 1.5 0 0 1 1.5 1.5V6c0 1.5-1 2.5-3 3v1 line
+  line 6.5 5 17.5 5 line
+  key y 0:0 .15:-.5 .35:.6 .6:0 1:0 ease=sine
+  path M5.75 10h12.5V21a1.25 1.25 0 0 1-1.25 1.25H7A1.25 1.25 0 0 1 5.75 21z body
+  line 10 13 14 13
+  line 12 13 12 14.5
+  path M10 16.25h4l-.6 3.5h-2.8z full w=0
 
 icon meeting-room in=office tags=conference,table,seats
   motion 2600
