@@ -726,7 +726,7 @@ test "a surface cut out of a solid shows in every look" {
 }
 
 priv fn crumbles(end: str) -> bool {
-    let l = one("  line 12 12 $end 12\n  circle 14 12 6 over full\n  dot 3 3\n")
+    let l = parse("icon a in=g tags=t fit=drawn\n  line 12 12 $end 12\n  circle 14 12 6 over full\n  dot 3 3\n").library
     codes(l.inspect(l.icons[0]).findings).contains("ink.crumb")
 }
 
