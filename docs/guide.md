@@ -254,7 +254,7 @@ A move takes these, in any order:
 | Word | Meaning |
 | --- | --- |
 | `by=` | How far. Degrees for a turn, units for a distance, and a direction as `by=-1.5,3.5`. For `pulse` `beat` `breathe` `flap` `twinkle` `radiate` it is the smallest size, as in `by=.9`. For `flicker` and `wobble` it is the share it stretches, as in `by=.15`. A minus sign turns the other way: `spin by=-360`. |
-| `about=` | The pivot or the source, as `about=12,3`, or a side of the shape: `about=top`, `bottom`, `left`, `right`. The point is a place on the canvas, also when the shape has a `turn=`. |
+| `about=` | The pivot or the source, as `about=12,3`, or a side of the shape: `about=top`, `bottom`, `left`, `right`. The point is a place on the canvas, also when the shape has a `turn=`. Copies made with `repeat=` each turn on their own middle unless you give `about=`. To turn a whole ring, name its middle: `play spin about=12,12`. |
 | `delay=` | How much later in the loop it runs, from 0 to 1. The loop stays whole. |
 | `during=` | The share of the loop it takes, as `during=.4,.9`. It holds still before and after. This is how one thing causes the next: the drop lands at .4, the ring spreads from .4 on. |
 | `times=` | How often in one loop. A quick flame can so burn on a slow balloon. |
