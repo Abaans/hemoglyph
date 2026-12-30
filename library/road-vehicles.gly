@@ -426,11 +426,11 @@ icon utility-trailer in=travel tags=cargo-trailer,tow,hitch,haul fit=auto
   use travel-wheel at=-3,4
 
 icon armored-truck in=travel tags=cash-in-transit,security,money,bank,vault
-  motion 3200
+  motion 3000
   use road-vehicles-box-truck
-  circle 8.5 9 2.5 cut w=.8
-  line 8.5 9 8.5 6.5 cut w=.8 about=8.5,9 repeat=4
-  key turn 0:0 .15:0 .45:180 .6:180 .9:0 1:0 about=8.5,9
+  path M10.75 8.1c-.4-.7-1.15-1.1-2.15-1.1-1.3 0-2.2.65-2.2 1.65 0 2.4 4.5 1.3 4.5 3.7 0 1.05-1 1.65-2.3 1.65-1.05 0-1.95-.4-2.35-1.15 cut w=.9
+  key wide 0:1 .15:1 .35:0:in .55:1:out 1:1 about=8.6,10.5
+  rect 8.05 6 1.1 9.2 .5 cut full w=0 held
   use travel-wheel at=-4.75,5
   use travel-wheel at=4.75,5
 
@@ -607,21 +607,16 @@ icon sport-bike in=travel tags=superbike,racing,motorbike,fast fit=auto
   circle 18.75 16.5 3.25 line
   key turn 0:0 .1:0 .32:-5.5:out .5:-4.5 .66:0:fall .74:-1.5:throw .82:0:fall 1:0 about=5.5,16.5
 
-icon sidecar in=travel tags=motorcycle,passenger,motorbike,vintage fit=auto
-  motion 2200
-  path M12 4.25L14.25 6.25H20.25L22.5 4.25 line r=.5
-  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=17.25,21
-  circle 17.25 9.25 3 body
-  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=17.25,21
-  dot 17.25 9.25 1
-  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=17.25,21
-  rect 15.5 14 3.5 7.75 1.5 full w=0
-  key turn 0:0 .1:0 .28:-4 .5:4 .7:0 1:0 ease=sine about=17.25,21
-  line 11 15.75 15.5 15.75 line held
-  circle 6.25 6 2.4 full w=0
-  key y 0:0 .1:0 .28:.35 .5:-.35 .7:0 1:0 ease=sine
-  path M1.5 11H11V14.25C11 17 9.25 18.5 6.25 18.5S1.5 17 1.5 14.25z body r=1 held
-  rect 4.75 18.5 3 3.25 1 full w=0 held
+icon sidecar in=travel tags=motorcycle,passenger,motorbike,vintage
+  motion 700
+  circle 18.5 17.5 3.5 line held
+  path M18.5 17.5L15.25 5H12.5 line r=.5 held
+  path M8.5 8.25H16l1 4H8.5z full r=.75
+  play vibrate by=.35
+  path M2.75 12.25H11c3 0 4.75 2 5 5.5H5.25a2.5 2.5 0 0 1-2.5-2.5z over
+  circle 6 7.5 2.1 full w=0
+  play float by=.5
+  circle 7.5 19 2.25 over
 
 icon quad-bike in=travel tags=atv,four-wheeler,off-road,all-terrain fit=auto
   motion 2000
@@ -765,25 +760,28 @@ icon folding-bike in=travel tags=commuter,compact,portable,bicycle fit=auto
   key turn 0:0 .1:0 .4:-38 .58:-38 .88:0 1:0 ease=sine about=11.75,14.25
   dot 11.75 14.25 1.4
 
-icon penny-farthing in=travel tags=high-wheel,vintage,victorian,bicycle,antique fit=auto
+icon penny-farthing in=travel tags=high-wheel,vintage,victorian,bicycle,antique
   motion 3000
-  circle 14.5 13.75 7 line
-  dot 3.75 18.75 2.25
-  path M3.75 18.75C3.75 9.5 7 3.25 14.5 3.25H17.25 line
-  line 14.5 13.75 14.5 3.25 line
-  line 8 3 11 3.25 line w=1.6
-  line 12.4 15.85 16.6 11.65 line w=1.4
-  play spin about=14.5,13.75
+  circle 14 14 7.25 line
+  line 14 14 14 6.75 w=.7 about=14,14 repeat=5
+  play spin about=14,14
+  circle 4.25 19 2.25 line
+  path M4.25 19C3 9 8 3.75 14 3.75 line
+  line 14 14 14 2.75
+  line 14 2.75 17 2.75 w=1.4
+  line 6 5 8.75 4.25 w=2 held
 
-icon tricycle in=travel tags=trike,kids,toddler,three-wheeler,ride-on fit=auto
-  motion 2400
-  circle 17 15.5 4.25 line
-  circle 5 17.5 2.25 line
-  path M5 17.5L8.25 12.5H16.3 line r=.5
-  path M5.5 8.5h3.5l.75 4H6.75z full r=.6 w=.5
-  path M17 15.5L14.75 5.75H12 line r=.5
-  line 15.4 17.1 18.6 13.9 line w=1.4
-  play spin about=17,15.5
+icon tricycle in=travel tags=trike,kids,toddler,three-wheeler,ride-on
+  motion 2600
+  circle 16.25 15.75 5 line
+  circle 5.25 18.25 2.5 line
+  line 5.25 18.25 7.5 11.5 14.5 9 r=1
+  line 16.25 15.75 13.75 5 10.75 4 r=.75
+  line 5 10.5 9.5 10.5 w=1.9
+  line 16.25 15.75 18 18 w=1.2
+  play spin about=16.25,15.75
+  rect 16.25 17.25 3.5 1.75 .5 full w=0
+  key x 0:0 .125:-1.83 .25:-4 .375:-5 .5:-4 1:0
 
 icon recumbent-bike in=travel tags=reclined,velomobile,cycling,comfort fit=auto
   motion 2400
@@ -813,24 +811,35 @@ icon bicycle-wheel in=travel tags=spokes,rim,hub,bike-part fit=auto
   play spin about=12,12
   dot 12 12 2
 
-icon bicycle-helmet in=travel tags=cycling,safety,protection,bike,head fit=auto
-  motion 2200
-  path M2.75 14.5C2.75 8.5 7 4.75 12.5 4.75S21.25 8.5 21.25 13.25L18.5 14.5z r=1
-  path M7.25 11.25C7.75 9.5 8.75 8.4 10.25 7.6 cut held
-  path M12.5 11.25C13.25 9.75 13.5 8.75 13.6 7.6 cut held
-  path M6.5 14.5L10.25 19.5 14.25 14.5 line r=.8
-  key tall 0:1 .1:1 .3:1.32:out .5:1.32 .68:.94:in .76:1 1:1 about=10.25,14.5
+icon bicycle-helmet in=travel tags=cycling,safety,protection,bike,head
+  motion 2800
+  path M6.25 12.5V14.5a5.75 6 0 0 0 11.5 0V12.5 line held
+  dot 9.9 15.25 1
+  play wink during=.65,.85
+  dot 14.1 15.25 1
+  play wink during=.65,.85
+  rect 10 20 4 2 .75 full w=0
+  path M2.75 12.5c0-5.5 4-9.25 9.25-9.25s9.25 3.75 9.25 9.25z r=.75 apart
+  key y 0:0 .1:0 .3:-1.25:sine .45:-1.25 .6:0:fall 1:0
+  line 12 6 12 9.75
+  key y 0:0 .1:0 .3:-1.25:sine .45:-1.25 .6:0:fall 1:0
+  line 8.25 7 7.25 10
+  key y 0:0 .1:0 .3:-1.25:sine .45:-1.25 .6:0:fall 1:0
+  line 15.75 7 16.75 10
+  key y 0:0 .1:0 .3:-1.25:sine .45:-1.25 .6:0:fall 1:0
 
-icon bicycle-bell in=travel tags=ring,ding,handlebar,bike-part,alert fit=auto
-  motion 1700
-  path M4 14a7.5 7.5 0 0 1 15 0z r=1
-  play vibrate by=.35 times=3 during=.16,.6
-  line 2.75 14 20.25 14
-  play vibrate by=.35 times=3 during=.16,.6
-  line 18.35 10.9 21.75 8.5 line
-  key turn 0:0 .06:0 .16:20:in .24:-8:out .32:0 1:0 about=18.35,10.9
-  path M8.75 17.5h5.5v3h-5.5z full r=.75
-  line 11.5 14 11.5 17.5 line held
+icon bicycle-bell in=travel tags=ring,ding,handlebar,bike-part,alert
+  motion 1800
+  line 2.75 19.5 21.25 19.5 w=1.6
+  rect 14 17.25 7.75 4.5 1.25 full w=0
+  path M3.75 13.75a7 7.25 0 0 1 14 0z r=.75
+  dot 10.75 6.25 1.4
+  rect 9.25 13.75 3 5.5 full w=0
+  path M13.5 16.25L20 14.5V11.5 line r=.75 w=1.5 held
+  arc 10.75 13 10.5 205 235
+  play radiate about=10.75,13 during=.15,.7
+  arc 10.75 13 10.5 305 335
+  play radiate about=10.75,13 during=.15,.7
 
 icon bicycle-pump in=travel tags=inflate,tyre,air,floor-pump fit=auto
   motion 1800
@@ -843,16 +852,19 @@ icon bicycle-pump in=travel tags=inflate,tyre,air,floor-pump fit=auto
   path M11 16.5h2.75a2 2 0 0 0 2-2V11a2 2 0 0 1 2-2H20 line
   line 20 7 20 11 line w=1.4 held
 
-icon crankset in=travel tags=pedals,chainring,drivetrain,bike-part,gear fit=auto
-  motion 3400
-  gear 12 12 6.75 5.4 10 r=.5 turn=12
-  play spin about=12,12
-  line 6.1 6.1 17.9 17.9 over w=1.4
-  key turn 0:0 1:360 about=12,12
-  line 4.25 8 8 4.25 line w=1.8
-  key turn 0:0 1:360 about=12,12
-  line 16 19.75 19.75 16 line w=1.8
-  key turn 0:0 1:360 about=12,12
+icon crankset in=travel tags=pedals,chainring,drivetrain,bike-part,gear
+  motion 2600
+  gear 12 12 7 5.9 14 full r=.3
+  key turn 0:0 .1:0 .45:60:sine .6:60 .95:0:sine 1:0 about=12,12
+  circle 12 12 4.1 cut full w=0
+  rect 10.9 2.25 2.2 19.5 1.1 full w=0 turn=-45 about=12,12
+  key turn 0:0 .1:0 .45:60:sine .6:60 .95:0:sine 1:0 about=12,12
+  rect 15.75 18.25 6 2.75 .75 full w=0
+  key turn 0:0 .1:0 .45:60:sine .6:60 .95:0:sine 1:0 about=12,12
+  key turn 0:0 .1:0 .45:-60:sine .6:-60 .95:0:sine 1:0 about=18.75,19.5
+  rect 2.25 3 6 2.75 .75 full w=0
+  key turn 0:0 .1:0 .45:60:sine .6:60 .95:0:sine 1:0 about=12,12
+  key turn 0:0 .1:0 .45:-60:sine .6:-60 .95:0:sine 1:0 about=5.25,4.5
 
 icon bicycle-saddle in=travel tags=seat,bike-part,cycling,comfort fit=auto
   motion 2800
@@ -940,34 +952,30 @@ icon bike-trailer in=travel tags=child-trailer,kids,tow,cycling,family fit=auto
   use travel-wheel at=-4,5
   use travel-wheel at=-4,5
 
-icon u-lock in=travel tags=bicycle-lock,d-lock,anti-theft,security,bike fit=auto
-  motion 2600
-  path M6.5 15.5V8.5a5.5 5.5 0 0 1 11 0v7 line apart
-  key y 0:0 .1:0 .3:-2:out .58:-2 .74:0:fall .8:-.3:throw .86:0:fall 1:0
-  rect 3 15.5 18 4.5 2.25 body
-  dot 12 17.75 1
+icon u-lock in=travel tags=bicycle-lock,d-lock,anti-theft,security,bike
+  motion 2200
+  path M7.25 16.5V7.5a4.75 4.75 0 0 1 9.5 0V16.5 line w=1.8 apart
+  key y 0:0 .15:0 .4:-.6:sine .6:-.6 .75:0:fall 1:0
+  rect 2.5 16.25 19 5 2.4 full w=0
+  dot 12 18.75 1 cut
 
-icon spark-plug in=travel tags=ignition,engine,car-part,mechanic,spark fit=tall
-  motion 1400
-  line 12 2 12 4 line w=1.6
-  path M10.25 4h3.5l.75 5.5h-5z r=.8
-  path M7 9.5H17V12.75H7z full r=.8
-  path M9 12.75H15V18H9z r=.6
-  line 9 15.5 15 15.5
-  line 12 18 12 19.25 line
-  path M15 18V21.75H12 line r=.4
-  line 8.25 20 5.75 19 line
-  play burst by=.4 during=.15,.6
-  line 8.5 22 6.5 22.75 line
-  play burst by=.4 during=.15,.6 delay=.05
+icon spark-plug in=travel tags=ignition,engine,car-part,mechanic,spark
+  rect 10.5 2.5 3 2.5 .5 full w=0
+  path M9.5 9.5L10.25 4.75h3.5l.75 4.75z r=.3
+  rect 6.75 9.25 10.5 3 .75 full
+  path M9 11.5H15V13.25H14V14.25H15V15.5H14V16.5H15V18H12.6V19.25H11.4V18H9V16.5H10V15.5H9V14.25H10V13.25H9z full w=0
+  path M14.4 17V21.5H11.25 line r=.5 held
+  star 7 20 2.5 1 4 full w=0
+  play twinkle by=.4 times=2
 
-icon brake-disc in=travel tags=rotor,caliper,brakes,car-part,stop fit=auto
-  motion 2600
-  circle 11 12 8.75
-  dot 11 6.25 .9 about=11,12 repeat=6
-  play spin about=11,12
-  dot 11 12 1.75
-  path M16.5 5C19.75 6 22 8.75 22 12S19.75 18 16.5 19L14.75 15.5C16 14.75 16.75 13.5 16.75 12S16 9.25 14.75 8.5z full over r=.8 w=.5
+icon brake-disc in=travel tags=rotor,caliper,brakes,car-part,stop
+  motion 2000
+  circle 10.75 12 8
+  circle 10.75 12 2.5 cut
+  dot 10.75 6.75 .95 about=10.75,12 repeat=8
+  play spin by=90 about=10.75,12
+  path M17.25 7.25H19.5a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H17.25z full over r=.75
+  key x 0:0 .1:0 .3:-.6 .7:-.6 .85:0 1:0
 
 icon piston in=travel tags=engine,cylinder,car-part,motor,connecting-rod fit=auto
   motion 1200
@@ -996,30 +1004,25 @@ icon shock-absorber in=travel tags=suspension,coilover,spring,damper,car-part fi
   line 12 16.75 12 19.25 line
   circle 12 20.75 1.5 line
 
-icon exhaust-pipe in=travel tags=muffler,silencer,emissions,smoke,car-part fit=auto
-  motion 2000
-  rect 10.5 9.75 11.25 7 3
-  play vibrate by=.35 times=2 during=0,.8
-  line 14 13.25 18.25 13.25
-  play vibrate by=.35 times=2 during=0,.8
-  path M10.5 13.25H6.75 line w=1.5
-  play vibrate by=.35 times=2 during=0,.8
-  circle 4.5 9.75 1.75 full w=0
-  play rise by=3
-  circle 2.75 6 1.25 full w=0
-  play rise by=2.5 delay=.4
-  circle 7.25 6.25 1.1 full w=0
-  play rise by=2.5 delay=.65
-
-icon timing-belt in=travel tags=fan-belt,pulley,engine,car-part,cam fit=auto
+icon exhaust-pipe in=travel tags=muffler,silencer,emissions,smoke,car-part
   motion 2400
-  path M6.75 3.25H17.25A3.9 3.9 0 0 1 20.6 9.1L15.35 18.6A3.85 3.85 0 0 1 8.65 18.6L3.4 9.1A3.9 3.9 0 0 1 6.75 3.25z line
-  gear 7.25 7.4 2.75 2 6 full r=.3 w=0
-  play spin about=7.25,7.4
-  gear 16.75 7.4 2.75 2 6 full r=.3 w=0
-  play spin about=16.75,7.4
-  gear 12 16.4 2.75 2 6 full r=.3 w=0
-  play spin about=12,16.4
+  use car at=3,-1.75 scale=.8 held
+  line 6.5 18.5 10 18.5 w=1.6
+  dot 4.25 18 1.5
+  play rise by=-1,-1.5
+  dot 3.25 14.25 1.9
+  play rise by=0,-2 delay=.35
+  dot 4.75 9.75 2.3
+  play rise by=0,-2 delay=.7
+
+icon timing-belt in=travel tags=fan-belt,pulley,engine,car-part,cam
+  motion 1400
+  path M17.38 9.41L15.42 18.49A3.5 3.5 0 0 1 8.58 18.49L6.62 9.41A5.5 5.5 0 1 1 17.38 9.41z line w=1.4
+  gear 12 8.25 4.2 3.2 12 full w=0
+  play spin by=30 about=12,8.25
+  gear 12 17.75 2.3 1.6 7 full w=0
+  play spin by=51.43 about=12,17.75
+  dot 12 8.25 1.3 cut
 
 icon alloy-wheel in=travel tags=rim,mag-wheel,car-part,hubcap,tuning fit=auto
   motion 3000
@@ -1140,24 +1143,26 @@ icon roof-box in=travel tags=cargo-box,roof-rack,road-trip,luggage,car fit=auto
   use travel-wheel at=-4.75,7.5
   use travel-wheel at=4.75,7.5
 
-icon child-car-seat in=travel tags=booster,baby-seat,isofix,toddler,safety fit=auto
-  motion 2600
-  path M8.5 2.75h7a3 3 0 0 1 3 3V12.5l1.75 2.25V18a3 3 0 0 1-3 3H6.75a3 3 0 0 1-3-3v-3.25L5.5 12.5V5.75a3 3 0 0 1 3-3z r=1
-  path M9 7.5C9 10.5 10 12 12 13.5M15 7.5C15 10.5 14 12 12 13.5
-  key draw 0:0 .35:1 .88:1 1:2:in
-  rect 10.4 12.9 3.2 3 .8 full w=0
-  key scale 0:1 .33:1 .42:1.3 .52:1 1:1 about=12,14.4
-
-icon handbrake in=travel tags=parking-brake,emergency-brake,lever,car-part fit=auto
+icon child-car-seat in=travel tags=booster,baby-seat,isofix,toddler,safety
   motion 3000
-  path M5.5 17L10 14.6 line w=1.8
-  key turn 0:0 .1:0 .16:0 .4:22:in .55:22 .61:15:out .66:15 .72:7:out .77:7 .83:0:out 1:0 about=5.5,17
-  rect 9.5 14.75 11 4.5 2.25 body turn=-28 about=5.5,17
-  key turn 0:0 .1:0 .16:0 .4:22:in .55:22 .61:15:out .66:15 .72:7:out .77:7 .83:0:out 1:0 about=5.5,17
-  line 12.5 17 16.25 17 turn=-28 about=5.5,17
-  key turn 0:0 .1:0 .16:0 .4:22:in .55:22 .61:15:out .66:15 .72:7:out .77:7 .83:0:out 1:0 about=5.5,17
-  path M2.5 20.5V18.5a3 3 0 0 1 6 0V20.5 body
-  line 2.5 20.5 13.5 20.5 line
+  path M3.5 4a1.4 1.4 0 0 1 2.7-.6L8.5 14.5H18.5a1.6 1.6 0 0 1 0 3.2H8a2.4 2.4 0 0 1-2.3-1.9z full w=0
+  circle 11.25 5.5 2.6 full w=0
+  key turn 0:0 .15:0 .35:8:sine .6:-4:sine .8:0:sine 1:0 about=11,9
+  path M9.4 8.75L12.4 8L13.4 11H18.75V13.25H10.9z full r=.8 w=0
+  path M7.5 17.5L6.25 21.25H17.75L16.5 17.5 line r=.4
+
+icon handbrake in=travel tags=parking-brake,emergency-brake,lever,car-part
+  motion 2400
+  line 5 10.5 5 3.5 held
+  path M5 3.5H7.25a2 2 0 0 1 0 4H5 line held
+  path M7 18.25L13 13.6 line w=1.8
+  key turn 0:0 .1:0 .35:-10:sine .6:-10 .85:0:sine 1:0 about=7,18
+  line 13 13.6 19.5 9.2 w=3.6
+  key turn 0:0 .1:0 .35:-10:sine .6:-10 .85:0:sine 1:0 about=7,18
+  line 19.5 9.2 21 8.2 w=1.4
+  key turn 0:0 .1:0 .35:-10:sine .6:-10 .85:0:sine 1:0 about=7,18
+  path M3 18L4.5 14.75 9 13.75 11.5 18z full r=.5
+  rect 2.75 17.75 13.5 2 1 full w=0
 
 icon fuel-gauge in=travel tags=petrol-level,empty,full,dashboard,tank fit=auto
   motion 3600
@@ -1183,47 +1188,46 @@ icon car-fuse in=travel tags=blade-fuse,electrical,circuit,blown,car-part fit=au
   rect 5.5 12.5 3.75 8.5 .75 body
   rect 14.75 12.5 3.75 8.5 .75 body
 
-icon tire-stack in=travel tags=tyres,garage,spare,workshop,track-barrier fit=auto
-  motion 2400
-  rect 4 15 16 5.25 2
-  rect 4 9.75 16 5.25 2
-  line 3 15 21 15 cut only=filled
-  rect 4 4.5 16 5.25 2
-  key y 0:0 .08:0 .24:-3:throw .4:0:fall .47:-.8:throw .54:0:fall 1:0
-  line 3 9.75 21 9.75 cut only=filled
-  key y 0:0 .08:0 .24:-3:throw .4:0:fall .47:-.8:throw .54:0:fall 1:0
-  line 8.75 17.6 15.25 17.6 only=outline
-  line 8.75 17.6 15.25 17.6 only=duo
-  line 8.75 12.4 15.25 12.4 only=outline
-  line 8.75 12.4 15.25 12.4 only=duo
-  line 8.75 7.1 15.25 7.1 only=outline
-  key y 0:0 .08:0 .24:-3:throw .4:0:fall .47:-.8:throw .54:0:fall 1:0
-  line 8.75 7.1 15.25 7.1 only=duo
-  key y 0:0 .08:0 .24:-3:throw .4:0:fall .47:-.8:throw .54:0:fall 1:0
-
-icon winter-tire in=travel tags=snow-tyre,studded,cold,traction,season fit=auto
-  motion 4000
-  gear 12 12 9.9 8.9 16 r=.6
-  line 12 12 12 6.6 cut repeat=6
-  play spin by=60 about=12,12 during=.1,.65
-  line 10.5 7 12 8.5 13.5 7 cut repeat=6
-  play spin by=60 about=12,12 during=.1,.65
-
-icon car-key in=travel tags=flip-key,ignition-key,drive,vehicle,unlock fit=auto
+icon tire-stack in=travel tags=tyres,garage,spare,workshop,track-barrier
   motion 3000
-  path M9.25 13V3.75L10.75 2.25 12.25 3.75V5.25L13.5 6.5 12.25 7.75V13 body r=.4 apart
-  key turn 0:0 .1:0 .36:66:sine .58:66 .84:0:sine 1:0 about=10.75,13
-  rect 6 11 9.5 10.75 3 body over
-  dot 10.75 14.5 1
-  line 9.25 18 12.25 18
+  ellipse 12 6 8.5 3.25
+  key y 0:0 .1:0 .35:-1.75:sine .5:-1.75 .65:0:fall .72:-.3:throw .8:0:fall 1:0
+  ellipse 12 6 3.75 1.1 full w=0
+  key y 0:0 .1:0 .35:-1.75:sine .5:-1.75 .65:0:fall .72:-.3:throw .8:0:fall 1:0
+  path M3.5 6c-1 1.6-1 3.4 0 5c2 4 15 4 17 0c1-1.6 1-3.4 0-5 line apart
+  key y 0:0 .1:0 .35:-1.75:sine .5:-1.75 .65:0:fall .72:-.3:throw .8:0:fall 1:0
+  path M3.5 11c-1 1.6-1 3.4 0 5c2 4 15 4 17 0c1-1.6 1-3.4 0-5 line
+  path M3.5 16c-1 1.4-.63 2.4 0 3.5c2 3.5 15 3.5 17 0c.63-1.1 1-2.1 0-3.5 line
 
-icon tow-hitch in=travel tags=tow-ball,trailer,coupling,towbar,car-part fit=auto
+icon winter-tire in=travel tags=snow-tyre,studded,cold,traction,season
+  motion 4000
+  circle 9.5 9.5 7.25
+  circle 9.5 9.5 4.25 cut
+  dot 9.5 7.75 .7 about=9.5,9.5 repeat=5
+  play spin about=9.5,9.5
+  line 18 18 18 14 over w=.8 about=18,18 repeat=6
+  key turn 0:0 .5:30:sine 1:0:sine about=18,18
+  line 17 14.6 18 15.75 19 14.6 w=.7 about=18,18 repeat=6
+  key turn 0:0 .5:30:sine 1:0:sine about=18,18
+
+icon car-key in=travel tags=flip-key,ignition-key,drive,vehicle,unlock
+  motion 2000
+  key turn 0:0 .15:0 .35:-14:sine .5:-14 .75:0:sine 1:0 about=16.5,7.5
+  rect 7.25 2 9.5 9.5 2.5 turn=45
+  dot 12 5 1 turn=45
+  dot 12 8.5 1 turn=45
+  path M10.25 11.5H13.75V20.5L12 22.25 10.25 20.5V18.75H11.4V16.75H10.25z r=.3 turn=45
+
+icon tow-hitch in=travel tags=tow-ball,trailer,coupling,towbar,car-part
   motion 2600
-  path M1.75 4.5H8.25C9.5 3 11.5 2 14 2C18 2 21 5 21 9V11.25H7V9H1.75z body r=.75 apart
-  key y 0:0 .1:0 .35:-1:out .58:-1 .72:0:fall .78:-.3:throw .84:0:fall 1:0
-  circle 14 10.5 3.5 full over w=0
-  line 14 13 14 17 line w=2 held
-  rect 9.25 17 13 4.25 1.25 full w=.6 held
+  path M2.75 6.25H11.5V15H21.25V18.75H7.75V10H2.75z r=.75
+  key x 0:0 .15:0 .35:1:sine .6:-.5:out .75:0 1:0
+  circle 16.5 7.5 3.4 full w=0
+  key x 0:0 .15:0 .35:1:sine .6:-.5:out .75:0 1:0
+  rect 15 10 3 5 .4 full w=0
+  key x 0:0 .15:0 .35:1:sine .6:-.5:out .75:0 1:0
+  rect 15.25 18.75 2.5 2.5 .4 full w=0
+  key x 0:0 .15:0 .35:1:sine .6:-.5:out .75:0 1:0
 
 icon axle in=travel tags=differential,drivetrain,wheels,suspension,car-part fit=auto
   motion 2000
@@ -1366,22 +1370,28 @@ icon air-recirculation in=travel tags=recirculate,cabin-air,ventilation,climate,
   use travel-wheel at=-4.75,5.5
   use travel-wheel at=4.75,5.5
 
-icon footwell-air in=travel tags=airflow,feet,vent,heater,climate fit=auto
-  motion 2200
-  use road-vehicles-sitter held
-  line 20.75 7 18 16 line
-  key x 0:0 .1:0 .3:.9 .45:-.3 .6:0 1:0 ease=sine
-  key y 0:0 .1:0 .3:-2.9 .45:1 .6:0 1:0 ease=sine
-  path M21 14.75L18 16 16.25 13.25 line
-  key x 0:0 .1:0 .3:.9 .45:-.3 .6:0 1:0 ease=sine
-  key y 0:0 .1:0 .3:-2.9 .45:1 .6:0 1:0 ease=sine
+icon footwell-air in=travel tags=airflow,feet,vent,heater,climate
+  motion 1800
+  circle 6.5 4.75 2 full w=0
+  path M5.5 9.25L6.25 14.75 line w=2 held
+  path M6.2 15.2H11.5L13 20.5 line r=.6 w=1.4 held
+  path M14.25 3.75H21.25V8.75H18a3.75 3.75 0 0 1-3.75-3.75z full r=.75
+  path M19 11.5c-1.5 1.25 1.5 2.5 0 4-.6.7-1 1.5-1.5 3.5 line
+  play nudge-down by=1.5
+  line 15.75 17 17.4 19.25 20 18.25
+  play nudge-down by=1.5
 
-icon airbag-warning in=travel tags=srs,airbag,crash,safety,dashboard fit=auto
-  motion 2600
-  use road-vehicles-sitter
-  key x 0:0 .48:0 .56:-.4:out .75:0:sine 1:0
-  circle 16.75 9 4 line
-  key scale 0:1 .12:1 .36:.35:sine .44:.35 .53:1.1:out .6:1 1:1 about=18.5,13
+icon airbag-warning in=travel tags=srs,airbag,crash,safety,dashboard
+  motion 2400
+  line 2.75 8.5 4 19 w=1.5 held
+  circle 8 5 2.25 full w=0
+  path M7.25 10L8 15.5H13L14.75 21 line r=.6 w=2 held
+  circle 16.25 8.75 5
+  key scale 0:1 .1:1 .15:.3 .25:.3 .35:1.05:out .5:1 1:1 about=20.5,10
+  line 16.25 6.25 16.25 9
+  key scale 0:1 .1:1 .15:.3 .25:.3 .35:1.05:out .5:1 1:1 about=20.5,10
+  dot 16.25 11.4 1
+  key scale 0:1 .1:1 .15:.3 .25:.3 .35:1.05:out .5:1 1:1 about=20.5,10
 
 icon washer-fluid in=travel tags=windscreen-washer,screenwash,wiper-fluid,spray,dashboard fit=auto
   motion 1800
@@ -1394,10 +1404,21 @@ icon washer-fluid in=travel tags=windscreen-washer,screenwash,wiper-fluid,spray,
   key draw 0:1 .06:1 .08:0:hold .5:1 1:1
   dot 12 20.75 1.2
 
-icon glow-plug in=travel tags=diesel,preheat,coil,dashboard,engine fit=auto
-  motion 2600
-  path M2.5 16h2.5c3.5 0 6-3 6-6.25a2.5 2.5 0 0 0-5 0c0 3.25 2.5 6.25 6 6.25s6-3 6-6.25a2.5 2.5 0 0 0-5 0c0 3.25 2.5 6.25 6 6.25h2.5 line
-  key fade 0:1 .1:1 .22:.25 .3:.25 .62:1 1:1 ease=sine
+icon glow-plug in=travel tags=diesel,preheat,coil,dashboard,engine
+  motion 2400
+  rect 10.75 2.5 2.5 3 .4 full w=0
+  rect 7 5 10 3.25 .75 full
+  rect 8.75 8.25 6.5 4.5 .4
+  line 12 12.75 12 14 held
+  path M12 14L9.5 15 14.5 16.75 9.5 18.5 14.5 20.25 12 21.25 line r=.4 w=1.3 held
+  line 6.75 15.5 4.75 14.5
+  play radiate about=12,17.5 delay=.3
+  line 6.5 18.75 4.25 19.25
+  play radiate about=12,17.5 delay=.4
+  line 17.25 15.5 19.25 14.5
+  play radiate about=12,17.5 delay=.35
+  line 17.5 18.75 19.75 19.25
+  play radiate about=12,17.5 delay=.45
 
 icon blind-spot in=travel tags=mirror-warning,sensor,driver-assistance,car,alert fit=auto
   motion 2000
@@ -1431,19 +1452,23 @@ icon hill-descent in=travel tags=slope,downhill,driver-assistance,steep,dashboar
   key x 0:-1 .1:-1 .55:3.5 .75:3.5 .97:-1 1:-1 ease=sine
   key y 0:-.42 .1:-.42 .55:1.49 .75:1.49 .97:-.42 1:-.42 ease=sine
 
-icon particulate-filter in=travel tags=dpf,exhaust,soot,emissions,dashboard fit=auto
-  motion 2600
-  path M1.75 10H4L7.25 5.75H16.75L20 10H22.25V14H20L16.75 18.25H7.25L4 14H1.75z r=1
-  dot 9 9.5 1.1
-  key fade 0:1 .1:1 .22:.1 .6:.1 .75:1 1:1
-  dot 9 14.5 1.1
-  key fade 0:1 .1:1 .22:.1 .6:.1 .75:1 1:1 delay=.07
-  dot 12 12 1.1
-  key fade 0:1 .1:1 .22:.1 .6:.1 .75:1 1:1 delay=.12
-  dot 15 9.5 1.1
-  key fade 0:1 .1:1 .22:.1 .6:.1 .75:1 1:1 delay=.17
-  dot 15 14.5 1.1
-  key fade 0:1 .1:1 .22:.1 .6:.1 .75:1 1:1 delay=.22
+icon particulate-filter in=travel tags=dpf,exhaust,soot,emissions,dashboard
+  motion 2400
+  rect 6.5 4.75 11 14.5 2.75
+  ngon 12 8.1 1.5 6 cut full w=0
+  ngon 9.65 12 1.5 6 cut full w=0
+  ngon 14.35 12 1.5 6 cut full w=0
+  ngon 12 15.9 1.5 6 cut full w=0
+  dot 4 9 1.1
+  play stream by=3,0
+  dot 2.75 12.5 1.1
+  play stream by=3,0 delay=.35
+  dot 4.25 15.75 1.1
+  play stream by=3,0 delay=.65
+  line 19.75 9.5 22 9.5
+  play flow
+  line 19.75 14.5 22 14.5
+  play flow delay=.3
 
 icon combine-harvester in=travel tags=harvester,farm,wheat,crop,agriculture fit=auto
   motion 2600
@@ -1499,23 +1524,15 @@ icon carriage in=travel tags=coach,horse-drawn,royal,wedding,stagecoach fit=auto
   dot 6 17 1.1
   dot 17.5 18.25 .9
 
-icon ev-connector in=travel tags=charging-plug,electric-car,socket,charge-port,inlet fit=auto
+icon ev-connector in=travel tags=charging-plug,electric-car,socket,charge-port,inlet
   motion 2400
-  path M6.5 4H17.5C20 6 21.25 9 21.25 12A9.25 9.25 0 0 1 2.75 12C2.75 9 4 6 6.5 4z r=1.5
-  dot 9 7.9 1.1
-  key fade 0:1 .1:1 .16:.15 .24:.15 .3:1 1:1
-  dot 15 7.9 1.1
-  key fade 0:1 .1:1 .16:.15 .24:.15 .3:1 1:1
-  dot 7 12.25 1.3
-  key fade 0:1 .1:1 .16:.15 .34:.15 .4:1 1:1
-  dot 12 12.25 1.3
-  key fade 0:1 .1:1 .16:.15 .34:.15 .4:1 1:1
-  dot 17 12.25 1.3
-  key fade 0:1 .1:1 .16:.15 .34:.15 .4:1 1:1
-  dot 9.25 16.75 1.3
-  key fade 0:1 .1:1 .16:.15 .44:.15 .5:1 1:1
-  dot 14.75 16.75 1.3
-  key fade 0:1 .1:1 .16:.15 .44:.15 .5:1 1:1
+  rect 7.5 4.75 9.5 7.75 2
+  line 17 7 21.25 7 w=1.4
+  line 17 10.25 21.25 10.25 w=1.4
+  path M12.75 5.75L10.25 9h1.75l-.5 2.5L14.25 8.25H12.5z full w=0
+  play flash
+  path M8 12L6.5 17 line w=2.6
+  path M6.25 17.5c-.75 5 6 4.5 7.5 2.5 1.25-1.75 4-2 7.5-1 line
 
 icon wallbox in=travel tags=home-charger,ev,electric-car,wall-charger,charging fit=auto
   motion 2600
@@ -1541,14 +1558,17 @@ icon parking-garage in=travel tags=covered-parking,car-park,indoor,multistorey f
   use road-vehicles-mini-rear at=0,5.75
   key scale 0:1 .1:1 .4:.7:sine .55:.7 .85:1:sine 1:1 about=12,20.75
 
-icon parking-lot in=travel tags=parking-space,bay,car-park,top-view fit=auto
-  motion 3400
-  path M2.75 18.5V3.5H21.25V18.5 line r=.6
-  line 12 3.5 12 18.5 line held
-  path M4.75 9.25a2.5 2.5 0 0 1 2.5-2.75h.25a2.5 2.5 0 0 1 2.5 2.75v7.25a2 2 0 0 1-2 2H6.75a2 2 0 0 1-2-2z full w=0
-  key y 0:0 .1:0 .34:2.5:in .42:2.5 .74:0:out 1:0
-  path M6 11.5L5.9 10c1-.4 2-.4 3 0L8.75 11.5z hole w=0
-  key y 0:0 .1:0 .34:2.5:in .42:2.5 .74:0:out 1:0
+icon parking-lot in=travel tags=parking-space,bay,car-park,top-view
+  motion 3600
+  line 2.75 20.25 21.25 20.25
+  line 2.75 20.25 2.75 4
+  line 12 20.25 12 4
+  line 21.25 20.25 21.25 4
+  path M5 9.5C5 7.5 5.75 6.5 7.4 6.5S9.75 7.5 9.75 9.5V15.75a1.5 1.5 0 0 1-1.5 1.5H6.5a1.5 1.5 0 0 1-1.5-1.5z full
+  key y 0:0 .1:0 .4:-5.5:in .41:-5.5 .8:0:out 1:0
+  line 5.9 10.5 8.9 10.5 cut
+  key y 0:0 .1:0 .4:-5.5:in .41:-5.5 .8:0:out 1:0
+  path M15.25 14.5V6.75H17a2.25 2.25 0 0 1 0 4.5H15.25 line
 
 icon parking-sensor in=travel tags=park-assist,reverse,proximity,distance,beep fit=auto
   motion 1600

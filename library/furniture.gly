@@ -9,37 +9,32 @@ part furniture-leaves
 part furniture-pillow
   path M5.54 4.86C9.33 6.14 14.67 6.14 18.46 4.86A2 2 0 0 1 20.99 7.39C20.03 10.23 20.03 13.77 20.99 16.61A2 2 0 0 1 18.46 19.14C14.67 17.86 9.33 17.86 5.54 19.14A2 2 0 0 1 3.01 16.61C3.97 13.77 3.97 10.23 3.01 7.39A2 2 0 0 1 5.54 4.86z
 
-icon bean-bag in=home tags=seat,lounge,kids,soft,dorm fit=auto
-  motion 2400
-  key tall 0:1 .16:.8:fall .26:.86:sine .55:.86 .7:1.05:out .82:1:sine 1:1 about=12,20.25
-  key wide 0:1 .16:1.08:fall .26:1.05:sine .55:1.05 .7:.98:out .82:1:sine 1:1 about=12,20.25
-  path M10.25 4.75c.9-1.3 2.6-1.3 3.5 0 1 1.5 1.75 3 3.5 4.5 2.4 2 4 4.4 4 7 0 3-2.5 4-9.25 4s-9.25-1-9.25-4c0-2.6 1.6-5 4-7 1.75-1.5 2.5-3 3.5-4.5z
-  path M10.75 7.5c-.25 3-1.5 5.25-3.75 7.25
-  path M13.5 8c.25 2.5 1.25 4.5 3 6.25
-
-icon egg-chair in=home tags=hanging,swing,wicker,rattan,lounge fit=auto
+icon bean-bag in=home tags=seat,lounge,kids,soft,dorm
   motion 2800
-  path M11 2.75h4.25a5.5 5.5 0 0 1 5.5 5.5v13 line
-  line 6.5 21.25 20.75 21.25 line
-  line 11 2.75 11 5.25 line
-  play swing by=6 about=11,2.75
-  path M11 5.25c4 0 6.5 3.75 6.5 7.25S15 18.5 11 18.5s-6.5-2.5-6.5-6S7 5.25 11 5.25z
-  play swing by=6 about=11,2.75
-  ellipse 11 12.25 3.75 4
-  play swing by=6 about=11,2.75
-  path M6.75 13.5c2.5-1.25 6-1.25 8.5 0-.2 2.2-1.6 3.25-4.25 3.25s-4.05-1.05-4.25-3.25z full w=0
-  play swing by=6 about=11,2.75
+  path M5.25 8.75C2.75 11 2 15.5 2.75 19c.3 1.5 1 2.25 2.5 2.25H14c2 0 2.75-1.5 2.25-3.25-.5-1.75-2-2.25-3.75-2.5C8.75 15 7 12.25 5.25 8.75z
+  key tall 0:1 .1:1 .3:.93:in .45:1.02:out .6:1:sine 1:1 about=bottom
+  circle 9.75 5 2 full w=0
+  key y 0:0 .1:0 .3:.8:in .45:-.2:out .6:0:sine 1:0
+  path M9 9.25L11.25 13 16.25 12.5 19 20.5 line r=.6 w=1.6
+  key y 0:0 .1:0 .3:.8:in .45:-.2:out .6:0:sine 1:0
 
-icon ball-chair in=home tags=sphere,retro,pod,lounge,sixties fit=auto
-  motion 2600
-  circle 12 10.25 7.75
-  key wide 0:1 .25:.8:sine .6:.8 .85:1:sine 1:1 about=12,12
-  circle 12 10.25 5
-  key wide 0:1 .25:.8:sine .6:.8 .85:1:sine 1:1 about=12,12
-  path M6.5 12c3.25-1.5 7.75-1.5 11 0a5.75 5.75 0 0 1-11 0z full w=0
-  key wide 0:1 .25:.8:sine .6:.8 .85:1:sine 1:1 about=12,12
-  line 12 18 12 21.25 line
-  line 8 21.25 16 21.25 line
+icon egg-chair in=home tags=hanging,swing,wicker,rattan,lounge
+  motion 3200
+  path M12 2.75c4.25 0 6.25 3 6.25 6.75 1.75 0 2.75 1.25 2.25 3-.9 3.25-3.25 5-8.5 5s-7.6-1.75-8.5-5c-.5-1.75.5-3 2.25-3 0-3.75 2-6.75 6.25-6.75z
+  key wide 0:1 .15:1 .35:.75:sine .55:1.04:sine .7:1:sine 1:1 about=12,12
+  path M7.25 11.25h9.5a1 1 0 0 1 1 1c-.25 1.75-2.25 2.5-5.75 2.5s-5.5-.75-5.75-2.5a1 1 0 0 1 1-1z full w=0
+  key wide 0:1 .15:1 .35:.75:sine .55:1.04:sine .7:1:sine 1:1 about=12,12
+  line 12 17.5 12 19.75
+  path M7 21.5L12 19.75L17 21.5 line w=1.4 held
+
+icon ball-chair in=home tags=sphere,retro,pod,lounge,sixties
+  motion 3200
+  path M16.5 3.5A7.75 7.75 0 1 0 17.25 16 line w=2
+  circle 11 7.25 1.9 full w=0
+  key turn 0:0 .15:0 .4:6:sine .7:-3:sine .9:0:sine 1:0 about=10.5,13
+  path M10 10.5L10.75 13.75H16.5L18.25 18.5 line r=.5 w=1.9 held
+  line 11.5 18 11.5 21.25 w=1.8
+  line 7.25 21.25 15.75 21.25 w=1.8
 
 icon bar-stool in=home tags=counter,pub,high,seat,kitchen fit=auto
   motion 2800
@@ -131,17 +126,17 @@ icon recliner in=home tags=lazy,armchair,footrest,relax,tv fit=auto
   line 12.5 15.37 12.5 21.25 line
   line 8 21.25 17 21.25 line
 
-icon papasan-chair in=home tags=bowl,rattan,cushion,round,wicker fit=auto
-  motion 2600
-  ellipse 12 9.25 9.25 6.25
-  key tall 0:1 .16:.86:fall .26:.91:sine .55:.91 .68:1.03:out .78:1:sine 1:1 about=12,15.5
-  line 12 9.5 7.75 7.5
-  key tall 0:1 .16:.86:fall .26:.91:sine .55:.91 .68:1.03:out .78:1:sine 1:1 about=12,15.5
-  line 12 9.5 16.25 7.5
-  key tall 0:1 .16:.86:fall .26:.91:sine .55:.91 .68:1.03:out .78:1:sine 1:1 about=12,15.5
-  line 12 9.5 12 12.5
-  key tall 0:1 .16:.86:fall .26:.91:sine .55:.91 .68:1.03:out .78:1:sine 1:1 about=12,15.5
-  line 9.5 15.5 6.5 21.25 17.5 21.25 14.5 15.5 line r=1
+icon papasan-chair in=home tags=bowl,rattan,cushion,round,wicker
+  motion 2800
+  ellipse 12 9 9.25 6.25
+  dot 12 9 1.3
+  play press by=.8 during=.1,.6
+  line 12 5 12 6.25 held
+  line 6.25 7.25 8.25 8 held
+  line 17.75 7.25 15.75 8 held
+  line 8 12 9.25 11 held
+  line 16 12 14.75 11 held
+  path M9 14.75L6.5 21.25H17.5L15 14.75 line r=.4
 
 icon adirondack-chair in=home tags=garden,porch,wooden,patio,slats fit=auto
   motion 2600
@@ -233,31 +228,25 @@ icon swivel-stool in=home tags=round,castor,studio,doctor,seat fit=auto
   dot 5.75 20 1.4 mirror=12
   dot 12 20 1.4
 
-icon floor-cushion in=home tags=zafu,meditation,round,sit,yoga fit=auto
-  motion 2200
-  path M2.75 9.5v4.75c0 2.75 4 4.75 9.25 4.75s9.25-2 9.25-4.75V9.5 body
-  key tall 0:1 .16:.84:fall .26:.89:sine .55:.89 .68:1.03:out .78:1:sine 1:1 about=12,19
-  ellipse 12 9.25 9.25 4.5 cut only=filled w=3.2
-  key tall 0:1 .16:.84:fall .26:.89:sine .55:.89 .68:1.03:out .78:1:sine 1:1 about=12,19
-  ellipse 12 9.25 9.25 4.5 body
-  key tall 0:1 .16:.84:fall .26:.89:sine .55:.89 .68:1.03:out .78:1:sine 1:1 about=12,19
-  line 12 13.75 12 19
-  key tall 0:1 .16:.84:fall .26:.89:sine .55:.89 .68:1.03:out .78:1:sine 1:1 about=12,19
-  path M6.5 12.75c-.4 1.5-.4 3.25 0 5 mirror=12
-  key tall 0:1 .16:.84:fall .26:.89:sine .55:.89 .68:1.03:out .78:1:sine 1:1 about=12,19
-  dot 12 9.25 1.1
-  key tall 0:1 .16:.84:fall .26:.89:sine .55:.89 .68:1.03:out .78:1:sine 1:1 about=12,19
+icon floor-cushion in=home tags=zafu,meditation,round,sit,yoga
+  motion 2400
+  path M10.5 5.5a3 3 0 0 1 3 0l7 4.1c1 .6 1 2.2 1 3.4s0 2.1-1 2.7l-7 4a3 3 0 0 1-3 0l-7-4c-1-.6-1-1.5-1-2.7s0-2.8 1-3.4z
+  path M2.75 11.75c.25.5.5.75 1 1l6.75 3.85a3 3 0 0 0 3 0l6.75-3.85c.5-.25.75-.5 1-1 cut
+  dot 12 10.5 1.2
+  play press by=1 during=0,.6
 
 icon pouf in=home tags=ottoman,moroccan,leather,round,footstool fit=auto
-  motion 2200
-  path M8.75 4.25h6.5c3.75 0 6 3.25 6 7.75s-2.5 7.75-6 7.75h-6.5c-3.5 0-6-3.25-6-7.75s2.25-7.75 6-7.75z
-  key tall 0:1 .16:.82:fall .26:.88:sine .5:.88 .64:1.04:out .76:1:sine 1:1 about=12,20
-  line 2.75 12 21.25 12
-  key tall 0:1 .16:.82:fall .26:.88:sine .5:.88 .64:1.04:out .76:1:sine 1:1 about=12,20
-  path M8.5 4.25c-1 2-1.5 4.75-1.5 7.75M15.5 4.25c1 2 1.5 4.75 1.5 7.75
-  key tall 0:1 .16:.82:fall .26:.88:sine .5:.88 .64:1.04:out .76:1:sine 1:1 about=12,20
-  path M12 12v7.75
-  key tall 0:1 .16:.82:fall .26:.88:sine .5:.88 .64:1.04:out .76:1:sine 1:1 about=12,20
+  motion 2400
+  path M2.75 12c0-4 3.75-5.75 9.25-5.75s9.25 1.75 9.25 5.75-2 6.5-3.75 6.5h-11c-1.75 0-3.75-2.5-3.75-6.5z
+  key tall 0:1 .15:1 .3:.86:in .45:1.05:out .6:.98:sine .7:1:sine 1:1 about=12,18.5
+  path M12 6.25C8 8 7 13 8 18.5 cut
+  key tall 0:1 .15:1 .3:.86:in .45:1.05:out .6:.98:sine .7:1:sine 1:1 about=12,18.5
+  path M12 6.25C16 8 17 13 16 18.5 cut
+  key tall 0:1 .15:1 .3:.86:in .45:1.05:out .6:.98:sine .7:1:sine 1:1 about=12,18.5
+  rect 10 4.75 4 2 1 full w=0
+  key y 0:0 .15:0 .3:1.7:in .45:-.6:out .6:.25:sine .7:0:sine 1:0
+  line 6.5 18.5 6.5 21 w=1.5
+  line 17.5 18.5 17.5 21 w=1.5
 
 icon high-chair in=home tags=baby,feeding,toddler,tray,highchair fit=auto
   motion 2400
@@ -390,37 +379,43 @@ icon diner-booth in=home tags=restaurant,table,bench,seat,cafe fit=auto
   play swing by=8 about=12,2
 
 icon porch-swing in=home tags=bench,hanging,chain,veranda,garden fit=auto
-  motion 2600
-  line 2.75 2.75 21.25 2.75 line
-  line 5 2.75 5 16 line mirror=12
+  motion 3000
+  line 2.75 2.75 21.25 2.75 w=1.8 held
+  line 7 2.75 4.25 18.5
   play swing by=5 about=12,2.75
-  rect 5 8.25 14 4.25 .75 body
+  line 17 2.75 19.75 18.5
   play swing by=5 about=12,2.75
-  line 9.65 8.25 9.65 12.5
+  rect 6.75 9.75 10.5 6 1 full w=0
   play swing by=5 about=12,2.75
-  line 14.35 8.25 14.35 12.5
-  play swing by=5 about=12,2.75
-  line 3.75 16.25 20.25 16.25 line w=2
-  play swing by=5 about=12,2.75
-  line 5 16.25 5 19.5 line mirror=12
+  rect 2.75 17.75 18.5 3 .75 full w=0
   play swing by=5 about=12,2.75
 
-icon hammock-chair in=home tags=hanging,swing,boho,rope,relax fit=auto
-  motion 2800
-  play swing by=6 about=12,2.5
-  line 12 2.5 5 8.5 line
-  line 12 2.5 19 8.5 line
-  path M5 8.5c0 7.75 2.25 12.25 7 12.25s7-4.5 7-12.25z body
-  line 3.25 8.5 20.75 8.5 line
-  path M9.5 8.5c0 5 .75 9 2.5 12.25M14.5 8.5c0 5-.75 9-2.5 12.25
+icon hammock-chair in=home tags=hanging,swing,boho,rope,relax
+  motion 3200
+  line 5.5 2.5 18.5 2.5 w=1.6 held
+  line 12 2.5 4 9
+  play sway by=5 about=12,2.5
+  line 12 2.5 18 13.75
+  play sway by=5 about=12,2.5
+  path M4 9C4 15 7 18.5 11 18.25 14.5 18 16.5 16.5 18 13.75 line w=2
+  play sway by=5 about=12,2.5
+  circle 9 9 1.9 full w=0
+  play sway by=5 about=12,2.5
+  path M9 12.75L10.75 15.25 16 12.75 20.5 17.5 line r=.5 w=1.9
+  play sway by=5 about=12,2.5
 
-icon storage-bench in=home tags=hallway,lid,entryway,seat,trunk fit=auto
-  motion 2800
-  rect 3 11.5 18 7.75 1.5
-  line 9 15.5 15 15.5
-  rect 2.75 7.5 18.5 3.25 1.5 full turn=14 about=21,11
-  key turn 0:0 .25:-14:fall .33:-11:throw .41:-14:fall .6:-14 .85:0:sine 1:0 about=21,11
-  line 6 19.25 6 21.25 line mirror=12
+icon storage-bench in=home tags=hallway,lid,entryway,seat,trunk
+  motion 3200
+  rect 2.75 8.75 18.5 3 1.25 full
+  key tall 0:1 .15:1 .3:.85:out .5:1.03 .65:1 1:1 about=12,11.75
+  rect 13.75 3.25 5.25 5.5 1 full w=0
+  key y 0:0 .15:0 .3:.4:out .5:0:sine 1:0
+  rect 3.25 11.75 17.5 7.25 .5
+  line 12 11.75 12 19
+  line 6.25 15.25 8.5 15.25
+  line 15.5 15.25 17.75 15.25
+  line 5.25 19 5.25 21.25
+  line 18.75 19 18.75 21.25
 
 icon picnic-table in=home tags=outdoor,bench,park,wooden,bbq fit=auto
   motion 2200
@@ -574,15 +569,14 @@ icon kotatsu in=home tags=japanese,heated,table,blanket,winter fit=auto
   path M12 3.75c-.75-.75.5-1.25 0-2 line
   play rise by=1.75
 
-icon drop-leaf-table in=home tags=folding,extend,gateleg,small,space-saving fit=auto
+icon drop-leaf-table in=home tags=folding,extend,gateleg,small,space-saving
   motion 3200
-  line 4.5 8.5 4.5 21.25 line held
-  line 19.5 8.5 19.5 21.25 line held
-  poly 6 3 18 3 21.75 8.5 2.25 8.5 r=1 held
-  path M1.75 8.5H22.25V13a2 2 0 0 1-2 2H3.75a2 2 0 0 1-2-2z full only=outline,duo r=.5 w=0
-  key tall 0:1 .15:1 .42:.4:sine .6:.4 .9:1:sine 1:1 about=12,8.5
-  path M1.75 10.25H22.25V13a2 2 0 0 1-2 2H3.75a2 2 0 0 1-2-2z full only=filled r=.5 w=0
-  key tall 0:1 .15:1 .42:.4:sine .6:.4 .9:1:sine 1:1 about=12,10.25
+  rect 8.75 3.9 12.5 2.5 .6 full w=0
+  line 7.6 5.4 4.1 11.2 w=2.2
+  key turn 0:0 .2:0 .45:-25:sine .65:-25 .9:0:sine 1:0 about=7.6,5.2
+  line 10.25 7 10.25 20.5
+  line 19.75 7 19.75 20.5
+  line 10.25 10.5 19.75 10.5
 
 icon dressing-table in=home tags=vanity,makeup,mirror,bedroom,drawers fit=auto
   motion 2600
@@ -685,15 +679,23 @@ icon loft-bed in=home tags=bunk,desk,kids,ladder,space-saving fit=auto
   path M6 14a2 2 0 0 1 4 0z full r=.4
   play swing by=10 about=8,9.5
 
-icon mattress in=home tags=bed,sleep,foam,spring,bedroom fit=auto
-  motion 1900
-  key tall 0:1 .16:.8:fall .32:1.05:out .46:.94:sine .6:1.02:sine .72:1:sine 1:1 about=12,18
-  rect 2.75 6 18.5 12 3
-  line 2.75 9.25 21.25 9.25
-  line 2.75 14.75 21.25 14.75
-  dot 7 12 .9
-  dot 12 12 .9
-  dot 17 12 .9
+icon mattress in=home tags=bed,sleep,foam,spring,bedroom
+  motion 2600
+  path M7.5 5.5H20.5a.75.75 0 0 1 .75.75V10.75L16.5 18.5H3.5a.75.75 0 0 1-.75-.75V13.75L6.5 6.1A1 1 0 0 1 7.5 5.5z
+  path M2.75 13.75H16.5V18.5 cut
+  line 16.5 13.75 21.1 5.9 cut
+  dot 9.25 8 .8
+  play pulse by=.4
+  dot 13.25 8 .8
+  play pulse by=.4 delay=.1
+  dot 17.25 8 .8
+  play pulse by=.4 delay=.2
+  dot 7.5 11 .8
+  play pulse by=.4 delay=.1
+  dot 11.5 11 .8
+  play pulse by=.4 delay=.2
+  dot 15.5 11 .8
+  play pulse by=.4 delay=.3
 
 icon side-table in=home tags=end-table,plant,accent,living,furniture fit=auto
   motion 2400
@@ -726,27 +728,27 @@ icon four-poster-bed in=home tags=canopy,curtains,bedroom,royal,romantic fit=aut
   rect 9 11.25 6 2.75 1.25 full w=0
   rect 3.5 14 17 4.25 .75 body
 
-icon net-bed in=home tags=mosquito-net,canopy,tropical,bedroom,princess fit=auto
-  motion 3000
-  line 12 2 12 4 line
-  key turn 0:0 .25:3:sine .7:-3:sine .92:0:sine 1:0 about=12,3
-  path M12 4C10.5 9 7.5 13 3 16.25h5C10.25 13 11.5 9 12 4z body r=.4
-  key turn 0:0 .25:3:sine .7:-3:sine .92:0:sine 1:0 about=12,3
-  path M12 4C13.5 9 16.5 13 21 16.25h-5C13.75 13 12.5 9 12 4z body r=.4
-  key turn 0:0 .25:3:sine .7:-3:sine .92:0:sine 1:0 about=12,3
-  line 3.75 18.75 20.25 18.75 line w=2.2
-  line 5 18.75 5 21.5 line mirror=12
+icon net-bed in=home tags=mosquito-net,canopy,tropical,bedroom,princess
+  motion 3600
+  path M12 2.75C10.5 7.5 4.75 8 3.25 13.5 line held
+  path M12 2.75C13.5 7.5 19.25 8 20.75 14.5 line held
+  path M12 2.75C12.25 7 13.75 9.75 14 14.5 line w=.9
+  key x 0:0 .3:.6 .7:-.6 1:0 ease=sine
+  line 3.25 13.5 3.25 21.25 held
+  line 20.75 14.5 20.75 21.25 held
+  rect 3.25 14.5 17.5 4 .75
+  rect 5 11.25 5.25 2.5 1 full w=0
 
-icon air-mattress in=home tags=inflatable,camping,guest,pump,blow-up fit=auto
+icon air-mattress in=home tags=inflatable,camping,guest,pump,blow-up
   motion 2600
-  path M2.75 10.5a2.3 2.3 0 0 1 4.6 0 2.3 2.3 0 0 1 4.6 0 2.3 2.3 0 0 1 4.6 0 2.3 2.3 0 0 1 4.6 0V16a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2z body
-  key tall 0:1 .06:.6:in .25:.72:out .32:.7 .5:.87:out .57:.85 .75:1:out 1:1 about=12,18
-  line 7.35 10.5 7.35 18
-  key tall 0:1 .06:.6:in .25:.72:out .32:.7 .5:.87:out .57:.85 .75:1:out 1:1 about=12,18
-  line 11.95 10.5 11.95 18
-  key tall 0:1 .06:.6:in .25:.72:out .32:.7 .5:.87:out .57:.85 .75:1:out 1:1 about=12,18
-  line 16.55 10.5 16.55 18
-  key tall 0:1 .06:.6:in .25:.72:out .32:.7 .5:.87:out .57:.85 .75:1:out 1:1 about=12,18
+  path M2.75 18.25V14.75a1.6 1.6 0 0 1 3.2 0a1.6 1.6 0 0 1 3.2 0a1.6 1.6 0 0 1 3.2 0a1.6 1.6 0 0 1 3.2 0V18.25a1.5 1.5 0 0 1-1.5 1.5H4.25a1.5 1.5 0 0 1-1.5-1.5z
+  key tall 0:1 .1:.8 .25:.86:out .35:.86 .5:.93:out .6:.93 .75:1:out 1:1 about=bottom
+  line 15.55 17.75 18 17.75
+  path M17.4 19.75V9H20.1V19.75z full r=.5
+  line 18.75 9 18.75 5.5
+  key y 0:0 .1:0 .25:2:in .35:0 .5:2:in .6:0 .75:2:in .85:0 1:0
+  line 16.75 5.25 20.75 5.25 w=1.6
+  key y 0:0 .1:0 .25:2:in .35:0 .5:2:in .6:0 .75:2:in .85:0 1:0
 
 icon cradle in=home tags=baby,rocking,newborn,nursery,cot fit=auto
   motion 2400
@@ -856,16 +858,15 @@ icon display-cabinet in=home tags=china,vitrine,glass,showcase,dining fit=auto
   dot 9 16.4 .8 mirror=12
   line 6.75 18.75 6.75 21.25 line mirror=12
 
-icon wine-rack in=home tags=bottles,cellar,storage,bar,cabinet fit=auto
-  motion 2600
-  rect 2.75 2.75 18.5 18.5 2
-  line 3.5 3.5 20.5 20.5
-  line 20.5 3.5 3.5 20.5
-  dot 12 6.9 1.9
-  dot 6.9 12 1.9
-  dot 17.1 12 1.9
-  key scale 0:1 .2:1.25:out .4:0:in .6:0 .8:1.15:out .9:1:sine 1:1
-  dot 12 17.1 1.9
+icon wine-rack in=home tags=bottles,cellar,storage,bar,cabinet
+  motion 3000
+  line 4 2.75 4 21.25
+  line 20 2.75 20 21.25
+  path M6 4.25H13c.75 0 1.25.75 2 .75H18V6.75H15c-.75 0-1.25.75-2 .75H6z full r=.4 w=0
+  key x 0:0 .15:0 .4:2:sine .6:2 .85:0:sine 1:0
+  path M6 13.5H13c.75 0 1.25.75 2 .75H18V16H15c-.75 0-1.25.75-2 .75H6z full r=.4 w=0
+  line 4 9.5 20 9.5
+  line 4 18.75 20 18.75
 
 icon tv-stand in=home tags=television,media-unit,entertainment,living,console fit=auto
   motion 2600
@@ -905,24 +906,22 @@ icon armoire in=home tags=wardrobe,antique,french,cabinet,bedroom fit=auto
   key x 0:0 .28:2.25:sine .58:2.25 .82:0:sine 1:0
   path M4.25 18.5c0 1.25-.5 2-1.5 2.75M19.75 18.5c0 1.25.5 2 1.5 2.75 line
 
-icon apothecary-cabinet in=home tags=drawers,card-catalog,storage,vintage,organizer fit=auto
-  motion 2600
-  rect 2.75 3 18.5 15 2
-  line 2.75 8 21.25 8
-  line 2.75 13 21.25 13
-  line 9 3 9 18
-  line 15 3 15 18
-  dot 5.9 5.5 .8
-  dot 12 5.5 .8
-  dot 18.1 5.5 .8
-  dot 5.9 10.5 .8
-  dot 12 10.5 .8
-  key scale 0:1 .2:1.9:out .5:1.9 .7:1:in 1:1
-  dot 18.1 10.5 .8
-  dot 5.9 15.5 .8
-  dot 12 15.5 .8
-  dot 18.1 15.5 .8
-  line 5.75 18 5.75 21 line mirror=12
+icon apothecary-cabinet in=home tags=drawers,card-catalog,storage,vintage,organizer
+  motion 3000
+  rect 4 5 16 13.75 .75
+  line 2.75 4.5 21.25 4.5 w=1.8
+  line 4 10 20 10
+  line 4 14.5 20 14.5
+  line 12 5 12 18.75
+  dot 8 7.25 .7
+  dot 16 7.25 .7
+  dot 8 12.25 .7
+  dot 16 12.25 .7
+  key y 0:0 .15:0 .35:.7:sine .6:.7 .8:0:sine 1:0
+  dot 8 16.6 .7
+  dot 16 16.6 .7
+  line 5.75 18.75 5.75 21.25
+  line 18.25 18.75 18.25 21.25
 
 icon cube-shelf in=home tags=storage,cubby,grid,organizer,shelving fit=auto
   motion 2600
@@ -1091,14 +1090,17 @@ icon mushroom-lamp in=home tags=dome,table-lamp,retro,seventies,modern fit=auto
   line 19 15.25 20.25 17.25 line held
   key fade 0:1 .08:0 .25:0 .29:1 .33:.2 .38:1 1:1
 
-icon tiffany-lamp in=home tags=stained-glass,antique,art-nouveau,table-lamp,shade fit=auto
+icon tiffany-lamp in=home tags=stained-glass,antique,art-nouveau,table-lamp,shade
   motion 2800
-  path M12 3.25c5 0 8.5 3.25 9.25 8.5-1.5 1.25-3 1.25-4.6 0-1.5 1.25-3.15 1.25-4.65 0-1.5 1.25-3.15 1.25-4.65 0-1.6 1.25-3.1 1.25-4.6 0C3.5 6.5 7 3.25 12 3.25z body
-  path M10.75 3.5C8.5 5.5 7.35 8.25 7.35 11.75M13.25 3.5C15.5 5.5 16.65 8.25 16.65 11.75
-  dot 12 8 1.25
-  key scale 0:1 .3:1.35:sine .6:.8:sine .9:1:sine 1:1
-  line 12 11.75 12 21 line
-  path M7.75 21.25c.25-1.5 1.75-2.75 4.25-2.75s4 1.25 4.25 2.75z full r=.4
+  path M9.5 3.25h5c3 1.5 5.5 4.25 6.5 8.25-.75 2-3.75 2-4.5 0-.75 2-3.75 2-4.5 0-.75 2-3.75 2-4.5 0-.75 2-3.75 2-4.5 0C4 7.5 6.5 4.75 9.5 3.25z body
+  path M10.5 3.25C8.75 5.5 7.75 8.25 7.5 11.5 cut
+  path M13.5 3.25C15.25 5.5 16.25 8.25 16.5 11.5 cut
+  line 12 13.5 12 19 w=2.4
+  path M6.75 21.25c0-1.75 2-2.5 5.25-2.5s5.25.75 5.25 2.5z full r=.4
+  line 17 13.75 17 16
+  play swing by=8 about=17,13
+  dot 17 16.75 1
+  play swing by=8 about=17,13
 
 icon string-lights in=home tags=fairy-lights,garland,party,bulbs,patio fit=auto
   motion 2400
@@ -1330,13 +1332,14 @@ icon hide-rug in=home tags=sheepskin,cowhide,fur,floor,cabin fit=auto
   key wide 0:1 .2:1.05:sine .45:.97:sine .7:1:sine 1:1 about=12,12
   key tall 0:1 .2:.96:sine .45:1.03:sine .7:1:sine 1:1 about=12,12
 
-icon doormat in=home tags=welcome,entrance,mat,front-door,wipe fit=auto
-  motion 2000
-  play shake by=.6 during=.1,.65
-  rect 3.5 6.5 17 11 1.75
-  path M8.5 14.5v-3L12 8.75l3.5 2.75v3z full r=.4
-  line 6.25 9.75 6.25 14.25
-  line 17.75 9.75 17.75 14.25
+icon doormat in=home tags=welcome,entrance,mat,front-door,wipe
+  motion 3000
+  path M6.75 13.75V4.25a1.5 1.5 0 0 1 1.5-1.5h7.5a1.5 1.5 0 0 1 1.5 1.5v9.5
+  key wide 0:1 .15:1 .4:.55:sine .6:.55 .85:1:sine 1:1 about=6.75,13.75
+  dot 14.25 9 1.1
+  key wide 0:1 .15:1 .4:.55:sine .6:.55 .85:1:sine 1:1 about=6.75,13.75
+  path M5.5 13.75H18.5L21.25 20.25H2.75z r=.75
+  line 8 17 16 17
 
 icon curtain-rod in=home tags=rings,pole,drapes,rail,hang fit=auto
   motion 2800
@@ -1549,24 +1552,23 @@ icon bed-top-view in=home tags=floor-plan,bed,bedroom,overhead,layout fit=auto
   line 4 11.5 20 11.5
   key y 0:0 .3:5:sine .55:5 .85:0:sine 1:0
 
-icon sofa-top-view in=home tags=floor-plan,couch,living,overhead,layout fit=auto
-  motion 2800
-  path M5 3.25h14a2.25 2.25 0 0 1 2.25 2.25v8.25h-4V8H6.75v5.75h-4V5.5A2.25 2.25 0 0 1 5 3.25z r=1
-  path M6.75 8v4.25a1.5 1.5 0 0 0 1.5 1.5h7.5a1.5 1.5 0 0 0 1.5-1.5V8 body
-  line 12 8 12 13.75
-  line 6.75 14.5 6.75 8 17.25 8 17.25 14.5 cut only=filled
-  rect 7.5 17.5 9 3.5 1.25 body
-  key x 0:0 .3:-2.5:sine .55:-2.5 .85:0:sine 1:0
+icon sofa-top-view in=home tags=floor-plan,couch,living,overhead,layout
+  motion 2600
+  path M4.25 2.75H19.75a1.5 1.5 0 0 1 1.5 1.5V14a1 1 0 0 1-1 1H19a1 1 0 0 1-1-1V6H6V14a1 1 0 0 1-1 1H3.75a1 1 0 0 1-1-1V4.25a1.5 1.5 0 0 1 1.5-1.5z full w=0
+  rect 7 7 4.5 7.5 .8 full w=0
+  key y 0:0 .1:0 .3:.75:sine .5:0:sine 1:0
+  rect 12.5 7 4.5 7.5 .8 full w=0
+  key y 0:0 .3:0 .5:.75:sine .7:0:sine 1:0
+  rect 6 17.5 12 3.75 1.5
 
-icon dining-top-view in=home tags=floor-plan,round-table,chairs,overhead,restaurant fit=auto
-  motion 2800
-  circle 12 12 4.75
-  path M8.75 4.75c2-1.35 4.5-1.35 6.5 0 line w=1.8
-  key y 0:0 .3:-.9:sine .55:-.9 .85:0:sine 1:0
-  path M8.75 19.25c2 1.35 4.5 1.35 6.5 0 line w=1.8
-  key y 0:0 .3:.9:sine .55:.9 .85:0:sine 1:0
-  path M4.75 8.75c-1.35 2-1.35 4.5 0 6.5 line w=1.8
-  key x 0:0 .3:-.9:sine .55:-.9 .85:0:sine 1:0
-  path M19.25 8.75c1.35 2 1.35 4.5 0 6.5 line w=1.8
-  key x 0:0 .3:.9:sine .55:.9 .85:0:sine 1:0
-  circle 12 12 1.4 full w=0
+icon dining-top-view in=home tags=floor-plan,round-table,chairs,overhead,restaurant
+  motion 3000
+  rect 5.5 8.25 13 7.5 1
+  rect 6.25 2.75 4.75 3.5 1 full w=0
+  key y 0:0 .2:-.75:sine .7:-.75 .9:0:sine 1:0
+  rect 13 2.75 4.75 3.5 1 full w=0
+  rect 6.25 17.75 4.75 3.5 1 full w=0
+  rect 13 17.75 4.75 3.5 1 full w=0
+  key y 0:0 .2:.75:sine .7:.75 .9:0:sine 1:0
+  rect 1.75 9.75 2.25 4.5 .9 full w=0
+  rect 20 9.75 2.25 4.5 .9 full w=0

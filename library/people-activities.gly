@@ -122,14 +122,15 @@ icon eating in=people tags=meal,dinner,table,food,spoon fit=auto
   key x 0:0 .3:-4.6:sine .5:-4.6:sine .75:0:sine 1:0:sine
   key y 0:0 .3:-2.4:sine .5:-2.4:sine .75:0:sine 1:0:sine
 
-icon drinking in=people tags=water,bottle,thirsty,hydrate,sip fit=auto
-  motion 2600
-  circle 7.75 7.75 3.25 full w=0
-  key turn 0:0 .2:-8:sine .6:-8 .8:0:sine 1:0 about=7.5,12
-  path M2.75 21.25V18a5 5 0 0 1 5-5c3.25 0 5 2.25 5 5v3.25z full r=.75 w=0 held
-  path M9.75 15.5L16.75 17.25 17 9.25 line r=.75 w=1.5 held
-  path M12.5 6.4L15.1 5.2C15.6 3.4 16.6 2.9 17.75 2.4L20 1.4 22.25 6.4 20 7.4C18.9 7.9 17.6 8.3 16 7.4L13.4 8.5z r=.4
-  key turn 0:0 .2:-7:sine .35:-3:sine .5:-7:sine .8:0:sine 1:0 about=17,9.25
+icon drinking in=people tags=water,bottle,thirsty,hydrate,sip
+  motion 2800
+  circle 8 7.25 3.5 full w=0
+  path M2.75 21.25V18a5 5 0 0 1 5-5H9.5a5 5 0 0 1 4.5 2.75V21.25z full r=.75
+  path M12 6.5L17.5 2.75 21 8 14.25 10.5z r=.75
+  key turn 0:0 .3:-10:sine .6:-10 .85:0:sine 1:0 about=12.5,8.5
+  line 12.9 7.7 20.1 6.6
+  key turn 0:0 .3:-10:sine .6:-10 .85:0:sine 1:0 about=12.5,8.5
+  path M12 17.5L18.5 17 18.25 8.9 line r=.5 w=1.8
 
 icon newspaper-reader in=people tags=news,read,morning,article,paper fit=auto
   motion 2600
@@ -171,22 +172,17 @@ icon hanging-laundry in=people tags=clothesline,washing,dry,chore,clothes fit=au
   path M11.75 3H18L19.75 6.75 17.75 7.5V14H12V7.5L10 6.75z r=.6
   key turn 0:0 .2:0 .35:7 .5:-5 .65:3 .8:0 1:0 ease=sine about=14.9,3
 
-icon window-cleaning in=people tags=squeegee,glass,washer,wipe,chore fit=auto
-  motion 2200
-  rect 12 2.75 9.25 13 1.5
-  circle 5.8 6 1.9 full w=0
-  path M5.38 11.15L5.22 14.55 line w=2 held
-  path M5.2 15L4 21.75 line r=.5 w=1.4 held
-  path M5.2 15L7 21.75 line r=.5 w=1.4 held
-  path M5.4 10.7L8.4 9.6 line w=1.4
-  key turn 0:0 .057:7.2 .114:23.17 .171:42.06 .229:59.66 .286:71.08 .343:75.93 .4:76.94 .55:76.94 .593:75.92 .636:70.99 .679:59.4 .721:42.39 .764:23.38 .807:7.28 .85:0 1:0 ease=linear about=5.4,10.7
-  path M8.4 9.6L10.6 6.9 line w=1.4
-  key turn 0:0 .057:7.2 .114:23.17 .171:42.06 .229:59.66 .286:71.08 .343:75.93 .4:76.94 .55:76.94 .593:75.92 .636:70.99 .679:59.4 .721:42.39 .764:23.38 .807:7.28 .85:0 1:0 ease=linear about=5.4,10.7
-  key turn 0:0 .057:-9.59 .114:-27.11 .171:-41.3 .229:-47.08 .286:-44.05 .343:-37.34 .4:-33.93 .55:-33.93 .593:-37.38 .636:-44.12 .679:-47.06 .721:-41.48 .764:-27.31 .807:-9.68 .85:0 1:0 ease=linear about=8.4,9.6
-  line 14.25 5.5 19 5.5 w=1.4
-  key y 0:0 .4:6:sine .55:6:sine .85:0:sine 1:0:sine
-  line 10.6 6.9 14.25 5.5 over
-  key y 0:0 .4:6:sine .55:6:sine .85:0:sine 1:0:sine
+icon window-cleaning in=people tags=squeegee,glass,washer,wipe,chore
+  motion 2800
+  rect 2.75 2.75 18.5 16 1.5
+  line 12 2.75 12 18.75
+  line 2.75 10.75 21.25 10.75
+  star 7.4 6.75 2.5 1 4 full w=0
+  play twinkle by=.4 during=.5,1
+  rect 11 11 9.5 2.75 .6 full over turn=-18 about=15.75,12.5
+  key x 0:0 .1:0 .3:-3.5:sine .5:0:sine 1:0
+  line 15.75 14 15.75 21 over w=2 turn=-18 about=15.75,12.5
+  key x 0:0 .1:0 .3:-3.5:sine .5:0:sine 1:0
 
 icon painting-wall in=people tags=roller,decorate,paint,renovate,diy fit=auto
   motion 2200
@@ -753,15 +749,15 @@ icon marriage-proposal in=people tags=propose,engagement,ring,kneel,wedding fit=
   path M20 8.4L17.4 10.6 17.6 7 line r=.5 w=1.4
   key turn 0:0 .3:0 .42:10 .8:10 .95:0 1:0 ease=sine about=20,8.4
 
-icon bowing in=people tags=bow,respect,greeting,japan,thanks fit=auto
-  motion 3000
-  circle 6.2 7.6 1.9 full w=0
-  key turn 0:0 .15:0 .4:-18:sine .55:-18 .85:0:sine 1:0 about=16,11.6
-  path M9.8 8.9L16 11.6 line w=2
-  key turn 0:0 .15:0 .4:-18:sine .55:-18 .85:0:sine 1:0 about=16,11.6
-  path M9.6 8.8L11.9 15.4 line w=1.4
-  key turn 0:0 .15:0 .4:-18:sine .55:-18 .85:0:sine 1:0 about=16,11.6
-  path M16 11.6V21.1H14.25 line r=.4 w=1.8 held
+icon bowing in=people tags=bow,respect,greeting,japan,thanks
+  motion 3200
+  circle 18.2 6.1 2 full w=0
+  key turn 0:0 .15:0 .4:-14:sine .6:-14 .85:0:sine 1:0 about=8.9,10.3
+  path M8.9 10.3L14.4 7.4 line w=2.2
+  key turn 0:0 .15:0 .4:-14:sine .6:-14 .85:0:sine 1:0 about=8.9,10.3
+  path M14 7.8L12.7 12.3 11.1 14.7 line r=.5 w=1.4
+  key turn 0:0 .15:0 .4:-14:sine .6:-14 .85:0:sine 1:0 about=8.9,10.3
+  path M8.9 10.3V19.3H11.4 line r=.5 w=1.7 held
 
 icon saluting in=people tags=salute,honor,soldier,respect,greeting fit=auto
   motion 2200
@@ -1558,26 +1554,22 @@ icon vr-player in=people tags=virtual-reality,headset,gaming,immersive,metaverse
   key x 0:0 .25:.6:sine .55:.2:sine .8:0:sine 1:0:sine
   key y 0:0 .25:-2:sine .55:1:sine .8:0:sine 1:0:sine
 
-icon chess-players in=people tags=chess,game,strategy,opponent,play fit=auto
-  motion 2600
-  circle 4 6 1.75 full w=0
-  path M3.58 10.65L3.42 14.15 line w=1.9 held
-  path M3.4 14.6L6.8 14.8 6.8 21 line r=.5 w=1.3 held
-  path M3.6 10.2L5.6 12.6 line w=1.3
-  key turn 0:0 .1:0 .138:-6.2 .175:-21.45 .212:-39.12 .25:-48.77 .292:-46.36 .335:-42.62 .378:-43.99 .42:-48.48 .75:-48.48 .787:-33.27 .825:-16.29 .863:-4.29 .9:0 1:0 ease=linear about=3.6,10.2
-  path M5.6 12.6L9.6 10 line w=1.3
-  key turn 0:0 .1:0 .138:-6.2 .175:-21.45 .212:-39.12 .25:-48.77 .292:-46.36 .335:-42.62 .378:-43.99 .42:-48.48 .75:-48.48 .787:-33.27 .825:-16.29 .863:-4.29 .9:0 1:0 ease=linear about=3.6,10.2
-  key turn 0:0 .1:0 .138:4.74 .175:18.5 .212:38.12 .25:50.5 .292:50.65 .335:54.62 .378:66.72 .42:77.98 .75:77.98 .787:52.85 .825:25.28 .863:6.5 .9:0 1:0 ease=linear about=5.6,12.6
-  circle 20 6 1.75 full w=0
-  path M20.42 10.65L20.58 14.15 line w=1.9 held
-  path M20.6 14.6L17.2 14.8 17.2 21 line r=.5 w=1.3 held
-  path M20.4 10.2L18.6 13 16 12.6 line r=.5 w=1.3 held
-  line 8.75 14.25 15.25 14.25 line held
-  line 12 14.25 12 21 line held
-  line 9.5 21 14.5 21 line held
-  path M9.6 7.4A1.4 1.4 0 0 1 10.6 9.8L11.2 12.4H8L8.6 9.8A1.4 1.4 0 0 1 9.6 7.4z full w=0
-  key x 0:0 .1:0:sine .25:1.2:sine .42:1.9:sine .75:1.9:sine .9:0:sine 1:0:sine
-  key y 0:0 .1:0:sine .25:-2.2:sine .42:0:sine .75:0:sine .9:0:sine 1:0:sine
+icon chess-players in=people tags=chess,game,strategy,opponent,play
+  motion 3000
+  circle 4.5 5 1.9 full w=0
+  path M4 9.5L4.25 14.75 line w=2 held
+  path M4.2 15.2H7.75V20.75 line r=.5 w=1.4 held
+  circle 19.5 5 1.9 full w=0
+  path M20 9.5L19.75 14.75 line w=2 held
+  path M19.8 15.2H16.25V20.75 line r=.5 w=1.4 held
+  line 7.25 12.5 16.75 12.5 w=1.6
+  line 12 12.5 12 20.75
+  line 9.75 20.75 14.25 20.75
+  path M8.75 12.25L9.4 9H10.35L11 12.25z full r=.2 w=0
+  key x 0:0 .15:0 .35:1.1:sine .85:1.1 1:0:sine
+  dot 9.9 8.5 1.1
+  key x 0:0 .15:0 .35:1.1:sine .85:1.1 1:0:sine
+  path M13 12.25L13.6 7.75H12.9V6.5H13.75V5.5H15V6.5H15.85V7.75H15.15L15.75 12.25z full r=.2 w=0
 
 icon toasting-people in=people tags=cheers,toast,drinks,celebrate,glasses fit=auto
   motion 2000
@@ -1848,22 +1840,17 @@ icon crawling-baby in=people tags=baby,infant,toddler,crawl,floor fit=auto
 
 icon slipping-person in=people tags=slip,wet-floor,hazard,fall,caution fit=auto
   motion 2000
-  circle 5.6 5.6 1.9 full w=0
-  key turn 0:0 .15:7:sine .3:-5:sine .45:6:sine .6:-3:sine .75:0:sine 1:0:sine about=11,14.4
-  path M8.28 9.95L10.72 13.05 line w=2
-  key turn 0:0 .15:7:sine .3:-5:sine .45:6:sine .6:-3:sine .75:0:sine 1:0:sine about=11,14.4
-  path M8 9.6L11.6 8 14.2 4.8 line r=.5 w=1.4
-  key turn 0:0 .15:7:sine .3:-5:sine .45:6:sine .6:-3:sine .75:0:sine 1:0:sine about=11,14.4
-  key turn 0:0 .15:22 .3:-14 .45:18 .6:0 1:0 ease=sine about=8,9.6
-  path M8 9.6L5 12 2.6 10.6 line r=.5 w=1.4
-  key turn 0:0 .15:7:sine .3:-5:sine .45:6:sine .6:-3:sine .75:0:sine 1:0:sine about=11,14.4
-  key turn 0:0 .15:-20 .3:16 .45:-18 .6:0 1:0 ease=sine about=8,9.6
-  path M11 13.4L15.6 13.2 19.8 10.6 line r=.5 w=1.4
-  key turn 0:0 .15:7:sine .3:-5:sine .45:6:sine .6:-3:sine .75:0:sine 1:0:sine about=11,14.4
-  path M11 13.4L14.4 16.4 14 20 line r=.5 w=1.4
-  key turn 0:0 .15:7:sine .3:-5:sine .45:6:sine .6:-3:sine .75:0:sine 1:0:sine about=11,14.4
-  path M2.75 21.75H9.5 line held
-  path M12.5 21.75H21.25 line held
+  circle 4.75 8.6 1.9 full w=0
+  path M7 12.3L11 14.4 line w=2 held
+  path M6.75 12L10 9.25 9.25 5.5 line r=.5 w=1.4
+  key turn 0:0 .12:-14 .26:14 .4:-10 .55:0 1:0 ease=sine about=6.75,12
+  path M6.75 12L4.5 15 5.75 18 line r=.5 w=1.4
+  key turn 0:0 .12:12 .26:-12 .4:8 .55:0 1:0 ease=sine about=6.75,12
+  path M11.4 14.6L15.5 11 17 5.75 19 6.25 line r=.5 w=1.4
+  key turn 0:0 .12:-8 .26:8 .4:-6 .55:0 1:0 ease=sine about=11.4,14.6
+  path M11.4 14.6L16.5 14 20.25 10.5 21.75 12 line r=.5 w=1.4
+  key turn 0:0 .12:8 .26:-8 .4:6 .55:0 1:0 ease=sine about=11.4,14.6
+  ellipse 14 20.5 6 1.25 full w=0
 
 icon public-speaker in=people tags=speech,lectern,podium,talk,politician fit=auto
   motion 2200
@@ -2197,19 +2184,17 @@ icon backpacker in=people tags=hiker,trekking,rucksack,trip,adventure fit=auto
 
 icon hitchhiker in=people tags=thumb,ride,road,lift,travel fit=auto
   motion 2200
-  circle 9 4.4 1.9 full w=0
-  path M9 9.65L9 13.25 line w=2 held
-  path M9 13.7L7.4 21.5 line r=.5 w=1.4 held
-  path M9 13.7L11 21.5 line r=.5 w=1.4 held
-  path M9 9.2L6 10.8 5.6 14.2 line r=.5 w=1.4 held
-  path M9 9.2L13.6 11 17.4 9.6 line r=.5 w=1.4
-  key turn 0:0 .12:-12:sine .24:4:sine .36:-12:sine .48:4:sine .6:0:sine 1:0:sine about=9,9.2
-  rect 16.8 7.9 3.6 3 1 full w=0
-  key turn 0:0 .12:-12:sine .24:4:sine .36:-12:sine .48:4:sine .6:0:sine 1:0:sine about=9,9.2
-  line 17.8 8.2 17.8 5.6 line w=1.2
-  key turn 0:0 .12:-12:sine .24:4:sine .36:-12:sine .48:4:sine .6:0:sine 1:0:sine about=9,9.2
-  rect 14.75 15.5 5.5 6 1.75
-  line 14.75 18.25 20.25 18.25 held
+  circle 8 4.4 1.9 full w=0
+  rect 2.5 8 3.25 6.25 1.25 full w=0
+  path M7.75 9.3V13.75 line w=2 held
+  path M7.8 8.9L11 10.75 15 9.75 line r=.5 w=1.4
+  key turn 0:0 .1:0 .25:-9:sine .4:0:sine .55:-9:sine .7:0:sine 1:0 about=7.8,8.9
+  path M7.6 14L9.5 17.25 9.5 20.75 line r=.5 w=1.4 held
+  path M7.6 14L6.25 17.25 5.5 20.75 line r=.5 w=1.4 held
+  path M14.75 8.25h1.25l1.25-3.5c.2-.6 1.75-.6 1.75.75l-.25 2h2.25c.6 0 1 .5.9 1.1l-.6 3.1c-.1.5-.5.8-1 .8h-5.55z full r=.4 w=0
+  key turn 0:0 .1:0 .25:-9:sine .4:0:sine .55:-9:sine .7:0:sine 1:0 about=7.8,8.9
+  line 13 20.75 16 20.75
+  line 19 20.75 22 20.75
 
 icon waiting-line in=people tags=line,wait,turn,people,order fit=auto
   motion 2600
@@ -2334,17 +2319,17 @@ icon dog-walker in=people tags=dog,leash,walk,pet,park fit=auto
   key turn 0:0 .25:24 .5:0 .75:24 1:0 ease=sine about=18.4,17.8
 
 icon white-cane in=people tags=blind,visually-impaired,guide,accessibility,walk fit=auto
-  motion 2000
-  circle 9.6 4 1.9 full w=0
-  path M8.54 9.05L8.06 12.75 line w=2 held
-  path M8 13.2L10.8 16.6 11 21 line r=.5 w=1.4
-  key turn 0:0 .25:-6 .5:0 1:0 ease=sine about=8,13.2
-  path M8 13.2L7 16.8 4.4 20.6 line r=.5 w=1.4 held
-  path M8.6 8.6L10 11.8 13 12 line r=.5 w=1.4 held
-  line 13 12 20.5 20.5 line w=1.1
-  key turn 0:0 .25:-16:sine .5:0:sine .75:-16:sine 1:0:sine about=12.8,12
-  line 21 17.5 22.25 16.75 line
-  play radiate by=.6 about=20.5,20.5 during=.45,.8
+  motion 1800
+  circle 8.25 4.4 1.9 full w=0
+  path M7.75 9.35L7.5 13.5 line w=2 held
+  path M7.8 9L10.25 11.75 13.25 11 line r=.5 w=1.4 held
+  path M7.8 9L5.25 11 5.5 14 line r=.5 w=1.4 held
+  path M7.5 13.9L10 17 10.5 21 line r=.5 w=1.4 held
+  path M7.5 13.9L6.75 17.5 4 20.75 line r=.5 w=1.4 held
+  line 13.25 11 20 21
+  key turn 0:0 .25:-7 .75:7 1:0 ease=sine about=13.25,11
+  dot 14.25 21 .9 held
+  dot 17 21 .9 held
 
 icon umbrella-walker in=people tags=rain,umbrella,wet,weather,walk fit=auto
   path M3.75 8.25a8.25 6.25 0 0 1 16.5 0z r=.4
@@ -2371,40 +2356,22 @@ icon umbrella-walker in=people tags=rain,umbrella,wet,weather,walk fit=auto
   play stream by=-1.25,3.5 delay=.7
 
 icon windy-walk in=people tags=wind,storm,weather,struggle,gust fit=auto
-  motion 1400
-  circle 13.4 6.4 1.9 full w=0
-  key turn 0:0 .2:5:sine .4:1:sine .6:6:sine .8:0:sine 1:0:sine about=7.8,21
-  path M11.15 10.37L9.05 13.43 line w=2
-  key turn 0:0 .2:5:sine .4:1:sine .6:6:sine .8:0:sine 1:0:sine about=7.8,21
-  path M8.8 13.8L11.6 17 line w=1.4
-  key x 0:0 .04:.06 .16:.56 .2:.62 .24:.58 .36:.17 .4:.13 .44:.19 .56:.69 .6:.75 .64:.68 .68:.49 .72:.26 .76:.07 .8:0 1:0 ease=linear
-  key y 0:0 .2:.11 .4:.02 .6:.14 .8:0 1:0 ease=linear
-  key turn 0:0 .2:.91 .4:.14 .6:1.15 .76:.08 1:0 ease=linear about=8.8,13.8
-  path M11.6 17L10.8 21 line w=1.4
-  key x 0:0 .04:.06 .16:.56 .2:.62 .24:.58 .36:.17 .4:.13 .44:.19 .56:.69 .6:.75 .64:.68 .68:.49 .72:.26 .76:.07 .8:0 1:0 ease=linear
-  key y 0:0 .2:.11 .4:.02 .6:.14 .8:0 1:0 ease=linear
-  key turn 0:0 .2:.91 .4:.14 .6:1.15 .76:.08 1:0 ease=linear about=8.8,13.8
-  key turn 0:0 .04:.75 .08:2.66 .12:4.96 .16:6.76 .2:7.44 .24:6.9 .28:5.46 .32:3.64 .36:2.14 .4:1.55 .44:2.28 .48:4.15 .52:6.4 .56:8.18 .6:8.85 .64:8.04 .68:5.91 .72:3.18 .76:.89 .8:0 1:0 ease=linear about=11.6,17
-  path M8.8 13.8L7 17.4 line w=1.4
-  key x 0:0 .04:.06 .16:.56 .2:.62 .24:.58 .36:.17 .4:.13 .44:.19 .56:.69 .6:.75 .64:.68 .68:.49 .72:.26 .76:.07 .8:0 1:0 ease=linear
-  key y 0:0 .2:.11 .4:.02 .6:.14 .8:0 1:0 ease=linear
-  key turn 0:0 .04:1.64 .08:7.3 .12:10.48 .16:11.39 .2:11.73 .24:11.46 .32:9.83 .36:5.39 .4:3.66 .44:5.87 .48:10.08 .56:12.11 .6:12.46 .64:12.04 .72:9.6 .76:1.99 .8:0 1:0 ease=linear about=8.8,13.8
-  path M7 17.4L3.6 20.6 line w=1.4
-  key x 0:0 .04:.06 .16:.56 .2:.62 .24:.58 .36:.17 .4:.13 .44:.19 .56:.69 .6:.75 .64:.68 .68:.49 .72:.26 .76:.07 .8:0 1:0 ease=linear
-  key y 0:0 .2:.11 .4:.02 .6:.14 .8:0 1:0 ease=linear
-  key turn 0:0 .04:1.64 .08:7.3 .12:10.48 .16:11.39 .2:11.73 .24:11.46 .32:9.83 .36:5.39 .4:3.66 .44:5.87 .48:10.08 .56:12.11 .6:12.46 .64:12.04 .72:9.6 .76:1.99 .8:0 1:0 ease=linear about=8.8,13.8
-  key turn 0:0 .04:-2.39 .08:-11.21 .12:-15.03 .32:-15.03 .36:-8.12 .4:-5.44 .44:-8.89 .48:-15.03 .72:-15.03 .76:-2.91 .8:0 1:0 ease=linear about=7,17.4
-  path M11.4 10L14.4 11.8 16 8.8 line r=.5 w=1.4
-  key turn 0:0 .2:5:sine .4:1:sine .6:6:sine .8:0:sine 1:0:sine about=7.8,21
-  path M10.6 7.2C8.8 5.6 7 7.4 4.8 5.6 line w=1.4
-  key turn 0:0 .2:5:sine .4:1:sine .6:6:sine .8:0:sine 1:0:sine about=7.8,21
-  play sway by=9 times=3 about=10.6,7.2
-  path M21.5 5.5H18.5 line
-  play flow during=0,.6
-  path M21.5 13H17.5 line
-  play flow during=.2,.8
-  path M21.5 17.5H15.5 line
-  play flow during=.35,.95
+  motion 1300
+  circle 8.75 5.4 1.9 full w=0
+  path M7.6 10.1L6.6 14 line w=2 held
+  path M7.6 9.6L10.5 11.25 13.75 9.5 line r=.5 w=1.4 held
+  path M6.4 14.4L9.25 17 9 21 line r=.5 w=1.4 held
+  path M6.4 14.4L5.25 17.75 2.5 20.5 line r=.5 w=1.4 held
+  line 11.25 10.75 17.5 7.75
+  play vibrate by=.4
+  path M14 1.25C18.5 1.5 21 6.5 18.75 11.75z full r=.4
+  play vibrate by=.4
+  path M22 13H18.5 line
+  play flow
+  path M22.25 16H15a1.6 1.6 0 1 0 1.6 1.6 line
+  play flow delay=.15
+  path M22 19.5H19.5 line
+  play flow delay=.4
 
 icon crosswalk in=people tags=pedestrian,crossing,zebra,street,road fit=auto
   circle 13 3.8 1.75 full w=0

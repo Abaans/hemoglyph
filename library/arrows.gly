@@ -165,7 +165,19 @@ icon arrow-led in=arrows tags=dot-matrix,display,sign,right,lights
 icon arrow-pixel in=arrows tags=8-bit,retro,pixel-art,right,stepped
   motion 1700
   key x 0:0 .1:0 .13:-1 .23:-1 .26:0 .36:0 .39:1 .55:1 .58:0 1:0
-  poly 3 10 11 10 11 3 13.25 3 13.25 5.25 15.5 5.25 15.5 7.5 17.75 7.5 17.75 9.75 20 9.75 20 14.25 17.75 14.25 17.75 16.5 15.5 16.5 15.5 18.75 13.25 18.75 13.25 21 11 21 11 14 3 14 full r=.25 w=0
+  rect 2.6 10.85 2.3 2.3 .3 full w=0
+  rect 5.35 10.85 2.3 2.3 .3 full w=0
+  rect 8.1 10.85 2.3 2.3 .3 full w=0
+  rect 10.85 10.85 2.3 2.3 .3 full w=0
+  rect 13.6 10.85 2.3 2.3 .3 full w=0
+  rect 16.35 10.85 2.3 2.3 .3 full w=0
+  rect 19.1 10.85 2.3 2.3 .3 full w=0
+  rect 16.35 8.1 2.3 2.3 .3 full w=0
+  rect 16.35 13.6 2.3 2.3 .3 full w=0
+  rect 13.6 5.35 2.3 2.3 .3 full w=0
+  rect 13.6 16.35 2.3 2.3 .3 full w=0
+  rect 10.85 2.6 2.3 2.3 .3 full w=0
+  rect 10.85 19.1 2.3 2.3 .3 full w=0
 
 icon arrow-corner-up in=arrows tags=elbow,bent,level-up,parent,turn
   motion 1700
@@ -526,16 +538,13 @@ icon swap-objects in=arrows tags=replace,exchange,trade,convert,substitute
   key turn 0:0 .06:0 .22:-12:sine .44:8:out .64:0:sine 1:0 about=12,12
 
 icon reorder-rows in=arrows tags=rearrange,move-row,sort,sequence,list
-  motion 2200
-  line 3 5 11.5 5
-  key x 0:0 .5:0 .6:1:out .8:0:sine 1:0
-  line 3 12 14 12
-  line 3 19 9.5 19
-  key x 0:0 .36:0 .46:-.5:in .6:0:out 1:0
-  path M15 5H17.25a3.5 3.5 0 0 1 3.5 3.5V15.5a3.5 3.5 0 0 1-3.5 3.5H12.75 line
-  key draw 0:1 .06:1 .28:2:in .3:0:hold .56:1:out 1:1
-  line 15.75 22 12.75 19 15.75 16
-  key x 0:0 .06:0 .28:.75:sine .5:.75 .62:-.75:out .78:0:sine 1:0
+  motion 2400
+  line 3.25 5 13 5 w=2.4 held
+  line 3.25 11.5 13 11.5 w=2.4 held
+  rect 2.75 16.75 11 4.5 1
+  key x 0:0 .2:.5:sine .7:.5 .9:0:sine 1:0
+  path M16.75 19H18.25a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H17.5 line held
+  line 19.5 2.75 17.25 5 19.5 7.25 held
 
 icon arrows-harpoon in=arrows tags=equilibrium,reversible,balance,half-arrow,reaction
   motion 2200
