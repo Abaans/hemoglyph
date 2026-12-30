@@ -248,12 +248,12 @@ icon arrow-u-turn in=arrows tags=turn-around,back,reverse,return,road
   line 21.5 12.75 16.75 17.5 12 12.75
   key y 0:0 .06:0 .087:-.25 .115:-.97 .143:-2.04 .17:-3.31 .198:-4.57 .225:-5.64 .253:-6.36 .28:-6.61 .34:-6.61 .358:-5.56 .377:-4.59 .395:-3.72 .413:-2.94 .432:-2.25 .45:-1.65 .468:-1.15 .487:-.73 .505:-.41 .523:-.18 .542:-.05 .56:0 1:0 ease=linear
 
-icon arrow-tangle in=arrows tags=simplify,complex,clarity,messy,solve
+icon arrow-tangle in=arrows tags=simplify,complex,clarity,messy,solve fit=auto
   motion 2500
-  path M4 5.75C10 4 13.5 10.5 9.75 15.5S2.75 18.5 2.75 13.5S8 7.5 11 9.75S14 12 16.5 12H21.5 line
+  path M4.5 5.5C8 2.5 14 8 13.25 13.5S7 17.5 4.5 14 2.5 7 6.5 7.5 13.5 11.5 11.5 16 5 21.5 4 18.5 8 12 13.5 12H22 line
   key draw 0:1 .05:1 .38:2:in .4:0:hold .74:1:out 1:1
-  line 17.5 8 21.5 12 17.5 16
-  key x 0:0 .05:0 .38:-1:sine .68:-1 .8:1:out .95:0:sine 1:0
+  line 18.25 8.25 22 12 18.25 15.75
+  key x 0:0 .05:0 .38:-1:sine .68:-1 .8:.5:out .95:0:sine 1:0
 
 icon arrow-broken in=arrows tags=interrupted,snapped,disconnected,failed,cut
   motion 1900
@@ -896,14 +896,13 @@ icon arrows-overpass in=arrows tags=crossing,intersection,over,bridge,paths
   path M10 21.25V2.75M6.25 6.5L10 2.75L13.75 6.5 over
   key y 0:0 .46:0 .56:-.75:out .74:0:sine 1:0
 
-icon arrow-dip in=arrows tags=dive,under,submerge,below-surface,plunge
+icon arrow-dip in=arrows tags=dive,under,submerge,below-surface,plunge fit=auto
   motion 2000
-  line 8 11.25 16 11.25
-  key y 0:0 .5:0 .6:-.6:out .7:.4:sine .8:0:sine 1:0
-  path M4.75 3.25V12.5a7.25 7.25 0 0 0 14.5 0V5 line
-  key draw 0:1 .06:1 .087:.994 .115:.977 .143:.951 .17:.92 .198:.889 .225:.863 .253:.846 .28:.84 .34:.84 .357:.866 .373:.889 .39:.91 .407:.929 .423:.946 .44:.96 .457:.972 .473:.982 .49:.99 .507:.996 .523:.999 .54:1 1:1 ease=linear
-  line 15.5 8.75 19.25 5 23 8.75
-  key y 0:0 .06:0 .087:.24 .115:.93 .143:1.95 .17:3.16 .198:4.37 .225:5.4 .253:6.08 .28:6.32 .34:6.32 .357:5.31 .373:4.39 .39:3.56 .407:2.81 .423:2.15 .44:1.58 .457:1.1 .473:.7 .49:.4 .507:.18 .523:.04 .54:0 1:0 ease=linear
+  path M.5 11.5c1.9-1.75 3.8-1.75 5.75 0s3.8 1.75 5.75 0 3.8-1.75 5.75 0 3.8 1.75 5.75 0 line held
+  path M6.75 3V14a5.25 5.25 0 0 0 10.5 0V4 line over
+  key y 0:0 .3:2:sine .55:-.75:out .75:0:sine 1:0
+  path M13.5 7.25L17.25 3.5L21 7.25 line
+  key y 0:0 .3:2:sine .55:-.75:out .75:0:sine 1:0
 
 icon arrow-block-circle in=arrows tags=fat,round,cycle,rotate,reload
   motion 3000
@@ -917,12 +916,11 @@ icon arrow-block-u-turn in=arrows tags=fat,turn-back,return,reverse,road-sign
 
 icon flip-over in=arrows tags=turn-over,reverse-side,half-turn,card,hinge
   motion 2600
-  line 13.5 19.5 21 19.5
-  key turn 0:0 .1:0 .44:-180 .68:-180 .96:0 1:0 about=12,19.5
-  line 3 19.5 4.75 19.5
-  line 8.25 19.5 10 19.5
-  path M20 15C20 2.75 4.5 2.75 4.5 14.5M.5 10.5L4.5 14.5L8.5 10.5 line
-  key turn 0:0 .1:4:sine .4:-4:sine .6:0:sine 1:0 about=12,19.5
+  rect 13.5 12.5 7.75 8.75 1.5 full w=0
+  key wide 0:1 .1:1 .42:-1:sine .66:-1 .96:1:sine 1:1 about=12,16.875
+  rect 2.75 12.5 7.75 8.75 1.5 line
+  path M17.25 9.25C17.25 1 6.75 1 6.75 9 line
+  path M3.5 6L6.75 9.25L10 6 line
 
 icon arrow-through-ring in=arrows tags=hoop,pass-through,portal,thread,loop
   motion 2000
@@ -954,18 +952,17 @@ icon arrow-3d in=arrows tags=extruded,depth,up,solid,perspective
   poly 10.5 2.5 18 10.25 14 10.25 14 17.5 7 17.5 7 10.25 3 10.25 r=.75
   key y 0:0 .08:0 .26:.75:sine .46:-.5:out .66:0:sine 1:0
 
-icon shortcut in=arrows tags=direct,quick-way,diagonal,faster,cut-corner
-  motion 2200
-  line 3.75 17 3.75 14.25 held
-  line 3.75 10.25 3.75 7.5 held
-  path M3.75 4.75V3.75H7 held
-  line 10.25 3.75 13 3.75 held
-  line 16.5 3.75 19.25 3.75 held
-  path M6.25 20.25L19.25 7.25 line
-  key draw 0:1 .06:1 .087:.983 .115:.934 .143:.861 .17:.775 .198:.689 .225:.616 .253:.567 .28:.55 .34:.55 .358:.622 .377:.688 .395:.747 .413:.8 .432:.847 .45:.887 .468:.922 .487:.95 .505:.972 .523:.988 .542:.997 .56:1 1:1 ease=linear
-  line 8.64 7.25 19.25 7.25 19.25 17.86
-  key x 0:0 .06:0 .087:-.22 .115:-.86 .143:-1.81 .17:-2.93 .198:-4.04 .225:-4.99 .253:-5.63 .28:-5.85 .34:-5.85 .358:-4.92 .377:-4.06 .395:-3.29 .413:-2.6 .432:-1.99 .45:-1.46 .468:-1.02 .487:-.65 .505:-.37 .523:-.16 .542:-.04 .56:0 1:0 ease=linear
-  key y 0:0 .06:0 .087:.22 .115:.86 .143:1.81 .17:2.93 .198:4.04 .225:4.99 .253:5.63 .28:5.85 .34:5.85 .358:4.92 .377:4.06 .395:3.29 .413:2.6 .432:1.99 .45:1.46 .468:1.02 .487:.65 .505:.37 .523:.16 .542:.04 .56:0 1:0 ease=linear
+icon shortcut in=arrows tags=direct,quick-way,diagonal,faster,cut-corner fit=auto
+  motion 2000
+  dot 4.25 17.75 2
+  line 4.25 12.5 4.25 9.5 held
+  path M5 6.25C5.75 4.75 7 3.75 8.75 3.75 line held
+  line 12 3.75 15 3.75 held
+  path M18.5 5c.9.75 1.25 1.75 1.25 3.25V11 line held
+  line 9 17.75 19.75 17.75
+  key wide 0:1 .1:1 .3:.7:sine .5:1.08:out .66:1:sine 1:1 about=9,17.75
+  line 16 14 19.75 17.75 16 21.5
+  key x 0:0 .1:0 .3:-3.225:sine .5:.86:out .66:0:sine 1:0
 
 icon arrow-milestones in=arrows tags=roadmap,stages,stops,journey,timeline
   motion 2200

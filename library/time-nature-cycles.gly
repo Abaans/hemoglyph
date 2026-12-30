@@ -443,16 +443,13 @@ icon carriage-clock in=time tags=brass,handle,antique,mantel,officer
   line 12 9.5 12 12.5 held
   line 12 12.5 14 13.75 held
 
-icon water-clock in=time tags=clepsydra,ancient,drip,vessel,egypt
+icon water-clock in=time tags=clepsydra,ancient,drip,vessel,egypt fit=auto
   motion 1800
-  path M5.25 2.75H18.75L15.75 8.75H8.25z r=.75
-  dot 12 11.75 1
-  play drip by=5
-  path M5.75 14V18.75a2.5 2.5 0 0 0 2.5 2.5h7.5a2.5 2.5 0 0 0 2.5-2.5V14 line only=outline
-  path M5.75 14V18.75a2.5 2.5 0 0 0 2.5 2.5h7.5a2.5 2.5 0 0 0 2.5-2.5V14 line only=duo
-  path M5.75 14V18.75a2.5 2.5 0 0 0 2.5 2.5h7.5a2.5 2.5 0 0 0 2.5-2.5V14 line only=filled
-  path M7.5 17.5H16.5V19.5H7.5z full r=.8 w=0
-  key tall 0:.6 .55:.6 .7:1.25:out .8:1:sine .92:1 1:.6:sine about=12,19.5
+  path M3.25 2.25H20.75L17.25 12a1.5 1.5 0 0 1-1.4 1H8.15a1.5 1.5 0 0 1-1.4-1z r=.6
+  line 12 5 12 8.5 14.75 9.75 held
+  dot 12 15.5 1.1
+  play drip by=2.5
+  path M5.25 18h13.5c0 2.5-1.75 3.75-4.25 3.75h-5c-2.5 0-4.25-1.25-4.25-3.75z r=.5
 
 icon candle-clock in=time tags=burning,hours,medieval,pin,wax
   motion 2600
@@ -755,14 +752,20 @@ icon recurring-event in=time tags=repeat,every-week,recurring,routine,calendar
   poly 10.9 16.2 7.8 15.9 8.4 18.9 full r=.2 w=0
   key turn 0:0 .14:-18 .75:360 1:360 about=12,15.25
 
-icon week-view in=time tags=calendar-columns,weekly,layout,planner
-  motion 2600
-  rect 2.75 4.5 18.5 15 2.5
+icon week-view in=time tags=calendar-columns,weekly,layout,planner fit=auto
+  motion 3000
+  rect 2.75 4.25 18.5 17 2.5
   line 2.75 9 21.25 9
-  line 9 9 9 19.5
-  line 15 9 15 19.5
-  rect 10.75 11 2.5 4 .6 full w=0
-  key y 0:0 .15:0 .4:2.5:sine .75:2.5 .95:0:sine 1:0
+  line 8 2.5 8 4.25 line
+  line 16 2.5 16 4.25 line
+  line 6.45 9 6.45 21.25 w=.8
+  line 10.15 9 10.15 21.25 w=.8
+  line 13.85 9 13.85 21.25 w=.8
+  line 17.55 9 17.55 21.25 w=.8
+  rect 10.15 9 3.7 12.25 .1 full only=outline,duo w=0
+  key x 0:0 .15:0 .25:3.7:sine .4:3.7 .5:0:sine .6:-3.7:sine .8:-3.7 .92:0:sine 1:0
+  rect 10.15 8.6 3.7 15 .1 hole only=filled w=0
+  key x 0:0 .15:0 .25:3.7:sine .4:3.7 .5:0:sine .6:-3.7:sine .8:-3.7 .92:0:sine 1:0
 
 icon day-view in=time tags=calendar-agenda,daily,layout,hours
   motion 2600
@@ -853,9 +856,11 @@ icon chicken-life-cycle in=time tags=egg,chick,hatch,which-came-first,biology
 
 icon sleep-cycle in=time tags=rem,deep-sleep,hypnogram,sleep-stages,tracker
   motion 3200
-  path M2.75 11H6V20H10.5V14.5H14.5V18H18V11H21.25 line r=1
-  key draw 0:0 .55:1 .88:1 1:2:in
-  use sign-moon at=0,-6.25 scale=.75
+  path M20.5 8.5A9.25 9.25 0 0 0 4 7.5M3.5 15.5a9.25 9.25 0 0 0 16.5 1 line
+  key turn 0:0 .1:0 .7:-360:sine 1:-360 about=12,12
+  path M4 3v4.5h4.5M20 21v-4.5h-4.5 line
+  key turn 0:0 .1:0 .7:-360:sine 1:-360 about=12,12
+  use sign-moon scale=.78 held
 
 icon cycle-tracker in=time tags=period,menstrual,ovulation,fertility,cycle
   motion 3600
@@ -936,13 +941,16 @@ icon dual-time in=time tags=two-clocks,second-time-zone,home-and-away,travel
   line 15.75 13 15.75 15.75
   play tick times=6 about=15.75,15.75
 
-icon jet-lag in=time tags=time-difference,long-flight,tired,travel,night-and-day
+icon jet-lag in=time tags=time-difference,long-flight,tired,travel,night-and-day fit=auto
   motion 3600
-  use rail-air-sea-plane scale=.62 turn=90
-  key x 0:0 .1:-1:sine .5:2:sine .9:0:sine 1:0
-  dot 4.5 4.5 1.75
-  use sign-moon at=7.25,6.5 scale=.75
-  key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=19.25,18.5
+  circle 9.5 14.5 7.25
+  path M9.5 7.25a7.25 7.25 0 0 1 0 14.5z full only=outline,duo w=0
+  path M9.5 9.75a4.75 4.75 0 0 1 0 9.5z hole only=filled w=0
+  line 5.5 14.5 9.5 14.5
+  key turn 0:0 .15:0 .4:28:sine .55:28 .8:0:sine 1:0 about=9.5,14.5
+  use rail-air-sea-plane over at=6,-6 scale=.52 turn=45
+  key x 0:0 .3:.5:sine .7:-.75:sine 1:0:sine
+  key y 0:0 .3:-.5:sine .7:.75:sine 1:0:sine
 
 icon time-is-money in=time tags=cost,hourly-rate,billing,value,wage
   motion 2600
@@ -962,16 +970,15 @@ icon time-flies in=time tags=winged-clock,fast,fleeting,hurry
   circle 12 12 5.25 over
   line 12 9.25 12 12 13.75 13 held
 
-icon save-time in=time tags=time-saving,efficiency,deposit,piggy-bank
+icon save-time in=time tags=time-saving,efficiency,deposit,piggy-bank fit=auto
   motion 2400
-  circle 12 7.5 4.75 inside=0,0,24,14
-  key y 0:0 .15:0 .5:8:in .75:8 .76:-13:hold .95:0:out 1:0
-  key fade 0:1 .72:1 .74:0 .78:0 .8:1 1:1
-  line 12 5.25 12 7.5 13.5 8.5 inside=0,0,24,14
-  key y 0:0 .15:0 .5:8:in .75:8 .76:-13:hold .95:0:out 1:0
-  key fade 0:1 .72:1 .74:0 .78:0 .8:1 1:1
-  path M3.75 14H20.25V18.75a2.5 2.5 0 0 1-2.5 2.5H6.25a2.5 2.5 0 0 1-2.5-2.5z r=.5
-  line 9.5 17.5 14.5 17.5
+  use piggy-bank at=0,3 scale=.85 held
+  circle 11 3.5 3.25 over
+  key y 0:0 .15:0 .4:5:in .7:5 .72:0:hold 1:0
+  key scale 0:1 .15:1 .4:0:in .72:0 .88:1.1:out .95:1 1:1 about=11,3.5
+  path M11 1.75V3.75h1.4 r=.2
+  key y 0:0 .15:0 .4:5:in .7:5 .72:0:hold 1:0
+  key scale 0:1 .15:1 .4:0:in .72:0 .88:1.1:out .95:1 1:1 about=11,3.5
 
 icon clock-forward in=time tags=spring-forward,later,skip-ahead,daylight-saving
   motion 2400
