@@ -81,3 +81,8 @@ test "the account says who does what, where to and when" {
     let f = l.feel(l.icons[0])
     assert f.story.len() == 1 && f.story[0].contains("swings") && f.story[0].contains("about 12 4")
 }
+
+test "a line that grows along itself is seen to move" {
+    assert !sensed("a", "  motion 1200\n  line 4 12 20 12\n  key wide 0:1 .5:.4:sine 1:1:sine about=left\n").contains("feel.still")
+    assert sensed("a", "  motion 1200\n  line 4 12 20 12\n  key wide 0:1 .5:.99:sine 1:1:sine about=left\n").contains("feel.still")
+}

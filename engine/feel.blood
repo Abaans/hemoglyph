@@ -202,6 +202,14 @@ priv fn Watch.shift(w: Watch, t: Trail, i: u64, j: u64) -> f64 {
     far
 }
 
+/// The farthest that ink in one frame lies from the same shape in another.
+priv fn Trail.leaves(t: Trail, i: u64, j: u64) -> f64 {
+    let lines = [[t.pose[j].apply(p) for p in l] for l in t.lines]
+    let far: f64 = 0.0
+    for p in t.spots { far = std.f64.max(far, off_line(lines, t.pose[i].apply(p))) }
+    far
+}
+
 /// The farthest any followed point goes between two frames.
 priv fn Trail.hop(t: Trail, i: u64, j: u64) -> f64 {
     let far: f64 = 0.0
@@ -368,6 +376,8 @@ priv fn Watch.sight(w: Watch, mut out: Felt) {
         for k in 0..=n { ink[k] += t.show[k] * (t.long + 1.0) / total }
         let (lo, hi) = span_of(t.show)
         moved = std.f64.max(moved, (hi - lo) * 3.0)
+        // A line that shrinks along itself stays on its old place, so look at what it leaves behind.
+        if moved < 0.6 && w.marks[t.mark].tracks.any(|r| r.bends()) { for k in 0..=n { moved = std.f64.max(moved, t.leaves(0, k)) } }
         // The golden ratio never falls into step with anything that repeats.
         for i in 1..=34u64 { if moved < 0.6 { let g = i.to_f64() * 0.6180339887; moved = std.f64.max(moved, w.shift(t, 0, ((g - g.floor()) * n.to_f64()).to_u64())) } }
     }
