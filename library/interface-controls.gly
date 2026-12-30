@@ -1,0 +1,1259 @@
+part interface-controls-arrow
+  poly 2.5 2.5 14.25 6.75 9 9 6.75 14.25 r=.9
+
+part interface-controls-cone
+  poly 15.9 11 17.6 11 18.6 14 14.9 14 body full r=.5 w=0
+  path M14.2 16H19.3L20 18.25H21.75V21.25H11.75V18.25H13.5z body full r=.5 w=0
+
+icon email-field in=interface tags=input,form,address,at,mail
+  motion 2400
+  rect 2.75 4.75 18.5 14.5 2.75
+  dot 9 12 1.7
+  path M10.9 10.25V12.6a1.3 1.3 0 0 0 2.6 0V12A4.5 4.5 0 1 0 11.7 15.6
+  line 17.25 9.5 17.25 14.5
+  key fade 0:1 .1:1 .16:0:hold .28:1:hold .4:0:hold .52:1:hold .64:0:hold .76:1:hold 1:1
+
+icon password-reveal in=interface tags=show,password,eye,unmask,visible
+  motion 2600
+  rect 2.75 5.5 18.5 13 2.75
+  dot 5.75 12 1.1
+  key scale 0:1 .3:1 .38:0:in .7:0 .78:1.2:out .84:1 1:1
+  dot 8.75 12 1.1
+  key scale 0:1 .34:1 .42:0:in .74:0 .82:1.2:out .88:1 1:1
+  path M11.25 12c1.1-2.1 2.4-3.15 4-3.15s2.9 1.05 4 3.15c-1.1 2.1-2.4 3.15-4 3.15S12.35 14.1 11.25 12z
+  key tall 0:1 .06:1 .14:.2 .24:.2 .34:1:out 1:1 about=15.25,12
+  dot 15.25 12 1
+  key tall 0:1 .06:1 .14:.2 .24:.2 .34:1:out 1:1 about=15.25,12
+
+icon text-area in=interface tags=input,multiline,comment,form,textarea
+  motion 2600
+  rect 3 4 18 16 2.5
+  line 6.75 8 16.75 8
+  key draw 0:1 .08:1 .18:2:in .2:0:hold .4:1:linear 1:1
+  line 6.75 11.5 11.5 11.5
+  key draw 0:1 .08:1 .18:2:in .4:0:hold .54:1:linear 1:1
+  line 18 11.75 12.75 17 held
+  line 18 15.25 16.25 17 held
+
+icon number-field in=interface tags=input,spinner,quantity,increment,amount
+  motion 2000
+  rect 2.75 6 18.5 12 2.5
+  path M6.25 10.4a2 2 0 1 1 3.5 1.3L6.25 15H10
+  line 13.25 6 13.25 18
+  line 15.5 10.75 17.25 9 19 10.75
+  key y 0:0 .1:0 .18:-.9:out .3:0:sine 1:0
+  line 15.5 13.25 17.25 15 19 13.25
+  key y 0:0 .42:0 .5:.9:out .62:0:sine 1:0
+
+icon phone-field in=interface tags=input,telephone,number,form,contact
+  motion 2200
+  rect 2.75 6 18.5 12 2.5
+  use people-handset at=-4.25,0 scale=.36
+  play ring by=16 about=7.75,12 during=0,.6
+  line 13.25 12 17.5 12
+  key draw 0:1 .5:1 .6:2:in .62:0:hold .82:1:linear 1:1
+
+icon tag-input in=interface tags=chips,tokens,labels,form,multiselect
+  motion 2400
+  rect 2.75 5.75 18.5 12.5 2.75
+  rect 5.75 8.75 9 6.5 2 full w=0
+  key scale 0:1 .1:1 .2:0:in .42:0 .54:1.08:out .64:1:sine 1:1
+  line 9 10.75 11.5 13.25
+  key scale 0:1 .1:1 .2:0:in .42:0 .54:1.08:out .64:1:sine 1:1 about=10.25,12
+  line 11.5 10.75 9 13.25
+  key scale 0:1 .1:1 .2:0:in .42:0 .54:1.08:out .64:1:sine 1:1 about=10.25,12
+  line 17.75 9.5 17.75 14.5
+  key x 0:0 .06:0 .24:-10.5:sine .4:-10.5 .58:0:sine 1:0
+
+icon otp-input in=interface tags=code,verification,pin,one-time,digits
+  motion 2600
+  rect 2.75 7.25 4.5 9.5 1.5
+  dot 5 12 1.1
+  key scale 0:1 .08:1 .14:0 .2:0 .28:1.25:out .34:1 1:1
+  rect 9.75 7.25 4.5 9.5 1.5
+  dot 12 12 1.1
+  key scale 0:1 .08:1 .14:0 .36:0 .44:1.25:out .5:1 1:1
+  rect 16.75 7.25 4.5 9.5 1.5
+  dot 19 12 1.1
+  key scale 0:1 .08:1 .14:0 .52:0 .6:1.25:out .66:1 1:1
+
+icon dropdown-open in=interface tags=select,options,list,expanded,combobox
+  motion 2400
+  rect 2.75 2.75 18.5 6.5 2
+  line 6.25 6 10.5 6
+  line 15 5.25 16.5 6.75 18 5.25
+  key y 0:0 .1:0 .2:.6:out .32:0:sine 1:0
+  rect 2.75 12.25 18.5 9 2
+  rect 5.5 14.75 13 3 1 full w=0
+  key tall 0:1 .16:1 .26:.4 .4:1:out 1:1 about=12,14.75
+
+icon floating-label in=interface tags=input,field,material,form,caption
+  motion 2400
+  rect 2.75 6.5 18.5 12.5 2.5
+  line 6.5 6.5 11 6.5 over apart
+  key y 0:0 .1:0 .26:6.25:sine .46:6.25 .62:-.4:out .7:0:sine 1:0
+
+icon required-field in=interface tags=mandatory,asterisk,form,input,star
+  motion 1900
+  line 3.25 5.75 10.25 5.75
+  line 17 2.5 17 9 about=17,5.75 repeat=3
+  key turn 0:0 .12:-12:sine .42:132:out .56:120:sine 1:120 about=17,5.75
+  rect 2.75 12 18.5 8.5 2.25
+
+icon field-error in=interface tags=invalid,validation,form,input,alert
+  motion 1900
+  rect 2.75 3.75 18.5 11 2.5
+  line 6.5 9.25 11.5 9.25
+  line 17 6.75 17 9.25
+  play shake by=.8 during=.08,.55
+  dot 17 11.9 .95
+  play shake by=.8 during=.08,.55
+  line 3.75 19.25 13 19.25
+  key draw 0:1 .04:1 .12:2:in .3:0:hold .55:1:out 1:1
+
+icon voice-input in=interface tags=speech,dictation,microphone,speak,field
+  motion 2200
+  rect 2.75 6 15 12 2.5
+  line 6.25 12 8.75 12
+  key draw 0:1 .06:1 .16:2:in .3:0:hold .7:1:linear 1:1
+  use microphone over at=5.25,0 scale=.72
+
+icon signature-field in=interface tags=sign,signing,form,contract,name
+  motion 2800
+  line 2.75 19 21.25 19
+  line 2.75 10.75 6 14 held
+  line 6 10.75 2.75 14 held
+  path M9 14.25c3.25-1.75 6-6 5-8.5c-.8-2-3.4-.5-3 3.25c.3 3.25 1.5 5.25 2.9 5.25c1.6 0 1.4-3 2.9-3c1.2 0 .5 2.5 1.75 2.5c.8 0 1.5-.5 2.5-1.25
+  key draw 0:1 .1:1 .22:2:in .26:0:hold .68:1:sine 1:1
+
+icon autofill in=interface tags=form,automatic,complete,magic,suggest
+  motion 2200
+  rect 2.75 8.75 15.75 11 2.5
+  line 6.25 14.25 12.5 14.25
+  key draw 0:1 .06:1 .18:2:in .34:0:hold .5:1:out 1:1
+  use sign-sparkle over at=5.75,-5.75
+  key scale 0:1 .1:.75:sine .32:1.15:out .46:1:sine 1:1
+
+icon clear-field in=interface tags=erase,reset,input,delete,cancel
+  motion 2200
+  rect 2.75 5.75 18.5 12.5 2.75
+  line 6.25 12 9.75 12
+  key draw 0:1 .26:1 .4:0:in .66:0 .84:1:out 1:1
+  circle 15.75 12 3.5 full w=0
+  key scale 0:1 .1:1 .2:.75:in .28:.75 .42:1.08:out .52:1:sine 1:1 about=15.75,12
+  line 14.5 10.75 17 13.25
+  key scale 0:1 .1:1 .2:.75:in .28:.75 .42:1.08:out .52:1:sine 1:1 about=15.75,12
+  line 17 10.75 14.5 13.25
+  key scale 0:1 .1:1 .2:.75:in .28:.75 .42:1.08:out .52:1:sine 1:1 about=15.75,12
+
+icon password-strength in=interface tags=secure,weak,strong,meter,security
+  motion 2800
+  rect 2.75 3.5 18.5 10 2.5
+  dot 7 8.5 1.15 repeat=3 step=5,0
+  rect 2.75 17.25 5.25 2.75 1 full w=0
+  key fade 0:1 .1:1 .16:0 .2:0 .26:1 1:1
+  key wide 0:1 .16:1 .2:.2 .32:1:out 1:1 about=left
+  rect 9.375 17.25 5.25 2.75 1 full w=0
+  key fade 0:1 .1:1 .16:0 .36:0 .42:1 1:1
+  key wide 0:1 .16:1 .36:.2 .48:1:out 1:1 about=left
+  line 16.75 18.625 20.5 18.625
+
+icon edit-field in=interface tags=input,rename,change,pencil,inline
+  motion 1900
+  rect 2.75 4.5 18.5 11 2.5
+  line 6.5 10 10 10
+  key draw 0:1 .06:1 .14:2:in .16:0:hold .56:1:linear 1:1
+  use sign-pencil over at=4.5,4
+  key x 0:0 .06:0 .16:-3:sine .56:0 1:0
+  key y 0:0 .06:0 .16:-.5:sine .26:.3:sine .36:-.5:sine .46:.3:sine .56:0:sine 1:0
+
+icon search-suggestions in=interface tags=autocomplete,find,results,query,list
+  motion 2400
+  rect 2.75 2.75 18.5 8 4
+  circle 7.5 6.4 1.75
+  line 8.75 7.65 9.9 8.8
+  line 4 14.25 13 14.25
+  key x 0:0 .1:0 .2:1.5:out .36:0:sine 1:0
+  line 4 17.5 19 17.5
+  key x 0:0 .18:0 .28:1.5:out .44:0:sine 1:0
+  line 4 20.75 10.5 20.75
+  key x 0:0 .26:0 .36:1.5:out .52:0:sine 1:0
+
+icon range-slider in=interface tags=min,max,price,between,filter
+  motion 2400
+  line 4 9.5 4 12.5
+  line 8 6 8 12.5
+  line 12 3.5 12 12.5
+  line 16 7 16 12.5
+  line 20 10 20 12.5
+  line 2.75 18.75 21.25 18.75
+  circle 8 18.75 2.25 over
+  key x 0:0 .1:0 .32:-1 .46:-1 .72:0 1:0
+  circle 16 18.75 2.25 over
+  key x 0:0 .1:0 .32:1 .46:1 .72:0 1:0
+
+icon level-slider in=interface tags=vertical,volume,brightness,fill,amount
+  motion 2400
+  rect 6.5 2.75 11 18.5 3.5
+  rect 9.25 11.5 5.5 7 1.25 full w=0
+  key tall 0:1 .1:1 .32:1.7:sine .48:1.7 .7:.6:sine .8:.6 .94:1:sine 1:1 about=12,18.5
+
+icon slider-value in=interface tags=range,label,tooltip,number,drag
+  motion 2400
+  line 2.75 18 21.25 18
+  circle 9 18 2.75 over
+  key x 0:0 .1:0 .34:6 .5:6 .76:0 1:0
+  path M5.25 2.75h7.5A1.75 1.75 0 0 1 14.5 4.5V8.5A1.75 1.75 0 0 1 12.75 10.25H11L9 12.5L7 10.25H5.25A1.75 1.75 0 0 1 3.5 8.5V4.5A1.75 1.75 0 0 1 5.25 2.75z r=.5
+  key x 0:0 .1:0 .34:6 .5:6 .76:0 1:0
+  line 7 6.5 11 6.5
+  key x 0:0 .1:0 .34:6 .5:6 .76:0 1:0
+
+icon control-knob in=interface tags=dial,rotary,turn,volume,level
+  motion 2600
+  circle 12 13 6
+  line 12 13 7.76 8.76
+  key turn 0:0 .1:0 .4:130:sine .56:130 .86:0:sine 1:0 about=12,13
+  dot 4.9 20.1 1
+  dot 2.5 13 1
+  dot 4.9 5.9 1
+  dot 12 3 1
+  dot 19.1 5.9 1
+  dot 21.5 13 1
+  dot 19.1 20.1 1
+
+icon compare-slider in=interface tags=before,after,difference,image,split
+  motion 2600
+  path M12 4.75H5.25A2.5 2.5 0 0 0 2.75 7.25V16.75A2.5 2.5 0 0 0 5.25 19.25H12z full
+  key wide 0:1 .1:1 .32:1.4 .46:1.4 .72:.65 .82:.65 .96:1 1:1 about=2.75,12
+  path M12 4.75H18.75A2.5 2.5 0 0 1 21.25 7.25V16.75A2.5 2.5 0 0 1 18.75 19.25H12 line
+  key wide 0:1 .1:1 .32:.6 .46:.6 .72:1.35 .82:1.35 .96:1 1:1 about=21.25,12
+  line 12 2.5 12 21.5 over
+  key x 0:0 .1:0 .32:3.7 .46:3.7 .72:-3.24 .82:-3.24 .96:0 1:0
+  circle 12 12 2.5 over
+  key x 0:0 .1:0 .32:3.7 .46:3.7 .72:-3.24 .82:-3.24 .96:0 1:0
+
+icon arc-slider in=interface tags=circular,dial,thermostat,range,round fit=drawn
+  motion 2600
+  arc 12 13.75 8.25 145 395
+  circle 17.83 7.92 2.75 over
+  key turn 0:0 .1:0 .36:-90:sine .54:-90 .84:0:sine 1:0 about=12,13.75
+  dot 12 13.75 2.25
+  key scale 0:1 .1:1 .36:.6:sine .54:.6 .84:1:sine 1:1
+
+icon size-slider in=interface tags=scale,text,brush,thickness,bigger
+  motion 2400
+  poly 2.75 12 21.25 5.75 21.25 18.25 r=1.25
+  line 15 4 15 20 over w=1.5
+  key x 0:0 .1:0 .34:-7 .48:-7 .76:0 1:0
+
+icon slide-to-unlock in=interface tags=swipe,confirm,slider,open,lockscreen
+  motion 2400
+  rect 2.75 6.5 18.5 11 5.5
+  line 13 9.75 15.25 12 13 14.25
+  key fade 0:1 .2:1 .28:0 .6:0 .72:1 1:1
+  line 16.5 9.75 18.75 12 16.5 14.25
+  key fade 0:1 .26:1 .34:0 .56:0 .68:1 1:1
+  dot 8 12 3
+  key x 0:0 .1:0 .42:8:sine .54:8 .72:0:out 1:0
+
+icon brightness-slider in=interface tags=light,screen,sun,dim,display
+  motion 2600
+  circle 12 7.5 2.25
+  key scale 0:1 .1:1 .34:1.25 .5:1.25 .76:1 1:1 about=12,7.5
+  line 12 1.9 12 3 about=12,7.5 repeat=8
+  key scale 0:1 .1:1 .34:1.15 .5:1.15 .76:1 1:1 about=12,7.5
+  line 2.75 18.75 21.25 18.75
+  circle 9 18.75 2.5 over
+  key x 0:0 .1:0 .34:6.5 .5:6.5 .76:0 1:0
+
+icon color-picker in=interface tags=colour,hue,palette,swatch,shade
+  motion 2800
+  rect 3 2.75 18 12 2.5
+  circle 9 8.75 2.25 cut
+  key x 0:0 .1:0 .26:5.5 .4:5.5 .56:0 1:0
+  key y 0:0 .1:0 .26:-1.25 .4:-1.25 .56:0 1:0
+  line 3 19.25 21 19.25
+  circle 14.5 19.25 2.25 over
+  key x 0:0 .52:0 .68:-5 .78:-5 .94:0 1:0
+
+icon wheel-picker in=interface tags=drum,spinner,roll,select,mobile
+  motion 2400
+  rect 3 7.75 18 8.5 2.25
+  line 7.5 12 16.5 12
+  key y 0:0 .1:0 .3:-7.5 .5:-7.5 .7:0 1:0
+  line 7.5 4.5 16.5 4.5
+  key y 0:0 .1:0 .2:-1.5 .6:-1.5 .7:0 1:0
+  key fade 0:1 .1:1 .18:0 .62:0 .7:1 1:1
+  line 7.5 19.5 16.5 19.5
+  key y 0:0 .1:0 .3:-7.5 .5:-7.5 .7:0 1:0
+
+icon time-picker in=interface tags=clock,hour,choose,schedule,dial
+  motion 3000
+  circle 12 12 9.25
+  line 12 12 15.5 9.98
+  key turn 0:0 .08:0 .3:120 .44:120 .7:360 1:360 about=12,12
+  dot 16.55 9.37 2
+  key turn 0:0 .08:0 .3:120 .44:120 .7:360 1:360 about=12,12
+  dot 12 12 1.1
+
+icon date-picker in=interface tags=calendar,day,choose,field,booking
+  motion 2600
+  rect 2.75 2.75 18.5 5.75 2
+  line 6 5.6 10.25 5.6
+  rect 2.75 11.25 18.5 10 2.25
+  dot 6.75 14.5 1 repeat=2 step=4.5,0
+  dot 6.75 18 1 repeat=2 step=4.5,0
+  dot 16.75 16.25 2.25
+  key scale 0:1 .1:1 .22:.4:in .34:.4 .5:1.2:out .6:1:sine 1:1
+
+icon add-reaction in=interface tags=emoji,smile,plus,respond,feeling
+  motion 1500
+  use smile at=-1.5,1.5 scale=.92
+  use badge-plus over at=7.25,-7.25
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon swatch-picker in=interface tags=color,variant,choose,palette,option fit=auto
+  motion 3000
+  dot 7 7 2.5
+  dot 17 7 2.5
+  dot 7 17 2.5
+  dot 17 17 2.5
+  circle 7 7 4.75 line
+  key x 0:0 .1:0 .2:10 .35:10 .45:10 .6:0 1:0 ease=sine
+  key y 0:0 .1:0 .2:0 .35:0 .45:10 .6:10 .75:10 .85:0 1:0 ease=sine
+
+icon grid-select in=interface tags=choose,gallery,tiles,picker,selected
+  motion 1900
+  rect 3 3 7.5 7.5 1.75
+  rect 13.5 3 7.5 7.5 1.75
+  rect 3 13.5 7.5 7.5 1.75
+  rect 12.75 12.75 9 9 2 full w=0
+  key scale 0:1 .1:1 .2:.85:in .3:.85 .46:1.06:out .56:1:sine 1:1
+  line 15.25 17.5 16.75 19 19.4 15.75
+  key draw 0:1 .1:1 .18:2:in .26:0:hold .5:1:out 1:1
+
+icon icon-picker in=interface tags=shapes,choose,symbol,library,cursor
+  motion 2200
+  circle 6.75 6.75 4
+  poly 17.25 2.5 21.5 10.25 13 10.25 r=1
+  rect 3 13.25 7.75 7.75 1.75
+  key scale 0:1 .4:1 .48:.86:in .56:.86 .7:1.05:out .8:1:sine 1:1 about=6.87,17.12
+  use interface-cursor over at=12.75,13
+  key x 0:0 .1:0 .36:-4.25 .58:-4.25 .84:0 1:0
+  key y 0:0 .1:0 .36:1.5 .58:1.5 .84:0 1:0
+
+icon language-picker in=interface tags=globe,locale,region,translate,country
+  motion 4000
+  use globe at=-3.25,0 scale=.8
+  line 18.25 10.75 20.5 13 22.75 10.75
+  key y 0:0 .64:0 .7:1.25:out .8:0:sine 1:0
+
+icon month-picker in=interface tags=calendar,previous,next,year,date
+  motion 2400
+  line 6 2.75 3.75 5 6 7.25 held
+  line 9.5 5 14.5 5
+  key x 0:0 .14:0 .3:-3:in .32:3:hold .5:0:out 1:0
+  key fade 0:1 .14:1 .28:0 .34:0 .46:1 1:1
+  line 18 2.75 20.25 5 18 7.25
+  key x 0:0 .06:-.6:sine .16:1:out .32:0:sine 1:0
+  rect 3 10.25 18 11 2.5
+  dot 7.25 14 1.1 repeat=3 step=4.75,0
+  dot 7.25 17.75 1.1 repeat=3 step=4.75,0
+
+icon font-picker in=interface tags=typeface,letter,text,family,choose
+  motion 2200
+  rect 2.75 5 18.5 14 2.75
+  line 5.75 15.25 8.75 8.5 11.75 15.25 r=.5
+  line 6.9 13 10.6 13
+  line 14 11 16 13 18 11
+  key turn 0:0 .12:0 .3:180 .58:180 .76:0 1:0 about=16,12
+
+icon segmented-control in=interface tags=tabs,switch,toggle,options,pill
+  motion 2600
+  rect 2.75 6.5 18.5 11 3
+  rect 5.25 9 5.75 6 1.5 full w=0
+  key x 0:0 .1:0 .3:7.75:sine .5:7.75 .7:0:sine 1:0
+  line 14.25 12 17.75 12
+  key x 0:0 .1:0 .3:-7.75:sine .5:-7.75 .7:0:sine 1:0
+  key fade 0:1 .1:1 .16:0 .24:0 .3:1 .5:1 .56:0 .64:0 .7:1 1:1
+
+icon theme-switch in=interface tags=dark,light,mode,night,day,toggle
+  motion 2800
+  rect 2.75 5.25 18.5 13.5 6.75
+  dot 8.25 12 1.6
+  key scale 0:1 .08:1 .24:1.25:out .4:1:sine 1:1
+  line 8.25 8.5 8.25 8.55 about=8.25,12 repeat=8
+  key turn 0:0 .08:0 .4:90:sine 1:90 about=8.25,12
+  path M19 13.25A3.1 3.1 0 1 1 15.75 8.9a2.6 2.6 0 0 0 3.25 4.35z full w=0
+  key turn 0:0 .42:0 .56:-24:sine .7:10:sine .82:0:sine 1:0 about=16.25,12
+
+icon toggles in=interface tags=switches,settings,options,preferences,on
+  motion 2600
+  rect 3 2.75 18 7.5 3.75
+  dot 17.25 6.5 1.9
+  key x 0:0 .1:0 .24:-10.5 .5:-10.5 .64:0 1:0
+  rect 3 13.75 18 7.5 3.75
+  dot 6.75 17.5 1.9
+  key x 0:0 .24:0 .38:10.5 .64:10.5 .78:0 1:0
+
+icon radio-group in=interface tags=options,choice,single,form,list
+  motion 2800
+  circle 6 6.5 3.5
+  circle 6 17.5 3.5
+  dot 6 6.5 1.6
+  key y 0:0 .2:0 .21:11:hold .66:11 .67:0:hold 1:0
+  key scale 0:1 .1:1 .19:0:in .22:0 .32:1.15:out .4:1 .56:1 .65:0:in .68:0 .78:1.15:out .86:1 1:1
+  line 13 6.5 21 6.5
+  line 13 17.5 18 17.5
+
+icon checkbox-tree in=interface tags=nested,parent,children,select,hierarchy
+  motion 2400
+  rect 2.75 2.75 7.25 7.25 1.75
+  line 4.75 6.5 6 7.75 8.1 5.1
+  key draw 0:1 .1:1 .18:2:in .22:0:hold .36:1:out 1:1
+  path M6.375 10V16.5a1.5 1.5 0 0 0 1.5 1.5H13 line
+  rect 13 14.25 7.5 7.5 1.75
+  line 15 18.1 16.25 19.35 18.4 16.6
+  key draw 0:1 .1:1 .18:2:in .42:0:hold .56:1:out 1:1
+  line 14 6.375 20.75 6.375
+
+icon push-button in=interface tags=press,big,launch,buzzer,start
+  motion 1700
+  path M6 15.5V11a6 6 0 0 1 12 0V15.5 body inside=0,0,24,15.5 apart
+  key y 0:0 .14:0 .26:3:in .38:3 .54:-.4:out .64:0:sine 1:0
+  rect 2.75 15.5 18.5 5 1.75
+  line 2.75 15.5 21.25 15.5 cut only=filled held
+
+icon theme-auto in=interface tags=automatic,dark,light,mode,sun,moon
+  motion 3600
+  circle 8.5 8.75 3.25
+  key scale 0:1 .1:1 .32:.7:sine .5:.7 .75:1:sine 1:1
+  line 8.5 2.25 8.5 2.9
+  key fade 0:1 .1:1 .32:0 .5:0 .75:1 1:1
+  line 2 8.75 2.65 8.75
+  key fade 0:1 .1:1 .32:0 .5:0 .75:1 1:1
+  line 3.9 4.15 4.36 4.61
+  key fade 0:1 .1:1 .32:0 .5:0 .75:1 1:1
+  line 13.1 4.15 12.64 4.61
+  key fade 0:1 .1:1 .32:0 .5:0 .75:1 1:1
+  line 3.9 13.35 4.36 12.89
+  key fade 0:1 .1:1 .32:0 .5:0 .75:1 1:1
+  path M21.25 17A5.75 5.75 0 1 1 14.5 10.25a4.75 4.75 0 0 0 6.75 6.75z full over w=0
+  key turn 0:0 .1:0 .32:-18:sine .5:-18 .75:0:sine 1:0 about=15.5,16
+
+icon select-multiple in=interface tags=checkbox,bulk,all,several,choose
+  motion 2000
+  rect 7.75 2.75 13.5 13.5 2.75
+  line 11.25 9.9 13.5 12.1 17.75 7
+  key draw 0:1 .1:1 .22:2:in .26:0:hold .46:1:out 1:1
+  path M4 7.25A2.5 2.5 0 0 0 2.75 9.5V17.5a3.75 3.75 0 0 0 3.75 3.75H14.5A2.5 2.5 0 0 0 16.75 20 line
+  key x 0:0 .46:0 .56:-.75:out .7:0:sine 1:0
+  key y 0:0 .46:0 .56:.75:out .7:0:sine 1:0
+
+icon deselect in=interface tags=clear,selection,none,unselect,dashed
+  motion 2200
+  path M3.75 7V6.25a2.5 2.5 0 0 1 2.5-2.5H7 about=12,12 repeat=4
+  key scale 0:1 .3:1 .42:1.1:out .6:1:sine 1:1 about=12,12
+  line 10.5 3.75 13.5 3.75 about=12,12 repeat=4
+  key scale 0:1 .3:1 .42:1.1:out .6:1:sine 1:1 about=12,12
+  line 9 9 15 15
+  key draw 0:1 .08:1 .18:2:in .2:0:hold .34:1:out 1:1
+  line 15 9 9 15
+  key draw 0:1 .14:1 .24:2:in .26:0:hold .42:1:out 1:1
+
+icon row-select in=interface tags=table,highlight,list,choose,active
+  motion 2800
+  line 4 5 20 5
+  line 4 19 20 19
+  rect 2.75 9 18.5 6 2 full w=0
+  key y 0:0 .1:0 .26:-7 .4:-7 .56:0 1:0
+  line 6 12 6.1 12
+  key y 0:0 .1:0 .26:-7 .4:-7 .56:0 1:0
+  line 10 12 16.5 12
+  key y 0:0 .1:0 .26:-7 .4:-7 .56:0 1:0
+
+icon transfer-list in=interface tags=move,dual,between,assign,columns
+  motion 2200
+  rect 2.75 3.75 4 16.5 1.75
+  rect 17.25 3.75 4 16.5 1.75
+  path M9.75 8.75H14.25M12.25 6.5L14.5 8.75L12.25 11
+  key x 0:0 .08:-.6:sine .24:.8:out .42:0:sine 1:0
+  path M14.25 15.25H9.75M11.75 13L9.5 15.25L11.75 17.5
+  key x 0:0 .3:0 .38:.6:sine .54:-.8:out .72:0:sine 1:0
+
+icon floating-action-button in=interface tags=fab,add,create,mobile,compose
+  motion 2000
+  rect 4.25 2.75 15.5 18.5 3
+  line 8 7 16 7
+  line 8 10.5 10.5 10.5
+  circle 14.75 16 3.75 full w=0
+  key scale 0:1 .1:1 .2:.86:in .28:.86 .42:1.06:out .54:1:sine 1:1
+  line 14.75 14.4 14.75 17.6
+  key turn 0:0 .26:0 .52:90:out 1:90 about=14.75,16
+  line 13.15 16 16.35 16
+  key turn 0:0 .26:0 .52:90:out 1:90 about=14.75,16
+
+icon split-button in=interface tags=dropdown,options,more,action,caret
+  motion 2000
+  rect 2.75 6.25 18.5 11.5 2.75
+  line 6.25 12 10.5 12
+  line 14 6.25 14 17.75
+  line 15.9 11.1 17.65 12.85 19.4 11.1
+  key y 0:0 .1:0 .2:-.75:sine .34:1.25:out .5:0:sine 1:0
+
+icon toolbar in=interface tags=tools,actions,icons,bar,editor
+  motion 2400
+  rect 2.75 6.5 18.5 11 2.75
+  dot 7 12 1.75
+  key y 0:0 .08:0 .16:1:in .28:0:out 1:0
+  rect 10.4 10.4 3.2 3.2 .5 full w=0
+  key y 0:0 .24:0 .32:1:in .44:0:out 1:0
+  poly 17 9.75 18.9 13.5 15.1 13.5 full r=.5 w=0
+  key y 0:0 .4:0 .48:1:in .6:0:out 1:0
+
+icon button-loading in=interface tags=busy,pending,submit,wait,processing
+  motion 1500
+  rect 2.75 6.25 18.5 11.5 5.75
+  dot 7.75 12 1.25
+  key y 0:0 .15:-1.75:throw .3:0:fall 1:0
+  dot 12 12 1.25
+  key y 0:0 .12:0 .27:-1.75:throw .42:0:fall 1:0
+  dot 16.25 12 1.25
+  key y 0:0 .24:0 .39:-1.75:throw .54:0:fall 1:0
+
+icon speed-dial in=interface tags=fab,actions,expand,fan,quick
+  motion 2600
+  circle 15.75 15.75 5.5
+  line 15.75 13.25 15.75 18.25
+  key turn 0:0 .12:0 .3:45:out .62:45 .8:0:sine 1:0 about=15.75,15.75
+  line 13.25 15.75 18.25 15.75
+  key turn 0:0 .12:0 .3:45:out .62:45 .8:0:sine 1:0 about=15.75,15.75
+  dot 15.75 4.5 2.25
+  key scale 0:1 .06:1 .14:0:in .22:0 .36:1.15:out .44:1 1:1
+  dot 7.8 7.8 2.25
+  key scale 0:1 .06:1 .14:0:in .3:0 .44:1.15:out .52:1 1:1
+  dot 4.5 15.75 2.25
+  key scale 0:1 .06:1 .14:0:in .38:0 .52:1.15:out .6:1 1:1
+
+icon radial-menu in=interface tags=pie,ring,wheel,options,circular
+  motion 2800
+  circle 12 12 3
+  key scale 0:1 .08:1 .16:.75:in .3:1:out 1:1
+  path M8.05 4.2A8.75 8.75 0 0 1 15.95 4.2 w=2.6
+  key y 0:0 .2:0 .3:-.9:out .44:0:sine 1:0
+  path M8.05 4.2A8.75 8.75 0 0 1 15.95 4.2 w=2.6 turn=90
+  key x 0:0 .34:0 .44:.9:out .58:0:sine 1:0
+  path M8.05 4.2A8.75 8.75 0 0 1 15.95 4.2 w=2.6 turn=180
+  key y 0:0 .48:0 .58:.9:out .72:0:sine 1:0
+  path M8.05 4.2A8.75 8.75 0 0 1 15.95 4.2 w=2.6 turn=270
+  key x 0:0 .62:0 .72:-.9:out .86:0:sine 1:0
+
+icon zoom-control in=interface tags=map,plus,minus,buttons,scale
+  motion 2200
+  rect 6.5 2.75 11 18.5 3
+  line 6.5 12 17.5 12
+  line 12 5 12 9.5
+  key scale 0:1 .08:1 .16:.7:in .28:1.12:out .38:1:sine 1:1 about=12,7.25
+  line 9.75 7.25 14.25 7.25
+  key scale 0:1 .08:1 .16:.7:in .28:1.12:out .38:1:sine 1:1 about=12,7.25
+  line 9.75 16.75 14.25 16.75
+  key wide 0:1 .48:1 .56:.6:in .68:1.12:out .78:1:sine 1:1 about=12,16.75
+
+icon vote-buttons in=interface tags=upvote,downvote,score,like,rank
+  motion 2000
+  rect 6.25 2.75 11.5 18.5 5.75
+  poly 12 5.25 15 9.5 9 9.5 full r=.6 w=0
+  key y 0:0 .1:.5:sine .24:-1:out .4:0:sine 1:0
+  line 10 12 14 12
+  key wide 0:1 .24:1 .32:.3:in .44:1.15:out .54:1:sine 1:1 about=12,12
+  line 9.75 15.75 12 18 14.25 15.75 held
+
+icon direction-pad in=interface tags=arrows,pan,remote,navigate,control
+  motion 2600
+  circle 12 12 9.25
+  circle 12 12 2.25
+  line 10.5 6.75 12 5.25 13.5 6.75
+  key y 0:0 .06:0 .14:-.9:out .26:0:sine 1:0
+  line 17.25 10.5 18.75 12 17.25 13.5
+  key x 0:0 .22:0 .3:.9:out .42:0:sine 1:0
+  line 10.5 17.25 12 18.75 13.5 17.25
+  key y 0:0 .38:0 .46:.9:out .58:0:sine 1:0
+  line 6.75 10.5 5.25 12 6.75 13.5
+  key x 0:0 .54:0 .62:-.9:out .74:0:sine 1:0
+
+icon more-vertical in=interface tags=kebab,options,overflow,dots,ellipsis
+  motion 1700
+  dot 12 4.75 1.75
+  key x 0:0 .1:-1.75:sine .24:1.25:sine .36:0:sine 1:0
+  dot 12 12 1.75
+  key x 0:0 .1:0 .2:-1.75:sine .34:1.25:sine .46:0:sine 1:0
+  dot 12 19.25 1.75
+  key x 0:0 .2:0 .3:-1.75:sine .44:1.25:sine .56:0:sine 1:0
+
+icon menu-bar in=interface tags=desktop,application,file,edit,view
+  motion 2400
+  line 3 4 4.5 4
+  line 8.5 4 13.5 4
+  line 17.5 4 21 4
+  rect 6 8 10.5 13 2.25
+  key tall 0:1 .1:1 .24:.3:in .32:.3 .54:1:out 1:1 about=11.25,8
+  line 9.25 12.25 13.25 12.25
+  key fade 0:1 .1:1 .16:0 .42:0 .5:1 1:1
+  line 9.25 16.5 11.75 16.5
+  key fade 0:1 .1:1 .16:0 .5:0 .58:1 1:1
+
+icon menu-unread in=interface tags=navigation,dot,notification,hamburger,update
+  motion 1900
+  line 3.5 5.75 12.5 5.75
+  line 3.5 12 20.5 12
+  line 3.5 18.25 20.5 18.25
+  dot 18.5 5.5 2.75
+  key scale 0:1 .1:1 .2:0:in .32:0 .44:1.2:out .54:.92:sine .64:1:sine 1:1
+
+icon menu-search in=interface tags=find,navigation,list,filter,magnifier
+  motion 2400
+  line 3 5 20.25 5
+  line 3 11.5 8 11.5
+  line 3 18 8 18
+  circle 15.25 14.5 3.75
+  key x 0:0 .15:-.75:sine .38:.75:sine .6:0:sine 1:0
+  key y 0:0 .15:.5:sine .38:.5:sine .6:0:sine 1:0
+  line 17.9 17.15 21 20.25 line
+  key x 0:0 .15:-.75:sine .38:.75:sine .6:0:sine 1:0
+  key y 0:0 .15:.5:sine .38:.5:sine .6:0:sine 1:0
+
+icon disclosure-list in=interface tags=menu,chevron,rows,settings,navigate
+  motion 2200
+  line 3 5 13.5 5
+  line 18.75 3.25 20.5 5 18.75 6.75
+  key x 0:0 .08:0 .18:1.25:out .32:0:sine 1:0
+  line 3 12 11 12
+  line 18.75 10.25 20.5 12 18.75 13.75
+  key x 0:0 .2:0 .3:1.25:out .44:0:sine 1:0
+  line 3 19 13.5 19
+  line 18.75 17.25 20.5 19 18.75 20.75
+  key x 0:0 .32:0 .42:1.25:out .56:0:sine 1:0
+
+icon quick-settings in=interface tags=control,center,panel,toggles,shortcuts
+  motion 2600
+  circle 7 7 4
+  dot 7 7 1.6
+  key scale 0:1 .08:1 .16:.4:in .3:1.15:out .38:1:sine 1:1
+  circle 17 7 4 full w=0
+  key scale 0:1 .24:1 .32:.8:in .44:1.06:out .52:1:sine 1:1
+  rect 2.75 14.25 18.5 7 3.5
+  rect 5.25 16.5 6.5 2.5 1.25 full w=0
+  key wide 0:1 .44:1 .6:1.9 .72:1.9 .9:1 1:1 about=5.25,17.75
+
+icon account-menu in=interface tags=profile,avatar,user,dropdown,options
+  motion 2400
+  use user-circle at=-3.25,0 scale=.8
+  line 18.25 10.75 20.5 13 22.75 10.75
+  key y 0:0 .5:0 .6:1.25:out .74:0:sine 1:0
+
+icon account-switcher in=interface tags=user,change,profile,swap,switch
+  motion 2400
+  dot 8 5.9 2.1
+  path M3.25 12.75a4.75 4 0 0 1 9.5 0z full r=.75 w=0
+  dot 16 14.15 2.1
+  path M11.25 21a4.75 4 0 0 1 9.5 0z full r=.75 w=0
+  path M15.75 4H17a2.5 2.5 0 0 1 2.5 2.5V9M17.5 7.25L19.5 9.25L21.5 7.25
+  key y 0:0 .1:-.75:sine .28:1:out .46:0:sine 1:0
+  path M8.25 20H7a2.5 2.5 0 0 1-2.5-2.5V16M2.5 17.75L4.5 15.75L6.5 17.75
+  key y 0:0 .34:0 .42:.75:sine .58:-1:out .76:0:sine 1:0
+
+icon add-widget in=interface tags=grid,tile,module,plus,dashboard,grid-add
+  motion 2000
+  rect 3.25 3.25 7.25 7.25 1.75
+  rect 13.5 3.25 7.25 7.25 1.75
+  rect 3.25 13.5 7.25 7.25 1.75
+  line 17.125 13.5 17.125 20.75
+  key turn 0:0 .1:-12:sine .4:98:out .54:90:sine 1:90 about=17.125,17.125
+  line 13.5 17.125 20.75 17.125
+  key turn 0:0 .1:-12:sine .4:98:out .54:90:sine 1:90 about=17.125,17.125
+
+icon share-sheet in=interface tags=send,panel,apps,mobile,export
+  motion 2200
+  path M12 9.25V3M8.75 6L12 2.75L15.25 6
+  key y 0:0 .1:.6:sine .26:-1:out .42:0:sine 1:0
+  rect 2.75 12.25 18.5 9 2.75
+  dot 7 16.75 1.5
+  key scale 0:1 .26:1 .32:.7:in .42:1.2:out .5:1 1:1
+  dot 12 16.75 1.5
+  key scale 0:1 .34:1 .4:.7:in .5:1.2:out .58:1 1:1
+  dot 17 16.75 1.5
+  key scale 0:1 .42:1 .48:.7:in .58:1.2:out .66:1 1:1
+
+icon drag-and-drop in=interface tags=move,place,grab,drop,arrange
+  motion 2600
+  path M3 5.25V5a2.25 2.25 0 0 1 2.25-2.25H5.5M10.5 2.75H10.75A2.25 2.25 0 0 1 13 5V5.25M5.5 13H5.25A2.25 2.25 0 0 1 3 10.75V10.5 held
+  rect 8.25 8.25 9 9 2 full over w=0
+  key x 0:0 .1:0 .36:-4.75:sine .56:-4.75 .8:0:sine 1:0
+  key y 0:0 .1:0 .36:-4.75:sine .56:-4.75 .8:0:sine 1:0
+  use interface-cursor over at=13.25,13.25
+  key x 0:0 .1:0 .36:-4.75:sine .56:-4.75 .8:0:sine 1:0
+  key y 0:0 .1:0 .36:-4.75:sine .56:-4.75 .8:0:sine 1:0
+
+icon drop-zone in=interface tags=upload,file,dashed,area,target
+  motion 1900
+  path M3.25 11.5V8.75a2.5 2.5 0 0 1 2.5-2.5H6.5M17.5 6.25H18.25a2.5 2.5 0 0 1 2.5 2.5V11.5 held
+  path M3.25 15.75V18.25a2.5 2.5 0 0 0 2.5 2.5H7.75M16.25 20.75H18.25a2.5 2.5 0 0 0 2.5-2.5V15.75 held
+  line 11 20.75 13 20.75 held
+  path M12 2.75V15.25M7.75 11.25L12 15.5L16.25 11.25
+  key y 0:0 .16:-1.5:sine .36:1:fall .5:-.4:out .6:0:sine 1:0
+
+icon drag-card in=interface tags=board,kanban,task,move,column
+  motion 2600
+  rect 2.75 2.75 7 18.5 2
+  line 5.75 6.75 6.75 6.75
+  line 5.75 10.5 6.75 10.5
+  rect 13 4 9 7.5 1.75 full w=0 turn=8 about=17.5,8
+  key x 0:0 .1:0 .22:.5:sine .34:-.5:sine .46:.5:sine .58:0:sine 1:0
+  key turn 0:0 .1:0 .22:4:sine .34:-8:sine .46:3:sine .58:0:sine 1:0 about=17.5,11
+  use interface-cursor over at=13.5,13
+  key x 0:0 .1:0 .22:.5:sine .34:-.5:sine .46:.5:sine .58:0:sine 1:0
+
+icon swipe-to-delete in=interface tags=remove,row,gesture,mail,trash
+  motion 2600
+  rect 2.25 6.25 8.5 11.5 2.25
+  key x 0:0 .1:0 .28:1.25:sine .38:1.25 .58:-.5:out .7:0:sine 1:0
+  line 5.5 12 7.5 12
+  key x 0:0 .1:0 .28:1.25:sine .38:1.25 .58:-.5:out .7:0:sine 1:0
+  poly 15.25 9.5 21 9.5 20.4 18 15.85 18 r=1.25 apart
+  line 13.75 9.5 22.5 9.5 line
+  key turn 0:0 .28:0 .4:12:out .52:12 .62:0:fall 1:0 about=22.5,9.5
+  line 17.25 6.5 19 6.5 line
+  key turn 0:0 .28:0 .4:12:out .52:12 .62:0:fall 1:0 about=22.5,9.5
+
+icon swipe-cards in=interface tags=match,like,deck,dating,choose
+  motion 2400
+  rect 3.75 4.5 11 14.5 2.25 turn=-9 about=9.25,19
+  rect 8.25 3.75 11 15.5 2.25 over turn=9 about=13.75,18
+  key turn 0:0 .1:0 .24:-4:sine .46:8:out .72:0:sine 1:0 about=13.5,21
+  path M14.6 13.6C12.4 12.2 11.2 11 11.35 9.45A1.75 1.75 0 0 1 14.6 8.75A1.75 1.75 0 0 1 17.85 9.45C18 11 16.8 12.2 14.6 13.6z full w=0 turn=9 about=14.6,11
+  key turn 0:0 .1:0 .24:-4:sine .46:8:out .72:0:sine 1:0 about=13.5,21
+
+icon cursor-busy in=interface tags=wait,loading,pointer,mouse,working
+  motion 1400
+  use interface-controls-arrow
+  arc 16.75 16.75 4.25 0 270
+  play spin about=16.75,16.75
+
+icon cursor-help in=interface tags=question,pointer,hint,mouse,what
+  motion 2000
+  use interface-controls-arrow
+  path M13.75 13.75a3 3 0 1 1 4.6 2.5c-1 .65-1.6 1.1-1.6 2
+  key turn 0:0 .16:-14:sine .34:12:sine .5:-7:sine .64:0:sine 1:0 about=16.75,21.25
+  dot 16.75 21.25 1.05
+
+icon cursor-copy in=interface tags=add,duplicate,pointer,mouse,plus
+  motion 1500
+  use interface-controls-arrow
+  use badge-plus over at=4.75,4.75
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon cursor-blocked in=interface tags=not-allowed,disabled,forbidden,pointer,mouse
+  motion 1800
+  use interface-controls-arrow
+  circle 16.75 16.75 4.5
+  line 13.6 13.6 19.9 19.9
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon double-click in=interface tags=twice,mouse,open,press,cursor
+  motion 1700
+  poly 10 10 21.5 14.25 16.25 16.25 14.25 21.5 r=1
+  key scale 0:1 .06:1 .14:.86:in .22:1:out .28:1 .36:.86:in .48:1.03:out .58:1:sine 1:1 about=10,10
+  arc 10 10 4 135 315
+  key fade 0:1 .1:1 .14:0 .16:1:hold 1:1
+  arc 10 10 7.25 135 315
+  key fade 0:1 .1:1 .14:0 .38:1:hold 1:1
+
+icon live-cursor in=interface tags=multiplayer,collaboration,presence,name,label
+  motion 2800
+  key x 0:0 .15:2:sine .35:-.5:sine .55:1:sine .75:0:sine 1:0
+  key y 0:0 .15:.5:sine .35:1.5:sine .55:-.5:sine .75:0:sine 1:0
+  use interface-controls-arrow
+  rect 10.25 14 11.5 6.75 3.25 full w=0
+  line 13.75 17.375 18.25 17.375
+
+icon tooltip-info in=interface tags=hint,help,bubble,about,explain
+  motion 1900
+  path M5.5 3h13A2.5 2.5 0 0 1 21 5.5V14.5A2.5 2.5 0 0 1 18.5 17H15.25L12 20.75 8.75 17H5.5A2.5 2.5 0 0 1 3 14.5V5.5A2.5 2.5 0 0 1 5.5 3z
+  dot 12 6.75 1.1
+  key y 0:0 .1:.4:sine .26:-1.25:throw .42:0:fall .5:-.4:throw .58:0:fall 1:0
+  line 12 10 12 13.5
+  key y 0:0 .42:0 .47:.4:out .58:0:sine 1:0
+
+icon coach-mark in=interface tags=tour,guide,walkthrough,spotlight,tutorial
+  motion 2800
+  circle 6.75 6.25 4
+  key scale 0:1 .08:1 .22:1.12:out .38:1:sine 1:1
+  dot 6.75 6.25 1.5
+  rect 6.75 13 14.5 8.25 2.5
+  dot 10.5 17.125 1
+  key scale 0:1 .24:1 .36:1.5:out .48:1 1:1
+  dot 14 17.125 1
+  key scale 0:1 .36:1 .48:1.5:out .6:1 1:1
+  dot 17.5 17.125 1
+  key scale 0:1 .48:1 .6:1.5:out .72:1 1:1
+
+icon hover-card in=interface tags=profile,preview,link,popup,mention
+  motion 2400
+  line 5 20.75 13 20.75
+  path M5.25 2.75H18.75A2.5 2.5 0 0 1 21.25 5.25V12A2.5 2.5 0 0 1 18.75 14.5H11.5L9 17.25L6.5 14.5H5.25A2.5 2.5 0 0 1 2.75 12V5.25A2.5 2.5 0 0 1 5.25 2.75z r=.5
+  key scale 0:1 .1:1 .22:.65:in .3:.65 .48:1.04:out .6:1:sine 1:1 about=9,17.25
+  dot 8 8.6 2
+  key scale 0:1 .1:1 .22:.65:in .3:.65 .48:1.04:out .6:1:sine 1:1 about=9,17.25
+  line 13 7 17.5 7
+  key scale 0:1 .1:1 .22:.65:in .3:.65 .48:1.04:out .6:1:sine 1:1 about=9,17.25
+  line 13 10.25 15.5 10.25
+  key scale 0:1 .1:1 .22:.65:in .3:.65 .48:1.04:out .6:1:sine 1:1 about=9,17.25
+
+icon onboarding in=interface tags=welcome,intro,tutorial,start,mobile
+  motion 2600
+  rect 4.75 2.75 14.5 18.5 3
+  use sign-sparkle at=0,-2.75 scale=.8
+  key x 0:0 .1:0 .28:-7:in .3:7:hold .5:0:out 1:0
+  key fade 0:1 .1:1 .24:0 .34:0 .46:1 1:1
+  dot 8.75 17.5 1
+  key scale 0:1 .1:1 .26:1.5:out .4:1 1:1
+  dot 12 17.5 1
+  key scale 0:1 .26:1 .4:1.5:out .54:1 1:1
+  dot 15.25 17.5 1
+
+icon step-indicator in=interface tags=progress,wizard,stages,checkout,steps
+  motion 2600
+  dot 4.75 8.5 2.75
+  line 7.5 8.5 9.25 8.5
+  dot 12 8.5 2.75
+  key scale 0:1 .1:1 .2:0:in .3:0 .44:1.15:out .54:1:sine 1:1
+  line 14.75 8.5 17 8.5
+  circle 19.25 8.5 2.25 line
+  line 3.5 16 6 16
+  line 10.75 16 13.25 16
+  line 18 16 20.5 16
+
+icon satisfaction-slider in=interface tags=feedback,mood,survey,rating,smile
+  motion 2800
+  use smile at=0,-4.25 scale=.65
+  line 2.75 19 21.25 19
+  circle 15.5 19 2.25 over
+  key x 0:0 .08:0 .22:-6:sine .34:-6 .56:0:out 1:0
+
+icon star-rating in=interface tags=review,score,feedback,result,three
+  motion 2400
+  star 5.75 15.75 4 2 5 full r=.5
+  key scale 0:1 .08:1 .16:.3:in .26:1.12:out .34:1:sine 1:1
+  star 12 7.5 5.75 2.8 5 full r=.75
+  key scale 0:1 .08:1 .16:.3:in .28:.3 .4:1.12:out .5:1:sine 1:1
+  star 18.25 15.75 4 2 5 line r=.5
+
+icon accept-terms in=interface tags=agree,consent,conditions,policy,legal
+  motion 2000
+  rect 4 2.75 16 18.5 2.5
+  line 7.75 6.75 16.25 6.75
+  line 7.75 10 13 10
+  rect 7.25 13 5.25 5.25 1.25 full w=0
+  key scale 0:1 .1:1 .2:.8:in .28:.8 .42:1.08:out .52:1:sine 1:1
+  line 8.75 15.75 9.6 16.6 11.1 14.7
+  key draw 0:1 .1:1 .18:2:in .24:0:hold .46:1:out 1:1
+  line 15 15.625 16.25 15.625
+
+icon puzzle-captcha in=interface tags=slider,verify,piece,human,security
+  motion 2800
+  rect 2.75 2.25 18.5 13 2.5
+  path M5.5 7H6.9a1.4 1.4 0 1 1 2.2 0H10.5V8.4a1.4 1.4 0 1 1 0 2.2V12H5.5z full w=0
+  key x 0:0 .1:0 .44:7.25:sine .62:7.25 .84:0 1:0
+  path M12.75 7H14.15a1.4 1.4 0 1 1 2.2 0H17.75V8.4a1.4 1.4 0 1 1 0 2.2V12H12.75z w=.7
+  line 2.75 19.5 21.25 19.5
+  circle 8 19.5 2 over
+  key x 0:0 .1:0 .44:7.25:sine .62:7.25 .84:0 1:0
+
+icon login-form in=interface tags=signin,account,user,credentials,register
+  motion 2400
+  rect 3.75 2.75 16.5 18.5 2.75
+  dot 12 6.75 1.6
+  key y 0:0 .1:.5 .2:0 .3:.5 .42:0 1:0 ease=sine
+  path M8.25 12.5a3.75 2.5 0 0 1 7.5 0z full r=.4 w=0
+  rect 7 15 10 3.5 1.25 full w=0
+  key scale 0:1 .5:1 .58:.85:in .64:.85 .76:1.05:out .84:1:sine 1:1
+
+icon unlock-pattern in=interface tags=gesture,lockscreen,dots,password,swipe
+  motion 2800
+  dot 4.75 4.75 1.4 repeat=3 step=7.25,0
+  dot 4.75 12 1.4 repeat=3 step=7.25,0
+  dot 4.75 19.25 1.4 repeat=3 step=7.25,0
+  line 4.75 4.75 4.75 12 12 19.25 12 12 19.25 4.75 line r=.5
+  key draw 0:1 .08:1 .22:2:in .26:0:hold .66:1:linear 1:1
+
+icon filter-off in=interface tags=clear,funnel,remove,reset,disabled
+  motion 1800
+  poly 5 3.5 22 3.5 15.75 11.5 15.75 17.5 11.25 20 11.25 11.5 r=1
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon filter-active in=interface tags=funnel,applied,on,refine,dot
+  motion 1800
+  poly 2.75 6 18.75 6 12.75 13.25 12.75 18.5 8.75 20.75 8.75 13.25 r=1
+  circle 18.5 6 3.25 full over w=0
+  key scale 0:1 .1:1 .2:0:in .34:0 .46:1.2:out .56:.92:sine .66:1.04:sine .76:1:sine 1:1
+
+icon loading-ring in=interface tags=spinner,circle,wait,progress,busy
+  motion 1100
+  arc 12 12 8.75 -90 180 line
+  play spin about=12,12
+
+icon loading-dots in=interface tags=typing,wait,pulse,busy,three
+  motion 1300
+  dot 4.75 12 2.75
+  key scale 0:1 .5:.45:sine 1:1:sine
+  dot 12 12 2.1
+  key scale 0:1 .17:1.3:sine .67:.6:sine 1:1:sine
+  dot 18.75 12 1.5
+  key scale 0:1 .33:1.8:sine .83:.85:sine 1:1:sine
+
+icon loading-bars in=interface tags=wait,pulse,busy,progress,three
+  motion 1200
+  rect 3 7.5 4.5 9 1.25 full w=0
+  key tall 0:1 .2:1.6:sine .55:.7:sine .8:1:sine 1:1 about=5.25,12
+  rect 9.75 3.75 4.5 16.5 1.25 full w=0
+  key tall 0:1 .15:.75:sine .35:1.05:sine .7:.45:sine 1:1:sine about=12,12
+  rect 16.5 7.5 4.5 9 1.25 full w=0
+  key tall 0:1 .2:.7:sine .5:1.6:sine .85:.8:sine 1:1:sine about=18.75,12
+
+icon skeleton-loading in=interface tags=placeholder,shimmer,content,ghost,wait
+  motion 2200
+  dot 6.25 6.5 3.5
+  key fade 0:1 .15:.3 .4:1 1:1 ease=sine
+  rect 12 3.25 9.25 2.5 1.25 full w=0
+  key fade 0:1 .1:1 .25:.3 .5:1 1:1 ease=sine
+  rect 12 7.5 6.25 2.5 1.25 full w=0
+  key fade 0:1 .16:1 .31:.3 .56:1 1:1 ease=sine
+  rect 2.75 13.25 18.5 7.75 2 full w=0
+  key fade 0:1 .24:1 .39:.3 .64:1 1:1 ease=sine
+
+icon percent-loading in=interface tags=progress,ring,circle,percentage,status
+  motion 2800
+  circle 12 12 9 line w=.7
+  arc 12 12 9 -90 180 line w=1.7
+  key draw 0:1 .1:1 .2:2:in .22:0:hold .7:1:sine 1:1
+  line 9.25 14.75 14.75 9.25 held
+  dot 9.25 9.25 1.2
+  dot 14.75 14.75 1.2
+
+icon loading-orbit in=interface tags=spinner,wait,rotate,chase,busy
+  motion 1300
+  arc 12 12 8 200 320 line
+  play spin about=12,12
+  dot 18.13 6.86 2.4
+  play spin about=12,12
+  arc 12 12 8 20 140 line
+  play spin about=12,12
+  dot 5.87 17.14 2.4
+  play spin about=12,12
+
+icon page-loading in=interface tags=browser,window,wait,spinner,website
+  motion 1200
+  rect 2.75 3.75 18.5 16.5 2.5
+  line 2.75 8.25 21.25 8.25
+  arc 12 14.25 3 -90 170
+  play spin about=12,14.25
+
+icon progress-stripes in=interface tags=indeterminate,bar,striped,busy,working
+  motion 1200
+  rect 2.75 7.25 18.5 9.5 2.75
+  line 8.5 9.5 6 14.5 inside=4.5,0,19.5,24
+  play stream by=3,0
+  line 13.25 9.5 10.75 14.5 inside=4.5,0,19.5,24
+  play stream by=3,0 delay=.35
+  line 18 9.5 15.5 14.5 inside=4.5,0,19.5,24
+  play stream by=3,0 delay=.7
+
+icon loading-failed in=interface tags=error,retry,timeout,broken,progress
+  motion 2200
+  circle 12 12 9 line w=.7
+  arc 12 12 9 -90 40 line w=1.7
+  key draw 0:1 .06:1 .16:2:in .18:0:hold .42:1:out 1:1
+  line 9 9 15 15
+  key x 0:0 .42:0 .47:.8:sine .54:-.7:sine .61:.4:sine .68:0:sine 1:0
+  line 15 9 9 15
+  key x 0:0 .42:0 .47:.8:sine .54:-.7:sine .61:.4:sine .68:0:sine 1:0
+
+icon download-progress in=interface tags=ring,arrow,receive,save,circle
+  motion 2600
+  circle 12 12 9 line w=.7
+  arc 12 12 9 -90 150 line w=1.7
+  key draw 0:1 .1:1 .2:2:in .22:0:hold .78:1:sine 1:1
+  path M12 7.5V16M8.5 12.75L12 16.25L15.5 12.75 line
+  key y 0:0 .1:0 .22:-1:sine .34:.75:fall .46:0:sine 1:0
+
+icon buffering in=interface tags=video,play,loading,stream,wait
+  motion 1300
+  arc 12 12 9 -60 200
+  play spin about=12,12
+  poly 9.75 7.75 16.25 12 9.75 16.25 full r=1
+
+icon autosave in=interface tags=automatic,floppy,sync,draft,keep
+  motion 2400
+  path M6 3.75H15.5L20.25 8.5V18A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18V6A2.25 2.25 0 0 1 6 3.75z
+  path M8 3.75V8H14V3.75 r=1
+  key x 0:0 .5:0 .6:1.25 .72:1.25 .84:0:back 1:0
+  use sign-reload over at=6,6
+  key turn 0:0 .1:0 .5:360 1:360 about=18,18
+
+icon save-as in=interface tags=rename,floppy,copy,new,store
+  motion 1900
+  path M6 3.75H15.5L20.25 8.5V18A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18V6A2.25 2.25 0 0 1 6 3.75z
+  path M8 3.75V8H14V3.75 r=1
+  line 7.75 15.25 10.5 15.25
+  key draw 0:1 .06:1 .14:2:in .16:0:hold .56:1:linear 1:1
+  use sign-pencil over at=6.75,6
+  key x 0:0 .06:0 .16:-1.75:sine .56:0 1:0
+  key y 0:0 .06:0 .16:-.5:sine .26:.3:sine .36:-.5:sine .46:.3:sine .56:0:sine 1:0
+
+icon save-all in=interface tags=floppy,multiple,files,batch,store
+  motion 2100
+  path M17 21.25H5.5A2.75 2.75 0 0 1 2.75 18.5V7 line
+  key x 0:0 .34:0 .44:-.6:out .6:0:sine 1:0
+  key y 0:0 .34:0 .44:.6:out .6:0:sine 1:0
+  path M8.5 2.75H16.75L21.25 7.25V15.25A2 2 0 0 1 19.25 17.25H8.5A2 2 0 0 1 6.5 15.25V4.75A2 2 0 0 1 8.5 2.75z
+  path M10.25 2.75V6.5H15.25V2.75 r=.75
+  key x 0:0 .1:0 .24:1 .4:1 .54:0:back 1:0
+  path M10 17.25V12H17.75V17.25 r=.75
+
+icon copied in=interface tags=clipboard,done,success,link,check
+  motion 1900
+  path M15.75 5.5V5A2.25 2.25 0 0 0 13.5 2.75H5A2.25 2.25 0 0 0 2.75 5V13.5A2.25 2.25 0 0 0 5 15.75H5.5 line held
+  rect 8.5 8.5 12.75 12.75 2.25
+  line 11.9 15.1 14 17.2 17.9 12.6
+  key draw 0:1 .1:1 .24:2:in .26:0:hold .5:1:out 1:1
+
+icon duplicate in=interface tags=copy,clone,add,plus,repeat
+  motion 1900
+  path M15.75 5.5V5A2.25 2.25 0 0 0 13.5 2.75H5A2.25 2.25 0 0 0 2.75 5V13.5A2.25 2.25 0 0 0 5 15.75H5.5 line held
+  rect 8.5 8.5 12.75 12.75 2.25
+  line 14.875 11.75 14.875 18
+  key turn 0:0 .1:-12:sine .4:98:out .54:90:sine 1:90 about=14.875,14.875
+  line 11.75 14.875 18 14.875
+  key turn 0:0 .1:-12:sine .4:98:out .54:90:sine 1:90 about=14.875,14.875
+
+icon reaction-bar in=interface tags=emoji,like,respond,chat,feeling
+  motion 2400
+  rect 2.25 3 19.5 11 5.5
+  path M7.25 11.1C5.2 9.7 4.75 8.8 4.75 7.9A1.35 1.35 0 0 1 7.25 7.3A1.35 1.35 0 0 1 9.75 7.9C9.75 8.8 9.3 9.7 7.25 11.1z full w=0
+  key y 0:0 .1:0 .2:-1:throw .3:0:fall 1:0
+  star 12 8.7 2.7 1.3 5 full r=.3 w=0
+  key y 0:0 .2:0 .3:-1:throw .4:0:fall 1:0
+  dot 16.75 8.5 2.1
+  key y 0:0 .3:0 .4:-1:throw .5:0:fall 1:0
+  dot 7.25 17.5 1.6
+  dot 4.5 20.75 1
+
+icon page-indicator in=interface tags=dots,pager,slides,carousel,position
+  motion 2600
+  rect 2.25 10.25 7 3.5 1.75 full w=0
+  key wide 0:1 .1:1 .26:.5 .7:.5 .86:1 1:1 ease=sine about=2.25,12
+  rect 12 10.25 3.5 3.5 1.75 full w=0
+  key wide 0:1 .1:1 .26:2 .7:2 .86:1 1:1 ease=sine about=15.5,12
+  rect 18.25 10.25 3.5 3.5 1.75 full w=0
+
+icon zoom-to-fit in=interface tags=magnifier,frame,view,screen,scale
+  motion 2000
+  path M3 7.25V5.5A2.5 2.5 0 0 1 5.5 3H7.25M16.75 3H18.5A2.5 2.5 0 0 1 21 5.5V7.25M7.25 21H5.5A2.5 2.5 0 0 1 3 18.5V16.75
+  key scale 0:1 .1:1 .28:.88 .4:.88 .58:1.03:out .7:1:sine 1:1 about=12,12
+  circle 11.25 11.25 4
+  key scale 0:1 .1:1 .28:1.12 .4:1.12 .58:1:out 1:1 about=11.25,11.25
+  line 14.1 14.1 20.5 20.5 line
+
+icon password-generator in=interface tags=random,secure,create,strong,suggest
+  motion 2400
+  rect 2.75 4.25 18.5 11 2.5
+  dot 6.75 9.75 1.2
+  key scale 0:1 .3:1 .38:0 .44:0 .52:1.2:out .58:1 1:1
+  dot 10.75 9.75 1.2
+  key scale 0:1 .34:1 .42:0 .5:0 .58:1.2:out .64:1 1:1
+  use sign-reload over at=5.25,4 scale=1.1
+  key turn 0:0 .08:0 .5:360 1:360 about=17.25,16
+
+icon drag-file in=interface tags=drop,upload,document,move,attach
+  motion 2400
+  key x 0:0 .15:-1:sine .35:1.25:sine .55:-.5:sine .72:0:sine 1:0
+  path M5 2.75H10.5L15 7.25V15A2.25 2.25 0 0 1 12.75 17.25H5A2.25 2.25 0 0 1 2.75 15V5A2.25 2.25 0 0 1 5 2.75z
+  path M10.5 2.75V7.25H15 r=1
+  use interface-hand over at=3.75,3.75 scale=.66
+
+icon empty-list in=interface tags=nothing,no-items,blank,tasks,placeholder
+  motion 2600
+  circle 5.25 5 2.1 line
+  line 11 5 13.5 5
+  line 18 5 20.5 5
+  key x 0:0 .1:0 .2:1:sine .32:0:sine 1:0
+  circle 5.25 12 2.1 line
+  line 11 12 13.5 12
+  line 18 12 20.5 12
+  key x 0:0 .22:0 .32:1:sine .44:0:sine 1:0
+  circle 5.25 19 2.1 line
+  line 11 19 13.5 19
+  line 18 19 20.5 19
+  key x 0:0 .34:0 .44:1:sine .56:0:sine 1:0
+
+icon empty-page in=interface tags=nothing,sad,no-content,blank,document
+  motion 2600
+  path M6.5 2.75H13.5L19.5 8.75V18.75A2.5 2.5 0 0 1 17 21.25H7A2.5 2.5 0 0 1 4.5 18.75V4.75A2 2 0 0 1 6.5 2.75z
+  dot 9 11.5 1.1
+  key tall 0:1 .5:1 .55:.1 .6:1 1:1
+  dot 15 11.5 1.1
+  key tall 0:1 .5:1 .55:.1 .6:1 1:1
+  path M8.75 17c.75-1.25 1.85-1.9 3.25-1.9s2.5.65 3.25 1.9
+  key tall 0:1 .1:1 .3:1.5:sine .7:1.5 .9:1:sine 1:1 about=12,17
+
+icon broken-image in=interface tags=missing,photo,error,failed,picture
+  motion 2200
+  path M5.25 2.75H18.75A2.5 2.5 0 0 1 21.25 5.25V12.5L16.5 9L11.5 13L7 9.5L2.75 12.5V5.25A2.5 2.5 0 0 1 5.25 2.75z r=.5
+  key y 0:0 .1:0 .22:-.75:out .5:-.75 .7:0:sine 1:0
+  dot 11.5 7.25 1.4
+  key y 0:0 .1:0 .22:-.75:out .5:-.75 .7:0:sine 1:0
+  path M2.75 16.75L7 13.75L11.5 17.25L16.5 13.25L21.25 16.75V18.75A2.5 2.5 0 0 1 18.75 21.25H5.25A2.5 2.5 0 0 1 2.75 18.75z r=.5
+  key y 0:0 .1:0 .22:.75:out .5:.75 .7:0:sine 1:0
+
+icon under-construction in=interface tags=maintenance,website,building,wip,page
+  motion 2200
+  rect 2.75 3 18.5 15.5 2.5
+  line 2.75 7.25 21.25 7.25
+  use interface-controls-cone over
+  key turn 0:0 .1:0 .22:-10:out .34:0:in .42:-3:out .5:0:in 1:0 about=11.75,21.25
+
+icon coming-soon in=interface tags=launch,clock,website,later,wait
+  motion 3600
+  rect 2.75 3 18.5 15.5 2.5
+  line 2.75 7.25 21.25 7.25
+  circle 16.75 16.25 4.75 over
+  line 16.75 13.5 16.75 16.25
+  key turn 0:0 .1:0 .7:360 1:360 about=16.75,16.25
+  line 16.75 16.25 18.25 17.25 held
+
+icon paywall in=interface tags=premium,article,subscribe,locked,members
+  motion 2200
+  rect 4 2.75 16 18.5 2.5
+  line 7.75 6.75 16.25 6.75 held
+  path M9.75 14V12.25a2.25 2.25 0 0 1 4.5 0V14 line only=outline
+  key y 0:0 .1:0 .28:-.8:out .5:0:fall .58:-.25:throw .66:0:fall 1:0
+  path M9.75 14V12.25a2.25 2.25 0 0 1 4.5 0V14 line only=duo
+  key y 0:0 .1:0 .28:-.8:out .5:0:fall .58:-.25:throw .66:0:fall 1:0
+  path M9.75 14V12.25a2.25 2.25 0 0 1 4.5 0V14 cut only=filled
+  key y 0:0 .1:0 .28:-.8:out .5:0:fall .58:-.25:throw .66:0:fall 1:0
+  rect 7.75 13.5 8.5 5 1.25 full w=0
+
+icon all-caught-up in=interface tags=done,inbox-zero,empty,complete,nothing
+  motion 2400
+  path M3.25 13.25H8a4 4 0 0 0 8 0H20.75V18A2.5 2.5 0 0 1 18.25 20.5H5.75A2.5 2.5 0 0 1 3.25 18z
+  line 7.75 6.25 10.75 9 16.25 3
+  key draw 0:1 .1:1 .24:2:in .26:0:hold .5:1:out 1:1
+
+icon notification-list in=interface tags=center,alerts,updates,activity,feed fit=drawn
+  motion 1900
+  use people-bell at=-4,-1 scale=.72
+  play ring by=8 about=8,5.5
+  path M6.5 17.75a1.75 1.75 0 0 0 3 0
+  play ring by=13 about=8,5.5 delay=.05
+  line 17 6.5 21.5 6.5
+  key x 0:0 .24:0 .34:.9:out .48:0:sine 1:0
+  line 17 11.5 21.5 11.5
+  key x 0:0 .34:0 .44:.9:out .58:0:sine 1:0
+  line 17 16.5 19.5 16.5
+  key x 0:0 .44:0 .54:.9:out .68:0:sine 1:0
+
+icon notification-stack in=interface tags=group,cards,pile,alerts,messages
+  motion 2400
+  rect 2.75 3 18.5 10 2.75
+  key y 0:0 .1:0 .22:-1:sine .38:.5:fall .5:0:sine 1:0
+  dot 7 8 1.6
+  key y 0:0 .1:0 .22:-1:sine .38:.5:fall .5:0:sine 1:0
+  line 11.25 8 17 8
+  key y 0:0 .1:0 .22:-1:sine .38:.5:fall .5:0:sine 1:0
+  line 4.75 16.75 19.25 16.75
+  key y 0:0 .36:0 .44:.6:out .58:0:sine 1:0
+  line 7.5 20.5 16.5 20.5
+  key y 0:0 .42:0 .5:.6:out .64:0:sine 1:0
+
+icon announcement-banner in=interface tags=website,notice,bar,promo,header
+  motion 2600
+  rect 2.75 2.5 18.5 5.5 1.75 full w=0
+  key tall 0:1 .1:1 .24:.3:in .32:.3 .5:1.06:out .62:1:sine 1:1 about=12,2.5
+  line 6.25 5.25 13 5.25
+  key fade 0:1 .1:1 .18:0 .42:0 .52:1 1:1
+  dot 17.75 5.25 .9
+  key fade 0:1 .1:1 .18:0 .42:0 .52:1 1:1
+  rect 2.75 11.25 18.5 10 2.25
+  line 6.5 16.25 12.5 16.25
+
+icon browser-notification in=interface tags=desktop,alert,window,popup,push
+  motion 2400
+  rect 2.75 3 18.5 16.5 2.5
+  line 2.75 7.5 21.25 7.5
+  rect 10.75 13 11 8 2.25 full over w=0
+  key x 0:0 .1:0 .24:1.5:in .32:1.5 .48:-.75:out .6:0:sine 1:0
+  dot 14 17 1.1
+  key x 0:0 .1:0 .24:1.5:in .32:1.5 .48:-.75:out .6:0:sine 1:0
+  line 17 17 18.75 17
+  key x 0:0 .1:0 .24:1.5:in .32:1.5 .48:-.75:out .6:0:sine 1:0
+
+icon alert-dialog in=interface tags=warning,modal,confirm,attention,popup
+  motion 2000
+  rect 2.75 2.75 18.5 18.5 2.75
+  line 12 6 12 9.5
+  play shake by=.8 during=.08,.55
+  dot 12 12.4 1.05
+  play shake by=.8 during=.08,.55
+  rect 6 15.5 5 3 1 full w=0
+  rect 13 15.5 5 3 1 full w=0
+
+icon confirm-dialog in=interface tags=modal,yes,no,accept,cancel
+  motion 2200
+  rect 2.75 3 18.5 18 2.75
+  line 7.75 7.5 16.25 7.5
+  line 2.75 12 21.25 12
+  line 12 12 12 21
+  line 5.9 15 8.9 18 held
+  line 8.9 15 5.9 18 held
+  line 14.75 16.75 16.25 18.1 18.5 15.1
+  key draw 0:1 .1:1 .24:2:in .26:0:hold .5:1:out 1:1
+
+icon cookie-consent in=interface tags=privacy,gdpr,banner,tracking,website
+  motion 2600
+  rect 2.75 3 18.5 15.5 2.5
+  line 2.75 7.25 21.25 7.25
+  line 6 12 8 12 held
+  use cookie over at=4.75,4.5 scale=.54
+  key turn 0:0 .12:-16:sine .3:12:sine .46:-7:sine .6:0:sine 1:0 about=16.75,21.5
+
+icon undo-toast in=interface tags=snackbar,revert,message,restore,notice
+  motion 2000
+  rect 2.75 5.75 18.5 12.5 3
+  line 6.25 12 9.25 12 held
+  path M13.25 10.25H16.25a2.3 2.3 0 0 1 0 4.6H14.25M15.25 8.25L13.25 10.25L15.25 12.25
+  key x 0:0 .12:.6:sine .3:-1.1:out .5:0:sine 1:0
+
+icon chat-widget in=interface tags=support,help,live-chat,website,assistant
+  motion 2200
+  rect 2.75 3 18.5 15 2.5
+  line 2.75 7.25 21.25 7.25
+  use sign-bubble over at=4.25,4.75 scale=1.1
+  key scale 0:1 .1:1 .22:.6:in .3:.6 .46:1.1:out .58:1:sine 1:1
+  dot 14.1 15.6 .8
+  key scale 0:1 .1:1 .22:0:in .46:0 .56:1.2:out .64:1 1:1
+  dot 16.35 15.6 .8
+  key scale 0:1 .1:1 .22:0:in .54:0 .64:1.2:out .72:1 1:1
+  dot 18.6 15.6 .8
+  key scale 0:1 .1:1 .22:0:in .62:0 .72:1.2:out .8:1 1:1
+
+icon whats-new in=interface tags=updates,changelog,features,release,latest
+  motion 2600
+  rect 2.75 6.25 15 15 2.5
+  line 6.25 13.75 11 13.75
+  key x 0:0 .5:0 .6:.75:out .74:0:sine 1:0
+  line 6.25 17.5 13.5 17.5
+  star 16.75 7.25 6 4.7 10 full over r=.4 w=0
+  key turn 0:0 .1:-10:sine .46:80:out .58:72:sine 1:72
+  path M16.75 4.25c.4 2 1 2.6 3 3-2 .4-2.6 1-3 3-.4-2-1-2.6-3-3 2-.4 2.6-1 3-3z cut w=.6
+  key scale 0:1 .3:.5 .6:1.1:out .7:1 1:1
