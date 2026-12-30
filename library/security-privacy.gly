@@ -1,0 +1,1288 @@
+part security-privacy-key
+  circle 12 6 3.25 line
+  line 12 9.25 12 21.25
+  line 12 20 15 20
+  line 12 16.5 14.25 16.5
+
+icon love-lock in=security tags=heart-padlock,romance,bridge,promise,couple
+  motion 2200
+  path M8.25 8.25V6.5a3.75 3.75 0 0 1 7.5 0V8.25 line apart
+  key y 0:0 .1:0 .24:-1.25:out .5:-1.25 .6:0:fall 1:0
+  path M12 21.25C7 18 4 15.25 4 12C4 9.75 5.75 8.25 7.9 8.25C9.6 8.25 11.25 9.25 12 11C12.75 9.25 14.4 8.25 16.1 8.25C18.25 8.25 20 9.75 20 12C20 15.25 17 18 12 21.25z
+  key y 0:0 .59:0 .64:.5 .74:0 1:0
+  line 12 14.25 12 16.75
+  key y 0:0 .59:0 .64:.5 .74:0 1:0
+
+icon dial-padlock in=security tags=combination,school-locker,rotary,code,gym
+  motion 3200
+  path M8.25 7.8V6.5a3.75 3.75 0 0 1 7.5 0V7.8 line apart
+  key y 0:0 .66:0 .72:-1.25:out .86:-1.25 .92:0:fall 1:0
+  circle 12 14 7.25
+  dot 12 14 2.1
+  key turn 0:0 .06:0 .24:240 .3:240 .44:90 .5:90 .6:360 1:360 about=12,14
+  line 12 14 12 10.25 cut
+  key turn 0:0 .06:0 .24:240 .3:240 .44:90 .5:90 .6:360 1:360 about=12,14
+
+icon skeleton-key in=security tags=antique-key,old,vintage,victorian,unlock
+  motion 2600
+  key wide 0:1 .15:1 .4:-1:sine .55:-1 .8:1:sine 1:1 about=12,12
+  circle 12 6 3.25 line
+  line 9.5 11.75 14.5 11.75
+  line 12 9.25 12 21.25
+  path M12 15.25H17.25V20.5H15.25V18.75H14V20.5H12z full r=.4 w=0
+
+icon key-ring in=security tags=keys,keychain,bunch,house-keys,landlord
+  motion 2200
+  circle 12 6.75 4 line
+  circle 12 13.5 2.5 line over turn=32 about=12,6.75
+  play ring by=5 about=12,6.75
+  path M12 16V22M12 20.75H9.75 line turn=32 about=12,6.75
+  play ring by=5 about=12,6.75
+  circle 12 13.5 2.5 line over turn=-32 about=12,6.75
+  play ring by=-7 about=12,6.75 delay=.05
+  path M12 16V22M12 20.75H14.25 line turn=-32 about=12,6.75
+  play ring by=-7 about=12,6.75 delay=.05
+
+icon motel-key in=security tags=room-key,hotel,tag,key-tag,number
+  motion 2400
+  circle 6.75 6.25 3.5 line
+  line 6.75 9.75 6.75 21.25
+  line 6.75 20 3.5 20
+  line 6.75 16.5 4.25 16.5
+  path M10.25 6.25H14.25a2 2 0 0 1 2 2V9.4 line
+  poly 16.25 9 21 15 16.25 21 11.5 15 r=1.25
+  play ring by=10 about=16.25,8.5
+  dot 16.25 15 1.3
+  play ring by=10 about=16.25,8.5
+
+icon lock-cylinder in=security tags=euro-cylinder,barrel,locksmith,door-lock,core
+  motion 2600
+  path M12 2.75a5.25 5.25 0 0 1 3 9.56V19.25a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V12.31A5.25 5.25 0 0 1 12 2.75z
+  line 12 6 12 10
+  key turn 0:0 .1:0 .35:90:sine .55:90 .8:0:sine 1:0 about=12,8
+  dot 12 17.5
+
+icon deadbolt in=security tags=door-lock,bolt,latch,thumbturn,secure
+  motion 2600
+  rect 3.75 2.75 9.5 18.5 2.25
+  circle 8.5 12 2.75
+  line 8.5 10.5 8.5 13.5
+  key turn 0:0 .08:0 .28:-90:sine .5:-90 .7:0:sine 1:0 about=8.5,12
+  path M13.25 9H19.25a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H13.25 body inside=13.25,0,24,24
+  key x 0:0 .08:0 .28:-4.5:sine .5:-4.5 .7:0:sine 1:0
+  line 13.25 9 13.25 15 cut only=filled
+
+icon cable-lock in=security tags=bicycle-lock,wire,coil,anti-theft,loop
+  motion 2400
+  arc 12 11.5 8.75 140 400
+  arc 12 11.5 5 140 400
+  rect 6 15 12 6.25 2 over
+  line 10 17.25 10 19
+  key y 0:0 .1:.8 .18:0 1:0
+  line 14 17.25 14 19
+  key y 0:0 .1:.8 .18:0 1:0 delay=.18
+
+icon broken-lock in=security tags=cut,cracked,breach,unsecured,smashed
+  motion 2400
+  path M7.75 10.25V7.25A4.25 4.25 0 0 1 11.25 3.07 line held
+  path M14.75 4a4.25 4.25 0 0 1 1.5 3.25V10.25 line apart
+  key turn 0:0 .1:0 .18:16:out .3:9:sine .42:13:sine .7:13 .9:0:sine 1:0 about=16.25,10.25
+  rect 4.5 10.25 15 11 2.5
+  line 12.5 10.25 10.75 13.75 13.25 15.75 11.5 18.5 held
+
+icon broken-key in=security tags=snapped,stuck,locked-out,lost-access,failed
+  motion 2400
+  circle 6.5 8.5 3.75 line
+  line 10.25 8.5 12.75 8.5
+  path M15 11.25L21.25 14.5M20.25 14L19 16.65M17.35 12.5L16.25 14.8 line
+  key y 0:-1.6 .1:-1.6 .3:.6:fall .4:0:out .85:0 1:-1.6:sine
+  key turn 0:-14 .1:-14 .3:4:fall .4:0:out .85:0 1:-14:sine about=15,11.25
+
+icon duplicate-key in=security tags=key-copy,spare,cutting,second-key,clone
+  motion 2400
+  use security-privacy-key at=-4.75,0
+  use security-privacy-key at=4.25,0
+  key x 0:0 .1:0 .3:-9:sine .45:-9 .75:0:sine 1:0
+
+icon key-in-hand in=security tags=handover,new-home,give-access,rental,tenant
+  motion 1900
+  circle 9.5 7 3.25 line
+  key y 0:0 .1:0 .3:-2.25:throw .5:0:fall .56:.3 .64:0 1:0
+  path M12.75 7H21.25M20.5 7V10M17 7V9.25 line
+  key y 0:0 .1:0 .3:-2.25:throw .5:0:fall .56:.3 .64:0 1:0
+  use people-open-hand
+  key y 0:0 .5:0 .56:.4 .64:0 1:0
+
+icon key-lockbox in=security tags=key-safe,realtor,holiday-rental,self-check-in,holder
+  motion 2400
+  path M8.25 8.75V6.5a3.75 3.75 0 0 1 7.5 0V8.75 line
+  rect 4.25 8.75 15.5 12.5 2.5
+  circle 9.25 15 1.75 cut
+  play ring by=16 about=9.25,15
+  path M11 15H16.25V17.25 cut
+  play ring by=16 about=9.25,15
+
+icon lock-picks in=security tags=lock-picking,locksmith,break-in,burglary-tools,open
+  motion 2200
+  rect 5 12.25 4 9 1.75
+  key y 0:0 .08:0 .18:-1.5:sine .3:0:sine 1:0
+  path M7 12.25V4.5C7 2.75 9 2.75 9.5 4 line
+  key y 0:0 .08:0 .18:-1.5:sine .3:0:sine 1:0
+  rect 15 12.25 4 9 1.75
+  key y 0:0 .36:0 .46:-1.5:sine .58:0:sine 1:0
+  path M17 12.25V8.5L15.25 7L17 5.5L15.25 4L17 2.75 line r=.5
+  key y 0:0 .36:0 .46:-1.5:sine .58:0:sine 1:0
+
+icon open-safe in=security tags=strongbox,unlocked,vault-door,savings,cracked
+  motion 2800
+  rect 8.25 3.25 13 15.25 2.25
+  path M8.25 4.75L2.75 3.25V20.5L8.25 17z body r=1
+  key wide 0:1 .15:1 .45:.45:sine .6:.45 .85:1:sine 1:1 about=8.25,12
+  line 8.25 4.75 8.25 17 cut only=filled
+  line 12 10.75 21.25 10.75
+  line 11.5 18.5 11.5 21 line
+  line 18.5 18.5 18.5 21 line
+
+icon hidden-safe in=security tags=wall-safe,behind-picture,secret,painting,stash
+  motion 3000
+  rect 9 9 12.25 12.25 2.25
+  circle 16.5 16.5 1.75 cut
+  rect 2.75 3.5 12.5 10 1.75 over turn=-6 about=9,8
+  key turn 0:0 .1:0 .4:-9:sine .6:-9 .85:0:sine 1:0 about=3.5,4.5
+  path M4.75 11.5L7.75 7.75 10 10.25 11.5 8.75 13.25 11.5 cut turn=-6 about=9,8
+  key turn 0:0 .1:0 .4:-9:sine .6:-9 .85:0:sine 1:0 about=3.5,4.5
+
+icon cash-box in=security tags=petty-cash,money-box,till,takings,strongbox
+  motion 2200
+  path M5 12V5.5A1.5 1.5 0 0 1 6.5 4H17.5A1.5 1.5 0 0 1 19 5.5V12 body inside=0,0,24,12
+  key y 0:0 .1:0 .4:4:in .6:4 .9:0:sine 1:0
+  dot 12 8 1.6 inside=0,0,24,12
+  key y 0:0 .1:0 .4:4:in .6:4 .9:0:sine 1:0
+  rect 2.75 12 18.5 9 2
+  line 2.75 12 21.25 12 cut only=filled
+  path M12 14.5a1.4 1.4 0 0 1 .75 2.6V18.5h-1.5V17.1A1.4 1.4 0 0 1 12 14.5z full w=0
+
+icon safe-deposit-box in=security tags=bank-vault,strongroom,lockers,valuables,drawer
+  motion 2800
+  rect 2.75 2.75 15.5 15.5 2.25
+  line 10.5 2.75 10.5 18.25
+  line 2.75 10.5 18.25 10.5
+  dot 6.6 6.6 1.1
+  dot 14.4 6.6 1.1
+  dot 6.6 14.4 1.1
+  rect 11.5 11.5 9.75 9.75 1.75 over
+  key scale 0:1 .12:1 .35:.8:sine .55:.8 .8:1:sine 1:1 about=11,11
+  dot 16.4 16.4 1.3
+  key scale 0:1 .12:1 .35:.8:sine .55:.8 .8:1:sine 1:1 about=11,11
+
+icon locker in=security tags=gym,school,changing-room,storage,cabinet
+  motion 2800
+  rect 3.75 2.75 16.5 18.5 2
+  line 12 2.75 12 21.25
+  line 6.75 6.5 9 6.5
+  line 6.75 9.5 9 9.5
+  dot 9 14.5 1
+  line 12 2.75 12 21.25 apart
+  key wide 0:1 .1:1 .35:.55:sine .55:.55 .8:1:sine 1:1 about=20.25,12
+  line 15 6.5 17.25 6.5
+  key wide 0:1 .1:1 .35:.55:sine .55:.55 .8:1:sine 1:1 about=20.25,12
+  line 15 9.5 17.25 9.5
+  key wide 0:1 .1:1 .35:.55:sine .55:.55 .8:1:sine 1:1 about=20.25,12
+  dot 15 14.5 1
+  key wide 0:1 .1:1 .35:.55:sine .55:.55 .8:1:sine 1:1 about=20.25,12
+
+icon turnstile in=security tags=subway-entry,station,tripod,ticket-gate,admission
+  motion 2600
+  line 9.75 12 18.75 12 turn=-120 about=9.75,12
+  key turn 0:0 .15:0 .6:61 .72:60:sine 1:60 about=9.75,12
+  line 9.75 12 18.75 12 turn=-60 about=9.75,12
+  key turn 0:0 .15:0 .6:61 .72:60:sine 1:60 about=9.75,12
+  line 9.75 12 18.75 12
+  key turn 0:0 .15:0 .6:61 .72:60:sine 1:60 about=9.75,12
+  line 9.75 12 18.75 12 turn=60 about=9.75,12
+  key turn 0:0 .15:0 .6:61 .72:60:sine 1:60 about=9.75,12
+  rect 2.75 2.75 7 18.5 2 over
+  dot 6.25 6.75 1.2
+  line 2.75 17 9.75 17
+
+icon metal-detector in=security tags=walk-through,airport-security,arch,screening,checkpoint
+  motion 2400
+  line 4.75 7.25 4.75 21.25 w=1.3
+  line 19.25 7.25 19.25 21.25 w=1.3
+  rect 2.75 2.75 18.5 4.75 1.5
+  dot 12 5.12 1.1
+  key scale 0:1 .3:1 .36:1.5:out .44:1 .5:1.5:out .58:1:sine 1:1
+  circle 12 11 1.6 full w=0
+  line 12 14.75 12 17.5 w=2.2
+  line 12 17.5 12 20.75 w=1.6
+
+icon security-wand in=security tags=handheld-detector,metal-detector,screening,frisk,airport fit=auto
+  motion 2200
+  rect 9.75 2.5 6.5 11 3.25 turn=35
+  play ring by=5 about=8.5,19.5
+  rect 11 13.5 4 8.5 1.5 full w=0 turn=35
+  play ring by=5 about=8.5,19.5
+  arc 14 8 9.25 30 75 apart
+  play radiate about=14,8 delay=.12
+
+icon baggage-scanner in=security tags=x-ray,luggage,airport-security,conveyor,screening
+  motion 3000
+  rect 2.5 10.25 6.5 6.25 1.25
+  key x 0:-1.5 .5:8 .52:8 .53:-1.5:hold 1:-1.5
+  key fade 0:0 .1:1 .48:1 .52:0 .9:0 1:0
+  rect 8.75 3.25 12.5 13.25 2 over
+  path M12 16.5V9.5H18V16.5 cut
+  line 1.75 19.75 22.25 19.75
+
+icon body-scanner in=security tags=airport-security,full-body,arms-up,screening,booth
+  motion 2800
+  rect 3.75 2.75 16.5 18.5 3
+  circle 12 6.5 1.6 full w=0 held
+  path M12 11V14.25 cut w=2 held
+  path M12 10.75L8.5 9.75 7.75 6.5 cut r=.5 w=1.2
+  key turn 0:0 .08:0 .26:-62:sine .4:-62 .62:0:sine 1:0 about=12,10.75
+  path M12 10.75L15.5 9.75 16.25 6.5 cut r=.5 w=1.2
+  key turn 0:0 .08:0 .26:62:sine .4:62 .62:0:sine 1:0 about=12,10.75
+  path M12 14.5L10.25 18 cut w=1.2 held
+  path M12 14.5L13.75 18 cut w=1.2 held
+
+icon swipe-card in=security tags=magstripe,card-reader,access,pay,slot
+  motion 2200
+  path M4.75 16V5.25a2 2 0 0 1 2-2H17.25a2 2 0 0 1 2 2V16 body
+  key x 0:0 .1:0 .25:-1.75:sine .5:1.75:in .65:1.75 .9:0:sine 1:0
+  rect 4.75 6.25 14.5 2.75 full only=outline w=0
+  key x 0:0 .1:0 .25:-1.75:sine .5:1.75:in .65:1.75 .9:0:sine 1:0
+  rect 4.75 6.25 14.5 2.75 full only=duo w=0
+  key x 0:0 .1:0 .25:-1.75:sine .5:1.75:in .65:1.75 .9:0:sine 1:0
+  line 4.75 7.75 19.25 7.75 cut only=filled w=1.4
+  key x 0:0 .1:0 .25:-1.75:sine .5:1.75:in .65:1.75 .9:0:sine 1:0
+  line 8 11.75 11 11.75
+  key x 0:0 .1:0 .25:-1.75:sine .5:1.75:in .65:1.75 .9:0:sine 1:0
+  rect 2 16 20 5.25 1.75 over
+  dot 18.25 18.6 1.1
+  key scale 0:1 .5:1 .56:1.6:out .72:1:sine 1:1
+
+icon badge-reader in=security tags=access-control,tap-in,door-entry,proximity,employee
+  motion 2400
+  rect 2.75 3.75 6.5 16.5 2.25
+  dot 6 7.5 1.2
+  key scale 0:1 .4:1 .46:1.6:out .62:1:sine 1:1
+  arc 6 12 6.25 -30 30
+  play radiate about=6,12
+  rect 15.25 7 6.5 10 1.5 turn=12 about=18.5,12 apart
+  key x 0:0 .1:0 .32:-1.25:sine .55:-1.25 .8:0:sine 1:0
+  line 17.75 10.25 19.25 10.25 turn=12 about=18.5,12
+  key x 0:0 .1:0 .32:-1.25:sine .55:-1.25 .8:0:sine 1:0
+
+icon smart-lock in=security tags=door-lock,keyless,lever,wireless,home
+  motion 2400
+  rect 4 2.75 7.5 18.5 2.5
+  dot 7.75 6.5 1.2
+  path M7.75 14.5H18.5 line over w=1.5
+  key turn 0:0 .4:0 .55:22:sine .7:22 .82:0:sine 1:0 about=7.75,14.5
+  arc 11.5 6.5 3.5 -45 45
+  key fade 0:1 .06:0 .16:1 1:1
+  arc 11.5 6.5 7 -45 45
+  key fade 0:1 .06:0 .16:0 .28:1 1:1
+
+icon bollard in=security tags=posts,rising,street,traffic-barrier,pedestrian
+  motion 3200
+  path M3 20V8.5a1.75 1.75 0 0 1 3.5 0V20 body inside=0,0,24,20
+  key y 0:0 .1:0 .35:9 .55:9 .85:0 1:0
+  line 3 11.75 6.5 11.75 inside=0,0,24,20
+  key y 0:0 .1:0 .35:9 .55:9 .85:0 1:0
+  path M10.25 20V8.5a1.75 1.75 0 0 1 3.5 0V20 body inside=0,0,24,20
+  key y 0:0 .1:0 .35:9 .55:9 .85:0 1:0
+  line 10.25 11.75 13.75 11.75 inside=0,0,24,20
+  key y 0:0 .1:0 .35:9 .55:9 .85:0 1:0
+  path M17.5 20V8.5a1.75 1.75 0 0 1 3.5 0V20 body inside=0,0,24,20
+  key y 0:0 .1:0 .35:9 .55:9 .85:0 1:0
+  line 17.5 11.75 21 11.75 inside=0,0,24,20
+  key y 0:0 .1:0 .35:9 .55:9 .85:0 1:0
+  line 1.25 20 22.75 20
+
+icon velvet-rope in=security tags=stanchion,vip,queue,red-carpet,exclusive
+  motion 2600
+  line 4.75 6 4.75 20.25
+  line 19.25 6 19.25 20.25
+  dot 4.75 4.75 1.9
+  dot 19.25 4.75 1.9
+  line 2.25 20.25 7.25 20.25
+  line 16.75 20.25 21.75 20.25
+  path M4.75 8.5C7 16 17 16 19.25 8.5 line w=1.5
+  key tall 0:1 .12:.8:sine .28:1.12:sine .44:.93:sine .6:1.03:sine .72:1:sine 1:1 about=12,8.5
+
+icon guard-booth in=security tags=gatehouse,checkpoint,sentry-box,parking,entry
+  motion 3000
+  rect 3 6.75 10.5 14.5 1.25
+  path M1.75 6.75L3.75 3H12.75L14.75 6.75z r=.75
+  line 1.75 6.75 14.75 6.75 cut only=filled
+  rect 5.75 10 5 5 .75
+  line 13.5 16.5 22 16.5 w=1.4
+  key turn 0:0 .1:0 .4:-50:sine .62:-50 .88:0:sine 1:0 about=13.5,16.5
+
+icon scissor-gate in=security tags=security-grille,folding,lattice,shopfront,shutter
+  motion 3000
+  line 3.25 3.5 3.25 20.5
+  line 3.25 5 9 19 14.75 5 20.5 19
+  key wide 0:1 .12:1 .45:.5:sine .6:.5 .9:1:sine 1:1 about=3.25,12
+  line 3.25 19 9 5 14.75 19 20.5 5
+  key wide 0:1 .12:1 .45:.5:sine .6:.5 .9:1:sine 1:1 about=3.25,12
+  line 20.5 3.5 20.5 20.5
+  key x 0:0 .12:0 .45:-8.625:sine .6:-8.625 .9:0:sine 1:0
+
+icon ankle-monitor in=security tags=electronic-tag,house-arrest,parole,tracking,curfew fit=auto
+  motion 1800
+  path M7.25 2.75V15C7.25 16.5 6.5 17.25 6.5 19A2.25 2.25 0 0 0 8.75 21.25H19.5A1.5 1.5 0 0 0 21 19.75C21 17.25 15.25 17 15.25 13.5V2.75 body
+  rect 4.75 6 13 5.75 1.75 over
+  dot 8.5 8.87 1.4
+  play blink
+
+icon portcullis in=security tags=castle-gate,iron-gate,medieval,fortress,grate
+  motion 3000
+  path M3.25 21.25V9.5a6.75 6.75 0 0 1 6.75-6.75h4a6.75 6.75 0 0 1 6.75 6.75V21.25 line
+  line 3.25 8.75 20.75 8.75
+  path M7.6 8.75V19.5M12 8.75V19.5M16.4 8.75V19.5 line inside=0,8.75,24,24
+  key y 0:0 .1:0 .5:-6:sine .62:-6 .74:0:fall 1:0
+  line 3.25 14.5 20.75 14.5 inside=0,8.75,24,24
+  key y 0:0 .1:0 .5:-6:sine .62:-6 .74:0:fall 1:0
+
+icon barbed-wire in=security tags=fence,wire,barb,prison,border
+  motion 2000
+  line 1.75 7.5 22.25 7.5
+  play vibrate during=.05,.5
+  path M5 5L8 10M8 5L5 10M14 5L17 10M17 5L14 10
+  play vibrate during=.05,.5
+  line 1.75 16.5 22.25 16.5
+  play vibrate during=.2,.65
+  path M9.5 14L12.5 19M12.5 14L9.5 19M18 14L21 19M21 14L18 19
+  play vibrate during=.2,.65
+
+icon spike-strip in=security tags=tire-spikes,road-block,stop-stick,puncture,police fit=auto
+  motion 2400
+  rect 1.75 14.5 20.5 5 1.5
+  poly 3.25 14.5 5.25 8 7.25 14.5 full r=.4 w=0
+  key tall 0:1 .1:1 .3:.1:in .5:.1 .6:1.12:out .7:1:sine 1:1 about=5,14.5
+  poly 10 14.5 12 8 14 14.5 full r=.4 w=0
+  key tall 0:1 .1:1 .3:.1:in .5:.1 .6:1.12:out .7:1:sine 1:1 about=12,14.5
+  poly 16.75 14.5 18.75 8 20.75 14.5 full r=.4 w=0
+  key tall 0:1 .1:1 .3:.1:in .5:.1 .6:1.12:out .7:1:sine 1:1 about=19,14.5
+
+icon watchtower in=security tags=guard-tower,lookout,prison,border,observation
+  motion 3600
+  poly 2 6.5 8 2.75 14 6.5 r=.6
+  rect 3.75 6.5 8.5 6 .75
+  line 2 12.5 14 12.5
+  line 5 12.5 3 21.25
+  line 11 12.5 13 21.25
+  line 4 17 12 17
+  path M12.25 9.5L22 5.75M12.25 9.5L22 13.25 line
+  key turn 0:0 .1:0 .35:14:sine .65:-12:sine .9:0:sine 1:0 about=12.25,9.5
+
+icon searchlight in=security tags=spotlight,beam,night,sweep,patrol
+  motion 3600
+  poly 8.5 13 4.5 21.25 12.5 21.25 r=.6
+  path M4 9.25H13L12.25 15.5a2.75 2.75 0 0 1-2.75 2.4H7.5a2.75 2.75 0 0 1-2.75-2.4z over r=.6 turn=42 about=8.5,13.5
+  key turn 0:0 .08:0 .32:12:sine .64:-22:sine .9:0:sine 1:0 about=8.5,13.5
+  path M4 5.75L3 0M8.5 5.75V-1M13 5.75L14 0 line turn=42 about=8.5,13.5
+  key turn 0:0 .08:0 .32:12:sine .64:-22:sine .9:0:sine 1:0 about=8.5,13.5
+
+icon security-monitors in=security tags=control-room,surveillance,cctv-screens,watch,guard-desk
+  motion 3200
+  rect 2.75 3 18.5 13.5 2
+  line 12 3 12 16.5
+  line 2.75 9.75 21.25 9.75
+  dot 7.4 6.4 1.2
+  key x 0:0 .15:-1.75:sine .4:1.75:sine .6:0:sine 1:0
+  dot 16.6 13.1 1.2
+  key x 0:0 .4:0 .6:1.75:sine .8:-1.75:sine 1:0:sine
+  line 5 20.75 19 20.75
+
+icon cctv-sign in=security tags=video-surveillance,notice,recording,camera-in-use,warning
+  motion 3200
+  rect 2.75 2.75 18.5 18.5 2.5
+  rect 7.5 6.75 10 5.25 1.25 full w=0 turn=14 about=12,9.5
+  key turn 0:0 .08:0 .3:12:sine .45:12 .75:-10:sine .88:-10 1:0:sine about=11.25,11.75
+  path M6.75 17.75V14.75H9.5L11.25 12.75 cut held
+
+icon night-vision in=security tags=goggles,infrared,military,dark,see-in-the-dark
+  motion 2400
+  rect 9.25 3.5 5.5 5.5 1.25
+  path M9.25 6H5.5A2.75 2.75 0 0 0 2.75 8.75 line mirror=12
+  circle 7.25 14.5 4.75
+  circle 16.75 14.5 4.75
+  dot 7.25 14.5 2
+  play blink
+  dot 16.75 14.5 2
+  play blink
+
+icon covered-webcam in=security tags=camera-cover,tape,privacy,blocked,laptop
+  motion 2800
+  path M8.6 15.33c-.3 1.95-.95 3.05-2.1 4.17a1 1 0 0 0 .7 1.75h9.6a1 1 0 0 0 .7-1.75c-1.15-1.12-1.8-2.22-2.1-4.17 body
+  circle 12 9.5 6.75 body
+  arc 12 9.5 8.1 57 123 cut only=filled
+  rect 3 7.25 18 4.5 .75 over turn=-20 about=12,9.5
+  key turn 0:0 .1:0 .3:-13:sine .55:-13 .72:2:in .8:0 1:0 about=4,12.5
+
+icon hidden-camera in=security tags=spy-cam,nanny-cam,plant,covert,surveillance
+  motion 2600
+  path M5.5 12.25H18.5L17 19.4a2.25 2.25 0 0 1-2.2 1.85H9.2a2.25 2.25 0 0 1-2.2-1.85z r=.75
+  circle 12 16.75 2.1
+  key x 0:0 .1:0 .25:-1.25 .42:-1.25 .58:1.25 .75:1.25 .88:0 1:0 ease=sine
+  path M12 12.25V8 line held
+  path M12 8.75C8.5 9 6 7.25 5.5 3.5C9 3.25 11.75 5 12 8.75z held
+  path M12 8.75C15.5 9 18 7.25 18.5 3.5C15 3.25 12.25 5 12 8.75z held
+
+icon listening-bug in=security tags=hidden-microphone,spy,wire,espionage,transmitter
+  motion 1800
+  line 1.75 4 22.25 4 w=1.5
+  line 4.75 4 4.75 21.25
+  path M8.5 4H17.5V5a3.5 3.5 0 0 1-3.5 3.5H12A3.5 3.5 0 0 1 8.5 5z full w=0
+  arc 13 5.5 7 45 135
+  play radiate about=13,5.5
+  arc 13 5.5 11 50 130
+  play radiate about=13,5.5 delay=.12
+
+icon phone-tap in=security tags=wiretap,bugged,interception,listening,call
+  motion 1800
+  use people-handset
+  use sign-bug over at=5.5,-5.25
+  play shake by=.7 during=.1,.55
+
+icon eavesdropping in=security tags=listen-in,wall,overhear,spy,ear
+  motion 2000
+  path M12.25 8.75a4.75 4.75 0 0 0-9.5 0C2.75 12 3 14.5 3.25 16.5a3 3 0 0 0 5.9.3c.15-1 .4-1.7 1.1-2.45C11.25 13.25 12.25 11.75 12.25 8.75z
+  path M9 9a1.9 1.9 0 0 0-3.25-.25 held
+  line 15 2.75 15 21.25 w=1.6
+  arc 24 12 5.25 142 218
+  play radiate about=24,12
+
+icon round-shield in=security tags=viking,buckler,medieval,wooden,defense
+  motion 2200
+  key turn 0:0 .1:0 .16:-8:out .28:5:sine .4:-3:sine .52:0:sine 1:0 about=12,12
+  circle 12 12 9.25
+  line 7 4.22 7 19.78
+  line 12 2.75 12 21.25
+  line 17 4.22 17 19.78
+  circle 12 12 3 over
+
+icon kite-shield in=security tags=crusader,norman,medieval,cross,armor
+  motion 2200
+  key x 0:0 .1:0 .16:-1.5:out .3:.5:sine .42:0:sine 1:0
+  key turn 0:0 .1:0 .16:-5:out .3:2:sine .42:0:sine 1:0 about=12,20
+  path M12 2.75C15.5 2.75 19 4 19.25 7.5C19.5 12 16.5 17.5 12 21.25C7.5 17.5 4.5 12 4.75 7.5C5 4 8.5 2.75 12 2.75z
+  line 12 2.75 12 21.25
+  line 4.75 9 19.25 9
+
+icon shield-swords in=security tags=crossed-swords,coat-of-arms,battle,defense,guild
+  motion 2200
+  path M2.75 2.75L21.25 21.25M21 15.5L15.5 21 line
+  key turn 0:0 .1:0 .3:-9:sine .42:2:fall .5:0 1:0 about=12,12
+  path M21.25 2.75L2.75 21.25M3 15.5L8.5 21 line
+  key turn 0:0 .1:0 .3:9:sine .42:-2:fall .5:0 1:0 about=12,12
+  path M12 4L17 5.75V9.5C17 12.75 15 14.75 12 16C9 14.75 7 12.75 7 9.5V5.75z over r=.5
+
+icon security-key in=security tags=usb-token,hardware-key,two-step,touch,login
+  motion 2200
+  rect 8.75 2.75 6.5 5 .75
+  rect 6.25 7.75 11.5 13.5 3
+  line 6.25 7.75 17.75 7.75 cut only=filled
+  circle 12 14.5 2.5
+  key scale 0:1 .1:1 .22:.7:sine .4:.7 .52:1.1:out .64:1:sine 1:1 about=12,14.5
+
+icon authenticator in=security tags=two-step,verification-app,time-code,mfa,login
+  motion 3600
+  rect 5.75 2.5 12.5 19 2.75
+  arc 12 9.5 3.25 -90 180
+  key draw 0:0 .12:1:out .3:1 1:2
+  dot 9 16.75 1
+  dot 12 16.75 1
+  dot 15 16.75 1
+
+icon one-time-code in=security tags=otp,verification-code,pin,sms-code,confirm
+  motion 2600
+  rect 1.75 7.25 5 9.5 1.5
+  rect 9.5 7.25 5 9.5 1.5
+  rect 17.25 7.25 5 9.5 1.5
+  dot 4.25 12 1.1
+  key scale 0:0 .1:0 .18:1.15:out .24:1 .9:1 1:0:in
+  dot 12 12 1.1
+  key scale 0:0 .28:0 .36:1.15:out .42:1 .9:1 1:0:in
+  line 19.75 10.5 19.75 13.5
+  play blink times=3
+
+icon token-fob in=security tags=otp-token,keychain,passcode-generator,bank,login
+  motion 2800
+  circle 4.5 12 2.75 line
+  rect 7.25 5.5 14.5 13 4
+  rect 9.75 8.75 9.5 6.5 1
+  line 12.25 11 12.25 13 line w=.8
+  key tall 0:1 .1:1 .16:.1 .24:1 1:1
+  line 14.5 11 14.5 13 line w=.8
+  key tall 0:1 .16:1 .22:.1 .3:1 1:1
+  line 16.75 11 16.75 13 line w=.8
+  key tall 0:1 .22:1 .28:.1 .36:1 1:1
+
+icon password-reset in=security tags=forgot-password,recover,change,new-password,account
+  motion 3800
+  arc 12 12 9 -60 230
+  key turn 0:0 .1:0 .6:360 1:360 about=12,12
+  line 6.25 9.25 6.25 5.25 2.25 5.25
+  key turn 0:0 .1:0 .6:360 1:360 about=12,12
+  dot 8 12 1.3
+  dot 12 12 1.3
+  dot 16 12 1.3
+
+icon iris-scan in=security tags=eye-scan,retina,biometric,recognition,identity
+  motion 2600
+  path M3 7.5V5A2 2 0 0 1 5 3H7.5 line held
+  path M16.5 3H19A2 2 0 0 1 21 5V7.5 line held
+  path M21 16.5V19A2 2 0 0 1 19 21H16.5 line held
+  path M7.5 21H5A2 2 0 0 1 3 19V16.5 line held
+  path M4.5 12C6.25 9 8.75 7.25 12 7.25S17.75 9 19.5 12C17.75 15 15.25 16.75 12 16.75S6.25 15 4.5 12z
+  circle 12 12 2.1 full w=0
+  key scale 0:1 .1:1 .3:.6:sine .6:.6 .8:1:sine 1:1 about=12,12
+
+icon voice-id in=security tags=voice-recognition,voiceprint,biometric,speech,identity
+  motion 1800
+  path M3 7.5V5A2 2 0 0 1 5 3H7.5 line held
+  path M16.5 3H19A2 2 0 0 1 21 5V7.5 line held
+  path M21 16.5V19A2 2 0 0 1 19 21H16.5 line held
+  path M7.5 21H5A2 2 0 0 1 3 19V16.5 line held
+  line 6.75 11 6.75 13
+  key tall 0:1 .15:1.8:sine .3:.8:sine .45:1.6:sine .6:1:sine 1:1
+  line 10.25 8.5 10.25 15.5
+  key tall 0:1 .15:.5:sine .3:1.15:sine .45:.6:sine .6:1:sine 1:1
+  line 13.75 7 13.75 17
+  key tall 0:1 .15:.7:sine .3:.4:sine .45:1:sine .6:.7:sine .7:1:sine 1:1
+  line 17.25 10 17.25 14
+  key tall 0:1 .15:1.4:sine .3:.7:sine .45:1.5:sine .6:1:sine 1:1
+
+icon fingerprint-scanner in=security tags=biometric-reader,finger,press,touch-id,attendance
+  motion 2200
+  rect 2.75 15.5 18.5 5.75 1.75
+  dot 17.75 18.4 1.1
+  key scale 0:1 .4:1 .48:1.6:out .7:1:sine 1:1
+  path M8 2.5V11.25a4 4 0 0 0 8 0V2.5 body
+  key y 0:0 .1:0 .3:1.75:in .55:1.75 .8:0:sine 1:0
+  path M10.5 11.25a1.5 1.5 0 0 0 3 0
+  key y 0:0 .1:0 .3:1.75:in .55:1.75 .8:0:sine 1:0
+
+icon fingerprint-search in=security tags=forensics,evidence,investigate,magnifier,identify
+  motion 2800
+  key x 0:0 .1:0 .28:1 .46:-.5 .64:-1 .82:0 1:0 ease=sine
+  key y 0:0 .1:0 .28:-.5 .46:1 .64:-.5 .82:0 1:0 ease=sine
+  circle 10 10 7.25
+  line 15.25 15.25 21 21
+  path M6 11.5V10a4 4 0 0 1 8 0V11.5
+  path M10 10V13.75
+
+icon safe-dial in=security tags=combination,safecracker,vault,rotary,knob
+  motion 3600
+  circle 12 12 9.25
+  line 12 2.75 12 4.75 about=12,12 repeat=12
+  circle 12 12 4.5 full w=0
+  key turn 0:0 .1:0 .4:150 .58:150 .88:0 1:0 about=12,12
+  poly 10.5 9.5 12 6 13.5 9.5 full r=.3 w=0
+  key turn 0:0 .1:0 .4:150 .58:150 .88:0 1:0 about=12,12
+
+icon cipher-machine in=security tags=code-machine,rotor,cryptography,wartime,decrypt
+  motion 2400
+  rect 2.75 7.5 18.5 13.75 2.25
+  rect 5.75 3 3 7 1.25 full over w=0
+  rect 10.5 3 3 7 1.25 full over w=0
+  rect 15.25 3 3 7 1.25 full over w=0
+  key y 0:0 .2:0 .32:-1:out .45:0:sine 1:0
+  dot 7.25 13.5 1.1
+  dot 12 13.5 1.1
+  key scale 0:1 .08:1 .16:.55:in .32:1:sine 1:1
+  dot 16.75 13.5 1.1
+  dot 9.6 17.25 1.1
+  dot 14.4 17.25 1.1
+
+icon key-pair in=security tags=public-key,private-key,cryptography,asymmetric,crossed-keys
+  motion 2400
+  use security-privacy-key turn=-45 about=12,12
+  key turn 0:0 .1:0 .28:-10:sine .42:2:in .52:0 1:0 about=12,12
+  use security-privacy-key scale=-1,1 turn=45 about=12,12
+  key turn 0:0 .1:0 .28:10:sine .42:-2:in .52:0 1:0 about=12,12
+
+icon key-exchange in=security tags=swap-keys,handshake,cryptography,rotate-key,renew
+  motion 2200
+  circle 6.5 12 2.5 line held
+  path M9 12H20M19 12V14.75M15.75 12V14.25 line held
+  path M3.5 4.75H20M17.75 2.5L20 4.75L17.75 7 line
+  key x 0:0 .1:0 .3:1.25:out .5:0:sine 1:0
+  path M20.5 19.25H4M6.25 17L4 19.25L6.25 21.5 line
+  key x 0:0 .25:0 .45:-1.25:out .65:0:sine 1:0
+
+icon end-to-end-encryption in=security tags=e2ee,private-chat,secure-messaging,encrypted,transfer
+  motion 1800
+  rect 1.75 5 5.25 14 1.5
+  rect 17 5 5.25 14 1.5
+  use badge-lock scale=.8
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon secure-website in=security tags=https,ssl,tls,browser-lock,safe-browsing
+  motion 1800
+  rect 2.75 2.75 18.5 18.5 2.5
+  line 2.75 6.75 21.25 6.75
+  path M9.75 14V12.75a2.25 2.25 0 0 1 4.5 0V14 cut
+  key y 0:0 .25:-.4:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+  rect 8 13.75 8 4.75 1.25 full w=0
+  key y 0:0 .25:-.4:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon single-sign-on in=security tags=sso,one-login,federated,all-apps,identity
+  motion 2600
+  circle 4.75 12 2.75 line
+  path M7.5 12H16.5M9.75 12V14.5 line held
+  path M12.25 12V7A1.75 1.75 0 0 1 14 5.25H16.5M12.25 12V17A1.75 1.75 0 0 0 14 18.75H16.5 line held
+  rect 16.5 3 4.75 4.75 1.25 full w=0
+  key scale 0:1 .1:1 .18:.6:in .32:1.12:out .4:1:sine 1:1
+  rect 16.5 9.6 4.75 4.75 1.25 full w=0
+  key scale 0:1 .2:1 .28:.6:in .42:1.12:out .5:1:sine 1:1
+  rect 16.5 16.25 4.75 4.75 1.25 full w=0
+  key scale 0:1 .3:1 .38:.6:in .52:1.12:out .6:1:sine 1:1
+
+icon recovery-codes in=security tags=backup-codes,printout,account-recovery,emergency,one-time
+  motion 2800
+  rect 4 2.75 16 18.5 2.25
+  circle 8.75 7.25 1.75 cut
+  path M10.5 7.25H16V9.25 cut
+  path M7.5 13H10.5M13.5 13H16.5
+  key draw 0:0 .05:0 .25:1 .88:1 1:2:in
+  path M7.5 17H10.5M13.5 17H16.5
+  key draw 0:0 .25:0 .45:1 .88:1 1:2:in
+
+icon digital-id in=security tags=mobile-license,e-id,wallet,identity,phone
+  motion 2400
+  rect 5 2.5 14 19 2.75
+  dot 12 8 2
+  key y 0:0 .1:0 .2:.7:sine .32:0:sine 1:0
+  path M8.25 14.5C8.5 12.5 9.75 11.75 12 11.75S15.5 12.5 15.75 14.5z full r=.5 w=0
+  line 9.25 17.75 14.75 17.75
+  key draw 0:0 .3:0 .5:1 .88:1 1:2:in
+
+icon permission-prompt in=security tags=allow,deny,popup,access-request,consent
+  motion 2200
+  rect 2.75 6.75 18.5 14 2.5
+  use sign-shield over at=0,-5.25 scale=1.1
+  rect 5.75 14.25 5 3.25 1.1 full w=0
+  rect 13.25 14.25 5 3.25 1.1 full w=0
+  key scale 0:1 .15:1 .28:.75:in .45:1.1:out .55:1:sine 1:1
+
+icon blocklist in=security tags=blacklist,banned,deny-list,spam-filter,blocked-users
+  motion 1800
+  line 3 5.25 20 5.25 held
+  line 3 11.25 8.75 11.25 held
+  line 3 17.25 7.75 17.25 held
+  circle 16 15.75 5.25 held
+  line 12.3 12.05 19.7 19.45
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon account-owner in=security tags=admin,crown,super-user,leader,role
+  motion 2200
+  poly 8.25 6 7.25 1.75 10 3.5 12 1.5 14 3.5 16.75 1.75 15.75 6 full r=.4 w=0
+  key y 0:0 .1:0 .28:-1:throw .42:0:fall .5:-.25:throw .58:0:fall 1:0
+  circle 12 10.75 3
+  path M4.75 20C4.75 17.5 7.5 16 12 16S19.25 17.5 19.25 20A1.5 1.5 0 0 1 17.75 21.5H6.25A1.5 1.5 0 0 1 4.75 20z
+
+icon age-restriction in=security tags=18-plus,adults-only,minors,age-gate,rating
+  motion 2400
+  circle 12 12 9.25
+  path M7 9.75L9 8.25V16 cut held
+  circle 14.25 9.9 1.9 cut
+  key tall 0:1 .1:1 .25:.1:in .4:1:out 1:1 about=14.25,12
+  circle 14.25 14 2.1 cut
+  key tall 0:1 .1:1 .25:.1:in .4:1:out 1:1 about=14.25,12
+
+icon child-lock in=security tags=parental-controls,kids-safety,child-safe,restricted,family
+  motion 1800
+  circle 10.5 12 7.75
+  path M10.5 4.25C10.5 2.75 11.5 1.75 13 2 line held
+  dot 7.75 11.25
+  dot 13.25 11.25
+  path M7.75 15A3.5 3.5 0 0 0 11.25 15.75 held
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon trojan-horse in=security tags=malware,troy,disguised-attack,wooden-horse,backdoor
+  motion 3000
+  key x 0:0 .1:0 .4:1.25 .55:1.25 .9:0 1:0
+  path M4 5.5L7.5 2.5C9.5 3.5 10.5 5 11 8H17A3 3 0 0 1 20 11V17.75H16.5V14.5H10.5V17.75H7V9.5L5.5 10.25L3 8.25z r=.6
+  line 2.75 17.75 23.25 17.75
+  circle 7.25 19.5 1.75 full w=0
+  circle 17.25 19.5 1.75 full w=0
+
+icon ransomware in=security tags=extortion,locked-files,malware,pay,hostage-data
+  motion 2200
+  path M7.75 9.25V7a4.25 4.25 0 0 1 8.5 0V9.25 line
+  play ring by=6 about=12,2.75
+  rect 3.75 9.25 16.5 12 2.5
+  play ring by=6 about=12,2.75
+  path M14.25 13.75C13.75 12.5 10 12.4 10 14C10 15.75 14.25 14.75 14.25 16.5C14.25 18.1 10.25 18 9.75 16.75M12 11.6V12.8M12 17.65V18.9
+  play ring by=6 about=12,2.75
+
+icon ransom-note in=security tags=cut-out-letters,anonymous-letter,threat,blackmail,extortion
+  motion 3000
+  rect 3.75 2.75 16.5 18.5 2.25
+  rect 6.75 6 4 4 .5 full w=0 turn=-8 about=8.75,8
+  key scale 0:0 .05:0 .12:1.1:out .18:1 .92:1 1:0:in
+  rect 13 5.5 4 4.75 .5 full w=0 turn=8 about=15,8
+  key scale 0:0 .17:0 .24:1.1:out .3:1 .92:1 1:0:in
+  rect 6.75 13.5 4.5 4.5 .5 full w=0 turn=7 about=9,16
+  key scale 0:0 .29:0 .36:1.1:out .42:1 .92:1 1:0:in
+  rect 13.25 14 3.75 3.75 .5 full w=0 turn=-10 about=15,16
+  key scale 0:0 .41:0 .48:1.1:out .54:1 .92:1 1:0:in
+
+icon keylogger in=security tags=keystrokes,spyware,recorded-typing,malware,keyboard
+  motion 2400
+  rect 2.75 12.5 18.5 8.75 2
+  line 8.75 18 15.25 18
+  dot 6.75 15.5 .9
+  dot 10.25 15.5 .9
+  key scale 0:1 .1:1 .16:.4:in .28:1:sine 1:1
+  dot 13.75 15.5 .9
+  dot 17.25 15.5 .9
+  key scale 0:1 .4:1 .46:.4:in .58:1:sine 1:1
+  path M5.75 6.25C7.25 3.9 9.4 2.75 12 2.75S16.75 3.9 18.25 6.25C16.75 8.6 14.6 9.75 12 9.75S7.25 8.6 5.75 6.25z
+  dot 12 6.25 1.5
+  key x 0:0 .1:0 .2:-1.5:sine .36:-1.5 .5:1.5:sine .7:1.5 .85:0:sine 1:0
+
+icon spyware in=security tags=stalkerware,watched,surveillance,malware,screen
+  motion 2800
+  rect 2.75 3 18.5 14 2.5
+  line 12 17 12 21
+  line 7.75 21 16.25 21
+  path M6.5 10C7.9 7.7 9.7 6.5 12 6.5S16.1 7.7 17.5 10C16.1 12.3 14.3 13.5 12 13.5S7.9 12.3 6.5 10z
+  play wink about=12,10
+  dot 12 10 1.4
+  key x 0:0 .1:-1.25 .25:-1.25 .4:1.25 .55:1.25 .65:0 1:0
+  play wink about=12,10
+
+icon malware in=security tags=virus,infected,skull,malicious-software,threat
+  motion 2200
+  rect 2.75 2.75 18.5 18.5 2.5
+  line 2.75 6.75 21.25 6.75
+  path M12 9.25A4 3.75 0 0 1 14.25 16.1V18H9.75V16.1A4 3.75 0 0 1 12 9.25z full r=.4 w=0
+  play shake by=.8 during=.1,.6
+  dot 10.4 13 .9
+  play shake by=.8 during=.1,.6
+  dot 13.6 13 .9
+  play shake by=.8 during=.1,.6
+
+icon denial-of-service in=security tags=ddos,flood,overload,attack,server
+  motion 1500
+  rect 14.75 2.75 6.5 18.5 1.75
+  play vibrate by=.4
+  dot 18 6.75 1.1
+  play vibrate by=.4
+  dot 18 10.75 1.1
+  play vibrate by=.4
+  path M2.75 5H10.75M8.5 2.75L10.75 5L8.5 7.25 line
+  play stream by=3,0
+  path M2.75 12H10.75M8.5 9.75L10.75 12L8.5 14.25 line
+  play stream by=3,0 delay=.4
+  path M2.75 19H10.75M8.5 16.75L10.75 19L8.5 21.25 line
+  play stream by=3,0 delay=.7
+
+icon broken-shield in=security tags=breach,vulnerable,unprotected,cracked,defeated
+  motion 2600
+  path M10.5 3L3.5 5.5V11C3.5 16 6 19.25 10 21L8.5 16.5L11.5 12.5L8.5 8.5z r=.5
+  key x 0:.9 .15:.9 .25:-.4:out .4:0:sine .85:0 1:.9:sine
+  key turn 0:0 .15:0 .25:-4:out .4:0:sine 1:0 about=7,21
+  path M14 3.1L20.5 5.5V11C20.5 16 18 19.25 14 21L12.5 16.5L15.5 12.5L12.5 8.5z r=.5
+  key x 0:-.9 .15:-.9 .25:.4:out .4:0:sine .85:0 1:-.9:sine
+  key turn 0:0 .15:0 .25:4:out .4:0:sine 1:0 about=17,21
+
+icon hacker in=security tags=hood,cyber-criminal,laptop,intruder,anonymous
+  motion 2600
+  path M12 2.25C8 2.25 6.25 5 6.25 8.5C6.25 11 5.5 12 4.25 13C3 14 2.75 15.5 2.75 17.5V21.25H21.25V17.5C21.25 15.5 21 14 19.75 13C18.5 12 17.75 11 17.75 8.5C17.75 5 16 2.25 12 2.25z r=.6
+  ellipse 12 8.25 2.9 3.1 full w=0
+  dot 10.9 8.5 .6
+  key x 0:0 .1:0 .2:-.5:sine .4:-.5 .55:.5:sine .75:.5 .9:0:sine 1:0
+  dot 13.1 8.5 .6
+  key x 0:0 .1:0 .2:-.5:sine .4:-.5 .55:.5:sine .75:.5 .9:0:sine 1:0
+  rect 5.75 14.5 12.5 7 1.5 over
+  dot 12 18 1.1
+  play blink
+
+icon social-engineering in=security tags=puppet,manipulation,strings,marionette,control
+  motion 2800
+  play swing by=6 about=12,2.75
+  line 6 3.25 18 3.25 w=1.6
+  line 6 3.25 6 11.75 w=.75
+  line 18 3.25 18 11.75 w=.75
+  line 12 3.25 12 7 w=.75
+  circle 12 8.75 1.9 full w=0
+  line 12 13 12 15.75 w=2
+  path M12 12.6L8.75 13.5L6 11.5 line r=.5 w=1.4
+  path M12 12.6L15.25 13.5L18 11.5 line r=.5 w=1.4
+  path M12 16.2L9.75 21.25 line w=1.4
+  play swing by=8 about=12,16.2 delay=.05
+  path M12 16.2L14.25 21.25 line w=1.4
+  play swing by=8 about=12,16.2 delay=.05
+
+icon honeypot in=security tags=trap,decoy,bait,lure,attacker
+  motion 2400
+  path M6.5 12C4.5 13 3.5 14.75 3.5 16.75C3.5 19.75 5.25 21.25 8 21.25H16C18.75 21.25 20.5 19.75 20.5 16.75C20.5 14.75 19.5 13 17.5 12z r=.5
+  rect 5 9.75 14 2.75 1.25 full w=0
+  path M9.5 12V15.25A1.5 1.5 0 0 0 12.5 15.25V12
+  use sign-bug at=0,-6.75 scale=.85
+  key y 0:0 .1:0 .2:-.6:sine .3:.3:sine .4:-.4:sine .5:0 1:0
+  key turn 0:0 .1:0 .2:-9:sine .32:9:sine .44:-6:sine .56:0:sine 1:0 about=12,5.5
+
+icon security-patch in=security tags=bandage,fix,update,vulnerability,repair
+  motion 2200
+  use technology-shield
+  rect 6 9.25 12 5 2.5 turn=-40 about=12,11.75
+  key scale 0:1 .1:1 .3:1.25:sine .45:.94:in .58:1:sine 1:1 about=12,11.75
+  dot 12 11.75 1
+  key scale 0:1 .1:1 .3:1.25:sine .45:.94:in .58:1:sine 1:1 about=12,11.75
+
+icon quarantine in=security tags=isolated,sandbox,bug-in-jar,contained,infected
+  motion 2200
+  path M4.5 20V11.25a7.5 7.5 0 0 1 15 0V20 body
+  line 2.25 20 21.75 20
+  dot 12 2.5 1.5
+  use sign-bug at=0,.75
+  key x 0:0 .1:0 .2:-1.2:in .3:1.2 .4:-1 .5:.6:sine .6:0:sine 1:0
+  key turn 0:0 .1:0 .2:-10:in .3:10 .4:-8 .5:5:sine .6:0:sine 1:0 about=12,12.75
+
+icon redacted in=security tags=censored,blacked-out,classified,document,hidden-text
+  motion 3000
+  rect 4 2.75 16 18.5 2.25
+  line 7.5 6.5 14 6.5 held
+  rect 7 9 10 3 .4 full w=0
+  key wide 0:.02 .1:.02 .3:1 .92:1 1:.02:in about=7,10.5
+  line 7.5 15 9 15 held
+  rect 11.5 13.5 5.5 3 .4 full w=0
+  key wide 0:.02 .35:.02 .5:1 .92:1 1:.02:in about=11.5,15
+  line 7.5 18.25 12 18.25 held
+
+icon confidential in=security tags=top-secret,classified,stamp,folder,restricted
+  motion 2200
+  use office-folder
+  rect 6.5 11 11 4.75 1 turn=-12
+  key scale 0:1 .1:1 .32:1.35:out .44:.94:in .54:1:sine 1:1 about=12,13.4
+  line 9.5 13.4 14.5 13.4 turn=-12
+  key scale 0:1 .1:1 .32:1.35:out .44:.94:in .54:1:sine 1:1 about=12,13.4
+
+icon do-not-track in=security tags=no-tracking,footprints,privacy,opt-out,untraceable
+  motion 1800
+  path M7.25 7.25c2 0 3.25 1.75 3.25 4 0 1.5-.5 2.4-.6 3.75H5.5c-.2-1.6-1.5-2.75-1.5-4.75 0-1.75 1.25-3 3.25-3z held
+  path M5.75 18h4v1.25a2 2 0 0 1-4 0z full held
+  path M16.75 2.75c-2 0-3.25 1.75-3.25 4 0 1.5.5 2.4.6 3.75h4.4c.2-1.6 1.5-2.75 1.5-4.75 0-1.75-1.25-3-3.25-3z held
+  path M18.25 13.5h-4v1.25a2 2 0 0 0 4 0z full held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon anonymous-user in=security tags=unknown-person,question,unidentified,guest,mystery
+  motion 2200
+  circle 12 8 5.75
+  path M10.25 6.75a1.75 1.75 0 1 1 2.65 1.5C12.25 8.65 12 8.9 12 9.4
+  key turn 0:0 .1:0 .25:-14:sine .45:12:sine .62:0:sine 1:0 about=12,10.9
+  dot 12 11.2 .8 held
+  path M3.75 21.25c.35-2.75 3.1-4.25 8.25-4.25s7.9 1.5 8.25 4.25z r=.4
+
+icon private-window in=security tags=incognito-mode,private-browsing,tab,anonymous,no-history
+  motion 2800
+  rect 2.75 2.75 18.5 18.5 2.5
+  line 2.75 6.5 21.25 6.5
+  poly 9 12.25 9.75 9 14.25 9 15 12.25 full r=.5 w=0
+  key y 0:0 .12:0 .28:.75:sine .55:.75 .75:0:sine 1:0
+  line 6.75 12.25 17.25 12.25
+  key y 0:0 .12:0 .28:.75:sine .55:.75 .75:0:sine 1:0
+  dot 9.25 16.25 1.8
+  dot 14.75 16.25 1.8
+  line 10.5 16 13.5 16
+
+icon censored-face in=security tags=black-bar,hidden-identity,anonymous,blurred,witness
+  motion 2600
+  circle 12 12 9
+  path M8.75 16.25H15.25
+  rect 1.5 8 21 4.25 .5 full over w=0
+  key x 0:0 .1:0 .2:-1.25:sine .36:.75:in .48:0:sine 1:0
+
+icon pixelated-face in=security tags=blur,mosaic,hidden-identity,anonymized,privacy
+  motion 2400
+  use people-shoulders at=0,.25
+  rect 7 2.25 3.4 3.4 .2 full w=0
+  key fade 0:1 .1:1 .25:.25 .4:1 1:1
+  rect 13.6 2.25 3.4 3.4 .2 full w=0
+  key fade 0:1 .3:1 .45:.25 .6:1 1:1
+  rect 10.3 5.55 3.4 3.4 .2 full w=0
+  key fade 0:1 .2:1 .35:.25 .5:1 1:1
+  rect 7 8.85 3.4 3.4 .2 full w=0
+  key fade 0:1 .4:1 .55:.25 .7:1 1:1
+  rect 13.6 8.85 3.4 3.4 .2 full w=0
+  key fade 0:1 .15:1 .3:.25 .45:1 1:1
+
+icon impostor in=security tags=impersonation,identity-theft,mask,fake,two-faced
+  motion 2800
+  circle 9 9.25 6.5
+  dot 6.5 8 1 held
+  path M10.5 9.5H21.25V15A5.375 6.25 0 0 1 10.5 15z over r=1
+  key x 0:0 .12:0 .35:-6:sine .6:-6 .85:0:sine 1:0
+  key y 0:0 .12:0 .35:-4.5:sine .6:-4.5 .85:0:sine 1:0
+  dot 13.75 13.5
+  key x 0:0 .12:0 .35:-6:sine .6:-6 .85:0:sine 1:0
+  key y 0:0 .12:0 .35:-4.5:sine .6:-4.5 .85:0:sine 1:0
+  dot 18 13.5
+  key x 0:0 .12:0 .35:-6:sine .6:-6 .85:0:sine 1:0
+  key y 0:0 .12:0 .35:-4.5:sine .6:-4.5 .85:0:sine 1:0
+  path M14 16.75A2.75 2.75 0 0 0 17.75 16.75
+  key x 0:0 .12:0 .35:-6:sine .6:-6 .85:0:sine 1:0
+  key y 0:0 .12:0 .35:-4.5:sine .6:-4.5 .85:0:sine 1:0
+
+icon panic-button in=security tags=emergency,alarm,help,mushroom-button,duress fit=auto
+  motion 1800
+  rect 2.75 15 18.5 6.25 1.75
+  path M9 15V11H15V15 line inside=0,0,24,15 apart
+  key y 0:0 .1:0 .22:2:in .4:2 .55:-.2:out .65:0:sine 1:0
+  path M4.5 11C4.5 7 7.5 4.25 12 4.25S19.5 7 19.5 11z full r=.75 w=0
+  key y 0:0 .1:0 .22:2:in .4:2 .55:-.2:out .65:0:sine 1:0
+
+icon fire-alarm in=security tags=pull-station,pull-handle,evacuate,emergency,building
+  motion 2400
+  rect 4 2.75 16 18.5 2.5
+  path M12.4 5.25c.35 1.9 2.85 2.75 2.85 5.1a3.25 3.25 0 0 1-6.5 0c0-1.4.6-2.3 1.4-2.9c.1.75.4 1.2.9 1.4c-.1-1.5.35-2.75 1.35-3.6z full w=0
+  play flicker by=.08 about=12,13.5
+  path M8 17.25H16 cut w=1.4
+  key y 0:0 .1:0 .3:1.4:in .6:1.4 .8:0:sine 1:0
+
+icon fire-bell in=security tags=gong,school-alarm,ringer,evacuate,loud
+  motion 1400
+  circle 10 13 7.25
+  play vibrate during=.05,.6
+  dot 10 13 2
+  play vibrate during=.05,.6
+  arc 10 13 10.5 -72 -18
+  play radiate about=10,13
+
+icon burglar-alarm in=security tags=alarm-box,sounder,strobe,intruder,house-alarm
+  motion 1500
+  path M6 2.75H18A1.75 1.75 0 0 1 19.7 4.1L21 11.5A1.75 1.75 0 0 1 19.25 13.5H4.75A1.75 1.75 0 0 1 3 11.5L4.3 4.1A1.75 1.75 0 0 1 6 2.75z
+  line 9 8 15 8
+  path M8 13.5H16V14.25a4 4 0 0 1-8 0z full w=0
+  play blink times=2
+  line 12 20 12 21.75
+  play radiate about=12,14
+  line 5.75 18 4.25 19.5
+  play radiate about=12,14
+  line 18.25 18 19.75 19.5
+  play radiate about=12,14
+
+icon laser-grid in=security tags=tripwire,beams,heist,motion-sensor,museum
+  motion 2400
+  rect 2.25 2.75 3 18.5 1 full w=0
+  rect 18.75 2.75 3 18.5 1 full w=0
+  line 5.25 5.5 18.75 12.5 w=.8
+  key draw 0:0 .22:1 .9:1 1:2:in
+  line 5.25 12.5 18.75 5.5 w=.8
+  key draw 0:0 .08:0 .3:1 .9:1 1:2:in
+  line 5.25 18.5 18.75 18.5 w=.8
+  key draw 0:0 .16:0 .38:1 .9:1 1:2:in
+
+icon pepper-spray in=security tags=self-defense,mace,aerosol,deterrent,canister
+  motion 1600
+  rect 11.5 9.5 8 11.75 2
+  path M13 9.5V7a1.5 1.5 0 0 1 1.5-1.5H17A1.5 1.5 0 0 1 18.5 7V9.5 body
+  line 14 3 17 3
+  key y 0:0 .05:0 .12:1:in .5:1 .6:0:sine 1:0
+  line 11.5 13.25 19.5 13.25
+  line 10 7 7.5 7
+  play stream by=-2.5,0
+  line 9.75 4.5 7.25 3.25
+  play stream by=-2.5,-1.2 delay=.3
+  line 8.5 9.75 5.5 11.25
+  play stream by=-2.5,1.2 delay=.6
+
+icon guard-dog in=security tags=watchdog,spiked-collar,k9,protect,bark
+  motion 1800
+  key y 0:0 .08:-.9:out .18:0:in .28:-.9:out .38:0:in 1:0
+  use dog at=0,-2.25 scale=.86
+  path M6.25 17.5C8 19.75 16 19.75 17.75 17.5 line w=1.8
+  poly 8 19.75 9.25 22.25 10.25 20 full w=0
+  poly 11 20 12 22.5 13 20 full w=0
+  poly 13.75 20 14.75 22.25 16 19.75 full w=0
+
+icon bodyguard in=security tags=security-guard,bouncer,close-protection,sunglasses,agent
+  motion 2800
+  path M7.25 7.5a4.75 4.75 0 0 1 9.5 0V9.5a4.75 4.75 0 0 1-9.5 0z
+  key x 0:0 .14:-1:sine .3:-1 .46:1:sine .62:1 .76:0:sine 1:0
+  path M8.25 6.9H15.75V8.5a1.6 1.6 0 0 1-3.2 0H11.45a1.6 1.6 0 0 1-3.2 0z full w=0
+  key x 0:0 .14:-1:sine .3:-1 .46:1:sine .62:1 .76:0:sine 1:0
+  use people-shoulders
+  path M10.75 16.75H13.25L12.75 18.25L13.5 21.25H10.5L11.25 18.25z full only=outline w=0
+  path M10.75 16.75H13.25L12.75 18.25L13.5 21.25H10.5L11.25 18.25z full only=duo w=0
+  path M10.25 15H13.75L12.75 18.25L13.75 23H10.25L11.25 18.25z hole only=filled w=0
+
+icon patrol-guard in=security tags=night-watchman,flashlight,security-guard,rounds,search
+  motion 2800
+  circle 8 5.25 1.9 full w=0
+  line 4.75 3.9 10.75 3.9 line w=1.1
+  line 7.25 10.1 7.25 14.25 w=2
+  path M7.25 14.6L9.5 17.5V21.25 line r=.5 w=1.4
+  path M7.25 14.6L6.25 18L3.75 21.25 line r=.5 w=1.4
+  path M7.25 9.7L9 12L12 11 line r=.5 w=1.4
+  path M7.25 9.7L4.5 11.5L4.25 14.5 line r=.5 w=1.4 held
+  rect 11.75 9.6 3 2.8 .5 full w=0
+  key turn 0:0 .1:0 .3:-9:sine .6:9:sine .85:0:sine 1:0 about=12,11
+  path M16.75 10L22 7.5M16.75 12L22 14.5 line
+  key turn 0:0 .1:0 .3:-9:sine .6:9:sine .85:0:sine 1:0 about=12,11
+
+icon wax-seal in=security tags=stamp,sealed,authentic,royal,letter
+  motion 2400
+  key scale 0:1 .1:1 .24:.88:in .4:1.04:out .52:1:sine 1:1 about=12,12
+  path M12 2.75C14 2.5 14.75 4 16.5 4.5C18.5 5 19.75 6 19.75 8C19.75 9.75 21.5 10.75 21.25 12.75C21 14.5 19.5 15 19 16.75C18.5 18.75 17.25 19.75 15.25 19.5C13.5 19.25 12.75 21.25 11 21.25C9 21.25 8.5 19.5 6.75 19C4.75 18.5 3.75 17.5 4 15.5C4.25 13.75 2.5 13 2.75 11C3 9 4.75 8.75 5 7C5.25 5 6.5 4 8.5 4.25C10.25 4.5 10.5 3 12 2.75z r=.6
+  star 12 12.2 4.25 1.9 5 full r=.4 w=0
+
+icon security-audit in=security tags=assessment,compliance,inspection,review,penetration-test
+  motion 2400
+  use office-board
+  path M12 10.25l3.75 1.35v3c0 2.2-1.5 3.6-3.75 4.5c-2.25-.9-3.75-2.3-3.75-4.5v-3z full r=.5 w=0
+  path M10.4 14.6L11.6 15.75L13.7 13.25
+  key draw 0:0 .12:0 .4:1 .88:1 1:2:in
+
+icon shush in=security tags=quiet,secret,hush,finger-on-lips,silence
+  motion 2400
+  circle 12 11 8.25
+  dot 8.5 8.5
+  dot 15.5 8.5
+  path M10.4 22V14.25a1.6 1.6 0 0 1 3.2 0V22 body over inside=0,0,24,22.75
+  key y 0:3 .15:3 .35:0:out .85:0 1:3:sine
+
+icon burn-after-reading in=security tags=self-destruct,burning-letter,destroy-evidence,disappearing-message,secret
+  motion 1300
+  path M5 2.75H19V12M5 2.75V21.25H9 line r=1
+  line 8.5 7 15.5 7
+  line 8.5 11 11.5 11
+  path M15.4 9.75c.35 3 5.1 4.6 5.1 8.4a5 4.6 0 0 1-10 0c0-2 1-3.4 2.1-4.2c.2 1.2.7 1.9 1.5 2.1c-.3-2.4.3-4.8 1.3-6.3z full over w=0
+  play flicker by=.1 about=15.5,22.5
+
+icon cuffed-briefcase in=security tags=courier,secret-documents,handcuff,confidential,attache-case
+  motion 2200
+  path M6.5 9.5V7.75A1.75 1.75 0 0 1 8.25 6H11.75A1.75 1.75 0 0 1 13.5 7.75V9.5 line
+  rect 2.25 9.5 15.5 11.75 2.25
+  line 2.25 14.25 17.75 14.25
+  line 13.25 6.9 16.25 5.75 held
+  circle 19 5 2.75 line w=1.2
+  play ring by=14 about=16.25,5.75
+
+icon wrong-password in=security tags=incorrect,login-failed,denied,invalid,error
+  motion 1700
+  play shake by=.6 during=.1,.6
+  rect 2.75 6.5 18.5 11 2.5
+  path M6 10.5L8.5 13.5M8.5 10.5L6 13.5M10.75 10.5L13.25 13.5M13.25 10.5L10.75 13.5M15.5 10.5L18 13.5M18 10.5L15.5 13.5
+
+icon neighborhood-watch in=security tags=community,home-security,eye,vigilance,crime-prevention
+  motion 2800
+  path M3.75 11V18.75a2.25 2.25 0 0 0 2.25 2.25H18a2.25 2.25 0 0 0 2.25-2.25V11L12 3.5z r=.75
+  path M7 14.25C8.25 12.25 9.9 11.25 12 11.25S15.75 12.25 17 14.25C15.75 16.25 14.1 17.25 12 17.25S8.25 16.25 7 14.25z
+  play wink about=12,14.25
+  dot 12 14.25 1.25
+  key x 0:0 .1:-1.25 .25:-1.25 .4:1.25 .55:1.25 .65:0 1:0
+  play wink about=12,14.25
+
+icon surveillance-drone in=security tags=spy-drone,aerial-monitoring,uav,patrol,camera
+  motion 2600
+  line 2.5 3.5 8 3.5
+  play flap by=.2 times=10 about=5.25,3.5
+  line 16 3.5 21.5 3.5
+  play flap by=.2 times=10 about=18.75,3.5 delay=.05
+  path M5.25 3.5V6H18.75V3.5 line r=1
+  rect 8.5 4.25 7 5.75 2
+  dot 12 7.4 1.1
+  path M9.75 13L5.5 21M14.25 13L18.5 21 line
+  key turn 0:0 .1:0 .32:12:sine .65:-12:sine .9:0:sine 1:0 about=12,8
+  line 12 14.5 12 19.5 line
+  key turn 0:0 .1:0 .32:12:sine .65:-12:sine .9:0:sine 1:0 about=12,8
+
+icon sticky-password in=security tags=password-note,post-it,careless,monitor,bad-practice
+  motion 2400
+  rect 2.25 2.75 19.5 13.5 2.25
+  line 10 16.25 10 20.5
+  line 6 20.5 14 20.5
+  rect 12.25 10 10 9.5 1 over
+  play ring by=7 about=17.25,10
+  dot 14.75 14.75 .8
+  play ring by=7 about=17.25,10
+  dot 17.25 14.75 .8
+  play ring by=7 about=17.25,10
+  dot 19.75 14.75 .8
+  play ring by=7 about=17.25,10
+
+icon key-rock in=security tags=hide-a-key,fake-rock,spare-key,hiding-place,garden
+  motion 2800
+  path M3 13.5C3.5 10.5 5 9.25 6.5 7C8 4.5 10.5 2.5 13.5 2.75C16 3 17.25 4.5 18.25 6.5C19.25 8.75 21 10.5 21.25 13.5z r=.75
+  key turn 0:0 .1:0 .35:9:sine .6:9 .75:0:in 1:0 about=21.25,13.5
+  line 10 7.5 12.5 6.5
+  key turn 0:0 .1:0 .35:9:sine .6:9 .75:0:in 1:0 about=21.25,13.5
+  circle 6.75 19 2.25 line
+  path M9 19H18.5M17.75 19V21.25M14.5 19V21 line
+
+icon security-wall in=security tags=perimeter,barbed-wire,compound,border-wall,prison
+  motion 2000
+  rect 2.75 10 18.5 11.25 1.25
+  line 2.75 15.6 21.25 15.6
+  line 9 10 9 15.6
+  line 15 15.6 15 21.25
+  line 2.75 5.5 21.25 5.5
+  play vibrate during=.05,.5
+  path M6 3.75L9 7.25M9 3.75L6 7.25M15 3.75L18 7.25M18 3.75L15 7.25
+  play vibrate during=.05,.5
+
+icon gps-tracker in=security tags=tracking-device,locator,asset-tracking,follow,beacon
+  motion 2000
+  rect 3.75 14.25 16.5 7 2.25
+  dot 16.5 17.75 1.1
+  play blink times=2
+  line 7.25 17.75 11.5 17.75
+  use sign-pin at=0,-5.5 scale=1.1
+  play bounce by=-1.5
+
+icon door-chain in=security tags=security-chain,latch,ajar,safety-lock,visitor
+  motion 2200
+  rect 2.25 3 4.75 8 1.25
+  rect 17 3 4.75 8 1.25
+  rect 6 10.5 5 3 1.5 line turn=52 about=8.5,12
+  key y 0:0 .1:0 .2:-1:out .32:.35:in .42:0:sine 1:0
+  rect 9.5 14 5 3 1.5 line over
+  key y 0:0 .1:0 .2:-1.75:out .32:.5:in .42:0:sine 1:0
+  rect 13 10.5 5 3 1.5 line over turn=-52 about=15.5,12
+  key y 0:0 .1:0 .2:-1:out .32:.35:in .42:0:sine 1:0
+
+icon surveillance-van in=security tags=stakeout,undercover,spy-van,listening-post,dish
+  motion 1800
+  use van at=0,1.75
+  line 6.75 7.25 6.75 4 line held
+  path M3.25 1.25A5 5 0 0 0 10 6z full r=.3 w=0
+  arc 6.5 3.75 6 -40 10
+  play radiate about=7,3.75
+
+icon evidence-bag in=security tags=forensics,crime-scene,sealed-bag,police,investigation
+  motion 2200
+  rect 4 2.75 16 18.5 2
+  line 4 7 20 7
+  circle 9 14 2.25 cut
+  play ring by=14 about=12,7
+  path M11.25 14H16.75V16.25 cut
+  play ring by=14 about=12,7
+
+icon undercover in=security tags=spy,newspaper,stakeout,hiding,surveillance
+  motion 2800
+  path M7 7.25l1-3a2 2 0 0 1 1.9-1.5h4.2a2 2 0 0 1 1.9 1.5l1 3z
+  key y 0:0 .1:0 .28:-.7:sine .6:-.7 .8:0:sine 1:0
+  line 3.75 7.25 20.25 7.25
+  key y 0:0 .1:0 .28:-.7:sine .6:-.7 .8:0:sine 1:0
+  rect 2.25 10.25 19.5 11 1.25 over
+  line 12 10.25 12 21.25
+  dot 7.1 14 1.4
+  key x 0:0 .28:0 .36:-.9:sine .46:-.9 .56:.9:sine .66:.9 .76:0:sine 1:0
+  dot 16.9 14 1.4
+  key x 0:0 .28:0 .36:-.9:sine .46:-.9 .56:.9:sine .66:.9 .76:0:sine 1:0
+  line 5.5 17.75 8.75 17.75
+  line 15.25 17.75 18.5 17.75
+
+icon disguise in=security tags=fake-nose,mustache,glasses,costume,incognito
+  motion 2400
+  key y 0:0 .1:.5:sine .22:-.5:sine .34:.5:sine .46:-.25:sine .58:0:sine 1:0
+  circle 6.5 8 3.75
+  circle 17.5 8 3.75
+  path M10.25 7.75C11 6.75 13 6.75 13.75 7.75 line
+  path M11 9.5H13C13 11.5 14.75 12.5 14.5 14C14.25 15.25 9.75 15.25 9.5 14C9.25 12.5 11 11.5 11 9.5z full r=.5 w=0
+  path M12 17C10.5 15.75 8 15.75 6.5 17.5C5.75 18.25 4.75 18.5 3.75 18C5 20.5 9.75 21 12 18.75C14.25 21 19 20.5 20.25 18C19.25 18.5 18.25 18.25 17.5 17.5C16 15.75 13.5 15.75 12 17z full r=.4 w=0
+
+icon ball-and-chain in=security tags=prisoner,shackled,burden,captive,iron-ball
+  motion 2200
+  circle 7.75 16 5.5
+  key turn 0:0 .1:0 .22:12:out .4:0:sine 1:0 about=7.75,21.5
+  arc 7.75 16 2.5 185 265
+  key turn 0:0 .1:0 .22:12:out .4:0:sine 1:0 about=7.75,21.5
+  rect 11.25 8.75 5 3 1.5 line turn=-45
+  key x 0:0 .08:0 .18:.6:out .36:0:sine 1:0
+  key y 0:0 .08:0 .18:-.6:out .36:0:sine 1:0
+  circle 18.25 5.5 2.75 line w=1.2
+  key x 0:0 .05:0 .16:.75:out .36:0:sine 1:0
+  key y 0:0 .05:0 .16:-.75:out .36:0:sine 1:0
+
+icon encryption in=security tags=encrypted,binary,cryptography,cipher,secure-data
+  motion 2400
+  path M7.75 9.25V7a4.25 4.25 0 0 1 8.5 0V9.25 line
+  rect 3.75 9.25 16.5 12 2.5
+  path M7.5 13.5L9 12.5V18 cut
+  key tall 0:1 .1:1 .2:.05:in .32:1:out 1:1 about=8.5,15.25
+  rect 12.5 12.6 4 5.3 2 cut
+  key tall 0:1 .22:1 .32:.05:in .44:1:out 1:1 about=14.5,15.25
+
+icon targeted-attack in=security tags=crosshair,cyber-attack,aim,computer,victim
+  motion 2600
+  rect 2.75 3 18.5 14 2.5
+  line 12 17 12 21
+  line 7.75 21 16.25 21
+  circle 12 10 2.75 cut
+  key scale 0:1 .1:1 .3:1.25:sine .5:.9:in .6:1:sine 1:1 about=12,10
+  path M12 5.75V7.25M12 12.75V14.25M7.75 10H9.25M14.75 10H16.25
+  key scale 0:1 .1:1 .3:1.25:sine .5:.9:in .6:1:sine 1:1 about=12,10
+
+icon gas-mask in=security tags=respirator,chemical,toxic,protection,filter
+  motion 3000
+  path M12 2.75C16.75 2.75 19.25 5.5 19.25 9.5C19.25 13 17 15 15.5 17H8.5C7 15 4.75 13 4.75 9.5C4.75 5.5 7.25 2.75 12 2.75z r=.6
+  circle 8.6 9 1.9 full w=0
+  circle 15.4 9 1.9 full w=0
+  circle 12 17.25 4 over
+  key scale 0:1 .1:1 .35:.86:sine .65:1.03:sine .8:1:sine 1:1 about=12,17.25
+  line 10.25 17.25 13.75 17.25
+  key scale 0:1 .1:1 .35:.86:sine .65:1.03:sine .8:1:sine 1:1 about=12,17.25
+
+icon bulletproof-vest in=security tags=body-armor,ballistic,kevlar,tactical,protection
+  motion 2200
+  key y 0:0 .1:0 .28:-1.25:out .38:-1.25 .48:.3:fall .58:0:sine 1:0
+  path M6.25 2.75H9V5.25A3 3 0 0 0 15 5.25V2.75H17.75V7C17.75 9 18.5 10 19.75 10.75V19.25A2 2 0 0 1 17.75 21.25H6.25A2 2 0 0 1 4.25 19.25V10.75C5.5 10 6.25 9 6.25 7z r=.6
+  line 4.25 13 19.75 13
+  line 9.75 17.25 14.25 17.25
+
+icon bear-trap in=security tags=jaw-trap,snare,ambush,teeth,danger
+  motion 2800
+  path M3 9.5A9 9 0 0 0 12 18.5 line
+  key turn 0:0 .15:0 .22:38:in .27:33:out .32:38:in .65:38 .95:0:sine 1:0 about=12,18.5
+  poly 10.6 18.3 12 14.75 13.4 18.3 full w=0 turn=28 about=12,9.5
+  key turn 0:0 .15:0 .22:38:in .27:33:out .32:38:in .65:38 .95:0:sine 1:0 about=12,18.5
+  poly 10.6 18.3 12 14.75 13.4 18.3 full w=0 turn=52 about=12,9.5
+  key turn 0:0 .15:0 .22:38:in .27:33:out .32:38:in .65:38 .95:0:sine 1:0 about=12,18.5
+  poly 10.6 18.3 12 14.75 13.4 18.3 full w=0 turn=76 about=12,9.5
+  key turn 0:0 .15:0 .22:38:in .27:33:out .32:38:in .65:38 .95:0:sine 1:0 about=12,18.5
+  path M21 9.5A9 9 0 0 1 12 18.5 line
+  key turn 0:0 .15:0 .22:-38:in .27:-33:out .32:-38:in .65:-38 .95:0:sine 1:0 about=12,18.5
+  poly 10.6 18.3 12 14.75 13.4 18.3 full w=0 turn=-28 about=12,9.5
+  key turn 0:0 .15:0 .22:-38:in .27:-33:out .32:-38:in .65:-38 .95:0:sine 1:0 about=12,18.5
+  poly 10.6 18.3 12 14.75 13.4 18.3 full w=0 turn=-52 about=12,9.5
+  key turn 0:0 .15:0 .22:-38:in .27:-33:out .32:-38:in .65:-38 .95:0:sine 1:0 about=12,18.5
+  poly 10.6 18.3 12 14.75 13.4 18.3 full w=0 turn=-76 about=12,9.5
+  key turn 0:0 .15:0 .22:-38:in .27:-33:out .32:-38:in .65:-38 .95:0:sine 1:0 about=12,18.5
+  line 5 21.25 19 21.25
+
+icon secret-door in=security tags=hidden-passage,bookcase,secret-room,library,escape
+  motion 3400
+  rect 2.75 4 9 17.25 .75 full w=0
+  rect 8 2.75 13.25 18.5 1.75 over
+  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
+  line 8 12 21.25 12
+  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
+  line 11.75 6.5 11.75 12
+  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
+  line 14.75 6.5 14.75 12
+  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
+  line 17.5 15.75 17.5 21.25
+  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
+  line 14.5 15.75 14.5 21.25
+  key x 0:0 .1:0 .4:-4.5 .58:-4.5 .9:0 1:0
+
+icon window-bars in=security tags=barred-window,burglar-bars,grille,security-grate,iron
+  motion 2200
+  rect 4 3.75 16 14.5 1.5 line
+  path M8 1.75V21.25M12 1.75V21.25M16 1.75V21.25 line
+  play shake by=.7 during=.1,.6
+  line 4 11 20 11
+  line 2 21.25 22 21.25
