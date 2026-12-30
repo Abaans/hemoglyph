@@ -293,7 +293,7 @@ priv fn fill_shelf(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: 
         w.invalidate()
     }
     for r in first..last {
-        let .Icons { from: a, to: b } = d.app.rows[r] else { continue }
+        let (a, b) = d.app.rows[r].shown()
         for j in a..b {
             let i = d.app.hits[j]
             if !d.shelf.thumbs[i].is_none() { continue }
@@ -305,7 +305,10 @@ priv fn fill_shelf(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: 
     }
     if k.held.len() <= KEEP { return }
     let seen: Set<u64> = Set.new()
-    for r in first..last { if d.app.rows[r] is .Icons { from: a, to: b } { for j in a..b { seen.insert(d.app.hits[j]) } } }
+    for r in first..last { 
+        let (a, b) = d.app.rows[r].shown()
+        for j in a..b { seen.insert(d.app.hits[j]) }
+    }
     let spare = k.held.len() - KEEP
     let kept: Vec<u64> = []
     for i in k.held {

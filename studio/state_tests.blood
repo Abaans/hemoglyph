@@ -117,3 +117,22 @@ test "searching narrows the shelf" {
     a.search()
     assert a.hits.len() == 1 && a.rows.len() == 2
 }
+
+test "groups are listed by name, fold, and open for the icon that is picked" {
+    let a = desk()
+    a.on(.Fold { group: "b" })
+    assert a.rows.len() == 3 && a.hits.len() == 2
+    a.pick(1)
+    assert a.rows.len() == 4 && a.icon.name == "ring"
+}
+
+test "a big library opens as a list of its groups" {
+    let text = "library big\n"
+    for i in 0..500 { text = "${text}icon i$i in=${if i < 300 { "zoo" } else { "art" }} tags=x\n  circle 12 12 8\n" }
+    let p = hemoglyph.store.Project { root: "big.gly", sources: [hemoglyph.store.Source { path: "big.gly", library: hemoglyph.parse(text).library, leads: true }] }
+    p.refresh()
+    let a = App.of(move p)
+    assert a.icon.group == "art" && a.rows.len() == 2 && a.rows[1].shown() == (200, 203)
+    a.pick(a.hits[200])
+    assert a.icon.group == "zoo" && a.rows.len() == 62
+}

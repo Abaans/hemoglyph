@@ -40,6 +40,7 @@ pub enum Answer { Save, Drop, Keep }
 
 pub enum Msg {
     Pick { icon: u64 }
+    Fold { group: str }
     Query { change: ui.FieldChange }
     ClearQuery
     LookTo { look: hemoglyph.Look }
@@ -115,11 +116,21 @@ pub enum Grab {
 pub struct Nib { pub at: hemoglyph.Pt, pub out: hemoglyph.Pt }
 
 /// One line of the library list: a group's name, or a run of its icons.
-pub enum Row { Head { name: str, count: u64 }, Icons { from: u64, to: u64 } }
+pub enum Row { Head { name: str, from: u64, count: u64, shut: bool }, Icons { from: u64, to: u64 } }
+
+/// The places in the list whose pictures a row shows. A folded group shows a few of its icons.
+pub fn Row.shown(r: Row) -> (u64, u64) {
+    match r {
+        .Icons { from, to } => (from, to)
+        .Head { from, count, shut } => (from, if shut { from + std.num.min(count, 3) } else { from })
+    }
+}
 
 pub const ACROSS: u64 = 5
 pub const HEAD: f32 = 34.0
 pub const CELL: f32 = 48.0
+/// A library with more icons than this opens as a list of its groups.
+const MANY: u64 = 400
 
 pub struct App {
     pub project: hemoglyph.store.Project
@@ -147,6 +158,8 @@ pub struct App {
     pub query: ui.TextField = ui.TextField {}
     pub hits: Vec<u64> = []
     pub rows: Vec<Row> = []
+    /// Groups folded down to their name.
+    pub shut: Set<str> = Set.new()
     pub typing: Option<(Slot, str)> = .None
     pub undo: Vec<Step> = []
     pub redo: Vec<Step> = []
@@ -183,8 +196,11 @@ pub fn App.of(move project: hemoglyph.store.Project) -> App {
     let n = project.sources.len()
     let a = App { project: move project, dirty: Vec.filled<bool>(n, false) }
     a.weight = std.num.min(1, a.project.library.family.weights.len().saturating_sub(1))
+    let many = a.project.library.icons.len() > MANY
+    if many { for i in a.project.library.icons { a.shut.insert(i.group.clone()) } }
     a.search()
     if !a.hits.is_empty() { a.pick(a.hits[0]) }
+    if many { a.fold(a.icon.group) }
     a
 }
 
@@ -209,7 +225,7 @@ pub fn App.search(mut a: App) {
     a.rows = []
     let from: u64 = 0
     if !a.query.value.is_empty() {
-        if !a.hits.is_empty() { a.rows.push(Row.Head { name: "results", count: a.hits.len() }) }
+        if !a.hits.is_empty() { a.rows.push(Row.Head { name: "results", from: 0, count: a.hits.len(), shut: false }) }
         while from < a.hits.len() {
             let to = std.num.min(from + ACROSS, a.hits.len())
             a.rows.push(Row.Icons { from, to })
@@ -217,7 +233,7 @@ pub fn App.search(mut a: App) {
         }
         return
     }
-    // Groups keep the order they first appear in, each gathered in one place.
+    // Each group in one place, by name.
     let names: Vec<str> = []
     let seats: Map<str, u64> = Map.new()
     let members: Vec<Vec<u64>> = []
@@ -232,10 +248,13 @@ pub fn App.search(mut a: App) {
         }
     }
     a.hits = []
-    for k in 0..names.len() {
+    let order = [k for k in 0..names.len()]
+    order.sort_by { x, y => names[x].cmp(names[y]) }
+    for k in order {
         let start = a.hits.len()
         for i in members[k] { a.hits.push(i) }
-        a.rows.push(Row.Head { name: if names[k].is_empty() { "ungrouped" } else { names[k].clone() }, count: members[k].len() })
+        a.rows.push(Row.Head { name: if names[k].is_empty() { "ungrouped" } else { names[k].clone() }, from: start, count: members[k].len(), shut: a.shut.contains(names[k]) })
+        if a.shut.contains(names[k]) { continue }
         let at = start
         while at < a.hits.len() {
             let to = std.num.min(at + ACROSS, a.hits.len())
@@ -271,7 +290,14 @@ pub fn App.pick(mut a: App, icon: u64) {
     a.typing = .None
     a.t = 0.0
     if !a.project.library.moves(a.icon) { a.playing = false }
+    if a.shut.contains(a.icon.group) { a.fold(a.icon.group) }
     a.changed()
+}
+
+/// Folds a group of the list down to its name, or opens it again.
+pub fn App.fold(mut a: App, group: str) {
+    if a.shut.contains(group) { a.shut.remove(group) } else { a.shut.insert(group.clone()) }
+    a.search()
 }
 
 /// The open icon looks different now.
@@ -706,6 +732,7 @@ pub fn App.on(mut a: App, move msg: Msg) {
     // Leaving a text slot ends its run of joined steps.
     if !(msg is .Typed | .Query | .Move) { a.typing = .None }
     match msg {
+        .Fold { group } => a.fold(group)
         .Pick { icon } => {
             if !a.nibs.is_empty() { a.pen_ends(false) }
             a.pick(icon)

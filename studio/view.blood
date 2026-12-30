@@ -248,9 +248,20 @@ priv fn shelf_row(d: Desk, mut v: ui.View<Msg>, i: u64) {
     let k = skin(d.app.dark)
     let a = d.app
     match a.rows[i] {
-        .Head { name, count } => v.row_at("head", i, ui.Box { w: .Fill, h: px(HEAD), align: .End, justify: .SpaceBetween, pad: ui.Insets { bottom: 6.0 } }) { mut v =>
-            say(mut v, "n", name, 11.5, ui.FACE_SEMIBOLD, k.soft)
-            say(mut v, "c", "$count", 11.0, ui.FACE_TABULAR_MONO, k.faint)
+        .Head { name, from, count, shut } => {
+            let folds = a.query.value.is_empty()
+            v.row_at("head", i, ui.Box { style: v.style(ui.Style { radius: 8.0, hover_bg: if folds { solid(k.raised) } else { .None } }), w: .Fill, h: px(HEAD), align: .Center, justify: .SpaceBetween, pad: ui.Insets { right: 6.0 } }) { mut v =>
+                v.row("t", ui.Box { w: .Hug, h: .Hug, align: .Center, gap: 4.0 }) { mut v =>
+                    if folds { v.image("i", ui.Size { w: 14.0, h: 14.0 }, picture(d, if shut { "folded" } else { "unfolded" }, 0)) }
+                    say(mut v, "n", name, 12.0, ui.FACE_SEMIBOLD, if shut { k.soft } else { k.ink })
+                }
+                v.row("s", ui.Box { w: .Hug, h: .Hug, align: .Center, gap: 8.0 }) { mut v =>
+                    let (at, to) = a.rows[i].shown()
+                    for j in at..to { if a.hits[j] < d.shelf.thumbs.len() { v.image("i$j", ui.Size { w: 18.0, h: 18.0 }, d.shelf.thumbs[a.hits[j]]) } }
+                    v.row("c", ui.Box { w: px(28.0), h: .Hug, justify: .End }) { mut v => say(mut v, "n", grouped(count), 11.0, ui.FACE_TABULAR_MONO, k.faint) }
+                }
+            }
+            if folds { v.on_click(.Fold { group: if name == "ungrouped" { "" } else { name.clone() } }) }
         }
         .Icons { from, to } => v.row_at("run", i, ui.Box { w: .Fill, h: px(CELL + 2.0) }) { mut v =>
             for j in from..to {
