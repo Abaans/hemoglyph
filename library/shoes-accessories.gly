@@ -181,14 +181,13 @@ icon gladiator-sandal in=clothing tags=roman,lace-up,strappy,summer,antique
 
 icon geta in=clothing tags=japanese,wooden-sandal,kimono,yukata,japan
   motion 1500
-  rect 2.75 10.5 18.5 3.5 1.25
-  key turn 0:0 .14:-5:throw .24:0:fall .36:-5:throw .46:0:fall 1:0 about=14,20
-  rect 6 14 3 6 .5
-  key turn 0:0 .14:-5:throw .24:0:fall .36:-5:throw .46:0:fall 1:0 about=14,20
-  rect 14 14 3 6 .5
-  key turn 0:0 .14:-5:throw .24:0:fall .36:-5:throw .46:0:fall 1:0 about=14,20
-  path M6.75 10.5C8 7 11.5 5.25 16 5.25l1.25 5.25 line r=.8
-  key turn 0:0 .14:-5:throw .24:0:fall .36:-5:throw .46:0:fall 1:0 about=14,20
+  key turn 0:0 .14:-6:throw .24:0:fall .36:-6:throw .46:0:fall 1:0 about=17.5,21.5
+  path M5.25 2.25H10.5C10.5 6 11.25 7.5 13.5 8.5C16.75 9.75 19.75 10.25 19.75 13.5H4.5C4.5 10 5.25 9 5.25 7.5z r=.5
+  path M10.25 13.5C10.5 11 11.75 9.5 14 8.75
+  rect 2.25 13.5 19.5 3 1 full w=.6
+  rect 5.25 15.5 3 6 .6 full w=0
+  rect 14.75 15.5 3 6 .6 full w=0
+  line 2 12.9 22 12.9 cut only=filled
 
 icon moccasin in=clothing tags=suede,fringe,slipper,leather,soft-shoe
   motion 1900
@@ -378,11 +377,10 @@ icon ushanka in=clothing tags=trapper-hat,russian,fur-hat,winter,ear-flaps
 
 icon sun-visor in=clothing tags=visor,tennis,golf,peak,sport
   motion 1800
-  path M3 10C3 6 14 6 14 10 line
-  path M3 9.75v4c3.5 1.5 7.5 1.5 11 0v-4c-3.5 1.5-7.5 1.5-11 0z r=.4
-  path M14 10.25c4.25 0 7 2.25 7.25 6-3.5-1.5-6.25-2-9.5-1.75L14 13.75z r=.5
-  key turn 0:0 .2:-8:out .44:-8 .6:3:fall .7:0:sine 1:0 about=14,11.75
-  line 14.25 8 14.25 14.5 cut only=filled
+  path M2.75 9C2.75 4.75 15.75 4.75 15.75 9 line held
+  path M2.75 9C4.5 11.25 14 11.25 15.75 9V13.25C14 15.5 4.5 15.5 2.75 13.25z r=.4 held
+  path M15.75 8.75C20.25 9.25 22.5 12.75 22 18.25C18.25 14.75 14 14.25 8.5 15.5C10 12.75 12.5 11 15.75 10.75z full over r=.6 w=.8
+  key turn 0:0 .2:-7:out .44:-7 .6:3:fall .7:0:sine 1:0 about=13,12
 
 icon flat-cap in=clothing tags=newsboy,paperboy,driver-cap,tweed,ivy-cap
   motion 1800
@@ -792,11 +790,12 @@ icon dog-tags in=clothing tags=id-tag,chain,necklace,soldier,name
 
 icon jeweler-loupe in=clothing tags=magnifier,gemologist,inspect,diamond,eyepiece
   motion 2300
-  circle 8.75 8.75 6
-  path M13.5 12.5l3.25-1.5a2.5 2.5 0 0 1 3.25 1.1l1 2.1a2.5 2.5 0 0 1-1.1 3.3l-2.5 1.2a2.5 2.5 0 0 1-3.3-1.1l-1.6-3.4z
-  key turn 0:0 .24:42:sine .5:42 .74:0:sine 1:0 about=13,13
-  path M8.75 6.25l1.9 2-1.9 3-1.9-3z full w=0
-  key scale 0:1 .24:1:hold .4:1.5:out .52:1:sine 1:1 about=8.75,8.75
+  circle 8.75 8.75 6.5 held
+  path M12.1 15.25A2.25 2.25 0 0 1 15.25 12.1C18.75 12.5 22 14.75 22 18A4 4 0 0 1 18 22C14.75 22 12.5 18.75 12.1 15.25z full over w=.6
+  key turn 0:0 .24:-40:sine .5:-40 .74:0:sine 1:0 about=14.25,14.25
+  dot 14.5 14.5 .9 cut
+  path M6.25 5.5H10.75L12 7.4 8.5 11.25 5 7.4z full r=.4 w=0
+  key scale 0:1 .24:1:hold .4:1.2:out .52:1:sine 1:1 about=8.5,8.25
 
 icon bolo-tie in=clothing tags=western,cord,cowboy,shoestring,necktie
   motion 2100
@@ -826,11 +825,15 @@ icon chandelier-earring in=clothing tags=statement,drop-earring,crystal,jewelry,
 
 icon stud-earring in=clothing tags=stud,butterfly-back,pearl,jewelry,ear
   motion 2200
-  circle 6.75 12 4
-  line 10.75 12 20.75 12 line
-  path M16.5 12c-2.5-4.25-.5-6 .75-5.25C18.5 7.5 17.75 9.5 16.5 12c1.25 2.5 2 4.5.75 5.25C16 18 14 16.25 16.5 12z body r=.4
-  key x 0:0 .22:3:in .28:3 .56:-.4:out .66:0:sine 1:0
-  path M4.9 11.25a2 2 0 0 1 1.5-1.4 held
+  ngon 4 12 6 8 r=.8 turn=45 held
+  ngon 4 12 2.9 8 r=.4 turn=45 held
+  line 10 12 24.5 12 line turn=45 held
+  circle 18.5 8.9 2.4 body turn=45
+  key x 0:0 .22:-1.75:in .28:-1.75 .56:.3:out .66:0:sine 1:0
+  key y 0:0 .22:-1.75:in .28:-1.75 .56:.3:out .66:0:sine 1:0
+  circle 18.5 15.1 2.4 body turn=45
+  key x 0:0 .22:-1.75:in .28:-1.75 .56:.3:out .66:0:sine 1:0
+  key y 0:0 .22:-1.75:in .28:-1.75 .56:.3:out .66:0:sine 1:0
 
 icon keychain in=clothing tags=key-ring,keyring,fob,charm,keys
   motion 1900
@@ -977,11 +980,11 @@ icon fingerless-gloves in=clothing tags=half-finger,typing,punk,cycling,glove
 
 icon pocket-square in=clothing tags=handkerchief,suit,blazer,formal,breast-pocket
   motion 2200
-  path M6 10.5L7.5 4.75 10.25 7.25 12.75 3 15 7.25l2.5-1.75.5 5 body r=.4 inside=0,0,24,10.5
-  key y 0:0 .2:3.5:in .38:3.5 .62:-.4:out .72:0:sine 1:0
-  path M4.25 10.5h15.5V17.5L12 21.25 4.25 17.5z r=1.5
-  line 4.25 13.75 19.75 13.75
-  line 6 10.5 18 10.5 cut only=filled
+  path M1.75 21.5V7.5C1.75 5.5 2.75 4.75 4.25 4.25L7.5 3 11 12.5 14.5 3 19.75 4.25C21.25 4.75 22.25 5.5 22.25 7.5V21.5z r=.6 held
+  line 11 12.5 11 21.5 held
+  path M14.5 14L14.9 9.25 16.5 11.25 18.25 8 19.25 14z full r=.3 w=0 inside=0,0,24,14
+  key y 0:0 .2:3:in .38:3 .62:-.4:out .72:0:sine 1:0
+  line 14.25 16.5 19.5 16.5 held
 
 icon wristband in=clothing tags=event-pass,festival,admission,paper-band,entry
   motion 2300

@@ -57,13 +57,16 @@ icon scarecrow in=nature tags=farm,crows,field,straw,harvest
 
 icon plow in=nature tags=plough,farm,till,soil,furrow
   motion 2800
-  line 2.75 19.75 21.25 19.75
-  use eco-agriculture-plow
+  path M2.5 3.75H4C6 3.75 7 4.75 7.75 6.5L11.5 15.5 line w=1.3
   key x 0:0 .1:0 .6:.75:sine .85:0:sine 1:0
-  key turn 0:0 .1:-1.5:sine .3:2:sine .45:-1.5:sine .6:1:sine .85:0:sine 1:0 about=13,19.75
-  dot 6 16.5 1
+  path M9 9.5C11.5 7 15 7.25 21.5 9.75 line w=1.3
+  key x 0:0 .1:0 .6:.75:sine .85:0:sine 1:0
+  path M9.5 13.75H14.25C14.5 17.25 17 19.75 21.25 21.25H12C10.25 21.25 9.5 19.5 9.5 17.25z full r=.5 w=.8
+  key x 0:0 .1:0 .6:.75:sine .85:0:sine 1:0
+  path M1.25 21.25C1.75 17.75 6.25 17.75 6.75 21.25z full r=.4 w=.6 held
+  dot 6.5 14.75 1
   play burst by=2 during=.2,.6
-  dot 3.75 15.5 .8
+  dot 3.5 14 .8
   play burst by=2 during=.3,.7
 
 icon scythe in=nature tags=mow,grass,harvest,reaper,blade fit=auto
@@ -146,15 +149,13 @@ icon drip-irrigation in=nature tags=drip-hose,watering,save-water,garden,crop
 
 icon irrigation-canal in=nature tags=ditch,channel,water,trench,farmland
   motion 2800
-  poly 2.75 11.5 6 11.5 7.75 20.75 2.75 20.75 r=.75
-  poly 21.25 11.5 18 11.5 16.25 20.75 21.25 20.75 r=.75
-  path M9.5 14.5q1.25-1.5 2.5 0t2.5 0 line
+  path M1.75 11.5H6.5L9 18H15L17.5 11.5H22.25V21.75H1.75z r=.75 held
+  path M9.25 11.5q1.4-1.75 2.75 0t2.75 0 line
   key x 0:0 .25:.5 .5:0 .75:-.5 1:0 ease=sine
-  line 7.75 20.75 16.25 20.75
-  use eco-agriculture-sprout at=-7.5,-4.5 scale=.9 about=12,16
-  play sway by=7 about=4.5,11.5
-  use eco-agriculture-sprout at=7.5,-4.5 scale=.9 about=12,16
-  play sway by=7 about=19.5,11.5 delay=.08
+  use eco-agriculture-sprout at=-8,-4.5 about=12,16
+  play sway by=7 about=4,11.5
+  use eco-agriculture-sprout at=8,-4.5 about=12,16
+  play sway by=7 about=20,11.5 delay=.08
 
 icon sluice-gate in=nature tags=weir,floodgate,canal,water-control,lock
   motion 3400
@@ -536,14 +537,17 @@ icon corn-stalk in=nature tags=maize,corn,plant,field,crop
 
 icon sugarcane in=nature tags=cane,sugar,crop,ethanol,tropical
   motion 3000
-  play sway by=4 about=12,21.25
-  path M8 8C7.5 5.25 6 3.75 3.5 3.5M16 6.5c.5-2 2-3.5 4.5-3.75M16 6.5C15.5 4.5 14 3 11.5 2.75 line
-  rect 6 8 4 13.25 1
-  rect 14 6.5 4 14.75 1
-  line 6 12.25 10 12.25
-  line 6 16.75 10 16.75
-  line 14 11.25 18 11.25
-  line 14 16 18 16
+  play sway by=4 about=12,21.75
+  rect 5.25 9.5 4 12.25 1
+  rect 13.75 7.5 4 14.25 1
+  line 5.25 13.5 9.25 13.5
+  line 5.25 17.75 9.25 17.75
+  line 13.75 12 17.75 12
+  line 13.75 17 17.75 17
+  path M7.25 10C7 6.5 5.25 4.25 1.5 5.25C1 6.5 1 7.75 1.25 9.5C2.5 7.25 4.5 7 6 10z full r=.3 w=.6
+  path M6.75 10C6.5 6 8 3 11.5 2C10.75 4.5 9.75 6.5 8.5 10z full r=.3 w=.6
+  path M15 8C14.75 5.25 14.25 3.5 14 1.25C16 2.5 16.75 5 16.5 8z full r=.3 w=.6
+  path M15.75 8C16 5 18.5 3 22 4.25C22.75 5.75 22.75 7 22.5 8.75C21.25 6.25 19 6 17.25 8z full r=.3 w=.6
 
 icon cocoa-pod in=nature tags=cacao,chocolate,beans,cocoa,tropical fit=auto
   motion 2400
@@ -758,13 +762,12 @@ icon fish-farm in=nature tags=aquaculture,net-pen,salmon,cage,fishery
 
 icon fish-weighing in=nature tags=fish-scale,catch,hook,weight,angling
   motion 2400
-  circle 12 6.5 3.75
-  line 12 6.5 12 4.75
-  key turn 0:0 .15:70:out .3:45:sine .45:62:sine .6:55:sine .85:55 1:0:sine about=12,6.5
-  line 12 10.25 12 13
-  key tall 0:1 .15:1.2:out .3:1:sine .45:1.1:sine .6:1.05:sine .85:1.05 1:1:sine about=12,10.25
-  use sea-life-minnow at=0,4.75 scale=1.5 turn=90 about=12,12
-  key y 0:0 .15:.6:out .3:0:sine .45:.3:sine .6:.15:sine .85:.15 1:0:sine
+  path M2 6C4.5 2.75 7.5 1.75 10.25 1.75C13.25 1.75 15.5 3.25 17.5 5L21.75 2V10L17.5 7C15.5 8.75 13.25 10.25 10.25 10.25C7.5 10.25 4.5 9.25 2 6z full r=.5 w=.6
+  dot 6.75 5.25 .9 cut
+  line 2 12.25 22 12.25 line
+  path M6.75 12.25H17.25L19.25 22H4.75z r=1 held
+  line 12 19 12 16.25
+  key turn 0:-35 .3:45:out .45:25:sine .6:38:sine .7:33 .85:33 1:-35:sine about=12,19
 
 icon fish-ladder in=nature tags=fishway,salmon-run,dam,migration,steps
   motion 2400
@@ -978,16 +981,12 @@ icon cracked-soil in=nature tags=drought,dry,arid,desertification,wilted
   play sway by=5 about=12,12
 
 icon burning-earth in=nature tags=climate-crisis,global-warming,fire,planet,emergency
-  motion 1800
-  path M12.5 2.5C13 6 20 8 20 14a8 8 0 0 1-16 0c0-3 1.25-5.25 3-6.75.25 1.5 1 2.25 2 2.5C9 7 10.5 4.25 12.5 2.5z r=.5
-  play flicker by=.05 times=3
-  circle 12 14.5 4.9 hole only=filled w=0
-  circle 12 14.5 3.75 line only=outline
-  circle 12 14.5 3.75 line only=duo
-  circle 12 14.5 3.6 body only=filled w=0
-  path M8.5 13.25h2.25a1.25 1.25 0 0 1 1.25 1.25c0 .75 1 .75 1 1.75s-1 1-1.25 1.75c-2-.25-3.5-1.75-3.25-4.75z full only=outline w=0
-  path M8.5 13.25h2.25a1.25 1.25 0 0 1 1.25 1.25c0 .75 1 .75 1 1.75s-1 1-1.25 1.75c-2-.25-3.5-1.75-3.25-4.75z full only=duo w=0
-  path M8 13.75h2.75a1.25 1.25 0 0 1 1.25 1.25 1.25 1.25 0 0 0 1.25 1.25c.75 0 .5 1 0 2.5 cut only=filled w=.8
+  motion 1600
+  path M4.75 15C3 11 5.25 8.75 5.25 5.25C7.25 6 8.25 7.25 8.75 8.75C9.75 6.5 9.5 3.75 11.75 1.25C12.75 4 15.25 5.5 15.75 8.25C16.75 7.25 17 6.25 16.75 4.5C19.75 7 21 11 19.25 15z full r=.4 w=.6
+  play flicker by=.08 about=12,15
+  circle 12 15.5 6 body over
+  path M6.25 13.75H8.75a1.75 1.75 0 0 1 1.75 1.75A1.4 1.4 0 0 0 11.9 16.9a1.6 1.6 0 0 1 1.6 1.6c0 1.25-1.5 1.5-1.75 3
+  path M12.75 9.6v.9a2 2 0 0 0 2 2h2.5
 
 icon earth-hand in=nature tags=save-the-planet,environment,care,earth-day,sustainability fit=auto
   motion 2600

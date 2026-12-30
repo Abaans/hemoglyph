@@ -51,13 +51,15 @@ icon balalaika in=music tags=russia,folk,triangle,three-string,instrument fit=au
 
 icon shamisen in=music tags=japan,geisha,plectrum,three-string,kabuki fit=auto
   motion 1600
-  rect 7 15.5 10 9.5 2.5 turn=45 held
-  line 12 -5.5 12 15.5 line w=1.2 turn=45 held
-  line 9.25 -5 12 -5 line turn=45 held
-  line 12 -2.75 14.75 -2.75 line turn=45 held
-  line 9.25 -.5 12 -.5 line turn=45 held
-  path M16.25 18.75L18.5 22.25 22 17.75 18 17z full over r=.4
-  key turn 0:0 .2:14:sine .32:-16:fall .5:0:sine .62:14:sine .74:-16:fall .9:0:sine 1:0 about=21,20
+  rect 6.5 12.5 11 11.5 2 turn=45 held
+  line 12 -4.25 12 12.5 line w=1.6 turn=45 held
+  line 12 24 12 25.5 line w=1.6 turn=45 held
+  line 9.25 21 14.75 21 turn=45 held
+  line 12 12.5 12 17.25 only=outline,duo turn=45
+  play vibrate by=.6
+  line 8.25 -4.25 12 -4.25 line w=1.5 turn=45 held
+  line 12 -1.5 15.5 -1.5 line w=1.5 turn=45 held
+  line 8.25 1.25 12 1.25 line w=1.5 turn=45 held
 
 icon lyre in=music tags=greek,ancient,poet,muse,harp fit=auto
   motion 1900
@@ -80,21 +82,15 @@ icon violin-bow in=music tags=fiddlestick,horsehair,string-player,cello,orchestr
   path M11 17.5h3.75c.75 1.5.75 3.5 0 5H11z full turn=45
 
 icon cello in=music tags=violoncello,classical,orchestra,bow,strings fit=auto
-  motion 2600
-  path M12 7.25c3 0 4.75 1.25 4.75 3.1 0 1.1-.4 1.6-1 2.3-1.35.75-1.35 2.25.25 3 1 .45 1.75 1.35 1.75 2.7 0 2.4-2.4 3.9-5.75 3.9s-5.75-1.5-5.75-3.9c0-1.35.75-2.25 1.75-2.7 1.6-.75 1.6-2.25.25-3-.6-.7-1-1.2-1-2.3 0-1.85 1.75-3.1 4.75-3.1z r=.3 held
-  line 12 2.5 12 7.25 line w=1.4 held
-  line 9.25 2.5 14.75 2.5 line held
-  line 12 22.25 12 24.75 line held
-  line 9.75 19 14.25 19 held
-  line 2.5 15.25 21.5 12.75 line only=outline
-  key x 0:0 .35:2.5:sine .7:-2.5:sine 1:0:sine
-  key y 0:0 .35:-.33:sine .7:.33:sine 1:0:sine
-  line 2.5 15.25 21.5 12.75 line only=duo
-  key x 0:0 .35:2.5:sine .7:-2.5:sine 1:0:sine
-  key y 0:0 .35:-.33:sine .7:.33:sine 1:0:sine
-  line 2.5 15.25 21.5 12.75 line over only=filled
-  key x 0:0 .35:2.5:sine .7:-2.5:sine 1:0:sine
-  key y 0:0 .35:-.33:sine .7:.33:sine 1:0:sine
+  motion 1800
+  path M12 6.75c3.25 0 4.75 1.1 4.75 3 0 1-.5 1.6-1.1 2.3-1 1-.9 2.2.3 2.9 1.2.6 2 1.6 2 3 0 2.5-2.4 3.8-5.95 3.8s-5.95-1.3-5.95-3.8c0-1.4.8-2.4 2-3 1.2-.7 1.3-1.9.3-2.9-.6-.7-1.1-1.3-1.1-2.3 0-1.9 1.5-3 4.75-3z r=.3 held
+  line 12 .75 12 6.75 line w=1.6 held
+  line 9.25 .5 14.75 .5 line held
+  line 12 21.75 12 24.5 line held
+  line 12 9.5 12 18.75
+  play vibrate by=.5
+  path M9.1 16c-.4.9.1 1.3-.3 2.2 held
+  path M14.9 16c.4.9-.1 1.3.3 2.2 held
 
 icon sitar in=music tags=india,raga,classical,gourd,strings fit=auto
   motion 1500
@@ -140,28 +136,26 @@ icon pipa in=music tags=chinese-lute,china,pear,four-string,traditional fit=auto
 
 icon erhu in=music tags=china,chinese-violin,two-string,spike-fiddle,bow fit=auto
   motion 2600
-  rect 8.25 16.25 7.5 5.75 1.5 held
-  path M12 16.25V3.75c0-2 2.75-2 2.75-.25 line w=1.2 held
-  line 7.75 4 12 4 line w=1.2 held
-  line 7.75 7.25 12 7.25 line w=1.2 held
-  path M3 14.25L20.75 11 line over
-  key x 0:0 .35:2.25:sine .7:-2.25:sine 1:0:sine
-  key y 0:0 .35:-.41:sine .7:.41:sine 1:0:sine
+  path M9 16.5H15L17.5 20 15 23.5H9L6.5 20z r=.75 held
+  dot 12 20 1.4 held
+  path M12 16.5V2C12 -1 15.75 -1 15.75 1.75 line w=1.5 held
+  line 6 2.5 12 3.5 line w=1.7 held
+  line 6 6.75 12 7.75 line w=1.7 held
+  line 2.5 14 21.5 10.5 line
+  key x 0:0 .35:2:sine .7:-2:sine 1:0:sine
+  key y 0:0 .35:-.37:sine .7:.37:sine 1:0:sine
 
 icon hurdy-gurdy in=music tags=medieval,folk,crank,wheel-fiddle,drone fit=auto
   motion 1600
-  path M11 6.75c3 0 4 1.75 6.5 1.75h3.75V15H17.5c-2.5 0-3.5 1.75-6.5 1.75-3 0-4.75-2-4.75-5s1.75-5 4.75-5z r=.75 held
-  line 11 9.75 11 13.75 held
-  line 14.75 11.75 21.25 11.75 held
-  line 3 11.75 6.25 11.75 line held
-  line 16 15 16 18.25 line w=1.4
-  key y 0:0 .1:-1:out .25:-1 .35:0:sine 1:0
-  line 19.25 15 19.25 18.25 line w=1.4
-  key y 0:0 .4:0 .5:-1:out .7:-1 .8:0:sine 1:0
-  line 3 11.75 3 6.75 line
-  key tall 0:1 .25:0:fall .5:-1:throw .75:0:fall 1:1:throw about=3,11.75
-  dot 3 6.25 1.4
+  path M8.75 5.75C10.75 5.75 11 8 12 8S13 7 14 7C15.75 7 15.5 10.25 17 10.25H22.5V13.75H17C15.5 13.75 15.75 17 14 17S13 16 12 16 10.75 18.25 8.75 18.25C6.5 18.25 5 15.5 5 12S6.5 5.75 8.75 5.75z held
+  line 8.75 9.25 8.75 14.75 held
+  line 12.25 12 17 12 held
+  path M5 12H2 line held
+  line 2 12 2 7 line
+  key tall 0:1 .25:0:fall .5:-1:throw .75:0:fall 1:1:throw about=2,12
+  dot 2 6.5 1.5
   key y 0:0 .25:5.5:fall .5:11:throw .75:5.5:fall 1:0:throw
+  path M18.5 10.25V8M21.75 10.25V8M18.5 13.75V16M21.75 13.75V16 line w=1.3 held
 
 icon hammered-dulcimer in=music tags=santur,cimbalom,yangqin,hammers,zither fit=auto
   motion 1400
@@ -242,13 +236,19 @@ icon guitar-headstock in=music tags=machine-heads,tuning-pegs,tuners,tune,neck f
 
 icon fretboard in=music tags=guitar-neck,frets,chord,fingering,finger-position fit=auto
   motion 2400
-  path M6 2.75H18V21.25H6z r=2
-  line 6 9 18 9
-  line 6 15 18 15
-  dot 9.5 5.9 1.3
-  key y 0:0 .3:0 .4:6.1:sine .75:6.1 .83:0:sine 1:0
-  dot 14.5 18.1 1.3
-  key y 0:0 .3:0 .4:-6.1:sine .75:-6.1 .83:0:sine 1:0
+  path M7.5 -3.5H16.5L17.5 27.5H6.5z r=1.25 turn=45 held
+  line 7.25 2.5 16.75 2.5 turn=45 held
+  line 7 9.75 17 9.75 turn=45 held
+  line 7 16.25 17 16.25 turn=45 held
+  line 6.75 22.25 17.25 22.25 turn=45 held
+  dot 12 6.1 1.4 turn=45
+  key scale 0:1 .1:1.3:out .25:1:sine 1:1
+  dot 12 13 1.4 turn=45
+  key scale 0:1 .25:1 .35:1.3:out .5:1:sine 1:1
+  dot 9.6 19.25 1.2 turn=45
+  key scale 0:1 .5:1 .6:1.3:out .75:1:sine 1:1
+  dot 14.4 19.25 1.2 turn=45
+  key scale 0:1 .5:1 .6:1.3:out .75:1:sine 1:1
 
 icon guitar-pick in=music tags=plectrum,strum,pluck,flatpick,guitarist fit=auto
   motion 1500
@@ -295,24 +295,31 @@ icon grand-piano in=music tags=concert,keyboard,baby-grand,recital,classical fit
 
 icon upright-piano in=music tags=keyboard,parlour,saloon,practice,instrument fit=auto
   motion 1600
-  path M4.5 10.25V4.5a1.75 1.75 0 0 1 1.75-1.75h11.5a1.75 1.75 0 0 1 1.75 1.75V10.25h1.75v4.5H19.5v6.5H4.5v-6.5H2.75v-4.5z r=.75 held
-  line 4.5 10.25 19.5 10.25 held
-  line 4.5 14.75 19.5 14.75 held
-  line 7.5 10.25 7.5 12.25
-  key tall 0:1 .1:1.6:out .25:1.6 .35:1:sine 1:1 about=top
-  line 12 10.25 12 12.25
-  key tall 0:1 .25:1 .35:1.6:out .5:1.6 .6:1:sine 1:1 about=top
-  line 16.5 10.25 16.5 12.25
-  key tall 0:1 .5:1 .6:1.6:out .75:1.6 .85:1:sine 1:1 about=top
-  line 9.75 6.5 14.25 6.5 held
+  rect 2.5 1.75 19 2.25 .8 full w=0 held
+  path M4 3H20V21.25H4z r=.75 held
+  path M8.5 8.75V6.25L12 7 15.5 6.25V8.75 r=.3 held
+  path M2.75 11.5H21.25V16H2.75z only=outline,duo r=1 held
+  path M2 12H22V16H2z hole only=filled w=0 held
+  rect 6 11.5 1.75 2.75 .4 full w=0
+  key tall 0:1 .1:1.3:out .25:1.3 .35:1:sine 1:1 about=top
+  rect 9.4 11.5 1.75 2.75 .4 full w=0
+  key tall 0:1 .25:1 .35:1.3:out .5:1.3 .6:1:sine 1:1 about=top
+  rect 12.8 11.5 1.75 2.75 .4 full w=0
+  key tall 0:1 .5:1 .6:1.3:out .75:1.3 .85:1:sine 1:1 about=top
+  rect 16.2 11.5 1.75 2.75 .4 full w=0 held
 
 icon piano-pedals in=music tags=sustain,damper,soft-pedal,sostenuto,foot fit=auto
   motion 1800
-  rect 2.75 3.75 18.5 4.75 1.75 held
-  path M5 8.5h1.5L8 16.5a2.35 2.35 0 0 1-4.5 0z full held
-  path M11.25 8.5h1.5L14.25 16.5a2.35 2.35 0 0 1-4.5 0z full held
-  path M17.5 8.5h1.5L20.5 16.5a2.35 2.35 0 0 1-4.5 0z full
-  key tall 0:1 .15:.72:sine .55:.72 .7:1.05:sine .78:1:sine 1:1 about=18.25,8.5
+  path M7 2.25C11.5 4.25 5.5 6.75 9 9.75M17 2.25C12.5 4.25 18.5 6.75 15 9.75 line held
+  line 4 2.25 20 2.25 line w=1.3 held
+  rect 2.75 9.75 18.5 3.5 1.25 full held
+  path M5.75 13.25V17M12 13.25V17 line held
+  ellipse 5.75 18.5 2.1 3 full w=0 held
+  ellipse 12 18.5 2.1 3 full w=0 held
+  line 18.25 13.25 18.25 17 line
+  key tall 0:1 .15:.55:sine .55:.55 .7:1.05:sine .78:1:sine 1:1 about=18.25,13.25
+  ellipse 18.25 18.5 2.1 3 full w=0
+  key y 0:0 .15:-1.6:sine .55:-1.6 .7:.2:sine .78:0:sine 1:0
 
 icon piano-bench in=music tags=stool,seat,tufted,keyboard,pianist fit=auto
   motion 2400
@@ -325,27 +332,31 @@ icon piano-bench in=music tags=stool,seat,tufted,keyboard,pianist fit=auto
 
 icon barrel-organ in=music tags=street-organ,organ-grinder,crank,fairground,busker fit=auto
   motion 1800
-  rect 2.75 3.75 14.5 12.5 2 held
-  line 6.4 7.25 6.4 12.75 held
-  line 10 7.25 10 11.5 held
-  line 13.6 7.25 13.6 12.75 held
-  circle 6.25 19 2.25 full over held
-  circle 13.75 19 2.25 full over held
-  line 17.25 10.5 20.5 10.5 line held
-  line 20.5 10.5 20.5 6.5 line
-  key tall 0:1 .25:0:fall .5:-1:throw .75:0:fall 1:1:throw about=20.5,10.5
-  dot 20.5 6 1.3
+  rect 3.5 6 2.25 4.5 .6 full w=0 held
+  rect 7 3.75 2.25 6.75 .6 full w=0 held
+  rect 10.5 1.5 2.25 9 .6 full w=0 held
+  rect 14 3.75 2.25 6.75 .6 full w=0 held
+  rect 2.25 10 15.25 7.75 1.5 held
+  line 6.5 13.25 13.25 13.25 held
+  circle 5 19.75 2.25 body over held
+  circle 14.75 19.75 2.25 body over held
+  line 17.5 13.5 21 13.5 line held
+  line 21 13.5 21 9.5 line
+  key tall 0:1 .25:0:fall .5:-1:throw .75:0:fall 1:1:throw about=21,13.5
+  dot 21 9 1.4
   key y 0:0 .25:4.5:fall .5:9:throw .75:4.5:fall 1:0:throw
 
 icon piano-hammer in=music tags=action,felt,string,mechanism,strike fit=auto
   motion 1400
-  line 2.75 4.5 21.25 4.5 line
-  key y 0:0 .4:0 .43:-1:out .5:.8:sine .57:-.6:sine .64:.4:sine .72:0:sine 1:0
-  path M14.5 13.5C14.5 10.5 15.75 8.5 17.25 8.5S20 10.5 20 13.5z r=.5
-  key turn 0:0 .28:8:sine .41:-11:fall .55:0:out 1:0 about=3.75,20
-  path M17.25 13.5V17L3.75 20 line r=1
-  key turn 0:0 .28:8:sine .41:-11:fall .55:0:out 1:0 about=3.75,20
-  dot 3.75 20 1.5 held
+  line 21.25 2 21.25 22 line
+  key x 0:0 .4:0 .43:1:out .5:-.8:sine .57:.6:sine .64:-.4:sine .72:0:sine 1:0
+  line 5.5 11 7.75 20.5 line w=1.4
+  key turn 0:0 .28:-8:sine .41:16:fall .55:0:out 1:0 about=7.75,20.5
+  rect 2.75 5 8.5 5.75 1
+  key turn 0:0 .28:-8:sine .41:16:fall .55:0:out 1:0 about=7.75,20.5
+  path M9.25 3.25H11.5C14.75 3.25 16.75 5.5 16.75 7.9S14.75 12.5 11.5 12.5H9.25z full r=1 w=.6
+  key turn 0:0 .28:-8:sine .41:16:fall .55:0:out 1:0 about=7.75,20.5
+  dot 7.75 20.5 1.75 held
 
 icon flute in=music tags=woodwind,concert-flute,flautist,orchestra,silver fit=auto
   motion 1800
@@ -517,29 +528,35 @@ icon bagpipes in=music tags=scotland,highland,piper,tartan,drones fit=auto
 
 icon bassoon in=music tags=woodwind,double-reed,bass,orchestra,fagott fit=auto
   motion 1800
-  path M12.5 1h3V9H17v12.25a2 2 0 0 1-2 2h-1.5a2 2 0 0 1-2-2V9h1z r=.6 held
-  path M11.5 12H9.5C7.5 12 7.75 6.5 5.5 6.5H4 line held
-  line 17 12.5 19.5 12.5 line
-  key x 0:0 .08:-.9:out .2:-.9 .3:0:sine 1:0
-  line 17 16 19.5 16 line
-  key x 0:0 .25:0 .33:-.9:out .45:-.9 .55:0:sine 1:0
-  line 11.5 14.5 17 14.5 held
+  path M12.5 -6h3.75V26a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V7.5H12.5z r=.6 turn=35 held
+  line 12.5 -1.75 16.25 -1.75 turn=35 held
+  line 9 20 16.25 20 turn=35 held
+  path M10.75 7.5V5C10.75 1 6.75 .5 5.5 3.25S2.5 6 1.25 4 line turn=35 held
+  line 16.25 5.5 19.5 5.5 line turn=35
+  key x 0:0 .08:-.8:out .2:-.8 .3:0:sine 1:0
+  line 16.25 9.5 19.5 9.5 line turn=35
+  key x 0:0 .25:0 .33:-.8:out .45:-.8 .55:0:sine 1:0
+  line 16.25 13.5 19.5 13.5 line turn=35
+  key x 0:0 .45:0 .53:-.8:out .65:-.8 .75:0:sine 1:0
 
 icon guitar-case in=music tags=hard-case,gig,travel,musician,carry fit=auto
   motion 2200
-  path M10.75 2.75h2.5a1.75 1.75 0 0 1 1.75 1.75V8c2 .5 2.75 1.5 2.75 3 0 1.25-.75 1.75-.75 2.75 0 1.25 2 1.75 2 4.25 0 2.75-2.75 4.25-7 4.25s-7-1.5-7-4.25c0-2.5 2-3 2-4.25 0-1-.75-1.5-.75-2.75 0-1.5.75-2.5 2.75-3V4.5a1.75 1.75 0 0 1 1.75-1.75z held
-  path M17 13.75h2.5c1 0 1.5-.5 1.5-1.5s-.5-1.5-1.5-1.5H17.75 line held
-  rect 4.25 17.25 4 2.25 .5 full
-  key wide 0:1 .12:-1:out .7:-1 .82:1:in 1:1 about=5,18.4
-  rect 15.75 17.25 4.25 2.25 .5 full
-  key wide 0:1 .1:1 .22:-1:out .7:-1 .82:1:in 1:1 about=19,18.4
+  path M7 8.25C9.25 8.25 9.5 10 11 10S12.25 9 13.75 9C15.25 9 15.25 11.75 17 11.75H21A1.5 1.5 0 0 1 22.5 13.25V15.75A1.5 1.5 0 0 1 21 17.25H17C15.25 17.25 15.25 20 13.75 20S12.25 19 11 19 9.25 20.75 7 20.75C3.75 20.75 1.5 18 1.5 14.5S3.75 8.25 7 8.25z held
+  path M8.75 8.75V6.5A1.5 1.5 0 0 1 10.25 5H12.5A1.5 1.5 0 0 1 14 6.5V9 line held
+  line 1.5 14.5 22.5 14.5 held
+  rect 5.75 14.5 2 2.75 .6 full
+  key tall 0:1 .12:-1:out .7:-1 .82:1:in 1:1 about=6.75,14.5
+  rect 13 14.5 2 2.75 .6 full
+  key tall 0:1 .1:1 .22:-1:out .7:-1 .82:1:in 1:1 about=14,14.5
 
 icon kazoo in=music tags=buzz,hum,toy,party,membrane fit=auto
   motion 1400
-  path M2.75 11.5C5.5 9.25 9.5 9.25 13 10L21.25 11.75V14.25L13 16C9.5 16.75 5.5 16.75 2.75 14.5z r=.75 held
-  rect 7.25 5.25 5.5 4 1.25 full held
-  path M8 2.25C9.25 1.25 10.75 3.25 12 2.25 line
+  path M7.5 25.5C7 20 7 15 8 10L10.25 -.5H13.75L16 10C17 15 17 20 16.5 25.5C14 26.5 10 26.5 7.5 25.5z r=.75 turn=45 held
+  circle 12 12.5 5 body over turn=45 held
+  circle 12 12.5 1.75 full w=0 turn=45
   play vibrate by=.7
+  path M8.75 -3.5C10.75 -5 13.25 -5 15.25 -3.5 line turn=45
+  play radiate by=.6 about=20,4
 
 icon slide-whistle in=music tags=swanee,piston-flute,cartoon,toy,glissando fit=auto
   motion 2000
@@ -822,12 +839,14 @@ icon tubular-bells in=music tags=chimes,orchestral,hammer,tubes,percussion fit=a
 
 icon cabasa in=music tags=afuche,beads,shaker,latin,percussion fit=auto
   motion 1300
-  rect 3 2.75 18 11 2.25 held
-  dot 6.75 6.25 1 repeat=4 step=3.5,0
-  key x 0:0 .15:1:sine .4:-1:sine .6:1:sine .8:0:sine 1:0
-  dot 6.75 10.25 1 repeat=4 step=3.5,0
-  key x 0:0 .15:-1:sine .4:1:sine .6:-1:sine .8:0:sine 1:0
-  line 12 13.75 12 21.5 line w=2 held
+  rect 3.25 .25 17.5 2.75 1.1 full w=0 turn=35 held
+  path M4.75 3H19.25V14.25H4.75z turn=35 held
+  rect 3.25 14.25 17.5 2.75 1.1 full w=0 turn=35 held
+  dot 7.8 6.75 1 turn=35 repeat=4 step=2.29,1.6
+  key turn 0:0 .15:5:sine .4:-5:sine .6:5:sine .8:0:sine 1:0 about=14,9
+  dot 7.8 10.6 1 turn=35 repeat=4 step=2.29,1.6
+  key turn 0:0 .15:5:sine .4:-5:sine .6:5:sine .8:0:sine 1:0 about=14,9
+  path M10.75 16.5H13.25L14 24a2 2 0 0 1-4 0z full turn=35 held
 
 icon shekere in=music tags=gourd,beads,african,net,rattle fit=auto
   motion 1400
@@ -970,24 +989,26 @@ icon glass-harp in=music tags=wine-glasses,rim,water,crystal,ringing fit=auto
 
 icon theremin in=music tags=electronic,antenna,no-touch,eerie,sci-fi fit=auto
   motion 2200
-  rect 6.25 11.5 13 6.5 1.75 held
-  line 16.5 11.5 16.5 2.75 line held
-  path M6.25 14.75H4.25a2.25 2.25 0 1 1 0-4.5 line held
-  line 9.5 14.75 12.5 14.75 held
-  dot 16 14.75 1 held
-  line 12.75 18 12.75 21.75 line held
-  path M12.25 3.5C13.25 5 13.25 7 12.25 8.5 line
-  play radiate by=.6 about=17,6
-  path M20.75 3.5C19.75 5 19.75 7 20.75 8.5 line
-  play radiate by=.6 about=16,6
+  rect 8.25 10.5 13 5.5 1.5 held
+  path M8.25 11.75H3.75a1.5 1.5 0 0 0 0 3H8.25 line held
+  line 18 10.5 18 1.5 line held
+  line 11.5 13.25 14.5 13.25 held
+  path M14.5 16V22.25M10.25 22.25H18.75 line held
+  path M15 2.5C14 4 14 6 15 7.5 line
+  play radiate by=.6 about=18,5
+  path M21 2.5C22 4 22 6 21 7.5 line
+  play radiate by=.6 about=18,5
 
 icon dhol in=music tags=bhangra,punjab,barrel-drum,india,dholak fit=auto
   motion 1500
-  path M3.5 8.5C7.5 6.25 13.5 6.25 17.5 8.5V18.5C13.5 20.75 7.5 20.75 3.5 18.5z r=1 held
-  path M4 8.25C5 1.5 16 1.5 17 8.25 line held
-  path M7 10.5L9.25 16.5 11.75 10.5 14 16.5 r=.3 held
-  path M23 4.5C23 8 22 10.5 20.25 12.5 line
-  play strike by=-12 about=23,4.5
+  path M3.75 9C8.5 6 13.5 6 18.25 9V18C13.5 21 8.5 21 3.75 18z only=outline,duo turn=-18 about=11,13.5 held
+  path M5.5 8C9 6.25 13 6.25 16.5 8V19C13 20.75 9 20.75 5.5 19z only=filled turn=-18 about=11,13.5 held
+  path M3.75 18L7.4 7.25 11 19.75 14.6 7.25 18.25 18 only=outline,duo r=.3 turn=-18 about=11,13.5 held
+  path M7 17L9 10 11 17 13 10 15 17 only=filled r=.3 turn=-18 about=11,13.5 held
+  rect 1.75 8 2.5 11 1 full w=0 turn=-18 about=11,13.5 held
+  rect 17.75 8 2.5 11 1 full w=0 turn=-18 about=11,13.5 held
+  path M16 1.25C19.5 .75 22 2.5 22.75 6.25 line w=1.2
+  play strike by=-16 about=16,1.25
 
 icon slit-drum in=music tags=log-drum,teponaztli,tongue-drum,wooden,percussion fit=auto
   motion 1400
@@ -1065,14 +1086,15 @@ icon feather-fan in=music tags=burlesque,ostrich,plume,showgirl,dance fit=auto
 
 icon busker-hat in=music tags=street-music,tips,coins,donation,performer fit=auto
   motion 2000
-  path M6 13.5L7.25 19.75a2 2 0 0 0 2 1.5h5.5a2 2 0 0 0 2-1.5L18 13.5z held
-  ellipse 12 13 9.25 2.75 over held
-  circle 14 5.5 2.5 inside=0,0,24,13
-  key y 0:0 .3:10.5:fall .5:10.5 .51:0:hold 1:0
-  key fade 0:1 .5:1 .51:0:hold .6:0 .75:1 1:1
-  circle 8.5 3.5 1.75 full inside=0,0,24,13
-  key y 0:0 .1:0 .4:12:fall .5:12 .51:0:hold 1:0
+  path M6.75 12.25L5.5 21C8.5 22.5 15.5 22.5 18.5 21L17.25 12.25z body r=.75 held
+  path M6.3 15.75C9 16.75 15 16.75 17.75 15.75 held
+  path M1.75 9C4 11.25 7.5 12 12 12S20 11.25 22.25 9 line w=1.8 held
+  circle 15 4.5 2.5 body inside=0,0,24,11.5
+  key y 0:0 .1:0 .4:9.75:fall .5:9.75 .51:0:hold 1:0
   key fade 0:1 .5:1 .51:0:hold .65:0 .8:1 1:1
+  circle 9.25 6.25 1.6 full w=0 inside=0,0,24,11.5
+  key y 0:0 .22:7:fall .5:7 .51:0:hold 1:0
+  key fade 0:1 .5:1 .51:0:hold .6:0 .75:1 1:1
 
 icon music-stand in=music tags=orchestra,score,lectern,tripod,sheet-holder fit=auto
   motion 2600

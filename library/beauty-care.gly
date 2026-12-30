@@ -106,16 +106,19 @@ icon makeup-sponge in=beauty tags=beauty-sponge,blender,foundation,teardrop,dab 
 
 icon powder-puff in=beauty tags=face-powder,talc,makeup,loose-powder,cosmetics fit=auto
   motion 2000
-  circle 10.5 13 8
-  key x 0:0 .16:-.8:sine .28:.6:in .4:0:out 1:0
-  key wide 0:1 .2:1 .28:.92:in .4:1:out 1:1 about=18.5,13
-  path M10.5 13L5.75 10.25V15.75z full r=.75 w=.75 mirror=10.5
-  key x 0:0 .16:-.8:sine .28:.6:in .4:0:out 1:0
-  dot 18.75 4 1
+  dot 12 2.75 1.9
+  key y 0:0 .16:-.8:sine .28:1:in .4:0:out 1:0
+  path M7.5 7.5C7.5 5.25 9.5 4.25 12 4.25S16.5 5.25 16.5 7.5z full r=.5 w=.6
+  key y 0:0 .16:-.8:sine .28:1:in .4:0:out 1:0
+  path M6.25 7.5A3 3 0 0 0 3.75 12.25A2.75 2.75 0 0 0 7.5 15.5A3 3 0 0 0 12 16.25A3 3 0 0 0 16.5 15.5A2.75 2.75 0 0 0 20.25 12.25A3 3 0 0 0 17.75 7.5z
+  key y 0:0 .16:-.8:sine .28:1:in .4:0:out 1:0
+  line 7.5 9 16.5 9 cut only=filled
+  key y 0:0 .16:-.8:sine .28:1:in .4:0:out 1:0
+  dot 6.25 19.5 1.1
   play burst by=1.4 during=.28,.85
-  dot 21.5 8.25 1
+  dot 12 20.75 1.1
   play burst by=1.4 during=.3,.8
-  dot 14.5 2.75 1
+  dot 17.75 19.5 1.1
   play burst by=1.4 during=.32,.9
 
 icon compact-powder in=beauty tags=makeup,mirror,pressed-powder,face,compact fit=auto
@@ -294,12 +297,11 @@ icon blusher in=beauty tags=blush,rouge,cheek,makeup,brush fit=auto
 
 icon nail-clippers in=beauty tags=nail-cutter,trim,manicure,nails,grooming fit=auto
   motion 1700
-  path M21.25 15.75L6.5 11.25L3.25 14 line r=.75
-  key turn 0:0 .15:1:sine .3:-4.5:in .42:-4.5 .6:0:out 1:0 about=21.25,15.75
-  path M21.25 15.75L6.5 20.25L3.25 17.5 line r=.75 held
-  line 9 19.5 9 6.75 line held
-  path M9 6.75L20 4 line w=1.7
-  key turn 0:0 .15:-4:sine .3:16:in .42:16 .6:0:out 1:0 about=9,6.75
+  path M7.5 2.5C10.5 4.75 13.5 4.75 16.5 2.5L15.75 8V21.5a2 2 0 0 1-2 2h-3.5a2 2 0 0 1-2-2V8z r=.6 turn=35 held
+  path M10.75 8.5H13.25L13 19H11z full r=.5 turn=35
+  key tall 0:1 .15:1:sine .3:.75:in .42:.75 .6:1:out 1:1
+  path M9 -1C10.75 .25 13.25 .25 15 -1 line turn=35
+  play burst by=2 during=.3,.8
 
 icon painted-nail in=beauty tags=fingernail,manicure,nail-varnish,finger,brush fit=auto
   motion 2400
@@ -462,14 +464,16 @@ icon facial in=beauty tags=spa,cucumber,face-treatment,towel,relax fit=auto
 
 icon cleansing-brush in=beauty tags=sonic,face-brush,silicone,skincare,cleanser fit=auto
   motion 1600
-  path M12 2.75C16.75 2.75 19.5 5.75 19.5 9.5C19.5 13 17.25 14.5 16.5 17.25S14.75 21.25 12 21.25S8.25 20 7.5 17.25S4.5 13 4.5 9.5C4.5 5.75 7.25 2.75 12 2.75z
+  circle 15.15 7.5 6.75 held
+  dot 15.15 7.5 1.1
   play vibrate by=.4
-  dot 8.25 7 1 repeat=3 step=3.75,0
+  dot 15.15 3.75 1.1 about=15.15,7.5 repeat=6
   play vibrate by=.4
-  dot 8.25 10.5 1 repeat=3 step=3.75,0
-  play vibrate by=.4
-  dot 10.1 14 1 repeat=2 step=3.75,0
-  play vibrate by=.4
+  path M9.5 13H14.5V22a2.25 2.25 0 0 1-2.25 2.25h-.5a2.25 2.25 0 0 1-2.25-2.25z full turn=35 held
+  dot 2.75 8.5 1.4
+  play rise by=0,-2
+  dot 6 4.5 1.1
+  play rise by=0,-2 delay=.4
 
 icon uv-protection in=beauty tags=spf,sun-shield,sunscreen,skincare,block fit=auto
   motion 2800
@@ -552,14 +556,14 @@ icon hair-dryer in=beauty tags=blow-dryer,hairdryer,blow-dry,styling,salon fit=a
 
 icon hooded-dryer in=beauty tags=salon,hair-dryer,perm,hood,chair fit=auto
   motion 1800
-  path M3 9.25V8.5A5.75 5.75 0 0 1 8.75 2.75h.5A5.75 5.75 0 0 1 15 8.5V9.25z held
-  path M14.5 6H18.5A1.5 1.5 0 0 1 20 7.5V16 line held
-  rect 6 16 15 3 1.25 full w=0 held
-  line 13.5 18.5 13.5 21.25 held
-  line 9.5 21.25 17.5 21.25 held
-  line 6.25 11.75 6.25 13.25
+  path M17 7H21.25V22 line r=1.5 held
+  path M2 11A8 8 0 0 1 18 11V12.25H2z r=.75 held
+  line 2.4 8.5 17.6 8.5 held
+  path M6.5 12.25V13a3.5 3.5 0 0 0 7 0V12.25 body held
+  path M3 22C3 20 5.75 19.25 10 19.25S17 20 17 22z full r=.5 held
+  line 3.25 14.75 3.25 16.75
   play stream by=0,1.25
-  line 11.75 11.75 11.75 13.25
+  line 16.75 14.75 16.75 16.75
   play stream by=0,1.25 delay=.4
 
 icon flat-iron in=beauty tags=hair-straightener,straighten,styling,hair,heat fit=auto
@@ -702,13 +706,16 @@ icon electric-shaver in=beauty tags=foil-shaver,razor,beard,cordless,shave fit=a
 
 icon rotary-shaver in=beauty tags=electric-razor,three-head,shaving,beard,grooming fit=auto
   motion 1600
-  path M12 2.5C17.5 2.5 20.75 5.75 20.75 10C20.75 14 16 14.75 16 18.25V19a2.25 2.25 0 0 1-2.25 2.25h-3.5A2.25 2.25 0 0 1 8 19V18.25C8 14.75 3.25 14 3.25 10C3.25 5.75 6.5 2.5 12 2.5z held
-  circle 12 6.5 1.75 full w=0
-  play vibrate by=.4
-  circle 8 11 1.75 full w=0
-  play vibrate by=.4 delay=.05
-  circle 16 11 1.75 full w=0
-  play vibrate by=.4 delay=.1
+  path M8.75 13.5H15.25L14.5 21a1.75 1.75 0 0 1-1.75 1.5h-1.5A1.75 1.75 0 0 1 9.5 21z full r=.5 held
+  circle 7.6 6.25 3.9 body over held
+  circle 16.4 6.25 3.9 body over held
+  circle 12 13.25 3.9 body over held
+  dot 7.6 6.25 1.4
+  play vibrate by=.5
+  dot 16.4 6.25 1.4
+  play vibrate by=.5 delay=.05
+  dot 12 13.25 1.4
+  play vibrate by=.5 delay=.1
 
 icon hair-clippers in=beauty tags=clipper,trimmer,barber,buzz-cut,fade fit=auto
   motion 1500
