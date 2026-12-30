@@ -114,7 +114,9 @@ icon heart-pulse in=health tags=cardio,ecg,heartbeat
 icon pulse in=health tags=ecg,heartbeat,vital
   motion 1800
   line 2.75 12.5 6.5 12.5 9.25 4 14.25 20 17 12.5 21.25 12.5 r=.75
-  key draw 0:0 .45:1 .6:1 1:2 ease=linear
+  key draw 0:1 .5:2 .97:2 1:1:hold ease=linear
+  line 2.75 12.5 6.5 12.5 9.25 4 14.25 20 17 12.5 21.25 12.5 r=.75
+  key draw 0:0 .14:0 .64:1 1:1 ease=linear
 
 icon heart-monitor in=health tags=ecg,vitals,screen,uptime,health,status,observability,monitoring
   motion 1800
@@ -185,20 +187,18 @@ icon eye-chart in=health tags=vision,optometry,exam
 
 icon tooth in=health tags=dental,dentist,molar
   motion 2000
-  key turn 0:0 .1:8 .24:-7 .38:4 .5:-2 .6:0 1:0 ease=sine about=12,20
   path M12 5.25c-1.5-1-3-1.75-4.5-1.75C5 3.5 3.75 5.5 3.75 8c0 2.25.9 3.5 1.4 5.25.6 2.25.6 7.5 2.85 7.5 2.5 0 1.5-6 4-6s1.5 6 4 6c2.25 0 2.25-5.25 2.85-7.5.5-1.75 1.4-3 1.4-5.25 0-2.5-1.25-4.5-3.75-4.5-1.5 0-3 .75-4.5 1.75z
   path M9.5 7.75c1.5 0 3 1 5 .5
+  key draw 0:1 .1:1 .3:2:sine .32:0:hold .4:0 .65:1:sine 1:1
 
 icon bone in=health tags=skeleton,orthopedic,calcium
-  motion 1800
-  key y 0:0 .2:-1.4:throw .4:0:fall .5:-.4:throw .6:0:fall 1:0
-  key turn 0:0 .2:-16 .4:8 .5:-3 .6:0 1:0 ease=sine about=12,12
+  motion 3000
+  key turn 0:0 .25:-8 .6:8 .85:0 1:0 ease=sine about=12,12
   path M7 10h10a2.5 2.5 0 1 1 3 2 2.5 2.5 0 1 1-3 2H7a2.5 2.5 0 1 1-3-2 2.5 2.5 0 1 1 3-2z turn=-45
 
 icon skull in=health tags=skeleton,death,head
-  motion 2000
-  key turn 0:0 .15:-10 .6:-10 .75:0 1:0 ease=sine about=12,20
-  key y 0:0 .15:0 .22:-.8 .3:0 .37:-.8 .45:0 .52:-.8 .6:0 1:0 ease=sine
+  motion 3200
+  key turn 0:0 .25:-5 .5:-5 .75:0 1:0 ease=sine about=12,20
   path M12 2.75A8.25 8.25 0 0 0 3.75 11c0 2.8 1.25 4.75 3.25 6v2.25a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V17c2-1.25 3.25-3.2 3.25-6A8.25 8.25 0 0 0 12 2.75z
   circle 8.5 11 1.9 full w=0 mirror=12
   line 12 14.25 12 15
@@ -766,17 +766,17 @@ icon biohazard in=science tags=danger,toxic,infectious
 icon gravity in=science tags=fall,physics,force
   motion 2000
   path M8 6.5c-.75-.5-1.6-.8-2.4-.8C3.8 5.7 2.75 7.2 2.75 9.2c0 2.8 1.6 5.6 3.4 5.6.8 0 1.1-.4 1.85-.4s1.05.4 1.85.4c1.8 0 3.4-2.8 3.4-5.6 0-2-1.05-3.5-2.85-3.5-.8 0-1.65.3-2.4.8z
-  key y 0:0 .15:0 .45:2.5:fall .55:1.7:throw .65:2.5:fall .9:2.5 1:0:hold
-  key fade 0:0 .08:1 .86:1 .95:0 1:0
+  key y 0:0 .12:0 .38:2.5:fall .48:1.7:throw .58:2.5:fall .86:2.5 .87:0:hold 1:0
+  key fade 0:1 .8:1 .86:0 .87:0 .94:1 1:1
   path M8 6.5c0-1.6.6-2.75 1.75-3.5 line
-  key y 0:0 .15:0 .45:2.5:fall .55:1.7:throw .65:2.5:fall .9:2.5 1:0:hold
-  key fade 0:0 .08:1 .86:1 .95:0 1:0
+  key y 0:0 .12:0 .38:2.5:fall .48:1.7:throw .58:2.5:fall .86:2.5 .87:0:hold 1:0
+  key fade 0:1 .8:1 .86:0 .87:0 .94:1 1:1
   line 18 3.5 18 13.5
-  key y 0:-1.2 .15:-1.2 .45:2.2:fall 1:2.2
-  key fade 0:0 .1:1 .5:1 .7:0 1:0
+  key y 0:0 .12:0 .38:2.2:fall .86:2.2 .87:0:hold 1:0
+  key fade 0:1 .5:1 .65:0 .87:0 .94:1 1:1
   line 15.25 10.75 18 13.5 20.75 10.75
-  key y 0:-1.2 .15:-1.2 .45:2.2:fall 1:2.2
-  key fade 0:0 .1:1 .5:1 .7:0 1:0
+  key y 0:0 .12:0 .38:2.2:fall .86:2.2 .87:0:hold 1:0
+  key fade 0:1 .5:1 .65:0 .87:0 .94:1 1:1
   path M2.75 20.75a20 20 0 0 1 18.5 0
 
 icon pendulum in=science tags=swing,physics,oscillate
@@ -853,7 +853,9 @@ icon lens in=science tags=optics,focus,refraction fit=auto
 icon wavelength in=science tags=wave,frequency,physics
   motion 2200
   path M2.75 9c1.2-7 3.4-7 4.625 0c1.2 7 3.4 7 4.625 0c1.2-7 3.4-7 4.625 0c1.2 7 3.4 7 4.625 0
-  key draw 0:0 .45:1 .6:1 1:2 ease=linear
+  key draw 0:1 .5:2 .97:2 1:1:hold ease=linear
+  path M2.75 9c1.2-7 3.4-7 4.625 0c1.2 7 3.4 7 4.625 0c1.2-7 3.4-7 4.625 0c1.2 7 3.4 7 4.625 0
+  key draw 0:0 .14:0 .64:1 1:1 ease=linear
   line 2.75 19.5 12 19.5
   line 2.75 17.5 2.75 21.5
   line 12 17.5 12 21.5
@@ -880,18 +882,18 @@ icon element in=science tags=periodic,chemistry,hydrogen
   key x 0:0 .3:11 .4:11 .75:0 1:0 ease=sine
 
 icon periodic-table in=science tags=chemistry,elements,mendeleev fit=auto
-  motion 2800
-  rect 7.5 1.5 9 10 1.25
-  key scale 0:1 .3:1 .42:1.08:out .6:1:sine 1:1
-  path M10.25 4.25V8.75M13.75 4.25V8.75M10.25 6.5H13.75
-  key scale 0:1 .3:1 .42:1.08:out .6:1:sine 1:1 about=12,6.5
-  rect 1.5 4 2.5 2.5 .4 full w=0 held
-  rect 20 4 2.5 2.5 .4 full w=0 held
-  rect 1.5 7.6 2.5 2.5 .4 full w=0 held
-  rect 20 7.6 2.5 2.5 .4 full w=0 held
-  rect 1.5 13.25 2.5 2.5 .4 full w=0 repeat=6 step=3.7,0 held
-  rect 1.5 16.85 2.5 2.5 .4 full w=0 repeat=6 step=3.7,0 held
-  rect 1.5 20.45 2.5 2.5 .4 full w=0 repeat=6 step=3.7,0 held
+  motion 3000
+  rect 1 3 1.9 1.9 .3 full w=0 held
+  rect 21 3 1.9 1.9 .3 full w=0 held
+  rect 1 5.75 1.9 1.9 .3 full w=0 repeat=2 step=2.5,0 held
+  rect 11 5.75 1.9 1.9 .3 full w=0 repeat=5 step=2.5,0 held
+  rect 1 8.5 1.9 1.9 .3 full w=0 repeat=2 step=2.5,0 held
+  rect 11 8.5 1.9 1.9 .3 full w=0 repeat=5 step=2.5,0 held
+  rect 1 11.25 1.9 1.9 .3 full w=0 repeat=9 step=2.5,0 held
+  rect 1 14 1.9 1.9 .3 full w=0 repeat=9 step=2.5,0 held
+  rect 6 18.5 1.9 1.9 .3 full w=0 repeat=7 step=2.5,0
+  key y 0:0 .2:0 .3:.8:sine .4:0:sine 1:0
+  key scale 0:1 .2:1 .3:1.15:sine .4:1:sine 1:1
 
 icon sigma in=science tags=sum,math,total
   motion 2000
@@ -909,7 +911,9 @@ icon pi in=science tags=math,constant,circle
 icon infinity in=science tags=endless,math,loop
   motion 2600
   path M12 12C10 9 8.75 7.5 7.25 7.5a4.5 4.5 0 0 0 0 9C8.75 16.5 10 15 12 12s3.25-4.5 4.75-4.5a4.5 4.5 0 0 1 0 9C15.25 16.5 14 15 12 12z line
-  key draw 0:0 .45:1 .55:1 1:2 ease=linear
+  key draw 0:1 .5:2 .97:2 1:1:hold ease=linear
+  path M12 12C10 9 8.75 7.5 7.25 7.5a4.5 4.5 0 0 0 0 9C8.75 16.5 10 15 12 12s3.25-4.5 4.75-4.5a4.5 4.5 0 0 1 0 9C15.25 16.5 14 15 12 12z line
+  key draw 0:0 .14:0 .64:1 1:1 ease=linear
 
 icon integral in=science tags=calculus,math,area
   motion 2400

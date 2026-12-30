@@ -226,7 +226,7 @@ icon laptop-lock in=devices tags=locked,secure,private,computer,notebook
 
 icon laptop-off in=devices tags=disabled,unavailable,switched-off,computer,notebook
   motion 1800
-  use laptop at=.5,-.25
+  use laptop at=.5,-.25 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -309,7 +309,7 @@ icon monitor-lock in=devices tags=locked,secure,private,screen,display
 
 icon monitor-off in=devices tags=disabled,unavailable,switched-off,screen,display
   motion 1800
-  use monitor
+  use monitor held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -734,7 +734,7 @@ icon server-lock in=devices tags=locked,secure,private,host,backend
 
 icon server-off in=devices tags=disabled,unavailable,switched-off,host,backend
   motion 1800
-  use server at=-.5,.25
+  use server at=-.5,.25 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -834,7 +834,7 @@ icon database-lock in=devices tags=locked,secure,private,storage,sql,data
 
 icon database-off in=devices tags=disabled,unavailable,switched-off,storage,sql,data
   motion 1800
-  use database
+  use database held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -995,7 +995,7 @@ icon cloud-x in=devices tags=failed,error,rejected,online,storage
 
 icon cloud-off in=devices tags=disabled,unavailable,switched-off,online,storage
   motion 1800
-  use cloud
+  use cloud held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 

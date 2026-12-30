@@ -257,7 +257,7 @@ icon snakes-and-ladders in=games tags=chutes,board-game,ladder,snake,kids
   motion 3000
   path M3.25 21L6.25 3M9.25 21L12.25 3M5.75 7H11.6M4.75 12.5H10.7M3.9 17.5H9.75 line held
   path M17.25 5.5C13.5 7.5 21 9.75 19.5 12.5S13.25 14 14.75 17.25C15.5 19 18.5 19.5 20.75 18.5 line w=1.3
-  key draw 0:0 .1:0 .45:1 .88:1 1:2:in
+  key turn 0:0 .2:7 .45:-6 .7:5 .9:0 1:0 ease=sine about=17.6,4.75
   ellipse 17.6 4.75 2.1 1.6 full w=0 held
 
 icon ludo-board in=games tags=parcheesi,pachisi,board-game,kids,race
@@ -318,7 +318,7 @@ icon crossword in=games tags=word-puzzle,newspaper,clue,letters,grid
   rect 15.55 6.35 4.6 4.6 full only=outline,duo
   rect 6.35 6.35 4.6 4.6 full only=outline,duo w=0
   use sign-pencil over at=6,6 scale=1.2
-  key x 0:0 .15:-.75 .3:.5 .45:-.5 .6:0 1:0 ease=sine
+  key x 0:0 .15:-1.5 .3:0 .45:-1.5 .6:0 1:0 ease=sine
 
 icon sudoku in=games tags=number-puzzle,logic,grid,nine,digits
   motion 2800
@@ -920,7 +920,9 @@ icon spiral-slide in=games tags=helter-skelter,playground,park,kids,tower
   path M7.25 6.25L12 1.75 16.75 6.25z full r=.5 w=.5 held
   path M9 6.5V21.25H15V6.5 body held
   path M15.5 8.25C18.5 8.75 18 10.5 15 11.25L9 12.75C5.5 13.75 5.5 16.25 9 16.5C13 16.75 18 17 21.25 21.25 line over w=1.5
-  key draw 0:0 .1:0 .5:1 .88:1 1:2:in
+  key draw 0:1 .5:2 .97:2 1:1:hold ease=linear
+  path M15.5 8.25C18.5 8.75 18 10.5 15 11.25L9 12.75C5.5 13.75 5.5 16.25 9 16.5C13 16.75 18 17 21.25 21.25 line over w=1.5
+  key draw 0:0 .14:0 .64:1 1:1 ease=linear
 
 icon monkey-bars in=games tags=playground,climbing-frame,jungle-gym,hang,overhead-ladder
   motion 2200
@@ -949,7 +951,7 @@ icon playground-roundabout in=games tags=merry-go-round,spin,park,kids,whirl fit
   path M16 6V11 line w=2.2
   key x 0:0 .25:-.75:sine .75:.75:sine 1:0:sine
   path M4 20C8 22.75 15.5 22.75 19.5 20.25M19.75 23V20H16.75 line
-  key draw 0:1 .1:2:in .12:0:hold .55:1 1:1
+  key x 0:0 .25:-1.75:sine .6:1:sine .85:0:sine 1:0
 
 icon spring-rider in=games tags=playground,rocker,bouncy,park,fish
   motion 1800
@@ -1072,7 +1074,7 @@ icon toy-phone in=games tags=play-telephone,pull-toy,rotary,toddler,wheels
   motion 2000
   path M7.5 9H16.5L19.5 17.5H4.5z r=1.5 held
   path M3.5 8.25V6a2.75 2.75 0 0 1 2.75-2.75H17.75A2.75 2.75 0 0 1 20.5 6V8.25H16.25V6.5H7.75V8.25z full r=.8 w=0 apart
-  play shake by=1
+  play ring by=7 about=12,7
   dot 10 12.25 .9 held
   dot 14 12.25 .9 held
   path M9.75 14.75H14.25 held

@@ -180,13 +180,14 @@ icon gladiator-sandal in=clothing tags=roman,lace-up,strappy,summer,antique
   key draw 0:1 .06:1 .08:0:hold .2:0 .32:1:out 1:1
 
 icon geta in=clothing tags=japanese,wooden-sandal,kimono,yukata,japan fit=auto
-  motion 1700
-  key turn 0:0 .15:-8:throw .28:0:fall .42:-8:throw .55:0:fall 1:0 about=20,20
-  path M4.5 1.5H11.5C11.5 6 14 7.75 18 8.75 21.25 9.5 21.25 12.75 18.5 12.75H6.5A2.5 2.5 0 0 1 4 10.25z full w=0
-  path M11 13C11.5 10 13 8.5 16.5 7.5 cut
-  rect 2.25 13.75 20 2.5 .75 full w=0
-  rect 5 16 3.25 5.5 .4 full w=0
-  rect 15 16 3.25 5.5 .4 full w=0
+  motion 1900
+  key turn 0:0 .15:-8:throw .28:0:fall .42:-8:throw .55:0:fall 1:0 about=21,20
+  path M1.5 14.5L8.5 7.75H22.75L16.75 14.5z r=1
+  path M4 14.5H7.75V21H4zM11.5 14.5H15.25V21H11.5z full r=.4 w=0
+  path M18 11C15.5 3.75 11.25 1.75 8.75 7.5 line only=outline,duo w=1.2
+  path M18 11C15.5 6.5 12 6.25 9.5 11.25 line only=outline,duo w=1.2
+  path M18 11C15.5 3.75 11.25 1.75 8.75 7.5 only=filled w=1.2
+  path M18 11C15.5 6.5 12 6.25 9.5 11.25 cut only=filled w=1.2
 
 icon moccasin in=clothing tags=suede,fringe,slipper,leather,soft-shoe
   motion 1900
@@ -224,11 +225,15 @@ icon bunny-slipper in=clothing tags=house-shoe,rabbit,cosy,plush,pyjama
   key turn 0:0 .2:-14 .38:10 .54:-6 .7:3 .82:0 1:0 ease=sine about=16.5,9
 
 icon fluffy-slipper in=clothing tags=mule,plush,house-shoe,cosy,fur
-  motion 1900
-  key turn 0:0 .2:7:throw .36:0:fall .46:2:throw .54:0:fall 1:0 about=4,20
-  path M2.75 9V18a2 2 0 0 0 2 2H19.25a2 2 0 0 0 2-2V16.5c0-2.5-2-4-4.25-4.75-2-.6-3.25-1.25-4-2.75z r=.5
-  line 2.75 16.75 21.25 16.75
-  path M3 10.25a2 2 0 0 1 .25-3.9 2.1 2.1 0 0 1 3.4-.6 2.2 2.2 0 0 1 3.7 0 2.1 2.1 0 0 1 3.4 1.1 2.1 2.1 0 0 1 .25 4 2.1 2.1 0 0 1-3.5.4 2.2 2.2 0 0 1-3.7-.25A2.2 2.2 0 0 1 3 10.25z over
+  motion 2200
+  path M6 1.75C8.75 1.75 10 4.25 10 7.25C10 10 9.25 12 9.25 14.5C9.25 16 9.75 17 9.75 18.5C9.75 20.75 8.25 22.25 6.25 22.25S2.75 20.75 2.75 18.5C2.75 17 3 16 2.75 14.5C2.5 12 2 10 2 7.25C2 4.25 3.25 1.75 6 1.75z
+  key y 0:0 .1:0 .25:-.75:sine .4:0:sine 1:0
+  path M2 6A2 2 0 0 1 5 5.25A2 2 0 0 1 8 5.5A2 2 0 0 1 10.25 8.25A2 2 0 0 1 9.5 11.5A2 2 0 0 1 6.5 12.5A2 2 0 0 1 3 12A2 2 0 0 1 1 9A2 2 0 0 1 2 6z full w=0
+  key y 0:0 .1:0 .25:-.75:sine .4:0:sine 1:0
+  path M18 1.75C15.25 1.75 14 4.25 14 7.25C14 10 14.75 12 14.75 14.5C14.75 16 14.25 17 14.25 18.5C14.25 20.75 15.75 22.25 17.75 22.25S21.25 20.75 21.25 18.5C21.25 17 21 16 21.25 14.5C21.5 12 22 10 22 7.25C22 4.25 20.75 1.75 18 1.75z
+  key y 0:0 .4:0 .55:-.75:sine .7:0:sine 1:0
+  path M22 6A2 2 0 0 0 19 5.25A2 2 0 0 0 16 5.5A2 2 0 0 0 13.75 8.25A2 2 0 0 0 14.5 11.5A2 2 0 0 0 17.5 12.5A2 2 0 0 0 21 12A2 2 0 0 0 23 9A2 2 0 0 0 22 6z full w=0
+  key y 0:0 .4:0 .55:-.75:sine .7:0:sine 1:0
 
 icon slingback in=clothing tags=heel,kitten-heel,pump,elegant,shoe
   motion 1900
@@ -462,6 +467,7 @@ icon bonnet in=clothing tags=baby,frill,ribbon,newborn,victorian fit=auto
   play wink during=.3,.6
   path M13.5 2a1.6 1.6 0 0 1 1.5 2.9 1.6 1.6 0 0 1-.75 3.1 1.6 1.6 0 0 1-.75 3.1 1.6 1.6 0 0 1-1 3.1 1.6 1.6 0 0 1-1.25 3L9.5 17z full over r=.3 w=0 held
   path M10.5 19.5L6.5 17.5V22.5zM10.5 19.5L14.5 17.5V22.5z full over r=.5 w=0
+  key turn 0:0 .15:10:sine .33:-8:sine .5:5:sine .65:0:sine 1:0 about=10.5,19.5
 
 icon aviator-hat in=clothing tags=pilot,goggles,flying-cap,leather,bomber
   motion 2600
@@ -663,16 +669,12 @@ icon charm-bracelet in=clothing tags=jewelry,charms,chain,wrist,gift
   key turn 0:0 .2:16 .38:-12 .56:8 .72:-3 .84:0 1:0 ease=sine about=17.75,13
 
 icon bangle in=clothing tags=bracelet,cuff,gold,wrist,jewelry fit=auto
-  motion 2200
-  use shoes-accessories-hand held
-  path M7.0 14.0C8.5 16.0 17.5 16.0 19.25 14.0 line only=outline,duo w=1.3 apart
-  key y 0:0 .2:.9:sine .4:-.5:sine .55:0:sine 1:0
-  path M7.0 14.0C8.5 16.0 17.5 16.0 19.25 14.0 line over only=filled w=1.3 apart
-  key y 0:0 .2:.9:sine .4:-.5:sine .55:0:sine 1:0
-  path M7.0 20.25C8.5 22.25 17.5 22.25 19.25 20.25 line only=outline,duo w=1.3 apart
-  key y 0:0 .3:.9:sine .5:-.5:sine .65:0:sine 1:0
-  path M7.0 20.25C8.5 22.25 17.5 22.25 19.25 20.25 line over only=filled w=1.3 apart
-  key y 0:0 .3:.9:sine .5:-.5:sine .65:0:sine 1:0
+  motion 2400
+  path M0 8H13C15 8 15.75 6.75 18 7L22.75 8.25A1.3 1.3 0 0 1 22.5 10.75L19.5 10.65 22.75 12.5A1.3 1.3 0 0 1 21.5 14.75L17.75 13.5 18.75 16.25A1.3 1.3 0 0 1 16.5 17.5L13.5 14.5H0z full r=.6 w=0 held
+  path M7 6C5.75 8.75 5.75 13.75 7 16.5 line over w=1.2
+  key x 0:0 .15:0 .35:.9:sine .6:-.4:sine .8:0:sine 1:0
+  path M11.5 6C10.25 8.75 10.25 13.75 11.5 16.5 line over w=1.2
+  key x 0:0 .15:0 .3:.9:sine .55:-.4:sine .75:0:sine 1:0
 
 icon pearl-necklace in=clothing tags=pearls,beads,jewelry,string,elegant
   motion 2200
@@ -746,13 +748,13 @@ icon brooch in=clothing tags=cameo,pin,vintage,antique,jewelry
   path M12 9l2.5 3L12 15 9.5 12z full w=0
 
 icon cufflinks in=clothing tags=cuff-link,shirt,formal,suit,mens fit=auto
-  motion 2400
-  use shoes-accessories-hand at=0,-4 held
-  path M4 15.25H21V23H4z full r=.5 w=0 held
-  rect 5.75 10 13.5 4 1 over held
-  dot 16 12 1.25
-  key scale 0:1 .3:1 .42:1.6:out .55:1:sine 1:1
-  dot 8 19 .9 cut repeat=3 step=3.25,0 held
+  motion 2600
+  path M1 6H5.75V19H1z full r=.6 w=0 held
+  rect 5.75 7.25 6.25 10.5 .5 held
+  path M14 8.5C15 8.5 15.5 7.75 17.75 8L22 9.25A1.3 1.3 0 0 1 21.75 11.75L19 11.65 22 13.25A1.3 1.3 0 0 1 20.75 15.5L17.5 14.25 18.5 17A1.3 1.3 0 0 1 16.25 18.25L14.5 16.5H14z full r=.4 w=0 held
+  dot 8.9 12.5 1.6 held
+  path M9 .25L9.7 2.05 11.5 2.75 9.7 3.45 9 5.25 8.3 3.45 6.5 2.75 8.3 2.05z full w=0
+  play twinkle
 
 icon tie-clip in=clothing tags=tie-bar,tie-pin,formal,necktie,mens
   motion 2200
@@ -915,15 +917,16 @@ icon western-buckle in=clothing tags=cowboy,belt-buckle,rodeo,trophy,oval
   path M2.75 8.5h3M2.75 15.5h3M18.25 8.5h3M18.25 15.5h3 line
   ellipse 12 12 7.5 5.75
   star 12 12.15 3 1.35 5 full r=.3
-  key turn 0:0 .18:20 .36:-14 .52:8 .66:-3 .78:0 1:0 ease=sine about=12,12.15
+  play twinkle by=.55 during=.1,.6
 
 icon closed-umbrella in=clothing tags=folded,brolly,rain,furled,walking
   motion 2100
-  key turn 0:0 .16:8 .34:-7 .52:4 .68:-2 .8:0 1:0 ease=sine about=12,20
   path M12 4.75c1.75 3 3.25 6.25 3.25 9.75L12 15.75l-3.25-1.25c0-3.5 1.5-6.75 3.25-9.75z r=.4
-  line 12 2.75 12 4.75 line
-  path M12 15.75v3.5a2 2 0 0 0 4 0 line
+  key wide 0:1 .3:1.7:sine .45:1.7 .65:.92:in .75:1:sine 1:1 about=12,12
+  line 12 2.75 12 4.75 line held
+  path M12 15.75v3.5a2 2 0 0 0 4 0 line held
   path M8.8 13L14.6 9.9
+  key wide 0:1 .3:1.7:sine .45:1.7 .65:.92:in .75:1:sine 1:1 about=12,12
 
 icon compact-umbrella in=clothing tags=folding,travel-umbrella,pocket,mini,rain
   motion 2300
@@ -1039,11 +1042,11 @@ icon sewing-needle in=clothing tags=needle,thread,eye,stitch,mending
   key draw 0:1 .1:1 .4:2:in .42:0:hold .74:1:out 1:1
 
 icon safety-pin in=clothing tags=pin,fasten,diaper,punk,clasp fit=auto
-  motion 2200
-  path M17.75 16.25H5.5A2.1 2.1 0 1 1 7.35 13.25 line held
-  path M5.4 16.25L17.75 10 line apart
-  key turn 0:0 .2:-14:out .5:-14 .65:0:in 1:0 about=5.4,16.25
-  path M17.75 7.5H20A3 3 0 0 1 23 10.5V15A3 3 0 0 1 20 18H17.75z r=1 held
+  motion 2400
+  path M18 9.25H6.5A2.75 2.75 0 0 0 6.5 14.75H7 line turn=-45 held
+  path M6.5 14.75H18 line turn=-45 apart
+  key turn 0:0 .2:14:out .5:14 .65:0:in 1:0 about=10.06,17.83
+  path M16.75 7.5H19.5C22 7.5 23.5 9.5 23.5 12S22 16.5 19.5 16.5H16.75L17.75 12z full r=.6 w=0 turn=-45 held
 
 icon sewing-pin in=clothing tags=straight-pin,ball-head,dressmaker,needle,hem
   motion 1900
@@ -1081,27 +1084,20 @@ icon thimble in=clothing tags=sewing,finger,protect,dressmaker,metal
   dot 14.5 13.25 .9
 
 icon zipper in=clothing tags=zip,slider,fastener,fly,open
-  motion 2400
-  path M10.5 11L4.5 2.75M13.5 11L19.5 2.75 line held
-  line 8.75 3.75 6.75 5.25 line held
-  line 10.75 6.5 8.75 8 line held
-  line 15.25 3.75 17.25 5.25 line held
-  line 13.25 6.5 15.25 8 line held
-  line 12 11 12 22 line held
-  line 9.5 16.75 12 16.75 line held
-  line 12 18.75 14.5 18.75 line held
-  line 9.5 20.75 12 20.75 line held
-  path M8.75 10.5H15.25L14 14.5H10z full r=.75 w=.5
-  key y 0:0 .1:0 .4:4:sine .6:4 .9:0:sine 1:0
+  motion 2600
+  path M5 1.75L9.75 7V13H12.75V14.5H9.75V19.5H12.75V22.25H1.75V1.75z full r=.4 w=0 held
+  path M19 1.75L14.25 7V15.75H11.25V18.25H14.25V22.25H22.25V1.75z full r=.4 w=0 held
+  path M7.5 3.75H16.5L15 8H9z full over r=.8 w=0 held
+  path M10.25 6.5H13.75V11A1.75 1.75 0 0 1 10.25 11z full over w=0
+  play swing by=9 about=12,7
 
 icon toggle-button in=clothing tags=duffle-toggle,horn,loop,coat,fastener fit=auto
-  motion 2100
-  path M8 5.5L3.5 8 1.75 18.5H5V22H19V18.5H22.25L20.5 8 16 5.5z r=.75 held
-  path M8 5.5C8 3 9.75 1.75 12 1.75S16 3 16 5.5L12 9z over r=.5 held
-  line 5 18.5 5 12 held mirror=12
-  rect 8.5 11 7 2.25 1.1 full over w=0
-  key turn 0:0 .2:-40:sine .42:-40 .62:5:out .72:0:sine 1:0 about=12,12.1
-  rect 8.5 17 7 2.25 1.1 full over w=0 held
+  motion 2400
+  path M12 1.25V22.75 line held
+  path M1 7.5L5.5 9V15L1 16.5zM23 7.5L18.5 9V15L23 16.5z full r=.8 w=0 held
+  path M5 10.25H16.5A1.75 1.75 0 0 1 16.5 13.75H5 line held
+  path M10.5 6.5C11 5.25 13 5.25 13.5 6.5C14.5 10 14.5 14 13.5 17.5C13 18.75 11 18.75 10.5 17.5C9.5 14 9.5 10 10.5 6.5z full over w=0
+  key turn 0:0 .2:-30:sine .42:-30 .62:4:out .72:0:sine 1:0 about=12,12
 
 icon embroidery-hoop in=clothing tags=needlework,cross-stitch,frame,craft,heart fit=auto
   motion 2600
@@ -1305,14 +1301,14 @@ icon paisley in=clothing tags=pattern,teardrop,boteh,persian,scarf-print
   dot 10.75 10.9 1.1 about=10.75,14 repeat=6
 
 icon camouflage in=clothing tags=camo,pattern,army,hunting,fabric
-  motion 2800
+  motion 2600
   rect 3.25 3.25 17.5 17.5 2.5
   path M6.25 8.5c0-2 2-2.75 3.5-2 1 .5 2.25-.25 3.25.5 1.25 1 .25 2.75-1.25 2.75-1 0-1 1.5-2.5 1.5-1.75 0-3-1-3-2.75z full w=0
-  key x 0:0 .24:.7 .5:-.5 .72:0 1:0 ease=sine
+  key scale 0:1 .1:.45:sine .3:1.1:out .4:1:sine 1:1 about=9.5,8.75
   path M14.5 11c1.25-.75 3 0 3.25 1.5.25 1.75-.75 2-.5 3.25s-1 2.25-2.25 1.75-.75-1.75-1.75-2.5c-1.25-1-.25-3.25 1.25-4z full w=0
-  key y 0:0 .28:.6 .54:-.5 .76:0 1:0 ease=sine
+  key scale 0:1 .16:1 .28:.45:sine .48:1.1:out .58:1:sine 1:1 about=15.25,14.25
   path M6.5 15c1-1 2.25-.5 3 .5s1.75 1 1.25 2.25-3 .75-3.75.25-1.25-2.25-.5-3z full w=0
-  key x 0:0 .32:-.4 .58:.6 .8:0 1:0 ease=sine
+  key scale 0:1 .34:1 .46:.45:sine .66:1.1:out .76:1:sine 1:1 about=8.25,16.5
 
 icon basketweave in=clothing tags=weave,wicker,pattern,parquet,textile
   motion 2400
@@ -1330,14 +1326,10 @@ icon basketweave in=clothing tags=weave,wicker,pattern,parquet,textile
 
 icon knit-stitch in=clothing tags=stockinette,knitting,wool,sweater,pattern
   motion 2400
-  path M7.5 20.75L3.75 16.25 line w=1.7
-  key fade 0:1 .04:1 .06:0:hold .08:0 .12:1 1:1
-  path M7.5 20.75L11.25 16.25 line w=1.7
-  key fade 0:1 .04:1 .06:0:hold .08:0 .12:1 1:1
-  path M16.5 20.75L12.75 16.25 line w=1.7
-  key fade 0:1 .04:1 .06:0:hold .18:0 .22:1 1:1
-  path M16.5 20.75L20.25 16.25 line w=1.7
-  key fade 0:1 .04:1 .06:0:hold .18:0 .22:1 1:1
+  path M7.5 20.75L3.75 16.25 line w=1.7 held
+  path M7.5 20.75L11.25 16.25 line w=1.7 held
+  path M16.5 20.75L12.75 16.25 line w=1.7 held
+  path M16.5 20.75L20.25 16.25 line w=1.7 held
   path M7.5 14.5L3.75 10 line w=1.7
   key fade 0:1 .04:1 .06:0:hold .28:0 .32:1 1:1
   path M7.5 14.5L11.25 10 line w=1.7

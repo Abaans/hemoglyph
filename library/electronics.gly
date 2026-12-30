@@ -232,7 +232,7 @@ icon quartz-crystal in=technology tags=resonator,oscillator,circuit-symbol,schem
   line 1.75 12 6.5 12
   line 6.5 7 6.5 17
   rect 9.75 4.75 4.5 14.5 1
-  play vibrate by=.7
+  play vibrate by=1.2
   line 17.5 7 17.5 17
   line 17.5 12 22.25 12
 
@@ -454,7 +454,9 @@ icon bridge-rectifier in=technology tags=ac-to-dc,diode-bridge,circuit-symbol,sc
   key x 0:0 .18:0 .3:.7:out .46:0:sine 1:0
   line 14.75 8.75 14.75 15.25
   line 6 12 9 12
+  key draw 0:1 .04:1 .16:2:in .17:0:hold .3:1:out 1:1
   line 14.75 12 18 12
+  key draw 0:1 .26:1 .4:2:in .41:0:hold .56:1:out 1:1
 
 icon antenna-symbol in=technology tags=aerial,receive,circuit-symbol,schematic,radio
   motion 2000
@@ -930,7 +932,8 @@ icon coaxial-cable in=technology tags=coax,shielded,antenna-lead,stripped,tv-cab
   key wide 0:1 .1:1 .28:.4 .4:.4 .62:1:out 1:1 about=9.75,12
   line 12.1 9.5 12.1 14.5 only=filled apart
   key fade 0:1 .1:1 .16:0 .56:0 .62:1 1:1
-  line 14.5 12 22.25 12 apart
+  line 14.5 12 22.25 12
+  key wide 0:1 .1:1 .28:1.37 .4:1.37 .62:1:out 1:1 about=22.25,12
 
 icon twisted-pair in=technology tags=network-cable,wires,lan,strands,copper
   motion 2400
