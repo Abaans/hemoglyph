@@ -196,22 +196,20 @@ icon moth-lamp in=animals tags=attracted,light,night,insect,bulb
 
 icon metamorphosis in=animals tags=life-cycle,transform,stages,butterfly,change
   motion 4000
-  use insects-butterfly at=0,-7
-  key scale 0:1 .06:1.2:out .2:1:sine 1:1
-  ellipse 19.75 12 1.75 2.4 full w=0
-  key scale 0:1 .25:1 .31:1.25:out .45:1:sine 1:1
-  dot 9.5 19.5 1.5
-  key scale 0:1 .5:1 .56:1.25:out .7:1:sine 1:1
-  dot 12 19 1.5
-  key scale 0:1 .52:1 .58:1.25:out .72:1:sine 1:1
-  dot 14.5 19.5 1.5
-  key scale 0:1 .54:1 .6:1.25:out .74:1:sine 1:1
-  path M4.25 8.75C5.75 9 6.25 10.25 6.25 11.5C6.25 13.25 5.25 14.75 4.25 15.75C3.25 14.75 2.25 13.25 2.25 11.5C2.25 10.25 2.75 9 4.25 8.75z full w=0
-  key scale 0:1 .75:1 .81:1.25:out .95:1:sine 1:1
-  arc 12 12 7.75 -52 -32 held
-  arc 12 12 7.75 32 48 held
-  arc 12 12 7.75 132 148 held
-  arc 12 12 7.75 212 232 held
+  use insects-butterfly at=0,-6.75 scale=1.2
+  key scale 0:1 .5:1 .58:1.2:out .72:1:sine 1:1
+  dot 7 20 1.75
+  key scale 0:1 .06:1.2:out .16:1:sine 1:1
+  dot 10.25 18.75 1.75
+  key scale 0:1 .03:1 .09:1.2:out .19:1:sine 1:1
+  dot 13.5 20 1.75
+  key scale 0:1 .06:1 .12:1.2:out .22:1:sine 1:1
+  circle 17 18.5 2.25 full w=0
+  key scale 0:1 .09:1 .15:1.2:out .25:1:sine 1:1
+  path M4 16.25C2.25 13.5 2.25 10.5 3.75 7.75 line
+  line 1 9.25 3.75 7.75 5 10.5 line
+  path M20 7.75C21.75 10.25 21.75 12.5 20.5 15 line
+  line 23 13.75 20.5 15 19 12.5 line
 
 icon insect-egg in=animals tags=eggs,butterfly-egg,leaf,laid,life-cycle
   motion 2600
@@ -864,15 +862,16 @@ icon stick-insect in=animals tags=walking-stick,camouflage,twig,phasmid,insect
 icon leaf-insect in=animals tags=camouflage,mimic,phyllium,walking-leaf,green
   motion 3000
   key turn 0:0 .2:4:sine .45:-4:sine .65:2:sine .8:0:sine 1:0 about=12,14
-  line 9.75 9.5 5.75 8 4.5 4.5 line r=.5 mirror=12
-  line 7 13 3.25 12.5 line mirror=12
-  line 7.75 18 4.25 20.25 line mirror=12
-  path M12 7.5C14 9.5 17.75 11.5 17.75 15C17.75 18.25 14.5 19.5 12 21.5C9.5 19.5 6.25 18.25 6.25 15C6.25 11.5 10 9.5 12 7.5z body
-  line 12 11 12 21.5
-  line 12 14.5 9.25 13
-  line 12 14.5 14.75 13
-  circle 12 5.5 2 full w=0
-  line 11 4.5 9.75 2.75 line mirror=12
+  line 9.75 8.75 7 6.5 7.25 3.25 line r=.5 mirror=12
+  line 5.8 12.4 3 11.25 1.75 14 line r=.5 mirror=12
+  line 7.5 18 4.75 18.5 4 21.5 line r=.5 mirror=12
+  path M12 7.5C16 8.75 18.5 11.25 18.5 14.25C18.5 18.25 14.5 20 12 24C9.5 20 5.5 18.25 5.5 14.25C5.5 11.25 8 8.75 12 7.5z body r=.4
+  line 12 7.5 12 24
+  line 12 14.75 15.5 11.75
+  line 12 14.75 8.5 11.75
+  line 12 19 15.5 16
+  line 12 19 8.5 16
+  circle 12 4.75 1.9 full w=0
 
 icon cockroach in=animals tags=roach,pest,insect,kitchen,infestation
   motion 1400
@@ -1232,15 +1231,26 @@ icon snail-shell in=animals tags=spiral,empty-shell,coil,garden,escargot
 
 icon snail-stem in=animals tags=climbing,plant,garden-pest,slow,grass
   motion 4000
-  line 19 21.5 19 2.5 line
-  path M19 21.25C17 20.75 16.25 19.5 16.25 17.5V8.5C16.25 6.75 17.25 5.75 19 5.75z full w=0
-  key tall 0:1 .35:.94:sine .75:1.02:sine .9:1:sine 1:1 about=19,21.25
-  circle 9.75 14 5.25 over
-  path M9.75 11a3 3 0 1 0 3 3c0-1.25-1-2-2-1.75
-  line 16.6 7.25 13.75 6 line
-  key turn 0:0 .35:-10:sine .7:8:sine .9:0:sine 1:0 about=16.6,7.25
-  line 17.5 6.25 15.5 3 line
-  key turn 0:0 .4:-10:sine .75:8:sine .9:0:sine 1:0 about=17.5,6.25
+  line 1 20.25 23 20.25 line turn=-38 held
+  path M18.5 20.25C18.75 23 20.5 24.5 23.5 24.25C23.5 21.5 21.5 20 18.5 20.25z full w=0 turn=-38 held
+  path M2.75 20.25C4 19.25 5 17.75 5.5 15.75H14c1.75 0 2.75-1 2.75-2.75V12a2 2 0 0 1 4 0V15.5c0 3-1.75 4.75-4.5 4.75z turn=-38
+  key x 0:0 .4:.6:sine .9:0:sine 1:0
+  key y 0:0 .4:-.47:sine .9:0:sine 1:0
+  circle 9 10 5.75 over turn=-38
+  key x 0:0 .4:.6:sine .9:0:sine 1:0
+  key y 0:0 .4:-.47:sine .9:0:sine 1:0
+  path M9 10.5A1.5 1.5 0 0 0 9 7.25A2.75 2.75 0 1 0 11.75 10.5 only=outline,duo turn=-38
+  key x 0:0 .4:.6:sine .9:0:sine 1:0
+  key y 0:0 .4:-.47:sine .9:0:sine 1:0
+  path M9 7.25A2.75 2.75 0 1 0 11.75 10 cut only=filled turn=-38
+  key x 0:0 .4:.6:sine .9:0:sine 1:0
+  key y 0:0 .4:-.47:sine .9:0:sine 1:0
+  path M17.5 10.5C17.4 9.25 17 8 16.25 7 turn=-38
+  key x 0:0 .4:.6:sine .9:0:sine 1:0
+  key y 0:0 .4:-.47:sine .9:0:sine 1:0
+  path M20 10.5C20.1 9.25 20.5 8 21.25 7 turn=-38
+  key x 0:0 .4:.6:sine .9:0:sine 1:0
+  key y 0:0 .4:-.47:sine .9:0:sine 1:0
 
 icon insect-amber in=animals tags=fossil,resin,prehistoric,trapped,gem
   motion 2800
@@ -1356,11 +1366,14 @@ icon mole-cricket in=animals tags=digging,insect,lawn-pest,burrow,shovel
 
 icon web-catch in=animals tags=fly,spider-web,trapped,caught,stuck
   motion 2200
-  line 2.75 5 21.25 19 line held
-  line 2.75 19 21.25 5 line held
-  line 12 2.75 12 21.25 line held
-  path M12 5Q9.5 7.75 6.35 7.73Q7.25 12 6.35 16.27Q9.5 16.25 12 19Q14.5 16.25 17.65 16.27Q16.75 12 17.65 7.73Q14.5 7.75 12 5z line held
-  use insects-fly over scale=1.15
+  path M3 21.25V5A2 2 0 0 1 5 3H21.25 line held
+  line 3.6 3.6 9 9 line held
+  path M3 11Q4.8 10.2 6.6 10.8L8 8L10.8 6.6Q10.2 4.8 11 3 line held
+  line 6.6 10.8 9.25 17.5 line held
+  line 10.8 6.6 17.5 9.25 line held
+  path M3 18.5Q6 16.75 9.25 17.5 line held
+  path M18.5 3Q16.75 6 17.5 9.25 line held
+  use insects-fly over at=3.25,3.5 scale=1.5 turn=-45
   play shake by=.7 during=.1,.6
 
 icon wasp-trap in=animals tags=bottle,wasp,catch,garden,pest-control
@@ -1405,12 +1418,13 @@ icon bee-heart in=animals tags=save-the-bees,love,pollinators,conservation,honey
 
 icon pest-damage in=animals tags=leaf-holes,eaten-leaf,garden-pest,plant-disease,bitten
   motion 3000
-  path M12 21.5V17.75 line
-  path M12 2.5C17.25 5.25 19.5 8.5 19.5 12C19.5 15.75 16.25 17.75 12 17.75S4.5 15.75 4.5 12C4.5 8.5 6.75 5.25 12 2.5z body r=.5
-  line 12 15 12 8 cut
-  dot 8.25 13.5 1.4
+  path M19.5 3C20.75 12 17.25 18 10.5 18C6.5 18 4 15.25 4 11.5C4 5.5 10 2.5 19.5 3z body r=.6
+  line 2.5 20.5 5.75 16.75 line held
+  circle 16 6.75 1.3 full w=0
   key scale 0:0 .1:1:out .92:1 1:0:in
-  dot 9.5 9 .9
+  circle 11 8 1.3 full w=0
   key scale 0:0 .2:0 .32:1:out .92:1 1:0:in
-  dot 15.75 10.75 1.6
+  circle 8.5 12.75 1.9 full w=0
   key scale 0:0 .4:0 .52:1:out .92:1 1:0:in
+  use sign-bug over at=6,5.5
+  play vibrate by=.5 during=0,.55

@@ -416,12 +416,15 @@ icon anti-theft-gate in=commerce tags=security-gate,shoplifting,alarm,pedestals,
 
 icon price-gun in=commerce tags=label-gun,pricing,sticker,labeller,retail fit=auto
   motion 2000
-  circle 14.25 6.5 3.75
-  dot 14.25 6.5 1
-  path M8.5 9h9.75a3 3 0 0 1 2.9 3.75L19 20.1a1.5 1.5 0 0 1-1.45 1.15h-2.6a1.25 1.25 0 0 1-1.2-1.6L15.25 14.5H8.5A1.75 1.75 0 0 1 6.75 12.75v-2A1.75 1.75 0 0 1 8.5 9z over r=.5
-  path M12.5 14.5V17.5 line
-  key turn 0:0 .12:-24:out .24:0:out 1:0 about=12.5,14.5
-  rect 2.25 16.25 6.25 4.5 1 full w=0
+  circle 13 6.25 3.5
+  dot 13 6.25 1
+  path M6.5 9H18.75A2.5 2.5 0 0 1 21.2 12L19.25 20.1A1.5 1.5 0 0 1 17.8 21.25H15.6A1.25 1.25 0 0 1 14.4 19.7L15.75 14.5H6.5L4.75 12.5V10.75A1.75 1.75 0 0 1 6.5 9z over r=.5
+  path M11.25 14.5C11 16.5 11.25 18 12 19.25 line
+  key turn 0:0 .12:-20:out .24:0:out 1:0 about=11.25,14.5
+  path M3.75 15.75H8.25A.75 .75 0 0 1 9 16.5V20A.75 .75 0 0 1 8.25 20.75H3.75L1.75 18.25z full w=0
+  key y 0:0 .1:0 .11:-3:hold .24:0:fall 1:0
+  key fade 0:1 .1:1 .11:0:hold .16:1 1:1
+  dot 4.5 18.25 .75
   key y 0:0 .1:0 .11:-3:hold .24:0:fall 1:0
   key fade 0:1 .1:1 .11:0:hold .16:1 1:1
 
@@ -676,12 +679,12 @@ icon spinner-rack in=commerce tags=carousel-stand,postcards,sunglasses,rotating-
 icon hanging-package in=commerce tags=blister-card,peg-hook,euro-slot,retail-pack fit=auto
   motion 2200
   play ring by=8 about=12,5.5
-  rect 5 2.75 14 18.5 2
-  rect 9.5 5 5 1.5 .7 full w=0
-  rect 7.75 10.5 3.25 7.75 .8 full w=0
-  rect 8.6 9.4 1.5 1.5 .3 full w=0
-  rect 13 10.5 3.25 7.75 .8 full w=0
-  rect 13.9 9.4 1.5 1.5 .3 full w=0
+  rect 4.75 2.75 14.5 18.5 2
+  path M8.75 5h6.5a1 1 0 0 1 0 2h-1.5a1.75 1.75 0 0 1-3.5 0h-1.5a1 1 0 0 1 0-2z full w=0
+  rect 7.75 12 3.25 6.5 .8 full w=0
+  rect 8.6 10.75 1.5 2 .3 full w=0
+  rect 13 12 3.25 6.5 .8 full w=0
+  rect 13.9 10.75 1.5 2 .3 full w=0
 
 icon jewelry-bust in=commerce tags=necklace-stand,display-bust,pearls,showroom,necklace-stand fit=auto
   motion 2200
@@ -858,12 +861,16 @@ icon measure-box in=commerce tags=dimensions,package-size,width,height,parcel fi
 
 icon parcel-scale in=commerce tags=weigh-package,shipping-weight,postage-scale fit=auto
   motion 2400
-  use shopping-retail-parcel at=0,-.5
-  key y 0:0 .12:-1.75:sine .2:-1.75 .32:.6:fall .42:0:sine 1:0
-  rect 3.75 11.25 16.5 2.5 1 full w=0
-  key y 0:0 .3:0 .33:.6 .42:0:sine 1:0
-  path M5.75 13.75h12.5l1.5 7.5H4.25z body r=1
-  line 9.75 17.6 14.25 17.6
+  rect 6.75 2.5 10.5 7.5 1.25 body
+  key y 0:0 .12:-1.5:sine .2:-1.5 .32:.5:fall .42:0:sine 1:0
+  line 12 2.5 12 5.25
+  key y 0:0 .12:-1.5:sine .2:-1.5 .32:.5:fall .42:0:sine 1:0
+  line 3.75 10 20.25 10 line w=1.4
+  key y 0:0 .3:0 .33:.5 .42:0:sine 1:0
+  path M6.25 13H17.75L20 21.25H4z body r=1.25
+  path M8.75 18.75a3.25 3.25 0 0 1 6.5 0z full w=0
+  line 12 18.75 12.9 16.9 cut w=.7
+  key turn 0:0 .2:-45:sine .34:20:out .44:-8:sine .54:0:sine 1:0 about=12,18.75
 
 icon keep-dry in=commerce tags=protect-from-rain,umbrella,shipping-mark,packaging-symbol,waterproof fit=auto
   line 12 1.75 12 3 line held
@@ -877,8 +884,11 @@ icon keep-dry in=commerce tags=protect-from-rain,umbrella,shipping-mark,packagin
 
 icon do-not-stack in=commerce tags=packaging-symbol,no-stacking,shipping-mark,crush fit=auto
   motion 1800
-  rect 5.25 13.25 13.5 8 1.5 held
-  rect 7.25 2.75 9.5 7.5 1.5 full w=0 held
+  rect 3.75 12 16.5 9.25 1.5 held
+  line 12 12 12 15 held
+  rect 6.75 2.75 10.5 9.25 1.5 held
+  line 12 2.75 12 5.75 held
+  line 5 12 19 12 cut only=filled held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -938,19 +948,14 @@ icon pallet-jack in=commerce tags=pallet-truck,warehouse,hand-pump,logistics fit
   key y 0:0 .12:0 .28:-.6:sine .42:-.6 .58:-1.2:sine .82:-1.2 1:0:sine
 
 icon loading-dock in=commerce tags=truck-rear,unloading,open-truck,cargo,bay fit=auto
-  motion 3000
-  rect 6 2.75 12 14.5 1.25
-  path M6 4.5L2.75 6.25V17.75L6 16 body r=.5
-  path M18 4.5L21.25 6.25V17.75L18 16 body r=.5
-  rect 8.75 11 6.5 6.25 .8 full only=outline w=0
-  key scale 0:1 .3:.72 .5:.72 .8:1 1:1 about=12,17.25
-  rect 8.75 11 6.5 6.25 .8 full only=duo w=0
-  key scale 0:1 .3:.72 .5:.72 .8:1 1:1 about=12,17.25
-  rect 8.75 11 6.5 8 .8 hole only=filled w=0
-  key scale 0:1 .3:.72 .5:.72 .8:1 1:1 about=12,17.25
-  line 6 1 6 19 cut only=filled mirror=12
-  rect 7 18.75 2.75 2.75 .8 full w=0
-  rect 14.25 18.75 2.75 2.75 .8 full w=0
+  motion 3200
+  path M10.5 3.75H20A1.25 1.25 0 0 1 21.25 5V15.5H10.5 body
+  circle 17.5 18.75 2.1 full over w=0
+  circle 12.75 18.75 2.1 full over w=0
+  path M1 15.5H7.25V21.25 line
+  rect 1.5 10 5.25 5.5 .75 full w=0
+  key x 0:9.5 .15:9.5 .5:0 1:0
+  key fade 0:0 .1:1 .85:1 .95:0 1:0
 
 icon stocktaking in=commerce tags=inventory-check,stock-count,audit,clipboard,warehouse fit=auto
   motion 2600
@@ -965,11 +970,12 @@ icon stocktaking in=commerce tags=inventory-check,stock-count,audit,clipboard,wa
 
 icon out-of-stock in=commerce tags=sold-out,empty-shelf,unavailable,no-inventory fit=auto
   motion 2600
-  line 3.75 2.75 3.75 21.25 line held
-  line 20.25 2.75 20.25 21.25 line held
-  line 3.75 17.5 20.25 17.5 line held
-  path M7.5 17.5V16M7.5 12.5V11M7.5 11A1.75 1.75 0 0 1 9.25 9.25H10M14 9.25H14.75A1.75 1.75 0 0 1 16.5 11V12.5M16.5 16V17.5 line
+  path M5.75 6.5V5a2 2 0 0 1 2-2H9.25M14.75 3H16.25a2 2 0 0 1 2 2V6.5M18.25 11V12.5a2 2 0 0 1-2 2H14.75M9.25 14.5H7.75a2 2 0 0 1-2-2V11 line
   play blink
+  line 2.75 17.75 21.25 17.75 line held
+  line 6 17.75 6 21.25 line held mirror=12
+  line 10 6.75 14 10.75 held
+  line 14 6.75 10 10.75 held
 
 icon parcel-chute in=commerce tags=slide,sorting,conveyor,gravity-roller fit=auto
   motion 2600
@@ -1055,10 +1061,15 @@ icon sign-for-delivery in=commerce tags=signature,proof-of-delivery,receive,hand
 
 icon missed-delivery in=commerce tags=door-hanger,card,sorry-we-missed-you,notice fit=auto
   motion 2400
-  play ring by=8 about=12,6.75
-  rect 5.25 2.75 13.5 18.5 2.25
-  circle 12 7 2.25
-  rect 8.75 12.25 6.5 5.75 1 full w=0
+  path M7.5 2.75H16.5A2.25 2.25 0 0 1 18.75 5V19A2.25 2.25 0 0 1 16.5 21.25H7.5A2.25 2.25 0 0 1 5.25 19V5A2.25 2.25 0 0 1 7.5 2.75z
+  play ring by=7 about=12,6.5
+  circle 12 6.5 2.25
+  play ring by=7 about=12,6.5
+  path M8.5 12h7v5.5a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1z full w=0
+  play ring by=7 about=12,6.5
+  line 12 12 12 14.25 cut only=outline,duo
+  play ring by=7 about=12,6.5
+  path M12 6.5H20.5 line over w=1.6
 
 icon click-and-collect in=commerce tags=store-pickup,buy-online,order-pickup,cursor fit=auto
   motion 2000

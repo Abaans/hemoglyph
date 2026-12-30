@@ -627,13 +627,11 @@ icon number-balloon in=celebration tags=foil-balloon,birthday,age,five,anniversa
 
 icon party-horn in=celebration tags=blower,noisemaker,birthday,new-year,blowout fit=auto
   motion 1800
-  path M2.75 14.75L9.5 11.5V18L2.75 16.25z r=.5
-  path M9.5 14.75H15.5A4.25 4.25 0 1 0 11.75 9.25C12.25 7.25 15.25 7.25 15.75 9.25 line w=1.4
-  key turn 0:0 .1:0 .22:-7:out .34:5:sine .46:-4:sine .58:2:sine .7:0:sine 1:0 about=9.5,14.75
-  line 19 4.25 20.25 2.75
-  play radiate about=15,9 during=.1,.7
-  line 21 8.5 22.75 8.25
-  play radiate about=15,9 during=.1,.7 delay=.04
+  path M7.5 14H9.5A6.25 6.25 0 1 1 15.25 17.75H7.5z body turn=-16
+  key wide 0:1 .12:.82:sine .3:1.06:out .42:.98:sine .54:1:sine 1:1 about=6.5,17
+  path M9.5 14H15.25A2.75 2.75 0 1 0 12.5 11.25 turn=-16
+  key wide 0:1 .12:.82:sine .3:1.06:out .42:.98:sine .54:1:sine 1:1 about=6.5,17
+  path M2 14.5L7.5 13V18.75L2 17.25z full r=.5 turn=-16
 
 icon confetti in=celebration tags=celebrate,party,paper,falling,festive fit=auto
   motion 2600
@@ -834,14 +832,13 @@ icon roman-candle in=celebration tags=firework,tube,shooting-stars,fuse,new-year
   play burst by=2 about=9,14 delay=.7
 
 icon firework-wheel in=celebration tags=catherine-wheel,pinwheel,spinning,sparks,chakri fit=auto
-  motion 1400
-  circle 12 12 3.25 body
-  play spin about=12,12
+  motion 1600
+  circle 12 12 3.5 body
   dot 12 12 1
-  path M12 8.75C15.5 8.25 17.75 5.5 17.5 2.75 line about=12,12 repeat=4
-  play spin about=12,12
-  dot 20.5 6 1 about=12,12 repeat=4
-  play spin about=12,12
+  path M12 5.25C15 5.25 17.25 4.25 18.25 2 line about=12,12 repeat=5
+  play spin by=72 about=12,12
+  dot 12.5 1.75 1 about=12,12 repeat=5
+  play spin by=72 about=12,12
 
 icon fireworks-skyline in=celebration tags=city,new-year,night,show,celebration fit=auto
   motion 1900
@@ -914,24 +911,19 @@ icon wedding-arch in=celebration tags=ceremony,altar,flowers,marriage,venue fit=
 
 icon wedding-car in=celebration tags=just-married,getaway,cans,honeymoon,newlyweds fit=auto
   motion 1600
-  path M5.5 7.5C5.75 4.75 7 3.5 9 3.5H15C17 3.5 18.25 4.75 18.5 7.5L19.75 9.25V15.5A1.5 1.5 0 0 1 18.25 17H5.75A1.5 1.5 0 0 1 4.25 15.5V9.25z r=.6
-  play vibrate by=.4
-  path M8 8.5L8.75 6H15.25L16 8.5z full r=.6 w=0
-  play vibrate by=.4
-  use people-heart at=0,1.25 scale=.62
-  play vibrate by=.4
-  line 7.5 17 6 20 line
-  key turn 0:0 .25:14 .5:-8 .75:10 1:0 ease=sine about=7.5,17
-  rect 4.5 19.5 2.75 2.75 .4 full w=0
-  key turn 0:0 .25:14 .5:-8 .75:10 1:0 ease=sine about=7.5,17
-  line 16.5 17 18 20 line
-  key turn 0:0 .25:-10 .5:12 .75:-8 1:0 ease=sine about=16.5,17
-  rect 16.75 19.5 2.75 2.75 .4 full w=0
-  key turn 0:0 .25:-10 .5:12 .75:-8 1:0 ease=sine about=16.5,17
-  line 12 17 12 19.75 line
-  key turn 0:0 .25:10 .5:-10 .75:7 1:0 ease=sine about=12,17
-  rect 10.6 19.5 2.75 2.75 .4 full w=0
-  key turn 0:0 .25:10 .5:-10 .75:7 1:0 ease=sine about=12,17
+  path M13.75 6.75C10.75 4.75 9.75 3.25 9.75 1.75C9.75 -.75 12.75 -1 13.75 1C14.75 -1 17.75 -.75 17.75 1.75C17.75 3.25 16.75 4.75 13.75 6.75z full w=0
+  play beat by=.85 about=13.75,3
+  path M7.75 18.75A1.25 1.25 0 0 1 6.5 17.5V15A2 2 0 0 1 8.1 13.1L9.5 12.8L11.4 9.8A2.25 2.25 0 0 1 13.3 8.75H16A2.25 2.25 0 0 1 18 10L19.5 12.75L20.4 13A2 2 0 0 1 22 14.9V17.5A1.25 1.25 0 0 1 20.75 18.75z r=.8
+  play vibrate by=.3 during=0,.7
+  line 9.6 12.8 19.4 12.8 only=outline,duo
+  play vibrate by=.3 during=0,.7
+  path M11.5 12.8L13 10.4H15.9L17.2 12.8z hole only=filled w=0
+  play vibrate by=.3 during=0,.7
+  circle 10.25 18.75 2 full over w=0
+  circle 18.25 18.75 2 full over w=0
+  path M6.5 16C4.75 16 5 19 3.25 19 line
+  rect .5 17 2.75 4 .5 full w=0
+  key y 0:0 .1:-1.4:throw .2:0:fall .3:-1:throw .4:0:fall .55:-1.4:throw .65:0:fall 1:0
 
 icon ring-pillow in=celebration tags=wedding,ring-bearer,cushion,ceremony fit=auto
   motion 2400
@@ -953,14 +945,18 @@ icon save-the-date in=celebration tags=calendar,wedding,event,heart,reminder fit
 
 icon henna-hand in=celebration tags=mehndi,bridal,wedding,eid,pattern,tattoo fit=auto
   motion 3200
-  path M7 21.25C6.5 18.5 5 16.5 3.5 14.75C2 12.75 4.25 11.25 5.75 12.75L7.5 14.5V5.5C7.5 3.75 10 3.75 10 5.5V4C10 2.25 12.75 2.25 12.75 4V5C12.75 3.25 15.5 3.25 15.5 5V7C15.5 5.5 18 5.5 18 7V15C18 17.5 17 19 16.5 21.25z r=.5
-  circle 12.75 14 1.1 full w=0
-  key scale 0:0 .1:0 .22:1:out 1:1 about=12.75,14
-  key fade 0:1 .04:0 .1:0 .12:1 1:1
-  dot 12.75 10.75 .7 about=12.75,14 repeat=8
-  key fade 0:1 .04:0 .3:0 .4:1 1:1
-  path M9 18.75C10.5 20 11.25 17.75 12.5 18.75S14.5 20 15.75 18.75
-  key draw 0:1 .04:1 .05:0:hold .7:0 .9:1:sine 1:1
+  use people-palm
+  line 7 8 10 8 only=outline,duo
+  line 10 7 13 7 only=outline,duo
+  line 13 7.75 16 7.75 only=outline,duo
+  line 16 10.5 19 10.5 only=outline,duo
+  rect 5.9 7.25 3.3 1.2 hole only=filled w=0
+  rect 9.5 6.25 3.3 1.2 hole only=filled w=0
+  rect 13.2 7 3.3 1.2 hole only=filled w=0
+  rect 16.8 9.25 3.3 1.2 hole only=filled w=0
+  dot 12.75 16.25 1.1
+  dot 12.75 13.35 .8 about=12.75,16.25 repeat=6 stagger=.08
+  key scale 0:1 .06:0:in .14:0 .22:1.2:out .3:1:sine 1:1
 
 icon chuppah in=celebration tags=huppah,jewish-wedding,canopy,marriage,tradition fit=auto
   motion 3000
@@ -1193,15 +1189,15 @@ icon opera-mask in=celebration tags=chinese-opera,peking,face-paint,performance,
 
 icon water-lantern in=celebration tags=toro-nagashi,floating,river,obon,memorial,candle fit=auto
   motion 3200
-  path M7 3.5H17V14.5H7z body
+  use culture-flame at=0,-1 scale=1.6 about=12,2.75
+  play flicker about=12,6
+  path M12 8.5C14.5 10.5 15 13.5 12 17C9 13.5 9.5 10.5 12 8.5z body r=.4
   key y 0:0 .25:-.6 .5:0 .75:.5 1:0 ease=sine
-  line 5.25 3.5 18.75 3.5 line
+  path M7 10C5.75 13 7.75 16 12 17C11 15.5 9.75 14 9.75 12.25C9 11.25 8 10.5 7 10z body mirror=12
   key y 0:0 .25:-.6 .5:0 .75:.5 1:0 ease=sine
-  use culture-flame at=0,2 scale=1.5 about=12,5
+  path M2.75 12.75C3.5 16 7 17.5 12 17C9 16.25 7.25 15 6.75 13.25C5.5 12.75 4 12.5 2.75 12.75z body mirror=12
   key y 0:0 .25:-.6 .5:0 .75:.5 1:0 ease=sine
-  line 5.25 14.5 18.75 14.5 line
-  key y 0:0 .25:-.6 .5:0 .75:.5 1:0 ease=sine
-  path M2.75 19.25C4.6 18 6.2 18 8 19.25S11.2 20.5 13 19.25S16.4 18 18 19.25S20.25 20.25 21.25 19.75 line
+  path M2.75 21C4.5 19.75 6 19.75 7.75 21S11 22.25 12.75 21S16 19.75 17.75 21S20.25 21.75 21.25 21.25 line
   key x 0:0 .25:-.6 .5:0 .75:.6 1:0 ease=sine
 
 icon tiki-mask in=celebration tags=polynesian,carved,wood,totem,luau,hawaii fit=auto
@@ -1232,16 +1228,20 @@ icon totem-pole in=celebration tags=carved,pacific-northwest,indigenous,wood,eag
   line 10.25 18.5 13.75 18.5
 
 icon prayer-wheel in=celebration tags=tibetan,buddhist,mani,mantra,spin fit=auto
-  motion 2000
-  line 12 2 12 5 line
-  rect 6.5 5 11 10 1.5
-  line 9.5 8.5 12.5 8.5 inside=7.25,5,16.75,15
-  key x 0:0 .5:8:linear .51:-8:hold 1:0:linear
-  line 11 11.75 14.5 11.75 inside=7.25,5,16.75,15
-  key x 0:0 .5:8:linear .51:-8:hold 1:0:linear
-  line 12 15 12 22 line w=1.6
-  path M17.5 7.5C20 7 21 8.75 20.25 10.75 line
-  circle 20.25 12 1.4 full w=0
+  motion 2600
+  path M6.5 6.5C7 4.5 10.5 4.75 12 1.75C13.5 4.75 17 4.5 17.5 6.5z full r=.4
+  path M6.5 6.5H17.5V17.5H6.5z body r=1
+  line 6.5 6.5 17.5 6.5 cut only=filled
+  line 6.5 14.5 17.5 14.5
+  line 9.25 9.25 9.25 11.75 inside=6.5,6,17.5,17
+  key x 0:0 .75:8.25:linear .751:-2.75:hold 1:0:linear
+  line 12 9.25 12 11.75 inside=6.5,6,17.5,17
+  key x 0:0 .5:5.5:linear .501:-5.5:hold 1:0:linear
+  line 14.75 9.25 14.75 11.75 inside=6.5,6,17.5,17
+  key x 0:0 .25:2.75:linear .251:-8.25:hold 1:0:linear
+  line 12 17.5 12 22.25 line w=1.6
+  path M17.5 9C20 8.5 21 9.5 21 11.75 line
+  circle 21 12.75 1.5 full w=0
 
 icon prayer-flags in=celebration tags=tibetan,buddhist,lungta,wind,himalaya fit=auto
   motion 2400
@@ -1381,12 +1381,20 @@ icon puja-thali in=celebration tags=aarti,plate,hindu,offering,worship fit=auto
 
 icon gopuram in=celebration tags=hindu-temple,tower,south-india,dravidian,gateway fit=auto
   motion 3200
-  path M8.25 5.5L15.75 5.5L16.75 9.5H17.5L18.75 13.75H19.5L20.75 21.25H3.25L4.5 13.75H5.25L6.5 9.5H7.25z r=.4
-  path M8.25 5.5C8.25 3.5 9.5 2.25 12 2.25S15.75 3.5 15.75 5.5 body
-  line 7.25 9.5 16.75 9.5
-  line 5.25 13.75 18.75 13.75
-  path M10.25 21.25V18.75a1.75 1.75 0 0 1 3.5 0V21.25
-  key wide 0:1 .1:1 .3:.4 .55:.4 .78:1:in 1:1 about=10.25,20.75
+  line 9.25 4.75 9.25 2.75 line
+  line 12 4.75 12 2 line
+  line 14.75 4.75 14.75 2.75 line
+  path M8 8.25C7 6.75 7.25 4.75 9 4.75H15C16.75 4.75 17 6.75 16 8.25z body
+  path M7.75 8.25H16.25L17 12.5H7z body
+  path M6 12.5H18L18.75 16.5H5.25z body
+  path M4.25 16.5H19.75L20.5 22H3.5z body r=.5
+  line 7 8.25 17 8.25 cut only=filled
+  line 5.5 12.5 18.5 12.5 cut only=filled
+  line 4 16.5 20 16.5 cut only=filled
+  path M10.25 22V20.25a1.75 1.75 0 0 1 3.5 0V22z full only=outline,duo w=0
+  key fade 0:1 .15:1 .3:.35 .6:.35 .8:1 1:1
+  path M10.25 23.5V20.25a1.75 1.75 0 0 1 3.5 0V23.5z hole only=filled w=0
+  key fade 0:1 .15:1 .3:.35 .6:.35 .8:1 1:1
 
 icon rakhi in=celebration tags=raksha-bandhan,brother,sister,thread,bracelet fit=auto
   motion 3000
@@ -1502,23 +1510,15 @@ icon ramadan-lantern in=celebration tags=fanous,islam,eid,arabic,lamp,light fit=
   play swing by=6 about=12,1.5
 
 icon minaret in=celebration tags=mosque,tower,adhan,call-to-prayer,islam fit=auto
-  motion 2400
-  path M9.5 7.5C9.5 5.5 11.25 4.75 12 2.5C12.75 4.75 14.5 5.5 14.5 7.5z
-  path M9.5 7.5H14.5V11H9.5z body
-  line 9.5 7.5 14.5 7.5 cut only=filled
-  path M7.5 11H16.5L15 13.5H9z body r=.4
-  path M9.25 13.5H14.75V21.25H9.25z body
-  line 9 12.6 15 12.6 cut only=filled
-  line 6.5 21.25 17.5 21.25 line
-  path M12 21.25V18
-  arc 12 9.25 6 -28 28 line
-  play radiate about=12,9.25
-  arc 12 9.25 9 -28 28 line
-  play radiate about=12,9.25 delay=.12
-  arc 12 9.25 6 152 208 line
-  play radiate about=12,9.25
-  arc 12 9.25 9 152 208 line
-  play radiate about=12,9.25 delay=.12
+  motion 3200
+  path M12.75 -.5A2.4 2.4 0 1 0 14.2 2.5A2.1 2.1 0 0 1 12.75 -.5z full w=0
+  path M9.25 8.5C8 6.75 10.75 6 12 4C13.25 6 16 6.75 14.75 8.5z full r=.4
+  line 9.5 8.5 9.5 11.5 line mirror=12
+  path M7.25 11.5H16.75L15 14H9z full r=.5
+  path M9.25 14H14.75L15.25 24H8.75z body r=.4
+  line 9 14 15 14 cut only=filled
+  line 12 17 12 20
+  key fade 0:1 .15:1 .3:.25 .6:.25 .8:1 1:1
 
 icon mihrab in=celebration tags=prayer-niche,mosque,arch,qibla,islam fit=auto
   motion 3000

@@ -477,9 +477,11 @@ icon route-clock in=travel tags=travel-time,eta,duration,directions,path,journey
 
 icon route-refresh in=travel tags=reroute,recalculate,detour,directions,path,journey
   motion 2300
-  use states-places-route
-  use sign-reload over at=6.75,6 scale=1.06 apart
-  key turn 0:0 .14:-18 .75:360 1:360 about=18.75,18
+  use states-places-route held
+  arc 18.25 17.75 3.75 -40 250 line
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.25,17.75
+  poly 22.75 12.5 22.75 17 18.75 14.5 full r=.4 w=0
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.25,17.75
 
 icon car-plus in=travel tags=add,new,vehicle,auto,drive
   motion 1500
@@ -579,7 +581,12 @@ icon bicycle-lock in=travel tags=locked,secure,private,bike,cycle,cycling
 
 icon bicycle-alert in=travel tags=warning,problem,attention,bike,cycle,cycling
   motion 1800
-  use states-places-bicycle
+  circle 4.5 11.5 3.5 line held
+  circle 15.25 11.5 3.5 line held
+  path M4.5 11.5H9.75L13.3 5.25H7.7 line held
+  line 6.75 2.5 9.75 11.5 line held
+  path M15.25 11.5L12.25 2H15.25 line held
+  line 5 2.5 8.5 2.5 line held
   use sign-alert over at=6.5,6.25
   key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
 
@@ -661,7 +668,11 @@ icon train-x in=travel tags=cancelled,strike,rejected,railway,rail,transit
 
 icon train-off in=travel tags=no-service,out-of-service,disabled,railway,rail,transit
   motion 1800
-  use states-places-train-off
+  rect 4.5 2.75 12.5 14.5 3.25
+  line 4.5 10.75 17 10.75
+  dot 7.75 14
+  line 7 17.25 4.5 21.25 line
+  line 14.25 17.25 16.75 21.25 line
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
@@ -705,7 +716,11 @@ icon key-x in=security tags=revoke,invalid,rejected,access,password
 
 icon key-off in=security tags=passwordless,revoked,disabled,access,password
   motion 1800
-  use states-places-key held
+  circle 6.75 17.25 4.25 held
+  dot 6 18 1.25 held
+  line 9.75 14.25 21.25 2.75 held
+  line 18.25 5.75 21 8.5 held
+  line 15.25 8.75 17.5 11 held
   use slash over
   key draw 0:0 .5:1 .88:1 1:2:in
 
