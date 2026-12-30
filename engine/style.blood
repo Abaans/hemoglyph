@@ -13,7 +13,7 @@ pub struct Mark {
     pub over: bool = false
     /// Marks that came forward together share a number. A mark in front is read only against these.
     pub front: u64 = 0
-    pub only: Option<Look> = .None
+    pub only: Shown = Shown {}
     pub width: f64 = 1.0
     /// Outermost first, each with its pivot set.
     pub tracks: Vec<Track> = []
@@ -336,9 +336,11 @@ priv struct Frame {
     held: bool = false
     apart: bool = false
     role: Role = .Auto
-    only: Option<Look> = .None
+    only: Shown = Shown {}
     width: f64 = 1.0
     layer: Option<u64> = .None
+    /// Under a `use` line marked `held`: nothing in it moves by itself.
+    still: bool = false
     depth: u64 = 0
 }
 
@@ -350,7 +352,7 @@ priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut front
         let l = icon.layers[index]
         let layer = frame.layer ?? index
         let role = if l.role is .Auto { frame.role } else { l.role }
-        let only = if l.only is .None { frame.only } else { l.only }
+        let only = if l.only.always() { frame.only } else { l.only }
         let spots = l.placements(mid)
         let held = l.held || frame.held
         let apart = l.apart || frame.apart
@@ -363,9 +365,10 @@ priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut front
                 let m = frame.m.after(spots[i])
                 let tracks = frame.tracks.clone()
                 let box = if sided(l.tracks) || sided(part.tracks) { drawn_box(lib, part, m, width) } else { Box2 {} }
-                carry(later(l.tracks, l.stagger * (i % l.copies).to_f64()), frame.m, m.apply(mid), box, mut tracks)
-                carry(part.tracks, m, m.apply(mid), box, mut tracks)
-                marks_into(lib, part, Frame { m, tracks, window: window.clone(), carried, held, apart, role, only, width: frame.width * l.width, layer: .Some(layer), depth: frame.depth + 1 }, width, mut fronts, mut group)
+                if !frame.still { carry(later(l.tracks, l.stagger * (i % l.copies).to_f64()), frame.m, m.apply(mid), box, mut tracks) }
+                let still = l.held || frame.still
+                if !still { carry(part.tracks, m, m.apply(mid), box, mut tracks) }
+                marks_into(lib, part, Frame { still, m, tracks, window: window.clone(), carried, held, apart, role, only, width: frame.width * l.width, layer: .Some(layer), depth: frame.depth + 1 }, width, mut fronts, mut group)
             }
             if l.over {
                 fronts += 1
@@ -398,7 +401,7 @@ priv fn marks_into(lib: Library, icon: Icon, frame: Frame, width: f64, mut front
             }
             let tracks = frame.tracks.clone()
             // A layer turns and grows about its own middle unless told otherwise.
-            carry(later(l.tracks, l.stagger * turn.to_f64()), frame.m, path.bounds().center(), path.bounds(), mut tracks)
+            if !frame.still { carry(later(l.tracks, l.stagger * turn.to_f64()), frame.m, path.bounds().center(), path.bounds(), mut tracks) }
             let mark = Mark { path, role, dot, full: l.full, over: l.over, front, only, width: frame.width * l.width, tracks, window: window.clone(), carried, held, apart, layer }
             if l.over { out.push(Mark { path: mark.path.clone(), role, dot, full: l.full, halo: true, front, only, width: mark.width, tracks: mark.tracks.clone(), window: window.clone(), carried, layer }) }
             out.push(move mark)
@@ -663,7 +666,7 @@ priv fn extent(marks: Vec<Mark>, layer: Option<u64>) -> Extent {
     let box = Box2 {}
     let closed = false
     for m in marks {
-        if m.halo || m.only is .Some(.Filled | .Duo) { continue }
+        if m.halo || !m.only.outline { continue }
         if layer is .Some(k) && m.layer != k { continue }
         if !m.dot && m.path.is_closed() { closed = true }
         for c in m.path.contours {
@@ -780,7 +783,7 @@ priv fn seat(lib: Library, icon: Icon) -> Affine {
 priv fn push_back(lo: f64, hi: f64, at: f64, half: f64) -> f64 { std.f64.max(at - half - lo, 0.0) - std.f64.max(hi - at - half, 0.0) }
 
 priv fn first_layer(marks: Vec<Mark>) -> u64 {
-    for m in marks { if !m.halo && !(m.only is .Some(.Filled | .Duo)) { return m.layer } }
+    for m in marks { if !m.halo && m.only.outline { return m.layer } }
     0
 }
 
@@ -805,17 +808,17 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
     let solids: Vec<Region> = []
     for at in 0..all.len() {
         let m0 = all[at]
-        if m0.only is .Some(look) && look != style.look { continue }
+        if !m0.only.has(style.look) { continue }
         let m = m0.clone()
         let i = d.marks.len()
         let lw = w * m.width * fine[at]
         let role = m.role
-        // On a solid, a line can only show as a cut.
-        let knocked = !(style.look is .Filled) && !m.halo && !m.full && inside(m, solids, lw)
+        // On a solid, a line can only show as a cut, and so can a surface that says it is one.
+        let knocked = !(style.look is .Filled) && !m.halo && (!m.full || role is .Cut | .Hole) && inside(m, solids, lw)
         if style.look is .Outline {
             if knocked { d.ink.push(Stroke { mode: .Cut, paint: within_paint(m), width: lw, mark: i }) } else if shows_line(m) { d.ink.push(line_look(m, i, lw, fam.gap)) }
             if m.halo && m.path.is_closed() { solids.push(ground(m.path, false)) }
-            if m.full && !m.halo { solids.push(ground(m.path, true)) }
+            if m.full && !m.halo { solids.push(ground(m.path, !knocked)) }
             d.marks.push(move m)
             continue
         }
@@ -830,7 +833,7 @@ pub fn Library.draw(lib: Library, icon: Icon, style: Style) -> Drawing {
         }
         if style.look is .Duo {
             if m.halo && m.path.is_closed() { solids.push(ground(m.path, false)) }
-            if m.full && !m.halo { solids.push(ground(m.path, true)) }
+            if m.full && !m.halo { solids.push(ground(m.path, !knocked)) }
             if knocked {
                 d.ink.push(Stroke { mode: .Cut, paint: within_paint(m), width: lw, mark: i })
             } else if shows_line(m) { d.ink.push(line_look(m, i, lw, fam.gap)) }
@@ -885,7 +888,7 @@ priv fn details(all: Vec<Mark>, look: Look, fam: Family, w: f64) -> Vec<f64> {
     let lines: u64 = 0
     for i in 0..all.len() {
         let m = all[i]
-        if m.only is .Some(k) && k != look { continue }
+        if !m.only.has(look) { continue }
         if m.halo { continue }
         if m.path.is_closed() {
             if !m.dot { bodies.push(ground(m.path, true)) }
@@ -941,7 +944,7 @@ priv fn meets_line(all: Vec<Mark>, at: u64, width: f64, look: Look) -> bool {
         for p in [c.segs[0].a, c.segs[c.segs.len() - 1].d] {
             for i in 0..all.len() {
                 let o = all[i]
-                if i == at || o.halo || o.dot || o.full || o.front != all[at].front || o.path.is_closed() || (o.only is .Some(k) && k != look) { continue }
+                if i == at || o.halo || o.dot || o.full || o.front != all[at].front || o.path.is_closed() || !o.only.has(look) { continue }
                 if centerline_gap(o.path, p) < width * 0.3 { return true }
             }
         }

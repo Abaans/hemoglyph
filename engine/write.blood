@@ -34,7 +34,7 @@ pub fn Layer.text(l: Layer) -> str {
     if !(l.role is .Auto) { out = "$out ${l.role.word()}" }
     if l.full { out = "$out full" }
     if l.over { out = "$out over" }
-    if l.only is .Some(k) { out = "$out only=${k.name()}" }
+    if !l.only.always() { out = "$out only=${l.only.text()}" }
     if l.round != 0.0 { out = "$out r=${n(l.round)}" }
     if l.width != 1.0 { out = "$out w=${n(l.width)}" }
     if !(l.at == Pt {}) { out = "$out at=${at(l.at)}" }

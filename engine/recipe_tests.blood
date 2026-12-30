@@ -698,3 +698,29 @@ test "an icon that moves only through an icon it uses still moves" {
     assert !codes(l.inspect(b).findings).contains("motion.none")
     assert l.draw(b, l.family.style(.Outline, 1.5)).svg(b, .Outline, SvgOptions { motion: true }).contains("@keyframes")
 }
+
+test "a layer can be shown in two looks" {
+    let text = "  circle 12 12 9.25\n  line 12 2.75 12 21.25 only=outline,duo\n"
+    let l = styled(text)
+    assert !codes(l.inspect(l.icons[0]).findings).contains("duo.lost")
+    assert l.icons[0].text().contains("only=outline,duo")
+    let counts = [l.draw(l.icons[0], l.family.style(k, 1.5)).marks.len() for k in [Look.Outline, .Filled, .Duo]]
+    assert counts == [2, 1, 2]
+    assert Shown.parse("outline,solid") is .None
+}
+
+test "held on a used icon keeps it still" {
+    let l = only("icon a in=x tags=y,z\n  motion 900\n  circle 12 12 6\n  play pulse\n\nicon b in=x tags=y,z\n  use a held\n  line 2 22 22 22\n\nicon c in=x tags=y,z\n  use a held\n  key x 0:0 .5:1 1:0\n")
+    assert !l.moves(l.icons[1])
+    assert !l.draw(l.icons[1], l.family.style(.Outline, 1.5)).moves()
+    let c = l.draw(l.icons[2], l.family.style(.Outline, 1.5))
+    assert c.marks[0].tracks.len() == 1
+}
+
+test "a surface cut out of a solid shows in every look" {
+    let l = styled("  rect 3 3 18 18 3 full\n  star 12 12 5 2.5 5 full cut w=0\n")
+    for k in [Look.Outline, .Filled, .Duo] {
+        let d = l.draw(l.icons[0], l.family.style(k, 1.5))
+        assert d.ink.len() == 2 && d.ink[1].mode is .Cut
+    }
+}

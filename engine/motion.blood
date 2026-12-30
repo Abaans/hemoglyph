@@ -432,7 +432,7 @@ priv fn moving(l: Library, icon: Icon, depth: u64) -> bool {
     if !icon.tracks.is_empty() { return true }
     for y in icon.layers {
         if !y.tracks.is_empty() { return true }
-        if y.shape is .Use(name) {
+        if y.shape is .Use(name) && !y.held {
             if l.drawing(name) is .Some(used) { if moving(l, used, depth + 1) { return true } }
         }
     }

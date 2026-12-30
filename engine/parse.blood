@@ -714,8 +714,8 @@ priv fn modifier(mut l: Layer, w: str) -> bool {
             l.round = x
         }
         "only" => {
-            let .Some(look) = Look.parse(v) else { return false }
-            l.only = .Some(look)
+            let .Some(looks) = Shown.parse(v) else { return false }
+            l.only = looks
         }
         _ => return false
     }

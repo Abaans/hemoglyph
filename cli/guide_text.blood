@@ -158,7 +158,7 @@ What this means in practice:
 - For a bar thicker than a line, use a `rect` or `poly` with `full w=0`. A line with a large `w=` has a large round end, which sticks out of the line it meets.
 - A layer with the role `line` disappears where it lies on a solid. Use `cut` there.
 - `over` clears whatever came before it. Put what lies in front last, and draw the parts that must not be cleared, such as the arms that hold an oar, after it.
-- A detail that only confuses the solid gets `only=outline`. When the filled look needs its own drawing, give the outline version `only=outline`, a copy of it `only=duo`, and add `only=filled` layers.
+- A detail that only confuses the solid gets `only=outline`. When the filled look needs its own drawing, give the outline version `only=outline,duo` and add `only=filled` layers.
 
 A cut that stops at the edge of a solid runs on past it by about a line width. Otherwise a thin sliver of ink would stay at the edge. So a line from side to side splits the solid in two, and you do not need to overshoot by hand:
 
@@ -175,7 +175,7 @@ icon drawer in=objects tags=storage,cabinet
 | `body` `hole` `cut` `line` `invert` | Set the role. |
 | `full` | Solid inside in every look. One `full` inside another cannot be seen: use `cut` for the inner one. |
 | `over` | In front: clears a gap around itself. Use it wherever shapes overlap. |
-| `only=outline` | Appears in one look: `outline`, `filled` or `duo`. |
+| `only=outline` | Appears only in the looks you name: `outline`, `filled`, `duo`, or two of them, as in `only=outline,duo`. |
 | `r=1` | Rounds the straight corners of `line`, `poly`, `star`, `ngon`, `gear` and `path`. On `rect` it means the same as the fifth number. |
 | `w=0.75` | Line width as a multiple. |
 | `at=2,-1` | Moves it. |
@@ -186,7 +186,7 @@ icon drawer in=objects tags=storage,cabinet
 | `repeat=3 step=4,0` | Copies in a row. |
 | `repeat=3 step=4,0 stagger=.3` | Each copy moves this much later in the loop than the one before. |
 | `inside=0,0,24,12` | While it moves, the layer shows only inside this box, given as left, top, right, bottom. |
-| `held` | Stands still on purpose while the rest moves. It turns off `motion.left` for this layer. |
+| `held` | Stands still on purpose while the rest moves. It turns off `motion.left` for this layer. On a `use` line it also stops the motion the used icon brings. |
 | `apart` | Comes off what it touches in real life, as a lid or a pressed key does. It turns off `feel.loose` for this layer. |
 | `mirror=12` | Adds a reflection across the vertical line at x. |
 
@@ -430,7 +430,7 @@ It knows forces, joints, teeth, timing and a few things by name, such as rain, s
 | `feel.lockstep` | Drops or sparks move as one. |
 | `fold.mismatch` | The combined path does not match its layers. |
 | `filled.sliver` | A cut leaves a crumb, a thin bridge, a long needle or a hairline of ink in the filled look. |
-| `duo.lost` | The duo look leaves out lines that the outline draws. Copy the `only=outline` layer with `only=duo`. |
+| `duo.lost` | The duo look leaves out lines that the outline draws. Write `only=outline,duo` in place of `only=outline`. |
 | `filled.empty` | The filled look came out blank. |
 | `duplicate.exact` `duplicate.near` | Two icons draw the same in every look, or nearly the same. |
 | `meta.tags` `meta.group` | Search will not find it. |

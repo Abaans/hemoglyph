@@ -460,7 +460,7 @@ pub fn Library.inspect(l: Library, icon: Icon) -> Report {
                 let laid = stack_cover(plies, m, QA_SIZE, QA_SIZE)
                 // Folding drops a hairline, but a window that draws the layers still shows it.
                 let leftover: Option<Pt> = if look is .Filled { hairline(laid, unit) } else { .None }
-                if look is .Duo && missing(c, laid) > 0.03 { note(mut r, icon, .Warning, "duo.lost", "the duo look leaves out lines that the outline draws", "copy each `only=outline` layer and give the copy only=duo") }
+                if look is .Duo && missing(c, laid) > 0.03 { note(mut r, icon, .Warning, "duo.lost", "the duo look leaves out lines that the outline draws", "write only=outline,duo in place of only=outline") }
                 at = (sure(compare(mut r, laid, have), plies, folded.path, unit), folded.loose)
                 if look is .Filled {
                     r.solid = folded.path.svg(2)
@@ -578,7 +578,7 @@ priv fn sure(odd: u64, plies: Vec<Ply>, path: Path, unit: f64) -> u64 {
 
 /// Whether nothing in a drawing belongs to one look only.
 priv fn shown_always(d: Drawing) -> bool {
-    for m in d.marks { if m.only is .Some(_) { return false } }
+    for m in d.marks { if !m.only.always() { return false } }
     true
 }
 

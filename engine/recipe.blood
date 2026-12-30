@@ -75,8 +75,8 @@ pub struct Layer {
     pub full: bool = false
     /// Clears a gap around itself, so it reads as being in front.
     pub over: bool = false
-    /// Shown in one look only.
-    pub only: Option<Look> = .None
+    /// The looks it is shown in.
+    pub only: Shown = Shown {}
     /// Rounds the corners of `line`, `poly`, `star`, `ngon` and `gear`.
     pub round: f64 = 0.0
     pub at: Pt = Pt {}
@@ -129,6 +129,30 @@ pub fn Look.name(l: Look) -> str {
 
 pub fn Look.parse(s: str) -> Option<Look> {
     match s { "outline" => .Some(.Outline), "filled" => .Some(.Filled), "duo" => .Some(.Duo), _ => .None }
+}
+
+/// The looks a layer appears in: all of them unless the recipe names some.
+@derive(Copy, Eq)
+pub struct Shown { pub outline: bool = true, pub filled: bool = true, pub duo: bool = true }
+
+pub fn Shown.has(s: Shown, look: Look) -> bool { match look { .Outline => s.outline, .Filled => s.filled, .Duo => s.duo } }
+
+pub fn Shown.always(s: Shown) -> bool { s.outline && s.filled && s.duo }
+
+/// `outline`, or several names with commas between them.
+pub fn Shown.parse(text: str) -> Option<Shown> {
+    let s = Shown { outline: false, filled: false, duo: false }
+    for w in text.split(",") {
+        let .Some(look) = Look.parse(w) else { return .None }
+        match look { .Outline => s.outline = true, .Filled => s.filled = true, .Duo => s.duo = true }
+    }
+    .Some(s)
+}
+
+pub fn Shown.text(s: Shown) -> str {
+    let out = ""
+    for k in [Look.Outline, .Filled, .Duo] { if s.has(k) { out = if out.is_empty() { k.name() } else { "$out,${k.name()}" } } }
+    out
 }
 
 pub struct Weight { pub name: str, pub width: f64 }
