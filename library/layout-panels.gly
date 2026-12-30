@@ -973,16 +973,6 @@ icon wireframe in=layout tags=mockup,prototype,blueprint,low-fidelity,sketch
   line 16.5 11 19.5 11
   rect 3 16 18 5 1.75
 
-icon grid-add in=layout tags=add-widget,new-tile,plus,app,block
-  motion 2000
-  rect 3.5 3.5 7 7 1.75
-  rect 13.5 3.5 7 7 1.75
-  rect 3.5 13.5 7 7 1.75
-  line 17 13.75 17 20.25
-  key turn 0:0 .14:0 .5:90 1:90 about=17,17
-  line 13.75 17 20.25 17
-  key turn 0:0 .14:0 .5:90 1:90 about=17,17
-
 icon quad-view in=layout tags=four-up,quadrants,split,cameras,panes
   motion 3600
   rect 3 3 18 18 2.5

@@ -1,0 +1,1253 @@
+part text-editing-list
+  line 8.5 5 20.5 5
+  line 8.5 11 20.5 11
+  line 8.5 17 12 17
+  dot 4.25 5
+  dot 4.25 11
+  dot 4.25 17
+
+part text-editing-stroke
+  path M8.75 15.25L9.6 11.4L17.9 3.1A2.1 2.1 0 0 1 20.9 6.1L12.6 14.4z r=.4
+
+part text-editing-pencil
+  path M9.75 3A1.25 1.25 0 0 1 11 1.75H13A1.25 1.25 0 0 1 14.25 3V17.5L12.5 21.5A.55 .55 0 0 1 11.5 21.5L9.75 17.5z
+  line 9.75 6 14.25 6
+
+icon double-underline in=editing tags=text,format,accounting,total
+  motion 1900
+  path M7 13L12 2.75L17 13
+  line 8.5 10 15.5 10
+  line 4.5 16.75 19.5 16.75
+  key draw 0:0 .05:0 .35:1:out 1:1
+  key fade 0:1 .88:1 1:0
+  line 4.5 20.75 19.5 20.75
+  key draw 0:0 .35:0 .65:1:out 1:1
+  key fade 0:1 .88:1 1:0
+
+icon spelling-error in=editing tags=typo,misspelled,squiggle,grammar
+  motion 2000
+  circle 6.5 8.5 3.25 line
+  line 9.75 5.25 9.75 11.75
+  line 14.25 2.75 14.25 11.75
+  circle 17.5 8.5 3.25 line
+  path M3 18.5C4.5 15.75 6 15.75 7.5 18.5S10.5 21.25 12 18.5S15 15.75 16.5 18.5S19.5 21.25 21 18.5
+  key draw 0:0 .1:0 .6:1:out 1:1
+  key fade 0:1 .88:1 1:0
+
+icon overline in=editing tags=text,format,line-above,vinculum
+  motion 1700
+  ellipse 12 14.25 5.5 6.5 line
+  line 4.75 3.75 19.25 3.75
+  key y 0:0 .1:0 .2:-1:throw .3:0:fall 1:0
+
+icon small-caps in=editing tags=capitals,typography,font,lettering
+  motion 2000
+  path M2.75 19.25L8 4.75L13.25 19.25
+  line 4.5 14.5 11.5 14.5
+  path M15 19.25L18.25 10.25L21.5 19.25M16.1 16.25H20.4
+  key scale 0:1 .08:1 .28:1.25:sine .4:1.25 .62:1:out 1:1 about=18.25,19.25
+
+icon uppercase in=editing tags=capitals,caps,all-caps,text-transform
+  motion 1900
+  path M2.5 17.25L7 6L11.5 17.25M4 13.5H10
+  path M12.75 17.25L17.25 6L21.75 17.25M14.25 13.5H20.25
+  key scale 0:1 .08:1 .28:.6:sine .42:.6 .62:1:out 1:1 about=17.25,17.25
+
+icon lowercase in=editing tags=small-letters,text-transform,case,letters
+  motion 1900
+  circle 6.5 14 3.75 line
+  key y 0:0 .02:0 .12:-1.5:throw .22:0:fall 1:0
+  line 10.25 10.25 10.25 17.75
+  key y 0:0 .02:0 .12:-1.5:throw .22:0:fall 1:0
+  line 14 4.75 14 17.75
+  key y 0:0 .2:0 .3:-1.5:throw .4:0:fall 1:0
+  circle 17.75 14 3.75 line
+  key y 0:0 .2:0 .3:-1.5:throw .4:0:fall 1:0
+
+icon title-case in=editing tags=capitalize,case-sensitive,match-case,letters
+  motion 1900
+  path M2.5 18L7.75 5L13 18M4.3 13.5H11.2
+  key scale 0:1 .06:1 .24:.6:sine .38:.6 .58:1:out 1:1 about=7.75,18
+  circle 17.25 14.5 3.5 line
+  key y 0:0 .5:0 .6:-1:throw .7:0:fall 1:0
+  line 20.75 11 20.75 18
+  key y 0:0 .5:0 .6:-1:throw .7:0:fall 1:0
+
+icon serif in=editing tags=font,typeface,typography,roman
+  motion 1900
+  path M4 3.75H20V8.5C18.75 7.5 17 7 14.25 7V16.5C14.25 18.5 15.5 19.25 17 20.25H7C8.5 19.25 9.75 18.5 9.75 16.5V7C7 7 5.25 7.5 4 8.5z r=.5
+  key wide 0:1 .08:1 .28:.7:sine .4:.7 .58:1.06:out .7:1:sine 1:1 about=12,12
+
+icon monospace in=editing tags=fixed-width,font,code,typewriter
+  motion 2000
+  rect 2.75 5 18.5 14 2.5
+  line 12 5 12 19 cut
+  path M6 10H7.5V15M5.75 15H9.25
+  key y 0:0 .05:0 .15:-1:throw .25:0:fall 1:0
+  dot 7.5 7.75 1
+  key y 0:0 .05:0 .15:-1:throw .25:0:fall 1:0
+  path M14.75 10L18.75 15M18.75 10L14.75 15
+  key y 0:0 .3:0 .4:-1:throw .5:0:fall 1:0
+
+icon font-weight in=editing tags=thin,bold,light,thickness,variable-font
+  motion 2000
+  circle 6 14 3.25 line w=.7
+  line 9.25 10.5 9.25 17.5 w=.7
+  circle 16 13.25 3.75 line w=1.8
+  key scale 0:1 .08:1 .3:.75:sine .42:.75 .62:1:out 1:1 about=16,17.5
+  line 20 8.75 20 17.75 w=1.8
+  key scale 0:1 .08:1 .3:.75:sine .42:.75 .62:1:out 1:1 about=16,17.5
+
+icon condensed-type in=editing tags=narrow,font-width,compress,typography
+  motion 1900
+  line 9.75 4.75 9.75 19.25
+  key wide 0:1 .05:1 .25:1.35:sine .4:1.35 .55:1:out 1:1 about=12,12
+  line 14.25 4.75 14.25 19.25
+  key wide 0:1 .05:1 .25:1.35:sine .4:1.35 .55:1:out 1:1 about=12,12
+  line 9.75 12 14.25 12
+  key wide 0:1 .05:1 .25:1.35:sine .4:1.35 .55:1:out 1:1 about=12,12
+  path M2.75 12H6.5M4.25 9.5L6.75 12L4.25 14.5
+  key x 0:0 .05:0 .25:-1.25:sine .4:-1.25 .55:0:out 1:0
+  path M21.25 12H17.5M19.75 9.5L17.25 12L19.75 14.5
+  key x 0:0 .05:0 .25:1.25:sine .4:1.25 .55:0:out 1:0
+
+icon ligature in=editing tags=fi,joined-letters,typography,font
+  motion 2000
+  path M8 20.25V8.25A4.75 4.75 0 0 1 12.75 3.5C14.75 3.5 16.5 4.25 16.75 5.75
+  line 5.5 20.25 10.5 20.25
+  line 4.75 10 11 10 apart
+  path M11 10H17V20.25 apart
+  key x 0:0 .08:0 .28:2:sine .42:2 .62:0:out 1:0
+  line 14.5 20.25 19.5 20.25
+  key x 0:0 .08:0 .28:2:sine .42:2 .62:0:out 1:0
+  dot 16.75 6 1.4
+
+icon ampersand in=editing tags=and,symbol,typography,character
+  motion 2200
+  path M19.75 20.5L8.4 8.6C6.6 6.6 7.9 3.25 10.9 3.25C13.9 3.25 15.2 6.6 13.1 8.5C11.2 10.2 5 11.6 5 15.9C5 18.6 7.1 20.5 10 20.5C14.6 20.5 17.5 17.3 18.75 12.75
+  key draw 0:1 .08:1 .3:.22:in .36:.22 .78:1:out 1:1
+
+icon section-sign in=editing tags=paragraph,clause,legal,law
+  motion 1900
+  path M15.5 5.75C15 4 13.75 2.9 12 2.9C9.9 2.9 8.4 4.1 8.4 6C8.4 9.75 16.25 10.5 16.25 14.25C16.25 15.75 15.25 16.75 13.75 17.1
+  key y 0:0 .08:0 .28:-1.1:sine .42:-1.1 .6:0:out 1:0
+  path M8.5 18.25C9 20 10.25 21.1 12 21.1C14.1 21.1 15.6 19.9 15.6 18C15.6 14.25 7.75 13.5 7.75 9.75C7.75 8.25 8.75 7.25 10.25 6.9
+  key y 0:0 .08:0 .28:1.1:sine .42:1.1 .6:0:out 1:0
+
+icon dagger in=editing tags=obelus,footnote,reference-mark,typography
+  motion 1900
+  path M12 2.5C13.5 2.5 14 3.75 13.7 5L13 8L16 7.3C17.25 7 18.5 7.5 18.5 9C18.5 10.5 17.25 11 16 10.7L13.1 10L12.6 21.25H11.4L10.9 10L8 10.7C6.75 11 5.5 10.5 5.5 9C5.5 7.5 6.75 7 8 7.3L11 8L10.3 5C10 3.75 10.5 2.5 12 2.5z full w=0
+  key y 0:0 .1:0 .3:-1.25:throw .4:0:fall 1:0
+  key turn 0:0 .4:0 .46:4:out .52:-3:sine .58:2:sine .64:0:sine 1:0 about=12,21.5
+
+icon interrobang in=editing tags=question,exclamation,surprise,punctuation
+  motion 1800
+  path M5.5 8C5.5 5 8 2.9 12 2.9C16 2.9 18.5 5 18.5 8.25C18.5 12 13.5 12.25 12 15.5
+  line 12 3 12 15.5 w=1.4
+  key y 0:0 .1:0 .25:-1:throw .35:0:fall 1:0
+  dot 12 20 1.5
+  key y 0:0 .35:0 .47:-1.75:throw .59:0:fall 1:0
+
+icon em-dash in=editing tags=punctuation,long-dash,pause,hyphen
+  motion 1800
+  circle 5.25 12 2.5 line
+  line 7.75 9.25 7.75 14.75
+  line 11 12 21.25 12 w=1.4
+  key wide 0:1 .06:1 .26:.3:sine .36:.3 .6:1:out 1:1 about=11,12
+
+icon hyphenation in=editing tags=word-break,syllable,line-end,split
+  motion 2200
+  circle 5.75 6.75 2.75 line
+  line 8.5 3.75 8.5 9.5
+  line 12 6.75 14 6.75
+  line 18 6.75 21.25 6.75
+  key x 0:0 .05:0 .16:-1:sine .2:-1 .32:0:out 1:0
+  line 3.5 13 3.5 20.25
+  key y 0:0 .3:0 .42:-1.5:throw .54:0:fall 1:0
+  circle 6.25 17.5 2.75 line
+  key y 0:0 .3:0 .42:-1.5:throw .54:0:fall 1:0
+  line 12.75 17.5 21.25 17.5
+
+icon comma in=editing tags=punctuation,pause,grammar,separator
+  motion 1700
+  path M12.5 5A4.5 4.5 0 0 1 17 9.5C17 14.5 14 18 9 19.75L8.25 18C10.75 16.9 12.25 15.5 12.5 14A4.5 4.5 0 0 1 12.5 5z r=.5
+  key turn 0:0 .08:0 .3:-22:out .46:9:in .6:-4:sine .72:0:sine 1:0 about=12.5,9.5
+
+icon guillemets in=editing tags=angle-quotes,french-quotes,quotation,punctuation
+  motion 1800
+  path M5.75 7.5L2.5 12L5.75 16.5M9.75 7.5L6.5 12L9.75 16.5
+  key x 0:0 .05:0 .25:1:sine .4:1 .6:0:out 1:0
+  path M18.25 7.5L21.5 12L18.25 16.5M14.25 7.5L17.5 12L14.25 16.5
+  key x 0:0 .05:0 .25:-1:sine .4:-1 .6:0:out 1:0
+
+icon inverted-question in=editing tags=spanish,question-marks,punctuation,ask
+  motion 2600
+  path M3.5 16.5C3.5 18.75 5 20.25 7 20.25C9 20.25 10.5 18.75 10.5 16.75C10.5 14 7 13.75 7 10.5
+  key turn 0:0 .08:0 .26:24:sine .4:24 .6:0:out 1:0 about=7,12
+  dot 7 6 1.4
+  key turn 0:0 .08:0 .26:24:sine .4:24 .6:0:out 1:0 about=7,12
+  path M13.5 7.5C13.5 5.25 15 3.75 17 3.75C19 3.75 20.5 5.25 20.5 7.25C20.5 10 17 10.25 17 13.5
+  dot 17 18 1.4
+  key y 0:0 .55:0 .65:-1.25:throw .75:0:fall 1:0
+
+icon numero-sign in=editing tags=number,no,numbering,symbol
+  motion 1800
+  path M3 18.75V5.25L11 18.75V5.25
+  circle 17.5 9 3 line
+  key y 0:0 .1:0 .2:-1.5:throw .3:0:fall 1:0
+  line 14.5 16 20.5 16
+  key wide 0:1 .22:1 .32:.5:sine .38:.5 .54:1:out 1:1 about=17.5,16
+
+icon fraction in=editing tags=half,one-half,numerator,math
+  motion 2000
+  path M4 5.5L6.75 3.5V11
+  key y 0:0 .05:0 .15:-1:throw .25:0:fall 1:0
+  line 17.75 4 6.25 20
+  key turn 0:0 .15:0 .28:14:out .42:-6:sine .54:0:sine 1:0 about=12,12
+  path M14.5 15A2.25 2.25 0 0 1 19 15C19 17 14.5 18 14.5 20.5H19.25
+  key y 0:0 .4:0 .5:-1:throw .6:0:fall 1:0
+
+icon trademark in=editing tags=tm,brand,legal,mark
+  motion 1800
+  path M2.75 7.5H10.25M6.5 7.5V16.75
+  key scale 0:1 .08:1 .22:1.2:out .3:.9:in .4:1:sine 1:1 about=6.5,12
+  path M13.25 16.75V7.5L17.25 13L21.25 7.5V16.75
+  key scale 0:1 .25:1 .39:1.2:out .47:.9:in .57:1:sine 1:1 about=17.25,12
+
+icon copyright in=editing tags=rights,legal,license,protected
+  motion 2000
+  circle 12 12 9.25
+  arc 12 12 4 45 315 cut
+  key turn 0:0 .08:0 .35:-120 .7:12 .82:0:sine 1:0 about=12,12
+
+icon letter-e-acute in=editing tags=accent,french,diacritic,spanish
+  motion 1800
+  path M6.75 15.25H17.25C17.25 12 15 10 12 10C9 10 6.75 12.25 6.75 15.25C6.75 18.25 9 20.5 12 20.5C13.9 20.5 15.5 19.75 16.5 18.5
+  line 11 6.5 14.25 3.5
+  key turn 0:0 .08:0 .22:-26:out .38:14:in .52:-6:sine .64:0:sine 1:0 about=11,6.5
+
+icon letter-n-tilde in=editing tags=spanish,enye,accent,diacritic
+  motion 1900
+  path M6.75 20V10
+  path M6.75 14.5C6.75 11.75 9 10 12 10C15.25 10 17.25 12 17.25 15V20
+  path M7.5 5.75C8.75 3.5 10.5 3.5 12 4.75S15.25 6 16.5 3.75
+  key draw 0:0 .05:0 .5:1:out 1:1
+  key fade 0:1 .88:1 1:0
+
+icon letter-u-umlaut in=editing tags=german,diaeresis,accent,diacritic
+  motion 1800
+  path M6.75 9.75V14.75C6.75 18 9 20 12 20C15 20 17.25 18 17.25 14.75
+  line 17.25 9.75 17.25 20
+  dot 8.75 5 1.4
+  key y 0:0 .05:0 .15:-1.5:throw .25:0:fall 1:0
+  dot 15.25 5 1.4
+  key y 0:0 .22:0 .32:-1.5:throw .42:0:fall 1:0
+
+icon letter-c-cedilla in=editing tags=french,portuguese,turkish,diacritic
+  motion 1900
+  arc 12 9.5 6.25 45 315
+  path M12 15.75V17.75C14 17.75 15 18.6 14.75 19.8C14.5 21 12.5 21.5 10.25 20.75
+  key turn 0:0 .08:0 .22:20:out .38:-14:sine .54:8:sine .7:0:sine 1:0 about=12,15.75
+
+icon letter-sharp-s in=editing tags=eszett,german,scharfes-s,alphabet
+  motion 2200
+  path M6.5 20.5V8.25C6.5 5.25 8.75 3.5 11.5 3.5C14.25 3.5 16.25 5.1 16.25 7.5C16.25 9.4 13.25 10 13.25 11.75C13.25 14 18 14 18 17.25C18 19.25 16.4 20.5 14.25 20.5C13 20.5 11.9 20.2 11 19.5
+  key tall 0:1 .08:1 .26:.78:sine .38:.78 .58:1:out 1:1 about=12,20.5
+
+icon letter-a-ring in=editing tags=nordic,swedish,norwegian,danish
+  motion 1900
+  circle 11.25 15.5 4.75 line
+  line 16 10.75 16 20.25
+  circle 12 5 2 line
+  key y 0:0 .08:0 .22:-.6:throw .36:1.25:fall .5:-.3:throw .6:0:fall 1:0
+
+icon letter-ae in=editing tags=ash,danish,norwegian,ligature
+  motion 1900
+  circle 7.5 12 3.75 line
+  path M11.25 8.25V12.25H20C20 9.75 18.25 8.25 15.75 8.25C13 8.25 11.25 10 11.25 12.1C11.25 14.25 13 15.75 15.75 15.75C17.25 15.75 18.6 15.2 19.5 14.25
+  key x 0:0 .08:0 .28:1:sine .42:1 .6:0:out 1:0
+
+icon greek-letter in=editing tags=omega,greek,alphabet,script
+  motion 2000
+  path M4.25 20H9.25C6.5 18 5 15 5 11.5C5 7 8 3.75 12 3.75C16 3.75 19 7 19 11.5C19 15 17.5 18 14.75 20H19.75 r=.5
+  key wide 0:1 .08:1 .28:.76:sine .42:.76 .62:1:out 1:1 about=12,20
+
+icon cyrillic-letter in=editing tags=russian,zhe,alphabet,script
+  motion 2200
+  line 12 4 12 20
+  line 9 12 15 12
+  path M4.25 4L9 12L4 20
+  key x 0:0 .06:0 .24:-1.25:sine .38:-1.25 .58:0:out 1:0
+  path M19.75 4L15 12L20 20
+  key x 0:0 .06:0 .24:1.25:sine .38:1.25 .58:0:out 1:0
+
+icon hebrew-letter in=editing tags=aleph,alef,alphabet,script
+  motion 2200
+  line 5 4.5 19 19.5
+  key draw 0:1 .05:1 .17:2:in .18:0:hold .362:1:out 1:1
+  path M18.25 4.5C18.75 8.5 17 11.5 13.2 13.3
+  key draw 0:1 .32:1 .42:2:in .43:0:hold .58:1:out 1:1
+  path M9.25 9.05C5.75 10.75 4.75 14 5.75 19.5
+  key draw 0:1 .52:1 .62:2:in .63:0:hold .78:1:out 1:1
+
+icon arabic-letter in=editing tags=ain,arabic,alphabet,script
+  motion 2400
+  path M15.25 5C14 3.5 12 3 10.25 3.75C8 4.75 7.5 7.5 9.25 9C10.75 10.25 13.5 9.75 16.5 8.75C10 10.25 6 12.75 6 16.25C6 19.25 9 21 12.75 21C15 21 17 20.5 18.5 19.5 r=.5
+  key draw 0:1 .08:1 .3:.3:in .36:.3 .78:1:out 1:1
+
+icon devanagari-letter in=editing tags=hindi,sanskrit,alphabet,script
+  motion 2400
+  line 3.75 4.5 20.25 4.5
+  line 16 4.5 16 20
+  key turn 0:0 .06:0 .18:-7:sine .34:5:sine .5:-3:sine .66:0:sine 1:0 about=16,4.5
+  path M16 11.75H8.5
+  key turn 0:0 .06:0 .18:-7:sine .34:5:sine .5:-3:sine .66:0:sine 1:0 about=16,4.5
+  dot 7.75 11.9 1.9
+  key turn 0:0 .06:0 .18:-7:sine .34:5:sine .5:-3:sine .66:0:sine 1:0 about=16,4.5
+
+icon hiragana-letter in=editing tags=japanese,kana,alphabet,script
+  motion 2600
+  line 4.75 6 18.5 6
+  key draw 0:1 .05:1 .14:2:in .15:0:hold .284:1:out 1:1
+  path M10.25 3C10 8.5 10.25 13.75 11.69 16.94
+  key draw 0:1 .22:1 .31:2:in .32:0:hold .454:1:out 1:1
+  path M15.75 9.5C14.25 15 10.5 19.25 7.25 19.25C5.25 19.25 4.25 18 4.25 16.5C4.25 13 8.5 10.75 12.75 10.75C17 10.75 19.75 13 19.75 15.75C19.75 18.5 17.25 20.25 14.25 20.75
+  key draw 0:1 .4:1 .56:2:in .57:0:hold .816:1:out 1:1
+
+icon hangul-letter in=editing tags=korean,alphabet,syllable,script
+  motion 2600
+  path M8 2.75V5.75M4 5.75H12.25
+  key draw 0:1 .05:1 .12:2:in .13:0:hold .232:1:out 1:1
+  circle 8.25 11 2.5 line
+  key draw 0:1 .2:1 .27:2:in .28:0:hold .382:1:out 1:1
+  path M17 3V14.5M17 8.75H20.25
+  key draw 0:1 .36:1 .44:2:in .45:0:hold .568:1:out 1:1
+  path M6.5 17V20.75H18
+  key draw 0:1 .54:1 .62:2:in .63:0:hold .748:1:out 1:1
+
+icon chinese-character in=editing tags=kanji,hanzi,ideograph,script
+  motion 2600
+  path M12 2.75V5.5M4 9V5.5H20V9 r=.75
+  key draw 0:1 .05:1 .14:2:in .15:0:hold .284:1:out 1:1
+  path M7.5 9.5H16L12 13V19C12 20.5 11 21 9.25 20.5 r=.5
+  key draw 0:1 .24:1 .36:2:in .37:0:hold .552:1:out 1:1
+  line 3.75 15 20.25 15
+  key draw 0:1 .52:1 .62:2:in .63:0:hold .78:1:out 1:1
+
+icon thai-letter in=editing tags=thai,ko-kai,alphabet,script
+  motion 2200
+  path M7 20V13.5L9 11.75L5.5 10C6.25 6.5 8.75 4.5 12.25 4.5C16 4.5 18 7 18 10.75V20 r=.5
+  key draw 0:1 .08:1 .3:.28:in .36:.28 .76:1:out 1:1
+
+icon phonetic in=editing tags=pronunciation,schwa,ipa,transcription
+  motion 1800
+  line 6.5 4.5 2.75 19.5
+  line 21.25 4.5 17.5 19.5
+  path M15.5 12.25H8.5C8.5 14.5 10 15.75 12 15.75C14 15.75 15.5 14.25 15.5 12C15.5 9.75 14 8.25 12 8.25C10.75 8.25 9.75 8.75 9 9.5
+  key wide 0:1 .08:1 .2:.75:sine .34:1.12:sine .46:.88:sine .58:1.05:sine .7:1:sine 1:1 about=12,12
+  key tall 0:1 .08:1 .2:1.12:sine .34:.8:sine .46:1.08:sine .58:.95:sine .7:1:sine 1:1 about=12,12
+
+icon text-align-top in=editing tags=vertical-align,top,cell,format
+  motion 1800
+  line 3.5 3.5 20.5 3.5
+  line 6 8 18 8
+  key y 0:0 .06:0 .24:3:sine .38:3 .54:0:out 1:0
+  line 8 12.25 16 12.25
+  key y 0:0 .06:0 .24:3:sine .38:3 .58:0:out 1:0
+  path M12 20.75V16.25M9.25 18.25L12 15.5L14.75 18.25
+  key y 0:0 .06:0 .24:.5:sine .38:.5 .54:0:out 1:0
+
+icon text-align-middle in=editing tags=vertical-align,center,cell,format
+  motion 1800
+  line 5.5 9.75 18.5 9.75
+  key y 0:0 .06:0 .24:-1.25:sine .38:-1.25 .58:0:out 1:0
+  line 7.5 14.25 16.5 14.25
+  key y 0:0 .06:0 .24:1.25:sine .38:1.25 .58:0:out 1:0
+  path M9.25 3.75L12 6.25L14.75 3.75
+  key y 0:0 .06:0 .24:-1.25:sine .38:-1.25 .54:0:out 1:0
+  path M9.25 20.25L12 17.75L14.75 20.25
+  key y 0:0 .06:0 .24:1.25:sine .38:1.25 .54:0:out 1:0
+
+icon text-align-bottom in=editing tags=vertical-align,bottom,cell,format
+  motion 1800
+  line 3.5 20.5 20.5 20.5
+  line 6 16 18 16
+  key y 0:0 .06:0 .24:-3:sine .38:-3 .54:0:out 1:0
+  line 8 11.75 16 11.75
+  key y 0:0 .06:0 .24:-3:sine .38:-3 .58:0:out 1:0
+  path M12 3.25V7.75M9.25 5.75L12 8.5L14.75 5.75
+  key y 0:0 .06:0 .24:-.5:sine .38:-.5 .54:0:out 1:0
+
+icon paragraph-spacing in=editing tags=space-before,space-after,gap,text
+  motion 1900
+  line 3.5 3.25 20.5 3.25
+  key y 0:0 .08:0 .26:1.5:sine .4:1.5 .6:0:out 1:0
+  line 3.5 6.5 13.5 6.5
+  key y 0:0 .08:0 .26:1.5:sine .4:1.5 .6:0:out 1:0
+  line 3.5 17.5 20.5 17.5
+  key y 0:0 .08:0 .26:-1.5:sine .4:-1.5 .6:0:out 1:0
+  line 3.5 20.75 13.5 20.75
+  key y 0:0 .08:0 .26:-1.5:sine .4:-1.5 .6:0:out 1:0
+  poly 9 11.4 15 11.4 12 8.6 full r=.4 w=0
+  key y 0:0 .08:0 .26:.9:sine .4:.9 .6:0:out 1:0
+  poly 9 12.6 15 12.6 12 15.4 full r=.4 w=0
+  key y 0:0 .08:0 .26:-.9:sine .4:-.9 .6:0:out 1:0
+
+icon first-line-indent in=editing tags=paragraph,tab,format,text
+  motion 1800
+  line 11 5 20.5 5
+  key wide 0:1 .06:1 .24:1.75:sine .38:1.75 .56:1:out 1:1 about=20.5,5
+  poly 3.5 2.5 7.25 5 3.5 7.5 full r=.6
+  key x 0:0 .06:0 .24:-.75:sine .38:-.75 .56:0:out 1:0
+  line 3.5 9.67 20.5 9.67
+  line 3.5 14.33 20.5 14.33
+  line 3.5 19 12.5 19
+
+icon hanging-indent in=editing tags=paragraph,bibliography,format,text
+  motion 1800
+  line 3.5 5 20.5 5
+  line 11 9.67 20.5 9.67
+  key wide 0:1 .06:1 .24:1.75:sine .38:1.75 .56:1:out 1:1 about=20.5,5
+  line 11 14.33 20.5 14.33
+  key wide 0:1 .06:1 .24:1.75:sine .38:1.75 .56:1:out 1:1 about=20.5,5
+  line 11 19 17 19
+  key wide 0:1 .06:1 .24:2.1:sine .38:2.1 .56:1:out 1:1 about=17,5
+  poly 3.5 11.8 7.25 14.33 3.5 16.8 full r=.6
+  key x 0:0 .06:0 .24:-.75:sine .38:-.75 .56:0:out 1:0
+
+icon blockquote in=editing tags=quotation,callout,indented,citation
+  motion 2600
+  rect 3 3.5 2.75 17 1.25 full w=0
+  key tall 0:1 .06:1 .24:.35:in .3:.35 .54:1:sine 1:1 about=4.4,3.5
+  line 10 6 20.5 6
+  key x 0:0 .06:0 .22:-1:sine .34:-1 .5:0:out 1:0
+  line 10 12 20.5 12
+  key x 0:0 .06:0 .22:-1:sine .4:-1 .56:0:out 1:0
+  line 10 18 16 18
+  key x 0:0 .06:0 .22:-1:sine .46:-1 .62:0:out 1:0
+
+icon right-to-left in=editing tags=rtl,text-direction,arabic,hebrew
+  motion 1800
+  path M13 3H9.75A3.25 3.25 0 0 0 9.75 9.5H13z
+  line 13 3 13 14 line
+  line 16.75 3 16.75 14 line
+  line 13 3 18.75 3 line
+  path M6.5 16L3.5 19L6.5 22M20.5 19H3.75
+  key x 0:0 .1:0 .3:-1.25:sine .4:-1.25 .62:0:out 1:0
+
+icon vertical-text in=editing tags=top-to-bottom,text-direction,stacked,letters
+  motion 2000
+  path M3.25 10.25L7 2.75L10.75 10.25M4.6 7.75H9.4
+  key y 0:0 .02:0 .12:-.5:throw .22:0:fall 1:0
+  path M4.5 13.5V21.25H7.75A2.1 2.1 0 0 0 7.75 17.05H4.5M7.25 17.05A1.77 1.77 0 0 0 7.25 13.5H4.5
+  key y 0:0 .2:0 .3:-1:throw .4:0:fall 1:0
+  line 17.25 3.5 17.25 20
+  key y 0:0 .35:0 .47:-1:sine .52:-1 .66:0:out 1:0
+  path M14 17.25L17.25 20.5L20.5 17.25
+  key y 0:0 .35:0 .47:-1:sine .52:-1 .66:0:out 1:0
+
+icon text-rotate in=editing tags=turn,angle,orientation,letter
+  motion 2000
+  path M3.25 20.5L8.75 8L14.25 20.5M5.1 16.25H12.4
+  key turn 0:0 .08:0 .34:22 .5:22 .72:-3:out .82:0:sine 1:0 about=8.75,20.5
+  path M12.25 3.75C16.75 3.75 19.25 6.75 19.25 11.5
+  key turn 0:0 .06:0 .2:-24:sine .28:-24 .46:0:out 1:0 about=12.25,10.75
+  path M16.5 9L19.25 11.75L22 9
+  key turn 0:0 .06:0 .2:-24:sine .28:-24 .46:0:out 1:0 about=12.25,10.75
+
+icon text-on-path in=editing tags=curved-text,arc,arch,type
+  motion 2400
+  path M2.75 20C8 14.75 16 14.75 21.25 20 line
+  path M3.75 13L7 4.25L10.25 13M4.85 10H9.15 turn=-17 about=7,13
+  key y 0:0 .05:0 .15:-1.5:throw .25:0:fall 1:0
+  path M14.25 4.25H17A2.1 2.1 0 0 1 17 8.45H14.25zM14.25 8.45H17.5A2.25 2.25 0 0 1 17.5 13H14.25z line turn=17 about=17,13
+  key y 0:0 .22:0 .32:-1.5:throw .42:0:fall 1:0
+
+icon text-outline in=editing tags=hollow,stroke,letter,contour
+  motion 2400
+  path M9.25 3.5H14.75L20.75 20.5H16.25L15 17H9L7.75 20.5H3.25z r=.6
+  key wide 0:1 .08:1 .28:.8:sine .42:.8 .62:1:out 1:1 about=12,20
+  poly 12 7.75 10.2 13.25 13.8 13.25
+  key wide 0:1 .08:1 .28:.8:sine .42:.8 .62:1:out 1:1 about=12,20
+
+icon text-shadow in=editing tags=drop-shadow,effect,letter,depth
+  motion 2200
+  path M4 3.5H16.25V8.25H12.5V17.25H7.75V8.25H4z full r=.6 at=4,3.5
+  key x 0:0 .08:0 .32:-3.5:sine .6:.6:sine .75:0:sine 1:0
+  key y 0:0 .08:0 .32:.25:sine .6:0:sine 1:0
+  path M4 3.5H16.25V8.25H12.5V17.25H7.75V8.25H4z over r=.6
+
+icon text-highlight in=editing tags=marker,background,emphasis,selected
+  motion 2200
+  line 3.5 4.25 20.5 4.25
+  rect 2.75 8 18.5 8 1.75 full w=0
+  key wide 0:1 .06:1 .22:.36:in .32:.36 .66:1:out 1:1 about=2.75,12
+  line 6.5 12 17.5 12 cut
+  line 3.5 19.75 14 19.75
+
+icon text-truncate in=editing tags=ellipsis,shorten,overflow,cut-off
+  motion 2000
+  line 3.5 5 20.5 5
+  line 3.5 12 20.5 12
+  line 3.5 19 9 19
+  dot 13 19 1.2
+  key y 0:0 .05:0 .15:-1.75:throw .25:0:fall 1:0
+  dot 16.75 19 1.2
+  key y 0:0 .17:0 .27:-1.75:throw .37:0:fall 1:0
+  dot 20.5 19 1.2
+  key y 0:0 .29:0 .39:-1.75:throw .49:0:fall 1:0
+
+icon text-threading in=editing tags=linked-text-boxes,flow,story,layout
+  motion 2200
+  rect 2.75 2.75 8.5 9.5 2
+  rect 12.75 11.75 8.5 9.5 2
+  path M7 12.25V14.5A2 2 0 0 0 9 16.5H12.75 line
+  key draw 0:0 .06:0 .4:1 .8:1 1:2:in
+  path M14.25 5.5H15A2 2 0 0 1 17 7.5V11.75 line held
+
+icon wrap-around-image in=editing tags=text-wrap,float,picture,layout
+  motion 2000
+  line 3.5 4 20.5 4
+  rect 3.5 8 8 8 1.75 full w=0
+  key x 0:0 .08:0 .28:-.75:sine .4:-.75 .6:0:out 1:0
+  line 15.25 9 20.5 9
+  key wide 0:1 .08:1 .28:1.35:sine .4:1.35 .6:1:out 1:1 about=20.5,9
+  line 15.25 15 20.5 15
+  key wide 0:1 .08:1 .28:1.35:sine .44:1.35 .64:1:out 1:1 about=20.5,9
+  line 3.5 20 20.5 20
+
+icon baseline in=editing tags=typography,guide,alignment,descender
+  motion 1900
+  path M5.75 15.5L9 5L12.25 15.5M6.9 11.75H11.1 apart
+  key y 0:0 .05:0 .15:-1.75:throw .25:0:fall 1:0
+  circle 16.25 12.75 2.75 line apart
+  key y 0:0 .25:0 .35:-1.75:throw .45:0:fall 1:0
+  path M19 10V17.75A2.75 2.75 0 0 1 14 19.25 apart
+  key y 0:0 .25:0 .35:-1.75:throw .45:0:fall 1:0
+  line 2.5 15.5 22 15.5
+
+icon kerning in=editing tags=letter-pair,spacing,typography,av
+  motion 1900
+  path M2.75 18L7.5 6L12.25 18M4.3 14H10.7
+  key x 0:0 .08:0 .26:-.75:sine .4:-.75 .6:0:out 1:0
+  path M11.75 6L16.5 18L21.25 6
+  key x 0:0 .08:0 .26:.75:sine .4:.75 .6:0:out 1:0
+
+icon page-margins in=editing tags=layout,print-area,document,guides
+  motion 2000
+  rect 4 2.75 16 18.5 2.5
+  line 8 2.75 8 21.25
+  key x 0:0 .06:0 .26:1.75:sine .38:1.75 .58:0:out 1:0
+  line 16 2.75 16 21.25
+  key x 0:0 .06:0 .26:-1.75:sine .38:-1.75 .58:0:out 1:0
+  line 4 7 20 7
+  key y 0:0 .16:0 .36:1.5:sine .48:1.5 .68:0:out 1:0
+  line 4 17 20 17
+  key y 0:0 .16:0 .36:-1.5:sine .48:-1.5 .68:0:out 1:0
+
+icon page-orientation in=editing tags=portrait,landscape,rotate,print
+  motion 2200
+  rect 3 2.75 10 14 2
+  rect 8 11.25 13.25 10 2 over
+  key turn 0:0 .08:0 .26:-10:sine .36:-10 .56:3:out .68:0:sine 1:0 about=9,20.5
+  path M16.5 3C19 3 20.5 4.5 20.5 7 line
+  key turn 0:0 .08:0 .26:-28:sine .36:-28 .56:0:out 1:0 about=16.5,7
+
+icon page-number in=editing tags=pagination,folio,footer,document
+  motion 2200
+  use office-page
+  line 11 11.5 10 18.5
+  key y 0:0 .08:0 .18:-1.25:throw .28:0:fall 1:0
+  line 14.5 11.5 13.5 18.5
+  key y 0:0 .08:0 .18:-1.25:throw .28:0:fall 1:0
+  line 8.75 13.5 15.75 13.5
+  key y 0:0 .08:0 .18:-1.25:throw .28:0:fall 1:0
+  line 8.25 16.5 15.25 16.5
+  key y 0:0 .08:0 .18:-1.25:throw .28:0:fall 1:0
+
+icon page-header in=editing tags=letterhead,top,document,running-title
+  motion 2000
+  rect 4 2.75 16 18.5 2.5
+  rect 7 5.75 10 3.5 .75 full w=0
+  key y 0:0 .1:0 .24:-.75:throw .36:0:fall 1:0
+  line 7.5 13 16.5 13
+  key y 0:0 .34:0 .42:.9:out .56:0:sine 1:0
+  line 7.5 17 13 17
+  key y 0:0 .38:0 .46:.9:out .6:0:sine 1:0
+
+icon footnote in=editing tags=reference,annotation,asterisk,citation
+  motion 2200
+  line 3.5 5.25 13 5.25
+  line 18.25 2.75 18.25 7.75 about=18.25,5.25 repeat=3
+  key turn 0:0 .05:0 .3:60:out 1:60 about=18.25,5.25
+  line 3.5 11 20.5 11
+  line 5.75 16 5.75 21 about=5.75,18.5 repeat=3
+  key turn 0:0 .3:0 .55:60:out 1:60 about=5.75,18.5
+  line 11.5 18.5 20.5 18.5
+  key x 0:0 .4:0 .52:1:sine .55:1 .7:0:out 1:0
+
+icon table-of-contents in=editing tags=toc,chapters,index,outline
+  motion 2200
+  line 3.5 5 10 5
+  line 3.5 12 7 12
+  line 3.5 19 10 19
+  dot 13.5 5 .9
+  key y 0:0 .02:0 .12:-1:throw .22:0:fall 1:0
+  dot 10.5 12 .9
+  key y 0:0 .16:0 .26:-1:throw .36:0:fall 1:0
+  dot 13.75 12 .9
+  key y 0:0 .22:0 .32:-1:throw .42:0:fall 1:0
+  dot 13.5 19 .9
+  key y 0:0 .36:0 .46:-1:throw .56:0:fall 1:0
+  rect 16.75 3.25 4 3.5 .75 full w=0
+  key x 0:0 .1:0 .2:.75:sine .24:.75 .36:0:out 1:0
+  rect 16.75 10.25 4 3.5 .75 full w=0
+  key x 0:0 .3:0 .4:.75:sine .44:.75 .56:0:out 1:0
+  rect 16.75 17.25 4 3.5 .75 full w=0
+  key x 0:0 .44:0 .54:.75:sine .58:.75 .7:0:out 1:0
+
+icon image-caption in=editing tags=figure,label,picture,description
+  motion 2200
+  rect 2.75 2.75 18.5 11.5 2.5
+  path M5.75 14.25L10.5 8.25L13 11.25L14.75 9.5L18.5 14.25 cut only=filled
+  path M6 14.25L10.5 8.25L15.25 14.25 only=outline
+  path M6 14.25L10.5 8.25L15.25 14.25 only=duo
+  dot 16.75 7 1.3
+  line 4.5 18 19.5 18
+  key wide 0:1 .06:1 .24:.55:sine .32:.55 .52:1:out 1:1 about=12,18
+  line 8 21.25 16 21.25
+  key wide 0:1 .14:1 .32:.55:sine .4:.55 .6:1:out 1:1 about=12,18
+
+icon text-comment in=editing tags=annotation,remark,feedback,review
+  motion 2000
+  line 3.5 4.5 20.5 4.5
+  line 3.5 10 8 10
+  line 3.5 15.5 8 15.5
+  path M13.25 9H19.25A2 2 0 0 1 21.25 11V15.5A2 2 0 0 1 19.25 17.5H16.75L13.75 20.5V17.5H13.25A2 2 0 0 1 11.25 15.5V11A2 2 0 0 1 13.25 9z r=.5
+  key scale 0:1 .08:1 .24:.7:in .32:.7 .5:1.06:out .62:1:sine 1:1 about=13.75,20.5
+
+icon multilevel-list in=editing tags=nested,outline,sublist,hierarchy
+  motion 2200
+  dot 4 4.5 1.3
+  line 8 4.5 20.5 4.5
+  dot 8.5 12 1.3
+  key x 0:0 .06:0 .2:-4.5:sine .3:-4.5 .46:0:out 1:0
+  line 12.5 12 20.5 12
+  key wide 0:1 .06:1 .2:1.56:sine .3:1.56 .46:1:out 1:1 about=20.5,12
+  dot 13 19.5 1.3
+  key x 0:0 .16:0 .32:-4.5:sine .42:-4.5 .6:0:out 1:0
+  line 17 19.5 20.5 19.5
+  key wide 0:1 .16:1 .32:2.28:sine .42:2.28 .6:1:out 1:1 about=20.5,12
+
+icon list-letters in=editing tags=alphabetical,ordered,abc,numbering
+  motion 2200
+  path M2.75 10L6.25 2.75L9.75 10M4 7.4H8.5
+  key y 0:0 .05:0 .15:-1:throw .25:0:fall 1:0
+  path M3.5 13.25V21H6.75A2 2 0 0 0 6.75 17H3.5M6.5 17A1.875 1.875 0 0 0 6.5 13.25H3.5
+  key y 0:0 .3:0 .4:-1:throw .5:0:fall 1:0
+  line 12.5 6.5 20.75 6.5
+  key x 0:0 .12:0 .22:1:sine .23:1 .36:0:out 1:0
+  line 12.5 17.5 20.75 17.5
+  key x 0:0 .36:0 .46:1:sine .47:1 .6:0:out 1:0
+
+icon list-roman in=editing tags=roman-numerals,ordered,numbering,outline
+  motion 2200
+  line 3.5 3 3.5 7
+  key y 0:0 .02:0 .12:-.5:throw .22:0:fall 1:0
+  line 3.5 10 3.5 14
+  key y 0:0 .2:0 .3:-1:throw .4:0:fall 1:0
+  line 6.5 10 6.5 14
+  key y 0:0 .2:0 .3:-1:throw .4:0:fall 1:0
+  line 3.5 17 3.5 21
+  key y 0:0 .38:0 .48:-1:throw .58:0:fall 1:0
+  line 6.5 17 6.5 21
+  key y 0:0 .38:0 .48:-1:throw .58:0:fall 1:0
+  line 9.5 17 9.5 21
+  key y 0:0 .38:0 .48:-1:throw .58:0:fall 1:0
+  line 13.5 5 20.75 5
+  line 13.5 12 20.75 12
+  line 13.5 19 20.75 19
+
+icon list-plus in=editing tags=add,new-item,append,queue
+  motion 1500
+  use text-editing-list held
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon list-minus in=editing tags=remove,delete-item,less,entry
+  motion 1500
+  use text-editing-list held
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon list-x in=editing tags=clear,delete,cancel,remove-all
+  motion 1500
+  use text-editing-list held
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon list-search in=editing tags=find,filter,lookup,browse
+  motion 2400
+  line 3.5 4.5 20.5 4.5
+  line 3.5 11 8.5 11
+  line 3.5 17.5 8.5 17.5
+  circle 15.5 13.75 4.25
+  key x 0:0 .06:0 .24:-.75:sine .36:-.75 .6:0:out 1:0
+  line 18.6 16.85 21.5 19.75 line
+  key x 0:0 .06:0 .24:-.75:sine .36:-.75 .6:0:out 1:0
+
+icon table-insert-row in=editing tags=add-row,spreadsheet,below,cells
+  motion 1700
+  rect 2.75 2.75 18.5 11 2.25
+  line 2.75 8.25 21.25 8.25
+  line 12 2.75 12 13.75
+  path M12 16.75V21.75M9.5 19.25H14.5 line
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon table-insert-column in=editing tags=add-column,spreadsheet,right,cells
+  motion 1700
+  rect 2.75 2.75 11 18.5 2.25
+  line 8.25 2.75 8.25 21.25
+  line 2.75 12 13.75 12
+  path M19.25 9.5V14.5M16.75 12H21.75 line
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon table-delete-row in=editing tags=remove-row,spreadsheet,cells,erase
+  motion 1700
+  rect 2.75 2.75 18.5 18.5 2.5
+  rect 2.75 7.75 18.5 8.5 full only=outline w=0
+  rect 2.75 7.75 18.5 8.5 full only=duo w=0
+  path M10.25 10.25L13.75 13.75M13.75 10.25L10.25 13.75 cut
+  play shake by=1 during=.1,.6
+  line 2.75 7.75 21.25 7.75 cut only=filled
+  line 2.75 16.25 21.25 16.25 cut only=filled
+  line 12 2.75 12 7.75 cut
+  line 12 16.25 12 21.25 cut
+
+icon table-delete-column in=editing tags=remove-column,spreadsheet,cells,erase
+  motion 1700
+  rect 2.75 2.75 18.5 18.5 2.5
+  rect 7.75 2.75 8.5 18.5 full only=outline w=0
+  rect 7.75 2.75 8.5 18.5 full only=duo w=0
+  path M10.25 10.25L13.75 13.75M13.75 10.25L10.25 13.75 cut
+  play shake by=1 during=.1,.6
+  line 7.75 2.75 7.75 21.25 cut only=filled
+  line 16.25 2.75 16.25 21.25 cut only=filled
+  line 2.75 12 7.75 12 cut
+  line 16.25 12 21.25 12 cut
+
+icon table-plus in=editing tags=insert-table,new,spreadsheet,grid
+  motion 1500
+  use table-grid held
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon table-outer-border in=editing tags=outline,frame,box,cell-border
+  motion 2200
+  rect 3.75 3.75 16.5 16.5 1.5 line
+  key scale 0:1 .08:1 .26:1.1:sine .38:1.1 .52:1:out 1:1 about=12,12
+  dot 6 12 .8 repeat=5 step=3,0
+  dot 12 6 .8 repeat=2 step=0,3
+  dot 12 15 .8 repeat=2 step=0,3
+
+icon table-no-borders in=editing tags=borderless,dotted,remove-lines,cell-border
+  motion 2200
+  dot 4 4 .9 repeat=5 step=4,0 stagger=.05
+  key scale 0:1 .05:1 .15:.45:sine .27:1.2:out .37:1:sine 1:1
+  dot 4 8 .9 repeat=3 step=8,0 stagger=.05
+  key scale 0:1 .05:1 .15:.45:sine .27:1.2:out .37:1:sine 1:1 delay=.05
+  dot 4 12 .9 repeat=5 step=4,0 stagger=.05
+  key scale 0:1 .05:1 .15:.45:sine .27:1.2:out .37:1:sine 1:1 delay=.1
+  dot 4 16 .9 repeat=3 step=8,0 stagger=.05
+  key scale 0:1 .05:1 .15:.45:sine .27:1.2:out .37:1:sine 1:1 delay=.15
+  dot 4 20 .9 repeat=5 step=4,0 stagger=.05
+  key scale 0:1 .05:1 .15:.45:sine .27:1.2:out .37:1:sine 1:1 delay=.2
+
+icon table-resize-column in=editing tags=column-width,drag,adjust,spreadsheet
+  motion 2200
+  rect 2.75 2.75 18.5 11 2.25
+  line 2.75 7.5 21.25 7.5
+  line 12 2.75 12 13.75
+  key x 0:0 .08:0 .3:3:sine .42:3 .64:0:out 1:0
+  path M6.75 19H17.25M9 16.5L6.5 19L9 21.5M15 16.5L17.5 19L15 21.5 line
+  key x 0:0 .08:0 .3:3:sine .42:3 .64:0:out 1:0
+
+icon insert-mark in=editing tags=caret,proofreading,add-word,correction
+  motion 1900
+  circle 10.75 6 2.5 line
+  key y 0:0 .1:0 .24:-1.25:throw .36:0:fall 1:0
+  line 13.25 3.25 13.25 8.75
+  key y 0:0 .1:0 .24:-1.25:throw .36:0:fall 1:0
+  line 2.75 14.5 7 14.5
+  line 17 14.5 21.25 14.5
+  path M8 20.5L12 14L16 20.5
+  key y 0:0 .36:0 .44:.9:sine .48:.9 .6:0:out 1:0
+
+icon delete-mark in=editing tags=dele,proofreading,strike-out,remove
+  motion 2000
+  line 5.5 8 5.5 17
+  line 9.5 8 9.5 17
+  path M2.75 12.5H13C18.5 12.5 20.75 10 20.75 7.25C20.75 5 19.25 3.75 17.5 3.75C15.5 3.75 14.25 5.25 14.25 7.75C14.25 13 15.25 17.5 18.5 20.5
+  key draw 0:0 .05:0 .6:1:out 1:1
+  key fade 0:1 .88:1 1:0
+
+icon transpose-mark in=editing tags=swap-letters,proofreading,reorder,correction
+  motion 2200
+  circle 6.75 13 2.25 line
+  line 9 10.5 9 15.5
+  line 15 8.75 15 15.5
+  circle 17.25 13 2.25 line
+  path M2.5 12.5C2.5 8 4.25 5.75 7.25 5.75C11.5 5.75 12.5 19.25 16.75 19.25C19.75 19.25 21.5 17 21.5 12.5
+  key draw 0:0 .05:0 .55:1:out 1:1
+  key fade 0:1 .88:1 1:0
+
+icon close-up-mark in=editing tags=remove-space,proofreading,join-letters,correction
+  motion 2000
+  circle 5.75 12 2.75 line
+  key x 0:0 .05:0 .2:-.75:sine .32:-.75 .52:0:out 1:0
+  line 8.5 9 8.5 15
+  key x 0:0 .05:0 .2:-.75:sine .32:-.75 .52:0:out 1:0
+  circle 18.25 12 2.75 line
+  key x 0:0 .05:0 .2:.75:sine .32:.75 .52:0:out 1:0
+  arc 12 7.5 3.75 205 335
+  key y 0:0 .05:0 .2:-1:sine .32:-1 .52:0:out 1:0
+  arc 12 16.5 3.75 25 155
+  key y 0:0 .05:0 .2:1:sine .32:1 .52:0:out 1:0
+
+icon stet-mark in=editing tags=let-it-stand,proofreading,keep,dotted-underline fit=auto
+  motion 2000
+  circle 6.25 9.5 3.25 line
+  line 9.5 6.25 9.5 12.75
+  line 14.5 3 14.5 12.75
+  circle 17.75 9.5 3.25 line
+  line 3 9.5 21 9.5 held
+  dot 4.5 18.5 1.3
+  key y 0:0 .05:0 .15:-1.5:throw .25:0:fall 1:0
+  dot 9.5 18.5 1.3
+  key y 0:0 .15:0 .25:-1.5:throw .35:0:fall 1:0
+  dot 14.5 18.5 1.3
+  key y 0:0 .25:0 .35:-1.5:throw .45:0:fall 1:0
+  dot 19.5 18.5 1.3
+  key y 0:0 .35:0 .45:-1.5:throw .55:0:fall 1:0
+
+icon circled-word in=editing tags=mark-up,highlight,correction,hand-drawn
+  motion 2200
+  line 3.5 3 20.5 3
+  line 8.5 12 15 12
+  line 3.5 21 13 21
+  path M17.5 7.75C13 6 3.25 6.75 3.25 12C3.25 15.9 7.5 17.25 12 17.25C17 17.25 20.75 15.25 20.75 12C20.75 8.75 15.5 6.75 9.5 7.75
+  key draw 0:0 .05:0 .55:1:out 1:1
+  key fade 0:1 .88:1 1:0
+
+icon track-changes in=editing tags=revision,markup,edit,redline
+  motion 2000
+  rect 3 3 2.25 18 1.1 full w=0
+  line 9 4.5 20.5 4.5
+  line 9 11 20.5 11
+  line 9 17.5 12 17.5
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon accept-change in=editing tags=approve,revision,suggestion,review
+  motion 1500
+  rect 3 3 2.25 18 1.1 full w=0 held
+  line 9 4.5 20.5 4.5 held
+  line 9 11 20.5 11 held
+  line 9 17.5 12 17.5 held
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon reject-change in=editing tags=decline,revision,suggestion,review
+  motion 1500
+  rect 3 3 2.25 18 1.1 full w=0 held
+  line 9 4.5 20.5 4.5 held
+  line 9 11 20.5 11 held
+  line 9 17.5 12 17.5 held
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon proofread in=editing tags=read-through,review-text,check,eye
+  motion 2600
+  path M2.75 8.25C5.25 4.75 8.5 3 12 3C15.5 3 18.75 4.75 21.25 8.25C18.75 11.75 15.5 13.5 12 13.5C8.5 13.5 5.25 11.75 2.75 8.25z r=.6
+  dot 12 8.25 2.2
+  key x 0:0 .08:0 .18:-3 .24:-3 .4:2.75 .48:-3 .52:-3 .68:2.75 .8:0 1:0
+  line 3.5 17.25 20.5 17.25
+  line 3.5 21 13.5 21
+
+icon word-count in=editing tags=counter,characters,length,number
+  motion 2000
+  line 3.5 4 20.5 4
+  line 3.5 8.75 14.5 8.75
+  path M3.5 14.5L5.5 13V20.75
+  key y 0:0 .02:0 .12:-1:throw .22:0:fall 1:0
+  path M9.75 15.25A2.25 2.25 0 0 1 14.25 15.25C14.25 17.25 9.75 18.5 9.75 20.75H14.25
+  key y 0:0 .16:0 .26:-1:throw .36:0:fall 1:0
+  path M17 13H20.75L18.5 16A2.4 2.4 0 1 1 16.75 20
+  key y 0:0 .3:0 .4:-1:throw .5:0:fall 1:0
+
+icon reading-time in=editing tags=minutes,estimate,article,duration
+  motion 3000
+  line 3.5 4 20.5 4
+  line 3.5 10 7.5 10
+  line 3.5 16 6.5 16
+  circle 15.5 15.25 5.75
+  line 15.5 11.75 15.5 15.25
+  play spin about=15.5,15.25 during=.05,.7
+  line 15.5 15.25 17.75 16.5 held
+
+icon read-aloud in=editing tags=text-to-speech,narrate,listen,voice
+  motion 1600
+  path M2.75 19L8 5.5L13.25 19M4.4 14.75H11.6
+  arc 10.5 12 6.25 -40 40
+  play radiate about=10.5,12
+  arc 10.5 12 10 -40 40
+  play radiate about=10.5,12 delay=.15
+
+icon dictation in=editing tags=speech-to-text,voice-typing,transcribe,microphone
+  motion 2400
+  rect 4 2.75 6.5 11 3.25
+  path M2.5 11.25C2.75 14.5 4.75 16.75 7.25 16.75C9.75 16.75 11.75 14.5 12 11.25 line
+  line 7.25 16.75 7.25 21 line
+  line 15.5 5 21.25 5
+  key draw 0:0 .05:0 .25:1:out 1:1
+  key fade 0:1 .88:1 1:0
+  line 15.5 11.25 21.25 11.25
+  key draw 0:0 .25:0 .45:1:out 1:1
+  key fade 0:1 .88:1 1:0
+  line 15.5 17.5 19 17.5
+  key draw 0:0 .45:0 .62:1:out 1:1
+  key fade 0:1 .88:1 1:0
+
+icon text-recognition in=editing tags=ocr,scan-text,extract,capture
+  motion 2200
+  path M3 7.5V5.25A2.25 2.25 0 0 1 5.25 3H7.5
+  key x 0:0 .08:0 .28:1 .42:1 .6:0:out 1:0
+  key y 0:0 .08:0 .28:1 .42:1 .6:0:out 1:0
+  path M16.5 3H18.75A2.25 2.25 0 0 1 21 5.25V7.5
+  key x 0:0 .08:0 .28:-1 .42:-1 .6:0:out 1:0
+  key y 0:0 .08:0 .28:1 .42:1 .6:0:out 1:0
+  path M21 16.5V18.75A2.25 2.25 0 0 1 18.75 21H16.5
+  key x 0:0 .08:0 .28:-1 .42:-1 .6:0:out 1:0
+  key y 0:0 .08:0 .28:-1 .42:-1 .6:0:out 1:0
+  path M7.5 21H5.25A2.25 2.25 0 0 1 3 18.75V16.5
+  key x 0:0 .08:0 .28:1 .42:1 .6:0:out 1:0
+  key y 0:0 .08:0 .28:-1 .42:-1 .6:0:out 1:0
+  path M8 9.25V7.75H16V9.25M12 7.75V16.25M10.5 16.25H13.5
+
+icon find-replace in=editing tags=search-and-replace,substitute,swap,look-up
+  motion 2200
+  circle 10.5 10.5 7.75
+  line 16.1 16.1 21 21 line
+  path M7 8.75H13.75L11.75 6.75
+  key x 0:0 .06:0 .24:.9:sine .36:.9 .56:0:out 1:0
+  path M14 12.5H7.25L9.25 14.5
+  key x 0:0 .06:0 .24:-.9:sine .36:-.9 .56:0:out 1:0
+
+icon whole-word in=editing tags=match-word,search-option,exact,find
+  motion 1900
+  circle 6.75 9.5 3.5 line
+  line 10.25 6 10.25 13
+  line 14 2.75 14 13
+  circle 17.5 9.5 3.5 line
+  path M3 17V20.25H21V17 r=.75
+  key wide 0:1 .06:1 .24:.4:in .34:.4 .56:1.04:out .66:1:sine 1:1 about=12,18.5
+
+icon translate-page in=editing tags=localize,translated-document,language,file
+  motion 2400
+  use office-page
+  line 8 12.25 16 12.25
+  key y 0:0 .08:0 .18:-1.25:throw .28:0:fall 1:0
+  line 12 10.75 12 12.25
+  path M14.5 12.25C13.75 15 11.5 17.25 8.25 18.5
+  key y 0:0 .08:0 .18:-1.25:throw .28:0:fall 1:0
+  path M9.75 14.5C10.75 16.25 12.75 17.75 15.75 18.5
+  key y 0:0 .08:0 .18:-1.25:throw .28:0:fall 1:0
+
+icon block-cursor in=editing tags=caret,terminal,typing,overwrite fit=auto
+  motion 1200
+  circle 6.25 14.25 3.25 line
+  line 9.5 11 9.5 17.5
+  rect 14 5.5 6 13 1 full w=0
+  play blink
+
+icon insertion-point in=editing tags=caret,place-cursor,between-words,typing
+  motion 2000
+  line 3.5 3 20.5 3
+  line 3 12 7.5 12
+  key x 0:0 .05:0 .2:-.75:sine .5:-.75 .66:0:out 1:0
+  line 16.5 12 21 12
+  key x 0:0 .05:0 .2:.75:sine .5:.75 .66:0:out 1:0
+  line 3.5 21 20.5 21
+  path M10.25 7H11A1 1 0 0 1 12 8V16A1 1 0 0 1 11 17H10.25 mirror=12
+  key fade 0:1 .2:1 .22:0 .34:0 .36:1 .5:1 .52:0 .64:0 .66:1 1:1
+
+icon text-selection in=editing tags=select-text,handles,copy-text,mobile
+  motion 2200
+  rect 6 8 12 8 full w=0
+  key wide 0:1 .08:1 .28:.55:sine .4:.55 .66:1:out 1:1 about=6,12
+  line 9 12 15 12 cut
+  line 6 5.25 6 16
+  dot 6 4.75 1.9
+  line 18 8 18 18.75
+  key x 0:0 .08:0 .28:-5.4:sine .4:-5.4 .66:0:out 1:0
+  dot 18 19.25 1.9
+  key x 0:0 .08:0 .28:-5.4:sine .4:-5.4 .66:0:out 1:0
+
+icon paste-text in=editing tags=plain-text,paste-without-formatting,clipboard,unformatted
+  motion 1800
+  rect 4.5 4.25 15 17 2.25
+  rect 8.5 2.75 7 4 1.25 over
+  path M8.5 12V10.5H15.5V12M12 10.5V17.5M10.75 17.5H13.25
+  key y 0:0 .1:0 .26:-1.25:throw .36:0:fall 1:0
+
+icon format-painter in=editing tags=copy-style,paint-format,brush,formatting
+  motion 1900
+  key turn 0:0 .06:0 .2:7:sine .36:-6:sine .52:5:sine .66:0:sine 1:0 about=12,2.75
+  path M10.5 9V4A1.25 1.25 0 0 1 11.75 2.75H12.25A1.25 1.25 0 0 1 13.5 4V9 line
+  path M6.5 9H17.5A1.5 1.5 0 0 1 19 10.5V13H5V10.5A1.5 1.5 0 0 1 6.5 9z
+  path M5 13L3.75 21.25H20.25L19 13z r=.75
+  line 9.25 21.25 9.25 17.75
+  line 14.75 21.25 14.75 17.75
+
+icon text-add in=editing tags=insert-text,new-text,type,letter
+  motion 1500
+  path M3.5 7.25V4H17V7.25M10.25 4V19.5M7.25 19.5H11 held
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon text-animation in=editing tags=animated-text,kinetic,motion,effect
+  motion 1600
+  path M8 19.5L14.5 5L21 19.5M10 15H19
+  key x 0:0 .08:0 .24:-1.25:sine .4:.6:out .54:0:sine 1:0
+  line 3 8.25 8.75 8.25
+  play stream by=-2.5,0
+  line 2.75 13 6.25 13
+  play stream by=-2.5,0 delay=.4
+
+icon edit-square in=editing tags=compose,write,modify,change
+  motion 2000
+  path M11.5 4H5.5A2.25 2.25 0 0 0 3.25 6.25V18.5A2.25 2.25 0 0 0 5.5 20.75H17.75A2.25 2.25 0 0 0 20 18.5V12.5 only=outline
+  path M11.5 4H5.5A2.25 2.25 0 0 0 3.25 6.25V18.5A2.25 2.25 0 0 0 5.5 20.75H17.75A2.25 2.25 0 0 0 20 18.5V12.5 only=duo
+  path M14 4H5.5A2.25 2.25 0 0 0 3.25 6.25V18.5A2.25 2.25 0 0 0 5.5 20.75H17.75A2.25 2.25 0 0 0 20 18.5V10z body only=filled
+  use text-editing-stroke over
+  key x 0:0 .1:-1:sine .22:0:sine .34:-.5:sine .48:1:sine .64:0:sine 1:0
+  key y 0:0 .1:0 .22:-.6:sine .34:.4:sine .48:-.5:sine .64:0:sine 1:0
+
+icon pencil-off in=editing tags=read-only,no-edit,locked,disabled
+  motion 1800
+  use text-editing-pencil turn=45 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon pencil-sparkle in=editing tags=ai-writing,magic-edit,generate,assist
+  motion 2200
+  use text-editing-pencil at=.75,.75 turn=45
+  key x 0:0 .12:-.75 .5:.75:linear .7:0 1:0
+  key y 0:0 .12:0 .22:-.8:sine .32:.3:sine .42:-.8:sine .5:.3:sine .7:0:sine 1:0
+  use sign-sparkle at=-6.25,-6.25 scale=.6
+  key scale 0:1 .1:1 .28:.45:sine .5:1.15:sine .65:1:sine 1:1 about=5.75,5.75
+
+icon pencil-scribble in=editing tags=doodle,scrawl,draw,notes
+  motion 2200
+  use text-editing-stroke at=.25,-.25
+  key x 0:0 .05:-3 .5:1:linear .68:0:sine 1:0
+  key y 0:0 .1:.5:sine .2:-.5:sine .3:.5:sine .4:-.5:sine .5:0:sine 1:0
+  path M3 20C4.25 17.25 6 17 6.25 18.75S7.25 21.25 9 19.75S11.5 18 12 19.5S14.25 21 16 19.75S19 18.75 20.75 19.75
+  key draw 0:0 .05:0 .5:1:out 1:1
+  key fade 0:1 .88:1 1:0
+
+icon pencil-broken in=editing tags=snapped,writers-block,failure,frustration
+  motion 2000
+  path M9 2.25A1.75 1.75 0 0 1 10.75.5H13.25A1.75 1.75 0 0 1 15 2.25V9.75L13 8L11 10L9 8.5z r=.4 turn=45
+  key x 0:0 .1:-1.2:sine .24:-1.2 .3:.6:out .42:0:sine 1:0
+  key y 0:0 .1:1.2:sine .24:1.2 .3:-.6:out .42:0:sine 1:0
+  path M9 13L11 14.5L13 12.5L15 14.25V18.5L12.6 23.4A.65 .65 0 0 1 11.4 23.4L9 18.5z r=.4 turn=45
+
+icon pencils-crossed in=editing tags=stationery,art,school,writing-club
+  motion 1900
+  use text-editing-pencil turn=45
+  key turn 0:0 .08:0 .22:-9:out .34:2:in .44:0:sine 1:0 about=12,12
+  use text-editing-pencil over turn=-45
+  key turn 0:0 .08:0 .22:9:out .34:-2:in .44:0:sine 1:0 about=12,12
+
+icon fountain-pen in=editing tags=ink,writing,nib,signature
+  motion 2200
+  key x 0:0 .12:-1:sine .5:1:linear .72:0:sine 1:0
+  key y 0:0 .12:0 .22:-.8:sine .32:.3:sine .42:-.8:sine .5:.2:sine .6:-.8:out .72:0:in 1:0
+  path M9 2A2.5 2.5 0 0 1 11.5-.5H12.5A2.5 2.5 0 0 1 15 2V12H9z turn=45
+  line 9 8.5 15 8.5 turn=45
+  path M9.75 12H14.25L15 15.5L12 22.5L9 15.5z r=.5 turn=45
+  line 12 17 12 21.5 cut turn=45
+  line 9 12 15 12 cut only=filled turn=45
+
+icon marker-pen in=editing tags=felt-tip,permanent-marker,ink,whiteboard
+  motion 2200
+  rect 8.25 -1.5 7.5 11.5 1.75 at=1,-1 turn=45
+  key x 0:0 .08:-1.25:sine .55:1:linear .72:0:sine 1:0
+  line 8.25 6.25 15.75 6.25 at=1,-1 turn=45
+  key x 0:0 .08:-1.25:sine .55:1:linear .72:0:sine 1:0
+  path M9.5 10H14.5V13.5L13.5 15V16.5A1.5 1.5 0 0 1 10.5 16.5V15L9.5 13.5z full r=.3 at=1,-1 turn=45
+  key x 0:0 .08:-1.25:sine .55:1:linear .72:0:sine 1:0
+  path M3 20C5 17.75 7 17.75 9 19.5S13 21.25 15 19.5S18.5 18 21 19.5 w=1.5
+  key draw 0:0 .08:0 .55:1:out 1:1
+  key fade 0:1 .88:1 1:0
+
+icon crayon in=editing tags=wax,coloring,kids,drawing
+  motion 1900
+  key x 0:0 .1:-1:sine .24:1:sine .38:-1:sine .52:1:sine .68:0:sine 1:0
+  rect 8.25 1 7.5 14.5 1.5 turn=45
+  line 8.25 4.5 15.75 4.5 turn=45
+  line 8.25 12 15.75 12 turn=45
+  path M9.25 15.5L10.5 20.5A1 1 0 0 0 11.4 21.25H12.6A1 1 0 0 0 13.5 20.5L14.75 15.5 body turn=45
+  line 8.25 15.5 15.75 15.5 cut only=filled turn=45
+
+icon calligraphy-brush in=editing tags=ink-brush,chinese-brush,sumi,lettering
+  motion 2200
+  key x 0:0 .1:-1:sine .5:1:sine .7:0:sine 1:0
+  key turn 0:0 .1:-5:sine .5:6:sine .7:0:sine 1:0 about=19.5,4.5
+  rect 10.5 -.5 3 11.5 1.25 turn=45
+  path M9.75 11H14.25C16.25 14.5 13.5 17.5 12 23C10.5 17.5 7.75 14.5 9.75 11z full r=.75 turn=45
+
+icon mechanical-pencil in=editing tags=propelling-pencil,lead,clutch,drafting
+  motion 1900
+  line 12 .5 12 -1.75 line w=1.7 turn=45
+  key x 0:0 .08:0 .16:-.8:out .24:0:out .34:0 .42:-.8:out .5:0:out 1:0
+  key y 0:0 .08:0 .16:.8:out .24:0:out .34:0 .42:.8:out .5:0:out 1:0
+  path M9.25 2A1.5 1.5 0 0 1 10.75.5H13.25A1.5 1.5 0 0 1 14.75 2V14.5L13 19H11L9.25 14.5z r=.5 turn=45
+  line 9.25 12.5 14.75 12.5 turn=45
+  path M14.75 3.5H17.75V8.5 line r=.75 turn=45
+  line 12 19 12 22.5 line turn=45 apart
+  key x 0:0 .08:0 .16:.9:out .3:.9 .42:0:out 1:0
+  key y 0:0 .08:0 .16:-.9:out .3:-.9 .42:0:out 1:0
+
+icon pencil-sharpener in=editing tags=shavings,stationery,point,school
+  motion 2000
+  path M2.75 8.5H11.75V20H2.75C4.25 16.25 4.25 12.25 2.75 8.5z r=1
+  line 8 11.75 8 16.75
+  path M11.75 11H20A1.25 1.25 0 0 1 21.25 12.25V16.25A1.25 1.25 0 0 1 20 17.5H11.75 line inside=11.75,0,24,24
+  key x 0:0 .06:0 .2:-.9:sine .5:-.9 .66:0:out 1:0
+  line 17.5 11 17.5 17.5 line inside=11.75,0,24,24
+  key x 0:0 .06:0 .2:-.9:sine .5:-.9 .66:0:out 1:0
+  path M8 8.5C5.5 6.5 7 3 10.5 3C14 3 15.25 7 12.25 7.25 line
+  key draw 0:0 .08:0 .6:1:linear .88:1 1:2:in
+
+icon correction-tape in=editing tags=white-out,fix,mistake,stationery
+  motion 2200
+  path M7 9.75A7 7 0 1 1 14 16.75H11L6.5 20.75L4.25 19L7 14z r=1
+  gear 14 9.75 3.25 2.3 6 cut r=.4
+  key turn 0:0 .08:0 .6:180 1:180 about=14,9.75
+  line 11 20.75 20.75 20.75 line w=1.4
+  key draw 0:0 .08:0 .6:1:out 1:1
+  key fade 0:1 .88:1 1:0
+
+icon lined-paper in=editing tags=ruled,notebook-page,sheet,essay
+  motion 2400
+  rect 3.75 2.75 16.5 18.5 2.5
+  line 8.25 2.75 8.25 21.25
+  line 11.75 7.5 16.75 7.5
+  key draw 0:0 .05:0 .25:1:out 1:1
+  key fade 0:1 .88:1 1:0
+  line 11.75 12 16.75 12
+  key draw 0:0 .25:0 .45:1:out 1:1
+  key fade 0:1 .88:1 1:0
+  line 11.75 16.5 14.5 16.5
+  key draw 0:0 .45:0 .6:1:out 1:1
+  key fade 0:1 .88:1 1:0
+
+icon ink-blot in=editing tags=stain,spill,splash,smudge
+  motion 2200
+  path M11 4.5C13.5 3.5 15.75 5.5 15.5 8C18.25 7.25 20.25 9.5 19 12C18.1 13.75 16.75 14 17 15.75C17.3 18.25 14.5 19.5 12.5 18C11 20.5 7.75 20 7.5 17.25C4.5 17.5 3.25 14.5 5.25 12.75C6.5 11.6 5.5 10.5 6 9C6.6 7.1 9 7.5 9.25 6.25C9.4 5.5 10 4.9 11 4.5z full r=.75
+  key scale 0:1 .08:1 .22:.6:in .3:.6 .48:1.08:out .62:1:sine 1:1 about=12,12
+  dot 20 5 1.3
+  key scale 0:1 .08:1 .22:.4:in .34:.4 .52:1.15:out .66:1:sine 1:1
+  dot 20 18.75 1.5
+  key scale 0:1 .08:1 .22:.4:in .38:.4 .56:1.15:out .7:1:sine 1:1
+
+icon x-height in=editing tags=typography,font-metrics,lowercase,measure
+  motion 1900
+  line 2.75 8.25 21.25 8.25
+  key y 0:0 .06:0 .24:2:sine .38:2 .58:0:out 1:0
+  line 2.75 19 21.25 19
+  path M4.25 8.25L11 19M11 8.25L4.25 19
+  key tall 0:1 .06:1 .24:.814:sine .38:.814 .58:1:out 1:1 about=8.5,19
+  line 14.25 3 14.25 19
+  path M14.25 13A2.75 2.75 0 0 1 19.75 13V19
+  key tall 0:1 .06:1 .24:.814:sine .38:.814 .58:1:out 1:1 about=8.5,19
+
+icon font-search in=editing tags=find-typeface,identify-font,browse,typography
+  motion 2400
+  path M2.5 17L7.25 4L12 17M4.15 12.5H10.35
+  circle 17 13.25 3.75
+  key x 0:0 .06:0 .24:-.75:sine .36:-.75 .6:0:out 1:0
+  line 19.75 16 22 18.25 line
+  key x 0:0 .06:0 .24:-.75:sine .36:-.75 .6:0:out 1:0
+
+icon font-settings in=editing tags=type-options,typography,configure,preferences
+  motion 2400
+  path M2.75 15.75L7.75 3L12.75 15.75M4.5 11.5H11 held
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon script-typeface in=editing tags=cursive,handwriting-font,calligraphic,elegant
+  motion 2200
+  path M4.5 17.25C10 15.25 16.5 9.5 15.75 5.25C15.3 2.8 12.25 2.9 10.75 6.75C9 11.25 8.5 20.5 13 20.5C15.5 20.5 18 18.5 19.5 15.5
+  key draw 0:1 .08:1 .3:.22:in .36:.22 .76:1:out 1:1
+
+icon pixel-font in=editing tags=bitmap,8-bit,retro,arcade
+  motion 2200
+  rect 6.5 2.75 3 3 .5 full w=0 repeat=3 step=4,0 stagger=.04
+  key scale 0:1 .05:1 .15:.4:sine .28:1.15:out .38:1:sine 1:1
+  rect 2.5 6.75 3 3 .5 full w=0 repeat=4 step=0,4 stagger=.05
+  key scale 0:1 .05:1 .15:.4:sine .28:1.15:out .38:1:sine 1:1 delay=.08
+  rect 18.5 6.75 3 3 .5 full w=0 repeat=4 step=0,4 stagger=.05
+  key scale 0:1 .05:1 .15:.4:sine .28:1.15:out .38:1:sine 1:1 delay=.16
+  rect 6.5 10.75 3 3 .5 full w=0 repeat=3 step=4,0 stagger=.04
+  key scale 0:1 .05:1 .15:.4:sine .28:1.15:out .38:1:sine 1:1 delay=.12
+
+icon roman-numeral in=editing tags=four,number,latin,chapter
+  motion 2200
+  line 2.75 4 21.25 4
+  line 2.75 20 21.25 20
+  line 6 4 6 20
+  key x 0:0 .06:0 .24:-1.5:sine .36:-1.5 .56:0:out 1:0
+  path M10 4L14.5 20L19 4 r=.3
+  key x 0:0 .06:0 .24:.9:sine .36:.9 .56:0:out 1:0
+
+icon manicule in=editing tags=pointing-hand,printers-fist,note-this,index
+  motion 1700
+  rect 2 7.5 2.5 11.5 .75 full w=0
+  key x 0:0 .08:0 .22:-1:sine .36:.5:out .5:0:sine 1:0
+  path M6.5 9H9.25L12.25 6.25C13.5 5.25 15 6.75 14 8L13.25 9H18.75A1.75 1.75 0 0 1 18.75 12.5H14.75A1.5 1.5 0 0 1 14.75 15.5H14A1.5 1.5 0 0 1 14 18.5H6.5z r=.5
+  key x 0:0 .08:0 .22:-1:sine .36:.5:out .5:0:sine 1:0
+
+icon hyperlink in=editing tags=link-text,url,click,anchor-text
+  motion 1900
+  path M3 12.5L7.25 2.75L11.5 12.5M4.5 9.25H10
+  line 2.75 17 9 17
+  key wide 0:1 .24:1 .32:.4:sine .4:.4 .62:1:out 1:1 about=2.75,17
+  use interface-cursor over at=12,12
+  key x 0:0 .08:1.5:out .26:-.4:sine .36:0:sine 1:0
+  key y 0:0 .08:1.5:out .26:-.4:sine .36:0:sine 1:0
+
+icon fill-in-the-blank in=editing tags=cloze,missing-word,exercise,test
+  motion 2000
+  line 3.5 3.5 20.5 3.5
+  line 3.5 14.5 6.75 14.5
+  line 10.25 14.5 20.5 14.5
+  circle 14.25 9.5 2.5 line
+  key y 0:0 .05:0 .15:-1.75:throw .25:0:fall 1:0
+  line 16.75 6.75 16.75 12.25
+  key y 0:0 .05:0 .15:-1.75:throw .25:0:fall 1:0
+  line 3.5 20.5 14 20.5
+
+icon text-lock in=editing tags=protected-text,read-only,locked,type
+  motion 1800
+  path M3.5 7.25V4H17V7.25M10.25 4V19.5M7.25 19.5H11 held
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon double-dagger in=editing tags=diesis,footnote,reference-mark,typography
+  motion 2400
+  path M12 2.75C13.4 2.75 13.9 3.9 13.6 5L13 7L16 6.4C17.25 6.1 18.5 6.6 18.5 8C18.5 9.4 17.25 9.9 16 9.6L13 9L12.6 12L13 15L16 14.4C17.25 14.1 18.5 14.6 18.5 16C18.5 17.4 17.25 17.9 16 17.6L13 17L13.6 19C13.9 20.1 13.4 21.25 12 21.25C10.6 21.25 10.1 20.1 10.4 19L11 17L8 17.6C6.75 17.9 5.5 17.4 5.5 16C5.5 14.6 6.75 14.1 8 14.4L11 15L11.4 12L11 9L8 9.6C6.75 9.9 5.5 9.4 5.5 8C5.5 6.6 6.75 6.1 8 6.4L11 7L10.4 5C10.1 3.9 10.6 2.75 12 2.75z full w=0
+  play spin during=.1,.65
