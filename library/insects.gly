@@ -1,0 +1,1422 @@
+part insects-butterfly
+  path M11.4 11.7C10.6 9.3 8.6 7.7 7 8.1C6.2 9.7 6.7 11.7 8.4 12.4C7.2 13 7.1 14.7 8.2 15.7C10 15.9 11.2 14.4 11.4 12.6z full w=0
+  path M12.6 11.7C13.4 9.3 15.4 7.7 17 8.1C17.8 9.7 17.3 11.7 15.6 12.4C16.8 13 16.9 14.7 15.8 15.7C14 15.9 12.8 14.4 12.6 12.6z full w=0
+  line 12 10.5 12 14.5 line w=.8
+
+part insects-elytra
+  path M7.5 12.25H16.5V15.25C16.5 19 14.75 21.25 12 21.25S7.5 19 7.5 15.25z body
+
+part insects-fly
+  path M11.5 10.5C9 9 6.5 9.25 5.75 11C5.5 12.75 9 13.25 11.5 12z full w=0
+  path M12.5 10.5C15 9 17.5 9.25 18.25 11C18.5 12.75 15 13.25 12.5 12z full w=0
+  ellipse 12 12.25 1.4 3 full w=0
+
+part insects-bee
+  path M10.25 10.53A4 2.75 0 0 0 10.25 15.47z full w=0
+  path M11.3 10.3A4 2.75 0 0 1 12.45 10.27V15.73A4 2.75 0 0 1 11.3 15.7z full w=0
+  path M13.5 10.45A4 2.75 0 0 1 13.5 15.55z full w=0
+  path M11.25 9.6C10 9.5 8.75 8.5 9 7.25C10.5 6.5 11.75 7.75 11.9 9.4z full w=0
+  path M12.9 9.4C12.75 8 13.5 6.75 15 6.75C15.75 8 15 9.25 13.75 9.7z full w=0
+
+part insects-ant
+  line 11.9 9.5 10 8 line w=.8
+  line 12.1 9.5 14 8 line w=.8
+  line 9.5 11 14.5 13.25 line w=.8
+  line 14.5 11 9.5 13.25 line w=.8
+  circle 12 9.75 1.2 full w=0
+  ellipse 12 12 .9 1.3 full w=0
+  ellipse 12 14.9 1.5 1.9 full w=0
+
+icon monarch-butterfly in=animals tags=insect,wings,migration,milkweed,orange
+  motion 1400
+  path M12 12C10.5 8.5 7.5 4.5 3.75 3.75C2.75 3.6 2.5 4.25 2.5 5C2.6 8.5 3.75 11.5 6 12.75C4.75 14.25 4.75 17.25 6.5 19.25C9 20.5 11.5 17.5 12 12z body mirror=12
+  play flap by=.55 times=2 during=0,.7
+  path M12 12C10.25 12.75 8.25 13 6 12.75 mirror=12
+  play flap by=.55 times=2 during=0,.7
+  line 9.75 10.6 5.5 7.9 cut mirror=12
+  play flap by=.55 times=2 during=0,.7
+  line 10 14.75 8 17.25 cut mirror=12
+  play flap by=.55 times=2 during=0,.7
+  line 12 9.5 12 16.5 over w=1.2
+  path M12 9.5C11.9 7 11.25 5.25 10 4 line mirror=12
+
+icon swallowtail-butterfly in=animals tags=insect,papilio,wings,tails,yellow
+  motion 1500
+  path M12 9.5C9.5 6 6 3.5 2.5 3C2.75 6.5 4.75 10 7.25 11.25C5.75 13 5.75 14.75 6.75 16L5 21.25L9.25 17.25C10.6 16 11.75 14.5 12 12z body r=.6 mirror=12
+  play flap by=.5 times=2 during=0,.7
+  line 6.2 4.2 5.5 7 cut mirror=12
+  play flap by=.5 times=2 during=0,.7
+  line 9 6 8.1 8 cut mirror=12
+  play flap by=.5 times=2 during=0,.7
+  line 12 8.5 12 14.5 over w=1.2
+  path M12 8.5C11.8 6 11 4 9.5 2.75 line mirror=12
+
+icon butterfly-side in=animals tags=insect,resting,wings-folded,profile,perched
+  motion 2400
+  path M8.75 15.25C7 10.5 9 5 15 2.75C16.75 5.25 17 8.25 16 11.25C19.25 11 21.25 12.75 21.25 15.25C19.25 18.5 14.5 19.27 11.25 17z body
+  key tall 0:1 .2:.72:sine .4:1:sine .56:.8:sine .72:1:sine 1:1 about=10,16.5
+  path M11.25 13.75C12.25 12.25 14 11.5 16 11.25 cut
+  key tall 0:1 .2:.72:sine .4:1:sine .56:.8:sine .72:1:sine 1:1 about=10,16.5
+  line 11 10.75 13.25 6.75 cut
+  key tall 0:1 .2:.72:sine .4:1:sine .56:.8:sine .72:1:sine 1:1 about=10,16.5
+  line 6 13 13 19.5 line w=1.4
+  path M6 13C5.75 10.75 5 9 3.5 7.75 line
+  key turn 0:0 .3:-8:sine .6:4:sine .8:0:sine 1:0 about=6,13
+  path M6 13C5 11.75 4 11.25 2.5 11 line
+  key turn 0:0 .35:-8:sine .65:4:sine .85:0:sine 1:0 about=6,13
+  line 8.25 15.5 6.5 20.5 line
+  line 10.5 17.5 10.5 21 line
+
+icon moth in=animals tags=insect,night,wool,wings,lamp
+  motion 1800
+  path M12 7C8.5 8.5 4.25 13 2.75 18.25C5.75 20 9.75 19.5 12 17z body mirror=12
+  play flap by=.9 times=6 during=.1,.6
+  path M9 10.5C9 12.75 7.75 15.5 4.5 15 cut mirror=12
+  play flap by=.9 times=6 during=.1,.6
+  ellipse 12 12 1.9 5.5 body over
+  path M11.25 6.75C10.75 5 9 3.5 6.75 3.25 line w=1.5
+  key turn 0:0 .1:0 .2:-8 .3:4 .4:-6 .5:4 .6:0:sine 1:0 about=11.25,6.75
+  path M12.75 6.75C13.25 5 15 3.5 17.25 3.25 line w=1.5
+  key turn 0:0 .1:0 .2:8 .3:-4 .4:6 .5:-4 .6:0:sine 1:0 about=12.75,6.75
+
+icon luna-moth in=animals tags=insect,night,green,tails,moon-moth
+  motion 2600
+  path M12 8.25C9.5 5 6.5 3.5 3.5 4C3.25 7 4.75 9.5 7.5 10.5C6.75 14 6 17 4.5 20.25C5 21.25 6.25 21.25 7 20.75C9.25 19.25 10.4 15.25 12 12z body r=.6 mirror=12
+  play flap by=.65 times=2 during=0,.75
+  dot 7.25 7 .9 mirror=12
+  play flap by=.65 times=2 during=0,.75
+  line 12 8 12 13 over w=1.7
+  path M12 7C11.5 5.25 10.75 4 9.5 3 line w=1.4 mirror=12
+
+icon butterfly-specimen in=animals tags=framed,pinned,collection,museum,entomology
+  motion 2200
+  key turn 0:0 .06:-9 .22:7:sine .38:-4.5:sine .54:2.5:sine .68:0:sine 1:0 about=12,2.75
+  rect 3.75 6.75 16.5 14.5 2.5
+  line 6.5 6.75 12 2.75 17.5 6.75 line
+  use insects-butterfly cut at=0,2
+
+icon butterfly-net in=animals tags=catch,insects,bug-net,summer,collect
+  motion 1800
+  key turn 0:0 .3:9:sine .55:-2.5 .8:0:sine 1:0 about=21,20.5
+  path M2.9 8.25C2.75 13 3.75 17.5 6.5 20.5C10 18 12.75 13.5 13.9 6.9 body
+  ellipse 8.4 7.5 5.6 3.25 over turn=-8
+  line 13.9 6.9 21 20.5 line
+
+icon butterfly-flower in=animals tags=pollination,garden,nectar,spring,bloom
+  motion 2600
+  path M3.25 11L6 12.75L8.25 10L10.5 12.75L13.25 11C13.75 15 11.75 17.25 8.25 17.25C4.75 17.25 2.75 15 3.25 11z r=.6
+  key tall 0:1 .45:1 .52:.92:out .66:1:sine 1:1 about=8.25,17.25
+  line 8.25 17.25 8.25 21.5 line
+  path M8.25 21.5C11.5 21.75 14 20.25 14.75 17.75C11.5 17.5 9 18.75 8.25 21.5z full w=0
+  use insects-butterfly at=4.25,-5.75 turn=20
+  key y 0:0 .25:-.75:sine .45:1.25:sine .75:-.5:sine 1:0:sine
+  play flap by=.45 times=5
+
+icon chrysalis in=animals tags=pupa,butterfly,metamorphosis,transform,hanging
+  motion 2600
+  line 2.75 5.5 17.5 5.5 line
+  path M13.5 5.5C14.5 3 17.5 2.25 21.25 2.75C20.5 5.75 17 7 13.5 5.5z full w=0
+  path M10.5 8.5C13.25 8.5 15.25 10 15.25 13C15.25 16.5 13 19.5 9.25 21.5C7.75 18.5 6.25 16 6.25 12.75C6.25 10 8 8.5 10.5 8.5z body
+  key turn 0:0 .1:-10:sine .24:8:sine .38:-6:sine .52:4:sine .66:0:sine 1:0 about=10.5,5.5
+  line 10.5 5.5 10.5 8.5 line
+  key turn 0:0 .1:-10:sine .24:8:sine .38:-6:sine .52:4:sine .66:0:sine 1:0 about=10.5,5.5
+  path M6.25 12.75C10 11.5 12.75 13.25 12.4 19.3
+  key turn 0:0 .1:-10:sine .24:8:sine .38:-6:sine .52:4:sine .66:0:sine 1:0 about=10.5,5.5
+
+icon cocoon in=animals tags=silk,pupa,moth,spun,wrapped
+  motion 3000
+  line 2.75 21.25 21.25 2.75 line
+  line 17.75 6.25 17.75 2.75 line
+  ellipse 12 12 5 7.75 over turn=45
+  path M6.75 12.5C9.5 12 12 14.5 11.5 17.25 cut
+  key draw 0:0 .25:1 .9:1 1:2:in
+  path M9.25 9.25C12.25 9 15 11.75 14.75 14.75 cut
+  key draw 0:0 .2:0 .45:1 .9:1 1:2:in
+
+icon silkworm in=animals tags=silk,larva,thread,caterpillar,spin
+  motion 2800
+  path M3 18.5C3 16.25 4.5 15 6.5 15C10.5 15 9.75 7.5 14.5 7.5A3.75 3.75 0 0 1 14.75 15C13.5 15.04 13.25 20.5 8 20.5H5C3.75 20.5 3 19.75 3 18.5z body
+  line 7 15 7.5 20.5
+  line 10.2 11.25 12.9 17.75
+  dot 15.75 10.5
+  path M18.25 11.25C21.75 11.25 21.25 6 18 6C14.75 6 15.5 2.75 19.5 2.75 line
+  key draw 0:0 .55:1 .85:1 1:2:in
+
+icon inchworm in=animals tags=looper,caterpillar,measuring,crawl,geometer
+  motion 2200
+  path M4.75 20H6.25C8.75 20 8.25 9.75 12 9.75C15.75 9.75 15.25 20 17.75 20H19A2.5 2.5 0 0 0 19 15C18.25 15 18.5 4.5 12 4.5C5.5 4.5 5.75 15 5 15H4.75A2.5 2.5 0 0 0 4.75 20z body
+  key tall 0:1 .4:.68:sine .8:1:sine 1:1 about=12,20
+  line 12 4.5 12 9.75
+  key tall 0:1 .4:.68:sine .8:1:sine 1:1 about=12,20
+  line 6.34 9.75 9.31 12.64
+  key tall 0:1 .4:.68:sine .8:1:sine 1:1 about=12,20
+  line 17.66 9.75 14.69 12.64
+  key tall 0:1 .4:.68:sine .8:1:sine 1:1 about=12,20
+  dot 18.75 17.5
+  key tall 0:1 .4:.68:sine .8:1:sine 1:1 about=12,20
+
+icon woolly-caterpillar in=animals tags=woolly-bear,hairy,fuzzy,larva,moth
+  motion 1800
+  path M4 19.5C4 13.5 7.5 9.5 12 9.5S20 13.5 20 19.5H15C15 16.25 13.75 14.5 12 14.5S9 16.25 9 19.5z body r=1.5
+  line 12 9.5 12 14.5
+  line 6.6 12.2 9.75 15.8
+  line 17.4 12.2 14.25 15.8
+  dot 17.5 17.25
+  line 4.35 16 2.75 15.25 line
+  key turn 0:0 .08:-16:sine .24:10:sine .4:0:sine 1:0 about=4.35,16
+  line 6.5 12.1 4 9.25 line
+  key turn 0:0 .08:-14:sine .24:8:sine .4:0:sine 1:0 about=6.5,12.1 delay=.06
+  line 9.4 10 8 6.25 line
+  key turn 0:0 .08:-14:sine .24:8:sine .4:0:sine 1:0 about=9.4,10 delay=.12
+  line 12 9.5 12 5.25 line
+  key turn 0:0 .08:-14:sine .24:8:sine .4:0:sine 1:0 about=12,9.5 delay=.18
+  line 14.6 10 16 6.25 line
+  key turn 0:0 .08:-14:sine .24:8:sine .4:0:sine 1:0 about=14.6,10 delay=.24
+  line 17.5 12.1 20 9.25 line
+  key turn 0:0 .08:-14:sine .24:8:sine .4:0:sine 1:0 about=17.5,12.1 delay=.3
+
+icon caterpillar-leaf in=animals tags=eating,munching,garden-pest,bitten,hungry
+  motion 1600
+  path M4 20C2.5 10.5 9 3.75 20.25 3.75C20.5 6 20.25 8 19.75 9.75A2.75 2.75 0 0 0 16.5 12.75A2.75 2.75 0 0 0 13 16.25A2.75 2.75 0 0 0 9.75 19.25C8 20 6 20.25 4 20z body
+  line 4 20 13 9.75
+  dot 20.25 13.25 1.75
+  key x 0:0 .15:-.7:sine .3:0:sine .45:-.7:sine .6:0:sine 1:0
+  dot 17.5 16 1.75
+  key x 0:0 .15:-.35:sine .3:0:sine .45:-.35:sine .6:0:sine 1:0
+  dot 14.75 19 1.75
+
+icon moth-lamp in=animals tags=attracted,light,night,insect,bulb
+  motion 2400
+  line 8.25 2.75 8.25 6 line
+  path M8.25 6C11.5 6 13.75 8.5 14 12.25H2.5C2.75 8.5 5 6 8.25 6z body
+  path M5.5 12.25a2.75 2.75 0 0 0 5.5 0 line
+  use insects-butterfly at=4.25,5.75
+  key turn 0:0 .5:14:sine 1:0:sine about=8.25,12.25
+  play flap by=.45 times=6
+
+icon metamorphosis in=animals tags=life-cycle,transform,stages,butterfly,change
+  motion 4000
+  use insects-butterfly at=0,-7
+  key scale 0:1 .06:1.2:out .2:1:sine 1:1
+  ellipse 19.75 12 1.75 2.4 full w=0
+  key scale 0:1 .25:1 .31:1.25:out .45:1:sine 1:1
+  dot 9.5 19.5 1.5
+  key scale 0:1 .5:1 .56:1.25:out .7:1:sine 1:1
+  dot 12 19 1.5
+  key scale 0:1 .52:1 .58:1.25:out .72:1:sine 1:1
+  dot 14.5 19.5 1.5
+  key scale 0:1 .54:1 .6:1.25:out .74:1:sine 1:1
+  path M4.25 8.75C5.75 9 6.25 10.25 6.25 11.5C6.25 13.25 5.25 14.75 4.25 15.75C3.25 14.75 2.25 13.25 2.25 11.5C2.25 10.25 2.75 9 4.25 8.75z full w=0
+  key scale 0:1 .75:1 .81:1.25:out .95:1:sine 1:1
+  arc 12 12 7.75 -52 -32 held
+  arc 12 12 7.75 32 48 held
+  arc 12 12 7.75 132 148 held
+  arc 12 12 7.75 212 232 held
+
+icon insect-egg in=animals tags=eggs,butterfly-egg,leaf,laid,life-cycle
+  motion 2600
+  path M2.75 17.5C7.5 13.5 16.5 13.5 21.25 17.5C16.5 21.5 7.5 21.5 2.75 17.5z
+  ellipse 6 11.75 2.25 3.25 over turn=-8 about=6,15.5
+  key turn 0:0 .08:-9:sine .18:8:sine .28:-4:sine .36:0:sine 1:0 about=6,15.5
+  ellipse 18 11.75 2.25 3.25 over turn=8 about=18,15.5
+  key turn 0:0 .4:0 .48:-9:sine .58:8:sine .68:-4:sine .76:0:sine 1:0 about=18,15.5
+  ellipse 12 10.75 2.25 3.5 over
+  key turn 0:0 .2:0 .28:-9:sine .38:8:sine .48:-4:sine .56:0:sine 1:0 about=12,14.5
+
+icon grub in=animals tags=larva,beetle-larva,soil,lawn-pest,maggot
+  motion 2400
+  key turn 0:0 .12:-12:sine .28:9:sine .42:-5:sine .56:0:sine 1:0 about=11.5,12
+  path M17.12 5.3A8.75 8.75 0 1 0 17.12 18.7A2.62 2.62 0 0 0 13.75 14.68A3.5 3.5 0 1 1 13.75 9.32z body
+  circle 15.44 7.31 2.62 full over w=0
+  line 11.5 15.5 11.5 20.75
+  line 9 14.5 5.3 18.2
+  line 8 12 2.75 12
+  line 9 9.5 5.3 5.8
+  line 16.5 11 17.25 13 line
+  line 19 9 20.5 10.25 line
+
+icon stag-beetle in=animals tags=insect,mandibles,antlers,horns,lucanus
+  motion 2200
+  line 7.5 14 4.75 12.75 4 10 mirror=12
+  line 7.5 16.25 3.75 17 mirror=12
+  line 8.5 19 5.75 21.5 mirror=12
+  use insects-elytra
+  line 12 12.25 12 21.25
+  rect 7.75 7.5 8.5 4.75 1.75 body
+  line 7.75 12.25 16.25 12.25 cut only=filled
+  path M10 7.5C6.25 6.75 5.5 3.75 8.25 2.25 line w=1.25
+  key turn 0:0 .2:-12:sine .32:14:in .5:14 .75:0:sine 1:0 about=10,7.5
+  path M10 7.5C6.25 6.75 5.5 3.75 8.25 2.25 line w=1.25 scale=-1,1
+  key turn 0:0 .2:12:sine .32:-14:in .5:-14 .75:0:sine 1:0 about=14,7.5
+
+icon rhinoceros-beetle in=animals tags=hercules,horn,insect,strong,dynastes
+  motion 2400
+  path M10.5 17.5C9.25 14.5 9.5 10.5 11.25 8C16.5 6.75 21.25 11 21.25 17.5z body
+  path M10.5 17.5H6.5C5 17.5 4.25 16.25 4.5 14.75C5.25 11.25 7.75 8.75 11.25 8C9.5 10.5 9.25 14.5 10.5 17.5z body
+  key turn 0:0 .15:-5:sine .32:11:out .5:7:sine .75:0:sine 1:0 about=10.5,17.5
+  path M5.5 12.25C2.5 10.75 2 6.5 5 3.5 line w=1.4
+  key turn 0:0 .15:-5:sine .32:11:out .5:7:sine .75:0:sine 1:0 about=10.5,17.5
+  path M10.5 17.5C9.25 14.5 9.5 10.5 11.25 8 cut only=filled
+  line 8 17.5 6.5 20.75 line
+  line 13.25 17.5 12.25 20.75 line
+  line 18.25 17.5 19.5 20.75 line
+
+icon scarab in=animals tags=egypt,amulet,sun,beetle,ancient
+  motion 3000
+  circle 12 4.5 2.25 full w=0
+  key y 0:0 .2:.75:sine .5:-.5:sine .8:0:sine 1:0
+  path M7.75 11.1C4.75 10.5 4 7.5 6.5 4.75 line mirror=12
+  line 6.75 16 3.5 17.25 mirror=12
+  line 7.75 19 5.25 21.5 mirror=12
+  path M6.75 14.25C6.75 11.25 9 9.25 12 9.25S17.25 11.25 17.25 14.25V15.75C17.25 19.25 15 21.5 12 21.5S6.75 19.25 6.75 15.75z body
+  line 6.75 14 17.25 14
+  line 12 14 12 21.5
+
+icon dung-beetle in=animals tags=ball,rolling,pushing,scarab,hard-work
+  motion 2800
+  line 2.75 20 21.25 20 line
+  circle 15 13.75 6.25
+  key x 0:0 .4:.5 .9:0 1:0
+  path M12 11C13 10 14.5 9.6 16 10.2M18 14.5C17.5 16.25 16.25 17.25 14.5 17.25 cut
+  key x 0:0 .4:.5 .9:0 1:0
+  key turn 0:0 .4:60 .9:0 1:0 about=15,13.75
+  ellipse 5.25 12.5 2.1 3.75 full w=0 turn=18 about=5.25,12.5
+  key x 0:0 .4:.5 .9:0 1:0
+  dot 3.6 17.25 1.3
+  key x 0:0 .4:.5 .9:0 1:0
+  line 5.75 10 7 7.75 9.75 10.35 line
+  key x 0:0 .4:.5 .9:0 1:0
+  line 5.25 14 7.25 16.5 7 20 line
+  key x 0:0 .4:.5 .9:0 1:0
+
+icon longhorn-beetle in=animals tags=insect,long-antennae,woodborer,capricorn,feelers
+  motion 2400
+  line 8.75 12.5 5.75 11.25 mirror=12
+  line 8.75 15.5 5.5 16.5 mirror=12
+  line 9.25 18.75 7 21 mirror=12
+  path M8.75 10.75H15.25V17C15.25 19.5 14 21.5 12 21.5S8.75 19.5 8.75 17z body
+  line 12 10.75 12 21.5
+  path M9.5 10.75V8A2.5 2.5 0 0 1 14.5 8V10.75z full
+  path M10.5 6C8.5 2.5 3 2.25 2.75 9.5 line
+  key turn 0:0 .2:-10:sine .45:8:sine .7:0:sine 1:0 about=10.5,6
+  path M10.5 6C8.5 2.5 3 2.25 2.75 9.5 line scale=-1,1
+  key turn 0:0 .25:10:sine .5:-8:sine .75:0:sine 1:0 about=13.5,6
+
+icon weevil in=animals tags=snout-beetle,grain-pest,insect,boll,curculio
+  motion 2000
+  path M10 16.25C8.75 12 11.25 7 15.75 7C19.25 7 21.25 10.25 21.25 14C21.25 15.5 20.5 16.25 19 16.25z body
+  path M10 16.25C7.5 16.25 6.25 14.75 6.5 13C6.9 10.75 8.75 9.25 11.35 9.1 body
+  key turn 0:0 .12:-7:sine .24:4:sine .36:-7:sine .48:4:sine .6:0:sine 1:0 about=10,14
+  path M10 16.25C9.25 13.5 9.75 11 11.35 9.1 cut only=filled
+  path M6.6 12C4.25 12 3 14.5 3 19 line w=1.4
+  key turn 0:0 .12:-7:sine .24:4:sine .36:-7:sine .48:4:sine .6:0:sine 1:0 about=10,14
+  line 4.6 13 2.75 9.75 5.25 7.25 line
+  key turn 0:0 .12:-7:sine .24:4:sine .36:-7:sine .48:4:sine .6:0:sine 1:0 about=10,14
+  line 11.5 16.25 9.75 20.5 line
+  line 15 16.25 14.75 20.5 line
+  line 18.5 16.25 20 20.5 line
+
+icon firefly in=animals tags=lightning-bug,glow,night,summer,light
+  motion 2400
+  path M8.75 7C8.75 4.75 10 3.5 12 3.5S15.25 4.75 15.25 7z full
+  path M8 7H16V13.5H8z body r=.5
+  line 8 7 16 7 cut only=filled
+  line 12 7 12 13.5
+  path M8.5 16H15.5C15.5 18.5 14 20 12 20S8.5 18.5 8.5 16z full w=0
+  key scale 0:1 .3:1.1:sine .6:1:sine 1:1 about=12,16
+  line 8 13.5 16 13.5
+  line 6 15.75 3 14.75 mirror=12
+  play radiate about=12,17 during=.1,.75
+  line 6.5 18.75 4 20.5 mirror=12
+  play radiate about=12,17 during=.1,.75
+  line 8 9.5 4.75 8 line held mirror=12
+
+icon firefly-jar in=animals tags=lightning-bugs,glow,night,catch,lantern
+  motion 3000
+  path M7.25 6.5C5.5 7.25 4.75 8.5 4.75 10.25V18.25A3 3 0 0 0 7.75 21.25H16.25A3 3 0 0 0 19.25 18.25V10.25C19.25 8.5 18.5 7.25 16.75 6.5z
+  rect 6.25 2.75 11.5 3.75 1.25 body
+  line 6.25 6.5 17.75 6.5 cut only=filled
+  star 9.25 11.5 2.25 .85 4 full w=0
+  play twinkle by=.3
+  star 14.75 13.75 2.25 .85 4 full w=0
+  play twinkle by=.3 delay=.35
+  star 9.75 17.25 2.25 .85 4 full w=0
+  play twinkle by=.3 delay=.7
+
+icon diving-beetle in=animals tags=water-beetle,pond,swimming,insect,oars
+  motion 1800
+  path M12 3C16.25 3 18 7.25 18 12S16 21 12 21S6 16.75 6 12S7.75 3 12 3z body
+  path M6.75 8.5C10 10 14 10 17.25 8.5
+  line 12 9.6 12 21
+  path M6.2 14.5C3.75 14.25 2.5 16 2.75 19 line w=1.3
+  key turn 0:0 .2:40:sine .4:-12:out .6:0:sine 1:0 about=6.2,14.5
+  path M6.2 14.5C3.75 14.25 2.5 16 2.75 19 line w=1.3 scale=-1,1
+  key turn 0:0 .2:-40:sine .4:12:out .6:0:sine 1:0 about=17.8,14.5
+  line 6.75 7.5 4 5 line mirror=12
+
+icon potato-beetle in=animals tags=colorado,striped,garden-pest,insect,crop
+  motion 1800
+  path M8 8.5C8 5.5 9.5 4 12 4S16 5.5 16 8.5z full
+  ellipse 12 14.25 6.75 7 over
+  line 12 7.25 12 21.25
+  path M9.25 10.5C8.5 13 8.5 15.75 9.25 18 cut mirror=12
+  line 9.25 4.75 7.5 2.75 line mirror=12
+  line 5.4 12.25 2.75 10.5 line mirror=12
+  key turn 0:0 .1:8 .3:-8 .5:8 .65:0:sine 1:0 about=12,14.25
+  line 5.6 17 3 18.75 line mirror=12
+  key turn 0:0 .1:-8 .3:8 .5:-8 .65:0:sine 1:0 about=12,14.25
+
+icon ladybug-flying in=animals tags=ladybird,takeoff,wings,insect,lucky
+  motion 1200
+  path M11.5 8.5C7 4 2.5 6.25 2.5 11.75C2.5 14 3 15.75 4.25 17C8.25 16 11 13 11.5 8.5z body
+  key turn 0:0 .5:7:sine 1:0:sine about=11.5,8.5
+  dot 5.75 11.5 1.2
+  key turn 0:0 .5:7:sine 1:0:sine about=11.5,8.5
+  path M11.5 8.5C7 4 2.5 6.25 2.5 11.75C2.5 14 3 15.75 4.25 17C8.25 16 11 13 11.5 8.5z body scale=-1,1
+  key turn 0:0 .5:-7:sine 1:0:sine about=12.5,8.5
+  dot 18.25 11.5 1.2
+  key turn 0:0 .5:-7:sine 1:0:sine about=12.5,8.5
+  path M12 10C9.75 14 9 17.5 10 21C11.25 21.5 12.75 21.5 14 21C15 17.5 14.25 14 12 10z full over
+  circle 12 5.5 2 full w=0
+  path M10.75 4.25L9.25 2.5 line mirror=12
+
+icon ladybug-leaf in=animals tags=ladybird,walking,twig,side,garden
+  motion 2600
+  line 2.75 17.5 21.25 17.5 line
+  path M12 17.5C13.5 20.25 16.5 21.5 20.25 20.75C18.75 18.5 15.75 17 12 17.5z full w=0
+  path M7.5 13.5C7.5 8.5 10 5.25 14 5.25S20.5 8.5 20.5 13.5z body
+  key x 0:0 .12:-.4:sine .24:0:sine .36:-.4:sine .48:0:sine 1:0
+  path M7.5 13.5C5 13.5 3.5 12.5 3.5 10.75C3.5 9 5.5 8.25 8.3 9.25z full
+  key x 0:0 .12:-.4:sine .24:0:sine .36:-.4:sine .48:0:sine 1:0
+  path M7.5 13.5C7.5 11.75 7.8 10.25 8.5 9 cut only=filled
+  key x 0:0 .12:-.4:sine .24:0:sine .36:-.4:sine .48:0:sine 1:0
+  dot 12 9.75 1.1
+  key x 0:0 .12:-.4:sine .24:0:sine .36:-.4:sine .48:0:sine 1:0
+  dot 16.5 10 1.1
+  key x 0:0 .12:-.4:sine .24:0:sine .36:-.4:sine .48:0:sine 1:0
+  path M4.75 8.9C4.5 7.25 3.75 6 2.75 5.25 line
+  key x 0:0 .12:-.4:sine .24:0:sine .36:-.4:sine .48:0:sine 1:0
+  key turn 0:0 .5:0 .6:-14:sine .7:6:sine .8:0:sine 1:0 about=4.75,8.9
+  line 9.75 13.5 9.25 17.5 line
+  key turn 0:0 .12:8:sine .24:-8:sine .36:8:sine .48:0:sine 1:0 about=9.75,13.5
+  line 14 13.5 14 17.5 line
+  key turn 0:0 .12:-8:sine .24:8:sine .36:-8:sine .48:0:sine 1:0 about=14,13.5
+  line 18 13.5 18.5 17.5 line
+  key turn 0:0 .12:8:sine .24:-8:sine .36:8:sine .48:0:sine 1:0 about=18,13.5
+
+icon fly in=animals tags=housefly,insect,pest,buzz,wings
+  motion 1600
+  line 8 11.5 4.5 10 3.25 7 mirror=12
+  line 9.75 18 8 20.25 line mirror=12
+  path M10.5 10.5C6.5 11 3.5 14.25 3 18.75C6.75 19.75 10.25 17 11.25 12.5z body
+  key turn 0:0 .05:4 .1:0 .15:4 .2:0 .25:4 .3:0 .35:4 .4:0 1:0 about=10.5,10.5
+  path M10.5 10.5C6.5 11 3.5 14.25 3 18.75C6.75 19.75 10.25 17 11.25 12.5z body scale=-1,1
+  key turn 0:0 .05:-4 .1:0 .15:-4 .2:0 .25:-4 .3:0 .35:-4 .4:0 1:0 about=13.5,10.5
+  path M12 9.5C14 9.5 15 11 15 13.25C15 17 13.75 19.75 12 20.75C10.25 19.75 9 17 9 13.25C9 11 10 9.5 12 9.5z full over
+  circle 8.9 6.25 2.4 full w=0
+  circle 15.1 6.25 2.4 full w=0
+
+icon mosquito in=animals tags=insect,bite,malaria,buzz,sting
+  motion 2200
+  path M12.5 9.25C14.5 6 17.5 3.25 20.75 3C21.25 6.25 17.5 9 13.5 10z body
+  play flap by=.8 times=10 about=13,10
+  path M13 9.75L20.75 15.5 line w=1.7
+  key turn 0:0 .2:-5:sine .32:5:in .6:5 .8:0:sine 1:0 about=11.5,9.5
+  circle 11.25 9.5 2.25 full w=0
+  circle 7.5 11 1.75 full w=0
+  key turn 0:0 .2:-10:sine .32:8:in .6:8 .8:0:sine 1:0 about=11.25,9.5
+  line 6.75 12 3 19 line
+  key turn 0:0 .2:-10:sine .32:8:in .6:8 .8:0:sine 1:0 about=11.25,9.5
+  line 10.25 10.5 8 14.25 9 20.75 line
+  line 12 11 12.75 15.5 11.75 20.75 line
+  line 13.5 10 16.75 16.5 16.25 20.75 line
+  line 6.75 9.75 5 7 line
+  key turn 0:0 .2:-10:sine .32:8:in .6:8 .8:0:sine 1:0 about=11.25,9.5
+
+icon crane-fly in=animals tags=daddy-longlegs,insect,long-legs,harmless,tipula
+  motion 2000
+  line 11.5 9.5 7.5 5.5 5.75 2.75 line mirror=12
+  key turn 0:0 .25:5:sine .75:-5:sine 1:0:sine about=12,10
+  line 11.5 11 6 14 3 21.25 line mirror=12
+  key turn 0:0 .25:-5:sine .75:5:sine 1:0:sine about=12,10
+  line 11.5 12 8.75 16 8 21.25 line mirror=12
+  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,10
+  path M12 9.75C8 7.75 4.25 8 2.75 9.5C4 11.25 8.5 11.75 12 10.75z body mirror=12
+  play flap by=.75 times=8 about=12,10
+  line 12 7 12 17.5 line over w=1.6
+
+icon fruit-fly in=animals tags=drosophila,apple,insect,kitchen-pest,vinegar-fly
+  motion 2200
+  path M9.25 11C7.25 9.25 3 9.75 3 14.5C3 18 5.25 21.25 7.25 21.25C8.25 21.25 8.5 20.75 9.25 20.75S10.25 21.25 11.25 21.25C13.25 21.25 15.5 18 15.5 14.5C15.5 9.75 11.25 9.25 9.25 11z body
+  path M9.25 11C9.25 9.25 8.75 8 7.75 7 line
+  use insects-fly at=5,-6.25 turn=24
+  key x 0:0 .15:-.75:sine .35:.75:sine .55:-.5:sine .75:.4:sine 1:0:sine
+  key y 0:0 .2:.75:sine .45:-.5:sine .7:.6:sine 1:0:sine
+
+icon gnat-swarm in=animals tags=midges,flies,cloud,insects,summer
+  motion 1600
+  use insects-fly at=-5,-5.5 turn=-15
+  key x 0:0 .2:1:sine .5:-.75:sine .8:.5:sine 1:0:sine
+  key y 0:0 .3:-.5:sine .6:.75:sine 1:0:sine
+  use insects-fly at=5.25,-1.5 turn=20
+  key x 0:0 .25:-1:sine .55:.75:sine .8:-.5:sine 1:0:sine
+  key y 0:0 .2:.75:sine .5:-.75:sine 1:0:sine
+  use insects-fly at=-3.75,5.5 turn=8
+  key x 0:0 .3:-.75:sine .6:1:sine 1:0:sine
+  key y 0:0 .25:-.75:sine .7:.75:sine 1:0:sine
+  dot 16 4 1
+  key x 0:0 .3:1:sine .7:-.75:sine 1:0:sine
+  dot 4.5 12.5 1
+  key y 0:0 .35:1:sine .7:-.75:sine 1:0:sine
+  dot 17.5 18.5 1
+  key x 0:0 .25:-1:sine .65:.75:sine 1:0:sine
+
+icon mosquito-net in=animals tags=bed,canopy,malaria,protection,sleep
+  motion 3000
+  path M12 3C11 9.5 8 13.5 2.75 17.5 line
+  key turn 0:0 .25:2:sine .6:-2:sine 1:0:sine about=12,3
+  path M12 3C13 9.5 16 13.5 21.25 17.5 line
+  key turn 0:0 .25:2:sine .6:-2:sine 1:0:sine about=12,3
+  line 2.75 17.5 21.25 17.5
+  line 2.75 17.5 2.75 21
+  line 21.25 17.5 21.25 21
+  dot 9 15 1.4
+  path M11.25 16.75C11.25 14.25 12.25 13.25 14 13.75L18 16.75z full w=0
+  key tall 0:1 .35:1.12:sine .7:1:sine 1:1 about=13,16.75
+
+icon mosquito-coil in=animals tags=repellent,smoke,spiral,incense,summer
+  motion 3000
+  path M12 14.75C12.5 13 15.25 13 15.25 15.25C15.25 17.25 13.75 18 12 18C9.25 18 7.75 16.5 7.75 14.5C7.75 12 9.75 10.75 12.25 10.75C16 10.75 18.75 12.5 18.75 15.5C18.75 19 16 21.25 12 21.25C7.25 21.25 4.25 18.75 4.25 14.5 line
+  path M4.25 11C3 9 5.5 7.75 4.25 5.5 line
+  play rise by=3
+
+icon fly-swatter in=animals tags=flyswatter,swat,pest,kill,summer
+  motion 1800
+  key turn 0:0 .2:-5:sine .32:6:fall .42:0:out 1:0 about=21,21
+  rect 3.5 1.75 10.5 13 2.5 turn=-45 about=8.75,8.25
+  line 13.35 12.85 21 20.5 line w=1.3
+  line 5.8 9.6 10.1 5.3 cut
+  line 8 11.8 12.3 7.5 cut
+  line 6.5 6 11.25 10.75 cut
+
+icon flypaper in=animals tags=fly-trap,sticky,hanging,pest,catch
+  motion 2400
+  key turn 0:0 .25:3:sine .75:-3:sine 1:0:sine about=12,2.75
+  line 9 6.5 12 2.75 15 6.5 line
+  rect 4.75 6.5 14.5 14.75 2
+  use insects-fly at=-2,-1.25 scale=.8 turn=-30
+  play shake by=.5 during=.1,.4
+  use insects-fly at=2.25,4.5 scale=.8 turn=35
+  play shake by=.5 during=.5,.8
+
+icon bug-zapper in=animals tags=insect-killer,electric,lamp,mosquito,trap
+  motion 1800
+  line 12 4.75 12 2.75 line
+  path M5.5 8.25C6 6 8.5 4.75 12 4.75S18 6 18.5 8.25z full
+  rect 6.5 8.25 11 9.75 1
+  line 5.5 8.25 18.5 8.25 cut only=filled
+  rect 5.75 18 12.5 3.25 1.25 full
+  line 5.75 18 18.25 18 cut only=filled
+  poly 12.75 9.9 9.5 13.6 11.6 13.6 11.25 16.4 14.5 12.7 12.4 12.7 full r=.3 w=0
+  play flash
+
+icon bug-spray in=animals tags=insecticide,aerosol,repellent,pest-control,can
+  motion 1600
+  path M9 21.25V12C9 9.75 10.5 8.5 12 8.5H16.5C18 8.5 19.5 9.75 19.5 12V21.25z r=1.5
+  path M12 8.5V5.25H16.5V8.5z full r=.5
+  line 11.25 8.5 17.25 8.5 cut only=filled
+  use sign-bug at=2.25,3 scale=.8
+  line 9 5.25 6.5 5.25 line
+  play stream by=-2.5,0
+  line 9 3.25 6.75 2.25 line
+  play stream by=-2.5,-1 delay=.35
+  line 9 7.25 6.75 8.25 line
+  play stream by=-2.5,1 delay=.65
+
+icon bumblebee in=animals tags=bee,insect,fuzzy,pollinator,buzz
+  motion 1400
+  key y 0:0 .5:-.7:sine 1:0:sine
+  path M12.25 9.5C8.75 8.75 6.25 7 7 4C10 3 12.75 5.25 13 9.25z body
+  play flap by=.8 times=8 about=12.5,9.5
+  path M13 9.25C12.5 6 14.25 3.25 17 3.25C18.75 5.5 17.25 8.75 14.5 9.75z body
+  play flap by=.8 times=8 about=13.5,9.5
+  path M11 9.25H13.5C18 9.25 21.25 11.5 21.25 15S18 20.75 13.5 20.75H11C6.5 20.75 2.75 18.75 2.75 15S6.5 9.25 11 9.25z over
+  dot 18 14
+  path M8 9.75C7 13 7 17 8 20.25
+  path M13 9.25C12 13 12 17 13 20.75
+
+icon wasp in=animals tags=insect,yellowjacket,hornet,sting,stripes
+  motion 2000
+  path M11 8.75C7 7.5 3.25 9.5 2.75 13C5.75 14.25 9.5 13 11.25 10.5z body
+  play flap by=.75 times=10 about=11.25,9.5
+  path M11 8.75C7 7.5 3.25 9.5 2.75 13C5.75 14.25 9.5 13 11.25 10.5z body scale=-1,1
+  play flap by=.75 times=10 about=12.75,9.5
+  path M12 11.75C14.5 12.25 16 13.5 16 15.5C16 18 14 19.75 12 21.75C10 19.75 8 18 8 15.5C8 13.5 9.5 12.25 12 11.75z body over
+  key tall 0:1 .3:1:sine .42:1.12:in .6:1:sine 1:1 about=12,11.75
+  path M8 15.25C10.5 16 13.5 16 16 15.25
+  key tall 0:1 .3:1:sine .42:1.12:in .6:1:sine 1:1 about=12,11.75
+  path M10 19.65C9.4 19.1 8.9 18.5 8.5 17.6C10.5 18.6 13.5 18.6 15.5 17.6C15.1 18.5 14.6 19.1 14 19.65L12 21.75z full only=outline w=0
+  key tall 0:1 .3:1:sine .42:1.12:in .6:1:sine 1:1 about=12,11.75
+  path M8.6 18C10.75 18.8 13.25 18.8 15.4 18 cut only=filled
+  key tall 0:1 .3:1:sine .42:1.12:in .6:1:sine 1:1 about=12,11.75
+  path M10 19.65C9.4 19.1 8.9 18.5 8.5 17.6C10.5 18.6 13.5 18.6 15.5 17.6C15.1 18.5 14.6 19.1 14 19.65L12 21.75z full only=duo w=0
+  key tall 0:1 .3:1:sine .42:1.12:in .6:1:sine 1:1 about=12,11.75
+  ellipse 12 9.25 1.75 2.25 full w=0
+  circle 12 5.5 2 full w=0
+  path M10.75 4.5C10.25 3.25 9.25 2.75 8 3 line mirror=12
+
+icon bee-face in=animals tags=bee,insect,cute,head,honey
+  motion 2400
+  path M12 6.5C16.5 6.5 19.5 9.25 19.5 13.5S16.5 21 12 21S4.5 17.75 4.5 13.5S7.5 6.5 12 6.5z
+  ellipse 8.25 13 1.5 2.25 full w=0
+  play wink during=.55,.7
+  ellipse 15.75 13 1.5 2.25 full w=0
+  play wink during=.55,.7
+  path M10.25 17.25C11.25 18.1 12.75 18.1 13.75 17.25 held
+  path M9 7C8.75 5 7.75 4 6.25 3.75 line
+  key turn 0:0 .08:-12:sine .2:9:sine .32:-5:sine .42:0:sine 1:0 about=9,7
+  dot 5.5 3.75 1.5
+  key turn 0:0 .08:-12:sine .2:9:sine .32:-5:sine .42:0:sine 1:0 about=9,7
+  path M9 7C8.75 5 7.75 4 6.25 3.75 line scale=-1,1
+  key turn 0:0 .08:12:sine .2:-9:sine .32:5:sine .42:0:sine 1:0 about=15,7
+  dot 18.5 3.75 1.5
+  key turn 0:0 .08:12:sine .2:-9:sine .32:5:sine .42:0:sine 1:0 about=15,7
+
+icon hornet-nest in=animals tags=wasp-nest,paper-nest,branch,hanging,danger
+  motion 1600
+  line 2.75 4 21.25 4 line
+  line 18.5 4 20.5 7 line held
+  path M12 4C16 4 19 7.5 19 12C19 17 15.75 21.25 12 21.25S5 17 5 12C5 7.5 8 4 12 4z body
+  play vibrate by=.35 times=2
+  path M5.6 8.75C7.75 10.5 9.75 10.5 12 8.75C14.25 10.5 16.25 10.5 18.4 8.75
+  play vibrate by=.35 times=2
+  path M5 13C7.25 14.75 9.75 14.75 12 13
+  play vibrate by=.35 times=2
+  dot 14.75 15 1.75
+  play vibrate by=.35 times=2
+
+icon queen-bee in=animals tags=crown,hive,royal,leader,colony
+  motion 2000
+  path M10 12.5C8.5 9.75 5 9 3.5 10.75C2.25 12.25 4.75 15.5 8.75 14.75z body mirror=12
+  play flap by=.7 times=8 about=12,13
+  path M12 9.25C14.5 9.25 15.75 11 15.75 13.5C15.75 17 13.75 19.75 12 21.75C10.25 19.75 8.25 17 8.25 13.5C8.25 11 9.5 9.25 12 9.25z body over
+  line 8.25 13.5 15.75 13.5
+  line 9.3 17 14.7 17
+  path M8.25 7.25L7.5 2.75L10.25 4.5L12 2.25L13.75 4.5L16.5 2.75L15.75 7.25z full r=.4 w=0
+  key y 0:0 .1:0 .2:-1.25:throw .32:0:fall .4:-.4:throw .48:0:fall 1:0
+
+icon bee-flower in=animals tags=pollination,nectar,garden,honey,bloom
+  motion 2400
+  path M9 11.5C7.25 8 12.75 8 11 11.5C14 9 16.5 13.5 12.75 14.25C16.5 15 14 19.5 11 17C12.75 20.5 7.25 20.5 9 17C6 19.5 3.5 15 7.25 14.25C3.5 13.5 6 9 9 11.5z
+  dot 10 14.25 1.5
+  use insects-bee at=5,-6
+  key y 0:0 .25:-.75:sine .5:.75:sine .75:-.5:sine 1:0:sine
+  key x 0:0 .3:-.75:sine .7:.5:sine 1:0:sine
+
+icon bee-swarm in=animals tags=colony,flying,bees,hive,honeybees
+  motion 1600
+  use insects-bee at=-4.75,-5
+  key x 0:0 .25:.75:sine .6:-.75:sine 1:0:sine
+  key y 0:0 .3:-.6:sine .7:.6:sine 1:0:sine
+  use insects-bee at=4.75,-1
+  key x 0:0 .3:-.75:sine .7:.6:sine 1:0:sine
+  key y 0:0 .2:.75:sine .55:-.75:sine 1:0:sine
+  use insects-bee at=-4,6
+  key x 0:0 .2:-.6:sine .65:.75:sine 1:0:sine
+  key y 0:0 .35:.6:sine .75:-.6:sine 1:0:sine
+
+icon bee-sting in=animals tags=stinger,skin,allergy,ouch,venom
+  motion 2000
+  path M2.75 21H6C8.5 21 9.5 18.25 12 18.25S15.5 21 18 21H21.25 line
+  path M10 7.5C8 5.25 4.75 5 3.5 6.75C2.5 8.15 5 10.75 8.75 10z body mirror=12
+  key y 0:0 .2:-1:sine .3:.75:in .4:.4:sine .7:.4 .9:0:sine 1:0
+  path M12 3.5C14.75 3.5 16 5.5 16 8C16 11.25 14 13.25 12 15C10 13.25 8 11.25 8 8C8 5.5 9.25 3.5 12 3.5z body over
+  key y 0:0 .2:-1:sine .3:.75:in .4:.4:sine .7:.4 .9:0:sine 1:0
+  line 8.2 6.75 15.8 6.75
+  key y 0:0 .2:-1:sine .3:.75:in .4:.4:sine .7:.4 .9:0:sine 1:0
+  line 8.75 10.75 15.25 10.75
+  key y 0:0 .2:-1:sine .3:.75:in .4:.4:sine .7:.4 .9:0:sine 1:0
+  line 12 15 12 18.25 line
+  key y 0:0 .2:-1:sine .3:.75:in .4:.4:sine .7:.4 .9:0:sine 1:0
+
+icon bee-hotel in=animals tags=insect-hotel,bug-house,garden,nesting,wildlife
+  motion 3000
+  path M2.75 9.5L12 2.75L21.25 9.5 line r=.75
+  path M5 8V19.25A2 2 0 0 0 7 21.25H17A2 2 0 0 0 19 19.25V8L12 2.75z body r=.75
+  dot 9.5 9.75 1.25
+  key scale 0:1 .06:.45:sine .2:.45 .28:1:sine 1:1
+  dot 14.5 9.75 1.25
+  dot 8.25 13.75 1.25
+  dot 12 13.75 1.25
+  key scale 0:1 .5:1 .56:.45:sine .7:.45 .78:1:sine 1:1
+  dot 15.75 13.75 1.25
+  key scale 0:1 .25:1 .31:.45:sine .45:.45 .53:1:sine 1:1
+  dot 9.5 17.75 1.25
+  dot 14.5 17.75 1.25
+
+icon hive-box in=animals tags=beehive,langstroth,beekeeping,honey,apiary
+  motion 2600
+  rect 3.25 3.5 17.5 3.25 1.25 full apart
+  key turn 0:0 .15:0 .35:-9:out .6:-9 .75:0:fall 1:0 about=3.75,6.75
+  rect 4.75 6.75 14.5 7 .75 body
+  rect 4.75 13.75 14.5 7 .75 body
+  line 3.25 6.75 20.75 6.75 cut only=filled
+  line 4.75 13.75 19.25 13.75 cut only=filled
+  line 10 10.25 14 10.25
+  line 9.5 17.25 14.5 17.25
+
+icon hive-frame in=animals tags=honeycomb,beekeeping,wax,cells,honey
+  motion 3200
+  line 2.75 4 21.25 4 line w=1.6
+  rect 5 4 14 16.5 1.5
+  ngon 12 8.4 2 6 full w=0
+  key scale 0:1 .06:0:in .5:0 .62:1.15:out .7:1:sine 1:1
+  ngon 9 12.3 2 6 full w=0
+  key scale 0:1 .06:0:in .24:0 .36:1.15:out .44:1:sine 1:1
+  ngon 15 12.3 2 6 full w=0
+  key scale 0:1 .06:0:in .37:0 .49:1.15:out .57:1:sine 1:1
+  ngon 12 16.2 2 6 full w=0
+  key scale 0:1 .06:0:in .11:0 .23:1.15:out .31:1:sine 1:1
+
+icon wild-honeycomb in=animals tags=comb,branch,dripping-honey,bees,wax
+  motion 2200
+  line 2.75 4 21.25 4 line w=1.3
+  path M4.75 4C4.5 9 6 12.25 8 12.5C8.25 16.25 10 18 12 18S15.75 16.25 16 12.5C18 12.25 19.5 9 19.25 4z body
+  ngon 9 8.5 1.6 6 full w=0
+  ngon 15 8.5 1.6 6 full w=0
+  ngon 12 13 1.6 6 full w=0
+  dot 12 20.5 1.25
+  play drip by=2
+
+icon bee-flight in=animals tags=buzz,trail,flying,busy,path
+  motion 2600
+  path M3.75 16C7 21.5 15.5 21 15 15.5C14.5 11.75 9.25 12.75 10.5 16.25C11.5 19 16.75 19 18.5 13.5 line
+  key draw 0:0 .55:1 .88:1 1:2:in
+  use insects-bee at=4,-5.75
+  key y 0:0 .15:-.75:sine .3:.75:sine .45:-.75:sine .6:.5:sine .8:0:sine 1:0
+
+icon ant-side in=animals tags=insect,worker,colony,walking,picnic
+  ellipse 17.6 10.5 3.65 3.25
+  line 11.75 11.5 8 14.75 6.5 19.25 line
+  key turn 0:0 .25:9:sine .75:-9:sine 1:0:sine about=11.75,11.5
+  line 11.75 11.5 12.25 15.75 11.25 19.25 line
+  key turn 0:0 .25:-9:sine .75:9:sine 1:0:sine about=11.75,11.5
+  line 11.75 11.5 16.25 15.5 17 19.25 line
+  key turn 0:0 .25:9:sine .75:-9:sine 1:0:sine about=11.75,11.5
+  ellipse 11.75 11.25 2.4 1.6 full w=0
+  circle 6.75 9.75 2.75
+  path M5.75 7.2L4.75 4.75L2.5 6 line r=.4
+  key turn 0:0 .25:-10:sine .75:8:sine 1:0:sine about=5.75,7.2
+
+icon leafcutter-ant in=animals tags=ant,leaf,carrying,worker,strong
+  motion 1200
+  path M9.5 10.5C5 9 4 5 6 2.75C12 2.25 17 5.25 19.75 9C16.75 11.75 13 12 9.5 10.5z body
+  key turn 0:0 .25:-4:sine .75:4:sine 1:0:sine about=9.5,10.5
+  line 9.5 10.5 14 7.25
+  key turn 0:0 .25:-4:sine .75:4:sine 1:0:sine about=9.5,10.5
+  line 9.5 10.5 7.5 13.5 line
+  key turn 0:0 .25:-4:sine .75:4:sine 1:0:sine about=7.5,13.5
+  circle 6.25 15 2.1 full w=0
+  ellipse 11 15.75 2.1 1.4 full w=0
+  ellipse 17 14 3.5 2.5 full w=0
+  line 11 16 8 21 line
+  key turn 0:0 .25:9:sine .75:-9:sine 1:0:sine about=11,16
+  line 11 16 12 21 line
+  key turn 0:0 .25:-9:sine .75:9:sine 1:0:sine about=11,16
+  line 11 16 15.5 18.75 16 21 line
+  key turn 0:0 .25:7:sine .75:-7:sine 1:0:sine about=11,16
+
+icon ant-trail in=animals tags=ants,marching,line,colony,path
+  motion 1200
+  use insects-ant at=4.75,-4.75 scale=1.15 turn=45
+  key x 0:0 .5:.9:sine 1:0:sine
+  key y 0:0 .5:-.9:sine 1:0:sine
+  use insects-ant at=-4.75,4.75 scale=1.15 turn=45
+  key x 0:0 .5:.9:sine 1:0:sine delay=.25
+  key y 0:0 .5:-.9:sine 1:0:sine delay=.25
+
+icon anthill in=animals tags=ant-hill,ants,colony,mound,nest
+  motion 2400
+  path M2.75 20.75C6 20 6 13 12 13S18 20 21.25 20.75z r=.75
+  path M10 20.75V19a2 2 0 0 1 4 0v1.75 full
+  use insects-ant at=0,-5 scale=1.1 turn=20
+  key x 0:0 .15:-.75:sine .35:.75:sine .55:-.5:sine .7:0:sine 1:0
+  key turn 0:0 .15:-10:sine .35:10:sine .55:-6:sine .7:0:sine 1:0 about=12,7
+
+icon ant-nest in=animals tags=tunnels,underground,colony,chambers,burrow
+  motion 3200
+  path M2.75 6.5H8L10 3.5H14L16 6.5H21.25 line r=.75
+  line 12 5.5 12 17.5 line
+  key draw 0:0 .3:1 .9:1 1:2:in
+  line 12 10.5 7 11.5 line
+  key draw 0:0 .2:0 .45:1 .9:1 1:2:in
+  line 12 14 17 13.5 line
+  key draw 0:0 .3:0 .55:1 .9:1 1:2:in
+  ellipse 5.75 12 3 2 full w=0
+  key scale 0:0 .4:0 .55:1:out .92:1 1:0:in
+  ellipse 18.25 13.25 3 2 full w=0
+  key scale 0:0 .5:0 .65:1:out .92:1 1:0:in
+  ellipse 12 19 3.5 2.25 full w=0
+  key scale 0:0 .3:0 .45:1:out .92:1 1:0:in
+
+icon ant-farm in=animals tags=formicarium,glass,tunnels,pet,terrarium
+  motion 3200
+  rect 3 3 18 15.5 2
+  path M3 8C6 6.25 9 6.25 12 8S18 9.75 21 8
+  path M7.5 7V13H12.5V18.5 cut r=1.5
+  key draw 0:0 .5:1 .9:1 1:2:in
+  ellipse 17 13.5 1.75 1.25 full w=0
+  line 6.5 18.5 5.25 21.25 line
+  line 17.5 18.5 18.75 21.25 line
+
+icon ant-head in=animals tags=ant,jaws,mandibles,insect,face
+  motion 1800
+  path M12 6.5C13 5.5 17.75 5 18.25 9.5C18.5 13 16.25 16 12 16S5.5 13 5.75 9.5C6.25 5 11 5.5 12 6.5z r=1
+  ellipse 8.75 10 1 1.5 full w=0 turn=20 about=8.75,10
+  ellipse 15.25 10 1 1.5 full w=0 turn=-20 about=15.25,10
+  path M8.75 15.25C6.75 17.5 7.75 20.5 11 20.75 line w=1.2
+  key turn 0:0 .1:14:sine .2:-6:in .3:14:sine .4:-6:in .55:0:sine 1:0 about=8.75,15.25
+  path M8.75 15.25C6.75 17.5 7.75 20.5 11 20.75 line w=1.2 scale=-1,1
+  key turn 0:0 .1:-14:sine .2:6:in .3:-14:sine .4:6:in .55:0:sine 1:0 about=15.25,15.25
+  line 9 5.75 6.5 3 2.75 6 line
+  key turn 0:0 .6:0 .7:-8:sine .82:5:sine .92:0:sine 1:0 about=9,5.75
+  line 9 5.75 6.5 3 2.75 6 line scale=-1,1
+  key turn 0:0 .6:0 .7:8:sine .82:-5:sine .92:0:sine 1:0 about=15,5.75
+
+icon termite in=animals tags=insect,wood,pest,white-ant,damage
+  motion 1200
+  line 9.25 9.75 5.25 7.5 mirror=12
+  key turn 0:0 .25:7 .75:-7 1:0 about=12,11
+  line 9.25 11.25 4.75 12 mirror=12
+  key turn 0:0 .25:-7 .75:7 1:0 about=12,11
+  line 9 13 5.75 16.75 mirror=12
+  key turn 0:0 .25:7 .75:-7 1:0 about=12,11
+  path M9 11.25C9.1 9.5 10 8.5 12 8.5S14.9 9.5 15 11.25L15.5 16.25C15.5 19.25 14 21.25 12 21.25S8.5 19.25 8.5 16.25z body
+  line 8.75 14 15.25 14
+  line 8.7 17.5 15.3 17.5
+  circle 12 6 2.5 full w=0
+  path M10.75 4.25C10.25 3 9.25 2.5 8 2.75 line mirror=12
+
+icon grasshopper in=animals tags=locust,insect,jump,meadow,hopper
+  motion 1800
+  key y 0:0 .15:.6:sine .36:-2.5:throw .57:0:fall .65:.3:out .75:0:sine 1:0
+  path M3 13.25C3 11 4.75 10 7.25 10H15.37L12.25 16.25H7.25C4.5 16.25 3 15.25 3 13.25z body r=.75
+  dot 6 12.75
+  path M5 10C5 7 6.5 5 9.25 3.75 line
+  line 7.25 16.25 6 20.5 line
+  line 10.75 16.25 10.25 20.5 line
+  path M12.25 16.25L17.75 5.25L20 20.5H21.5 line r=1 w=1.3
+
+icon cricket-insect in=animals tags=insect,chirp,singing,night,summer
+  motion 1800
+  line 9.25 7.5 5.75 7.25 line mirror=12
+  line 8.75 12 5.25 11 line mirror=12
+  line 8.75 15.5 4.25 14 4.25 20.5 line r=.5 mirror=12
+  path M8.75 9.5H15.25V16C15.25 18.25 14 19.5 12 19.5S8.75 18.25 8.75 16z body
+  path M8.75 9.5C8.75 6.75 9.75 5.25 12 5.25S15.25 6.75 15.25 9.5z full
+  line 8.75 9.5 15.25 9.5 cut only=filled
+  line 12 9.5 12 19.5
+  play vibrate by=.35 times=2
+  line 10.5 19.25 9.75 21.5 line mirror=12
+  path M10.75 5.4C9.75 2.75 6.5 2 3.25 4 line
+  key turn 0:0 .2:-6:sine .5:4:sine .8:0:sine 1:0 about=10.75,5.4
+  path M10.75 5.4C9.75 2.75 6.5 2 3.25 4 line scale=-1,1
+  key turn 0:0 .25:6:sine .55:-4:sine .85:0:sine 1:0 about=13.25,5.4
+
+icon praying-mantis in=animals tags=mantis,insect,predator,green,ambush
+  motion 2400
+  path M9 11C11.5 13.5 16 14 21.25 19.5C16.5 20.25 11 18.25 8.75 14.5z body r=.5
+  line 9.25 12.75 7.75 5.5 line w=1.6
+  poly 4.5 3.5 9.75 3 7.5 7 full r=.75
+  key turn 0:0 .1:-10:sine .25:0:sine 1:0 about=7.75,5.5
+  path M8.25 8.75L4.5 11.5L5.5 7.75 line r=.4 w=1.2
+  key turn 0:0 .3:12:sine .4:-24:out .5:-20 .75:0:sine 1:0 about=8.25,8.75
+  line 10 15.75 7.5 21 line
+  line 13 17.75 12.5 21.25 line
+  line 7 3.25 8.75 1.75 line held
+
+icon mantis-head in=animals tags=praying-mantis,insect,face,alien,eyes
+  motion 2800
+  path M12 21C10.5 21 9.9 18.97 9 17.5L4.25 9.75C6.5 8 9 7.5 12 7.5S17.5 8 19.75 9.75L15 17.5C14.1 18.97 13.5 21 12 21z r=1
+  key turn 0:0 .15:-9:sine .4:-9 .6:8:sine .75:8 .92:0:sine 1:0 about=12,20
+  ellipse 7.75 10.9 1.4 2 full w=0 turn=-30 about=7.75,10.9
+  key turn 0:0 .15:-9:sine .4:-9 .6:8:sine .75:8 .92:0:sine 1:0 about=12,20
+  ellipse 16.25 10.9 1.4 2 full w=0 turn=30 about=16.25,10.9
+  key turn 0:0 .15:-9:sine .4:-9 .6:8:sine .75:8 .92:0:sine 1:0 about=12,20
+  path M10.5 7.5C10.25 5 9.25 3.5 7.75 2.75 line mirror=12
+  key turn 0:0 .15:-9:sine .4:-9 .6:8:sine .75:8 .92:0:sine 1:0 about=12,20
+  line 10.75 16.5 13.25 16.5
+  key turn 0:0 .15:-9:sine .4:-9 .6:8:sine .75:8 .92:0:sine 1:0 about=12,20
+
+icon stick-insect in=animals tags=walking-stick,camouflage,twig,phasmid,insect
+  motion 3000
+  key turn 0:0 .2:4:sine .45:-4:sine .65:2:sine .8:0:sine 1:0 about=12,12
+  line 5 19 17.25 6.75 line w=2
+  circle 18.5 5.5 1.4 full w=0
+  path M19.25 4.75L21.25 2.75 line
+  line 16 8 14.5 4 11.5 2.75 line r=.5
+  line 16 8 20 9.5 21.25 12.5 line r=.5
+  line 12.5 11.5 8.5 9 5.25 10 line r=.5
+  line 12.5 11.5 15 15.5 14 18.75 line r=.5
+  line 9 15 5 13.75 2.75 15.75 line r=.5
+  line 9 15 10.25 19 8.25 21.25 line r=.5
+
+icon leaf-insect in=animals tags=camouflage,mimic,phyllium,walking-leaf,green
+  motion 3000
+  key turn 0:0 .2:4:sine .45:-4:sine .65:2:sine .8:0:sine 1:0 about=12,14
+  line 9.75 9.5 5.75 8 4.5 4.5 line r=.5 mirror=12
+  line 7 13 3.25 12.5 line mirror=12
+  line 7.75 18 4.25 20.25 line mirror=12
+  path M12 7.5C14 9.5 17.75 11.5 17.75 15C17.75 18.25 14.5 19.5 12 21.5C9.5 19.5 6.25 18.25 6.25 15C6.25 11.5 10 9.5 12 7.5z body
+  line 12 11 12 21.5
+  line 12 14.5 9.25 13
+  line 12 14.5 14.75 13
+  circle 12 5.5 2 full w=0
+  line 11 4.5 9.75 2.75 line mirror=12
+
+icon cockroach in=animals tags=roach,pest,insect,kitchen,infestation
+  motion 1400
+  line 7.6 13 4 11.25 mirror=12
+  key turn 0:0 .1:8 .2:-8 .3:8 .4:-8 .5:0 1:0 about=12,13
+  line 7.9 15.5 4 16.25 mirror=12
+  key turn 0:0 .1:-8 .2:8 .3:-8 .4:8 .5:0 1:0 about=12,13
+  line 9 18.25 6.25 21 mirror=12
+  key turn 0:0 .1:8 .2:-8 .3:8 .4:-8 .5:0 1:0 about=12,13
+  path M7.75 10H16.25C16.75 14.5 15.5 19.25 12 21.25C8.5 19.25 7.25 14.5 7.75 10z body
+  path M7.75 10C7.75 7.25 9.5 6 12 6S16.25 7.25 16.25 10z full
+  line 7.75 10 16.25 10 cut only=filled
+  line 14.25 10 10.5 20
+  path M11 6C10.25 3.25 7 1.75 3.25 4.75 line
+  key turn 0:0 .15:-8:sine .4:7:sine .65:-4:sine .85:0:sine 1:0 about=11,6
+  path M11 6C10.25 3.25 7 1.75 3.25 4.75 line scale=-1,1
+  key turn 0:0 .2:8:sine .45:-7:sine .7:4:sine .9:0:sine 1:0 about=13,6
+
+icon earwig in=animals tags=pincers,insect,garden,forceps,pincher-bug
+  motion 2000
+  line 9.75 8 6.5 6 line mirror=12
+  line 9.75 9.75 5.75 10 line mirror=12
+  line 9.75 11.5 6.5 14 line mirror=12
+  path M9.75 6.75H14.25V14.25C14.25 15.5 13.5 16.25 12 16.25S9.75 15.5 9.75 14.25z body r=.5
+  circle 12 4.75 2 full w=0
+  line 11 3.5 9 2 line mirror=12
+  line 9.75 13.5 14.25 13.5
+  path M11 16.25C8 17.25 8.25 21 11 21.75 line w=1.2
+  key turn 0:0 .15:20:sine .27:-6:in .4:-6 .6:0:sine 1:0 about=11,16.25
+  path M11 16.25C8 17.25 8.25 21 11 21.75 line w=1.2 scale=-1,1
+  key turn 0:0 .15:-20:sine .27:6:in .4:6 .6:0:sine 1:0 about=13,16.25
+
+icon cicada in=animals tags=insect,summer,noise,singing,wings
+  motion 1600
+  path M9 8.5C6 12 4.25 16.25 4 21C7 20.75 10 18.5 12 14.75C14 18.5 17 20.75 20 21C19.75 16.25 18 12 15 8.5z body r=.75
+  play vibrate by=.35 times=2
+  path M9.5 11.5C8.75 14 7.75 16 6.5 17.75 cut mirror=12
+  play vibrate by=.35 times=2
+  path M8 5.5C9 4.5 10.25 4 12 4S15 4.5 16 5.5L15.25 9C14.25 10 13.25 10.25 12 10.25S9.75 10 8.75 9z full r=.75
+  dot 7.25 5.75 1.5
+  dot 16.75 5.75 1.5
+  line 10.75 4 10.25 2.5 line mirror=12
+  line 7.75 10 5 9.5 line mirror=12
+
+icon aphid in=animals tags=greenfly,plant-louse,garden-pest,insect,sap
+  motion 2000
+  line 7.7 13 3.75 11.75 line mirror=12
+  line 7 16 3.5 17 line mirror=12
+  line 9.5 7.75 5.75 7.5 line mirror=12
+  path M12 6.5C14.25 6.5 17 11 17 15C17 18.25 14.75 20.25 12 20.25S7 18.25 7 15C7 11 9.75 6.5 12 6.5z body
+  path M8.1 10.3C10.5 11.5 13.5 11.5 15.9 10.3
+  line 9.5 19.5 8.25 22 line mirror=12
+  path M11 6.75C10.75 4.75 9.25 3 6.75 2.5 line
+  key turn 0:0 .15:-9:sine .35:7:sine .55:0:sine 1:0 about=11,6.75
+  path M11 6.75C10.75 4.75 9.25 3 6.75 2.5 line scale=-1,1
+  key turn 0:0 .2:9:sine .4:-7:sine .6:0:sine 1:0 about=13,6.75
+
+icon stink-bug in=animals tags=shield-bug,smelly,odor,insect,garden
+  motion 2200
+  line 7.25 14.5 4 15 mirror=12
+  line 8.25 17 5.25 19.5 mirror=12
+  poly 9.5 7.5 14.5 7.5 18.25 11 16.5 16.5 12 21.25 7.5 16.5 5.75 11 r=1.25
+  poly 9 11 15 11 12 16.25 r=.5
+  path M9.75 7.5C9.75 5.75 10.5 5 12 5S14.25 5.75 14.25 7.5z full
+  path M4 8C3 6.5 5 5.25 4 3.75 line
+  play rise by=2
+  path M20 8C19 6.5 21 5.25 20 3.75 line
+  play rise by=2 delay=.4
+
+icon bed-bug in=animals tags=bedbug,mattress,parasite,infestation,hotel
+  motion 1400
+  key x 0:0 .15:.5:sine .35:-.5:sine .5:0:sine 1:0
+  line 8 8.5 4.75 6.25 mirror=12
+  key turn 0:0 .1:8 .2:-8 .3:8 .4:-8 .5:0 1:0 about=12,13
+  line 6.4 12 2.75 11.5 mirror=12
+  key turn 0:0 .1:-8 .2:8 .3:-8 .4:8 .5:0 1:0 about=12,13
+  line 6.6 17 3.5 19.25 mirror=12
+  key turn 0:0 .1:8 .2:-8 .3:8 .4:-8 .5:0 1:0 about=12,13
+  path M8.25 8.25C8.75 7.5 10 7.25 12 7.25S15.25 7.5 15.75 8.25C17 10.1 18 12 18 14.25C18 18.25 15.5 21.25 12 21.25S6 18.25 6 14.25C6 12 7 10.1 8.25 8.25z body
+  path M6.75 11.25C10 12.25 14 12.25 17.25 11.25
+  path M6.1 15C10 16.25 14 16.25 17.9 15
+  path M9.75 7.25C9.75 5.5 10.5 4.5 12 4.5S14.25 5.5 14.25 7.25z full
+  line 10.5 4.75 9 2.75 line mirror=12
+
+icon flea in=animals tags=jumping,pet,parasite,itch,dog
+  motion 1700
+  key y 0:0 .12:.6:sine .33:-2.5:throw .54:0:fall .62:.3:out .7:0:sine 1:0
+  path M6.25 9.5C7.75 6 11.5 4 15.25 4.75C19.25 5.5 21.25 9 20.5 12.5C19.5 16.25 14.5 17 10.5 15.25C8.25 14.25 6.5 12.25 6.25 9.5z body
+  path M6.25 9.5C4 9.5 2.75 11 3 13.25C5 14 7.25 13.75 8.25 13.5z full r=.5
+  path M10.4 5.25C11.75 8 12 12 11 15.4
+  path M15.25 4.75C16.5 8 16.5 12.5 15.25 15.9
+  line 8.5 14 6.75 18.5 line
+  line 11.5 15.6 10 20.25 line
+  line 16.75 15.75 13.75 18.25 17.75 21 line r=.5 w=1.25
+
+icon louse in=animals tags=head-lice,nits,hair,parasite,school
+  motion 1600
+  line 9.5 9.75 5.5 8.25 4.5 5.5 line r=.5 mirror=12
+  key turn 0:0 .25:7:sine .6:-7:sine .8:0:sine 1:0 about=12,11
+  line 9.25 11 4 11.25 line mirror=12
+  key turn 0:0 .25:-7:sine .6:7:sine .8:0:sine 1:0 about=12,11
+  line 9.25 12 5 14.75 4.75 17.5 line r=.5 mirror=12
+  key turn 0:0 .25:7:sine .6:-7:sine .8:0:sine 1:0 about=12,11
+  path M10 8H14L14.75 11.5C16.25 12.75 16.75 14.25 16.75 16C16.75 19.25 14.75 21.25 12 21.25S7.25 19.25 7.25 16C7.25 14.25 7.75 12.75 9.25 11.5z body r=.75
+  circle 12 5.25 2.25 full w=0
+  line 9.75 16.5 14.25 16.5
+
+icon water-strider in=animals tags=pond-skater,water-bug,surface,insect,pond
+  motion 2400
+  line 11.5 8.5 9.5 6.25 9.75 3.5 line r=.5 mirror=12
+  line 11.25 10.25 5.5 8 3.5 4.75 line r=.5 mirror=12
+  key turn 0:0 .2:10:sine .35:-12:out .75:0:sine 1:0 about=12,10.25
+  line 11.25 12.5 6 15.5 4 19.25 line r=.5 mirror=12
+  ellipse 12 11.75 1.6 5.75 full w=0
+  key y 0:0 .2:.6:sine .35:-1:out .75:0:sine 1:0
+  path M2.75 21.25H6.5 line mirror=12
+
+icon silverfish in=animals tags=insect,bathroom,pest,bookworm,bristletail
+  motion 1600
+  key turn 0:0 .1:-6:sine .25:6:sine .4:-5:sine .55:0:sine 1:0 about=12,8
+  path M12 4.5C14.75 4.5 16 6.25 16 8.5C16 12 14 15.5 12.75 17.5H11.25C10 15.5 8 12 8 8.5C8 6.25 9.25 4.5 12 4.5z body r=.5
+  line 8.1 8.75 15.9 8.75
+  line 9.2 12.75 14.8 12.75
+  line 12 17.5 12 21.75 line
+  line 11.4 17.5 8.5 21 line mirror=12
+  path M10.25 4.9C9.5 3 7.5 2 4.5 2.5 line mirror=12
+
+icon mayfly in=animals tags=insect,river,short-lived,fly-fishing,pond
+  motion 1600
+  key y 0:0 .15:-1.25:throw .35:.5:sine .5:-1.25:throw .75:0:sine 1:0
+  path M8.75 13C8 8.5 9.5 4.75 12.75 2.75C15.75 6 15.5 10.75 12 14z body
+  play flap by=.85 times=6 about=10,13.5
+  line 9.75 10.5 12 6.75 cut
+  play flap by=.85 times=6 about=10,13.5
+  path M6 13.25C10 13.5 13.75 14.75 16.25 12 line w=1.9
+  circle 5 13 1.75 full w=0
+  path M16.25 12C18 10 18.75 7.25 21 6 line
+  path M16.25 12C18.25 11 19.5 10.25 21.5 10.25 line
+  line 7.5 13.4 6.25 18.25 line
+  line 9.75 13.55 10.25 18.75 line
+
+icon damselfly in=animals tags=dragonfly,reed,pond,insect,resting
+  motion 2600
+  path M3.75 21.25C4 15 3.75 8.5 2.75 2.75 line
+  path M10.75 9.75C13 5.75 17 3.75 21.25 3.75C21 8 17 10.75 12.25 11z body
+  key turn 0:0 .1:-9:sine .22:0:sine .34:-9:sine .46:0:sine 1:0 about=11,10.5
+  line 8.5 8.25 20.75 17.5 line w=1.7
+  circle 8.5 8.25 2.1 full w=0
+  line 9.75 9.5 7 13.5 3.8 13.5 line r=.5
+  line 12 11.2 10.5 17 4 17 line r=.5
+
+icon tarantula in=animals tags=spider,hairy,big-spider,pet,arachnid
+  motion 2000
+  path M12 11.25L6.75 7.5L6.25 3 line r=1 w=1.7
+  key turn 0:0 .15:12:sine .35:-6:sine .5:0:sine 1:0 about=10,9.75
+  path M12 11.25L6.75 7.5L6.25 3 line r=1 w=1.7 scale=-1,1
+  key turn 0:0 .3:0 .45:-12:sine .65:6:sine .8:0:sine 1:0 about=14,9.75
+  path M12 11.25L5 10.5L2.75 7.25 line r=1 w=1.7 mirror=12
+  path M12 11.25L5 13.75L3 17.5 line r=1 w=1.7 mirror=12
+  path M12 11.25L7 16.75L7 21 line r=1 w=1.7 mirror=12
+  circle 12 10.5 2.75 full w=0
+  ellipse 12 17 2.9 3.75 full w=0
+
+icon black-widow in=animals tags=spider,venomous,hourglass,poison,danger
+  motion 2400
+  path M12 7.5L7 5.25L6.25 2 line r=.5 mirror=12
+  key turn 0:0 .2:5:sine .5:-5:sine .75:0:sine 1:0 about=12,8
+  path M12 7.5L5.25 7.75L2.5 5.25 line r=.5 mirror=12
+  key turn 0:0 .2:-4:sine .5:4:sine .75:0:sine 1:0 about=12,8
+  path M12 7.5L4 10.75L2.75 16 line r=.5 mirror=12
+  path M9 18.5L6.5 21.25 line mirror=12
+  circle 12 7.5 2 full w=0
+  circle 12 15 5.25 full over w=0
+  poly 10 12.25 14 12.25 12.6 15 14 17.75 10 17.75 11.4 15 cut full r=.3 w=0
+  key scale 0:1 .2:.8:sine .45:1.1:sine .7:1:sine 1:1
+
+icon spider-hanging in=animals tags=thread,dangling,halloween,silk,descending
+  motion 2800
+  line 12 1 12 11.5 line inside=0,2,24,24
+  key y 0:0 .35:-3 .7:0 1:0
+  path M8.25 13.5L5.25 11.75L5 8.5 line r=.5 mirror=12
+  key y 0:0 .35:-3 .7:0 1:0
+  path M7.75 15.5L3.75 15.25L2.75 12.5 line r=.5 mirror=12
+  key y 0:0 .35:-3 .7:0 1:0
+  path M8.5 17.75L5 18.5L4.25 21.25 line r=.5 mirror=12
+  key y 0:0 .35:-3 .7:0 1:0
+  circle 12 15.75 4.25
+  key y 0:0 .35:-3 .7:0 1:0
+  dot 10.5 16.25 1
+  key y 0:0 .35:-3 .7:0 1:0
+  dot 13.5 16.25 1
+  key y 0:0 .35:-3 .7:0 1:0
+
+icon web-corner in=animals tags=cobweb,spider-web,corner,dusty,halloween
+  motion 3200
+  path M3 21.25V5A2 2 0 0 1 5 3H21.25 line
+  line 3.6 3.6 16.5 16.5 line
+  line 6.24 10.86 10 20 line
+  line 10.86 6.24 20 10 line
+  path M3 11.5Q4.46 10.36 6.24 10.86Q7.16 9.24 9.01 9.01Q9.24 7.16 10.86 6.24Q10.36 4.46 11.5 3 line
+  key draw 0:0 .35:1 .9:1 1:2:in
+  path M3 18Q5.56 15.95 8.71 16.87Q10.32 13.98 13.6 13.6Q13.98 10.32 16.87 8.71Q15.95 5.56 18 3 line
+  key draw 0:0 .25:0 .65:1 .9:1 1:2:in
+
+icon jumping-spider in=animals tags=cute-spider,eyes,face,arachnid,fuzzy
+  motion 2600
+  rect 5 5.25 14 11.5 4.5
+  dot 9.5 12 2
+  key x 0:0 .15:-.6:out .35:-.6 .45:.6 .65:.6 .75:0 1:0
+  dot 14.5 12 2
+  key x 0:0 .15:-.6:out .35:-.6 .45:.6 .65:.6 .75:0 1:0
+  dot 9.25 8.25 .8
+  dot 14.75 8.25 .8
+  path M5 9.5L2.75 7.5V3.5 line r=1 mirror=12
+  path M5.25 13L2.75 15V20.5 line r=1 mirror=12
+  line 7.5 16.4 6.75 21 line mirror=12
+  line 10.75 16.75 10.75 19 line w=1.4 mirror=12
+
+icon trapdoor-spider in=animals tags=burrow,lid,ambush,hidden,ground
+  motion 2800
+  path M2.75 9.5H7V18.25A3 3 0 0 0 10 21.25H14A3 3 0 0 0 17 18.25V9.5H21.25 line
+  line 7 9.5 16.5 9.5 line w=1.7 turn=-38 about=7,9.5
+  key turn 0:0 .2:32:in .5:32 .62:-4:out .75:0:sine 1:0 about=7,9.5
+  circle 12 16 2.75 full w=0
+  key y 0:0 .2:1.5:in .5:1.5 .62:-1:out .75:0:sine 1:0
+  line 10 14.5 9.5 11.75 line mirror=12
+  key y 0:0 .2:1.5:in .5:1.5 .62:-1:out .75:0:sine 1:0
+
+icon spider-glass in=animals tags=catch,tumbler,trapped,rescue,cup
+  motion 1800
+  path M7.25 3.5H16.75L19 18.5H5z r=1.5
+  line 2.75 18.5 21.25 18.5 line
+  path M12 12.75L8.75 11.25L8.5 8.75 cut r=.5 mirror=12
+  key x 0:0 .15:-.75:sine .35:.75:sine .5:-.4:sine .65:0:sine 1:0
+  path M12 12.75L8.5 14.75 cut mirror=12
+  key x 0:0 .15:-.75:sine .35:.75:sine .5:-.4:sine .65:0:sine 1:0
+  circle 12 13 2.2 full w=0
+  key x 0:0 .15:-.75:sine .35:.75:sine .5:-.4:sine .65:0:sine 1:0
+
+icon scorpion in=animals tags=sting,venom,desert,arachnid,zodiac
+  motion 2400
+  path M16 15.5C21 15.5 22 10.5 20 7.5C18.5 5.25 15.5 5 13.5 6.75 line w=1.9
+  key turn 0:0 .25:7:sine .37:-12:in .5:-9:out .7:0:sine 1:0 about=16,15.5
+  path M14.25 5.5L10.75 9.25L15 8.25z full r=.3 w=0
+  key turn 0:0 .25:7:sine .37:-12:in .5:-9:out .7:0:sine 1:0 about=16,15.5
+  path M7.5 15.5C7.5 13.75 8.5 12.75 10.5 12.75H15C16.75 12.75 17.75 13.75 17.75 15.5S16.75 18.25 15 18.25H10.5C8.5 18.25 7.5 17.25 7.5 15.5z full
+  path M8 14.5L6.75 12.5 line w=1.3
+  path M7.25 12.75C4 13 2 10.5 3 7.5L5.25 9.75L7.25 7.25C9 9.75 8.75 12 7.25 12.75z full r=.3 w=0
+  key turn 0:0 .1:10:sine .2:0:sine 1:0 about=6.75,12.5
+  line 9.5 18.25 8 21.25 line
+  line 12.5 18.25 12 21.25 line
+  line 15.5 18.25 16.5 21.25 line
+
+icon tick in=animals tags=parasite,lyme,bite,forest,arachnid
+  motion 2600
+  line 8.4 8.75 5.5 6.75 5 3.75 line r=.5 mirror=12
+  line 6.28 13.25 2.75 12.5 line mirror=12
+  line 6.6 16.5 3.25 18.25 line mirror=12
+  line 8.5 19.3 6.25 21.5 line mirror=12
+  ellipse 12 14 5.75 6.75
+  key scale 0:1 .4:1.06:sine .8:1:sine 1:1 about=12,8
+  path M6.96 10.75A5.75 6.75 0 0 1 17.04 10.75C16 13.5 8 13.5 6.96 10.75z full only=outline
+  path M6.96 10.75A5.75 6.75 0 0 1 17.04 10.75C16 13.5 8 13.5 6.96 10.75z full only=duo
+  path M6.96 10.75C8 13.5 16 13.5 17.04 10.75 cut only=filled
+  ellipse 12 5.75 1.6 2 full w=0
+
+icon centipede in=animals tags=many-legs,myriapod,creepy-crawly,garden,crawl
+  motion 1200
+  line 11 7.5 6 5.75 line mirror=12
+  key turn 0:0 .25:8:sine .75:-8:sine 1:0:sine about=12,7.5
+  line 11 10.75 5.5 10 line mirror=12
+  key turn 0:0 .25:8:sine .75:-8:sine 1:0:sine about=12,10.75 delay=.2
+  line 11 14 5.5 14.25 line mirror=12
+  key turn 0:0 .25:8:sine .75:-8:sine 1:0:sine about=12,14 delay=.4
+  line 11 17.25 6 18.5 line mirror=12
+  key turn 0:0 .25:8:sine .75:-8:sine 1:0:sine about=12,17.25 delay=.6
+  rect 9.75 6 4.5 2.75 1 full w=0
+  rect 9.75 9.4 4.5 2.75 1 full w=0
+  rect 9.75 12.75 4.5 2.75 1 full w=0
+  rect 9.75 16.1 4.5 2.75 1 full w=0
+  path M9.75 5.25C9.75 3.75 10.5 2.75 12 2.75S14.25 3.75 14.25 5.25z full w=0
+  path M10.5 3.25C9.75 2 8.25 1.5 6.5 2 line mirror=12
+  line 11 19 9.5 22 line mirror=12
+
+icon millipede in=animals tags=many-legs,thousand-legs,myriapod,crawl,garden
+  motion 1400
+  path M2.75 13C2.75 10.5 4.5 9 7 9H16A5 5 0 0 1 21.25 14C21.25 16 20 17 18.5 17H5.5C3.75 17 2.75 15.5 2.75 13z
+  line 7 9 7 17
+  line 10.75 9 10.75 17
+  line 14.5 9 14.5 17
+  dot 18.25 13
+  line 5 17 5 19.75 line
+  key turn 0:0 .25:16:sine .75:-16:sine 1:0:sine about=5,17
+  line 8 17 8 19.75 line
+  key turn 0:0 .25:16:sine .75:-16:sine 1:0:sine about=8,17 delay=.2
+  line 11 17 11 19.75 line
+  key turn 0:0 .25:16:sine .75:-16:sine 1:0:sine about=11,17 delay=.4
+  line 14 17 14 19.75 line
+  key turn 0:0 .25:16:sine .75:-16:sine 1:0:sine about=14,17 delay=.6
+  line 17 17 17 19.75 line
+  key turn 0:0 .25:16:sine .75:-16:sine 1:0:sine about=17,17 delay=.8
+  path M18.5 9.5C18.5 7.5 19.25 6 21 5.25 line
+
+icon woodlouse in=animals tags=pill-bug,sowbug,roly-poly,isopod,damp
+  motion 1400
+  path M12 4C15.5 4 17.25 7.5 17.25 12S15.5 20 12 20S6.75 16.5 6.75 12S8.5 4 12 4z
+  path M7.6 7.75C10 9 14 9 16.4 7.75
+  path M6.8 11.5C10 12.75 14 12.75 17.2 11.5
+  path M7.1 15.25C10 16.5 14 16.5 16.9 15.25
+  line 7 9.75 4.25 8.5 line mirror=12
+  key turn 0:0 .15:7:sine .35:-7:sine .55:7:sine .7:0:sine 1:0 about=12,12
+  line 6.75 13.25 3.75 13.25 line mirror=12
+  key turn 0:0 .15:-7:sine .35:7:sine .55:-7:sine .7:0:sine 1:0 about=12,12
+  line 7.75 17.25 5.25 18.75 line mirror=12
+  key turn 0:0 .15:7:sine .35:-7:sine .55:7:sine .7:0:sine 1:0 about=12,12
+  line 10 4.5 8 2.25 line mirror=12
+
+icon earthworm in=animals tags=worm,soil,garden,compost,bait
+  motion 2600
+  key wide 0:1 .3:.86:sine .65:1:out 1:1 about=20.5,12
+  path M3 9.5C5 6.25 9 6.5 9.5 11C10 15.5 11 18.25 14 18C17.5 17.75 16.5 11.5 21 11.75 line w=2
+  line 9.6 11.5 10.4 15.2 line w=3
+
+icon worm-apple in=animals tags=worm,wormy,fruit,maggot,rotten
+  motion 2800
+  path M10.5 8.25C8 6.5 2.75 7 2.75 13C2.75 17.25 5.5 21.25 8 21.25C9.25 21.25 9.5 20.75 10.5 20.75S11.75 21.25 13 21.25C15.5 21.25 18.25 17.25 18.25 13C18.25 7 13 6.5 10.5 8.25z body
+  path M10.5 8.25C10.5 6 9.75 4.5 8.5 3.25 line
+  path M12.75 13.5C17 14.5 15.75 9 18 7.25C19.5 6.25 21 7 21.25 8.5 line over w=1.9
+  key draw 0:1 .25:.55:in .5:.55 .7:1:out 1:1
+
+icon worm-soil in=animals tags=earthworm,ground,garden,grass,underground
+  motion 3000
+  line 2.75 7.5 21.25 7.5 line
+  path M8.5 3C7.25 4 7 5.5 7 7.5C7 5.75 6 4.5 4.5 4 line held
+  path M17 7.5C17 5.5 17.75 4 19.25 3.25 line held
+  path M4.25 15.5C6 11.5 8.5 11.5 10.25 15.25C12 19 14.5 19 16.25 15.5C17.25 13.5 18.25 12.75 19.5 12.75 line w=2.2
+  key x 0:0 .3:-.75:sine .7:.75:sine 1:0:sine
+  dot 5 20.25 1
+  dot 19 19 1
+  dot 13 12.25 1
+
+icon slug in=animals tags=snail,slimy,garden-pest,slow,mollusc
+  motion 3600
+  key wide 0:1 .35:.93:sine .75:1.01:sine .9:1:sine 1:1 about=2.75,18.5
+  path M2.75 18.5C6 17.5 8 11 12.75 11C14.5 11 15 11.5 16 11.5V10.5A2.4 2.4 0 0 1 20.8 10.5V13.5C20.8 16.75 19 18.5 16 18.5z body r=.6
+  path M10.75 14.25C12 15.5 14 15.5 15.25 14.5
+  path M17.25 8.25C17 7 16.5 6 15.5 5.25 line
+  key turn 0:0 .35:10:sine .7:-10:sine .9:0:sine 1:0 about=17.25,8.25
+  path M19.75 8.25C19.9 7 20.25 6 21.25 5.25 line
+  key turn 0:0 .4:12:sine .75:-8:sine .9:0:sine 1:0 about=19.75,8.25
+
+icon snail-shell in=animals tags=spiral,empty-shell,coil,garden,escargot
+  motion 2800
+  path M12.5 3.5C17.75 3.5 21.25 7 21.25 12C21.25 15 20.25 17.25 21 20.5H12C6.75 20.5 3.25 17 3.25 12S7 3.5 12.5 3.5z
+  path M16.5 20.5C18.25 14 17.25 8 12.5 8C9.25 8 7.75 10 7.75 12.25S9.25 16.25 11.5 16.25S14.25 14.5 13.25 12.5
+  key draw 0:0 .55:1 .9:1 1:2:in
+
+icon snail-stem in=animals tags=climbing,plant,garden-pest,slow,grass
+  motion 4000
+  line 19 21.5 19 2.5 line
+  path M19 21.25C17 20.75 16.25 19.5 16.25 17.5V8.5C16.25 6.75 17.25 5.75 19 5.75z full w=0
+  key tall 0:1 .35:.94:sine .75:1.02:sine .9:1:sine 1:1 about=19,21.25
+  circle 9.75 14 5.25 over
+  path M9.75 11a3 3 0 1 0 3 3c0-1.25-1-2-2-1.75
+  line 16.6 7.25 13.75 6 line
+  key turn 0:0 .35:-10:sine .7:8:sine .9:0:sine 1:0 about=16.6,7.25
+  line 17.5 6.25 15.5 3 line
+  key turn 0:0 .4:-10:sine .75:8:sine .9:0:sine 1:0 about=17.5,6.25
+
+icon insect-amber in=animals tags=fossil,resin,prehistoric,trapped,gem
+  motion 2800
+  path M11 2.75C15.5 6.5 18.25 10 18.25 14A7.25 7.25 0 0 1 3.75 14C3.75 10 6.5 6.5 11 2.75z r=1
+  use sign-bug cut at=-1,1.25 scale=.9
+  star 19 5 2.75 1 4 full w=0
+  play twinkle by=.2
+
+icon bug-magnifier in=animals tags=inspect,entomology,study,search,insect
+  motion 2600
+  circle 10 10 7.25
+  line 15.25 15.25 21 21 line w=1.3
+  use sign-bug cut at=-2,-2.25 scale=.85
+  key x 0:0 .15:-.75:sine .3:.75:sine .45:-.5:sine .6:0:sine 1:0
+
+icon bug-jar in=animals tags=catch,insect,collect,kids,nature
+  motion 2200
+  path M7.25 6.5C5.5 7.25 4.75 8.5 4.75 10.25V18.25A3 3 0 0 0 7.75 21.25H16.25A3 3 0 0 0 19.25 18.25V10.25C19.25 8.5 18.5 7.25 16.75 6.5z
+  rect 6.25 2.75 11.5 3.75 1.25 body
+  line 6.25 6.5 17.75 6.5 cut only=filled
+  use sign-bug cut at=0,1.75
+  key y 0:0 .1:.5 .22:-1.5:throw .34:0:fall .44:-.6:throw .54:0:fall 1:0
+
+icon glow-worm in=animals tags=glowing,larva,night,grass,light
+  motion 2600
+  path M2.75 20.75C8 20.75 15 18 21.25 11.5 line
+  path M4.75 17C8.5 16.5 11.5 14.5 13.25 12 line w=2.4
+  circle 14.5 9.75 2.4 full w=0
+  key scale 0:1 .3:1.2:sine .6:1:sine 1:1
+  line 14.5 5 14.5 2.5 line
+  play radiate about=14.5,9.75 during=.1,.8
+  line 11.1 6.5 9.25 4.75 line
+  play radiate about=14.5,9.75 during=.1,.8
+  line 17.9 6.5 19.75 4.75 line
+  play radiate about=14.5,9.75 during=.1,.8
+
+icon woodworm in=animals tags=wood,holes,termite,furniture,damage
+  motion 1800
+  rect 2.75 4.25 18.5 12 2
+  dot 6.75 8 1.1
+  dot 17.25 12.25 1.1
+  path M8 12.75C10 12.75 10.25 8 12.5 8S14.75 9.5 16.5 8 cut held
+  dot 7 19 .9
+  play stream by=0,2.5
+  dot 12.25 19.5 .9
+  play stream by=0,2.5 delay=.4
+  dot 16.75 19 .9
+  play stream by=0,2.5 delay=.7
+
+icon clothes-moth in=animals tags=moth-hole,sweater,wool,damage,closet
+  motion 2600
+  path M8.5 3.25C9 5.5 15 5.5 15.5 3.25L18.75 4.5C20 5 20.5 5.75 20.75 7L21.75 12.5L18 13.25V20.75H6V13.25L2.25 12.5L3.25 7C3.5 5.75 4 5 5.25 4.5z body r=.75
+  dot 9.5 10 1.5
+  dot 13.25 8.5 1
+  dot 9.25 15 1.1
+  use insects-butterfly over at=4.25,1.75
+  play flap by=.6 times=4 during=.1,.6
+
+icon insect-shield in=animals tags=repellent,bug-protection,pest-control,guard,mosquito
+  motion 2200
+  path M12 2.75L19.5 5.5V11.5C19.5 16.5 16.5 19.75 12 21.25C7.5 19.75 4.5 16.5 4.5 11.5V5.5z r=1.5
+  use sign-bug cut at=0,-.75 scale=.95
+  play shake by=.8 during=.1,.6
+
+icon fly-soup in=animals tags=waiter,fly-in-soup,bowl,gross,restaurant
+  motion 2200
+  path M2.75 11.5H21.25C21.25 16 19 20.25 15 20.25H9C5 20.25 2.75 16 2.75 11.5z r=.75
+  use insects-fly at=0,-6 scale=1.15
+  key y 0:0 .15:-.75:sine .3:.5:sine .45:-.6:sine .6:.4:sine .75:0:sine 1:0
+  path M7 14.5C7.5 15.75 8.25 16.5 9.25 17 held
+
+icon bookworm in=animals tags=reading,book,worm,library,study
+  motion 2800
+  path M3.25 18.5V6A2.75 2.75 0 0 1 6 3.25H16.5V21.25H6A2.75 2.75 0 0 1 3.25 18.5z body
+  path M3.25 18.5A2.75 2.75 0 0 1 6 15.75H16.5
+  path M8.5 9.75C12 9.75 13.5 12.5 16.75 12.25C19.75 12 21 10.25 20.5 7.75 line over w=2
+  key draw 0:1 .25:.55:in .5:.55 .7:1:out 1:1
+
+icon mosquito-racket in=animals tags=electric-swatter,bug-zapper,racket,swat,summer
+  motion 1800
+  ellipse 9 9 5.75 7 turn=-45 about=9,9
+  path M9.62 15.37L17.25 17.25L15.37 9.62 line r=.5
+  line 17.25 17.25 21 21 line w=2
+  poly 10 4.9 6 9.75 8.5 9.75 8 13.1 12 8.25 9.5 8.25 full r=.4 w=0
+  play flash
+
+icon hoverfly in=animals tags=flower-fly,insect,stripes,pollinator,hovering
+  motion 1200
+  key x 0:0 .25:.4:sine .75:-.4:sine 1:0:sine
+  path M12 8.5C8.5 6.75 4.25 6.5 2.75 8.25C2.25 10.5 7.5 12.25 12 11z body mirror=12
+  play flap by=.75 times=8 about=12,10
+  circle 12 5.25 2.4 full w=0
+  path M8.5 11.75C9 9.75 10.25 8.75 12 8.75S15 9.75 15.5 11.75C16.6 16.15 14.5 20.25 12 21.5C9.5 20.25 7.4 16.15 8.5 11.75z body over
+  line 8.4 12.5 15.6 12.5
+  line 8.7 16.25 15.3 16.25
+
+icon butterfly-dome in=animals tags=glass-dome,cloche,display,insect,bell-jar
+  motion 2600
+  path M5 17.25V10.75A7 7 0 0 1 19 10.75V17.25z body
+  rect 3.25 17.25 17.5 4 1.25 full
+  line 3.25 17.25 20.75 17.25 cut only=filled
+  dot 12 2.75 1.25
+  use insects-butterfly cut at=0,-.75
+  play flap by=.5 times=3 during=.1,.7
+
+icon mole-cricket in=animals tags=digging,insect,lawn-pest,burrow,shovel
+  motion 1800
+  path M9.5 6.75C7 7.5 5.75 5.75 6.25 3.25L4.5 4L3.75 2.5C2.25 5.5 3 9.5 9 10z full r=.4 w=0
+  key turn 0:0 .15:14:sine .3:-10:in .45:14:sine .6:-10:in .75:0:sine 1:0 about=9.5,8.5
+  path M9.5 6.75C7 7.5 5.75 5.75 6.25 3.25L4.5 4L3.75 2.5C2.25 5.5 3 9.5 9 10z full r=.4 w=0 scale=-1,1
+  key turn 0:0 .15:-14:sine .3:10:in .45:-14:sine .6:10:in .75:0:sine 1:0 about=14.5,8.5
+  path M8.75 11C8.75 7 10 4.75 12 4.75S15.25 7 15.25 11z full
+  path M8.75 11H15.25V16C15.25 18.25 14 19.5 12 19.5S8.75 18.25 8.75 16z body
+  line 8.75 11 15.25 11 cut only=filled
+  line 12 11 12 19.5
+  line 8.75 13.5 5.25 12.75 line mirror=12
+  line 8.75 16.25 5 17.5 5 20.5 line r=.5 mirror=12
+  line 10.75 19.25 10 22 line mirror=12
+
+icon web-catch in=animals tags=fly,spider-web,trapped,caught,stuck
+  motion 2200
+  line 2.75 5 21.25 19 line held
+  line 2.75 19 21.25 5 line held
+  line 12 2.75 12 21.25 line held
+  path M12 5Q9.5 7.75 6.35 7.73Q7.25 12 6.35 16.27Q9.5 16.25 12 19Q14.5 16.25 17.65 16.27Q16.75 12 17.65 7.73Q14.5 7.75 12 5z line held
+  use insects-fly over scale=1.15
+  play shake by=.7 during=.1,.6
+
+icon wasp-trap in=animals tags=bottle,wasp,catch,garden,pest-control
+  motion 2200
+  line 12 5 12 2.5 line
+  path M9.25 5H14.75V7.5C17.75 9 19.25 11 19.25 14V18.75A2.5 2.5 0 0 1 16.75 21.25H7.25A2.5 2.5 0 0 1 4.75 18.75V14C4.75 11 6.25 9 9.25 7.5z body r=.75
+  use insects-bee cut at=0,.75
+  key x 0:0 .15:-1:sine .35:1:sine .5:-.6:sine .65:0:sine 1:0
+  line 8 18.75 16 18.75 cut
+
+icon insect-ban in=animals tags=no-bugs,pest-free,forbidden,repellent,prohibited
+  motion 1800
+  circle 12 12 9.25
+  use sign-bug cut at=0,-.25 scale=1.1
+  line 5.46 5.46 18.54 18.54 over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon snail-house in=animals tags=home,slow-travel,moving,camper,cute
+  motion 4000
+  key wide 0:1 .35:.94:sine .75:1.01:sine .9:1:sine 1:1 about=2.75,20.5
+  path M2.75 20.5C4 19.5 4.5 18 5 16.25H14c1.75 0 2.75-1 2.75-2.75V12.25a2 2 0 0 1 4 0V15.75c0 3-1.75 4.75-4.5 4.75z
+  path M5 16.25V9.25L9.75 4.75L13.75 9V16.25z body r=.75
+  line 5 16.25 13.75 16.25 cut only=filled
+  rect 8.25 11.75 3 4.5 .5 full w=0
+  path M17.5 10.75C17.4 9.5 17 8.25 16.25 7.25
+  key turn 0:0 .35:10:sine .7:-10:sine .9:0:sine 1:0 about=17.5,10.75
+  path M20 10.75C20.1 9.5 20.5 8.25 21.25 7.25
+  key turn 0:0 .4:12:sine .75:-8:sine .9:0:sine 1:0 about=20,10.75
+
+icon butterfly-hand in=animals tags=gentle,release,landing,freedom,trust
+  motion 2600
+  use people-open-hand
+  use insects-butterfly at=0,-5.5 scale=1.1
+  key y 0:0 .2:-1:sine .45:0:sine 1:0
+  play flap by=.45 times=4
+
+icon bee-heart in=animals tags=save-the-bees,love,pollinators,conservation,honey
+  motion 1500
+  path M12 20.75C6 16.75 2.75 13.25 2.75 9A5 5 0 0 1 12 6.5A5 5 0 0 1 21.25 9C21.25 13.25 18 16.75 12 20.75z
+  use insects-bee cut at=0,-.75
+  key y 0:0 .25:-.6:sine .75:.6:sine 1:0:sine
+
+icon pest-damage in=animals tags=leaf-holes,eaten-leaf,garden-pest,plant-disease,bitten
+  motion 3000
+  path M12 21.5V17.75 line
+  path M12 2.5C17.25 5.25 19.5 8.5 19.5 12C19.5 15.75 16.25 17.75 12 17.75S4.5 15.75 4.5 12C4.5 8.5 6.75 5.25 12 2.5z body r=.5
+  line 12 15 12 8 cut
+  dot 8.25 13.5 1.4
+  key scale 0:0 .1:1:out .92:1 1:0:in
+  dot 9.5 9 .9
+  key scale 0:0 .2:0 .32:1:out .92:1 1:0:in
+  dot 15.75 10.75 1.6
+  key scale 0:0 .4:0 .52:1:out .92:1 1:0:in
