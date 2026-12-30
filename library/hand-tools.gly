@@ -5,13 +5,15 @@ part hand-tools-glass-cutter
 
 icon rivet in=tools tags=pop-rivet,fastener,blind,sheet-metal fit=auto
   motion 2000
-  path M1.75 9H22.25V12.5H1.75z r=.5 held
-  path M1.75 12.5H22.25V16H1.75z r=.5 held
-  path M5.75 9C5.75 4.5 8.25 2.25 12 2.25S18.25 4.5 18.25 9z full r=.3 w=0
+  path M10 7H0V12H10 line r=.6 held
+  path M14 7H18.5V12H14 line r=.6 held
+  path M10 12H5.5V17H10 line r=.6 held
+  path M14 12H24V17H14 line r=.6 held
+  path M6.5 6.75C6.5 3.75 8.5 2.25 12 2.25S17.5 3.75 17.5 6.75z full r=.4 w=.4
   key y 0:0 .1:0 .22:-1:throw .32:0:fall 1:0
-  rect 9.5 8.5 5 8 full only=outline,duo w=0
-  path M7.5 16H16.5L15.25 20.5H8.75z full r=.8 w=0
-  line 1.75 12.5 22.25 12.5 cut only=filled held
+  rect 10 6 4 12 full w=0
+  key y 0:0 .1:0 .22:-1:throw .32:0:fall 1:0
+  path M6.5 17.25C6.5 20.25 8.5 21.75 12 21.75S17.5 20.25 17.5 17.25z full r=.4 w=.4 held
 
 icon rivet-gun in=tools tags=riveter,pop-rivet,fastener,squeeze fit=auto
   motion 2000
@@ -659,15 +661,17 @@ icon wall-brush in=tools tags=paintbrush,flat-brush,decorate,emulsion
   path M6 13H18V20.25L15.5 19.5 13 21.25 10.5 19.75 8 21 6 20.25z r=.5
   key turn 0:0 .15:-5 .45:5 .75:0 1:0 ease=sine about=12,13
 
-icon paint-tray in=tools tags=roller-tray,decorate,ribs,pour
+icon paint-tray in=tools tags=roller-tray,decorate,ribs,pour fit=auto
   motion 2600
-  path M3 16.5H21L22.25 21.25A.8 .8 0 0 1 21.5 22.25H2.5A.8 .8 0 0 1 1.75 21.25z held
-  rect 2.75 12 14 6 1.25 full over w=0
-  key y 0:0 .12:0 .4:1:sine .7:0:sine 1:0
-  path M16.75 14.75H20.5V9.25H9.75V7 line
-  key y 0:0 .12:0 .4:1:sine .7:0:sine 1:0
-  line 9.75 2 9.75 6.5 line w=3
-  key y 0:0 .12:0 .4:1:sine .7:0:sine 1:0
+  poly 7 10.5 17 10.5 22.25 23.5 1.75 23.5 r=1.25 held
+  path M3 19H21L22.25 23.5H1.75z full only=outline,duo r=.75 w=0 held
+  line 7.5 16 16.5 16 only=outline,duo held
+  path M18.25 10.5H21.25V5.5H12V3 line r=1
+  key y 0:0 .15:0 .45:3:sine .75:0:sine 1:0
+  rect 5.75 8 12.5 5 1.5 full over w=0
+  key y 0:0 .15:0 .45:3:sine .75:0:sine 1:0
+  rect 10.4 -3.5 3.2 7.25 1.4 full w=0
+  key y 0:0 .15:0 .45:3:sine .75:0:sine 1:0
 
 icon masking-tape in=tools tags=painters-tape,duct-tape,roll,adhesive
   motion 2600
@@ -767,11 +771,10 @@ icon adjustable-wrench in=tools tags=spanner,monkey-wrench,plumbing,repair fit=a
 
 icon pipe-wrench in=tools tags=plumber,spanner,plumbing,grip,adjustable fit=auto
   motion 2000
-  key turn 0:0 .25:7:sine .5:0:sine 1:0 about=12,12
-  path M3.5 .5H15V8H11.75V4.75L10.4 6 9 4.75 7.6 6 6.25 4.75 4.9 6 3.5 4.75z full r=.3 w=0 turn=35
-  path M3.5 10L4.9 8.75 6.25 10 7.6 8.75 9 10V13H3.5z full r=.3 w=0 turn=35
-  rect 8.5 10 8 3 .5 full w=0 turn=35
-  path M9.75 13H15.25V23A2.75 2.75 0 0 1 9.75 23z turn=35
+  key turn 0:0 .25:8:sine .5:0:sine 1:0 about=6,8
+  path M0 .5C2-2 5-3 9-3H12A4 4 0 0 1 16 1V8H11V3.25L9.3 2 7.6 3.25 5.9 2 4.2 3.25 2.5 2 0 3.25z full r=.4 w=0 turn=25
+  path M0 9.25L1.6 8 3.2 9.25 4.8 8 6.4 9.25 8 8V12.75H17V15L16.5 28A2.5 2.5 0 0 1 11.5 28L11 19C10.75 16 9 15.25 6 15H0z r=.5 turn=25
+  rect 9.25 8.25 8.5 3 .75 full w=0 turn=25
 
 icon socket-wrench in=tools tags=ratchet,spanner,mechanic,repair,garage fit=auto
   motion 1900
@@ -935,18 +938,19 @@ icon screw-hook in=tools tags=cup-hook,hang,ceiling,hardware
   path M12 2.75V6.25C12 8.5 17.75 9.5 17.75 15.5a5.75 5.75 0 0 1-11.5 0 line w=1.4
   key wide 0:1 .1:1 .4:-1:sine .7:1:sine 1:1 about=12,12
 
-icon acorn-nut in=tools tags=cap-nut,dome,fastener,hardware
+icon acorn-nut in=tools tags=cap-nut,dome,fastener,hardware fit=auto
   motion 2400
-  path M3 9V8A5.5 5.75 0 0 1 14 8V9 body
-  key y 0:0 .15:-1:sine .55:0:sine 1:0
-  path M2.5 9H14.5L15.25 10V15L14.5 16H2.5L1.75 15V10z r=.4
-  key y 0:0 .15:-1:sine .55:0:sine 1:0
-  line 5.75 9 5.75 16
-  key y 0:0 .15:-1:sine .55:0:sine 1:0
-  line 11.25 9 11.25 16
-  key y 0:0 .15:-1:sine .55:0:sine 1:0
-  path M22.25 17L19.6 21.6H14.4L11.75 17 14.4 12.4H19.6z full over r=.4 w=0 held
-  dot 17 17 2.6 cut held
+  path M7.25 7V5.5A4.75 5 0 0 1 16.75 5.5V7 body held
+  path M4.5 7H19.5L20.75 8.5V13L19.5 14.5H4.5L3.25 13V8.5z r=.5 held
+  line 8.75 7 8.75 14.5
+  key x 0:0 .1:0 .4:2 .5:2 .8:0 1:0
+  line 15.25 7 15.25 14.5
+  key x 0:0 .1:0 .4:2 .5:2 .8:0 1:0
+  path M8.25 14.5V25H15.75V14.5 body only=outline,duo r=.75 held
+  rect 7.5 16.25 9 9.5 .75 full only=filled w=0 held
+  line 8.25 19 15.75 17.25 only=outline,duo held
+  line 8.25 22.5 15.75 20.75 only=outline,duo held
+  line 7.5 21.75 16.5 20 cut only=filled held
 
 icon washer in=tools tags=ring,spacer,flat-washer,hardware fit=auto
   motion 2200

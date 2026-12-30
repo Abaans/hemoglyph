@@ -400,19 +400,15 @@ icon coverflow in=layout tags=carousel,album,3d,browse,covers
 
 icon story-viewer in=layout tags=stories,segments,progress,full-screen,tap-through fit=auto
   motion 3200
-  rect 2 -4 20 32 3 held
-  path M5.5 0H8.5M11 0H13M15.5 0H18.5 cut
+  rect 5.5 0 13 24 2.5 held
+  line 8 2.9 10.25 2.9 held
+  path M12.75 2.9H16
   key fade 0:1 .1:1 .16:.2:hold .7:1 1:1
-  circle 12 11 6.75 cut held
-  circle 12 8.75 1.4 full only=outline,duo w=0 held
-  circle 12 8.75 1.4 hole only=filled w=0 held
-  path M9.25 13.6C9.75 12.2 10.75 11.8 12 11.8S14.25 12.2 14.75 13.6C13.5 14.4 10.5 14.4 9.25 13.6z full only=outline,duo w=0 held
-  path M9.25 13.6C9.75 12.2 10.75 11.8 12 11.8S14.25 12.2 14.75 13.6C13.5 14.4 10.5 14.4 9.25 13.6z hole only=filled w=0 held
-  path M6 22.5H11.5 cut held
-  path M17 24.75C15 23.25 14.25 22.25 14.25 21.1 14.25 19.4 16.3 19.1 17 20.6 17.7 19.1 19.75 19.4 19.75 21.1 19.75 22.25 19 23.25 17 24.75z full only=outline,duo w=0
-  key scale 0:1 .3:1.25:out .5:1:sine 1:1 about=17,22
-  path M17 24.75C15 23.25 14.25 22.25 14.25 21.1 14.25 19.4 16.3 19.1 17 20.6 17.7 19.1 19.75 19.4 19.75 21.1 19.75 22.25 19 23.25 17 24.75z hole only=filled w=0
-  key scale 0:1 .3:1.25:out .5:1:sine 1:1 about=17,22
+  dot 9 6.6 1.25 held
+  line 11.75 6.6 15.25 6.6 held
+  path M5.5 19.5L9.5 13.5 12.5 17.25 14.5 15 18.5 19.5V21.5A2.5 2.5 0 0 1 16 24H8A2.5 2.5 0 0 1 5.5 21.5z full only=outline,duo r=.4 w=0 held
+  path M5.5 19.5L9.5 13.5 12.5 17.25 14.5 15 18.5 19.5 cut only=filled held
+  dot 15 11.5 1.25 held
 
 icon alternating-timeline in=layout tags=history,milestones,events,zigzag,chronology
   motion 2700
@@ -500,13 +496,13 @@ icon window-maximize in=layout tags=enlarge,full-size,title-bar,expand,zoom
 
 icon window-minimize in=layout tags=hide,taskbar,shrink,title-bar,dock fit=auto
   motion 2600
-  rect -1 -4 26 17 2 held
-  path M-1 2.5H25 cut held
-  path M7 7.5H17 cut w=1.8 held
-  path M8 17L12 20.5 16 17 line w=1.3
-  key y 0:0 .35:1.25:in .7:0:out 1:0
-  path M-1 25H25 line held
-  rect 7 23 10 4 1 full w=.4 held
+  path M1.75 17V6A2.5 2.5 0 0 1 4.25 3.5H20.75A2.5 2.5 0 0 1 23.25 6V17A2.5 2.5 0 0 1 20.75 19.5H4.25A2.5 2.5 0 0 1 1.75 17z held
+  line 1.75 11 23.25 11 held
+  line 4.75 7.25 9 7.25 w=1.6 held
+  rect 12 5.85 2.8 2.8 w=.8 held
+  path M18 5.85L20.8 8.65M20.8 5.85L18 8.65 w=.9 held
+  use interface-cursor over at=7,12.25
+  key y 0:0 .2:1.5:sine .4:0:sine .5:.6 .6:0 1:0
 
 icon window-close in=layout tags=quit,exit,dismiss,x,program
   motion 2000

@@ -114,7 +114,7 @@ icon clock-pin in=time tags=time,hour,time-and-place,arrival,location
   motion 1700
   use time-nature-cycles-dial
   use sign-pin over at=6.5,6
-  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-0.6:throw .66:0:fall 1:0
+  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-.6:throw .66:0:fall 1:0
 
 icon clock-shield in=time tags=time,hour,warranty,guarantee-period,protected
   motion 2200
@@ -246,7 +246,7 @@ icon calendar-cake in=time tags=birthday,anniversary,party,celebrate
   path M8 19V16.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1V19z full w=0
   line 12 15.5 12 14
   path M12 11.25c.7.8.95 1.2.95 1.65a.95.95 0 0 1-1.9 0c0-.45.25-.85.95-1.65z full w=0
-  play flicker by=.35 about=12,13.85
+  key scale 0:1 .1:1.3:out .2:.9:sine .3:1.25:sine .42:1:sine .5:0:in .7:0 .8:1.4:out .9:1:sine 1:1 about=12,13.85
 
 icon calendar-plane in=time tags=travel-date,flight,trip,vacation
   motion 2400
@@ -446,7 +446,7 @@ icon water-clock in=time tags=clepsydra,ancient,drip,vessel,egypt fit=auto
   motion 1800
   path M3.25 2.25H20.75L17.25 12a1.5 1.5 0 0 1-1.4 1H8.15a1.5 1.5 0 0 1-1.4-1z r=.6
   line 12 5 12 8.5 14.75 9.75 held
-  dot 12 15.5 1.1
+  dot 12 15.5 1.2
   play drip by=2.5
   path M5.25 18h13.5c0 2.5-1.75 3.75-4.25 3.75h-5c-2.5 0-4.25-1.25-4.25-3.75z r=.5
 
@@ -481,8 +481,8 @@ icon winding-key in=time tags=wind-up,clock-key,toy,spring,butterfly
 icon quarter-hour in=time tags=fifteen-minutes,quarter-past,15-min,interval
   motion 2600
   circle 12 12 9.25
-  path M12 12V6A6 6 0 0 1 18 12z full r=.4 w=0
-  key scale 0:0 .1:0 .5:1:out .9:1 1:0:in about=12,12
+  path M12 12V6A6 6 0 0 1 18 12z full r=.4 w=0 inside=12,2,24,12
+  key turn 0:0 .12:0 .42:90:in .44:-90:hold .84:0:out 1:0 about=12,12
 
 icon broken-clock in=time tags=stopped,cracked,out-of-order,repair,damaged
   motion 2600
@@ -550,6 +550,7 @@ icon digital-timer in=time tags=kitchen-timer,lab,countdown,magnetic,buttons
   motion 1900
   rect 4.75 2.75 14.5 18.5 3
   rect 7.5 5.75 9 4.75 1 full w=0
+  key wide 0:1 .06:1 .8:.12 .86:1:out 1:1 about=left
   dot 8.75 14 1.1
   key scale 0:1 .1:.6:in .22:1:out 1:1
   dot 12 14 1.1
@@ -577,7 +578,8 @@ icon countdown in=time tags=film-leader,3-2-1,launch,start,cinema
   motion 1500
   circle 12 12 9.25
   path M9.4 9.4a2.5 2.1 0 1 1 2.8 2.6a2.6 2.2 0 1 1-2.9 2.7
-  key scale 0:1 .12:1.35:out .4:1:sine 1:1 about=12,12
+  key wide 0:1 .12:1.35:out .4:1:sine 1:1 about=12,12
+  key tall 0:1 .12:1.35:out .4:1:sine 1:1 about=12,12
   line 12 2.75 12 4.75 about=12,12 repeat=4 held
 
 icon visual-timer in=time tags=time-left,classroom,remaining,wedge,focus
@@ -659,6 +661,7 @@ icon calculator-watch in=time tags=retro,eighties,digital,geek,keypad
   path M8.5 19L9 21.75H15L15.5 19 line
   rect 5.75 5 12.5 14 2.25
   rect 8.25 7.5 7.5 2.75 .6 full w=0
+  key wide 0:1 .06:1 .1:.2:in .24:.2 .28:.47:out .42:.47 .46:.73:out .6:.73 .66:1:out 1:1 about=left
   dot 9 13 1
   key scale 0:1 .1:.5:in .22:1:out 1:1
   dot 12 13 1
@@ -994,7 +997,7 @@ icon bedtime in=time tags=sleep-time,night,lights-out,routine
   line 21.25 17.5 21.25 20.5 line held
   dot 6.25 14.25 1.6
   use sign-moon at=5,-6 scale=.8
-  key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=17,6
+  key turn 0:0 .3:-26:sine .7:10:sine .85:0:sine 1:0 about=17,6
 
 icon lunchtime in=time tags=lunch-break,noon,meal-time,eat,break
   motion 2600
@@ -1122,7 +1125,7 @@ icon night-shift in=time tags=graveyard-shift,late-work,working-nights,nurse,sec
   rect 3 11 16 10.25 2
   line 3 15.5 19 15.5
   use sign-moon at=6.75,-6.25 scale=.85
-  key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=18.75,5.75
+  key turn 0:0 .3:-26:sine .7:10:sine .85:0:sine 1:0 about=18.75,5.75
 
 icon running-late in=time tags=late,hurry,rush,tardy,race-against-time
   motion 720

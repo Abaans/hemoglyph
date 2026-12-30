@@ -701,7 +701,8 @@ icon frigatebird in=animals tags=throat-pouch,galapagos,red-balloon,courtship,se
   path M10.75 5.75L4 6.5C2.75 6.75 2.5 7.75 3 9 line held
   dot 14.25 6
   circle 9.25 14.25 5.5
-  key scale 0:1 .15:.72:sine .45:1.06:sine .55:1:sine 1:1 about=13,9.5
+  key wide 0:1 .15:.88:sine .45:1.05:sine .55:1:sine 1:1 about=13,9.5
+  key tall 0:1 .15:.88:sine .45:1.05:sine .55:1:sine 1:1 about=13,9.5
 
 icon shoebill in=animals tags=whalehead,swamp,big-beak,africa,stork
   motion 2600
@@ -985,8 +986,7 @@ icon wings in=animals tags=angel,fly,pair,badge,freedom
 
 icon bird-track in=animals tags=footprint,print,claw,trail,sand
   motion 2400
-  use birds-print at=-3.75,8.5 scale=.85 turn=20 about=12,12
-  key fade 0:1 .85:1 .95:0 .96:0:hold 1:1
+  use birds-print at=-3.75,8.5 scale=.85 turn=20 about=12,12 held
   use birds-print at=5,.5 scale=.85 turn=20 about=12,12
   key fade 0:0 .3:0 .36:1 .85:1 .95:0 1:0
 
@@ -1140,8 +1140,10 @@ icon owl-hollow in=animals tags=tree-hole,trunk,nest-hole,woodland,hiding
   path M5.5 2.75h13c-1.5 6.5-.75 12.5 2.25 18.5H3.25c3-6 3.75-12 2.25-18.5z r=.5
   ellipse 12 11.25 3.75 4.75
   dot 10.5 10.25 .85
+  key x 0:0 .04:0 .1:-.9:sine .22:-.9 .28:0:sine .72:0 .78:.9:sine .9:.9 .96:0:sine 1:0
   key tall 0:1 .3:1 .36:.12:sine .44:.12 .5:1:sine .58:1 .63:.12:sine .69:1:sine 1:1 about=12,10.25
   dot 13.5 10.25 .85
+  key x 0:0 .04:0 .1:-.9:sine .22:-.9 .28:0:sine .72:0 .78:.9:sine .9:.9 .96:0:sine 1:0
   key tall 0:1 .3:1 .36:.12:sine .44:.12 .5:1:sine .58:1 .63:.12:sine .69:1:sine 1:1 about=12,10.25
   path M11.4 12h1.2L12 13.25z full w=.4
   line 9 18.75 9 21.25

@@ -210,16 +210,19 @@ icon soundbar in=media tags=speaker,home,theater,tv fit=auto
   poly 12.25 2.75 16 3.9 16 6.15 12.25 5 full
   key turn 0:0 .25:-6:sine .75:6:sine 1:0:sine about=10,11.5
 
-icon amplifier in=media tags=guitar,amp,loud
+icon amplifier in=media tags=guitar,amp,loud fit=auto
   motion 1300
-  rect 5.5 1.75 13 20.5 1.5
-  dot 8.75 5 .8 repeat=3 step=3.25,0
-  line 5.5 8 18.5 8
-  circle 12 15 3.5
-  dot 12 15 1.25
-  key scale 0:1 .15:1.4 .3:1 .5:1.4 .65:1 1:1 about=12,15
-  path M2.75 11.25C1.25 13.5 1.25 16.5 2.75 18.75M21.25 11.25C22.75 13.5 22.75 16.5 21.25 18.75 line
-  play radiate by=.6 about=12,15
+  path M5.5 4V1.5H11.5V4 line r=1 held
+  rect 0 4 17 18.5 1.75 held
+  dot 3.25 6.75 .8 repeat=4 step=2.8,0 held
+  line 0 9.5 17 9.5 held
+  circle 7 16 4
+  key scale 0:1 .15:1.1 .3:1 .5:1.1 .65:1 1:1 about=7,16
+  dot 7 16 1.3
+  key scale 0:1 .15:1.4 .3:1 .5:1.4 .65:1 1:1 about=7,16
+  path M16.6 12.75C14.9 12.75 15 10 13.5 10c-1.1 0-1.4 1.1-1.15 2.35.25 1.25.65 1.9.15 3.15-.4 1-.6 1.6-.6 2.4 0 2.2 1.85 3.5 4.7 3.5s4.7-1.3 4.7-3.5c0-1-.5-1.75-.75-2.6-.35-1.25.35-1.8.35-3 0-.9-.5-1.55-1.3-1.55-1.4 0-1.2 2-3 2z full over w=0 at=4.25,1 held
+  line 20.85 3 20.85 14 line w=1.4 held
+  path M19.5 1.5L22.25 .75l-.4 3.5h-2z full r=.4 w=.4 held
 
 icon microphone in=media tags=mic,voice,record
   motion 2200
@@ -245,13 +248,13 @@ icon microphone-stage in=media tags=karaoke,sing,vocal
 
 icon microphone-boom in=media tags=podcast,studio,arm fit=auto
   motion 2600
-  path M10.5 9.25L15.25 3.75 21 12V21.5 line r=.4 held
-  path M18.5 21.5H23 line held
-  path M6 9.6L9.75 6.75 12.5 9.5 9.6 13.2z full r=.4 w=.3 held
-  circle 5.5 13.75 3.5 full w=0 held
-  line 2.6 11 8.4 16.6 cut held
-  path M4.5 20A7 7 0 0 0 9.5 18.75M5 23A10 10 0 0 0 12 21 line w=1.4
-  key fade 0:1 .5:.2 1:1 ease=sine
+  rect 5 .75 6 10.5 3
+  key y 0:0 .3:.75:sine .6:0:sine 1:0
+  path M2 8.25A6 6 0 0 0 14 8.25 line
+  key y 0:0 .3:.75:sine .6:0:sine 1:0
+  path M8 14.25V19L21 11.5 17.5 22.25 line r=.4
+  path M13.5 22.25H22 line w=1.6 held
+  dot 21 11.5 1.5
 
 icon headphones in=media tags=listen,audio,music
   motion 1200

@@ -1026,15 +1026,12 @@ icon ram-horn in=animals tags=spiral,curl,shofar,sheep
   line 15.11 14.25 14.37 17.38 cut w=.7
 
 icon tusks in=animals tags=ivory,elephant,walrus,poaching
-  motion 2600
+  motion 2800
+  key turn 0:0 .15:5:sine .35:-5:sine .52:2.5:sine .66:0:sine 1:0 about=12,3.25
   path M10 3.25L5.5 3.25C4.28 4.95 3.51 6.93 3.25 9C3 11.03 3.25 13.1 4 15C4.94 17.37 6.6 19.38 8.75 20.75C7.97 18.76 7.63 16.63 7.75 14.5C7.86 12.64 8.32 10.82 8.75 9C9.2 7.09 9.62 5.17 10 3.25z
-  key turn 0:0 .15:5:sine .3:-2:sine .45:0:sine 1:0 about=7.5,3.25
   line 9.25 7 4 7
-  key turn 0:0 .15:5:sine .3:-2:sine .45:0:sine 1:0 about=7.5,3.25
   path M14 3.25L18.5 3.25C19.72 4.95 20.49 6.93 20.75 9C21 11.03 20.75 13.1 20 15C19.06 17.37 17.4 19.38 15.25 20.75C16.03 18.76 16.37 16.63 16.25 14.5C16.14 12.64 15.68 10.82 15.25 9C14.8 7.09 14.38 5.17 14 3.25z
-  key turn 0:0 .15:-5:sine .3:2:sine .45:0:sine 1:0 about=16.5,3.25
   line 14.75 7 20 7
-  key turn 0:0 .15:-5:sine .3:2:sine .45:0:sine 1:0 about=16.5,3.25
 
 icon claw in=animals tags=talon,nail,sharp,raptor
   motion 1800
@@ -1087,38 +1084,36 @@ icon fox-tail in=animals tags=brush,bushy,fluffy,fur
   path M4.5 9.5L7.25 11 8.75 8.5 11 10 13.25 8.5 r=.4
   key turn 0:0 .15:7:sine .35:-6:sine .55:4:sine .72:0:sine 1:0 about=21,20.75
 
-icon leopard-print in=animals tags=spots,pattern,fur,cheetah
+icon leopard-print in=animals tags=spots,pattern,fur,cheetah fit=auto
   motion 2600
-  path M4 7C3 3.75 6 1.75 8.5 3 line w=1.75 held
-  path M9.75 6C10 8.5 7.75 9.75 6 9 line w=1.75 held
-  path M14.5 5.75C15.25 2.5 19 1.75 20.75 4 line w=1.75 held
-  path M20.75 7.5C19.5 9.5 17 9.5 15.5 8.5 line w=1.75 held
-  path M3 14.75C2 17.75 4 20 6.5 19.75 line w=1.75 held
-  path M5.5 12.75C8 11.75 10 13.75 9.25 16.5 line w=1.75 held
-  path M13.75 15.75C14.5 13 18 12.5 19.75 14.5 line w=1.75 held
-  path M20 18C18.75 20.5 15.75 20.5 14.25 19 line w=1.75 held
-  dot 12.25 11.25 1.1
-  play pulse by=.7 about=12.25,11.25
-  dot 1.9 10.75 1
-  play pulse by=.7 about=1.9,10.75 delay=.1
-  dot 21.75 11.5 1
-  play pulse by=.7 about=21.75,11.5 delay=.2
-  dot 10.75 21.75 1
-  play pulse by=.7 about=10.75,21.75 delay=.4
-  dot 12 1.75 1
-  play pulse by=.7 about=12,1.75 delay=.6
+  path M8 2L12 .5 16 2V5L20.5 2.25 24 5.5 20 9.5V15.5L24 19.5 20.5 22.75 16 20 12 24.5 8 20 3.5 22.75 0 19.5 4 15.5V9.5L0 5.5 3.5 2.25 8 5z r=1.5
+  key wide 0:1 .2:1.04:sine .45:.97:sine .7:1:sine 1:1 about=12,12
+  arc 9.25 8.25 1.6 40 310
+  key wide 0:1 .2:1.04:sine .45:.97:sine .7:1:sine 1:1 about=12,12
+  arc 15.25 9.25 1.6 160 440
+  key wide 0:1 .2:1.04:sine .45:.97:sine .7:1:sine 1:1 about=12,12
+  arc 9 14.75 1.6 230 500
+  key wide 0:1 .2:1.04:sine .45:.97:sine .7:1:sine 1:1 about=12,12
+  arc 15 15.75 1.6 0 270
+  key wide 0:1 .2:1.04:sine .45:.97:sine .7:1:sine 1:1 about=12,12
+  dot 12.1 11.75 .8
+  key wide 0:1 .2:1.04:sine .45:.97:sine .7:1:sine 1:1 about=12,12
+  dot 12 19 .8
+  key wide 0:1 .2:1.04:sine .45:.97:sine .7:1:sine 1:1 about=12,12
+  dot 12 4.75 .8
+  key wide 0:1 .2:1.04:sine .45:.97:sine .7:1:sine 1:1 about=12,12
 
 icon zebra-print in=animals tags=stripes,pattern,hide,fur
-  motion 2600
+  motion 3200
   rect 3.25 3.25 17.5 17.5 3
   path M3.25 9C4.3 9.67 5.62 9.76 6.75 9.25C7.81 8.77 8.57 7.83 9 6.75C9.44 5.64 9.53 4.41 9.25 3.25 w=1.3
-  key draw 0:0 .3:1 .88:1 1:2:in
+  key draw 0:0 .22:1 .92:1 1:2:in
   path M3.25 14.75C4.82 15.14 6.48 15.05 8 14.5C9.83 13.84 11.36 12.57 12.5 11C14.13 8.76 14.93 6.02 14.75 3.25 w=1.3
-  key draw 0:0 .05:0 .4:1 .88:1 1:2:in
+  key draw 0:0 .22:1 .92:1 1:2:in delay=.22
   path M8 20.75C8.51 19.04 9.56 17.55 11 16.5C12.6 15.33 14.56 14.79 16.25 13.75C18.39 12.43 19.99 10.39 20.75 8 w=1.3
-  key draw 0:0 .1:0 .5:1 .88:1 1:2:in
+  key draw 0:0 .22:1 .92:1 1:2:in delay=.44
   path M14.5 20.75C15.09 19.86 15.76 19.02 16.5 18.25C17.74 16.96 19.18 15.86 20.75 15 w=1.3
-  key draw 0:0 .2:0 .55:1 .88:1 1:2:in
+  key draw 0:0 .22:1 .92:1 1:2:in delay=.66
 
 icon giraffe-print in=animals tags=patches,pattern,hide,spots
   motion 2600
@@ -1231,11 +1226,14 @@ icon scratched-tree in=animals tags=claw-marks,trunk,territory,bear
   motion 2200
   path M3 2.5C4 9 3.5 15.5 1.25 21.5H18C15.75 15.5 15.25 9 16.25 2.5 body held
   path M7.5 5.5C8 9.25 7.75 12.5 6 16C6.25 12 6.25 9 7.5 5.5z full w=.3
-  key tall 0:1 .05:0:in .2:1:in 1:1 about=7,5.5
+  key fade 0:1 .04:1 .05:0 .1:0 .14:1 1:1
+  key tall 0:1 .05:.1:hold .1:.1 .25:1:in 1:1 about=7,5.5
   path M10.5 5.5C11 10 10.75 13.5 9 18C9.25 13.25 9.25 9.5 10.5 5.5z full w=.3
-  key tall 0:1 .05:0:in .1:0 .25:1:in 1:1 about=10,5.5
+  key fade 0:1 .04:1 .05:0 .15:0 .19:1 1:1
+  key tall 0:1 .05:.1:hold .15:.1 .3:1:in 1:1 about=10,5.5
   path M13.5 5.5C14 9.25 13.75 12.5 12 16C12.25 12.5 12.25 9.25 13.5 5.5z full w=.3
-  key tall 0:1 .05:0:in .15:0 .3:1:in 1:1 about=13,5.5
+  key fade 0:1 .04:1 .05:0 .2:0 .24:1 1:1
+  key tall 0:1 .05:.1:hold .2:.1 .35:1:in 1:1 about=13,5.5
   path M20.25 9.5C21.25 9.5 22.75 10.25 22.75 12S21.25 13.75 20.25 13.75S17.75 13.75 17.75 12S19.25 9.5 20.25 9.5z full w=0 held
   dot 18.4 7.5 1 held
   dot 20.4 6.75 1 held

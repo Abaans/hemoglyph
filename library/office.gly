@@ -283,12 +283,13 @@ icon binders in=files tags=folders,records,shelf
 
 icon magazine-holder in=files tags=file,shelf,catalog
   motion 2400
-  path M5 12V3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1V9 line apart
-  key y 0:0 .3:1.5 .6:0 1:0
-  line 8.5 5.5 15.5 5.5 line w=1.6 apart
-  key y 0:0 .3:1.5 .6:0 1:0
-  path M3 14.5L21 8V20.5a1.25 1.25 0 0 1-1.25 1.25H4.25A1.25 1.25 0 0 1 3 20.5z over r=.6 apart
-  rect 8.5 15.5 7 3 .8 full w=0
+  path M6 5V1.75H16V9 line r=.5 apart
+  key y 0:0 .3:-1.25 .6:0 1:0
+  path M16 4.25H20.25V12.5 line r=.5 held apart
+  path M9 4.75H13 line w=1.6 apart
+  key y 0:0 .3:-1.25 .6:0 1:0
+  path M2.75 5.5H6.5L21.25 14.75V22H2.75z over r=.8 held
+  circle 7 16.5 1.9 held
 
 icon scroll in=files tags=parchment,script,history
   motion 2600

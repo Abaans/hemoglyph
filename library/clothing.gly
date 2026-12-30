@@ -951,11 +951,14 @@ icon wetsuit in=clothing tags=diving,surfing,neoprene,scuba,triathlon fit=auto
 
 icon modest-swimsuit in=clothing tags=swimwear,muslim,swimsuit,hooded,beach fit=auto
   motion 2800
-  path M12 .75A3.5 3.5 0 0 1 15.5 4.25V5.25C17.75 5.75 18.5 7 18.75 9L19.5 14.5H17L15.75 9.25 16.5 14.75H7.5L8.25 9.25 7 14.5H4.5L5.25 9C5.5 7 6.25 5.75 8.5 5.25V4.25A3.5 3.5 0 0 1 12 .75z full w=.3
-  ellipse 12 4.25 1.75 1.9 cut full w=0
-  path M8.5 16H11.25V20H8.9zM12.75 16H15.5L15.1 20H12.75z full w=.3
-  path M.75 22.5c1.4-1.25 2.8-1.25 4.2 0s2.8 1.25 4.2 0 2.8-1.25 4.2 0 2.8 1.25 4.2 0 2.8-1.25 4.2 0 line
+  path M12 .5C16.5 .5 18.25 3.5 18.25 7C18.25 9.5 17.5 10.75 16.75 12C20 12.5 22 14.25 22.5 17.5H1.5C2 14.25 4 12.5 7.25 12C6.5 10.75 5.75 9.5 5.75 7C5.75 3.5 7.5 .5 12 .5z body r=.3 held
+  ellipse 12 7.25 3.25 3.6 held
+  dot 10.75 6.9 .6 only=outline,duo held
+  dot 13.25 6.9 .6 only=outline,duo held
+  path M.75 18.5c1.9-1.5 3.7-1.5 5.6 0s3.7 1.5 5.65 0 3.7-1.5 5.6 0 3.7 1.5 5.65 0 line over
   key x 0:0 .25:-.8 .75:.8 1:0 ease=sine
+  path M.75 22.5c1.9-1.5 3.7-1.5 5.6 0s3.7 1.5 5.65 0 3.7-1.5 5.6 0 3.7 1.5 5.65 0 line
+  key x 0:0 .25:.8 .75:-.8 1:0 ease=sine
 
 icon kimono in=clothing tags=japanese,robe,obi,traditional,yukata fit=auto
   motion 2400
@@ -986,12 +989,13 @@ icon hakama in=clothing tags=japanese,pleated,martial-arts,aikido,trousers fit=a
 
 icon hanbok in=clothing tags=korean,jeogori,chima,traditional,ribbon fit=auto
   motion 3000
-  path M9 1.75L12 5 15 1.75C18 2.5 20.75 4.5 23 9.5 22 11.25 20.5 12 18.5 12L15.5 8.25V9.5H8.5V8.25L5.5 12C3.5 12 2 11.25 1 9.5 3.25 4.5 6 2.5 9 1.75z held
-  path M9 1.75L13.25 6.5M15 1.75L10.75 6.5 line held
-  path M8 10.75H16C18.75 13.5 20.75 17.25 21.75 21.75 16 23 8 23 2.25 21.75 3.25 17.25 5.25 13.5 8 10.75z full r=.4 w=.3
-  key wide 0:1 .25:1.04 .5:1 .75:1.04 1:1 ease=sine about=12,11
-  path M12 10L14.75 19M12 10L9.75 15.5 cut w=1.3
-  key turn 0:0 .25:6 .5:0 .75:-6 1:0 ease=sine about=12,10
+  circle 12 3.5 2.6 full w=0 held
+  dot 14.6 1.6 1.2 held
+  path M9.25 7H14.75C17.5 7 19.25 9.75 20 13.25C18.25 15.25 15.75 15 14.5 13.25H9.5C8.25 15 5.75 15.25 4 13.25C4.75 9.75 6.5 7 9.25 7z r=.4 held
+  path M8.75 7L12 11 15.25 7 only=outline,duo held
+  path M9 14.75H15C17.75 16.5 19.75 19.25 20.5 23H3.5C4.25 19.25 6.25 16.5 9 14.75z full r=.4 w=.4 held
+  path M12.1 15L13.75 19.75M11.9 15L10.25 18.5 cut w=1.1
+  key turn 0:0 .25:7 .5:0 .75:-7 1:0 ease=sine about=12,14
 
 icon cheongsam in=clothing tags=qipao,chinese,mandarin-collar,traditional,dress fit=auto
   motion 2300

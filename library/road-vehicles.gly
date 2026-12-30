@@ -1148,12 +1148,12 @@ icon roof-box in=travel tags=cargo-box,roof-rack,road-trip,luggage,car fit=auto
 
 icon child-car-seat in=travel tags=booster,baby-seat,isofix,toddler,safety
   motion 3000
-  path M6.5 1.75H17.5A2 2 0 0 1 19.5 3.75V9.25L18 11V14H19.5A2 2 0 0 1 21.5 16V20.25A2 2 0 0 1 19.5 22.25H4.5A2 2 0 0 1 2.5 20.25V16A2 2 0 0 1 4.5 14H6V11L4.5 9.25V3.75A2 2 0 0 1 6.5 1.75z held
-  circle 12 6.5 2.7 full w=0
-  key turn 0:0 .15:0 .35:9:sine .6:-7:sine .8:0:sine 1:0 about=12,10.5
-  path M8.75 10.75H15.25V19.25H8.75z full r=1.4 w=0 held
-  path M10.25 11.5L12 15.25L13.75 11.5M12 15.25V18.5 cut only=outline,duo w=.9 held
-  path M10.25 11.5L12 15.25L13.75 11.5M12 15.25V18 line only=filled w=.9 held
+  key turn 0:0 .25:-3:sine .5:3:sine .75:-1.5:sine .9:0:sine 1:0 about=12,21.5
+  path M4.5 11.5C4.5 5 8 1.75 12.5 1.75S20 5.5 19.25 12.5 line
+  path M2 7.5C.75 14.5 4 19.5 10 19.5H17.5C20.75 19.5 22.75 17 22.5 13.5C22.4 12 20.75 12 20 13C18.75 14.5 16.5 15 14 14.75C8.5 14.5 6.25 12 5 7.5C4.5 6 2.25 6 2 7.5z full w=0
+  circle 9.5 8.25 2.6 full w=0
+  path M11 12C12 10.5 14.5 10.5 17 12.5C15 13.75 12.5 13.5 11 12z full r=.4 w=0
+  line 5.5 22 19 22 line
 
 icon handbrake in=travel tags=parking-brake,emergency-brake,lever,car-part
   motion 2400

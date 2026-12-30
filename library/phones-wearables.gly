@@ -129,17 +129,6 @@ icon screen-protector in=devices tags=tempered-glass,film,phone,shield,cover
   key x 0:0 .3:-4:sine .55:-4 .8:0:sine 1:0
   key y 0:0 .3:1.5:sine .55:1.5 .8:0:sine 1:0
 
-icon phone-grip in=devices tags=ring-holder,finger-ring,kickstand,phone-back
-  motion 2400
-  rect 4 1.5 13.5 21 2.75 held
-  rect 6.25 3.75 4.5 4.25 1.1 full w=0 held
-  rect 10 10 13 3.25 1.6 full over w=0
-  key x 0:0 .15:2:sine .4:0:out 1:0
-  rect 10 14.5 13 3.25 1.6 full over w=0
-  key x 0:0 .15:2:sine .4:0:out 1:0
-  circle 10.75 13.9 3.4 full over w=0
-  key scale 0:1 .45:1 .55:1.1:out .7:1:sine 1:1
-
 icon car-phone-mount in=devices tags=holder,suction,dashboard,navigation,driving
   motion 2400
   rect 7.25 2.75 9.5 12.75 2.25 apart

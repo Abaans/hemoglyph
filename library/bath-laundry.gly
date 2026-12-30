@@ -147,24 +147,22 @@ icon wet-clean in=home tags=laundry-symbol,professional,fabric-care,circle fit=a
 
 icon care-label in=home tags=garment-tag,washing-instructions,laundry,clothes,fabric-care fit=auto
   motion 2400
-  path M1.75 1.5C5 7 19 7 22.25 1.5 line w=1.75 held
-  path M5 5V20.75A1.5 1.5 0 0 0 6.5 22.25h11a1.5 1.5 0 0 0 1.5-1.5V5 body
-  key turn 0:0 .2:-4:sine .45:4:sine .7:0:sine 1:0 about=12,4
-  path M7.75 8.75L8.75 13.75h6.5l1-5 r=.4
-  key turn 0:0 .2:-4:sine .45:4:sine .7:0:sine 1:0 about=12,4
-  path M8.5 20L10.25 16.75 11.5 19.5z full w=.3
-  key turn 0:0 .2:-4:sine .45:4:sine .7:0:sine 1:0 about=12,4
-  rect 13 17 2.75 2.75 .3 full w=0
-  key turn 0:0 .2:-4:sine .45:4:sine .7:0:sine 1:0 about=12,4
+  play swing by=4 times=1 about=12,1.5
+  rect 2.75 1.25 18.5 21.5 1.5
+  line 2.75 4.5 21.25 4.5
+  path M5.75 7.75L6.5 12.25H10.5L11.25 7.75 r=.3 w=.85
+  path M13 12.25L15.75 7.75 18.5 12.25z r=.3 w=.85
+  rect 6 15 5 5 .5 w=.85
+  dot 8.5 17.5 1
+  path M13 20V18.25L14.75 15H17.5L18.5 20z full r=.4 w=.4
 
 icon clothespin in=home tags=peg,clothes-peg,laundry,hang,pin fit=auto
   motion 2000
-  line .5 8 23.5 8 line w=1.25 held
-  path M9 .75L11.5 10 10.75 22.5a.75.75 0 0 1-.75.75H8.25a1 1 0 0 1-1-.9L6 10 5.5 2z over r=.6
-  key turn 0:0 .2:5:sine .45:0:in 1:0 about=11.5,10
-  path M15 .75L12.5 10 13.25 22.5a.75.75 0 0 0 .75.75H15.75a1 1 0 0 0 1-.9L18 10 18.5 2z over r=.6
-  key turn 0:0 .2:-5:sine .45:0:in 1:0 about=12.5,10
-  rect 4.5 9 15 3 1.5 full w=0 held
+  path M4.75 2L8.25 .75 11.5 11V23H9.75L8 12.5z r=.6 turn=40
+  key turn 0:0 .2:7:sine .45:0:in 1:0 about=12,11
+  path M19.25 2L15.75 .75 12.5 11V23H14.25L16 12.5z r=.6 turn=40
+  key turn 0:0 .2:-7:sine .45:0:in 1:0 about=12,11
+  circle 12 11 2.75 full over w=0 turn=40 held
 
 icon detergent-bottle in=home tags=laundry-liquid,washing-liquid,jug,fabric,soap fit=auto
   motion 2600
@@ -264,15 +262,15 @@ icon clothes-steamer in=home tags=garment-steamer,wrinkles,steam,handheld,travel
   play rise by=1.5 delay=.45
 
 icon top-load-washer in=home tags=washing-machine,laundry,agitator,appliance fit=auto
-  motion 1600
-  rect 4.25 .5 15.5 5.5 1 body held
-  dot 8 3.1 .85 held
-  dot 16 3.1 .85 held
-  path M4.25 6h15.5l1.5 5v10a1.25 1.25 0 0 1-1.25 1.25H4a1.25 1.25 0 0 1-1.25-1.25V11z body r=.4 held
-  line 4.5 6 19.5 6 cut only=filled held
-  line 2.75 11 21.25 11 held
-  use t-shirt at=0,4.85 scale=.5
-  key turn 0:0 .15:-10:sine .3:10:sine .45:-10:sine .6:0:sine 1:0
+  motion 1800
+  path M5 6.75L6 .25H18L19 6.75 line r=1 held
+  path M4.5 6.75H19.5L21.5 12.75V21.25A1.5 1.5 0 0 1 20 22.75H4A1.5 1.5 0 0 1 2.5 21.25V12.75z body r=.4 held
+  ellipse 12 9.75 4.75 1.1 full w=0 held
+  line 2.5 12.75 21.5 12.75 held
+  dot 7 17 1.5
+  key scale 0:1 .1:1.3:sine .2:1:sine 1:1
+  line 12 17 17.5 17
+  key wide 0:1 .2:1 .25:.2 .8:1:out 1:1 about=12,17
 
 icon washer-dryer in=home tags=stacked,laundry-tower,washing-machine,dryer,combo fit=auto
   motion 1800
@@ -558,7 +556,7 @@ icon overflowing-sink in=home tags=clogged,flood,blocked-drain,basin,water fit=a
 icon vanity-unit in=home tags=bathroom-cabinet,washstand,vessel-sink,basin,furniture fit=auto
   motion 1800
   path M15.5 10V5.25a2.5 2.5 0 0 0-5 0v.25 line held
-  dot 10.5 7.75 .9 inside=0,0,24,10
+  dot 10.5 7.75 1.2 inside=0,0,24,10
   play drip by=2.5
   path M6 10h12c0 2.5-1.25 4-3 4H9c-1.75 0-3-1.5-3-4z full r=.5 w=.75 held
   line 2.75 14 21.25 14 line held
@@ -811,9 +809,9 @@ icon washing-hands in=home tags=hand-hygiene,wash-hands,faucet,clean,soap fit=au
   path M4.5 4.75h5.75a3.25 3.25 0 0 1 3.25 3.25 line held
   line 7.5 4.75 7.5 2.5 line held
   line 11.75 10.25 11.75 11 line
-  play stream by=0,1.5
+  play stream by=0,2.25
   line 15.25 10.25 15.25 11 line
-  play stream by=0,1.5 delay=.5
+  play stream by=0,2.25 delay=.5
 
 icon baby-bath in=home tags=infant-tub,newborn,washing,rubber-duck,bathroom fit=auto
   motion 2600
@@ -955,20 +953,37 @@ icon handheld-vacuum in=home tags=dustbuster,car-vacuum,hoover,cordless,crumbs f
   path M11.75 13C11.75 7.5 13.5 5.5 16.5 5.5s5 2 5 7.5 line w=2.5 turn=-24 about=12,12
   line 7.5 13.5 7.5 20.5 turn=-24 about=12,12 held
   dot 1.5 22 1
-  play blink
+  key x 0:0 .1:0 .35:1.6:in .9:1.6 .91:0:hold 1:0
+  key y 0:0 .1:0 .35:-1:in .9:-1 .91:0:hold 1:0
+  key fade 0:1 .28:1 .36:0 .9:0 1:1
   dot 5 23.25 .9
-  play blink delay=.3
+  key x 0:0 .3:0 .55:-.8:in .9:-.8 .91:0:hold 1:0
+  key y 0:0 .3:0 .55:-1.8:in .9:-1.8 .91:0:hold 1:0
+  key fade 0:1 .48:1 .56:0 .9:0 1:1
   dot 1 17.5 .8
-  play blink delay=.6
+  key x 0:0 .5:0 .75:1.4:in .9:1.4 .91:0:hold 1:0
+  key y 0:0 .5:0 .75:.9:in .9:.9 .91:0:hold 1:0
+  key fade 0:1 .68:1 .76:0 .9:0 1:1
 
 icon stick-vacuum in=home tags=cordless,hoover,upright,floor,clean fit=auto
   motion 2200
-  key x 0:0 .2:-1:sine .45:1:sine .65:0:sine 1:0
-  line 12 9 12 21 line w=1.6 turn=28
-  path M12 2V-1.5C12-4 18-4 18-1.5V4 line turn=28
-  rect 8.75 2 6.5 9.5 1.5 body over turn=28
-  line 8.75 6.5 15.25 6.5 turn=28
-  path M.75 22.5V20.75C.75 19 2.5 18.5 4.5 18.5H9.5a1.5 1.5 0 0 1 1.5 1.5v2.5z full r=.4 w=.5
+  path M10 5.5V3.25a2 2 0 0 1 4 0V5.5 line w=1.2
+  key turn 0:0 .2:-6:sine .5:6:sine .75:0:sine 1:0 about=12,20
+  path M9.5 5.5H14.5L15.75 8V12.5A1.5 1.5 0 0 1 14.25 14H9.75A1.5 1.5 0 0 1 8.25 12.5V8z
+  key turn 0:0 .2:-6:sine .5:6:sine .75:0:sine 1:0 about=12,20
+  line 8.25 9.5 15.75 9.5
+  key turn 0:0 .2:-6:sine .5:6:sine .75:0:sine 1:0 about=12,20
+  line 12 14 12 19 line w=1.6
+  key turn 0:0 .2:-6:sine .5:6:sine .75:0:sine 1:0 about=12,20
+  path M4.5 18.75H19.5L21 23H3z full r=.8 w=.5 held
+  dot 4.5 15 .9
+  key x 0:0 .1:0 .35:2:in 1:0:hold
+  key y 0:0 .1:0 .35:3:in 1:0:hold
+  key fade 0:1 .2:1 .33:0 .85:0 .95:0 1:1:hold
+  dot 19.5 14.5 .9
+  key x 0:0 .3:0 .55:-2:in 1:0:hold
+  key y 0:0 .3:0 .55:3:in 1:0:hold
+  key fade 0:1 .4:1 .53:0 1:1:hold
 
 icon pedal-bin in=home tags=step-bin,trash,garbage,kitchen,waste fit=auto
   motion 2200
@@ -1175,14 +1190,12 @@ icon soap-bubbles in=home tags=foam,suds,lather,float,clean fit=auto
 
 icon toilet-paper-holder in=home tags=toilet-roll,wall-mount,bathroom,tissue,hanging fit=auto
   motion 2600
-  path M9 2H17a4.5 6 0 0 1 4.5 6V22.25H12.5V13 body inside=0,-6,24,30
-  key tall 0:1 .2:1 .45:1.12:out .7:1.12 1:1:sine about=16,2
-  ellipse 8.5 8.25 5.25 6.25 body over held
-  ellipse 8.5 8.25 1.75 2.25 full w=0 held
-  line 14.5 17 19.5 17
-  key y 0:0 .2:0 .45:1.8:out .7:1.8 1:0:sine
-  line 8 8.25 1 8.25 line w=1.4 held
-  rect 0 5.25 2 6 .75 full w=0 held
+  path M10 5.5H17.5a4.5 6 0 0 1 4.5 6V23H12.5V16.5 body held
+  ellipse 10 11.5 4.75 6 body over held
+  line 15.25 18.5 19.25 18.5
+  key y 0:0 .2:0 .45:1.5:out .7:1.5 1:0:sine
+  path M18 1.75H2V11.5H10 line r=1.5 w=1.3 held
+  rect 16.5 -.75 3 5 1 full w=0 held
 
 icon air-freshener in=home tags=scent,car-tree,pine,fragrance,hanging fit=auto
   motion 2000

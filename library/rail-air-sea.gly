@@ -417,16 +417,6 @@ icon train-coupling in=travel tags=coupler,hitch,wagons,buffers,connect fit=auto
   ellipse 13 11.75 2.75 2 line over held
   line 1 20.75 23 20.75 line held
 
-icon emergency-brake in=travel tags=pull-handle,train-alarm,stop,cord,safety
-  motion 2400
-  rect 1.5 1.5 15 9.5 1.75 full w=0 held
-  line 9 3.75 9 5.5 cut w=1.2 held
-  dot 9 8.6 .95 cut held
-  path M5 10.5L2.75 18.5A2 2 0 0 0 4.75 21H13.25A2 2 0 0 0 15.25 18.5L13 10.5 line w=1.5 apart
-  key y 0:0 .2:0 .35:1.25:in .7:1.25 .9:0 1:0
-  path M20.5 6.5V18M18 15.5L20.5 18L23 15.5
-  key y 0:0 .2:0 .35:1.5:in .7:1.5 .9:0 1:0
-
 icon train-snowplow in=travel tags=snow-train,plough,winter,railway,clearing fit=auto
   motion 1600
   path M2.75 17V6.5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1V9h2.5V17z

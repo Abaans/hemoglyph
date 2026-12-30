@@ -25,7 +25,8 @@ icon angelfish in=animals tags=tropical,aquarium,fins,freshwater,stripes
 
 icon pufferfish in=animals tags=blowfish,fugu,spiky,inflate,poisonous
   motion 2800
-  key scale 0:1 .15:.8:sine .3:.8 .42:1.05:out .5:1:sine 1:1 about=12,12
+  key wide 0:1 .15:.8:sine .3:.8 .42:1.05:out .5:1:sine 1:1 about=12,12
+  key tall 0:1 .15:.8:sine .3:.8 .42:1.05:out .5:1:sine 1:1 about=12,12
   path M17.25 10.25L21 8.25L21 15.75L17.25 13.75 body
   circle 11.25 12 6.25
   line 11.25 5.75 11.25 3.5 turn=-150 about=11.25,12
@@ -413,7 +414,7 @@ icon shark-egg in=animals tags=mermaids-purse,egg-case,skate,embryo
   path M8 6C10.5 6.75 13.5 6.75 16 6C17.75 9.75 17.75 14.25 16 18C13.5 17.25 10.5 17.25 8 18C6.25 14.25 6.25 9.75 8 6z
   path M8 6C6.75 4.5 6.49 1.96 4.5 2.25C3 2.47 3 4.5 4.5 4.75M16 6C17.25 4.5 17.51 1.96 19.5 2.25C21 2.47 21 4.5 19.5 4.75M8 18C6.75 19.5 6.49 22.04 4.5 21.75C3 21.53 3 19.5 4.5 19.25M16 18C17.25 19.5 17.51 22.04 19.5 21.75C21 21.53 21 19.5 19.5 19.25 held
   path M12 8.75C13.5 8.75 14.25 10 13.75 11.25C13.25 12.5 12.25 13 12.75 15C11 14.25 10 12.5 10 10.75C10 9.5 10.75 8.75 12 8.75z full w=0
-  key turn 0:0 .2:-20:sine .4:16:sine .6:-10:sine .8:0:sine 1:0 about=12,12
+  key turn 0:0 .2:-34:sine .4:28:sine .6:-18:sine .8:0:sine 1:0 about=12,12
 
 icon sailfish in=animals tags=billfish,marlin,sail,fastest,game-fish
   motion 1800
@@ -712,12 +713,6 @@ icon auger-shell in=animals tags=turritella,spiral,seashell,screw,tower
   key turn 0:0 .2:14:sine .5:-8:sine .75:0:sine 1:0 about=12,12
   path M12 1C12.75 1 13.07 1.48 13.25 2.25L16.75 17.5C17.43 20.46 15 22.5 12 22.5C9 22.5 6.57 20.46 7.25 17.5L10.75 2.25C10.93 1.48 11.25 1 12 1z turn=40
   path M10 5.75L14.4 7.5M9 10L15.5 12.5M8.1 14.25L16.6 17.5 turn=40
-
-icon cowrie in=animals tags=shell-money,cowry,jewelry,africa
-  motion 2600
-  key turn 0:0 .15:12:sine .32:-9:sine .48:5:sine .62:0:sine 1:0 about=12,12
-  path M12.5 1.75C18 1.75 21 6 20.75 11.5C20.5 17.5 17 22.25 12 22.25C6.5 22.25 3.25 17.5 3.25 11.75C3.25 6 7 1.75 12.5 1.75z turn=25
-  path M13.5 3.5L10.5 5.5 11.25 7 8.5 7.75 10.25 9.25 7.5 10.25 9.75 11.75 7.5 13.25 10 14.25 8.5 16 11 16.75 10.5 18.5 12 20.5 13.75 18.5 13.25 16.75 16 16 14 14.25 16.75 13.25 14.25 11.75 16.75 10.25 14.25 9.25 16.25 7.75 13.75 7 14.5 5.5z full r=.2 w=0 turn=25
 
 icon cone-shell in=animals tags=cone-snail,venomous,seashell,pattern
   motion 2600

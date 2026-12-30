@@ -25,20 +25,15 @@ part office-stationery-seesaw
   path M5 9V8a1 1 0 0 1 1-1h.75a1 1 0 0 1 1 1V9 line
   path M17.5 14C14.8 12.15 13.75 10.85 13.75 9.35A2 2 0 0 1 17.5 8.35A2 2 0 0 1 21.25 9.35C21.25 10.85 20.2 12.15 17.5 14z full w=0
 
-icon hole-punch in=office tags=perforator,puncher,paper,two-hole
+icon hole-punch in=office tags=perforator,puncher,paper,two-hole fit=auto
   motion 2000
-  rect 1.75 15 20.5 3 .75 full w=0 held
-  path M14.25 15V10.5H20.5V15z held
-  path M20.5 11.5L4.5 3.75A1.9 1.9 0 0 0 2.75 7.1L12 11.75H20.5z full r=.4 w=0
-  key turn 0:0 .15:0 .3:-6:in .42:-6 .6:0:sine 1:0 about=20,11
-  line 7.75 9 7.75 15 line w=1.8
-  key y 0:0 .15:0 .3:1:in .42:1 .6:0:sine 1:0
-  dot 5 20.4 1.1
-  key y 0:0 .3:0 .45:.6:fall .8:0:sine 1:0
-  dot 8.75 21.9 1.1
-  key y 0:0 .3:0 .42:.6:fall .8:0:sine 1:0
-  dot 11.25 19.9 1.1
-  key y 0:0 .3:0 .48:.6:fall .8:0:sine 1:0
+  rect -.75 7 14 16 1.5 held
+  dot 3 11 1 held
+  dot 3 15 1 held
+  dot 3 19 1 held
+  path M7 9.5C7 8 8 7.5 9.5 7.5L15 7 24.75 .5 26 2.5 17.5 9.75 9.5 11z full over r=.8 w=.4
+  key turn 0:0 .15:0 .3:5:in .42:5 .6:0:sine 1:0 about=16,10
+  path M7 14C7 15.5 8 16 9.5 16L15 13.5 25 16.5 25.75 14.25 17.5 9.5 9.5 12.5z full over r=.8 w=.4 held
 
 icon staple in=office tags=wire,fasten,clinch,attach
   motion 2200
@@ -46,16 +41,6 @@ icon staple in=office tags=wire,fasten,clinch,attach
   path M2.25 21.25V11.5H12.5V21.25 line w=1.7
   path M6.75 7H17.25V16.5 line w=1.7
   path M11.5 2.5H22V12 line w=1.7
-
-icon staple-remover in=office tags=claw,pry,unstaple,jaws
-  motion 2200
-  path M22.5 12C21.5 6.5 18 3 13.75 3.5L9.75 4.25 8.5 10.5 12 8.25C16.5 8 19.75 9.5 22.5 12z full r=.4 w=0
-  key turn 0:0 .15:0 .35:-9:in .5:-9 .75:0:sine 1:0 about=22,12
-  path M22.5 12C21.5 17.5 18 21 13.75 20.5L9.75 19.75 8.5 13.5 12 15.75C16.5 16 19.75 14.5 22.5 12z full r=.4 w=0
-  key turn 0:0 .15:0 .35:9:in .5:9 .75:0:sine 1:0 about=22,12
-  dot 20.75 12 2 held
-  path M8.25 8.5H4V15.5H8.25 line r=.4 w=1.1 held
-  line 1.25 2.5 1.25 21.5 line held
 
 icon thumbtack in=office tags=drawing-pin,tack,pushpin,fasten
   motion 1800
@@ -135,12 +120,12 @@ icon letter-opener in=office tags=envelope,knife,slit,mail
 
 icon paperweight in=office tags=glass,dome,papers,desk
   motion 2600
-  path M5.5 11.75V9A6.5 6.5 0 0 1 18.5 9V11.75z full r=.8 w=0 held
-  path M8.25 8.25C8.6 6.75 9.6 5.7 11 5.4 cut w=1.1 held
-  path M1.75 14.5H17.5C20 14.5 21.75 13.5 22.25 10.5 line
-  key turn 0:0 .15:0 .3:-3:sine .45:1:sine .6:-3:sine .8:0:sine 1:0 about=12,14.5
-  line 1.75 18.1 21 18.1 line held
-  line 2.75 21.6 22.25 21.6 line held
+  path M9.75 4.5V3.25A2.25 2.25 0 0 1 14.25 3.25V4.5 line held
+  path M8 4.5H16L18.25 13H5.75z full r=.8 w=0 held
+  path M1.75 15.5H17.5C20 15.5 21.75 14.5 22.25 11.5 line
+  key turn 0:0 .15:0 .3:-3:sine .45:1:sine .6:-3:sine .8:0:sine 1:0 about=12,15.5
+  line 1.75 18.75 21 18.75 line held
+  line 2.75 22 22.25 22 line held
 
 icon desk-organizer in=office tags=holder,caddy,stationery,tidy
   motion 2200
@@ -284,16 +269,14 @@ icon laminator in=office tags=laminate,plastic,seal,sleeve
   dot 6.5 7.75 .9
   line 12.5 7.75 17.75 7.75
 
-icon paper-cutter in=office tags=guillotine,trimmer,blade,crop
+icon paper-cutter in=office tags=guillotine,trimmer,blade,crop fit=auto
   motion 2200
-  rect 1.75 5.5 15 16.75 1 held
-  path M4.75 8.5H12.25V18.75H4.75z full w=0 held
-  line 6.75 11.5 10.25 11.5 cut held
-  line 6.75 14.5 10.25 14.5 cut held
-  path M15.5 21.5L17 5 20 5.25 18 21.5z full over r=.4 w=0
-  key turn 0:0 .15:5 .35:-3:in .5:-3 .7:5:sine 1:0 about=16.75,20.5
-  line 18.75 4.5 19 2.5 line w=2.8
-  key turn 0:0 .15:5 .35:-3:in .5:-3 .7:5:sine 1:0 about=16.75,20.5
+  poly 1.75 21.5 15.5 21.5 21.75 12.5 8 12.5 r=.6 held
+  path M6 21.5L12 12.5M4.75 17H18.5 w=.8 held
+  path M21.75 12.5L8 2.5 line w=2.2
+  key turn 0:0 .15:3 .35:-8:in .5:-8 .7:3:sine 1:0 about=21.75,12.5
+  path M8.5 3L4 1.75 line w=3
+  key turn 0:0 .15:3 .35:-8:in .5:-8 .7:3:sine 1:0 about=21.75,12.5
 
 icon printing-calculator in=office tags=adding-machine,accounting,tape,sum
   motion 2400
@@ -364,11 +347,13 @@ icon whiteboard in=office tags=dry-erase,board,meeting,sketch
   line 18.5 16.25 19.5 21.25 line
 
 icon whiteboard-eraser in=office tags=board-wiper,erase,clean,duster
-  motion 2400
+  motion 3400
   rect 1.75 2.5 20.5 17 1.75 held
-  path M5.25 8.25C6.25 6 7.5 6 8.5 8S11 10 12 8 held
+  path M5.25 8.25C6.25 6 7.5 6 8.5 8S11 10 12 8
+  key draw 0:1 .22:1 .45:2:sine .66:2 .67:0:hold .7:0 .92:1 1:1
   rect 11.5 11.75 7 4 1 full over w=0 turn=-25 about=15,13.75
-  key x 0:0 .2:-1.5 .4:1 .6:-1.5 .8:0 1:0 ease=sine
+  key x 0:0 .05:0 .22:-9:sine .45:-2:sine .62:0:sine 1:0
+  key y 0:0 .05:0 .22:-5.5:sine .45:-5.5 .62:0:sine 1:0
 
 icon flip-chart in=office tags=paper-pad,presentation,workshop,easel
   motion 2200
@@ -533,18 +518,16 @@ icon wall-calendar in=office tags=picture-calendar,month,hanging,date
 
 icon tear-off-calendar in=office tags=daily,page-a-day,date,block
   motion 2600
-  path M4 7.5H20V15.75L14.5 21.25H6A2 2 0 0 1 4 19.25z r=.5
+  path M4 7.5H20V15.75L14.5 21.25H6A2 2 0 0 1 4 19.25z r=.5 held
+  path M4 7.5H20V15.75L14.5 21.25H6A2 2 0 0 1 4 19.25z body r=.5 apart
   key turn 0:0 .1:0 .22:3:out .45:16:in .46:0:hold 1:0 about=5,8
   key y 0:0 .1:0 .22:.5 .45:5:in .46:0:hold 1:0
-  key fade 0:1 .24:1 .44:0 .46:0 .56:1 1:1
+  key fade 0:1 .24:1 .44:0 .46:0 .48:1 1:1
   path M19.75 15.75H16.5A2 2 0 0 0 14.5 17.75V21 cut
-  key turn 0:0 .1:0 .22:3:out .45:16:in .46:0:hold 1:0 about=5,8
-  key y 0:0 .1:0 .22:.5 .45:5:in .46:0:hold 1:0
-  key fade 0:1 .24:1 .44:0 .46:0 .56:1 1:1
   path M9.5 12L11.25 10.75V16.75
   key turn 0:0 .1:0 .22:3:out .45:16:in .46:0:hold 1:0 about=5,8
   key y 0:0 .1:0 .22:.5 .45:5:in .46:0:hold 1:0
-  key fade 0:1 .24:1 .44:0 .46:0 .56:1 1:1
+  key fade 0:1 .24:1 .44:0 .46:0 .58:1 1:1
   rect 4 2.75 16 4.75 1.5 full
 
 icon cube-calendar in=office tags=perpetual,wooden,date-blocks,desk
@@ -651,7 +634,8 @@ icon strategy in=office tags=tactics,game-plan,playbook,plan
   path M3.25 4.5L7.25 8.5M7.25 4.5L3.25 8.5 line held
   path M10 18C16.5 18 8.5 10.5 14 9.75C17 9.5 18.25 11 18.25 14.5V18.5 line
   key draw 0:0 .08:0 .55:1:sine .88:1 1:2:in
-  path M15.25 15.75L18.25 18.75L21.25 15.75 line held
+  path M15.25 15.75L18.25 18.75L21.25 15.75 line
+  key fade 0:0 .48:0 .54:1 .93:1 1:0
 
 icon brainstorm in=office tags=ideas,bubble,creative,light-bulb
   motion 2200
@@ -706,23 +690,15 @@ icon breakout-rooms in=office tags=split-groups,workshop,sessions,video-meeting
 
 icon classroom-seating in=office tags=desks,training-room,rows,layout
   motion 3000
-  rect 4 1.75 16 2 .5 full w=0 held
-  dot 12 6.75 1.5 held
-  rect 1.75 10.75 5.5 1.75 .5 full w=0 held
-  rect 9.25 10.75 5.5 1.75 .5 full w=0 held
-  rect 16.75 10.75 5.5 1.75 .5 full w=0 held
-  dot 4.5 14.6 1.3 held
-  dot 12 14.6 1.3
-  key y 0:0 .2:0 .4:.5:sine .6:0:sine 1:0
-  dot 19.5 14.6 1.3 held
-  rect 1.75 17.25 5.5 1.75 .5 full w=0 held
-  rect 9.25 17.25 5.5 1.75 .5 full w=0 held
-  rect 16.75 17.25 5.5 1.75 .5 full w=0 held
-  dot 4.5 21.1 1.3
-  key y 0:0 .4:0 .6:.5:sine .8:0:sine 1:0
-  dot 12 21.1 1.3 held
-  dot 19.5 21.1 1.3
-  key y 0:0 .1:0 .3:.5:sine .5:0:sine 1:0
+  rect 4 1.5 16 8 1 held
+  path M7.25 4.25H15
+  key draw 0:1 .1:1 .12:0:hold .5:1:out 1:1
+  path M7.25 6.9H12
+  key draw 0:1 .3:1 .32:0:hold .7:1:out 1:1
+  path M1.5 12.75H22.5 line w=1.4 held
+  rect 3 15.25 6.5 3 .75 full w=0 held
+  rect 14.5 15.25 6.5 3 .75 full w=0 held
+  path M3.5 22.75V20.25H9V22.75M15 22.75V20.25H20.5V22.75 line held
 
 icon badge-reel in=office tags=retractable,id-holder,swipe-card,lanyard
   motion 2200
@@ -822,17 +798,16 @@ icon ink-pad in=office tags=stamp-pad,rubber-stamp,ink,office
 
 icon drawer-organizer in=office tags=desk-drawer,compartments,tidy,tray
   motion 2600
-  key y 0:0 .15:0 .4:-.9:sine .7:0:sine 1:0
-  path M2.75 1.75H21.25V15H2.75z r=.6
-  line 8.75 1.75 8.75 15
-  line 15.25 1.75 15.25 15
-  path M4.95 12.25V6.5L5.8 4.5 6.65 6.5V12.25z full r=.2 w=0
-  line 12 5 12 11.75 w=1.4
-  dot 18.2 5.4 1
-  dot 18.2 8.5 1
-  dot 18.2 11.6 1
-  rect 1.75 15 20.5 7 1
-  line 9 18.6 15 18.6 w=1.6
+  key y 0:0 .15:0 .4:.9:sine .7:0:sine 1:0
+  path M3 17V3H21V17 body r=.75
+  line 8.75 3 8.75 17
+  line 8.75 10 21 10
+  path M4.9 14.5V7.5L5.9 5.25 6.9 7.5V14.5z full r=.2 w=0
+  dot 12.5 6.5 1.3
+  dot 17.25 6.5 1.3
+  path M12.25 13.5H17.5 w=1.8
+  rect 1.75 16.25 20.5 3.25 .75 full w=0
+  path M8.5 19.5V22.25H15.5V19.5 line r=1
 
 icon sign-in-sheet in=office tags=attendance,visitor-log,register,clipboard
   motion 2600
@@ -1097,19 +1072,21 @@ icon pointer-stick in=office tags=lecture,teach,explain,telescopic-pointer
   line 18.4 17.45 20.5 20.75 line w=2
   key turn 0:0 .1:0 .28:-14 .46:-14 .7:0 1:0 about=20.5,20.75
 
-icon scrum-board in=office tags=sprint-board,agile,sticky-notes,task-board
+icon scrum-board in=office tags=sprint-board,agile,sticky-notes,task-board fit=auto
   motion 3000
-  rect 1.75 1.75 20.5 16.5 1 held
-  line 1.75 5.75 22.25 5.75 held
-  line 8.5 5.75 8.5 18.25 held
-  line 15.5 5.75 15.5 18.25 held
-  rect 3.75 7.75 2.9 3 .3 full w=0 held
-  rect 3.75 12.75 2.9 3 .3 full w=0 held
-  rect 17.4 7.75 2.9 3 .3 full w=0 held
-  rect 10.5 7.75 3 3 .3 full w=0
-  key x 0:0 .2:0 .45:6.9:sine .85:6.9 1:0:sine
-  key y 0:0 .2:0 .45:5:sine .85:5 1:0:sine
-  path M6 18.25L4.5 22.25M18 18.25L19.5 22.25 line held
+  rect -4.5 1.75 21.5 15.5 1.25 held
+  line 2.65 1.75 2.65 17.25 held
+  line 9.85 1.75 9.85 17.25 held
+  path M-1 17.25L-2 22.5M13 17.25V22.5 line held
+  rect -2.3 4.25 2.8 2.8 .3 full w=0 held
+  rect -2.3 8.75 2.8 2.8 .3 full w=0 held
+  rect 4.85 8.75 2.8 2.8 .3 full w=0 held
+  rect 4.85 4.25 2.8 2.8 .3 full w=0
+  key x 0:0 .2:0 .45:7.2:sine .85:7.2 1:0:sine
+  path M21 12.25L17 10 line w=1.4 held
+  circle 21 8 2 full w=0 held
+  path M21 12.75V17 line w=2.4 held
+  path M21 17L19.5 22.5M21 17L22.5 22.5 line w=1.4 held
 
 icon employee-handbook in=office tags=policy,manual,staff,guide
   motion 2200

@@ -359,15 +359,19 @@ icon bobby-helmet in=society tags=custodian-helmet,british-police,constable,lond
 
 icon riot-shield in=society tags=police,crowd-control,protest,protection,ballistic
   motion 1900
-  path M6.5 8V6A4.5 4.5 0 0 1 15.5 6V8z full r=.3 w=.2
-  line 9.5 5.5 16.5 5.5 cut w=.8
-  path M1.5 22V14A4 4 0 0 1 5.5 10H16.5A4 4 0 0 1 20.5 14V22z full w=0
-  rect 6 9.75 10 12.5 2 over
-  play shake by=.6 during=.15,.55
-  rect 8.5 12.5 5 2.75 .6 full w=0
-  play shake by=.6 during=.15,.55
-  line 21.5 2.5 19.75 13.5 line w=1.3
-  key turn 0:0 .2:-10:sine .35:4:in .5:0:sine 1:0 about=19.75,13.5
+  path M4.75 8V6.75A5.75 5.5 0 0 1 16.25 6.75V8z full r=.3 w=0 held
+  line 7.75 5 13.25 5 cut held
+  path M3.5 9.75H17.5C18.25 13 18.25 18.75 17.5 22.75H3.5C2.75 18.75 2.75 13 3.5 9.75z over r=1.5
+  play shake by=.5 during=.15,.55
+  rect 5.75 12.25 9.5 3 .75 full only=outline,duo w=0
+  play shake by=.5 during=.15,.55
+  rect 5.75 12.25 9.5 3 .75 hole only=filled w=0
+  play shake by=.5 during=.15,.55
+  line 7.5 19.25 13.5 19.25 w=1.4
+  play shake by=.5 during=.15,.55
+  line 22 2 20.75 13 line w=1.5
+  key turn 0:0 .2:-10:sine .35:4:in .5:0:sine 1:0 about=20.75,13
+  dot 20.75 14.5 1.75 held
 
 icon breathalyzer in=society tags=alcohol-test,drunk-driving,police,breath,sobriety
   motion 2600
@@ -403,16 +407,18 @@ icon traffic-police in=society tags=traffic-officer,directing,cop,stop,point-dut
   path M16.6 9.4L16.6 4.8 line w=1.4
   key turn 0:0 .15:0 .28:62:sine .4:0:sine .52:62:sine .66:0:sine 1:0 about=16.6,9.4
 
-icon tear-gas in=society tags=smoke-grenade,canister,riot,crowd-control,gas
+icon tear-gas in=society tags=smoke-grenade,canister,riot,crowd-control,gas fit=auto
   motion 2600
-  path M1.75 6C4.5 2 10.5 2 13.25 6C10.5 10 4.5 10 1.75 6z r=.4 held
-  dot 7.5 6 1.75 held
-  path M4.5 10C5.5 11.25 6 12 6 12.75A1.5 1.5 0 0 1 3 12.75C3 12 3.5 11.25 4.5 10z full w=0
-  play drip
-  rect 1.75 17 9.5 5 1.25 full w=0 held
-  path M4.75 17V22M8 17V22 cut w=.6 held
-  path M13.5 20.75A2.25 2.25 0 0 1 14 16.5A3.25 3.25 0 0 1 16.75 11.75A3 3 0 0 1 21.5 13.5A3 3 0 0 1 21.25 18.5A2.75 2.75 0 0 1 17.75 21A3 3 0 0 1 13.5 20.75z
-  key scale 0:1 .1:.6:in .6:1:out 1:1 about=11.5,19.5
+  path M10.5 17A4 4 0 0 1 8.1 9.8 4.5 4.5 0 0 1 11.25 4 5 5 0 0 1 20 4.25 4.5 4.5 0 0 1 21.9 9.8 4 4 0 0 1 19.5 17z held
+  path M9.25 10C11.75 6.75 17.75 6.75 20.25 10C17.75 13.25 11.75 13.25 9.25 10z full only=outline,duo r=.3 w=0 held
+  path M9.25 10C11.75 6.75 17.75 6.75 20.25 10C17.75 13.25 11.75 13.25 9.25 10z hole only=filled r=.3 w=0 held
+  dot 14.75 10 1.2 cut only=outline,duo held
+  dot 14.75 10 1.2 body only=filled held
+  path M18.5 18.75C19.75 20.5 20.25 21.5 20.25 22.5A1.75 1.75 0 0 1 16.75 22.5C16.75 21.5 17.25 20.5 18.5 18.75z full w=0
+  play drip by=0,1.5
+  rect .5 19.25 11.5 5.25 1.25 full w=0 held
+  line 4 19.25 4 24.5 cut held
+  line 8 19.25 8 24.5 cut held
 
 icon mugshot in=society tags=booking-photo,arrest,suspect,criminal-record,police
   motion 2600
@@ -1323,14 +1329,14 @@ icon signal-mirror in=society tags=heliograph,survival,sos,distress,reflection
 
 icon emergency-blanket in=society tags=foil-blanket,survivor,shock,warmth,rescue
   motion 2600
-  circle 10.5 4.75 3 full w=0 held
-  path M10.5 9.25C7.25 9.25 5.25 10.75 4.5 13.25L2 21.75H19L16.5 13.25C15.75 10.75 13.75 9.25 10.5 9.25z r=.8 held
-  path M10.5 13L7.25 21.75M10.5 13L13.75 21.75 held
-  dot 10.5 13 1.2 held
-  path M19.25 2C19.5 4 20 4.5 22 4.75C20 5 19.5 5.5 19.25 7.5C19 5.5 18.5 5 16.5 4.75C18.5 4.5 19 4 19.25 2z full w=0
+  path M10.5 1.75C6.75 1.75 5 4.25 5 7.5C5 9.25 4.25 10 3.5 11.5C2 14 1.5 18 1.25 21.75L4.25 20.25 7.25 21.75 10.5 20.25 13.75 21.75 16.75 20.25 19.75 21.75C19.5 18 19 14 17.5 11.5C16.75 10 16 9.25 16 7.5C16 4.25 14.25 1.75 10.5 1.75z r=.4 held
+  circle 10.5 7.6 2.75 only=outline,duo held
+  circle 10.5 7.25 3.3 hole only=filled w=0 held
+  dot 9.6 7.4 .55 body held
+  dot 11.4 7.4 .55 body held
+  path M7.25 11.75L14 15 12.25 20.5 cut held
+  path M20 1.5C20.35 4.3 20.95 4.9 23.5 5.25 20.95 5.6 20.35 6.2 20 9 19.65 6.2 19.05 5.6 16.5 5.25 19.05 4.9 19.65 4.3 20 1.5z full w=0
   play twinkle
-  path M21 9.5C21.2 10.9 21.6 11.3 23 11.5C21.6 11.7 21.2 12.1 21 13.5C20.8 12.1 20.4 11.7 19 11.5C20.4 11.3 20.8 10.9 21 9.5z full w=0
-  play twinkle delay=.3
 
 icon warning-siren in=society tags=civil-defense,air-raid-siren,tornado-siren,alarm,alert
   motion 1700
@@ -1379,15 +1385,17 @@ icon refugee-camp in=society tags=tents,displaced,humanitarian,settlement,shelte
   path M12 14.75l4 8.75h-8z hole only=filled r=.3 w=0
   key wide 0:1 .15:1 .35:.55:sine .55:.75:sine .8:1:sine 1:1 about=12,20
 
-icon rescue-spreader in=society tags=hydraulic-cutter,spreader,extrication,car-crash,rescue-tool
+icon rescue-spreader in=society tags=hydraulic-cutter,spreader,extrication,car-crash,rescue-tool fit=auto
   motion 2400
-  path M9.5 11.5C11 8 13.5 5 20 3.25L15.75 8.25C14.75 9.5 14 10.5 13.5 11.5z full r=.6
-  key turn 0:0 .12:14:sine .45:0:sine .6:0 .85:0:sine 1:0 about=10,12
-  path M9.5 12.5C11 16 13.5 19 20 20.75L15.75 15.75C14.75 14.5 14 13.5 13.5 12.5z full r=.6
-  key turn 0:0 .12:-14:sine .45:0:sine .6:0 .85:0:sine 1:0 about=10,12
-  rect 4.75 9 6.5 6 1.5 over
-  path M4.75 12H3.5C1.75 12 1.75 14 1.75 15.5V21 line
-  path M20.5 10.25V7M19 8.25L20.5 6.75L22 8.25M20.5 13.75V17M19 15.75L20.5 17.25L22 15.75 w=.8
+  path M12 11L13 7 23 0 25 .75 24.5 2.75 17 12z full r=.5 w=.3
+  key turn 0:0 .12:10:sine .45:0:sine .6:0 .85:0:sine 1:0 about=13,12
+  path M12 13L13 17 23 24 25 23.25 24.5 21.25 17 12z full r=.5 w=.3
+  key turn 0:0 .12:-10:sine .45:0:sine .6:0 .85:0:sine 1:0 about=13,12
+  rect 4 8.5 9.5 7 1.5 full w=0 held
+  path M4 10H2A1.75 1.75 0 0 0 .25 11.75V12.25A1.75 1.75 0 0 0 2 14H4 line held
+  path M6 8.5V5H11.5V8.5 line r=1.25 held
+  path M23.5 8.5V15.5M21.5 10.25L23.5 8.25 25.5 10.25M21.5 13.75L23.5 15.75 25.5 13.75 line
+  key tall 0:1 .12:.7:sine .45:1:sine 1:1 about=23.5,12
 
 icon jump-cushion in=society tags=rescue-cushion,fall,firefighters,air-bag,evacuation fit=auto
   motion 1900
@@ -1564,13 +1572,17 @@ icon hand-grenade in=society tags=explosive,weapon,pin,army,frag
   key turn 0:0 .15:14:sine .3:-10:sine .45:5:sine .6:0:sine 1:0 about=9.75,5.75
   path M6 14.75h12M12 8.25v13 cut held
 
-icon bunker in=society tags=pillbox,fortification,shelter,concrete,defense
+icon bunker in=society tags=pillbox,fortification,shelter,concrete,defense fit=auto
   motion 3000
-  path M6 3.5H18L22.25 18.25H1.75z full r=1.5 w=0 held
-  rect 7.25 8 9.5 3 .5 hole held
-  dot 9.25 9.5 .8 body
-  key x 0:0 .15:0 .4:5.5:sine .6:5.5 .85:0:sine 1:0
-  path M1.75 21H22.25 held
+  path M0 8.5A1.25 1.25 0 0 1 1.25 7.25H3.5V20.75H22.5V13H8.5V7.25H24.75A1.25 1.25 0 0 1 26 8.5V22.25A1.75 1.75 0 0 1 24.25 24H1.75A1.75 1.75 0 0 1 0 22.25z full r=.4 w=0 held
+  path M3.5 10H8.5M3.5 13.5H8.5M3.5 17H8.5M8.5 13V20.75 line held
+  circle 15.75 15 1.4 full w=0
+  key x 0:0 .2:0 .4:2:sine .6:2 .8:0:sine 1:0
+  path M13.5 20.75V19.25A2.25 2.25 0 0 1 18 19.25V20.75z full w=0
+  key x 0:0 .2:0 .4:2:sine .6:2 .8:0:sine 1:0
+  path M18.5 -.5L22 4.25H15z full r=.4 w=.4 held
+  line 18.5 4 18.5 7.5 line held
+  path M8.75 6.25L10.5 1.75 line w=1.3 held
 
 icon military-truck in=society tags=army-truck,troop-transport,convoy,canvas,vehicle
   motion 1700

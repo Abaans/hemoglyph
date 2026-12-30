@@ -129,12 +129,12 @@ icon tv-tower in=places tags=berlin,broadcast,telecom,antenna,landmark fit=auto
   play radiate about=12,4
 
 icon egg-skyscraper in=places tags=london,office,curved-tower,modern,landmark fit=auto
-  motion 2600
+  motion 3000
   path M8 21.25C5.75 14 7 6.5 12 2.75 17 6.5 18.25 14 16 21.25z r=.75
   path M7 14.5C10.75 13 13.5 9.75 14.5 5.5
-  key draw 0:0 .5:1 .88:1 1:2:in
+  key draw 0:0 .35:1 .88:1 1:2:in delay=.45
   path M7.6 19.75C12 18.5 15.5 15 16.9 11
-  key draw 0:0 .15:0 .62:1 .88:1 1:2:in
+  key draw 0:0 .35:1 .88:1 1:2:in
   line 4.5 21.25 19.5 21.25 line
 
 icon flatiron-building in=places tags=new-york,wedge,corner,historic,manhattan fit=auto
@@ -371,13 +371,13 @@ icon statue-of-liberty in=places tags=new-york,usa,torch,freedom,landmark fit=au
   play flicker by=.18
 
 icon opera-house in=places tags=sydney,australia,harbour,shells,concert fit=auto
-  motion 2600
+  motion 3000
   path M2.75 15.5C2.75 12.5 4 10.25 6.25 9 6.9 11.25 6.75 13.5 6 15.5z r=.5
   path M7 15.5C6.75 10.5 8.75 6.75 12.75 4.5c.9 3.75.5 7.75-1.25 11z r=.5
   path M13 15.5c.75-4 2.75-6.75 6.25-8.25.75 3.25.25 6-1 8.25z r=.5
   line 2.75 18 21.25 18 line
   path M2.75 21c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
-  key draw 0:0 .5:1 .88:1 1:2:in
+  key x 0:0 .25:-.9 .75:.9 1:0 ease=sine
 
 icon tower-bridge in=places tags=london,bascule,thames,landmark,england fit=auto
   motion 3600
@@ -394,12 +394,12 @@ icon tower-bridge in=places tags=london,bascule,thames,landmark,england fit=auto
   line 2 22 22 22 held
 
 icon glass-pyramid in=places tags=paris,museum,modern,skylight,landmark fit=auto
-  motion 2400
+  motion 3000
   poly 12 4.5 21.25 19.5 2.75 19.5 r=.75
   line 8.9 9.6 15 19.5
-  key draw 0:0 .4:1 .88:1 1:2:in
+  key draw 0:0 .3:1 .88:1 1:2:in
   line 15.1 9.6 9 19.5
-  key draw 0:0 .12:0 .52:1 .88:1 1:2:in
+  key draw 0:0 .3:1 .88:1 1:2:in delay=.45
 
 icon khmer-temple in=places tags=angkor,cambodia,temple,siem-reap,landmark fit=auto
   motion 3000
@@ -427,16 +427,16 @@ icon japanese-castle in=places tags=himeji,osaka,samurai,keep,japan fit=auto
   play drift by=-1,5.5 delay=.45
 
 icon round-temple in=places tags=temple-of-heaven,beijing,china,altar,landmark fit=auto
-  motion 3200
+  motion 3600
   line 12 1.75 12 3.5 line
   path M7.75 7.25C9.5 6.5 11.25 5.25 12 3.5c.75 1.75 2.5 3 4.25 3.75z r=.3
   path M4.75 12.5c2.25-1 4.25-2.75 4.75-5.25h5c.5 2.5 2.5 4.25 4.75 5.25z r=.3
   path M6.75 12.5h10.5V17H6.75z body
   line 5 13.8 19 13.8 cut only=filled
   line 10.25 12.5 10.25 17
-  key fade 0:1 .1:.12 .4:.12 .46:1 1:1
+  key x 0:0 .12:0 .4:1.75:sine .55:1.75 .85:0:sine 1:0
   line 13.75 12.5 13.75 17
-  key fade 0:1 .1:.12 .4:.12 .46:1 1:1 delay=.15
+  key x 0:0 .12:0 .4:-1.75:sine .55:-1.75 .85:0:sine 1:0
   line 4.75 17 19.25 17 line
   line 3 20.25 21 20.25 line
 
@@ -659,7 +659,7 @@ icon duplex in=places tags=semi-detached,twin-house,two-family,neighbours,housin
   key wide 0:1 .25:1 .45:.5 .65:.5 .85:1:in 1:1 about=18,20.25
 
 icon stilt-house in=places tags=water-village,overwater,hut,piles,lagoon fit=auto
-  motion 2600
+  motion 2800
   path M3.75 9.25L12 3.25l8.25 6z r=.5
   path M6 9.25h12v5.5H6z body
   line 4 10.6 20 10.6 cut only=filled
@@ -668,7 +668,8 @@ icon stilt-house in=places tags=water-village,overwater,hut,piles,lagoon fit=aut
   line 3.75 14.75 20.25 14.75 line
   line 6.5 14.75 6.5 18.5 line repeat=3 step=5.5,0
   path M2.75 21c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
-  key draw 0:0 .5:1 .88:1 1:2:in
+  key x 0:0 .25:.9 .75:-.9 1:0 ease=sine
+  key y 0:0 .5:.4 1:0 ease=sine
 
 icon mobile-home in=places tags=trailer-park,static-caravan,park-home,prefab,housing fit=auto
   motion 2600
@@ -735,7 +736,7 @@ icon canal-house in=places tags=amsterdam,stepped-gable,dutch,narrow,netherlands
   path M10.25 18.25V14.5h3.5v3.75
   line 2.75 18.25 21.25 18.25 line
   path M2.75 21.25c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
-  key draw 0:0 .5:1 .88:1 1:2:in
+  key x 0:0 .25:.9 .75:-.9 1:0 ease=sine
 
 icon modern-house in=places tags=contemporary,cantilever,architecture,minimalist,flat-roof fit=auto
   motion 3000
@@ -751,14 +752,14 @@ icon modern-house in=places tags=contemporary,cantilever,architecture,minimalist
   play sway by=6 about=20,20
 
 icon geodesic-dome in=places tags=glamping,biosphere,dome-house,triangles,eco fit=auto
-  motion 2600
+  motion 3400
   path M2.75 18.75a9.25 9.25 0 0 1 18.5 0z
   path M12 9.5L8.25 14.75H15.75L12 9.5
-  key draw 0:0 .4:1 .88:1 1:2:in
+  key draw 0:0 .28:1 .9:1 1:2:in delay=.3
   path M5.5 12.2L8.25 14.75 7 18.75
-  key draw 0:0 .15:0 .5:1 .88:1 1:2:in
+  key draw 0:0 .28:1 .9:1 1:2:in
   path M18.5 12.2L15.75 14.75 17 18.75
-  key draw 0:0 .25:0 .6:1 .88:1 1:2:in
+  key draw 0:0 .28:1 .9:1 1:2:in delay=.6
 
 icon adobe-house in=places tags=pueblo,new-mexico,desert,southwest,clay fit=auto
   motion 4000
@@ -826,36 +827,42 @@ icon boat-roof-house in=places tags=tongkonan,toraja,sulawesi,indonesia,saddle-r
   line 7.5 17.75 7.5 21.25 line repeat=3 step=4.5,0
 
 icon arch-bridge in=places tags=stone-bridge,river,roman,crossing,span fit=auto
-  motion 2600
+  motion 2800
   path M2.75 17.5V11C6 8.75 9 7.75 12 7.75s6 1 9.25 3.25v6.5h-2.5a6.75 6 0 0 0-13.5 0z r=.4
   path M2.75 21c1.5-1.25 3-1.25 4.6 0s3.1 1.25 4.65 0 3.1-1.25 4.65 0 3.1 1.25 4.6 0
-  key draw 0:0 .5:1 .88:1 1:2:in
+  key x 0:0 .25:.9 .75:-.9 1:0 ease=sine
 
 icon cable-stayed-bridge in=places tags=modern-bridge,pylon,highway,crossing,span fit=auto
-  motion 2600
+  motion 3400
   line 12 2.75 12 20.75 w=1.3
   line 3 16.5 21 16.5
   line 12 4.25 3 16.5
-  key draw 0:0 .3:0 .55:1 .88:1 1:2:in
   line 12 4.25 21 16.5
-  key draw 0:0 .3:0 .55:1 .88:1 1:2:in
   line 12 9 7.5 16.5
-  key draw 0:0 .05:0 .35:1 .88:1 1:2:in
   line 12 9 16.5 16.5
-  key draw 0:0 .05:0 .35:1 .88:1 1:2:in
+  line 10 16.5 14 16.5 line apart
+  key x 0:7 .85:-7:sine 1:-7
+  key y 0:2.25 1:2.25
+  key fade 0:0 .08:1 .76:1 .85:0 1:0
 
 icon truss-bridge in=places tags=railway-bridge,steel,girder,railroad,crossing fit=auto
-  motion 2800
+  motion 3400
   poly 1.75 15.5 7 6.5 17 6.5 22.25 15.5 line r=.5
   line 7 6.5 9.25 15.5
-  key draw 0:0 .25:1 .88:1 1:2:in
   line 9.25 15.5 12 6.5
-  key draw 0:0 .12:0 .37:1 .88:1 1:2:in
   line 12 6.5 14.75 15.5
-  key draw 0:0 .24:0 .49:1 .88:1 1:2:in
   line 14.75 15.5 17 6.5
-  key draw 0:0 .36:0 .61:1 .88:1 1:2:in
   line 4.5 15.5 4.5 19.25 mirror=12
+  rect 11.4 14.9 1.2 1.2 .3 body full w=0 inside=3.25,6.5,20.75,16.1 apart
+  key x 0:-18 .9:12:linear 1:12
+  key y 0:-2 1:-2
+  key wide 0:2.6 1:2.6
+  key tall 0:2.1 1:2.1
+  rect 11.4 14.9 1.2 1.2 .3 body full w=0 inside=3.25,6.5,20.75,16.1 apart
+  key x 0:-14 .9:16:linear 1:16
+  key y 0:-2 1:-2
+  key wide 0:2.6 1:2.6
+  key tall 0:2.1 1:2.1
 
 icon drawbridge in=places tags=castle-gate,moat,chain,medieval,lift fit=auto
   motion 3600

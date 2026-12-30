@@ -856,9 +856,9 @@ icon paper-jam in=devices tags=printer-error,crumpled,stuck,misfeed,office
   rect 2.5 5.5 19 7.5 2
   dot 6 9.25
   path M7 13L5.25 15 7.75 17 5.75 19 7 21.5H17L18.75 19.5 16.25 17.25 18.25 15.25 17 13z body r=.4
-  play shake by=.5 during=.1,.55
+  key tall 0:1 .12:1.14:out .24:.92:in .36:1.14:out .48:.92:in .62:1:sine 1:1 about=12,13
   line 7.75 17 11 15.75 13 17.75 16.25 17.25 cut r=.3
-  play shake by=.5 during=.1,.55
+  key tall 0:1 .12:1.14:out .24:.92:in .36:1.14:out .48:.92:in .62:1:sine 1:1 about=12,13
 
 icon wireless-printer in=devices tags=wifi-printer,network,cordless,print
   motion 1700
@@ -890,8 +890,12 @@ icon patch-panel in=devices tags=cabling,rack,ports,structured-cabling,network
   motion 2600
   rect 1.5 2 21 10.5 1.25
   rect 4.25 4.5 2.25 2 .3 full w=0 repeat=5 step=3.3,0
-  path M5.4 9.5V14C5.4 18.5 8 17.5 8 22.25M12 9.5V22.25M18.6 9.5V14C18.6 18.5 16 17.5 16 22.25 line w=1.4
-  key wide 0:1 .25:1.1 .5:.93 .75:1.04 1:1 ease=sine about=12,9.5
+  path M5.4 9.5V14C5.4 18.5 8 17.5 8 22.25 line w=1.4
+  key turn 0:0 .25:5 .55:-5 .8:2 1:0 ease=sine about=5.4,9.5
+  path M12 9.5V22.25 line w=1.4
+  key turn 0:0 .25:5 .55:-5 .8:2 1:0 ease=sine about=12,9.5
+  path M18.6 9.5V14C18.6 18.5 16 17.5 16 22.25 line w=1.4
+  key turn 0:0 .25:5 .55:-5 .8:2 1:0 ease=sine about=18.6,9.5
 
 icon modem in=devices tags=dsl,broadband,internet-box,gateway,status-lights
   motion 1800
@@ -1227,12 +1231,18 @@ icon dual-monitors in=devices tags=two-screens,extended-display,multi-monitor,wo
 
 icon monitor-arm in=devices tags=mount,desk-clamp,vesa,adjustable,ergonomic
   motion 2800
-  rect 8.5 1.75 14 10 1.25
+  rect 8 1.25 15 10 1.25
   key y 0:0 .35:2:sine .5:2 .85:0:sine 1:0
-  path M4 21V9.5 line held
-  path M4 12.5L10 17 15.5 11.75 line r=.4
-  key tall 0:1 .35:.75:sine .5:.75 .85:1:sine 1:1 about=4,17
-  path M1.5 21.25H22.5 line held
+  path M12 4.75H18.5M12 7.75H15.5
+  key y 0:0 .35:2:sine .5:2 .85:0:sine 1:0
+  path M4 20V12.5L10 17.5 15.5 11.25 line r=.4
+  key tall 0:1 .35:.75:sine .5:.75 .85:1:sine 1:1 about=4,20
+  rect .75 18.75 22.5 2.25 .5 full w=0 held
+  path M4 19V23.5H7.5 line held
+  dot 4 12.5 1.5
+  key y 0:0 .35:1.9:sine .5:1.9 .85:0:sine 1:0
+  dot 10 17.5 1.5
+  key y 0:0 .35:.6:sine .5:.6 .85:0:sine 1:0
 
 icon vertical-monitor in=devices tags=portrait,pivot,rotated-screen,coding,display
   motion 2800

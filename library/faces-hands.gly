@@ -724,13 +724,13 @@ icon nodding-head in=people tags=yes,agree,approve,nod,up-and-down
 
 icon see-no-evil in=people tags=cover-eyes,monkey,wise-monkeys,blind-eye,embarrassed
   motion 2600
-  use faces-hands-monkey at=0,-1.5 held
-  ellipse 12 15.25 4.5 2.75 held
-  dot 10.75 14.6 .7 held
-  dot 13.25 14.6 .7 held
-  path M1.75 22.5L4.25 11.75C4.75 9.5 5 6 7.75 6h1.5A2 2 0 0 1 11.25 8v1.5a2 2 0 0 1-2 2H7.75L5.5 22.5z full over r=.4 w=.5
-  key turn 0:0 .15:0 .28:-7:sine .5:-7 .62:0:out 1:0 about=3.5,22
-  path M22.25 22.5L19.75 11.75C19.25 9.5 19 6 16.25 6h-1.5A2 2 0 0 0 12.75 8v1.5a2 2 0 0 0 2 2h1.5L18.5 22.5z full over r=.4 w=.5 held
+  use faces-hands-monkey held
+  dot 10.75 13.75 .7 held
+  dot 13.25 13.75 .7 held
+  path M10.6 16.5C11.4 17.1 12.6 17.1 13.4 16.5 held
+  path M3.5 23L4.25 13V8.75A2 2 0 0 1 6.25 6.75H9.25A2 2 0 0 1 11.25 8.75V10A2 2 0 0 1 9.25 12H7.5L6.75 23z full over r=.3 w=0
+  key turn 0:0 .15:0 .28:-7:sine .5:-7 .62:0:out 1:0 about=5,22.5
+  path M20.5 23L19.75 13V8.75A2 2 0 0 0 17.75 6.75H14.75A2 2 0 0 0 12.75 8.75V10A2 2 0 0 0 14.75 12H16.5L17.25 23z full over r=.3 w=0 held
 
 icon hear-no-evil in=people tags=cover-ears,monkey,wise-monkeys,not-listening,noise
   motion 2400
@@ -1130,18 +1130,16 @@ icon pinched-fingers in=people tags=italian,what,chef-kiss,gesture,fingertips fi
 
 icon so-so-hand in=people tags=meh,maybe,fifty-fifty,wavering,palm-down
   motion 1900
-  rect 1 8.75 2.75 7 .75 full w=0
-  key turn 0:0 .14:-8:sine .34:8:sine .5:-5:sine .66:0:sine 1:0 about=2,12.25
-  path M5.5 9.5H10.5C13 9.5 15 10 21.5 11.25C23 11.54 23 14.05 21.25 14.05H14.5L12.5 16.75a1.4 1.4 0 0 1-2.35-1.5L10.5 14.5H5.5z body r=.5
-  key turn 0:0 .14:-8:sine .34:8:sine .5:-5:sine .66:0:sine 1:0 about=2,12.25
-  line 18.5 7.5 18.5 2.5 line
-  key y 0:0 .14:-.75:sine .34:0:sine .5:-.5:sine .66:0:sine 1:0
-  path M16 5L18.5 2.5 21 5 line r=.3
-  key y 0:0 .14:-.75:sine .34:0:sine .5:-.5:sine .66:0:sine 1:0
-  line 18.5 17.75 18.5 22.75 line
-  key y 0:0 .14:0 .34:.75:sine .5:0:sine .6:.4:sine .7:0:sine 1:0
-  path M16 20.25L18.5 22.75 21 20.25 line r=.3
-  key y 0:0 .14:0 .34:.75:sine .5:0:sine .6:.4:sine .7:0:sine 1:0
+  use people-palm scale=.9 turn=82
+  key turn 0:0 .14:-9:sine .34:9:sine .5:-5:sine .66:0:sine 1:0 about=4,12
+  path M10 .25C14 -1.25 18.5 -.5 21.75 2.5 line
+  key fade 0:1 .14:.2 .34:1 .5:.3 .66:1 1:1
+  path M22.25 -1L21.75 2.5 18.25 2.25 line r=.3
+  key fade 0:1 .14:.2 .34:1 .5:.3 .66:1 1:1
+  path M10 23.75C14 25.25 18.5 24.5 21.75 21.5 line
+  key fade 0:1 .14:1 .34:.2 .5:1 .66:1 1:1
+  path M22.25 25L21.75 21.5 18.25 21.75 line r=.3
+  key fade 0:1 .14:1 .34:.2 .5:1 .66:1 1:1
 
 icon fist-bump in=people tags=bro-fist,knuckles,respect,teamwork,greeting fit=auto
   motion 1800

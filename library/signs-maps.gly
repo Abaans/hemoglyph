@@ -82,9 +82,11 @@ icon speed-limit in=places tags=maximum-speed,fifty,road-sign,traffic,slow-down
   motion 2400
   use signs-maps-ring
   path M10 8.5H7L6.75 11.75c.5-.4 1.1-.5 1.6-.5a2.1 2.1 0 0 1 0 4.25c-.9 0-1.6-.3-2-.9 cut
-  play tumble during=0,.5
+  key wide 0:1 .06:1 .2:.86:sine .38:1.14:out .55:1:sine 1:1 about=12,12
+  key tall 0:1 .06:1 .2:.86:sine .38:1.14:out .55:1:sine 1:1 about=12,12
   rect 13.25 8.5 4.25 7 2.1 cut
-  play tumble during=.12,.62
+  key wide 0:1 .06:1 .2:.86:sine .38:1.14:out .55:1:sine 1:1 about=12,12
+  key tall 0:1 .06:1 .2:.86:sine .38:1.14:out .55:1:sine 1:1 about=12,12
 
 icon end-of-limit in=places tags=derestriction,no-more-restrictions,road-sign,national-speed-limit,all-clear
   motion 2200
@@ -487,7 +489,7 @@ icon oxidizer in=places tags=oxidising,flame-over-circle,chemical,hazard,ghs-lab
   dot 12 15.5 1.1 cut only=duo
   dot 12 15.5 1.1 body only=filled
   path M12.4 5.25c.4 1.75 2.35 2.5 2.35 4.5a2.75 2.4 0 0 1-5.5 0c0-1 .4-1.6 1-2.2.2.55.5.85.9 1 0-1.4.35-2.4 1.25-3.3z full w=0
-  play flicker about=12,12
+  play flicker by=.32 about=12,12
 
 icon compressed-gas in=places tags=gas-cylinder,pressurised,bottle,hazard,ghs-label
   motion 1800
@@ -497,12 +499,12 @@ icon compressed-gas in=places tags=gas-cylinder,pressurised,bottle,hazard,ghs-la
 
 icon health-hazard in=places tags=carcinogen,serious-harm,organ-damage,hazard,ghs-label
   motion 2400
-  poly 12 .75 23.25 12 12 23.25 .75 12 r=1.5 held
-  circle 12 6.6 2.2 full w=0 held
-  path M6.5 13.5C6.5 11 8.5 9.75 12 9.75S17.5 11 17.5 13.5V14L12 19.75L6.5 14z full r=.4 w=0 held
-  star 12 13.75 3.25 1.1 6 cut full only=outline,duo w=0
+  poly 12 .5 23.5 12 12 23.5 .5 12 r=1.5 held
+  circle 12 5.9 2 full w=0 held
+  path M5.75 12.25C5.75 10.5 7.25 9.6 9.5 9.6H14.5C16.75 9.6 18.25 10.5 18.25 12.25V12.75L12.75 18.25H11.25L5.75 12.75z full r=.4 w=0 held
+  star 12 13.25 3.25 1.1 8 cut full only=outline,duo w=0
   play twinkle by=.7
-  star 12 13.75 3.25 1.1 6 body full only=filled w=0
+  star 12 13.25 3.25 1.1 8 body full only=filled w=0
   play twinkle by=.7
 
 icon environmental-hazard in=places tags=dead-fish,pollution,aquatic-toxicity,hazard,ghs-label
@@ -510,7 +512,7 @@ icon environmental-hazard in=places tags=dead-fish,pollution,aquatic-toxicity,ha
   use signs-maps-diamond
   path M9.5 15V7.5M9.5 11.5L7 9.25M9.5 10L11.75 7.75
   path M11 14.5c1.25-1.5 3.25-1.75 5-.25l1.5-1.25V16l-1.5-1c-1.75 1.5-3.75 1.25-5-.5z full r=.2 w=0
-  key turn 0:0 .25:-7:sine .5:6:sine .75:0:sine 1:0 about=14,14.5
+  key turn 0:0 .25:-13:sine .5:11:sine .75:0:sine 1:0 about=14,14.5
   line 6.75 15.25 9.5 15.25
 
 icon laser-hazard in=places tags=laser-beam,radiation,optical,warning-sign,eye-danger
@@ -607,9 +609,9 @@ icon crosswind-sign in=places tags=side-wind,strong-gusts,windsock,road-sign,war
   use signs-maps-triangle
   line 9.25 10.25 9.25 17.25
   path M9.75 10.25L13 10.9V14.1L9.75 14.75z full w=0
-  play sway by=5 about=9.25,12.5
+  play sway by=11 about=9.25,12.5
   path M14.25 11.15L16.5 11.6V13.4L14.25 13.85z full w=0
-  play sway by=5 about=9.25,12.5
+  play sway by=11 about=9.25,12.5
 
 icon wear-hard-hat in=places tags=head-protection,helmet,mandatory,ppe,site-safety
   motion 2200
@@ -924,9 +926,9 @@ icon floor-directory in=places tags=store-guide,building-directory,level-list,ma
   motion 3000
   rect 4.25 2.75 15.5 18.5 2.5
   poly 7.25 8.25 9 6 10.75 8.25 full r=.2 w=0
-  key y 0:0 .1:.4:sine .22:-.75:out .4:0:sine 1:0
+  key y 0:0 .1:.4:sine .22:-1.5:out .4:0:sine 1:0
   poly 7.25 15.75 9 18 10.75 15.75 full r=.2 w=0
-  key y 0:0 .5:0 .6:-.4:sine .72:.75:out .9:0:sine 1:0
+  key y 0:0 .5:0 .6:-.4:sine .72:1.5:out .9:0:sine 1:0
   line 13.25 7 16.5 7 held
   line 7.5 12 16.5 12 w=1.6 held
   line 13.25 17 16.5 17 held
@@ -1133,7 +1135,7 @@ icon pin-person in=places tags=share-location,live-location,find-friends,where-a
   motion 2200
   path M12 21.75C7 17.4 4 14 4 10.25a8 8 0 0 1 16 0C20 14 17 17.4 12 21.75z
   circle 12 7.75 1.75 full w=0
-  key y 0:0 .1:0 .25:-.6:throw .4:0:fall 1:0
+  key y 0:0 .1:0 .25:-1.25:throw .4:0:fall 1:0
   path M8.5 13.75c0-2 1.25-3 3.5-3s3.5 1 3.5 3z full r=.3 w=0
 
 icon grid-reference in=places tags=map-grid,coordinates,map-square,sector,find-cell

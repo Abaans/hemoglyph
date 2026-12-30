@@ -1079,25 +1079,6 @@ icon robot-vacuum-dock in=home tags=charging,base,station,clean,smart fit=auto
   dot 15.75 13 1.2
   key x 0:0 .15:0 .4:-.9:sine .85:-.9 1:0:sine
 
-icon robot-mop in=home tags=floor,clean,wet,scrub,smart fit=auto
-  motion 2200
-  rect 2 5 10.5 7.5 2.25 full w=0 held
-  dot 5.25 8.5 1.1 cut held
-  dot 9.25 8.5 1.1 cut held
-  path M7.25 5V2 line held
-  dot 7.25 1.75 1.1 held
-  path M3 14H11.5V18.5H3z full r=1.2 w=0 held
-  dot 4.5 20.75 1.6 held
-  dot 10 20.75 1.6 held
-  path M11 15.25L18.5 13 line w=1.2
-  play swing by=4 about=11,15.25
-  path M18.5 4V16.5 line
-  key turn 0:0 .25:-6 .75:6 1:0 ease=sine about=18.5,12
-  path M16.5 16H20.5L22.75 21.75H14.25z full r=.5 w=0
-  key turn 0:0 .25:-6 .75:6 1:0 ease=sine about=18.5,12
-  path M17.25 18.5V22M19.75 18.5V22 cut
-  key turn 0:0 .25:-6 .75:6 1:0 ease=sine about=18.5,12
-
 icon cleaning-map in=home tags=robot-vacuum,floor-plan,route,rooms,mapping fit=auto
   motion 4200
   rect 3.25 3.25 17.5 17.5 2.5
