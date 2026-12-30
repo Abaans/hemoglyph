@@ -147,14 +147,12 @@ icon wet-clean in=home tags=laundry-symbol,professional,fabric-care,circle fit=a
 
 icon care-label in=home tags=garment-tag,washing-instructions,laundry,clothes,fabric-care fit=auto
   motion 2400
-  play swing by=4 times=1 about=12,1.5
-  rect 2.75 1.25 18.5 21.5 1.5
-  line 2.75 4.5 21.25 4.5
-  path M5.75 7.75L6.5 12.25H10.5L11.25 7.75 r=.3 w=.85
-  path M13 12.25L15.75 7.75 18.5 12.25z r=.3 w=.85
-  rect 6 15 5 5 .5 w=.85
-  dot 8.5 17.5 1
-  path M13 20V18.25L14.75 15H17.5L18.5 20z full r=.4 w=.4
+  rect 2 1 20 22 1.5 held
+  path M5.5 5L7 12.75H17L18.5 5 r=.6 held
+  path M6.25 8.5C8 7.25 9.75 7.25 11.5 8.5S15.5 9.75 17.75 8.5 w=.9
+  key tall 0:1 .15:-.6:sine .35:1:sine .55:-.6:sine .75:1:sine 1:1 about=12,8.5
+  path M5.25 19.75L7.5 15.75 9.75 19.75z r=.3 w=.8 held
+  path M12.5 19.75V18.25L14.25 15.75H17.75L18.75 19.75z full r=.4 w=.4 held
 
 icon clothespin in=home tags=peg,clothes-peg,laundry,hang,pin fit=auto
   motion 2000
@@ -262,15 +260,15 @@ icon clothes-steamer in=home tags=garment-steamer,wrinkles,steam,handheld,travel
   play rise by=1.5 delay=.45
 
 icon top-load-washer in=home tags=washing-machine,laundry,agitator,appliance fit=auto
-  motion 1800
-  path M5 6.75L6 .25H18L19 6.75 line r=1 held
-  path M4.5 6.75H19.5L21.5 12.75V21.25A1.5 1.5 0 0 1 20 22.75H4A1.5 1.5 0 0 1 2.5 21.25V12.75z body r=.4 held
-  ellipse 12 9.75 4.75 1.1 full w=0 held
-  line 2.5 12.75 21.5 12.75 held
-  dot 7 17 1.5
-  key scale 0:1 .1:1.3:sine .2:1:sine 1:1
-  line 12 17 17.5 17
-  key wide 0:1 .2:1 .25:.2 .8:1:out 1:1 about=12,17
+  motion 2200
+  path M5 8.5H19L21.5 15V23A1.5 1.5 0 0 1 20 24.5H4A1.5 1.5 0 0 1 2.5 23V15z body r=.4 held
+  ellipse 12 11.75 5 1.1 full w=0 held
+  line 2.5 15 21.5 15 held
+  dot 7 19.25 1.75 held
+  line 12.5 19.25 17.5 19.25 held
+  use t-shirt at=0,-11.5 scale=.55 held
+  key y 0:0 .15:-.75:sine .5:3:in .6:3 .61:0:hold 1:0
+  key fade 0:1 .35:1 .48:0 .8:0 .95:1 1:1
 
 icon washer-dryer in=home tags=stacked,laundry-tower,washing-machine,dryer,combo fit=auto
   motion 1800
@@ -967,23 +965,11 @@ icon handheld-vacuum in=home tags=dustbuster,car-vacuum,hoover,cordless,crumbs f
 
 icon stick-vacuum in=home tags=cordless,hoover,upright,floor,clean fit=auto
   motion 2200
-  path M10 5.5V3.25a2 2 0 0 1 4 0V5.5 line w=1.2
-  key turn 0:0 .2:-6:sine .5:6:sine .75:0:sine 1:0 about=12,20
-  path M9.5 5.5H14.5L15.75 8V12.5A1.5 1.5 0 0 1 14.25 14H9.75A1.5 1.5 0 0 1 8.25 12.5V8z
-  key turn 0:0 .2:-6:sine .5:6:sine .75:0:sine 1:0 about=12,20
-  line 8.25 9.5 15.75 9.5
-  key turn 0:0 .2:-6:sine .5:6:sine .75:0:sine 1:0 about=12,20
-  line 12 14 12 19 line w=1.6
-  key turn 0:0 .2:-6:sine .5:6:sine .75:0:sine 1:0 about=12,20
-  path M4.5 18.75H19.5L21 23H3z full r=.8 w=.5 held
-  dot 4.5 15 .9
-  key x 0:0 .1:0 .35:2:in 1:0:hold
-  key y 0:0 .1:0 .35:3:in 1:0:hold
-  key fade 0:1 .2:1 .33:0 .85:0 .95:0 1:1:hold
-  dot 19.5 14.5 .9
-  key x 0:0 .3:0 .55:-2:in 1:0:hold
-  key y 0:0 .3:0 .55:3:in 1:0:hold
-  key fade 0:1 .4:1 .53:0 1:1:hold
+  key x 0:0 .2:-1:sine .45:1:sine .65:0:sine 1:0
+  path M.5 23V21A3 3 0 0 1 3.5 18H11.5A1.5 1.5 0 0 1 13 19.5V23z full r=.3 w=.4
+  rect 7.25 7.75 5.5 10.5 2.25 body turn=22 about=10,18
+  line 7.25 12 12.75 12 turn=22 about=10,18
+  path M10 7.75V-2.5C10 -4.75 15 -4.75 15 -2.5V.5C15 2 12.5 3 10 3 line turn=22 about=10,18
 
 icon pedal-bin in=home tags=step-bin,trash,garbage,kitchen,waste fit=auto
   motion 2200
@@ -1190,12 +1176,13 @@ icon soap-bubbles in=home tags=foam,suds,lather,float,clean fit=auto
 
 icon toilet-paper-holder in=home tags=toilet-roll,wall-mount,bathroom,tissue,hanging fit=auto
   motion 2600
-  path M10 5.5H17.5a4.5 6 0 0 1 4.5 6V23H12.5V16.5 body held
-  ellipse 10 11.5 4.75 6 body over held
-  line 15.25 18.5 19.25 18.5
+  path M8.5 6H17a4.5 6 0 0 1 4.5 6V24H12V17 body held
+  ellipse 8.5 12 5.25 6 body held
+  ellipse 8.5 12 1.75 2.25 full w=0 held
+  path M14.75 19H15.5M18 19H18.75
   key y 0:0 .2:0 .45:1.5:out .7:1.5 1:0:sine
-  path M18 1.75H2V11.5H10 line r=1.5 w=1.3 held
-  rect 16.5 -.75 3 5 1 full w=0 held
+  path M13 1.75H.75V12H3.25 line r=1.5 w=1.3 held
+  rect 12 -.75 3 5 1 full w=0 held
 
 icon air-freshener in=home tags=scent,car-tree,pine,fragrance,hanging fit=auto
   motion 2000

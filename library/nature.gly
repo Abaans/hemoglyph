@@ -1008,12 +1008,18 @@ icon cave in=nature tags=cavern,grotto,mountain,explore
   poly 2.75 20.25 4.25 11 8.5 5 14 3.5 18.5 8 21.25 20.25 r=1.5
   path M8 20.25V15.5a4 4 0 0 1 8 0v4.75z hole full w=0
   rect 8 17 8 5 1 hole only=filled w=0
-  dot 10.5 16 .85 cut
-  key tall 0:1 .2:1 .26:.05:sine .32:1:sine .38:.05:sine .44:1:sine 1:1 about=10.5,16
-  key x 0:0 .5:0 .58:.6:sine .75:.6 .83:0:sine 1:0
-  dot 13.5 16 .85 cut
-  key tall 0:1 .2:1 .26:.05:sine .32:1:sine .38:.05:sine .44:1:sine 1:1 about=13.5,16
-  key x 0:0 .5:0 .58:.6:sine .75:.6 .83:0:sine 1:0
+  dot 10.5 16 .1 cut only=outline,duo
+  key wide 0:1 .12:1 .24:9:sine .78:9 .9:1:sine 1:1 about=10.5,16
+  key tall 0:1 .12:1 .24:9:sine .4:9 .45:1:sine .5:9:sine .78:9 .9:1:sine 1:1 about=10.5,16
+  dot 13.5 16 .1 cut only=outline,duo
+  key wide 0:1 .12:1 .24:9:sine .78:9 .9:1:sine 1:1 about=13.5,16
+  key tall 0:1 .12:1 .24:9:sine .4:9 .45:1:sine .5:9:sine .78:9 .9:1:sine 1:1 about=13.5,16
+  dot 10.5 16 .1 full only=filled
+  key wide 0:1 .12:1 .24:9:sine .78:9 .9:1:sine 1:1 about=10.5,16
+  key tall 0:1 .12:1 .24:9:sine .4:9 .45:1:sine .5:9:sine .78:9 .9:1:sine 1:1 about=10.5,16
+  dot 13.5 16 .1 full only=filled
+  key wide 0:1 .12:1 .24:9:sine .78:9 .9:1:sine 1:1 about=13.5,16
+  key tall 0:1 .12:1 .24:9:sine .4:9 .45:1:sine .5:9:sine .78:9 .9:1:sine 1:1 about=13.5,16
 
 icon honeycomb in=nature tags=hexagon,bee,honey,cells,hexagon-grid
   motion 3000
