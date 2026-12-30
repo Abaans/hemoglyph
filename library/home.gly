@@ -380,17 +380,18 @@ icon sushi in=food tags=nigiri,japanese,salmon,rice fit=auto
   path M4.5 13.4C6.75 12.75 9.25 12.5 12 12.5s5.25.25 7.5.9V15.5a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3z body
 
 icon sushi-roll in=food tags=maki,japanese,rice,seaweed fit=auto
-  motion 1800
-  key turn 0:0 .2:-8:throw .38:0:fall .46:2:throw .54:0:fall 1:0 about=4.5,19
-  path M2.75 9v6.5c0 2.75 4 4.75 9.25 4.75s9.25-2 9.25-4.75V9 body
-  ellipse 12 8.75 9.25 5 over
-  ellipse 12 8.75 6.75 3 hole only=filled w=0
-  rect 8.25 7.25 4 3 1 full only=outline w=0
-  rect 8.25 7.25 4 3 1 full only=duo w=0
-  rect 8.25 7.25 4 3 1 body only=filled w=0
-  ellipse 15 8.75 1.3 1.1 full only=outline w=0
-  ellipse 15 8.75 1.3 1.1 full only=duo w=0
-  ellipse 15 8.75 1.3 1.1 body only=filled w=0
+  motion 2600
+  path M-2 8C-2 12 4 15 11 15S24 12 24 8V18C24 22 18 25 11 25S-2 22-2 18z full r=.3 w=.5
+  key y 0:0 .3:-1.5:sine .6:0:sine 1:0
+  ellipse 11 8 13 7 line
+  key y 0:0 .3:-1.5:sine .6:0:sine 1:0
+  ellipse 8 8 2.75 2 full w=0
+  key y 0:0 .3:-1.5:sine .6:0:sine 1:0
+  ellipse 14.25 8.25 2.5 2 full w=0
+  key y 0:0 .3:-1.5:sine .6:0:sine 1:0
+  path M10.5 4H11.5M10.5 12H11.5M2.5 8H3M19 8H19.5 line w=.9
+  key y 0:0 .3:-1.5:sine .6:0:sine 1:0
+  path M-5 30L29 28.5M-5 34L29 32.5 line held
 
 icon onigiri in=food tags=rice,ball,japanese,snack fit=auto
   motion 2200
@@ -1276,14 +1277,21 @@ icon vacuum in=home tags=hoover,clean,carpet,appliance fit=auto
   key turn 0:0 .1:-2.5:sine .3:3:sine .52:-3:sine .7:2:sine .84:0:sine 1:0 about=8.75,12
   path M17 17.25h2.25c1.5 0 2.5 1 2.5 2.5H17z full r=.5
 
-icon robot-vacuum in=home tags=clean,smart,floor,appliance
-  motion 6000
-  key x 0:-.35 .2:-.35 .33:-.35 .53:.69 .67:.69 .87:-.35 1:-.35
-  key y 0:.6 .2:-.6 .33:-.6 .53:0 .67:0 .87:.6 1:.6
-  key turn 0:0 .2:0 .33:120 .53:120 .67:240 .87:240 1:360 about=12,12
-  circle 12 12 9.25
-  arc 12 12 5.75 205 335
-  circle 12 13 2
+icon robot-vacuum in=home tags=clean,smart,floor,appliance fit=auto
+  motion 2600
+  path M0 9V14C0 18.25 5.4 21.5 12 21.5S24 18.25 24 14V9 body
+  key x 0:0 .35:-1.5:sine .75:0:sine 1:0
+  ellipse 12 9 12 6.75 body
+  key x 0:0 .35:-1.5:sine .75:0:sine 1:0
+  path M7 8V5.5C7 4 9.25 3 12 3S17 4 17 5.5V8C17 9.5 14.75 10.5 12 10.5S7 9.5 7 8z full only=outline,duo w=.6
+  key x 0:0 .35:-1.5:sine .75:0:sine 1:0
+  path M7 8V5.5C7 4 9.25 3 12 3S17 4 17 5.5V8C17 9.5 14.75 10.5 12 10.5S7 9.5 7 8z hole only=filled w=0
+  key x 0:0 .35:-1.5:sine .75:0:sine 1:0
+  path M2.9 18.92L-2.5 20M2.9 18.92L-.5 24M2.9 18.92L4 25.5 line w=.8
+  key turn 0:0 .125:14 .25:0 .375:14 .5:0 .625:14 .75:0 1:0 about=2.9,18.92
+  key x 0:0 .35:-1.5:sine .75:0:sine 1:0
+  path M-6 14H-5.99M-7.5 20H-7.49M-5 25.5H-4.99 line w=1.4
+  key x 0:0 .5:2:sine 1:0:sine
 
 icon broom in=home tags=sweep,clean,dust fit=auto
   motion 1100
@@ -1877,12 +1885,23 @@ icon spigot in=home tags=tap,garden,hose,outdoor,valve fit=auto
   key wide 0:1 .15:.4:sine .3:1:sine .45:.4:sine .6:1:sine 1:1 about=9.5,4.4
 
 icon air-purifier in=home tags=clean,filter,fresh,allergy,appliance fit=auto
-  motion 2000
-  path M7.25 5.25h7.5a1.75 1.75 0 1 0-1.6-2.45 line
-  play flow
-  rect 5.75 8.25 12.5 13.5 3.25 body
-  line 8.75 18.25 10.75 16.25
-  path M15 11.5c.6 3.75-.75 6.25-3.1 6.25a2.65 2.65 0 0 1-2.65-2.65c0-2.35 2.25-3.35 5.75-3.6z full w=0
+  motion 3000
+  rect 6 -2 12 26 3 held
+  path M9 24V26.5M15 24V26.5 line held
+  path M9.5 10H14.5M9.5 14H14.5M9.5 18H14.5 cut held
+  dot 12 4 1.5 only=outline,duo held
+  circle 12 4 1.5 hole only=filled w=0 held
+  circle -3 9 1.4 full w=0
+  key x 0:0 .5:6:in .52:-1:hold .8:0:out 1:0
+  key fade 0:1 .4:1 .5:0 .6:0 .8:1 1:1
+  circle 1.5 14 1.4 full w=0
+  key x 0:0 .5:3:in .52:-2:hold .8:0:out 1:0
+  key fade 0:1 .4:1 .5:0 .6:0 .8:1 1:1
+  circle -3 19 1.4 full w=0
+  key x 0:0 .5:6:in .52:-1:hold .8:0:out 1:0
+  key fade 0:1 .4:1 .5:0 .6:0 .8:1 1:1
+  path M21.5 3C23.5 1 25 5 27 3S30.5 3 30.5 3M21.5 9C23.5 7 25 11 27 9S30.5 9 30.5 9 line
+  key x 0:0 .5:-1.5:sine 1:0:sine
 
 icon dehumidifier in=home tags=moisture,damp,dry,humidity,appliance fit=auto
   motion 1800
@@ -2065,14 +2084,14 @@ icon chopsticks in=food tags=asian,utensil,sushi,noodles,eating fit=auto
   key turn 0:0 .14:3:sine .28:0:sine .42:3:sine .58:0:sine 1:0 about=23.9,6.2
 
 icon waffle in=food tags=breakfast,belgian,butter,syrup,brunch fit=auto
-  motion 2600
-  circle 12 12 9.25
-  rect 6.4 6.4 2.75 2.75 .75 full w=0 repeat=3 step=4.225,0 stagger=.05
-  key scale 0:1 .08:.3:in .14:.3 .32:1.08:out .4:1:sine 1:1
-  rect 6.4 10.625 2.75 2.75 .75 full w=0 repeat=3 step=4.225,0 stagger=.05
-  key scale 0:1 .08:.3:in .24:.3 .42:1.08:out .5:1:sine 1:1
-  rect 6.4 14.85 2.75 2.75 .75 full w=0 repeat=3 step=4.225,0 stagger=.05
-  key scale 0:1 .08:.3:in .34:.3 .52:1.08:out .6:1:sine 1:1
+  motion 3000
+  circle 12 12 13 held
+  path M5.5 .74V23.26M12-1V25M18.5 .74V23.26M.74 5.5H23.26M-1 12H25M.74 18.5H23.26 cut held
+  path M9 12V17.5A1.75 1.75 0 0 0 12.5 17.5V12z full over only=outline,duo r=.5 w=.6 held
+  rect 6.5 7 11 7.5 1.5 full over only=outline,duo w=.4 turn=-10 about=12,10.75
+  key y 0:0 .3:1:sine .7:0:sine 1:0
+  rect 7.5 8.25 9 5.25 1.25 hole only=filled w=.6 turn=-10 about=12,10.75
+  key y 0:0 .3:1:sine .7:0:sine 1:0
 
 icon honey-dipper in=food tags=honey,stick,sweet,wooden,utensil fit=auto
   motion 2200

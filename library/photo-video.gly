@@ -36,37 +36,42 @@ icon rangefinder-camera in=media tags=retro,vintage,photo,analog
   circle 12 14 3.5 over
   key scale 0:1 .16:1 .28:.6:in .36:.6 .5:1:out 1:1 about=12,14
 
-icon twin-lens-camera in=media tags=tlr,vintage,medium-format,photo
+icon twin-lens-camera in=media tags=tlr,vintage,medium-format,photo fit=auto
   motion 2600
-  path M7.75 7.5L6.25 2.75H17.75L16.25 7.5 body r=.75
-  key tall 0:1 .16:.15:in .34:.15 .52:1.1:out .62:1:sine 1:1 about=12,7.5
-  rect 5.5 7.5 13 13.75 2
-  dot 12 11 1.4
-  circle 12 16.5 2.5
-  key scale 0:1 .68:1 .74:.5:in .8:.5 .9:1:out 1:1 about=12,16.5
+  path M6.5 6.5L5 1H19L17.5 6.5 body r=.5 held
+  rect 4.5 6.5 15 17 2 held
+  circle 12 11 2.4 held
+  circle 12 18.25 2.4
+  key scale 0:1 .3:1 .38:.5:in .46:.5 .6:1:out 1:1 about=12,18.25
+  dot 7.25 9.25 .9 held
+  dot 16.75 9.25 .9 held
+  path M19.5 14.5H22.5V11 line r=.4
+  key tall 0:1 .65:1 .75:-1:sine .9:1:sine 1:1 about=22.5,14.5
+  dot 22.5 10.75 1.2
+  key y 0:0 .65:0 .75:7.5:sine .9:0:sine 1:0
 
-icon bellows-camera in=media tags=view-camera,large-format,folding,vintage
+icon bellows-camera in=media tags=view-camera,large-format,folding,vintage fit=auto
   motion 2800
-  line 2.75 20.75 21.25 20.75
-  line 4.5 17.5 4.5 20.75 line
-  rect 2.75 4.5 3.5 13 1
-  poly 6.25 6 8 5.25 9.25 7 11 6.5 12.25 8.25 14.25 7.75 14.25 14.25 12.25 13.75 11 15.5 9.25 15 8 16.75 6.25 16
-  key wide 0:1 .25:.6:sine .42:.6 .7:1:sine 1:1 about=6.25,11
-  rect 14.25 6.25 2.75 9.5 1
-  key x 0:0 .25:-3.2:sine .42:-3.2 .7:0:sine 1:0
-  rect 17 8.75 3.25 4.5 1
-  key x 0:0 .25:-3.2:sine .42:-3.2 .7:0:sine 1:0
-  line 15.6 15.75 15.6 20.75 line
-  key x 0:0 .25:-3.2:sine .42:-3.2 .7:0:sine 1:0
+  rect 1.75 1.75 4 13 1 full held
+  path M5.75 4L17 5.75V10.75L5.75 12.5 body
+  key wide 0:1 .25:.65:sine .42:.65 .7:1:sine 1:1 about=5.75,8.25
+  path M9 4.5V12M12.5 5.05V11.45
+  key wide 0:1 .25:.65:sine .42:.65 .7:1:sine 1:1 about=5.75,8.25
+  rect 16 3.5 2.5 9.5 .6 full w=0
+  key x 0:0 .25:-3.6:sine .42:-3.6 .7:0:sine 1:0
+  rect 18.5 5.75 3.75 5 .75
+  key x 0:0 .25:-3.6:sine .42:-3.6 .7:0:sine 1:0
+  path M5 14.75H18.5M11.75 14.75V22.25M10.5 14.75L5 22.25M13 14.75L18.5 22.25 line held
 
-icon camcorder in=media tags=video,handycam,home-movie,record
+icon camcorder in=media tags=video,handycam,home-movie,record fit=auto
   motion 2600
-  path M7.5 6.75V4H13 line r=.75
-  rect 2.75 8.75 3.25 6 1
-  rect 6 6.75 8.75 10.25 2.25
-  line 8.75 10 11.75 10
-  rect 14.75 8 6.5 9 1.25
-  key wide 0:1 .16:.08:in .36:.08 .62:1.05:out .72:1:sine 1:1 about=14.75,12.5
+  rect 6.5 9 16.5 11.5 3 held
+  path M6.5 10.75L2 9.25V20.25L6.5 18.75 body r=.5 held
+  path M11 9V2.5A1.25 1.25 0 0 1 12.25 1.25H20.75A1.25 1.25 0 0 1 22 2.5V9.75 body
+  key tall 0:1 .16:.1:in .36:.1 .62:1.05:out .72:1:sine 1:1 about=17,9
+  line 10.5 15 15 15 held
+  dot 19 15 1.3
+  key fade 0:1 .1:1 .16:0 .62:0 .7:1 .8:.2 .9:1 1:1
 
 icon cinema-camera in=media tags=film,movie,professional,rig,shooting
   motion 2000
@@ -103,15 +108,13 @@ icon super8-camera in=media tags=cine-camera,8mm,vintage,home-movie
   line 9 14.25 9 17 line
   key turn 0:0 .15:-16:in .7:-16 .82:0:out 1:0 about=9,14.25
 
-icon camera-360 in=media tags=spherical,panorama,vr,surround
+icon camera-360 in=media tags=spherical,panorama,vr,surround fit=auto
   motion 2400
-  rect 8.25 2.75 7.5 18.5 3
-  circle 12 7 1.9
-  dot 12 15.5 1.4
-  path M8.25 9.25C4.9 10 2.75 11.1 2.75 12.5c0 1.4 2.1 2.5 5.5 3 line
-  play flow
-  path M15.75 15.5c3.4-.5 5.5-1.6 5.5-3 0-1.4-2.15-2.5-5.5-3.25 line
-  play flow delay=.3
+  use camera at=0,-3.5 scale=.72 held
+  path M4 13.5C-1 15.5-.5 19.25 5 20.75 9 21.75 13.5 21.75 17.5 21 line
+  key draw 0:1 .1:1 .11:0:hold .6:1:sine 1:1
+  path M20 13.5C23 14.75 24 16.5 22.5 18.5 line held
+  path M15 18L18 21 15.25 24 line held
 
 icon underwater-camera in=media tags=diving,waterproof,housing,photo
   motion 2200
@@ -145,12 +148,13 @@ icon live-view in=media tags=camera,lcd,screen,back,display
   dot 18.25 14.75 1.4
   play press by=.8
 
-icon camera-strap in=media tags=hanging,neck,tourist,carry
+icon camera-strap in=media tags=hanging,neck,tourist,carry fit=auto
   motion 2600
-  path M5.75 15C5.75 6.5 8.5 2.75 12 2.75S18.25 6.5 18.25 15 line
-  play swing by=9 about=12,2.75
-  use photo-video-cam at=0,10
-  play swing by=9 about=12,2.75
+  circle 12 3.5 3.75 held
+  path M1.5 23.5V16A5 5 0 0 1 6.5 11H17.5A5 5 0 0 1 22.5 16V23.5 line held
+  path M8 11L7.5 17M16 11L16.5 17 line held
+  use camera over at=0,8.5 scale=.6
+  key y 0:0 .15:-.9:throw .3:0:fall .42:-.5:throw .54:0:fall 1:0
 
 icon camera-bag in=media tags=case,gear,carry,shoulder
   motion 2600
@@ -214,20 +218,24 @@ icon monopod in=media tags=stick,camera-stand,support,stabilize
   rect 10.25 14.75 3.5 2.5 .75 full w=0
   key turn 0:0 .25:-7:sine .45:-7 .7:5:sine .88:0:sine 1:0 about=12,21
 
-icon flexible-tripod in=media tags=mini-tripod,bendy,camera-stand,travel
+icon flexible-tripod in=media tags=mini-tripod,bendy,camera-stand,travel fit=auto
   motion 2600
-  use photo-video-cam
-  key turn 0:0 .2:-10:sine .42:-10 .65:8:sine .85:0:sine 1:0 about=12,12
-  dot 10 13 1.2
-  dot 7.75 14.75 1.2
-  dot 6.75 17.5 1.2
-  dot 4.5 19.5 1.2
-  dot 14 13 1.2
-  dot 16.25 14.75 1.2
-  dot 17.25 17.5 1.2
-  dot 19.5 19.5 1.2
-  dot 12 15.25 1.2
-  dot 12 18.25 1.2
+  use photo-video-cam at=0,-2.5
+  key turn 0:0 .2:-9:sine .42:-9 .65:8:sine .85:0:sine 1:0 about=12,10
+  path M12 9.5V22 line held
+  path M12 9.5C8.5 10 7 12 7 15S5.5 20.5 2 20.5 line held
+  path M12 9.5C15.5 10 17 12 17 15S18.5 20.5 22 20.5 line held
+  dot 12 13 1.7 held
+  dot 12 17.25 1.7 held
+  dot 12 21.5 1.7 held
+  dot 8 11.75 1.7 held
+  dot 6.9 16 1.7 held
+  dot 5 19.75 1.7 held
+  dot 1.5 20.5 1.7 held
+  dot 16 11.75 1.7 held
+  dot 17.1 16 1.7 held
+  dot 19 19.75 1.7 held
+  dot 22.5 20.5 1.7 held
 
 icon ball-head in=media tags=tripod-head,mount,swivel,support
   motion 2800
@@ -276,16 +284,15 @@ icon lens-hood in=media tags=shade,petal,glare,camera
   path M14.75 8.25L21.5 6.25C20.5 8.25 19 10.5 19 13.25S20.5 18.25 21.5 20.25L14.75 18.25z full r=.75 w=0
   key x 0:0 .15:.7:sine .3:.7 .45:0:fall 1:0
 
-icon lens-filter in=media tags=polarizer,nd,glass,ring
+icon lens-filter in=media tags=polarizer,nd,glass,ring fit=auto
   motion 2800
-  circle 12 12 9.25
-  circle 12 12 6
-  line 12 6 12 18
-  key turn 0:45 .1:45 .5:135 .6:135 1:225 about=12,12
-  line 8.75 7.5 8.75 16.5
-  key turn 0:45 .1:45 .5:135 .6:135 1:225 about=12,12
-  line 15.25 7.5 15.25 16.5
-  key turn 0:45 .1:45 .5:135 .6:135 1:225 about=12,12
+  path M9.5 4.5H4A2 2 0 0 0 2 6.5V17.5A2 2 0 0 0 4 19.5H9.5 body held
+  ellipse 9.5 12 3 7.5 over held
+  line 5 8.5 5 15.5 held
+  ellipse 18.75 12 3.5 9 line w=1.6
+  key x 0:0 .3:-5 .55:-5 .85:0 1:0
+  path M17.75 8.75L19.5 6.75M17.75 14L20 11.25 line w=.8
+  key x 0:0 .3:-5 .55:-5 .85:0 1:0
 
 icon lens-flare in=media tags=sun,glare,light,optical
   motion 3000
@@ -337,23 +344,26 @@ icon portrait-mode in=media tags=depth,blur,bokeh,person
   dot 20.25 12.25 1
   dot 4 13 1
 
-icon lens-cleaning in=media tags=cloth,wipe,microfiber,polish
+icon lens-cleaning in=media tags=cloth,wipe,microfiber,polish fit=auto
   motion 2200
-  circle 10 10 7.25
-  arc 10 10 3.75 180 270 held
-  poly 11.25 13.25 19.75 10.5 21.25 19 13 21.25 over r=1.5
-  key x 0:0 .2:-2.5:sine .4:1:sine .6:-2.5:sine .8:0:sine 1:0
-  key y 0:0 .2:-1.5:sine .4:-.5:sine .6:-1.5:sine .8:0:sine 1:0
+  circle 5.75 13 4.5 held
+  circle 18.25 13 4.5 held
+  path M10.25 12C11 10.75 13 10.75 13.75 12M1.5 11.5L3 5.5M22.5 11.5L21 5.5 line held
+  path M13.5 15L20.5 12.5 25 19.5C22.5 20.5 22.5 22.5 20 22.5S17 24 15 23z full over r=1
+  key x 0:0 .2:-2:sine .4:1:sine .6:-2:sine .8:0:sine 1:0:sine
+  key y 0:0 .2:-1.5:sine .4:0:sine .6:-1.5:sine .8:0:sine 1:0:sine
+  path M10.5 1C10.75 3 11.25 3.5 13.25 3.75 11.25 4 10.75 4.5 10.5 6.5 10.25 4.5 9.75 4 7.75 3.75 9.75 3.5 10.25 3 10.5 1z full w=.4
+  play twinkle about=10.5,3.75
 
-icon telephoto-camera in=media tags=zoom-lens,long-lens,wildlife,sport,paparazzi
+icon telephoto-camera in=media tags=zoom-lens,long-lens,wildlife,sport,paparazzi fit=auto
   motion 2600
-  path M2.75 8.75a2 2 0 0 1 2-2V5.25a1 1 0 0 1 1-1H8a1 1 0 0 1 1 1V17.5a2 2 0 0 1-2 2H4.75a2 2 0 0 1-2-2z
-  rect 9 8.5 6.25 7.5 .75
-  key wide 0:1 .25:.6:sine .45:.6 .75:1:sine 1:1 about=9,12.25
-  line 12 10.75 12 13.75
-  key x 0:0 .25:-1.2:sine .45:-1.2 .75:0:sine 1:0
-  rect 15.25 6.75 6 11 1.25
-  key x 0:0 .25:-2.5:sine .45:-2.5 .75:0:sine 1:0
+  circle 5 7 3 full w=0 held
+  path M1 21.5V16.5A4 4 0 0 1 5 12.5L10 15.5 13 11 line r=1 w=1.6 held
+  rect 9.5 4 5 7 1 held
+  rect 10.5 1.75 3 2.25 .4 full w=0 held
+  path M14.5 5L19 4.75V10.25L14.5 10z body r=.3 held
+  path M19 4.25L25.5 2.75V12.25L19 10.75z body r=.5
+  key x 0:0 .25:-1.75:sine .45:-1.75 .75:0:sine 1:0
 
 icon focus-tracking in=media tags=autofocus,af,follow,target
   motion 2600
@@ -498,16 +508,18 @@ icon red-eye in=media tags=flash,pupil,glare,correction
   poly 20.25 1.75 16 6.75 18.75 6.75 18 10.75 22.25 5.5 19.5 5.5 full r=.3 w=0
   play flash
 
-icon speedlight in=media tags=flash,external,strobe,hot-shoe
+icon speedlight in=media tags=flash,external,strobe,hot-shoe fit=auto
   motion 2200
-  rect 4 2.75 16 6.75 1.75
-  key turn 0:0 .15:-12 .6:-12 .8:0 1:0 about=12,11
-  line 7 6.1 17 6.1
-  key turn 0:0 .15:-12 .6:-12 .8:0 1:0 about=12,11
-  key fade 0:1 .3:1 .34:.1:hold .46:1:out 1:1
-  rect 7 9.5 10 8.5 1.5
-  line 10 13.75 14 13.75
-  rect 9 18 6 3 .75 full w=0
+  rect 6.5 3.25 11 5.5 1.25 full held
+  rect 10 8.75 4 4 full w=0 held
+  path M1.5 14.75A2 2 0 0 1 3.5 12.75H20.5A2 2 0 0 1 22.5 14.75V22A2 2 0 0 1 20.5 24H3.5A2 2 0 0 1 1.5 22z held
+  circle 12 18.4 3 held
+  path M12 .25V-2.25 line
+  play radiate by=.5 about=12,5
+  path M4.75 1.5L2.75-.5 line
+  play radiate by=.5 about=12,5
+  path M19.25 1.5L21.25-.5 line
+  play radiate by=.5 about=12,5
 
 icon press-camera in=media tags=flash-bulb,vintage,newspaper,reporter
   motion 2200
@@ -574,16 +586,16 @@ icon burst-mode in=media tags=continuous,drive,sequence,shots
   line 21.25 8.5 21.25 15.5
   key fade 0:1 .1:1 .2:.2:out .4:1:sine 1:1
 
-icon straighten-photo in=media tags=level,horizon,rotate,align
+icon straighten-photo in=media tags=level,horizon,rotate,align fit=auto
   motion 2800
-  rect 4.25 3.25 15.5 12 2 turn=-9 about=12,9.25
-  key turn 0:0 .12:0 .35:9 .65:9 .85:0 1:0 about=12,9.25
-  path M4.25 12l4-3.25 3 2.25 3-2.5 5.5 4 turn=-9 about=12,9.25
-  key turn 0:0 .12:0 .35:9 .65:9 .85:0 1:0 about=12,9.25
-  line 12 18.5 12 21.5
-  key x 0:0 .12:0 .35:0 1:0
-  line 7.75 19.5 7.75 21.5 mirror=12
-  line 3.75 19.5 3.75 21.5 mirror=12
+  rect 3 7 15 12.5 1.75 turn=-14 about=10.5,13
+  key turn 0:0 .12:0 .35:14 .65:14 .85:0 1:0 about=10.5,13
+  path M3 16.5L7.5 12.25 11 15.5 13.5 13.25 18 17 turn=-14 about=10.5,13
+  key turn 0:0 .12:0 .35:14 .65:14 .85:0 1:0 about=10.5,13
+  dot 14 10.25 1.1 turn=-14 about=10.5,13
+  key turn 0:0 .12:0 .35:14 .65:14 .85:0 1:0 about=10.5,13
+  path M13 2.25C18 2 22 5.5 22.5 10.5 line held
+  path M19.5 8.25L22.5 11 25 7.75 line held
 
 icon letterbox in=media tags=widescreen,cinematic,black-bars,film
   motion 2800
@@ -815,31 +827,34 @@ icon photo-slide in=media tags=transparency,mount,35mm,diapositive
   path M8.25 14.75l2-2.5 1.75 1.5 1.25-1 2.5 2z body full only=filled r=.3 w=0
   dot 17.25 5.75 .8
 
-icon slide-projector in=media tags=carousel,slideshow,vintage,projection
-  motion 2600
-  rect 2.75 12 15.25 7.75 2
-  rect 18 13.5 3.25 4.5 .75
-  rect 3.75 7.25 13.25 4.75 1
-  line 4 12 17 12 cut only=filled
-  line 8.15 7.25 8.15 12 only=outline
-  line 8.15 7.25 8.15 12 only=duo
-  line 12.6 7.25 12.6 12 only=outline
-  line 12.6 7.25 12.6 12 only=duo
-  rect 9 4 2.75 3.25 .5 full w=0 inside=0,0,24,7.25
-  key y 0:0 .2:0 .4:3.5:in .55:3.5 .75:0:out 1:0
-  line 6 15.75 10 15.75
+icon slide-projector in=media tags=carousel,slideshow,vintage,projection fit=auto
+  motion 2800
+  rect -5 14 13 8 1.5 held
+  path M-4 14V9.5A1 1 0 0 1-3 8.5H6A1 1 0 0 1 7 9.5V14z full w=.4 held
+  path M-1 8.5V5M1.5 8.5V5M4 8.5V5 line
+  key y 0:0 .15:0 .3:1.5:in .5:0:out 1:0
+  rect 8 15.75 3 4.5 .5 full w=.3 held
+  path M14 16.5L17 14.5M14 19.5L17 21.5 line
+  key fade 0:1 .25:1 .3:.1:hold .45:1 1:1
+  rect 20 5 12 19 1 held
+  path M20 20L24.5 14 28 18 29.5 16.5 32 19 cut r=.4 held
+  dot 28.25 10 1.4 only=outline,duo held
+  circle 28.25 10 1.4 hole only=filled w=0 held
 
-icon darkroom-tray in=media tags=develop,chemicals,print,bath
-  motion 3000
-  path M2.75 11.5h18.5l-1.75 7.75a2 2 0 0 1-2 1.5H6.5a2 2 0 0 1-2-1.5z r=.75
-  key turn 0:0 .25:-3:sine .75:3:sine 1:0:sine about=12,20.75
-  path M6 15.75c1.5-1 2.5-1 4 0s2.5 1 4 0 2.5-1 4 0
-  key x 0:0 .3:-.75:sine .8:.75:sine 1:0:sine
-  key turn 0:0 .25:-3:sine .75:3:sine 1:0:sine about=12,20.75
-  poly 9 8.25 7.5 3.25 15 1.75 16.5 6.75 line r=.75
-  key turn 0:0 .25:-3:sine .75:3:sine 1:0:sine about=12,20.75
-  dot 12 5 1.2
-  key turn 0:0 .25:-3:sine .75:3:sine 1:0:sine about=12,20.75
+icon darkroom-tray in=media tags=develop,chemicals,print,bath fit=auto
+  motion 2600
+  line 1.5 1 22.5 1 line held
+  rect 6 2 12 11 1.25
+  play swing by=4 about=12,1
+  path M6 10.5L9.75 6.75 12.5 9.5 14.5 7.75 18 11 r=.4
+  play swing by=4 about=12,1
+  rect 11 -.75 2 4.25 .5 full w=0
+  play swing by=4 about=12,1
+  path M8.5 15V16 line
+  play drip by=4
+  path M15 15V16 line
+  play drip by=4 delay=.45
+  path M1 18.5H23L21.5 23A1.5 1.5 0 0 1 20 24H4A1.5 1.5 0 0 1 2.5 23z r=.5 held
 
 icon enlarger in=media tags=darkroom,print,photography,projection
   motion 2800
@@ -860,26 +875,22 @@ icon developing-tank in=media tags=film,darkroom,agitate,chemistry
   rect 7.5 2.75 9 4.5 1.25 full
   path M5 12.500c2.300-1.250 4.700-1.250 7 0s4.700 1.250 7 0
 
-icon photo-booth in=media tags=curtain,passport,instant,party
+icon photo-booth in=media tags=curtain,passport,instant,party fit=auto
   motion 2800
-  rect 3.25 2.75 17.5 18.5 2
-  line 3.25 7 20.75 7
-  rect 11.5 7 9.25 9.75 .5 only=outline
-  key wide 0:1 .2:.45 .5:.45 .75:1 1:1 about=20.75,7
-  rect 11.5 7 9.25 9.75 .5 only=duo
-  key wide 0:1 .2:.45 .5:.45 .75:1 1:1 about=20.75,7
-  line 14.6 7 14.6 16.75 only=outline
-  key x 0:0 .2:3.4 .5:3.4 .75:0 1:0
-  line 14.6 7 14.6 16.75 only=duo
-  key x 0:0 .2:3.4 .5:3.4 .75:0 1:0
-  line 17.7 7 17.7 16.75 only=outline
-  key x 0:0 .2:1.7 .5:1.7 .75:0 1:0
-  line 17.7 7 17.7 16.75 only=duo
-  key x 0:0 .2:1.7 .5:1.7 .75:0 1:0
-  path M11.5 7V16.75H20.75M14.6 7V16.75M17.7 7V16.75 cut only=filled
-  key x 0:0 .2:1 .5:1 .75:0 1:0
-  circle 7.4 11 1.6 full w=0
-  key scale 0:1 .25:1 .32:.5:in .42:1:out 1:1 about=7.4,11
+  path M-3 25V0A1.5 1.5 0 0 1-1.5-1.5H14.5A1.5 1.5 0 0 1 16 0V25z held
+  path M-3 3H16 cut held
+  circle 9.5 8 2.1 full only=outline,duo w=0 held
+  circle 9.5 8 2.1 hole only=filled w=0 held
+  path M6 16V14A2.5 2.5 0 0 1 8.5 11.5H10.5A2.5 2.5 0 0 1 13 14V16z full only=outline,duo w=0 held
+  path M6 16V14A2.5 2.5 0 0 1 8.5 11.5H10.5A2.5 2.5 0 0 1 13 14V16z hole only=filled w=0 held
+  path M2.5 3C3.5 9 2 15 3 20H-3 cut held
+  path M9.5 19V25 cut held
+  rect 20 -1.5 9 26.5 1 inside=18,-1.5,34,30
+  key y 0:0 .1:-28:hold .55:0:out 1:0
+  path M20 7.35H29M20 16.15H29 cut inside=18,-1.5,34,30
+  key y 0:0 .1:-28:hold .55:0:out 1:0
+  path M24.5 2.9H24.51M24.5 11.75H24.51M24.5 20.6H24.51 cut w=1.7 inside=18,-1.5,34,30
+  key y 0:0 .1:-28:hold .55:0:out 1:0
 
 icon live-photo in=media tags=motion,moving,capture,moment
   motion 2400
@@ -942,16 +953,16 @@ icon zoetrope in=media tags=animation,drum,optical-toy,spin
   key x 0:0 .167:2.5 .168:-12.5:hold 1:0 ease=linear
   key fade 0:1 .08:1 .15:0 .18:0 .25:1 1:1 ease=linear
 
-icon video-timeline in=media tags=editing,tracks,clips,playhead
+icon video-timeline in=media tags=editing,tracks,clips,playhead fit=auto
   motion 3200
-  rect 2.75 8 6 4.5 1.25
-  rect 15.25 8 6 4.5 1.25
-  rect 4.75 15.75 4 4.5 1.25 full
-  rect 15.25 15.75 3.75 4.5 1.25 full
-  line 12 5 12 21.5 over
-  key x 0:0 .3:-4:sine .7:4:sine .92:0:sine 1:0
-  poly 9.75 2.5 14.25 2.5 14.25 4.25 12 6.25 9.75 4.25 full r=.4 w=0
-  key x 0:0 .3:-4:sine .7:4:sine .92:0:sine 1:0
+  rect 4 .5 16 10.5 2 held
+  path M10.25 3.25L15 5.75 10.25 8.25z full r=.5 w=.4 held
+  rect .5 17 5 6.5 1 full w=0 held
+  rect 11.5 17 12 6.5 1 full w=0 held
+  line 8.5 14.5 8.5 25.5 over
+  key x 0:0 .35:12:sine .5:12 .85:0:sine 1:0
+  poly 6.25 12.5 10.75 12.5 8.5 15.75 full r=.4 w=.5
+  key x 0:0 .35:12:sine .5:12 .85:0:sine 1:0
 
 icon split-clip in=media tags=cut,razor,editing,divide
   motion 2200
@@ -963,18 +974,17 @@ icon split-clip in=media tags=cut,razor,editing,divide
   key draw 0:1 .08:0:hold .3:1:in 1:1
   poly 9.5 2.5 14.5 2.5 12 6 full r=.5 w=0
 
-icon trim-clip in=media tags=shorten,handles,editing,duration
+icon trim-clip in=media tags=shorten,handles,editing,duration fit=auto
   motion 2800
-  rect 2.75 6.5 18.5 11 2 only=outline
-  key wide 0:1 .25:.72 .5:.72 .75:1 1:1 about=12,12
-  rect 2.75 6.5 18.5 11 2 only=duo
-  key wide 0:1 .25:.72 .5:.72 .75:1 1:1 about=12,12
-  rect 2.75 6.5 4 11 1.5 full w=0
-  key x 0:0 .25:2.6 .5:2.6 .75:0 1:0
-  rect 17.25 6.5 4 11 1.5 full w=0
-  key x 0:0 .25:-2.6 .5:-2.6 .75:0 1:0
-  rect 8.5 6.5 7 11 .5 full only=filled w=0
-  key wide 0:1 .25:.4 .5:.4 .75:1 1:1 about=12,12
+  rect 4 3 20 18 1.5 held
+  path M8.5 6.75H9M14 6.75H14.5M19 6.75H19.5M8.5 17.25H9M14 17.25H14.5M19 17.25H19.5 cut held
+  path M12 9.5L17 12 12 14.5z full only=outline,duo r=.4 w=.4 held
+  path M12 9.5L17 12 12 14.5z hole only=filled r=.4 w=0 held
+  path M4 0V24M24 0V24 line w=1.7 held
+  path M-7 12H-1M-3.5 9L-.5 12-3.5 15 line
+  key x 0:0 .3:-.9:sine .55:.4:in .8:0:out 1:0
+  path M35 12H29M31.5 9L28.5 12 31.5 15 line
+  key x 0:0 .3:.9:sine .55:-.4:in .8:0:out 1:0
 
 icon keyframe in=media tags=animation,easing,diamond,motion
   motion 2600
@@ -1004,17 +1014,17 @@ icon visual-effects in=media tags=vfx,special-effects,film,magic
   key scale 0:1 .2:.4:in .4:1.2:out .55:1:sine 1:1 about=12,12
   key turn 0:0 .2:0 .45:90:out 1:90 about=12,12
 
-icon color-grading in=media tags=color-wheels,correction,trackball,film
+icon color-grading in=media tags=color-wheels,correction,trackball,film fit=auto
   motion 3000
-  circle 7 7.5 4.25
-  circle 17 7.5 4.25
-  circle 12 16.75 4.25
-  dot 7 6 1.2
-  key turn 0:0 .15:0 .35:120 .85:120 1:0 about=7,7.5
-  dot 18.3 8.25 1.2
-  key turn 0:0 .3:0 .5:-120 .85:-120 1:0 about=17,7.5
-  dot 10.7 17.5 1.2
-  key turn 0:0 .45:0 .65:140 .85:140 1:0 about=12,16.75
+  rect 1.5 3 21 18 2 held
+  rect 3.5 5 1.75 2 .3 full w=0 repeat=4 step=0,4 held
+  rect 18.75 5 1.75 2 .3 full w=0 repeat=4 step=0,4 held
+  circle 12 12 4.75 only=outline,duo
+  path M12 7.25A4.75 4.75 0 0 1 12 16.75z full only=outline,duo w=0
+  key turn 0:0 .1:0 .45:180 .6:180 .95:360 1:360 about=12,12
+  path M12 6.75A5.25 5.25 0 0 1 12 17.25z hole only=filled w=0
+  key turn 0:0 .1:0 .45:180 .6:180 .95:360 1:360 about=12,12
+  circle 12 12 5 cut only=filled
 
 icon video-editor in=media tags=editing,software,timeline,monitor
   motion 2800
@@ -1027,15 +1037,19 @@ icon video-editor in=media tags=editing,software,timeline,monitor
   line 12 17.25 12 21.25
   line 8 21.25 16 21.25
 
-icon jog-wheel in=media tags=shuttle,editing,controller,scrub
+icon jog-wheel in=media tags=shuttle,editing,controller,scrub fit=auto
   motion 3000
-  rect 3.25 2.75 17.5 18.5 2.5
-  dot 7.25 6 1.1
-  dot 12 6 1.1
-  dot 16.75 6 1.1
-  circle 12 14 4.75
-  dot 12 11.75 1.2
-  key turn 0:0 .4:200 .5:200 .75:-40 .9:0 1:0 about=12,14
+  circle 12 8 7.5 held
+  dot 12 4.5 1.7
+  key turn 0:0 .35:110 .45:110 .75:-60 .9:0:sine 1:0 about=12,8
+  path M5.5 19V24.5L1.5 21.75z full r=.5 w=.6
+  key x 0:0 .5:0 .65:-.9:sine .85:0:sine 1:0
+  path M10.25 19V24.5L6.25 21.75z full r=.5 w=.6
+  key x 0:0 .5:0 .65:-.9:sine .85:0:sine 1:0
+  path M13.75 19V24.5L17.75 21.75z full r=.5 w=.6
+  key x 0:0 .15:.9:sine .35:.9 .5:0:sine 1:0
+  path M18.5 19V24.5L22.5 21.75z full r=.5 w=.6
+  key x 0:0 .15:.9:sine .35:.9 .5:0:sine 1:0
 
 icon screenplay in=media tags=script,dialogue,film,writing
   motion 3000
@@ -1049,28 +1063,23 @@ icon screenplay in=media tags=script,dialogue,film,writing
   line 8.5 16.5 14 16.5
   key draw 0:1 .06:2:in .45:0:hold .6:1:linear 1:1
 
-icon test-pattern in=media tags=color-bars,tv,calibration,broadcast
-  motion 2000
-  rect 2.75 4 18.5 16 2.25
-  line 2.75 14.75 21.25 14.75
-  rect 6.45 4 3.7 10.75 full only=outline w=0
-  key fade 0:1 .1:.3:hold .2:1:hold 1:1
-  rect 6.45 4 3.7 10.75 full only=duo w=0
-  key fade 0:1 .1:.3:hold .2:1:hold 1:1
-  rect 13.85 4 3.7 10.75 full only=outline w=0
-  key fade 0:1 .2:.3:hold .3:1:hold 1:1
-  rect 13.85 4 3.7 10.75 full only=duo w=0
-  key fade 0:1 .2:.3:hold .3:1:hold 1:1
-  rect 10.15 14.75 3.7 5.25 full only=outline w=0
-  key fade 0:1 .3:.3:hold .4:1:hold 1:1
-  rect 10.15 14.75 3.7 5.25 full only=duo w=0
-  key fade 0:1 .3:.3:hold .4:1:hold 1:1
-  rect 6.45 2 3.7 12.75 hole only=filled w=0
-  key fade 0:1 .1:.3:hold .2:1:hold 1:1
-  rect 13.85 2 3.7 12.75 hole only=filled w=0
-  key fade 0:1 .2:.3:hold .3:1:hold 1:1
-  rect 10.15 14.75 3.7 7 hole only=filled w=0
-  key fade 0:1 .3:.3:hold .4:1:hold 1:1
+icon test-pattern in=media tags=color-bars,tv,calibration,broadcast fit=auto
+  motion 2400
+  rect -3 0 30 22 2 held
+  path M12 22V25M6.5 25H17.5 line held
+  path M-3 14H27 cut held
+  rect 1.5 0 5 14 full only=outline,duo w=0 held
+  rect 11 0 4 14 full only=outline,duo w=0 held
+  rect 19.5 0 4 14 full only=outline,duo w=0 held
+  path M4 0V14M12 0V14M20 0V14 cut only=filled w=1.6 held
+  rect 0 16.25 3.5 2.75 .4 full only=outline,duo w=0
+  key fade 0:1 .2:.2:hold .4:1:hold 1:1
+  rect 7 16.25 10 2.5 .4 full only=outline,duo w=0
+  key fade 0:1 .4:.2:hold .6:1:hold 1:1
+  rect 20.5 16.25 3.5 2.75 .4 full only=outline,duo w=0
+  key fade 0:1 .6:.2:hold .8:1:hold 1:1
+  rect 7 17 10 1.75 .4 hole only=filled w=0
+  key fade 0:1 .4:.2:hold .6:1:hold 1:1
 
 icon closed-captions in=media tags=cc,subtitles,accessibility,text
   motion 2200
@@ -1247,17 +1256,18 @@ icon reel-projector in=media tags=cinema,film,movie,vintage
   line 5 17.5 2.75 18.75
   play blink
 
-icon softbox in=media tags=studio-light,diffuser,strobe,portrait-light
+icon softbox in=media tags=studio-light,diffuser,strobe,portrait-light fit=auto
   motion 2400
-  rect 3.75 2.75 16.5 13.5 1.5
-  line 4.25 3.25 9.25 7.5
-  line 19.75 3.25 14.75 7.5
-  line 4.25 15.75 9.25 11.5
-  line 19.75 15.75 14.75 11.5
-  rect 9.25 7.5 5.5 4 .75 full w=0
-  key scale 0:1 .15:1 .2:1.45:out .5:1:out 1:1 about=12,9.5
-  line 12 16.25 12 21.25
-  line 8 21.25 16 21.25
+  poly 7 .75 17 2.5 17 14.5 7 16.25 r=.75 held
+  path M17 3L22 6.5V10.5L17 14 body r=.4 held
+  rect 22 6 4 5 .75 full held
+  path M24 11V23M24 17.5L19 23M24 17.5L29 23 line held
+  line 3.5 8.5 .5 8.5 line
+  play radiate by=.6 about=12,8.5
+  line 3.75 4.25 1 3 line
+  play radiate by=.6 about=12,8.5 delay=.12
+  line 3.75 12.75 1 14 line
+  play radiate by=.6 about=12,8.5 delay=.12
 
 icon photo-umbrella in=media tags=studio,bounce,lighting,diffuser
   motion 2200
@@ -1271,13 +1281,18 @@ icon photo-umbrella in=media tags=studio,bounce,lighting,diffuser
   line 12 14.5 14.5 15.75
   play flash
 
-icon photo-reflector in=media tags=bounce,disc,light,fill
+icon photo-reflector in=media tags=bounce,disc,light,fill fit=auto
   motion 2400
-  ellipse 15.5 14 4 7.75 turn=35 about=15.5,14
-  path M3 3L9.25 9.25 line
-  key draw 0:0 .3:1:linear .8:1 1:2:in
-  path M9.75 13L3.5 15M6 11.5L3.25 15 6.5 17.25 line held
-  key draw 0:0 .3:0 .6:1:out .8:1 1:2:in
+  circle 5.5 14.5 2.75 held
+  path M.75 24V23A3.25 3.25 0 0 1 4 19.75H7A3.25 3.25 0 0 1 10.25 23V24 line held
+  ellipse 20 16.5 3.25 8 turn=20 about=20,16.5 held
+  circle 9 3 2.25 full w=0 held
+  path M9-2V-1.5M4 3H4.5M5.5-.5L5.85-.15M12.5-.5L12.15-.15M5.5 6.5L5.85 6.15 line held
+  path M12.25 6.25L18 13 line
+  key draw 0:0 .25:1:linear .85:1 1:2:in
+  path M16.75 16.5L11.5 15.5 line apart
+  key draw 0:0 .25:0 .5:1:out .85:1 1:2:in
+  path M13.75 13.25L11.25 15.45 12.75 18.5 line held
 
 icon studio-light in=media tags=fresnel,barn-doors,film-set,lamp
   motion 2800
@@ -1300,14 +1315,19 @@ icon c-stand in=media tags=grip,flag,arm,film-set
   key turn 0:0 .25:-10:sine .5:6:sine .75:0:sine 1:0 about=7.5,5.5
   dot 7.5 5.5 1.7
 
-icon boom-pole in=media tags=microphone,film-sound,windshield,location
+icon boom-pole in=media tags=microphone,film-sound,windshield,location fit=auto
   motion 2800
-  rect 2.5 4.5 11 5.5 2.75 turn=25 about=8,7.25
-  key turn 0:0 .25:-3:sine .5:5:sine .75:0:sine 1:0 about=20,20
-  line 11 11 20 20 line
-  key turn 0:0 .25:-3:sine .5:5:sine .75:0:sine 1:0 about=20,20
-  line 16.5 16.5 20 20 line w=2
-  key turn 0:0 .25:-3:sine .5:5:sine .75:0:sine 1:0 about=20,20
+  circle 23 5.5 2 full w=0 held
+  path M23 11V16.5 line w=2 held
+  path M23 16.5L20.75 24M23 16.5L25.25 24 line w=1.3 held
+  path M23 11.25L17.5 7.5 17 .9M23 11.25L28.5 7.5 29-1.5 line r=.5 w=1.3 held
+  path M31.5-2L4 3.5V5 line r=.5 held
+  rect 1.75 4.5 4.5 7.5 2.25 full w=.3
+  play swing by=8 about=4,4
+  path M-2 6V10.5M10 6V10.5 line
+  key fade 0:1 .3:.2:sine .6:1:sine 1:1
+  circle 4 17 2.5 full w=0 held
+  path M-1 25V24A3 3 0 0 1 2 21H6A3 3 0 0 1 9 24V25z full w=.3 held
 
 icon teleprompter in=media tags=autocue,script,speech,news
   motion 3000
@@ -1347,20 +1367,17 @@ icon field-monitor in=media tags=camera-screen,on-set,preview,external
   line 12 14.75 12 18
   rect 8 17.75 8 3.5 1 full w=0
 
-icon fog-machine in=media tags=smoke,haze,film-set,effects
+icon fog-machine in=media tags=smoke,haze,film-set,effects fit=auto
   motion 3000
-  rect 11.5 12 10 7.5 2 held
-  path M14 12V10a1.5 1.5 0 0 1 1.5-1.5h2A1.5 1.5 0 0 1 19 10v2 line held
-  rect 8.75 14.25 3 3 .5 full w=0 held
-  line 14 21.25 14 19.5 held
-  line 19 21.25 19 19.5 held
-  dot 17.75 15.75 1.3 held
-  path M4 11.25a2.5 2.5 0 0 1 0-5 3.5 3.5 0 0 1 6.75-1 2.75 2.75 0 0 1 .25 5.5z
-  key scale 0:.85 .5:1.05:sine 1:.85:sine about=7.25,8.25
-  dot 5.5 15 1.4
-  key x 0:2 .45:-.75:out .46:2:hold 1:2
-  key y 0:.75 .45:-2:sine .46:.75:hold 1:.75
-  key fade 0:0 .08:1 .35:1 .45:0 1:0
+  rect 14.5 9.5 11 9 1.5 held
+  rect 17 6.75 6 2.75 .75 full held
+  path M16.5 18.5V21M23.5 18.5V21 line held
+  path M14.5 11.75L11.5 13V15.5L14.5 16.5z full r=.3 held
+  line 18.5 14 21.5 14 held
+  path M9.5 11.75A3.5 3.5 0 0 0 3 10.5 3.25 3.25 0 0 0 .75 16.25H8 line
+  key x 0:0 .5:-.75:sine 1:0:sine
+  path M1 20.75C3 19.25 5 19.25 7 20.75S11 22.25 13 20.75 line
+  key x 0:0 .5:-1:sine 1:0:sine delay=.1
 
 icon live-badge in=media tags=live,on-air,streaming,label
   motion 1800

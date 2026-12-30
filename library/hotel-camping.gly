@@ -24,31 +24,42 @@ icon roller-coaster in=travel tags=amusement-park,theme-park,ride,thrill,fairgro
   key y 0:0 .02:0 .04:.01 .06:.08 .08:.26 .1:.46 .12:.54 .173:.85 .227:2.05 .28:4.36 .333:7.68 .387:10.25 .44:6.65 .462:4.88 .483:4.5 .505:4.5 .527:4.5 .548:4.5 .57:4.5 .58:0:hold .6:0 .65:0 .7:0 .75:0 .8:0 .85:0 .9:0 1:0 ease=linear
   key turn 0:0 .02:0 .04:3.3 .06:12.9 .08:23.2 .1:30.9 .12:33.5 .173:43 .227:62.2 .28:74.3 .333:68.6 .387:-2.7 .44:-60.2 .462:-31.5 .483:0 .505:0 .527:0 .548:0 .57:0 .58:0:hold .6:0 .65:0 .7:0 .75:0 .8:0 .85:0 .9:0 1:0 ease=linear about=6.64,7.75
 
-icon loop-coaster in=travel tags=roller-coaster,loop,looping,theme-park,thrill-ride
-  motion 2800
-  path M2.25 17.25H12a7.25 7.25 0 1 1 .1 0H21.75 line
-  line 4.75 17.25 4.75 21.25 line
-  line 12 17.25 12 21.25 line
-  line 19.25 17.25 19.25 21.25 line
-  rect 10.35 12.3 3.3 3 .75 full w=0 turn=-85 about=12,10
-  key turn 0:0 .12:-45:sine .3:-150:throw .42:-200:linear .62:-405:fall .8:-360:sine 1:-360 about=12,10
-  rect 10.35 12.3 3.3 3 .75 full w=0 turn=-32 about=12,10
-  key turn 0:0 .12:-45:sine .3:-150:throw .42:-200:linear .62:-405:fall .8:-360:sine 1:-360 about=12,10
+icon loop-coaster in=travel tags=roller-coaster,loop,looping,theme-park,thrill-ride fit=auto
+  motion 3200
+  path M-10 6C-8 16-6 24 2 24 12 24 21.5 18 21.5 8.5A9.5 9.5 0 0 0 2.5 8.5C2.5 18 14 24 29 24 line held
+  path M-10 6V28M26 24V28M-13 28H30M5 23.8V28 line held
+  rect 9.75 .25 4.5 3 .75 full w=0 turn=-50 about=12,8.5
+  key turn 0:0 .25:40:sine .7:-40:sine 1:0:sine about=12,8.5
+  rect 9.75 .25 4.5 3 .75 full w=0
+  key turn 0:0 .25:40:sine .7:-40:sine 1:0:sine about=12,8.5
+  rect 9.75 .25 4.5 3 .75 full w=0 turn=50 about=12,8.5
+  key turn 0:0 .25:40:sine .7:-40:sine 1:0:sine about=12,8.5
+  circle 12 4.5 1.6 full w=0 turn=-50 about=12,8.5
+  key turn 0:0 .25:40:sine .7:-40:sine 1:0:sine about=12,8.5
+  circle 12 4.5 1.6 full w=0
+  key turn 0:0 .25:40:sine .7:-40:sine 1:0:sine about=12,8.5
+  circle 12 4.5 1.6 full w=0 turn=50 about=12,8.5
+  key turn 0:0 .25:40:sine .7:-40:sine 1:0:sine about=12,8.5
 
-icon drop-tower in=travel tags=free-fall,amusement-park,ride,thrill,gravity
-  motion 3400
-  rect 10.25 2.75 3.5 18.5 1 body
-  line 6 21.25 18 21.25 line
-  path M4.25 7.75H19.75V8.5a2.25 2.25 0 0 1-2.25 2.25H6.5A2.25 2.25 0 0 1 4.25 8.5z full over
-  key y 0:0 .12:0 .3:8.5:fall .38:6.4:throw .46:8.5:fall .55:8.5 .88:0:sine 1:0
-  line 6.5 10.5 6.5 13 line
-  key y 0:0 .12:0 .3:8.5:fall .38:6.4:throw .46:8.5:fall .55:8.5 .88:0:sine 1:0
-  line 17.5 10.5 17.5 13 line
-  key y 0:0 .12:0 .3:8.5:fall .38:6.4:throw .46:8.5:fall .55:8.5 .88:0:sine 1:0
-  circle 6.5 4.75 1.5 full w=0
-  key y 0:0 .12:0 .3:8.5:fall .38:6.4:throw .46:8.5:fall .55:8.5 .88:0:sine 1:0
-  circle 17.5 4.75 1.5 full w=0
-  key y 0:0 .12:0 .3:8.5:fall .38:6.4:throw .46:8.5:fall .55:8.5 .88:0:sine 1:0
+icon drop-tower in=travel tags=free-fall,amusement-park,ride,thrill,gravity fit=auto
+  motion 2800
+  path M9.5-9H14.5V26H9.5z r=.5 held
+  path M12-12V-9M4 26H20 line held
+  rect -4 5 32 3.5 1.25 full w=0
+  key y 0:0 .15:-4:sine .3:-4 .5:10:in .65:10 1:0
+  path M-1.5 3.5V6M4.5 3.5V6M19.5 3.5V6M25.5 3.5V6 line w=1.7
+  key y 0:0 .15:-4:sine .3:-4 .5:10:in .65:10 1:0
+  path M-1.5 8V13.5M4.5 8V13.5M19.5 8V13.5M25.5 8V13.5 line w=1.1
+  key y 0:0 .15:-4:sine .3:-4 .5:10:in .65:10 1:0
+  circle -1.5 -.5 2 full w=0
+  key y 0:0 .15:-4:sine .3:-4 .5:10:in .65:10 1:0
+  circle 4.5 -.5 2 full w=0
+  key y 0:0 .15:-4:sine .3:-4 .5:10:in .65:10 1:0
+  circle 19.5 -.5 2 full w=0
+  key y 0:0 .15:-4:sine .3:-4 .5:10:in .65:10 1:0
+  circle 25.5 -.5 2 full w=0
+  key y 0:0 .15:-4:sine .3:-4 .5:10:in .65:10 1:0
+  path M25 17V25M22 22L25 25 28 22 line held
 
 icon swing-ride in=travel tags=chair-swing,wave-swinger,carousel,amusement-park,fair
   motion 3600
@@ -80,17 +91,25 @@ icon bumper-car in=travel tags=dodgem,amusement-park,fairground,ride,bump
   rect 2.25 17 19.5 4.25 2.1 full w=0
   key x 0:0 .12:0 .3:-1.5:sine .42:1.25:fall .5:-.75:out .6:.25:sine .7:0:sine 1:0
 
-icon pirate-ship-ride in=travel tags=swinging-ship,viking-ship,amusement-park,fair,boat
+icon pirate-ship-ride in=travel tags=swinging-ship,viking-ship,amusement-park,fair,boat fit=auto
   motion 3200
-  line 12 2.75 5.5 21.25 line
-  line 12 2.75 18.5 21.25 line
-  line 3.5 21.25 20.5 21.25 line
-  path M3 7.25c.75 1.75 1.75 2.5 3.5 2.5h11c1.75 0 2.75-.75 3.5-2.5 0 5-2.75 8-9 8S3 12.25 3 7.25z body over
-  play swing by=24 about=12,2.75
-  circle 8.25 6.9 1.4 full w=0
-  play swing by=24 about=12,2.75
-  circle 15.75 6.9 1.4 full w=0
-  play swing by=24 about=12,2.75
+  path M12-10L-6 27M12-10L30 27M-9 27H33 line held
+  path M12-10L0 11M12-10L21 11 line turn=12 about=12,-10
+  key turn 0:0 .5:-24:sine 1:0:sine about=12,-10
+  path M-6 4C-2.5 4-1 7.5 0 11H23V7H29C29 14 26 20.5 20 20.5H5C-1.5 20.5-6 13-6 4z full only=outline,duo r=.5 w=.4 turn=12 about=12,-10
+  key turn 0:0 .5:-24:sine 1:0:sine about=12,-10
+  path M-6 4C-2.5 4-1 7.5 0 11H23V7H29C29 14 26 20.5 20 20.5H5C-1.5 20.5-6 13-6 4z full only=filled r=.5 w=.4 turn=12 about=12,-10
+  key turn 0:0 .5:-24:sine 1:0:sine about=12,-10
+  circle 9 9.6 2.2 full w=0 turn=12 about=12,-10
+  key turn 0:0 .5:-24:sine 1:0:sine about=12,-10
+  circle 14.5 9.6 2.2 full w=0 turn=12 about=12,-10
+  key turn 0:0 .5:-24:sine 1:0:sine about=12,-10
+  circle 6.5 15.5 1.4 hole w=0 turn=12 about=12,-10
+  key turn 0:0 .5:-24:sine 1:0:sine about=12,-10
+  circle 12 15.5 1.4 hole w=0 turn=12 about=12,-10
+  key turn 0:0 .5:-24:sine 1:0:sine about=12,-10
+  circle 17.5 15.5 1.4 hole w=0 turn=12 about=12,-10
+  key turn 0:0 .5:-24:sine 1:0:sine about=12,-10
 
 icon teacup-ride in=travel tags=spinning-cups,amusement-park,theme-park,fair,whirl
   motion 2800
@@ -488,16 +507,18 @@ icon overwater-bungalow in=travel tags=stilt-house,maldives,lagoon,resort,villa
   use hotel-camping-waves at=0,.5
   key x 0:0 .25:.8:sine .75:-.8:sine 1:0:sine
 
-icon beach-hut in=travel tags=changing-hut,cabin,seaside,bathing,shed
-  motion 2800
-  line 12 6.2 12 2 line
-  path M12 2L17 3.5 12 5z full r=.3 w=0
-  play sway by=8 about=12,3.5
-  path M6 11.5V21.25H18V11.5 body
-  path M12 6L20 11.5H4z body r=.75
-  path M9.5 21.25V15H14.5V21.25 r=.75
-  key wide 0:1 .15:1 .4:.35:sine .65:.35 .9:1:sine 1:1 about=9.5,17
-  line 3 21.25 21 21.25 line
+icon beach-hut in=travel tags=changing-hut,cabin,seaside,bathing,shed fit=auto
+  motion 3000
+  path M12-3L1.5 6V19.5H22.5V6z body r=.5 held
+  path M-1.5 8.5L12-3L25.5 8.5 line r=.4 w=1.2 held
+  path M1.5 9H22.5 cut held
+  circle 12 4 1.4 cut only=outline,duo w=.8 held
+  circle 12 4 1.75 hole only=filled w=0 held
+  path M8.75 19.5V12.5H15.25V19.5 cut r=.5 held
+  path M5.1 9V19.5M18.9 9V19.5 cut held
+  path M4 19.5V24M20 19.5V24M12 19.5V24 line held
+  path M-3 27.5C-1 25.75 1 25.75 3 27.5S7 29.25 9 27.5 13 25.75 15 27.5 19 29.25 21 27.5 25 25.75 27 27.5 line
+  key x 0:0 .3:-1.75:sine .7:1.75:sine 1:0:sine
 
 icon cabana in=travel tags=beach-tent,poolside,daybed,curtains,resort
   motion 3000
@@ -683,29 +704,44 @@ icon swim-between-flags in=travel tags=lifeguard-flags,safe-swimming,beach-safet
   path M7.5 18.5c1.5-1.25 3-1.25 4.5 0s3 1.25 4.5 0 line
   key x 0:0 .5:-1:sine 1:0:sine
 
-icon glass-bottom-boat in=travel tags=reef-tour,fish,excursion,snorkeling,sea
+icon glass-bottom-boat in=travel tags=reef-tour,fish,excursion,snorkeling,sea fit=auto
   motion 3200
-  circle 8.5 6.25 1.7 full w=0 held
-  circle 15.5 6.25 1.7 full w=0 held
-  path M4.75 9.5V2.75H19.25V9.5 line r=1.5
-  path M2.5 9.5H21.5L19.5 19.25a2 2 0 0 1-2 1.75h-11a2 2 0 0 1-2-1.75z body
-  rect 7 12.5 10 5.5 1.25
-  path M9.25 15.25c1-1.75 3-1.75 4 0l1.75-1.25v2.5l-1.75-1.25c-1 1.75-3 1.75-4 0z full w=0
-  key x 0:0 .25:1:sine .75:-1:sine 1:0:sine
+  circle 6 -4 2 full w=0
+  play float by=.6
+  circle 12 -4 2 full w=0
+  play float by=.6
+  circle 18 -4 2 full w=0
+  play float by=.6
+  path M3.75 3V1.25A2.25 2.25 0 0 1 8.25 1.25V3zM9.75 3V1.25A2.25 2.25 0 0 1 14.25 1.25V3zM15.75 3V1.25A2.25 2.25 0 0 1 20.25 1.25V3z full w=.2
+  play float by=.6
+  path M-3 3H27L23.5 12H.5z r=.75
+  play float by=.6
+  path M5 12V7.5H19V12 cut r=.5
+  play float by=.6
+  path M-7 8H-4M28 8H31 line held
+  path M2 18.5C4.25 16 7.5 16 9.5 18.25L12 16.5V21L9.5 19.5C7.5 21.5 4.25 21.5 2 18.5z full r=.4 w=.3
+  key x 0:0 .5:-1.5:sine 1:0:sine
+  path M12.5 24.5C14.75 22 18 22 20 24.25L22.5 22.5V27L20 25.5C18 27.5 14.75 27.5 12.5 24.5z full r=.4 w=.3
+  key x 0:0 .5:-2.5:sine 1:0:sine
+  path M26 28C24.5 25.5 27.5 24 26 21M-2 28C-3.5 25.5-.5 24-2 21 line held
 
 icon parasailing in=travel tags=parachute,watersport,tow-boat,beach,adventure fit=auto
-  motion 3000
-  path M2.75 8a7 6 0 0 1 14 0c-1.75-1-3-1-4.67 0-1.5-1-3-1-4.66 0-1.67-1-3-1-4.67 0z body
-  key turn 0:0 .25:5:sine .75:-5:sine 1:0:sine about=17,19
-  path M2.75 8L9.75 13.5L16.75 8 line
-  key turn 0:0 .25:5:sine .75:-5:sine 1:0:sine about=17,19
-  circle 9.75 13 1.7 full over w=0
-  key turn 0:0 .25:5:sine .75:-5:sine 1:0:sine about=17,19
-  path M9.75 14.5L10.25 17.25 9.25 20 line r=.5 w=1.4
-  key turn 0:0 .25:5:sine .75:-5:sine 1:0:sine about=17,19
-  line 10.1 16.25 17 18.5 line
-  key turn 0:0 .25:5:sine .75:-5:sine 1:0:sine about=17,19
-  path M14.5 17.25h7.25l-1.25 3.5h-5z full r=.75 w=0
+  motion 3400
+  path M-8 2C-8-5-2-9 5-9S18-5 18 2C15.5.25 12.5.25 9.5 2 6.5.25 3.5.25.5 2-2.5.25-5.5.25-8 2z r=.5
+  play sway by=4 about=24,26
+  path M-8 2L4 13M18 2L6 13 line
+  play sway by=4 about=24,26
+  path M.5 1.5C.5-2 1.5-4.5 3-6M9.5 1.5C9.5-2 8.5-4.5 7-6 cut
+  play sway by=4 about=24,26
+  circle 5 12 2 full w=0
+  play sway by=4 about=24,26
+  path M5 15.5V19.5L8 21 7.5 24 line r=.6 w=1.5
+  play sway by=4 about=24,26
+  line 6 17.5 21 23 line
+  play sway by=4 about=24,26
+  path M18 23.5H32L29.5 28H20z full r=.5 w=.5 held
+  path M24 23.5L25.5 20H28 line held
+  path M-8 29.5C-5.5 27.75-3 27.75-.5 29.5S4.5 31.25 7 29.5 12 27.75 14.5 29.5 19.5 31.25 22 29.5 27 27.75 29.5 29.5 34 31 34.5 30 line held
 
 icon pier in=travel tags=seaside,boardwalk,pavilion,coast,jetty
   motion 3600
@@ -801,17 +837,18 @@ icon bell-tent in=travel tags=glamping,canvas-tent,camping,pole,festival
   path M9 21.25L12 14.5L15 21.25
   key wide 0:1 .1:1 .35:.4:sine .6:.4 .85:1:sine 1:1 about=12,19
 
-icon tent-peg in=travel tags=stake,ground-peg,camping,guy-line,mallet
+icon tent-peg in=travel tags=stake,ground-peg,camping,guy-line,mallet fit=auto
   motion 1800
-  rect 9.5 2.75 5 8 1.25 full w=0
-  key turn 0:0 .4:32:sine .52:0:fall .58:6:throw .66:0:fall 1:0 about=2.75,8.5
-  line 2.75 6.75 9.5 6.75 line w=1.4
-  key turn 0:0 .4:32:sine .52:0:fall .58:6:throw .66:0:fall 1:0 about=2.75,8.5
-  line 12 13 12 21.25 line w=1.5
-  key y 0:0 .1:0 .4:-1.5:sine .52:-1.5 .56:0:fall 1:0
-  path M12 16.25L21.25 9.5 line held
-  line 5 18.25 9 18.25 line held
-  line 15 18.25 19 18.25 line held
+  path M-10 17L-1 0L8 17z r=.5 held
+  path M-1 10V17 line held
+  line -14 17 27 17 line held
+  path M-1 0L16.9 12.75 line held
+  line 16 9 19.5 24 line w=1.5 held
+  path M16.9 12.75L20 12V9.5 line w=1.2 held
+  path M20-1.5L31-4 line
+  key turn 0:0 .4:22:out .6:-4:in .7:0 1:0 about=31,-4
+  rect 12 -4.5 8 6 1 full w=.3 turn=-12 about=16,-1.5
+  key turn 0:0 .4:22:out .6:-4:in .7:0 1:0 about=31,-4
 
 icon tarp-shelter in=travel tags=bivouac,lean-to,camping,sleeping-out,bushcraft
   motion 2800
@@ -849,14 +886,14 @@ icon cool-box in=travel tags=cooler,ice-chest,esky,picnic,drinks
   path M4 9.5V18.5a2 2 0 0 0 2 2H18a2 2 0 0 0 2-2V9.5z body
   path M12 12.25V17.75M9.6 13.6L14.4 16.4M14.4 13.6L9.6 16.4
 
-icon headlamp in=travel tags=head-torch,light,hiking,night,camping
+icon headlamp in=travel tags=head-torch,light,hiking,night,camping fit=auto
   motion 2400
-  path M4.25 9.25C4.25 5.5 7.5 3 12 3S19.75 5.5 19.75 9.25 line
-  path M4.25 9.25C4.25 11 5.25 12.25 7 13M19.75 9.25C19.75 11 18.75 12.25 17 13 line
-  rect 7 9 10 7.25 2.25 body
-  circle 12 12.6 1.75 full w=0
-  path M12 19V21.25M7.5 18.75L6 20.5M16.5 18.75L18 20.5 line
-  key fade 0:1 .4:1 .44:0 .6:0 .64:1 1:1
+  path M4 25V20C1.25 17.75-.5 14.5-.5 10.5-.5 4.75 3.75.5 9.25.5S18.5 4.5 18.5 10L21 14.25H18.5V17.5A2.5 2.5 0 0 1 16 20H13.5V25 body r=.75 held
+  line -.2 9.2 18.4 7.5 line only=outline,duo w=1.4 held
+  line -1.5 9.35 18.4 7.5 cut only=filled held
+  rect 17 4.5 5 5.5 1 full w=.5 held
+  path M25.5 7.25H30.5M25 3.25L29.25 1M25 11.25L29.25 13.5 line
+  key fade 0:1 .1:1 .16:.15:hold .3:1 .36:.15:hold .5:1 1:1
 
 icon firewood in=travel tags=logs,campfire,wood-stack,bundle,fuel,log-pile
   motion 2400
@@ -869,18 +906,18 @@ icon firewood in=travel tags=logs,campfire,wood-stack,bundle,fuel,log-pile
   circle 12 7 1.4
   key y 0:0 .1:0 .28:-1.75:throw .46:0:fall .53:-.6:throw .6:0:fall 1:0
 
-icon matchbox in=travel tags=matches,fire,light,camping,strike
+icon matchbox in=travel tags=matches,fire,light,camping,strike fit=auto
   motion 2400
-  path M4.75 7.75H10.5M4.75 12H10.5M4.75 16.25H10.5 line w=.8 apart
-  key x 0:0 .12:0 .4:2.5:sine .65:2.5 .9:0:sine 1:0
-  circle 4.75 7.75 1.25 full w=0
-  key x 0:0 .12:0 .4:2.5:sine .65:2.5 .9:0:sine 1:0
-  circle 4.75 12 1.25 full w=0
-  key x 0:0 .12:0 .4:2.5:sine .65:2.5 .9:0:sine 1:0
-  circle 4.75 16.25 1.25 full w=0
-  key x 0:0 .12:0 .4:2.5:sine .65:2.5 .9:0:sine 1:0
-  rect 10.5 5 10.75 14 1.5 body over
-  line 13.75 5 13.75 19
+  path M11 6.5H26V20.5H11 line r=.75 apart
+  key x 0:0 .3:-2:sine .6:0:out 1:0
+  path M11 11H20M11 16H20 line apart
+  key x 0:0 .3:-2:sine .6:0:out 1:0
+  path M20.75 11H22M20.75 16H22 line w=1.7
+  key x 0:0 .3:-2:sine .6:0:out 1:0
+  rect -4 5 15 17 1 body held
+  path M-4 18.25H11 cut held
+  path M3.5 7.25C5.75 9.5 6.5 10.75 6.5 12A3 3 0 0 1 .5 12C.5 10.75 1.25 9.5 3.5 7.25z full only=outline,duo r=.3 w=.2 held
+  path M3.5 7.25C5.75 9.5 6.5 10.75 6.5 12A3 3 0 0 1 .5 12C.5 10.75 1.25 9.5 3.5 7.25z hole only=filled r=.3 w=0 held
 
 icon hiking-boot in=travel tags=walking-boot,trekking,trail,footwear,laces
   motion 1800
@@ -910,19 +947,19 @@ icon outhouse in=travel tags=latrine,toilet,pit-toilet,campsite,privy
   path M13.4 15.5a1.7 1.7 0 1 1-1.5-2.4 1.45 1.45 0 0 0 1.5 2.4z full w=0
   key wide 0:1 .15:1 .4:.4:sine .65:.4 .9:1:sine 1:1 about=8.75,16
 
-icon camp-shower in=travel tags=solar-shower,camping,water-bag,hanging,outdoor
-  motion 1500
-  path M9.5 5.5a2.5 2.5 0 0 1 5 0 line
-  rect 6 5.5 12 8.5 2.25 body
-  path M8.75 9.5c1.1-.9 2.1-.9 3.25 0s2.15.9 3.25 0 held
-  path M10.75 16.75H13.25 line w=2
-  line 12 14 12 16.75 line
-  path M9.5 19L9.25 21.25 line
-  play stream by=-.2,2.2
-  path M12 19V21.25 line
-  play stream by=0,2.2 delay=.4
-  path M14.5 19L14.75 21.25 line
-  play stream by=.2,2.2 delay=.7
+icon camp-shower in=travel tags=solar-shower,camping,water-bag,hanging,outdoor fit=auto
+  motion 1800
+  path M-2-7C5-9.5 14-9 26-11 line held
+  path M1-8C0-11 1-13 3.5-14 5-11.5 4-9 2-8zM20-10C18.5-12.5 19-15 21-16 23-14.5 23-12 21-10.25z full r=.3 w=.3 held
+  path M12-9.3V-6 line held
+  path M6-6H18V2A2 2 0 0 1 16 4H8A2 2 0 0 1 6 2z full r=.75 w=.4 held
+  path M12-4.5C13.25-2.75 14.5-1.75 14.5-.25A2.5 2.5 0 0 1 9.5-.25C9.5-1.75 10.75-2.75 12-4.5z hole r=.3 w=0 held
+  path M12 4V6M7.5 8.5A4.5 2.75 0 0 1 16.5 8.5z full r=.3 held
+  path M8 11.5V13.5M16 11.5V13.5M4.5 15.5V18M19.5 15.5V18 line
+  key y 0:0 .4:1.25 .45:-.5:hold 1:0
+  key fade 0:1 .4:0 .45:0 .8:1 1:1
+  circle 12 17 3 full w=0 held
+  path M3 28V26.5A5 5 0 0 1 8 21.5H16A5 5 0 0 1 21 26.5V28z full r=.5 w=.3 held
 
 icon ranger-hat in=travel tags=park-ranger,campaign-hat,scout,forest,uniform fit=auto
   motion 2400
@@ -944,14 +981,19 @@ icon tower-viewer in=travel tags=coin-binoculars,viewpoint,sightseeing,lookout,t
   line 12 15.5 12 21.25 line w=1.6
   line 7.75 21.25 16.25 21.25 line
 
-icon open-suitcase in=travel tags=packing,luggage,clothes,travel,unpack
-  motion 3000
-  path M4.5 12.5V5a2.25 2.25 0 0 1 2.25-2.25H17.25A2.25 2.25 0 0 1 19.5 5V12.5 body
-  key tall 0:1 .1:1 .35:.3:sine .55:.3 .8:1:sine 1:1 about=12,12.5
-  path M7.5 5.75L16.5 9.75M16.5 5.75L7.5 9.75
-  key tall 0:1 .1:1 .35:.3:sine .55:.3 .8:1:sine 1:1 about=12,12.5
-  rect 2.75 12.5 18.5 8 2 body
-  path M9.75 16.5H14.25
+icon open-suitcase in=travel tags=packing,luggage,clothes,travel,unpack fit=auto
+  motion 2800
+  rect -2 -7 28 12 2 held
+  path M-1.4-6.4L25.4 4.4M25.4-6.4L-1.4 4.4 line only=outline,duo held
+  path M2-4L22 2.5M22-4L2 2.5 cut only=filled held
+  rect -2 5 28 16 2 held
+  path M5 8.5L7 7.75H10L12 8.5 14.5 11 12.75 13 11.75 12.25V18.5H5.25V12.25L4.25 13 2.5 11z full only=outline,duo r=.4 w=.2
+  key y 0:0 .25:-1.5:sine .5:0:fall 1:0
+  path M5 8.5L7 7.75H10L12 8.5 14.5 11 12.75 13 11.75 12.25V18.5H5.25V12.25L4.25 13 2.5 11z hole only=filled r=.4 w=0
+  key y 0:0 .25:-1.5:sine .5:0:fall 1:0
+  path M16.5 8H22.75V18.5H20.75V12.5H18.5V18.5H16.5z full only=outline,duo r=.4 w=.2 held
+  path M16.5 8H22.75V18.5H20.75V12.5H18.5V18.5H16.5z hole only=filled r=.4 w=0 held
+  path M8 21V22.5A2 2 0 0 0 10 24.5H14A2 2 0 0 0 16 22.5V21 line held
 
 icon travel-adapter in=travel tags=plug,socket,power,voltage,international
   motion 2400
@@ -1150,17 +1192,23 @@ icon keycard-door in=travel tags=card-lock,hotel-door,electronic-lock,room-acces
   line 10.1 13 20.9 13 w=1.4
   key x 0:0 .1:0 .3:-1.25:sine .5:-1.25 .7:0:sine 1:0
 
-icon capsule-hotel in=travel tags=pod-hotel,sleeping-pod,japan,hostel,bunk
-  motion 3000
-  rect 2.5 2.75 13.25 8.25 2.75 held
-  rect 2.5 13 13.25 8.25 2.75 held
-  dot 6 7.75 1.4 held
-  path M8.5 9V7.75a1.75 1.75 0 0 1 1.75-1.75H11.5a1.75 1.75 0 0 1 1.75 1.75V9z full w=0
-  key tall 0:1 .25:1.3:sine .5:1:sine .75:1.3:sine 1:1:sine about=11,9
-  dot 6 18 1.4 held
-  path M8.5 19.25V18a1.75 1.75 0 0 1 1.75-1.75H11.5a1.75 1.75 0 0 1 1.75 1.75V19.25z full w=0
-  key tall 0:1.3 .25:1:sine .5:1.3:sine .75:1:sine 1:1.3:sine about=11,19.25
-  path M18.5 2.75V21.25M21.5 2.75V21.25M18.5 7H21.5M18.5 12H21.5M18.5 17H21.5 line held
+icon capsule-hotel in=travel tags=pod-hotel,sleeping-pod,japan,hostel,bunk fit=auto
+  motion 3200
+  rect -3 0 21 11.5 3 held
+  rect -3 11.5 21 11.5 3 held
+  circle 1.75 6 2 full only=outline,duo w=0 held
+  circle 1.75 17.5 2 full only=outline,duo w=0 held
+  circle 1.75 6 2 hole only=filled w=0 held
+  circle 1.75 17.5 2 hole only=filled w=0 held
+  path M5 8.25V6.5A2.5 2.5 0 0 1 7.5 4H11.5A3.5 3.5 0 0 1 15 7.5V8.25z full only=outline,duo r=.4 w=0
+  key tall 0:1 .5:1.2:sine 1:1:sine about=10,8.25
+  path M5 8.25V6.5A2.5 2.5 0 0 1 7.5 4H11.5A3.5 3.5 0 0 1 15 7.5V8.25z hole only=filled r=.4 w=0
+  key tall 0:1 .5:1.2:sine 1:1:sine about=10,8.25
+  path M5 19.75V18A2.5 2.5 0 0 1 7.5 15.5H11.5A3.5 3.5 0 0 1 15 19V19.75z full only=outline,duo r=.4 w=0
+  key tall 0:1 .5:1.2:sine 1:1:sine about=10,19.75 delay=.1
+  path M5 19.75V18A2.5 2.5 0 0 1 7.5 15.5H11.5A3.5 3.5 0 0 1 15 19V19.75z hole only=filled r=.4 w=0
+  key tall 0:1 .5:1.2:sine 1:1:sine about=10,19.75 delay=.1
+  path M21.5 3V23M26.5 3V23M21.5 7.5H26.5M21.5 12.75H26.5M21.5 18H26.5 line held
 
 icon camping-pod in=travel tags=glamping,wooden-pod,cabin,arch,eco-lodge
   motion 2800
@@ -1205,13 +1253,17 @@ icon handheld-gps in=travel tags=navigator,hiking,satellite,geocaching,trail
   dot 14.25 18.4
 
 icon hydration-pack in=travel tags=water-bladder,hiking,drinking-tube,trail-running,reservoir fit=auto
-  motion 2800
-  path M6 5H11.5C13.75 5 14.5 6.5 14.5 8.75V18.25a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8.75C3 6.5 3.75 5 6 5z body
-  rect 6 2.5 5.5 2.5 .75 full w=0
-  path M3 12.5c1.9-1.1 3.85-1.1 5.75 0s3.85 1.1 5.75 0
-  key y 0:0 .15:0 .55:3:sine .7:3 1:0:sine
-  path M14.5 18.25H15.5a3 3 0 0 0 3-3V8.25 line
-  rect 17 4.25 3 4.25 1 full w=0
+  motion 2600
+  path M4.5 1.5V0A2.5 2.5 0 0 1 7-2.5H9A2.5 2.5 0 0 1 11.5 0V1.5 line held
+  path M2 25A3 3 0 0 1-1 22V9A7.5 7.5 0 0 1 6.5 1.5H9.5A7.5 7.5 0 0 1 17 9V22A3 3 0 0 1 14 25z held
+  path M8 5.25C9.4 7.15 10.75 8.35 10.75 10A2.75 2.75 0 0 1 5.25 10C5.25 8.35 6.6 7.15 8 5.25z full only=outline,duo r=.3 w=.3 held
+  path M8 5.25C9.4 7.15 10.75 8.35 10.75 10A2.75 2.75 0 0 1 5.25 10C5.25 8.35 6.6 7.15 8 5.25z hole only=filled r=.3 w=0 held
+  path M3.5 25V18.5A2 2 0 0 1 5.5 16.5H10.5A2 2 0 0 1 12.5 18.5V25 cut held
+  path M15.5 4.5V-.5A3.5 3.5 0 0 1 22.5-.5V9 line held
+  rect 20.75 8.5 3.5 5 1 full w=.4 held
+  path M22.5 16.5C23.75 18.25 24.5 19.25 24.5 20.25A2 2 0 0 1 20.5 20.25C20.5 19.25 21.25 18.25 22.5 16.5z full r=.3 w=.3
+  key y 0:0 .4:2.5:in .42:-1.5:hold .7:0:out 1:0
+  key fade 0:1 .2:1 .4:0 .45:0 .65:1 1:1
 
 icon sleeping-mat in=travel tags=roll-mat,camping-mattress,foam-pad,bedroll,backpacking
   motion 3000
@@ -1220,15 +1272,17 @@ icon sleeping-mat in=travel tags=roll-mat,camping-mattress,foam-pad,bedroll,back
   key x 0:0 .1:0 .45:-2:sine .6:-2 .9:0:sine 1:0
   key turn 0:0 .1:0 .45:-24:sine .6:-24 .9:0:sine 1:0 about=9.5,12.75
 
-icon picnic-blanket in=travel tags=rug,checkered,park,outdoor-lunch,basket
-  motion 2800
-  path M6.75 6.5C7 3.75 9 2.5 12 2.5S17 3.75 17.25 6.5 line
-  key tall 0:1 .12:1 .35:.45:sine .6:.45 .85:1:sine 1:1 about=12,6.5
-  rect 4.75 6.5 14.5 2.5 1 full w=0
-  path M6.25 9H17.75L16.75 12.25H7.25z full r=.6 w=0
-  path M5.75 14.75H18.25L21.75 21.25H2.25z body r=.75
-  line 10 14.75 8.75 21.25
-  line 14 14.75 15.25 21.25
+icon picnic-blanket in=travel tags=rug,checkered,park,outdoor-lunch,basket fit=auto
+  motion 3000
+  path M2 13H22L30 27H-6z r=.5 held
+  path M7 13H12V17H5.8zM17 13H22L24.3 17H18.2zM-.3 17H5.8L4.2 21.5H-2.9zM12 17H18.2L19.8 21.5H12zM4.2 21.5H12V27H3zM19.8 21.5H26.9L30 27H21z full only=outline,duo w=0 held
+  path M5.8 17H12V21.5H4.2zM18.2 17H23.2L25.3 21.5H19.8zM-2.5 21.5H4.2L3 26.2H-5zM12 21.5H19.8L21 26.2H12z hole only=filled w=0 held
+  path M5 5C5-1 8-4.5 12-4.5S19-1 19 5 line
+  key y 0:0 .2:-2:out .4:0:in 1:0
+  path M3 5H21L19.5 14.5H4.5z body over r=1
+  key y 0:0 .2:-2:out .4:0:in 1:0
+  path M4 9.5H20M9 5.5L9.5 14M15 5.5L14.5 14 cut
+  key y 0:0 .2:-2:out .4:0:in 1:0
 
 icon night-camping in=travel tags=tent,moon,stars,overnight,sleep-outdoors
   motion 3000
@@ -1241,20 +1295,24 @@ icon night-camping in=travel tags=tent,moon,stars,overnight,sleep-outdoors
   play twinkle by=.4 delay=.4
   line 2.75 21 21.25 21 line
 
-icon high-striker in=travel tags=strength-tester,mallet,bell,fairground,carnival
-  motion 2600
-  circle 9.5 4.25 2 full w=0
-  key turn 0:0 .52:0 .56:12 .62:-10 .68:7 .74:-4 .8:0 1:0 about=9.5,1.75
-  rect 7.5 6 4 15.25 1 body
-  line 9.5 17 9.5 17.75
-  key y 0:0 .3:0 .52:-8.5:throw .8:0:fall 1:0
-  line 4 21.25 21.25 21.25 line
-  rect 13.5 18.75 5 1.75 .8 full w=0
-  key y 0:0 .28:0 .31:.6 .45:0 1:0
-  line 21 13.5 14.75 9.75 line
-  key turn 0:0 .2:18:sine .3:-34:fall .4:-28:throw .7:0:sine 1:0 about=21.25,13.5
-  rect 13 6.75 3 6 .75 full w=0 turn=31 about=14.5,9.75
-  key turn 0:0 .2:18:sine .3:-34:fall .4:-28:throw .7:0:sine 1:0 about=21.25,13.5
+icon high-striker in=travel tags=strength-tester,mallet,bell,fairground,carnival fit=auto
+  motion 3400
+  path M19-5V24M25-5V24 line held
+  path M18-5A4 4 0 0 1 26-5z full r=.4 w=.6
+  key turn 0:0 .5:0 .55:12 .62:-10 .7:6 .8:0 1:0 about=22,-9
+  rect 20.75 7 2.5 3 .5 full w=0
+  key y 0:0 .15:10:in .4:10 .52:-10:out .85:0:in 1:0
+  path M-5 24H28 line held
+  rect 11.5 20.5 5.5 3.5 1 full w=.4 held
+  circle 0 5.5 2.2 full w=0 held
+  path M0 10V16 line w=2 held
+  path M0 16L2.5 19.5V24M0 16L-2 20-3 24 line r=.5 w=1.2 held
+  path M0 9.75L4 7.5 line w=1.4
+  key turn 0:0 .25:-8 .4:78:in .6:78 .9:0 1:0 about=0,9.75
+  line 1.5 9.5 10 1.5 line
+  key turn 0:0 .25:-8 .4:78:in .6:78 .9:0 1:0 about=0,9.75
+  path M7.5-1L12.5 4.25 line w=2.2
+  key turn 0:0 .25:-8 .4:78:in .6:78 .9:0 1:0 about=0,9.75
 
 icon popcorn-cart in=travel tags=popcorn-machine,fair,cinema,snack-stand,carnival
   motion 1800
