@@ -85,12 +85,13 @@ icon chart-bump in=charts tags=ranking,position,race,standings,line
 
 icon chart-violin in=charts tags=distribution,density,box-plot,statistics,spread
   motion 2600
-  path M7 2.75C7 6.5 2.75 7.25 2.75 11.25C2.75 15.5 7 16 7 21.25C7 16 11.25 15.5 11.25 11.25C11.25 7.25 7 6.5 7 2.75z
-  key wide 0:1 .2:.6 .42:1.08 .56:1 1:1 ease=sine about=7,12
-  dot 7 11.25 1.25
-  path M17 4C17 8.5 14.5 8.25 14.5 10.5C14.5 12.25 13.25 13.25 13.25 15.25C13.25 18 17 18 17 20.5C17 18 20.75 18 20.75 15.25C20.75 13.25 19.5 12.25 19.5 10.5C19.5 8.25 17 8.5 17 4z
-  key wide 0:1 .2:.6 .42:1.08 .56:1 1:1 ease=sine about=17,12 delay=.1
-  dot 17 14.75 1.25
+  path M2.75 2.75V19A2.25 2.25 0 0 0 5 21.25H21.25 line held
+  path M9.25 2.75C9.25 6 6 7 6 10.5C6 14 9.25 14.5 9.25 18C9.25 14.5 12.5 14 12.5 10.5C12.5 7 9.25 6 9.25 2.75z body
+  key wide 0:1 .2:.6 .42:1.08 .56:1 1:1 ease=sine about=9.25,12
+  dot 9.25 10.5 1 held
+  path M18.25 5C18.25 8.5 15 10 15 13C15 16 18.25 15.75 18.25 18C18.25 15.75 21.5 16 21.5 13C21.5 10 18.25 8.5 18.25 5z body
+  key wide 0:1 .2:.6 .42:1.08 .56:1 1:1 ease=sine about=18.25,12 delay=.1
+  dot 18.25 13 1 held
 
 icon chart-ridgeline in=charts tags=joyplot,distribution,density,mountains,overlap
   motion 2600
@@ -270,9 +271,10 @@ icon chart-forecast in=charts tags=prediction,projection,future,estimate,outlook
 
 icon chart-confidence in=charts tags=band,uncertainty,interval,range,estimate
   motion 2800
-  path M2.75 14.5C8 14.5 12 9 21.25 3.75V20.25C12 20.25 8 18 2.75 18z r=1
-  key tall 0:1 .2:.7 .5:1.05 .65:1 1:1 ease=sine about=2.75,16
-  path M2.75 16.25C9 16.25 14 13.5 21.25 11.5
+  path M2.75 2.75V19A2.25 2.25 0 0 0 5 21.25H21.25 line held
+  path M6.5 11.5C10.5 11.5 12.5 5 21 2.75V13.5C14 14 11.5 17.5 6.5 17.5z body r=.6
+  key tall 0:1 .2:.7 .5:1.05 .65:1 1:1 ease=sine about=6.5,14.5
+  path M6.5 14.5C11.5 14.5 13.5 9 21 8.25
 
 icon chart-outlier in=charts tags=anomaly,exception,deviation,odd-one-out,scatter
   motion 2400
@@ -529,16 +531,20 @@ icon chart-dual-axis in=charts tags=two-scales,secondary-axis,compare,combo
   key fade 0:1 .88:1 1:0
 
 icon chart-legend in=charts tags=key,labels,series,colors,swatches
-  motion 2600
-  rect 3 3 4 4 1 full
-  key scale 0:1 .1:.6:sine .22:1:back 1:1
-  line 11 5 21 5
-  rect 3 10 4 4 1 line
-  key scale 0:1 .22:1 .32:.6:sine .44:1:back 1:1
-  line 11 12 18 12
-  dot 5 19 2
-  key scale 0:1 .44:1 .54:.6:sine .66:1:back 1:1
-  line 11 19 20 19
+  motion 2800
+  circle 7.25 12 5 line held
+  path M7.25 12V7A5 5 0 0 1 12.25 12z full
+  key x 0:0 .1:0 .2:.75:out .34:0:sine 1:0
+  key y 0:0 .1:0 .2:-.75:out .34:0:sine 1:0
+  rect 14.75 6.25 2.5 2.5 .5 full w=0
+  key scale 0:1 .1:1 .2:1.3:out .34:1:sine 1:1
+  line 19.5 7.5 21.5 7.5 line held
+  rect 14.75 10.75 2.5 2.5 .5 full w=0
+  key scale 0:1 .3:1 .4:1.3:out .54:1:sine 1:1
+  line 19.5 12 21.5 12 line held
+  rect 14.75 15.25 2.5 2.5 .5 full w=0
+  key scale 0:1 .5:1 .6:1.3:out .74:1:sine 1:1
+  line 19.5 16.5 21.5 16.5 line held
 
 icon chart-tooltip in=charts tags=hover,value,callout,data-point,label
   motion 2400
@@ -656,15 +662,22 @@ icon polar-grid in=charts tags=polar-coordinates,radial,angle,radius,plot
 
 icon log-scale in=charts tags=logarithm,axis,ruler,ticks,scale
   motion 2400
-  line 2.75 17 21.25 17
-  line 2.75 17 2.75 7
-  line 10.5 17 10.5 11.5
-  key draw 0:1 .15:.3 .42:1:out 1:1
-  line 15 17 15 11.5
-  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.07
-  line 18.25 17 18.25 11.5
-  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.14
-  line 21.25 17 21.25 7
+  path M3.5 2.75V21.25 line held
+  line 3.5 4.75 6 4.75 line held
+  line 3.5 12 6 12 line held
+  line 3.5 19.25 6 19.25 line held
+  line 9.25 2.75 9.25 6.75 line
+  key y 0:0 .5:0 .58:-.75:out .68:0:sine 1:0
+  rect 12 2.75 3 4 1.5 line
+  key y 0:0 .5:0 .58:-.75:out .68:0:sine 1:0
+  rect 18 2.75 3 4 1.5 line
+  key y 0:0 .5:0 .58:-.75:out .68:0:sine 1:0
+  line 9.25 10 9.25 14 line
+  key y 0:0 .3:0 .38:-.75:out .48:0:sine 1:0
+  rect 12 10 3 4 1.5 line
+  key y 0:0 .3:0 .38:-.75:out .48:0:sine 1:0
+  line 9.25 17.25 9.25 21.25 line
+  key y 0:0 .1:0 .18:-.75:out .28:0:sine 1:0
 
 icon chart-crosshair in=charts tags=cursor,guides,value,inspect,reading
   motion 3000
@@ -882,14 +895,16 @@ icon table-filter in=charts tags=refine,rows,query,spreadsheet,funnel
 
 icon table-data-bars in=charts tags=conditional-formatting,in-cell,spreadsheet,compare,values
   motion 2600
-  rect 2.75 3.5 18.5 17 2.25 line
-  line 8 3.5 8 20.5 line
-  line 11.25 7.25 18 7.25 w=1.7
-  key draw 0:1 .15:.3 .42:1:out 1:1
-  line 11.25 12 14.5 12 w=1.7
-  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.08
-  line 11.25 16.75 16.5 16.75 w=1.7
-  key draw 0:1 .15:.3 .42:1:out 1:1 delay=.16
+  rect 2.75 2.75 18.5 18.5 2.5 line held
+  line 2.75 9 21.25 9 line held
+  line 2.75 15 21.25 15 line held
+  line 7.5 2.75 7.5 21.25 line held
+  rect 7.5 4.75 10.5 2.5 full w=0
+  key wide 0:1 .15:.3:sine .42:1:out 1:1 about=7.5,6
+  rect 7.5 10.75 5 2.5 full w=0
+  key wide 0:1 .23:.3:sine .5:1:out 1:1 about=7.5,12
+  rect 7.5 16.75 8 2.5 full w=0
+  key wide 0:1 .31:.3:sine .58:1:out 1:1 about=7.5,18
 
 icon table-merge-cells in=charts tags=combine,join,spreadsheet,span,cells
   motion 2000

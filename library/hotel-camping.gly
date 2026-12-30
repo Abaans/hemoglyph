@@ -66,17 +66,19 @@ icon swing-ride in=travel tags=chair-swing,wave-swinger,carousel,amusement-park,
 
 icon bumper-car in=travel tags=dodgem,amusement-park,fairground,ride,bump
   motion 2200
-  line 3.5 3.25 20.5 3.25 line
-  line 6.25 3.25 6.25 8.25 line
-  key x 0:0 .12:0 .28:-1.5:sine .42:1.25:fall .47:-.75:out .56:.25:sine .66:0:sine 1:0
-  path M4.75 16V9.75a1.5 1.5 0 0 1 3 0V11.5a1.5 1.5 0 0 0 1.5 1.5H14.25c3 0 4.75 1 5 3 body
-  key x 0:0 .12:0 .28:-1.5:sine .42:1.25:fall .47:-.75:out .56:.25:sine .66:0:sine 1:0
-  line 13 13 11.25 9.5 line
-  key x 0:0 .12:0 .28:-1.5:sine .42:1.25:fall .47:-.75:out .56:.25:sine .66:0:sine 1:0
-  rect 2.75 16 18.5 4.25 2.1 body
-  key x 0:0 .12:0 .28:-1.5:sine .42:1.25:fall .47:-.75:out .56:.25:sine .66:0:sine 1:0
-  path M8.1 5.2L9.1 6.6M3.9 5.2L2.9 6.6 line
-  key fade 0:1 .1:.2 .24:.2 .28:1 .32:.2 .37:1 .42:.2 .47:1 .55:1 1:1
+  line 2.75 2.75 21.25 2.75 line held
+  line 18 2.75 18 11.5 line
+  key x 0:0 .12:0 .3:-1.5:sine .42:1.25:fall .5:-.75:out .6:.25:sine .7:0:sine 1:0
+  circle 12 7 2.1 full w=0
+  key x 0:0 .12:0 .3:-1.5:sine .42:1.25:fall .5:-.75:out .6:.25:sine .7:0:sine 1:0
+  path M4.5 16C4.5 12.5 6.5 10.75 9 10.75H15C17.5 10.75 19.5 12.5 19.5 16z body
+  key x 0:0 .12:0 .3:-1.5:sine .42:1.25:fall .5:-.75:out .6:.25:sine .7:0:sine 1:0
+  dot 8 14 1.1
+  key x 0:0 .12:0 .3:-1.5:sine .42:1.25:fall .5:-.75:out .6:.25:sine .7:0:sine 1:0
+  dot 16 14 1.1
+  key x 0:0 .12:0 .3:-1.5:sine .42:1.25:fall .5:-.75:out .6:.25:sine .7:0:sine 1:0
+  rect 2.25 17 19.5 4.25 2.1 full w=0
+  key x 0:0 .12:0 .3:-1.5:sine .42:1.25:fall .5:-.75:out .6:.25:sine .7:0:sine 1:0
 
 icon pirate-ship-ride in=travel tags=swinging-ship,viking-ship,amusement-park,fair,boat
   motion 3200
@@ -317,12 +319,12 @@ icon check-in in=travel tags=hotel,arrival,register,suitcase,enter
 
 icon key-drop in=travel tags=check-out,hotel,return-key,key-return,slot
   motion 2600
-  rect 3.75 11.5 16.5 9.75 2.25 body
-  line 8 14.75 16 14.75
-  circle 12 4.75 2.5 line inside=0,0,24,14.75
-  key y 0:0 .15:0 .45:12.5:fall .75:12.5 .76:-9:hold 1:0:out
-  path M12 7.25V9 line inside=0,0,24,14.75
-  key y 0:0 .15:0 .45:12.5:fall .75:12.5 .76:-9:hold 1:0:out
+  rect 3 15.5 18 5.75 2 body held
+  line 8 18.4 16 18.4 cut held
+  circle 7.5 4.75 3 line inside=0,0,24,15.5
+  key y 0:0 .15:0 .45:14.5:fall .75:14.5 .76:-14:hold 1:0:out
+  path M9.6 6.85L15.25 12.5M12.5 9.75L14.5 7.75M15.25 12.5L17.25 10.5 line inside=0,0,24,15.5
+  key y 0:0 .15:0 .45:14.5:fall .75:14.5 .76:-14:hold 1:0:out
 
 icon luxury-hotel in=travel tags=five-star,stars,rating,resort,grand-hotel
   motion 2800
@@ -458,20 +460,21 @@ icon balcony in=travel tags=terrace,hotel,railing,french-door,patio
   path M4.25 14.25V21.25M8.1 14.25V21.25M12 14.25V21.25M15.9 14.25V21.25M19.75 14.25V21.25 line
 
 icon infinity-pool in=travel tags=rooftop-pool,resort,luxury,swimming-pool,sunset
-  motion 3200
-  circle 17.5 6 2.75 full w=0
-  key y 0:0 .5:1:sine 1:0:sine
-  circle 8 6.25 2.1 full w=0 held
-  path M3.5 12.25C5 10.5 11 10.5 12.5 12.25 line w=1.8 held
-  rect 2.75 13.75 18.5 2.5 1 full w=0
-  path M5.5 18.5V21.25 line
-  play stream by=0,2.5
-  path M10 18.5V20.25 line
-  play stream by=0,2.5 delay=.4
-  path M14.5 18.5V21.25 line
-  play stream by=0,2.5 delay=.7
-  path M19 18.5V20.25 line
-  play stream by=0,2.5 delay=.2
+  motion 3400
+  path M13.5 10a3.25 3.25 0 0 1 6.5 0z full w=0 held
+  line 16.75 3.75 16.75 4.5 line
+  key fade 0:1 .25:.25:sine .5:1:sine 1:1
+  line 12.75 5.75 13.25 6.25 line
+  key fade 0:1 .25:.25:sine .5:1:sine 1:1 delay=.12
+  line 20.75 5.75 20.25 6.25 line
+  key fade 0:1 .25:.25:sine .5:1:sine 1:1 delay=.24
+  circle 7 5 2.1 full w=0 held
+  path M2.25 11.75C2.75 9 5 8.5 7 8.5 9 8.5 11.25 9 11.75 11.75z full w=0 held
+  line 2.75 12.5 21.25 12.5 line held
+  path M3 16.75c1.5-1.25 3-1.25 4.5 0s3 1.25 4.5 0 3-1.25 4.5 0 3 1.25 4.5 0 line
+  key x 0:0 .5:-1:sine 1:0:sine
+  path M3 20.75c1.5-1.25 3-1.25 4.5 0s3 1.25 4.5 0 3-1.25 4.5 0 3 1.25 4.5 0 line
+  key x 0:0 .5:1:sine 1:0:sine
 
 icon overwater-bungalow in=travel tags=stilt-house,maldives,lagoon,resort,villa
   motion 3200
@@ -651,16 +654,11 @@ icon banana-boat in=travel tags=inflatable,towed,watersport,beach,summer fit=aut
 
 icon inflatable-swan in=travel tags=pool-float,flamingo,summer,swim-ring,party
   motion 3200
-  path M8.5 13.5C5 10.5 12.5 8 11.25 4.75 10.25 2.25 7 2.5 6.5 5 line
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,17
-  path M7.6 3.25L4.25 5.25C3.5 6.5 3.75 7.75 4.5 8.75L7.5 6z full r=.4 w=0
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,17
-  path M14 13.5C14.5 11 16.5 9.5 19.75 9.5 19.75 11.25 19.5 12.5 18.5 13.5 body
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,17
-  rect 3 13.5 18 4.5 2.25 full w=0
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,17
-  use hotel-camping-waves at=0,.75
-  key x 0:0 .5:-1:sine 1:0:sine
+  key turn 0:0 .25:3:sine .75:-3:sine 1:0:sine about=12,20
+  ellipse 12.25 16.75 9 4.75
+  ellipse 13 16.25 4.25 1.25 hole
+  path M6 14C2.5 10.5 9.75 8.5 8.5 5C7.75 3 5.25 3 4.75 5.25 line w=2
+  path M5.75 4L2.25 6.25 5 7z full r=.3 w=.5
 
 icon palm-hammock in=travel tags=hammock,beach,relax,paradise,lazy
   motion 3000
@@ -826,14 +824,23 @@ icon tarp-shelter in=travel tags=bivouac,lean-to,camping,sleeping-out,bushcraft
 
 icon bear-bag in=travel tags=food-storage,wildlife,hanging,tree,bear-safe
   motion 3000
-  path M21.25 3.75H3.5M18.25 3.75V21.25 line
-  line 9.5 3.75 9.5 7 line
-  play swing by=9 about=9.5,3.75
-  path M7.25 7H11.75L13.5 13.75H5.5z body r=1.5
-  play swing by=9 about=9.5,3.75
-  path M4.5 21.5a5 4 0 0 1 10 0z full w=0
-  dot 5.6 18.1 1.4
-  dot 13.4 18.1 1.4
+  path M2.75 4.25C8 2.75 15 2.75 21.25 3.75 line held
+  line 16.75 3.5 16.75 6.5 line
+  play swing by=8 about=16.75,3.5
+  path M15.25 6.5H18.25C18.25 8 21 9.25 21 12.25A2 2 0 0 1 19 14.25H14.5A2 2 0 0 1 12.5 12.25C12.5 9.25 15.25 8 15.25 6.5z body
+  play swing by=8 about=16.75,3.5
+  circle 3.75 12.75 1.75 full w=0
+  key y 0:0 .15:0 .3:-1.25:throw .45:0:fall 1:0
+  circle 10 12.75 1.75 full w=0
+  key y 0:0 .15:0 .3:-1.25:throw .45:0:fall 1:0
+  circle 6.9 16.5 4.75 full w=0
+  key y 0:0 .15:0 .3:-1.25:throw .45:0:fall 1:0
+  dot 5.2 15.25 .8 cut
+  key y 0:0 .15:0 .3:-1.25:throw .45:0:fall 1:0
+  dot 8.6 15.25 .8 cut
+  key y 0:0 .15:0 .3:-1.25:throw .45:0:fall 1:0
+  ellipse 6.9 18.25 1.7 1.1 cut full w=0
+  key y 0:0 .15:0 .3:-1.25:throw .45:0:fall 1:0
 
 icon cool-box in=travel tags=cooler,ice-chest,esky,picnic,drinks
   motion 2600
@@ -1136,26 +1143,24 @@ icon island-hopping in=travel tags=archipelago,ferry,tour,tropical,cruise
 
 icon keycard-door in=travel tags=card-lock,hotel-door,electronic-lock,room-access,door-handle
   motion 2600
-  rect 7 2 5 8 1 full w=0 inside=0,0,24,8
-  key y 0:0 .1:0 .35:3.5:sine .6:3.5 .8:0:sine 1:0
-  rect 4.25 8 10.5 13.25 2.25 body
-  dot 9.5 11.5
-  key scale 0:1 .35:1 .42:1.8:out .6:1.8 .7:1:sine 1:1
-  line 9.5 16.5 20.5 16.5 line w=1.6
-  key turn 0:0 .42:0 .52:12:sine .64:12 .76:0:sine 1:0 about=9.5,16.5
+  rect 2.75 2.75 11.5 18.5 2.25 held
+  dot 6 6.5 1.25 held
+  rect 9.75 9.75 11.5 8 1.75 over
+  key x 0:0 .1:0 .3:-1.25:sine .5:-1.25 .7:0:sine 1:0
+  line 10.1 13 20.9 13 w=1.4
+  key x 0:0 .1:0 .3:-1.25:sine .5:-1.25 .7:0:sine 1:0
 
 icon capsule-hotel in=travel tags=pod-hotel,sleeping-pod,japan,hostel,bunk
   motion 3000
-  rect 2.75 2.75 18.5 18.5 2.5 body
-  rect 5.25 5.4 10 5 1.5
-  rect 5.25 13.6 10 5 1.5
-  circle 7.75 8.1 1 full w=0
-  path M9.5 9.25V8.5a1 1 0 0 1 1-1h1.75a1 1 0 0 1 1 1V9.25z full w=0
-  key tall 0:1 .25:1.35:sine .5:1:sine .75:1.35:sine 1:1:sine about=11,9.75
-  circle 7.75 16.6 1 full w=0
-  path M9.5 17.75V17a1 1 0 0 1 1-1h1.75a1 1 0 0 1 1 1V17.75z full w=0
-  key tall 0:1.35 .25:1:sine .5:1.35:sine .75:1:sine 1:1.35:sine about=11,17.75
-  path M18.25 6.5V17.5
+  rect 2.5 2.75 13.25 8.25 2.75 held
+  rect 2.5 13 13.25 8.25 2.75 held
+  dot 6 7.75 1.4 held
+  path M8.5 9V7.75a1.75 1.75 0 0 1 1.75-1.75H11.5a1.75 1.75 0 0 1 1.75 1.75V9z full w=0
+  key tall 0:1 .25:1.3:sine .5:1:sine .75:1.3:sine 1:1:sine about=11,9
+  dot 6 18 1.4 held
+  path M8.5 19.25V18a1.75 1.75 0 0 1 1.75-1.75H11.5a1.75 1.75 0 0 1 1.75 1.75V19.25z full w=0
+  key tall 0:1.3 .25:1:sine .5:1.3:sine .75:1:sine 1:1.3:sine about=11,19.25
+  path M18.5 2.75V21.25M21.5 2.75V21.25M18.5 7H21.5M18.5 12H21.5M18.5 17H21.5 line held
 
 icon camping-pod in=travel tags=glamping,wooden-pod,cabin,arch,eco-lodge
   motion 2800
@@ -1168,14 +1173,15 @@ icon camping-pod in=travel tags=glamping,wooden-pod,cabin,arch,eco-lodge
 
 icon tree-tent in=travel tags=suspended-tent,hanging,forest,hammock-tent,glamping
   motion 3200
-  path M3.5 2.75V21.25M20.5 2.75V21.25 line w=1.6
-  line 3.5 5.75 20.5 5.75 line
-  line 12 5.75 12 8 line
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,5.75
-  path M12 8C13 11.5 15 14.25 17.5 15.75C16 18.5 8 18.5 6.5 15.75C9 14.25 11 11.5 12 8z body
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,5.75
-  path M12 12.5V17.75
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,5.75
+  poly 4.5 2.5 7.75 10 1.25 10 full r=.6 w=0 held
+  poly 19.5 2.5 22.75 10 16.25 10 full r=.6 w=0 held
+  line 4.5 9.5 4.5 21.25 line held
+  line 19.5 9.5 19.5 21.25 line held
+  line 4.5 16.75 19.5 16.75 line held
+  poly 12 7.25 17 16.75 7 16.75 body r=.6
+  key y 0:0 .25:.5:sine .5:0:sine .75:.5:sine 1:0:sine
+  poly 12 11.75 13.9 16 10.1 16 full w=0
+  key y 0:0 .25:.5:sine .5:0:sine .75:.5:sine 1:0:sine
 
 icon camp-coffee-pot in=travel tags=percolator,enamel,campfire,brew,kettle
   motion 2400

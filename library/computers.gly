@@ -560,13 +560,15 @@ icon disc-spindle in=devices tags=disc-stack,blank-media,cake-box,cd,dvd
   path M3.75 15.5A8.25 2.5 0 0 0 20.25 15.5
   path M3.75 19A8.25 2.5 0 0 0 20.25 19
 
-icon minidisc in=devices tags=magneto-optical,caddy,nineties,recordable,audio
-  motion 2000
-  rect 3 3.75 18 16.5 2
-  circle 10.5 12 4.75
-  dot 10.5 12 1.1
-  line 17.75 8 17.75 16
-  key y 0:0 .15:0 .35:2:sine .55:2 .75:0:sine 1:0
+icon disc-cartridge in=devices tags=magneto-optical,caddy,nineties,recordable,audio
+  motion 2400
+  path M5 2.75H19A2.25 2.25 0 0 1 21.25 5V19A2.25 2.25 0 0 1 19 21.25H6.25L2.75 17.75V5A2.25 2.25 0 0 1 5 2.75z held
+  circle 9.5 11.75 4 cut held
+  dot 9.5 11.75 1.1 held
+  rect 16.25 6.5 5 10 full only=outline,duo w=0
+  key y 0:0 .15:0 .35:2.25:sine .55:2.25 .75:0:sine 1:0
+  path M21.25 6.5H16.75V16.5H21.25 cut only=filled
+  key y 0:0 .15:0 .35:2.25:sine .55:2.25 .75:0:sine 1:0
 
 icon backup-tape in=devices tags=tape-cartridge,archive,data-tape,cold-storage,library
   motion 2600
@@ -603,12 +605,15 @@ icon hard-disk-platter in=devices tags=open-hdd,actuator-arm,read-head,spinning-
 
 icon drive-dock in=devices tags=docking-station,hot-swap,insert,hard-disk,cloning
   motion 2600
-  rect 6.75 2.75 10.5 12 1.75 inside=0,0,24,13.5
+  rect 6 2.5 12 13 1.75 inside=0,0,24,15.5
   key y 0:0 .1:-1:sine .3:3:in .55:3 .8:0:out 1:0
-  line 10 6.25 14 6.25 inside=0,0,24,13.5
+  circle 12 8 3 cut inside=0,0,24,15.5
   key y 0:0 .1:-1:sine .3:3:in .55:3 .8:0:out 1:0
-  path M5 13.5H19A2.25 2.25 0 0 1 21.25 15.75V18.75A2.25 2.25 0 0 1 19 21H5A2.25 2.25 0 0 1 2.75 18.75V15.75A2.25 2.25 0 0 1 5 13.5z over
-  dot 17.25 17.25 .9
+  dot 12 8 1 inside=0,0,24,15.5
+  key y 0:0 .1:-1:sine .3:3:in .55:3 .8:0:out 1:0
+  rect 2.75 15.5 18.5 5.75 1.75 body held
+  dot 17.5 18.4 1 held
+  line 6.25 18.4 10 18.4 held
 
 icon card-reader in=devices tags=memory-card,sd-reader,insert,adapter,import
   motion 2600
@@ -720,12 +725,15 @@ icon flatbed-scanner in=devices tags=scan,digitize,document,lid,glass
   key x 0:0 .25:0 .45:9.5 .65:0 1:0
 
 icon document-scanner in=devices tags=sheet-feed,adf,digitize,paperless,scan
-  motion 2400
-  path M7 10.5V2.75H17V10.5 line r=1.5 inside=0,0,24,10.5
-  key y 0:0 .1:0 .45:9:in .47:-9:hold .75:0:out 1:0
-  key fade 0:1 .44:1 .46:0 .47:0 .55:1 1:1
-  path M4.75 10.5H19.25L21.25 18.5A1.5 1.5 0 0 1 19.75 20.25H4.25A1.5 1.5 0 0 1 2.75 18.5z body over r=1
-  line 7.5 15.5 16.5 15.5
+  motion 2600
+  path M6.5 12V4.25A1.5 1.5 0 0 1 8 2.75H16A1.5 1.5 0 0 1 17.5 4.25V12 line inside=0,0,24,12
+  key y 0:0 .1:0 .4:9.25:in .42:-10:hold .75:0:out 1:0
+  line 9.75 6 14.25 6 line inside=0,0,24,12
+  key y 0:0 .1:0 .4:9.25:in .42:-10:hold .75:0:out 1:0
+  line 9.75 9 14.25 9 line inside=0,0,24,12
+  key y 0:0 .1:0 .4:9.25:in .42:-10:hold .75:0:out 1:0
+  path M4.25 12H19.75L21.25 16.5V19A2.25 2.25 0 0 1 19 21.25H5A2.25 2.25 0 0 1 2.75 19V16.5z body r=1 held
+  line 7 16.75 17 16.75 held
 
 icon paper-tape in=devices tags=punched-tape,vintage,program,teleprinter,five-hole
   motion 2000
@@ -1033,19 +1041,17 @@ icon dual-screen-handheld in=devices tags=clamshell,two-screens,portable-console
 
 icon docked-console in=devices tags=dock,handheld,charging-stand,tv-mode,hybrid
   motion 2600
-  rect 1.75 3.25 20.5 10.75 2.5
+  rect 1.75 3 20.5 11 3
   key y 0:0 .1:0 .3:-1:out .45:-1 .58:0:fall .64:-.25:throw .7:0:fall 1:0
-  dot 4.75 7 .9
+  line 7 3 7 14
   key y 0:0 .1:0 .3:-1:out .45:-1 .58:0:fall .64:-.25:throw .7:0:fall 1:0
-  dot 19.25 10 .9
+  line 17 3 17 14
   key y 0:0 .1:0 .3:-1:out .45:-1 .58:0:fall .64:-.25:throw .7:0:fall 1:0
-  line 7.75 3.25 7.75 9.5
+  dot 4.4 6.75 1.1
   key y 0:0 .1:0 .3:-1:out .45:-1 .58:0:fall .64:-.25:throw .7:0:fall 1:0
-  line 16.25 3.25 16.25 9.5
+  dot 19.6 10.25 1.1
   key y 0:0 .1:0 .3:-1:out .45:-1 .58:0:fall .64:-.25:throw .7:0:fall 1:0
-  rect 5.75 14 12.5 6.75 1.5 over apart
-  dot 14.75 17.5 .9
-  play blink
+  path M7 16.25H17L18.25 21H5.75z full r=1 w=.5 apart
 
 icon motion-controller in=devices tags=wand,gesture,tracking,light-ball,gaming
   motion 2200
@@ -1226,14 +1232,18 @@ icon liquid-cooling in=devices tags=water-cooling,radiator,aio,pump,tubes
 
 icon thermal-paste in=devices tags=syringe,compound,cpu,heat-transfer,pc-build
   motion 2800
-  path M8.5 7.25H15.5V13L13 16H11L8.5 13z r=1
-  line 7 7.25 17 7.25
-  line 12 7.25 12 2.75 apart
-  key y 0:0 .15:0 .5:2:sine .8:2 1:0
-  line 9.5 2.75 14.5 2.75
-  key y 0:0 .15:0 .5:2:sine .8:2 1:0
-  dot 12 20 1.5
-  key scale 0:1 .1:1 .12:.2:hold .5:1.15:sine .65:1:sine 1:1
+  rect 4.5 9.25 11 10.25 2 held
+  path M2 12.25H4.5M2 16.5H4.5M8 19.5V22M12.25 19.5V22 line held
+  line 9.25 14.25 9.25 8 over turn=45 about=9.25,14.25 held
+  path M6.5 2.5H12V7L10.5 9H8L6.5 7z over r=.75 turn=45 about=9.25,14.25 held
+  line 9.25 2.5 9.25 -1.5 line turn=45 about=9.25,14.25
+  key x 0:0 .15:0 .5:-1:sine .8:-1 1:0
+  key y 0:0 .15:0 .5:1:sine .8:1 1:0
+  line 7.25 -1.5 11.25 -1.5 line turn=45 about=9.25,14.25
+  key x 0:0 .15:0 .5:-1:sine .8:-1 1:0
+  key y 0:0 .15:0 .5:1:sine .8:1 1:0
+  dot 9 14.5 2
+  key scale 0:1 .1:1 .15:.5:sine .5:1.2:sine .65:1:sine 1:1
 
 icon flight-stick in=devices tags=hotas,simulator,joystick,pilot,yoke
   motion 2200
