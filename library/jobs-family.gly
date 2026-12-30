@@ -36,7 +36,7 @@ icon doctor in=people tags=physician,medical,hospital,stethoscope,job
   path M3.75 21.25c0-4.25 3-6.75 8.25-6.75s8.25 2.5 8.25 6.75z
   path M9 14.9v2.35M15 14.9v2.1 held
   dot 9 18.25 1.35
-  play beat by=.7
+  play beat by=.45
   arc 15 18.5 1.5 180 360 held
 
 icon surgeon in=people tags=operation,mask,hospital,medical,job
@@ -115,7 +115,7 @@ icon ship-captain in=people tags=skipper,sea,beard,naval,job
   line 6 9.5 18 9.5 cut only=filled
   dot 12 6 1.25
   line 10.5 16.25 13.5 16.25
-  key wide 0:1 .1:.5 .2:1.2 .3:.6 .4:1.2 .5:1 1:1 ease=sine
+  key wide 0:1 .1:.2 .2:1.5 .3:.3 .4:1.5 .5:1 1:1 ease=sine
 
 icon judge in=people tags=court,magistrate,wig,law,job
   motion 2400
@@ -215,7 +215,7 @@ icon professor in=people tags=academic,lecturer,scholar,glasses,bow-tie
   line 10.75 8 13.25 8 cut
   path M4 21.25c.5-3 3.25-4.75 8-4.75s7.5 1.75 8 4.75z
   path M12 18.25l2.5-1v3.5l-2.5-1-2.5 1v-3.5z full w=0
-  key turn 0:0 .15:-14 .3:12 .45:-6 .6:0 1:0 ease=sine about=12,19
+  key turn 0:0 .15:-28 .3:24 .45:-12 .6:0 1:0 ease=sine about=12,19
 
 icon engineer in=people tags=hard-hat,gear,technical,industry,job
   motion 3000
@@ -419,7 +419,7 @@ icon sheriff in=people tags=marshal,star,lawman,western,badge
   path M6.5 9.9c3 .5 8 .5 11 0 cut only=filled
   path M2.75 21.25c0-3.5 3-5.25 9.25-5.25s9.25 1.75 9.25 5.25z
   star 12 18.75 2 1 5 full r=.2 w=0
-  key scale 0:1 .15:1 .3:.5:sine .45:1.15:out .55:1:sine 1:1
+  key scale 0:1 .15:1 .3:.4:sine .45:1.4:out .55:1:sine 1:1
 
 icon secret-agent in=people tags=bodyguard,security-detail,sunglasses,earpiece,protection,agent
   motion 2800
@@ -547,7 +547,7 @@ icon nun in=people tags=sister,habit,convent,christian,church
   path M9 9.25c.75-1.75 5.25-1.75 6 0v1a3 3 0 0 1-6 0z
   path M3.75 21.25C4 18.5 5.75 16.25 12 16.25s8 2.25 8.25 5z over
   path M12 16.25v5M10.5 18.25h3
-  play swing by=6 about=12,16.25
+  play swing by=12 about=12,16.25
 
 icon monk in=people tags=buddhist,robe,temple,shaved-head,meditation
   motion 3400
@@ -564,15 +564,15 @@ icon monk in=people tags=buddhist,robe,temple,shaved-head,meditation
 icon imam in=people tags=muslim,mosque,kufi,beard,islam
   motion 2800
   path M7 8.5v1.5a5 5.75 0 0 0 10 0V8.5z
-  key turn 0:0 .2:-8 .45:8 .7:0 1:0 ease=sine about=12,15
+  key y 0:0 .1:0 .35:.7:sine .55:.7 .8:0:sine 1:0
   path M7 8.25V6.5c0-2.5 1.75-3.75 5-3.75s5 1.25 5 3.75v1.75z
-  key turn 0:0 .2:-8 .45:8 .7:0 1:0 ease=sine about=12,15
+  key y 0:0 .1:0 .35:.7:sine .55:.7 .8:0:sine 1:0
   line 6 8.25 18 8.25 cut only=filled
-  key turn 0:0 .2:-8 .45:8 .7:0 1:0 ease=sine about=12,15
+  key y 0:0 .1:0 .35:.7:sine .55:.7 .8:0:sine 1:0
   path M7 10.75c1.25.75 2.25.5 3-.5h4c.75 1 1.75 1.25 3 .5 0 3.25-2 5.75-5 5.75s-5-2.5-5-5.75z full w=.5
-  key turn 0:0 .2:-8 .45:8 .7:0 1:0 ease=sine about=12,15
+  key y 0:0 .1:0 .35:.7:sine .55:.7 .8:0:sine 1:0
   line 11 13 13 13
-  key turn 0:0 .2:-8 .45:8 .7:0 1:0 ease=sine about=12,15
+  key y 0:0 .1:0 .35:.7:sine .55:.7 .8:0:sine 1:0
   path M3.75 21.25c.25-2.25 1.5-3.75 3.75-4.5l4.5 2.25 4.5-2.25c2.25.75 3.5 2.25 3.75 4.5z
 
 icon rabbi in=people tags=jewish,synagogue,kippah,tallit,judaism
@@ -649,12 +649,12 @@ icon accountant in=people tags=bookkeeper,calculator,finance,visor,job
   rect 13 10 8.5 11.25 1.5 over
   rect 15 12.25 4.5 1.75 .25 full w=0
   dot 15.75 16.25 .85
-  key scale 0:1 .1:.4:sine .2:1:sine 1:1
+  key scale 0:1 .1:.1:sine .2:1:sine 1:1
   dot 18.75 16.25 .85
-  key scale 0:1 .22:1 .32:.4:sine .42:1:sine 1:1
+  key scale 0:1 .22:1 .32:.1:sine .42:1:sine 1:1
   dot 15.75 18.75 .85
   dot 18.75 18.75 .85
-  key scale 0:1 .44:1 .54:.4:sine .64:1:sine 1:1
+  key scale 0:1 .44:1 .54:.1:sine .64:1:sine 1:1
 
 icon architect in=people tags=blueprint,compass,designer,drafting,job
   motion 2600
@@ -891,7 +891,7 @@ icon man in=people tags=male,adult,husband,beard,face
   path M5.5 9.25c1 0 1.75-.5 2-1.5h9c.25 1 1 1.5 2 1.5 cut only=filled
   path M5.5 13.5c1.5.5 2.5.25 3.25-1h6.5c.75 1.25 1.75 1.5 3.25 1 cut only=filled
   line 10.25 16.25 13.75 16.25
-  key wide 0:1 .15:.6 .3:1.25 .45:.7 .6:1 1:1 ease=sine
+  key wide 0:1 .15:.25 .3:1.5 .45:.4 .6:1 1:1 ease=sine
 
 icon woman in=people tags=female,adult,wife,long-hair,lady
   motion 2800
@@ -928,9 +928,9 @@ icon teenager in=people tags=teen,adolescent,youth,hoodie,headphones
   path M6.5 14.5C5.75 12.5 5.5 10.75 5.5 9a6.5 6.25 0 0 1 13 0c0 1.75-.25 3.5-1 5.5 line
   path M3.75 21.25c.25-3.5 2.75-5.25 8.25-5.25s8 1.75 8.25 5.25z
   line 10 16 10 18.75
-  play swing by=8 about=10,16
+  play swing by=18 about=10,16
   line 14 16 14 18.75
-  play swing by=8 about=14,16 delay=.1
+  play swing by=18 about=14,16 delay=.1
 
 icon toddler in=people tags=first-steps,infant,small-child,walking,learning
   motion 1500
@@ -988,8 +988,10 @@ icon family-tree in=people tags=genealogy,ancestry,ancestors,relatives,lineage
   path M2.75 9.75c0-2 1-3 3.25-3s3.25 1 3.25 3z full w=0
   circle 18 4.25 1.75 full w=0
   path M14.75 9.75c0-2 1-3 3.25-3s3.25 1 3.25 3z full w=0
-  path M9.25 8.5H14.75M12 8.5V12.25 line
-  key draw 0:0 .5:1 .88:1 1:2:in
+  line 9.25 8.5 14.75 8.5 line
+  key draw 0:0 .35:1 .88:1 1:2:in
+  line 12 8.5 12 12.25 line
+  key draw 0:0 .22:0 .55:1 .88:1 1:2:in
   circle 12 15.5 1.75 full w=0
   path M8.5 21.25c0-2.25 1-3.25 3.5-3.25s3.5 1 3.5 3.25z full w=0
 
@@ -1122,11 +1124,11 @@ icon promotion in=people tags=career,advancement,career-ladder,step-up,growth
   path M2.75 21.25V17.5h6v-3.75h6V10h6.5v11.25z r=1
   circle 18 2.75 1.5 full w=0
   key x 0:0 .1:0 .12:-12.25:hold .2:-12.25 .34:-6.25 .44:-6.25 .58:0 1:0
-  key y 0:0 .1:0 .12:7.5:hold .2:7.5 .27:2.75:throw .34:3.75:fall .44:3.75 .51:-1:throw .58:0:fall 1:0
+  key y 0:0 .1:0 .12:7.5:hold .2:7.5 .28:.5:throw .34:3.75:fall .44:3.75 .52:-2.25:throw .58:0:fall 1:0
   key fade 0:1 .1:0 .13:0 .2:1 1:1
   path M16 8c0-2.25.75-3 2-3s2 .75 2 3z full w=0
   key x 0:0 .1:0 .12:-12.25:hold .2:-12.25 .34:-6.25 .44:-6.25 .58:0 1:0
-  key y 0:0 .1:0 .12:7.5:hold .2:7.5 .27:2.75:throw .34:3.75:fall .44:3.75 .51:-1:throw .58:0:fall 1:0
+  key y 0:0 .1:0 .12:7.5:hold .2:7.5 .28:.5:throw .34:3.75:fall .44:3.75 .52:-2.25:throw .58:0:fall 1:0
   key fade 0:1 .1:0 .13:0 .2:1 1:1
 
 icon team-leader in=people tags=manager,captain,star,head-of-team,supervisor
@@ -1248,11 +1250,11 @@ icon transgender-sign in=people tags=trans,gender,identity,lgbtq,symbol
   key scale 0:1 .28:1 .38:.75:sine .5:1.08:out .58:1:sine 1:1 about=9.35,10.35
 
 icon nonbinary-sign in=people tags=enby,gender,identity,genderqueer,symbol
-  motion 2600
+  motion 3200
+  play sway by=5 about=12,21.25
   circle 12 16 5.25 line
-  line 12 6.5 12 10.75 held
-  path M12 2.75v7.5M8.75 4.625l6.5 3.75M15.25 4.625l-6.5 3.75 line apart
-  key turn 0:0 .1:0 .5:60 1:60 about=12,6.5
+  line 12 6.5 12 10.75
+  path M12 2.75v7.5M8.75 4.625l6.5 3.75M15.25 4.625l-6.5 3.75 line
 
 icon gender-equality in=people tags=equal-rights,women,men,parity,feminism
   motion 2600

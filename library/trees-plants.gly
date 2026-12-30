@@ -40,11 +40,9 @@ icon willow-tree in=nature tags=weeping-willow,riverside,drooping,fronds
 icon cypress-tree in=nature tags=italian,tuscany,conifer,evergreen,cemetery
   motion 3200
   path M12 2.25C15 6 16.5 10 16.5 13.5c0 3-1.75 4.75-4.5 4.75s-4.5-1.75-4.5-4.75C7.5 10 9 6 12 2.25z r=.5
-  play sway by=4 about=12,21.25
   path M12 14.75c1.5-2 1.5-4.75.25-7.5 cut
-  play sway by=4 about=12,21.25
+  key draw 0:1 .1:1 .35:2 .36:0:hold .4:0 .75:1:sine 1:1
   line 12 18.25 12 21.25
-  play sway by=4 about=12,21.25
   line 7.5 21.25 16.5 21.25
 
 icon baobab-tree in=nature tags=africa,savanna,bottle-tree,madagascar
@@ -101,7 +99,7 @@ icon cedar-tree in=nature tags=lebanon,conifer,evergreen,tiers
   path M2.5 11c.6-1.75 1.75-2.75 3.5-2.75s2.9 1 3.5 2.75z r=.75
   play sway by=7 about=6.25,11 delay=.08
   path M14.75 15c.6-1.75 1.75-2.75 3.5-2.75s2.9 1 3.5 2.75z r=.75
-  play sway by=7 about=18,15 delay=.16
+  key turn 0:0 .2:5:sine .3:5 .38:-6:out .48:4:sine .58:-2:sine .68:0:sine 1:0 about=18,15
   line 8 21.25 16.5 21.25
 
 icon dragon-tree in=nature tags=socotra,dragon-blood,umbrella,canary
@@ -392,7 +390,7 @@ icon monstera-leaf in=nature tags=swiss-cheese-plant,tropical,split-leaf,jungle
 
 icon banana-leaf in=nature tags=tropical,torn,jungle,exotic
   motion 2800
-  play sway by=6 about=3.5,20.5
+  play ring by=6 about=3.5,20.5
   path M12 0.5C15 2 16.75 5 16.75 8L14.25 9L16.75 11C16.75 13 16.5 14 16 15.25L13.75 15L14.5 17.25C13.75 18.25 13 18.75 12 19C11 18.75 10.25 18.25 9.5 17.25L10.25 15L8 15.25C7.5 14 7.25 13 7.25 11L9.75 9L7.25 8C7.25 5 9 2 12 0.5z r=.5 turn=45
   line 12 5 12 24 only=outline turn=45
   line 12 5 12 24 only=duo turn=45
@@ -433,17 +431,16 @@ icon sweetgum-leaf in=nature tags=star-shaped,autumn,fall,liquidambar
 icon ginkgo-leaf in=nature tags=biloba,fan,maidenhair,japan,herbal
   motion 2800
   path M12 9.5L13 4.75C16.75 3.75 20.25 6.5 21.25 10.75C17.5 11.5 13.5 13 12 16.5C10.5 13 6.5 11.5 2.75 10.75C3.75 6.5 7.25 3.75 11 4.75L12 9.5z r=.5
-  play sway by=5 about=12,21.25
+  key wide 0:1 .1:1 .28:.65:sine .4:.65 .7:1.03:out .8:1:sine 1:1 about=12,16.5
   line 15.5 8 13.75 11.25 cut
-  play sway by=5 about=12,21.25
+  key wide 0:1 .1:1 .28:.65:sine .4:.65 .7:1.03:out .8:1:sine 1:1 about=12,16.5
   line 8.5 8 10.25 11.25 cut
-  play sway by=5 about=12,21.25
+  key wide 0:1 .1:1 .28:.65:sine .4:.65 .7:1.03:out .8:1:sine 1:1 about=12,16.5
   path M12 16.5C12 18.5 12.75 20.25 14 21.25 line
-  play sway by=4 about=14,21.25
 
 icon palm-leaf in=nature tags=fan-palm,frond,tropical,palmetto
-  motion 2600
-  play swing by=5 about=12,21.25
+  motion 1600
+  play swing by=7 about=12,21.25
   path M12 15L1.9 17.7L3.2 15L1.6 12.2L4 10.4L3.9 6.9L7.1 6.6L8.9 3.4L12 5L15.1 3.4L16.9 6.6L20.1 6.9L20 10.4L22.4 12.2L20.8 15L22.1 17.7z r=.4
   line 12 11.5 12 8.25 cut
   line 13.9 12 15.6 9.3 cut
@@ -553,14 +550,19 @@ icon rowan-berries in=nature tags=mountain-ash,cluster,red-berries,autumn
   play swing by=8 about=12,4.5
   circle 14.25 17.75 2 full over w=0
   play swing by=8 about=12,4.5
+  key y 0:0 .3:0 .5:5:fall .6:5 .61:0:hold 1:0
+  key fade 0:1 .4:1 .5:0 .61:0 .65:1 1:1
+  key scale 0:1 .6:1 .61:.2:hold .85:1:out 1:1 about=14.25,17.75
 
 icon thorn-branch in=nature tags=bramble,thorns,prickly,rose-stem,barbed
   motion 2800
-  play sway by=5 about=12,21.25
   path M12 21.25C10.5 17 13.5 13 12 9C11.25 7 11.25 5 12.5 2.75 w=1.4
   path M11.25 18.25C9.5 18 8 17.25 6.5 15.25C8.5 15.75 10 15.5 11.5 14.5z full r=.2 w=.4
+  key scale 0:1 .06:1 .16:.2:in .2:.2 .42:1.12:out .5:1:sine 1:1 about=11.5,16.25
   path M12.5 14C14.25 13.75 15.75 13 17.25 11C15.25 11.5 13.75 11.25 12.5 10.25z full r=.2 w=.4
+  key scale 0:1 .06:1 .16:.2:in .2:.2 .42:1.12:out .5:1:sine 1:1 about=12.25,12.25 delay=.12
   path M12 9.25C10.25 9 8.75 8.25 7.25 6.25C9.25 6.75 10.25 6.5 11.5 5.5z full r=.2 w=.4
+  key scale 0:1 .06:1 .16:.2:in .2:.2 .42:1.12:out .5:1:sine 1:1 about=11.75,7.25 delay=.24
 
 icon catkin in=nature tags=hazel,birch,alder,pollen,spring
   motion 3200
@@ -925,10 +927,14 @@ icon mycelium in=nature tags=fungus,underground,network,hyphae,spores
   line 2.75 13.25 21.25 13.25
   path M12 13.25V20.75
   key draw 0:0 .35:1 .93:1 1:2:in
-  path M12 15.5L6.5 18.25L3.75 17M6.5 18.25L6 21
+  path M12 15.5L6.5 18.25L3.75 17
   key draw 0:0 .15:0 .6:1 .93:1 1:2:in
-  path M12 15.5L17.5 18.25L20.25 17M17.5 18.25L18 21
+  path M6.5 18.25L6 21
+  key draw 0:0 .4:0 .7:1 .93:1 1:2:in
+  path M12 15.5L17.5 18.25L20.25 17
   key draw 0:0 .15:0 .6:1 .93:1 1:2:in
+  path M17.5 18.25L18 21
+  key draw 0:0 .4:0 .7:1 .93:1 1:2:in
 
 icon parasol-mushroom in=nature tags=umbrella,macrolepiota,fungus,field,tall
   motion 3000
@@ -1007,6 +1013,7 @@ icon peace-lily in=nature tags=spathiphyllum,houseplant,white-flower,potted,indo
   play sway by=4 about=12,15.25
   path M12 9.75C8.75 7.5 9 4.5 13.25 2C16.25 5.25 15.5 8.25 12 9.75z over
   play sway by=4 about=12,15.25
+  key wide 0:1 .1:1 .3:.6:sine .4:.6 .7:1:out 1:1 about=12.75,6
   line 12.25 7 12.75 5.25 cut
   play sway by=4 about=12,15.25
 
@@ -1176,20 +1183,15 @@ icon grow-light in=nature tags=led,indoor-garden,lamp,seedling,hydroponic
 
 icon maple-seed in=nature tags=samara,helicopter,winged-seed,sycamore,spinner
   motion 3200
+  key wide 0:1 .1:1 .25:-1:sine .4:1:sine .55:-1:sine .7:1:sine 1:1 about=12,12
+  key y 0:0 .1:0 .2:-1:sine .7:.6:sine .85:0:sine 1:0
   line 12 2.5 12 6.5
-  play sway by=5 about=12,2.75
   path M11.75 6C8.5 5 5.5 8.25 3.75 13c-1.25 3.5-1 6.5.75 7.25 2 .75 4-2 5-5.5.75-2.75 2.25-4.5 2.25-6.5z
-  play sway by=5 about=12,2.75
   path M12.25 6C15.5 5 18.5 8.25 20.25 13c1.25 3.5 1 6.5-.75 7.25-2 .75-4-2-5-5.5-.75-2.75-2.25-4.5-2.25-6.5z
-  play sway by=5 about=12,2.75
   circle 10 7.75 2 full only=outline,duo w=0
-  play sway by=5 about=12,2.75
   circle 14 7.75 2 full only=outline,duo w=0
-  play sway by=5 about=12,2.75
   line 5.5 17 7.5 12.25 cut
-  play sway by=5 about=12,2.75
   line 18.5 17 16.5 12.25 cut
-  play sway by=5 about=12,2.75
 
 icon chestnut-burr in=nature tags=conker,spiky,husk,autumn,horse-chestnut
   motion 2600

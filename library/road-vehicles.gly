@@ -952,12 +952,15 @@ icon bike-trailer in=travel tags=child-trailer,kids,tow,cycling,family fit=auto
   use travel-wheel at=-4,5
   use travel-wheel at=-4,5
 
-icon u-lock in=travel tags=bicycle-lock,d-lock,anti-theft,security,bike
-  motion 2200
-  path M7.25 16.5V7.5a4.75 4.75 0 0 1 9.5 0V16.5 line w=1.8 apart
-  key y 0:0 .15:0 .4:-.6:sine .6:-.6 .75:0:fall 1:0
-  rect 2.5 16.25 19 5 2.4 full w=0
-  dot 12 18.75 1 cut
+icon u-lock in=travel tags=bicycle-lock,d-lock,anti-theft,security,bike fit=auto
+  motion 2400
+  circle 7.75 14 6.5 line held
+  line 7.75 14 7.75 7.5 line w=.7 about=7.75,14 repeat=8 held
+  dot 7.75 14 1.4 held
+  path M12.75 17.5V5A3.25 3.25 0 0 1 19.25 5V17.5 line over w=1.6 apart
+  key y 0:-1 .15:-1 .4:0:fall .8:0 1:-1:sine
+  rect 9.75 17 12.75 4.5 2 full over w=0 held
+  dot 19.5 19.25 .9 cut held
 
 icon spark-plug in=travel tags=ignition,engine,car-part,mechanic,spark
   rect 10.5 2.5 3 2.5 .5 full w=0
@@ -1145,11 +1148,12 @@ icon roof-box in=travel tags=cargo-box,roof-rack,road-trip,luggage,car fit=auto
 
 icon child-car-seat in=travel tags=booster,baby-seat,isofix,toddler,safety
   motion 3000
-  path M3.5 4a1.4 1.4 0 0 1 2.7-.6L8.5 14.5H18.5a1.6 1.6 0 0 1 0 3.2H8a2.4 2.4 0 0 1-2.3-1.9z full w=0
-  circle 11.25 5.5 2.6 full w=0
-  key turn 0:0 .15:0 .35:8:sine .6:-4:sine .8:0:sine 1:0 about=11,9
-  path M9.4 8.75L12.4 8L13.4 11H18.75V13.25H10.9z full r=.8 w=0
-  path M7.5 17.5L6.25 21.25H17.75L16.5 17.5 line r=.4
+  path M6.5 1.75H17.5A2 2 0 0 1 19.5 3.75V9.25L18 11V14H19.5A2 2 0 0 1 21.5 16V20.25A2 2 0 0 1 19.5 22.25H4.5A2 2 0 0 1 2.5 20.25V16A2 2 0 0 1 4.5 14H6V11L4.5 9.25V3.75A2 2 0 0 1 6.5 1.75z held
+  circle 12 6.5 2.7 full w=0
+  key turn 0:0 .15:0 .35:9:sine .6:-7:sine .8:0:sine 1:0 about=12,10.5
+  path M8.75 10.75H15.25V19.25H8.75z full r=1.4 w=0 held
+  path M10.25 11.5L12 15.25L13.75 11.5M12 15.25V18.5 cut only=outline,duo w=.9 held
+  path M10.25 11.5L12 15.25L13.75 11.5M12 15.25V18 line only=filled w=.9 held
 
 icon handbrake in=travel tags=parking-brake,emergency-brake,lever,car-part
   motion 2400
@@ -1218,16 +1222,14 @@ icon car-key in=travel tags=flip-key,ignition-key,drive,vehicle,unlock
   dot 12 8.5 1 turn=45
   path M10.25 11.5H13.75V20.5L12 22.25 10.25 20.5V18.75H11.4V16.75H10.25z r=.3 turn=45
 
-icon tow-hitch in=travel tags=tow-ball,trailer,coupling,towbar,car-part
-  motion 2600
-  path M2.75 6.25H11.5V15H21.25V18.75H7.75V10H2.75z r=.75
-  key x 0:0 .15:0 .35:1:sine .6:-.5:out .75:0 1:0
-  circle 16.5 7.5 3.4 full w=0
-  key x 0:0 .15:0 .35:1:sine .6:-.5:out .75:0 1:0
-  rect 15 10 3 5 .4 full w=0
-  key x 0:0 .15:0 .35:1:sine .6:-.5:out .75:0 1:0
-  rect 15.25 18.75 2.5 2.5 .4 full w=0
-  key x 0:0 .15:0 .35:1:sine .6:-.5:out .75:0 1:0
+icon tow-hitch in=travel tags=tow-ball,trailer,coupling,towbar,car-part fit=auto
+  motion 2800
+  path M1 3.5H6.5C9.5 3.5 10 8.5 13.5 9V17.25H1z full r=.6 w=0 held
+  path M3 6H6C7.5 6 7.75 7.75 8.75 9.25H3z cut full w=0 held
+  circle 5.5 17.5 3.5 full over w=0 held
+  path M13 15.5H19V13 line w=1.3 held
+  circle 19 10 3 full w=0
+  key scale 0:1 .3:1 .42:1.15:out .55:1:sine 1:1
 
 icon axle in=travel tags=differential,drivetrain,wheels,suspension,car-part fit=auto
   motion 2000
@@ -1383,15 +1385,13 @@ icon footwell-air in=travel tags=airflow,feet,vent,heater,climate
 
 icon airbag-warning in=travel tags=srs,airbag,crash,safety,dashboard
   motion 2400
-  line 2.75 8.5 4 19 w=1.5 held
-  circle 8 5 2.25 full w=0
-  path M7.25 10L8 15.5H13L14.75 21 line r=.6 w=2 held
-  circle 16.25 8.75 5
-  key scale 0:1 .1:1 .15:.3 .25:.3 .35:1.05:out .5:1 1:1 about=20.5,10
-  line 16.25 6.25 16.25 9
-  key scale 0:1 .1:1 .15:.3 .25:.3 .35:1.05:out .5:1 1:1 about=20.5,10
-  dot 16.25 11.4 1
-  key scale 0:1 .1:1 .15:.3 .25:.3 .35:1.05:out .5:1 1:1 about=20.5,10
+  path M1.5 7L3.75 19.5H9 line r=1 w=1.4 held
+  circle 6.5 4.75 2.4 full w=0 held
+  path M6 9.5L7.25 15.75H12L14 21.25 line r=.6 w=1.9 held
+  line 18.25 4.75 19.75 12 line w=1.4 held
+  path M19.25 9.75L22.5 11.5V21.5 line r=1 w=1.2 held
+  path M18.4 5.25C15 2.5 11.25 4 11.25 7.75S16 13.25 20 13.5z body
+  key scale 0:1 .1:1 .15:.2 .25:.2 .33:1.05:out .5:1 1:1 about=19.25,9.75
 
 icon washer-fluid in=travel tags=windscreen-washer,screenwash,wiper-fluid,spray,dashboard fit=auto
   motion 1800

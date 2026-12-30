@@ -371,7 +371,7 @@ icon truck-pin in=commerce tags=track,location,destination,delivery,shipping
   motion 1700
   use states-commerce-truck
   use sign-pin over at=6.5,5.5
-  play bounce by=2.5
+  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-0.6:throw .66:0:fall 1:0
 
 icon truck-search in=commerce tags=track-order,find,look-up,delivery,shipping
   motion 2600

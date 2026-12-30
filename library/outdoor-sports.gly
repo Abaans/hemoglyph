@@ -141,14 +141,12 @@ icon luge in=sport tags=skeleton,sliding,ice-track,sled,race fit=auto
 
 icon bobsleigh in=sport tags=bobsled,ice-track,sled,race,winter
   motion 1600
+  key x 0:0 .15:-.3:sine .4:.3 .65:0:sine 1:0
+  key turn 0:0 .12:-1.5 .26:1.5 .4:-1 .55:0 1:0 ease=sine about=12,20
   path M4.25 11.5V10.25a2.4 2.4 0 0 1 4.8 0V11.5M10 11.5V10.25a2.4 2.4 0 0 1 4.8 0V11.5 body
-  play vibrate by=.4 during=0,.65
   path M2.75 11.5H14C18 11.5 20.5 13.5 21.25 17H2.75z r=1
-  play vibrate by=.4 during=0,.65
   path M6.5 17V20M16.5 17V20 line
-  play vibrate by=.4 during=0,.65
   path M3.75 20H18.5C19.5 20 20.25 19.75 21 19.25 line
-  play vibrate by=.4 during=0,.65
 
 icon snowshoe in=sport tags=raquette,snow,hike,winter,trek
   motion 2200
@@ -1090,7 +1088,7 @@ icon barbell in=sport tags=gym,weights,lifting,strength,powerlifting
 
 icon weight-plate in=sport tags=disc,barbell-plate,gym,strength,kg
   motion 2400
-  play flip
+  key wide 0:1 .1:1 .28:0:in .46:1:out .6:0:in .8:1:out 1:1
   circle 12 12 9.25 line w=1.6
   circle 12 14.5 1.75
   path M7.75 6.25C8.25 4.75 11 4.75 11 6.75C11 8 9.5 8.75 7.75 10.5H11.25 line r=.3

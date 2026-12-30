@@ -497,10 +497,13 @@ icon compressed-gas in=places tags=gas-cylinder,pressurised,bottle,hazard,ghs-la
 
 icon health-hazard in=places tags=carcinogen,serious-harm,organ-damage,hazard,ghs-label
   motion 2400
-  circle 12 5 3.25 full w=0
-  path M2 21.75C2 13.5 5.5 9.5 12 9.5s10 4 10 12.25z full r=.6
-  star 12 15.75 4.75 1.6 8 cut full w=0
-  play twinkle by=.75
+  poly 12 .75 23.25 12 12 23.25 .75 12 r=1.5 held
+  circle 12 6.6 2.2 full w=0 held
+  path M6.5 13.5C6.5 11 8.5 9.75 12 9.75S17.5 11 17.5 13.5V14L12 19.75L6.5 14z full r=.4 w=0 held
+  star 12 13.75 3.25 1.1 6 cut full only=outline,duo w=0
+  play twinkle by=.7
+  star 12 13.75 3.25 1.1 6 body full only=filled w=0
+  play twinkle by=.7
 
 icon environmental-hazard in=places tags=dead-fish,pollution,aquatic-toxicity,hazard,ghs-label
   motion 2600
@@ -519,12 +522,10 @@ icon laser-hazard in=places tags=laser-beam,radiation,optical,warning-sign,eye-d
   key draw 0:0 .25:1 .88:1 1:2:in
 
 icon magnetic-field-hazard in=places tags=strong-magnet,pacemaker-warning,mri,hazard,warning-sign
-  motion 1600
-  use signs-maps-triangle
-  path M8 12h2.75v2.25a1.25 1.25 0 0 0 2.5 0V12H16v2.25a4 4 0 0 1-8 0z full w=0
-  line 9.4 10.25 9.4 8.75
-  play flash
-  line 14.6 10.25 14.6 8.75
+  motion 1800
+  use signs-maps-triangle held
+  path M8.25 14.5V11.75A3.75 3.75 0 0 1 15.75 11.75V14.5H13.25V11.75A1.25 1.25 0 0 0 10.75 11.75V14.5z full w=0 held
+  path M8.25 15.75H10.75V17H8.25zM13.25 15.75H15.75V17H13.25z full w=0
   play flash
 
 icon tripping-hazard in=places tags=trip,obstacle,low-step,stumble,warning-sign

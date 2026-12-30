@@ -210,14 +210,13 @@ icon cumulonimbus in=weather tags=anvil-cloud,thunderhead,storm,cloud,supercell
 
 icon cirrus in=weather tags=wispy-cloud,high-cloud,mares-tail,sky,feathery fit=auto
   motion 4000
-  path M1.75 14C8 14 13 12 16 8.75 17.75 6.75 17 4 14.75 4 13 4 12.25 5.75 13.25 7 line
-  key draw 0:0 .35:1 .85:1 1:2:in
-  path M9.5 13C15 11.75 18.25 9 21.75 9.25 line
-  key draw 0:0 .1:0 .45:1 .85:1 1:2:in
-  path M5 14C11 14.75 15.5 13.5 21 14.5 line
-  key draw 0:0 .05:0 .4:1 .85:1 1:2:in
-  path M2 10C5.5 9.75 8 8.5 9.75 6.5 line
-  key draw 0:0 .15:0 .5:1 .85:1 1:2:in
+  path M1.5 10.5C8 10 14 7.5 17.5 3.75C19 2 21.75 2.5 21.75 4.5C21.5 4 20.25 4 19.25 5C15 9.5 8.5 11.75 1.5 10.5z full r=.2 w=.4
+  key x 0:0 .5:1:sine 1:0:sine
+  path M5.5 14.5C11 14 16 12 19 9.25C20.5 8 22.5 8.75 22.25 10.25C21.75 9.75 21 10 20 10.75C16 14 11 15.75 5.5 14.5z full r=.2 w=.4
+  key x 0:0 .5:-.8:sine 1:0:sine
+  path M1.5 5.75C5 5.5 8 4.25 10 2.25 line w=.8
+  key x 0:0 .5:.8:sine 1:0:sine
+  path M1.5 21.75L7 16.75L11 20L15.5 16.25L22.5 21.75z held
 
 icon altocumulus in=weather tags=cloudlets,mackerel-sky,clouds,flock,patchy
   motion 4500
@@ -981,11 +980,12 @@ icon isobars in=weather tags=pressure-lines,contour,weather-map,forecast,topogra
 
 icon high-pressure in=weather tags=anticyclone,fair-weather,weather-map,barometer,letter-h
   motion 3400
-  path M12.5 2C18 1.5 22.5 5.5 22 11.5S17 22.25 11 21.75 1.5 17.5 2.25 11.5 7 2.5 12.5 2z
-  key scale 0:.95 .15:.95 .45:1 .8:1 1:.95 about=12,12
-  path M13 6C16.75 5.75 18.5 8.75 18 12.25S14.75 18 11 17.75 6 15 6.25 11.5 9.25 6.25 13 6z w=.8
-  key scale 0:.92 .3:1 .8:1 1:.92 about=12,12
-  path M10.4 9.75v4.5M13.6 9.75v4.5M10.4 12h3.2 line w=1.2
+  path M6.25 5V11.5M11 5V11.5M6.25 8.25H11 line w=1.4 held
+  path M9 1.25C13.5 1.25 16.25 4 16 8.5S13 15.5 8.5 15.25 1.25 12.25 1.5 8 4.5 1.25 9 1.25z line w=.8
+  key scale 0:.93 .4:1 .8:1 1:.93 about=8.75,8.25
+  path M22.5 2C22.25 11.5 16 20.25 3 20.75 line held
+  poly 20.6 10 18.2 14.6 23 14.4 full r=.3 w=0 held
+  poly 15.9 16 11.75 18.8 16.25 21.25 full r=.3 w=0 held
 
 icon low-pressure in=weather tags=cyclone,depression,weather-map,storm,letter-l
   motion 3600

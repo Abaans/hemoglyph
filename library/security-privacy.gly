@@ -227,15 +227,14 @@ icon security-wand in=security tags=handheld-detector,metal-detector,screening,f
   play radiate by=.7 about=20,7.75 delay=.12
 
 icon baggage-scanner in=security tags=x-ray,luggage,airport-security,conveyor,screening
-  motion 3200
-  path M9.75 15.5V4A1.5 1.5 0 0 1 11.25 2.5H21A1.5 1.5 0 0 1 22.5 4V15.5H20.75V7H11.5V15.5z full w=0
-  path M14.5 6.5V11M17.75 6.5V11 line full w=.8
-  rect 1.5 9 6 6.5 .75 full w=0
-  key x 0:0 .15:-1 .6:.8:sine .8:0 1:0
-  path M2.75 9V6H6.25V9 line w=1.2
-  key x 0:0 .15:-1 .6:.8:sine .8:0 1:0
-  path M1.5 17.25H22.5 line
-  dot 4 20.5 1.25 repeat=4 step=5.33,0
+  motion 3000
+  path M2 17.75V5A2.5 2.5 0 0 1 4.5 2.5H19.5A2.5 2.5 0 0 1 22 5V17.75 line held
+  rect 5.75 8.75 12.5 9 1.25 held
+  path M9.5 8.75V5.5H14.5V8.75 line r=.6 held
+  path M2 17.75H22 line held
+  line 9 11.75 9 14.75
+  key x 0:0 .2:0 .5:6:sine .8:0:sine 1:0
+  dot 4 21 1.1 repeat=4 step=5.33,0 held
 
 icon body-scanner in=security tags=airport-security,full-body,arms-up,screening,booth
   motion 3000
@@ -1075,7 +1074,7 @@ icon gps-tracker in=security tags=tracking-device,locator,asset-tracking,follow,
   play blink times=2
   line 7.25 17.75 11.5 17.75
   use sign-pin at=0,-5.5 scale=1.1
-  play bounce by=-1.5
+  key y 0:0 .1:0 .3:-1.5:throw .5:0:fall .58:-0.36:throw .66:0:fall 1:0
 
 icon door-chain in=security tags=security-chain,latch,ajar,safety-lock,visitor
   motion 2200

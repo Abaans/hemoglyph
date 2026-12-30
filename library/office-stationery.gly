@@ -48,13 +48,14 @@ icon staple in=office tags=wire,fasten,clinch,attach
   path M11.5 2.5H22V12 line w=1.7
 
 icon staple-remover in=office tags=claw,pry,unstaple,jaws
-  motion 1900
-  path M21.5 12C20 6 14 3 8 3.25L4 5.5 3 11 6.25 8.75C11 8 17 9.25 21.5 12z full r=.4 w=0 turn=15 about=21,12
-  key turn 0:0 .15:0 .35:-10:in .5:-10 .75:0:sine 1:0 about=20.5,12
-  path M21.5 12C20 18 14 21 8 20.75L4 18.5 3 13 6.25 15.25C11 16 17 14.75 21.5 12z full r=.4 w=0 turn=-15 about=21,12
-  key turn 0:0 .15:0 .35:10:in .5:10 .75:0:sine 1:0 about=20.5,12
-  dot 20.25 12 2 held
-  path M2.5 14V10.5H8V14 line held
+  motion 2200
+  path M22.5 12C21.5 6.5 18 3 13.75 3.5L9.75 4.25 8.5 10.5 12 8.25C16.5 8 19.75 9.5 22.5 12z full r=.4 w=0
+  key turn 0:0 .15:0 .35:-9:in .5:-9 .75:0:sine 1:0 about=22,12
+  path M22.5 12C21.5 17.5 18 21 13.75 20.5L9.75 19.75 8.5 13.5 12 15.75C16.5 16 19.75 14.5 22.5 12z full r=.4 w=0
+  key turn 0:0 .15:0 .35:9:in .5:9 .75:0:sine 1:0 about=22,12
+  dot 20.75 12 2 held
+  path M8.25 8.5H4V15.5H8.25 line r=.4 w=1.1 held
+  line 1.25 2.5 1.25 21.5 line held
 
 icon thumbtack in=office tags=drawing-pin,tack,pushpin,fasten
   motion 1800

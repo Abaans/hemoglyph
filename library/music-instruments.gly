@@ -8,7 +8,7 @@ icon bass-guitar in=music tags=bassist,four-string,low,rhythm,instrument fit=aut
   line 14 -3.25 16 -3.25 line turn=45
   line 14 -6.25 16.25 -6.25 line turn=45
   line 9.75 19 15 19 turn=45
-  play vibrate by=.6
+  play vibrate by=1.1
 
 icon ukulele in=music tags=uke,hawaii,four-string,beach,instrument fit=auto
   motion 2600
@@ -57,7 +57,7 @@ icon shamisen in=music tags=japan,geisha,plectrum,three-string,kabuki fit=auto
   line 12 24 12 25.5 line w=1.6 turn=45 held
   line 9.25 21 14.75 21 turn=45 held
   line 12 12.5 12 17.25 only=outline,duo turn=45
-  play vibrate by=.6
+  play vibrate by=1.1
   line 8.25 -4.25 12 -4.25 line w=1.5 turn=45 held
   line 12 -1.5 15.5 -1.5 line w=1.5 turn=45 held
   line 8.25 1.25 12 1.25 line w=1.5 turn=45 held
@@ -106,7 +106,7 @@ icon sitar in=music tags=india,raga,classical,gourd,strings fit=auto
   line 10.25 4.5 13.75 4.5 turn=45
   line 10.25 8.5 13.75 8.5 turn=45
   line 9.75 21 14.25 21 turn=45
-  play vibrate by=.9
+  play vibrate by=1.4
 
 icon mandolin in=music tags=bluegrass,folk,italian,teardrop,instrument fit=auto
   motion 1300
@@ -135,7 +135,7 @@ icon pipa in=music tags=chinese-lute,china,pear,four-string,traditional fit=auto
   line 12 2.75 17.5 2.75 line w=1.2 held
   line 12 5.75 17.5 5.75 line w=1.2 held
   line 9 18.75 15 18.75
-  key x 0:0 .05:-.9:out .1:.7:sine .15:-.5:sine .2:.3:sine .27:0:sine .4:0 .45:-.9:out .5:.7:sine .55:-.5:sine .6:.3:sine .67:0:sine 1:0
+  key x 0:0 .05:-1.8:out .1:1.4:sine .15:-1:sine .2:.6:sine .27:0:sine .4:0 .45:-1.8:out .5:1.4:sine .55:-1:sine .6:.6:sine .67:0:sine 1:0
 
 icon erhu in=music tags=china,chinese-violin,two-string,spike-fiddle,bow fit=auto
   motion 2600
@@ -220,12 +220,12 @@ icon violin-scroll in=music tags=pegbox,tuning-pegs,fiddle,luthier,carving fit=a
   path M12.5 11.5V24 line held
   line 1.5 13.5 6.5 13.5 line held
   ellipse 1.5 13.5 1.25 2 full w=0
-  key tall 0:1 .15:.3:in .3:1:out .5:1 .65:.3:in .8:1:out 1:1
+  key tall 0:1 .15:.12:in .3:1:out .5:1 .65:.12:in .8:1:out 1:1
   line 1.5 19 6.5 19 line held
   ellipse 1.5 19 1.25 2 full w=0 held
   line 12.5 15.75 17.5 15.75 line held
   ellipse 17.5 15.75 1.25 2 full w=0
-  key tall 0:1 .25:1 .4:.3:in .55:1:out 1:1
+  key tall 0:1 .25:1 .4:.12:in .55:1:out 1:1
   line 12.5 21.25 17.5 21.25 line held
   ellipse 17.5 21.25 1.25 2 full w=0 held
 
@@ -237,12 +237,14 @@ icon guitar-headstock in=music tags=machine-heads,tuning-pegs,tuners,tune,neck f
   line 4.25 9.75 7.5 9.75 line held mirror=12
   line 4.75 13.5 8 13.5 line held mirror=12
   dot 3.75 6 1.3
-  key tall 0:1 .1:.35:in .2:1:out 1:1
+  key tall 0:1 .1:.12:in .2:1:out 1:1
   dot 20.25 6 1.3
+  key tall 0:1 .5:1 .6:.12:in .7:1:out 1:1
   dot 4.25 9.75 1.3
   dot 19.75 9.75 1.3
-  key tall 0:1 .35:1 .45:.35:in .55:1:out 1:1
+  key tall 0:1 .35:1 .45:.12:in .55:1:out 1:1
   dot 4.75 13.5 1.3
+  key tall 0:1 .65:1 .75:.12:in .85:1:out 1:1
   dot 19.25 13.5 1.3
 
 icon fretboard in=music tags=guitar-neck,frets,chord,fingering,finger-position fit=auto
@@ -528,7 +530,7 @@ icon bagpipes in=music tags=scotland,highland,piper,tartan,drones fit=auto
   path M7 14.5H13.5L16 21H4.5z full r=.5 w=.3 held
   path M7.5 21V26M13 21V26 line w=1.2 held
   ellipse 16.75 11.5 5 3.4 full w=.3 turn=-15
-  play breathe by=.9
+  play breathe by=.78
   path M13.5 3L16.75 11.5 line held
   path M16.75 11.5L18.5-3.8M16.75 11.5L23-3M16.75 11.5L27-1 line held
   path M18.2-1.3L18.5-3.8M22-.7L23-3M25.2 1.2L27-1 line w=1.2 held
@@ -755,11 +757,11 @@ icon tabla in=music tags=india,hand-drums,classical,dayan,bayan fit=auto
   path M.75 11C.75 17 2.5 21.25 7 21.25S13.25 17 13.25 11 body held
   ellipse 7 10.5 6.25 3 over held
   ellipse 7 10.5 2.6 1.1 full w=0
-  key scale 0:1 .06:.7:out .2:1:sine .3:1 .36:.7:out .5:1:sine 1:1
+  key scale 0:1 .06:.35:out .2:1:sine .3:1 .36:.35:out .5:1:sine 1:1
   path M16 6L15.25 19.5A1.75 1.75 0 0 0 17 21.25H22.5A1.75 1.75 0 0 0 24.25 19.5L23.5 6 body held
   ellipse 19.75 5.75 4.25 2.5 over held
   ellipse 19.75 5.75 1.9 .9 full w=0
-  key scale 0:1 .5:1 .56:.6:out .7:1:sine 1:1
+  key scale 0:1 .5:1 .56:.35:out .7:1:sine 1:1
   path M15.75 11L18.25 17 19.75 11.5 21.25 17 23.75 11 only=outline,duo r=.3 held
   line 15.5 13 24 13 cut only=filled held
 
@@ -931,10 +933,10 @@ icon kalimba in=music tags=thumb-piano,mbira,africa,tines,lullaby fit=auto
   line 3.75 8 20.25 8 held
   line 6.75 5.5 6.75 10.5 held
   line 9.4 5.5 9.4 12.5
-  key tall 0:1 .06:.8:out .14:1.08:sine .22:1:sine 1:1 about=9.4,8
+  key tall 0:1 .06:.6:out .14:1.2:sine .22:1:sine 1:1 about=9.4,8
   line 12 5.5 12 14.5 held
   line 14.6 5.5 14.6 12.5
-  key tall 0:1 .35:1 .41:.8:out .49:1.08:sine .57:1:sine 1:1 about=14.6,8
+  key tall 0:1 .35:1 .41:.6:out .49:1.2:sine .57:1:sine 1:1 about=14.6,8
   line 17.25 5.5 17.25 10.5 held
   dot 12 18 1.4 held
 
@@ -1106,14 +1108,14 @@ icon choir in=music tags=singers,chorus,vocal-group,gospel,harmony fit=auto
   path M1.25 18.5V15a4 4 0 0 1 4-4h13.5a4 4 0 0 1 4 4V18.5z r=1 held
   circle 4.75 5.5 2.75 held
   dot 4.75 6.25 .9
-  key scale 0:1 .15:1.3:sine .3:.6:sine .45:1.3:sine .6:1:sine 1:1
+  key scale 0:1 .15:1.7:sine .3:.2:sine .45:1.7:sine .6:1:sine 1:1
   circle 19.25 5.5 2.75 held
   dot 19.25 6.25 .9
-  key scale 0:1 .15:1.3:sine .3:.6:sine .45:1.3:sine .6:1:sine 1:1
+  key scale 0:1 .15:1.7:sine .3:.2:sine .45:1.7:sine .6:1:sine 1:1
   path M6.75 22.75V20a5.25 5.25 0 0 1 10.5 0V22.75z over r=.75 held
   circle 12 9.75 3 over held
   dot 12 10.5 1.1
-  key scale 0:1 .1:.6:sine .25:1.3:sine .4:.6:sine .55:1.3:sine .7:1:sine 1:1
+  key scale 0:1 .1:.2:sine .25:1.7:sine .4:.2:sine .55:1.7:sine .7:1:sine 1:1
 
 icon feather-fan in=music tags=burlesque,ostrich,plume,showgirl,dance fit=auto
   motion 2600
@@ -1227,11 +1229,11 @@ icon keyboard-stand in=music tags=synth,x-stand,stage-piano,gig,digital-piano fi
   line 19 21.25 7 10.75 line held
   rect 1.75 4.5 20.5 6.25 1.5 held
   line 6.5 4.5 6.5 7.25
-  key tall 0:1 .08:1.3:out .22:1.3 .32:1:sine 1:1 about=6.5,4.5
+  key tall 0:1 .08:1.65:out .22:1.65 .32:1:sine 1:1 about=6.5,4.5
   line 12 4.5 12 7.25
-  key tall 0:1 .22:1 .3:1.3:out .44:1.3 .54:1:sine 1:1 about=12,4.5
+  key tall 0:1 .22:1 .3:1.65:out .44:1.65 .54:1:sine 1:1 about=12,4.5
   line 17.5 4.5 17.5 7.25
-  key tall 0:1 .44:1 .52:1.3:out .66:1.3 .76:1:sine 1:1 about=17.5,4.5
+  key tall 0:1 .44:1 .52:1.65:out .66:1.65 .76:1:sine 1:1 about=17.5,4.5
 
 icon music-box-cylinder in=music tags=pinned-barrel,comb,tines,mechanism,melody fit=auto
   motion 2000

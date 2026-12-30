@@ -440,8 +440,8 @@ icon corner-ribbon in=layout tags=banner,featured,label,sash,new
   motion 2200
   rect 3.5 3.5 17 17 2.5
   poly 9.5 3.5 14.5 3.5 20.5 9.5 20.5 14.5 full over w=0 inside=0,2.75,21.25,24
-  key x 0:0 .1:0 .28:5.5:in .38:5.5 .58:-.4:out .68:0:sine 1:0
-  key y 0:0 .1:0 .28:-5.5:in .38:-5.5 .58:.4:out .68:0:sine 1:0
+  key x 0:0 .1:0 .28:8:in .34:8 .58:-.4:out .68:0:sine 1:0
+  key y 0:0 .1:0 .28:-8:in .34:-8 .58:.4:out .68:0:sine 1:0
 
 icon testimonial-card in=layout tags=quote,review,feedback,customer,praise
   motion 2400

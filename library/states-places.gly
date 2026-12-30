@@ -557,7 +557,7 @@ icon car-pin in=travel tags=find-my-car,parked,location,vehicle,auto,drive
   motion 1700
   use states-places-car at=-.5,-.25
   use sign-pin over at=6.5,5.75
-  play bounce by=2.5
+  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-0.6:throw .66:0:fall 1:0
 
 icon car-user in=travel tags=driver,chauffeur,owner,vehicle,auto,drive
   motion 2200
@@ -594,7 +594,7 @@ icon bicycle-pin in=travel tags=bike-share,docking,location,bike,cycle,cycling
   motion 1700
   use states-places-bicycle
   use sign-pin over at=6.5,6.25
-  play bounce by=2.5
+  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-0.6:throw .66:0:fall 1:0
 
 icon bicycle-repair in=travel tags=wrench,fix,maintenance,bike,cycle,cycling
   motion 2000

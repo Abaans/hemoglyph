@@ -190,7 +190,7 @@ icon user-pin in=people tags=location,nearby,find,person,account
   motion 1700
   use states-people-user
   use sign-pin over at=6.5,6
-  play bounce by=2.5
+  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-0.6:throw .66:0:fall 1:0
 
 icon user-share in=people tags=refer,recommend,network,person,account
   motion 1900
@@ -568,7 +568,7 @@ icon bell-pin in=communication tags=location-alert,geofence,nearby,notification,
   motion 1700
   use states-people-bell at=-.75,0
   use sign-pin over at=6.5,6
-  play bounce by=2.5
+  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-0.6:throw .66:0:fall 1:0
 
 icon phone-plus in=communication tags=add-call,new,dial,call,telephone
   motion 1500
@@ -850,7 +850,7 @@ icon calendar-pin in=office tags=venue,location,place,date,event
   motion 1700
   use office-calendar
   use sign-pin over at=6.5,7
-  play bounce by=2.5
+  key y 0:0 .1:0 .3:-2.5:throw .5:0:fall .58:-0.6:throw .66:0:fall 1:0
 
 icon calendar-bell in=office tags=reminder,alarm,notify,date,event
   motion 1600
