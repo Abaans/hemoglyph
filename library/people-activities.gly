@@ -123,19 +123,13 @@ icon eating in=people tags=meal,dinner,table,food,spoon fit=auto
   key y 0:0 .3:-2.4:sine .5:-2.4:sine .75:0:sine 1:0:sine
 
 icon drinking in=people tags=water,bottle,thirsty,hydrate,sip fit=auto
-  motion 2200
-  circle 9 4 1.9 full w=0
-  path M9 9.25L9 12.95 line w=2 held
-  path M9 13.4L7.4 21 line r=.5 w=1.4 held
-  path M9 13.4L11 21 line r=.5 w=1.4 held
-  path M9 8.8L6.2 10.6 6.5 13.8 line r=.5 w=1.4 held
-  path M9 8.8L13.2 10.2 line w=1.4
-  key turn 0:0 .04:-.93 .08:-3.37 .12:-6.38 .16:-8.81 .2:-9.74 .24:-8.53 .28:-6.1 .32:-4.88 .36:-6.1 .4:-8.53 .44:-9.74 .48:-8.53 .52:-6.1 .56:-4.88 .6:-6.1 .64:-8.53 .68:-9.74 .723:-8.29 .807:-1.46 .85:0 1:0 ease=linear about=9,8.8
-  path M13.2 10.2L15.2 6.6 line w=1.4
-  key turn 0:0 .04:-.93 .08:-3.37 .12:-6.38 .16:-8.81 .2:-9.74 .24:-8.53 .28:-6.1 .32:-4.88 .36:-6.1 .4:-8.53 .44:-9.74 .48:-8.53 .52:-6.1 .56:-4.88 .6:-6.1 .64:-8.53 .68:-9.74 .723:-8.29 .807:-1.46 .85:0 1:0 ease=linear about=9,8.8
-  key turn 0:0 .04:1.01 .08:3.63 .12:6.79 .16:9.29 .2:10.23 .24:9 .28:6.5 .32:5.22 .36:6.5 .4:9 .44:10.23 .48:9 .52:6.5 .56:5.22 .6:6.5 .64:9 .68:10.23 .723:8.75 .807:1.58 .85:0 1:0 ease=linear about=13.2,10.2
-  path M12.2 4.4L13.6 3.7 13.2 2.9 14.4 2.3 18 .6 19.3 3.3 14.9 5.4 14.5 5.4 14.2 4.9 12.7 5.6z full r=.3 w=0
-  key turn 0:0 .2:-14:sine .32:-7:sine .44:-14:sine .56:-7:sine .68:-14:sine .85:0:sine 1:0:sine about=12.4,5.4
+  motion 2600
+  circle 7.75 7.75 3.25 full w=0
+  key turn 0:0 .2:-8:sine .6:-8 .8:0:sine 1:0 about=7.5,12
+  path M2.75 21.25V18a5 5 0 0 1 5-5c3.25 0 5 2.25 5 5v3.25z full r=.75 w=0 held
+  path M9.75 15.5L16.75 17.25 17 9.25 line r=.75 w=1.5 held
+  path M12.5 6.4L15.1 5.2C15.6 3.4 16.6 2.9 17.75 2.4L20 1.4 22.25 6.4 20 7.4C18.9 7.9 17.6 8.3 16 7.4L13.4 8.5z r=.4
+  key turn 0:0 .2:-7:sine .35:-3:sine .5:-7:sine .8:0:sine 1:0 about=17,9.25
 
 icon newspaper-reader in=people tags=news,read,morning,article,paper fit=auto
   motion 2600
@@ -760,15 +754,14 @@ icon marriage-proposal in=people tags=propose,engagement,ring,kneel,wedding fit=
   key turn 0:0 .3:0 .42:10 .8:10 .95:0 1:0 ease=sine about=20,8.4
 
 icon bowing in=people tags=bow,respect,greeting,japan,thanks fit=auto
-  motion 2600
-  circle 6.8 10.4 1.9 full w=0
-  key turn 0:0 .12:0:sine .35:30:sine .5:30:sine .75:0:sine 1:0:sine about=14.4,11.6
-  path M10.81 9.98L13.99 11.42 line w=2
-  key turn 0:0 .12:0:sine .35:30:sine .5:30:sine .75:0:sine 1:0:sine about=14.4,11.6
-  path M10.4 9.8L9.8 13.2 10.6 16.2 line r=.5 w=1.4
-  key turn 0:0 .12:0:sine .35:30:sine .5:30:sine .75:0:sine 1:0:sine about=14.4,11.6
-  path M14.4 11.6L14 16.6 13.6 21.5 line r=.5 w=1.4 held
-  path M14.4 11.6L16 16.4 16.6 21.5 line r=.5 w=1.4 held
+  motion 3000
+  circle 6.2 7.6 1.9 full w=0
+  key turn 0:0 .15:0 .4:-18:sine .55:-18 .85:0:sine 1:0 about=16,11.6
+  path M9.8 8.9L16 11.6 line w=2
+  key turn 0:0 .15:0 .4:-18:sine .55:-18 .85:0:sine 1:0 about=16,11.6
+  path M9.6 8.8L11.9 15.4 line w=1.4
+  key turn 0:0 .15:0 .4:-18:sine .55:-18 .85:0:sine 1:0 about=16,11.6
+  path M16 11.6V21.1H14.25 line r=.4 w=1.8 held
 
 icon saluting in=people tags=salute,honor,soldier,respect,greeting fit=auto
   motion 2200
@@ -1324,36 +1317,17 @@ icon disco-dancer in=people tags=disco,party,club,seventies,dance fit=auto
 
 icon limbo-dancer in=people tags=limbo,party,bar,bend,beach fit=auto
   motion 2200
-  line 2 4.5 2 21.75 line held
-  line 22 4.5 22 21.75 line held
-  line 2 7.5 22 7.5 line held
-  circle 18 12 1.8 full w=0
-  key x 0:0 .2:-1:sine .4:0:sine .6:1:sine .8:0:sine 1:0:sine
-  key y 0:0 .2:0:sine .4:.4:sine .6:0:sine .8:0:sine 1:0:sine
-  path M13.98 13.17L10.82 14.43 line w=1.95
-  key x 0:0 .2:-1:sine .4:0:sine .6:1:sine .8:0:sine 1:0:sine
-  key y 0:0 .2:0:sine .4:.4:sine .6:0:sine .8:0:sine 1:0:sine
-  path M10.4 14.6L6.4 15.2 line w=1.35
-  key x 0:0 .04:-.1 .08:-.35 .12:-.65 .16:-.9 .2:-1 .24:-.9 .28:-.65 .32:-.35 .36:-.1 .44:.1 .48:.35 .52:.65 .56:.9 .6:1 .64:.9 .68:.65 .72:.35 .76:.1 .8:0 1:0 ease=linear
-  key y 0:0 .2:0 .24:.04 .36:.36 .4:.4 .44:.36 .56:.04 1:0 ease=linear
-  key turn 0:0 .04:-.14 .16:-2.11 .2:-2.44 .24:-1.58 .28:.57 .32:3.07 .36:4.96 .4:5.64 .44:5.23 .48:4.05 .56:.86 .6:.23 .72:.33 .8:0 1:0 ease=linear about=10.4,14.6
-  path M6.4 15.2L7 21.5 line w=1.35
-  key x 0:0 .04:-.1 .08:-.35 .12:-.65 .16:-.9 .2:-1 .24:-.9 .28:-.65 .32:-.35 .36:-.1 .44:.1 .48:.35 .52:.65 .56:.9 .6:1 .64:.9 .68:.65 .72:.35 .76:.1 .8:0 1:0 ease=linear
-  key y 0:0 .2:0 .24:.04 .36:.36 .4:.4 .44:.36 .56:.04 1:0 ease=linear
-  key turn 0:0 .04:-.14 .16:-2.11 .2:-2.44 .24:-1.58 .28:.57 .32:3.07 .36:4.96 .4:5.64 .44:5.23 .48:4.05 .56:.86 .6:.23 .72:.33 .8:0 1:0 ease=linear about=10.4,14.6
-  key turn 0:0 .04:-.72 .12:-4.5 .16:-5.97 .2:-6.49 .32:-6.47 .4:-6 .44:-4.71 .48:-1.2 .52:3.36 .56:7.27 .6:8.81 .64:7.86 .68:5.49 .72:2.77 .76:.74 .8:0 1:0 ease=linear about=6.4,15.2
-  path M10.4 14.6L8.8 18 line w=1.35
-  key x 0:0 .04:-.1 .08:-.35 .12:-.65 .16:-.9 .2:-1 .24:-.9 .28:-.65 .32:-.35 .36:-.1 .44:.1 .48:.35 .52:.65 .56:.9 .6:1 .64:.9 .68:.65 .72:.35 .76:.1 .8:0 1:0 ease=linear
-  key y 0:0 .2:0 .24:.04 .36:.36 .4:.4 .44:.36 .56:.04 1:0 ease=linear
-  key turn 0:0 .04:-.93 .08:-3.46 .12:-6.77 .16:-9.6 .2:-10.72 .24:-9.03 .28:-4.76 .32:.26 .36:4.16 .4:5.62 .44:6.06 .52:7.98 .56:8.42 .6:8.52 .64:7.81 .68:5.84 .72:3.2 .76:.91 .8:0 1:0 ease=linear about=10.4,14.6
-  path M8.8 18L11 21.5 line w=1.35
-  key x 0:0 .04:-.1 .08:-.35 .12:-.65 .16:-.9 .2:-1 .24:-.9 .28:-.65 .32:-.35 .36:-.1 .44:.1 .48:.35 .52:.65 .56:.9 .6:1 .64:.9 .68:.65 .72:.35 .76:.1 .8:0 1:0 ease=linear
-  key y 0:0 .2:0 .24:.04 .36:.36 .4:.4 .44:.36 .56:.04 1:0 ease=linear
-  key turn 0:0 .04:-.93 .08:-3.46 .12:-6.77 .16:-9.6 .2:-10.72 .24:-9.03 .28:-4.76 .32:.26 .36:4.16 .4:5.62 .44:6.06 .52:7.98 .56:8.42 .6:8.52 .64:7.81 .68:5.84 .72:3.2 .76:.91 .8:0 1:0 ease=linear about=10.4,14.6
-  key turn 0:0 .04:.27 .08:1.18 .16:4.28 .2:4.96 .24:3.07 .28:-1.46 .32:-6.38 .36:-9.88 .4:-11.12 .44:-10.34 .48:-8.07 .56:-1.72 .6:-.44 .68:-.78 .8:0 1:0 ease=linear about=8.8,18
-  path M14.4 13L15.6 16.4 18.6 17.6 line r=.5 w=1.35
-  key x 0:0 .2:-1:sine .4:0:sine .6:1:sine .8:0:sine 1:0:sine
-  key y 0:0 .2:0:sine .4:.4:sine .6:0:sine .8:0:sine 1:0:sine
+  line 2.75 2.75 2.75 21 line held
+  line 21.25 2.75 21.25 21 line held
+  line 2.75 6 21.25 6 line held
+  circle 18 10.6 1.8 full w=0
+  key turn 0:0 .3:4:sine .6:-3:sine .85:0:sine 1:0 about=10.2,13.9
+  path M14.3 12.4L10.6 13.75 line w=2
+  key turn 0:0 .3:4:sine .6:-3:sine .85:0:sine 1:0 about=10.2,13.9
+  path M14.7 12.2L16.9 16.4 line w=1.4
+  key turn 0:0 .3:4:sine .6:-3:sine .85:0:sine 1:0 about=10.2,13.9
+  path M10.2 13.9L5.6 13.4 6.9 20.9 5.4 20.9 line r=.4 w=1.4 held
+  path M10.2 13.9L8.9 15.4 10.9 20.9 9.6 20.9 line r=.4 w=1.4 held
 
 icon handstand in=people tags=upside-down,balance,gymnastics,acrobat,trick fit=auto
   motion 2200
@@ -1493,27 +1467,22 @@ icon sunbather in=people tags=beach,lounger,sun,tan,holiday fit=auto
 
 icon pool-float in=people tags=swim-ring,inner-tube,relax,water,summer fit=auto
   motion 2800
-  circle 7 5.6 1.9 full w=0
+  circle 5.5 5 1.9 full w=0
   key y 0:0 .25:-.6:sine .5:0:sine .75:.5:sine 1:0:sine
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,14
-  path M8.75 10.28L11.25 12.32 line w=2
+  path M7.25 8.7L10.4 12.2 line w=2
   key y 0:0 .25:-.6:sine .5:0:sine .75:.5:sine 1:0:sine
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,14
-  path M8.4 10L4.8 10.4 2.6 8.4 line r=.5 w=1.4
+  path M10.4 12.2L15.75 9.25 18.75 15.25 line r=.5 w=1.4
   key y 0:0 .25:-.6:sine .5:0:sine .75:.5:sine 1:0:sine
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,14
-  path M11.6 12.6L15.8 9.8 20 11.2 line r=.5 w=1.4
+  path M7 8.4L2.9 9.6 line w=1.4
   key y 0:0 .25:-.6:sine .5:0:sine .75:.5:sine 1:0:sine
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,14
-  path M5.5 13H18.5A2.5 2.5 0 0 1 18.5 18H5.5A2.5 2.5 0 0 1 5.5 13z over
+  path M4.5 13.25H19.5a2.5 2.5 0 0 1 0 5H4.5a2.5 2.5 0 0 1 0-5z over
   key y 0:0 .25:-.6:sine .5:0:sine .75:.5:sine 1:0:sine
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,14
-  line 9.5 13 9.5 18
+  line 7.5 13.25 7.5 18.25 cut only=filled w=2
   key y 0:0 .25:-.6:sine .5:0:sine .75:.5:sine 1:0:sine
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,14
-  line 14.5 13 14.5 18
+  line 16.5 13.25 16.5 18.25 cut only=filled w=2
   key y 0:0 .25:-.6:sine .5:0:sine .75:.5:sine 1:0:sine
-  key turn 0:0 .25:4:sine .75:-4:sine 1:0:sine about=12,14
+  rect 6 13.25 3 5 full only=outline,duo w=0 mirror=12
+  key y 0:0 .25:-.6:sine .5:0:sine .75:.5:sine 1:0:sine
   path M2.75 21.5c1.5 0 1.6-1 3.1-1s1.55 1 3.05 1 1.6-1 3.1-1 1.55 1 3.05 1 1.6-1 3.1-1 1.6 1 3.1 1 line
   key x 0:0 .5:1 1:0 ease=sine
 
@@ -1726,16 +1695,13 @@ icon waking-up in=people tags=morning,stretch,bed,yawn,awake fit=auto
 
 icon tying-shoes in=people tags=shoelaces,kneel,sneaker,ready,dress fit=auto
   motion 2000
-  circle 13.6 6.4 1.9 full w=0
-  path M10.47 10.3L7.13 13.3 line w=2 held
-  path M6.8 13.6L12.6 13.4 12.8 19.6 line r=.5 w=1.4 held
-  path M6.8 13.6L7.6 19.6 3.6 20.6 line r=.5 w=1.4 held
-  path M10.8 10L14.6 12.4 line w=1.4
-  key turn 0:0 .037:-4.25 .075:-12.92 .112:-20.06 .15:-22.9 .188:-20.06 .225:-12.92 .262:-4.46 .3:0 .338:-4.46 .375:-12.92 .412:-20.06 .45:-22.9 .487:-20.2 .525:-12.92 .562:-4.46 .6:0 1:0 ease=linear about=10.8,10
-  path M14.6 12.4L16.2 17 line w=1.4
-  key turn 0:0 .037:-4.25 .075:-12.92 .112:-20.06 .15:-22.9 .188:-20.06 .225:-12.92 .262:-4.46 .3:0 .338:-4.46 .375:-12.92 .412:-20.06 .45:-22.9 .487:-20.2 .525:-12.92 .562:-4.46 .6:0 1:0 ease=linear about=10.8,10
-  key turn 0:0 .037:7.73 .075:23.13 .112:35.38 .15:40.13 .188:35.38 .225:23.13 .262:8.09 .3:0 .338:8.09 .375:23.13 .412:35.38 .45:40.13 .487:35.62 .525:23.13 .562:8.09 .6:0 1:0 ease=linear about=14.6,12.4
-  path M11.75 18.25H14.25L17 19.4A1.4 1.4 0 0 1 17.75 21.75H11.75z full r=.5 w=0
+  circle 12.4 4.6 1.9 full w=0
+  path M9.6 8.6L6.7 12.6 line w=2 held
+  path M6.4 13L12.4 12.6 12.4 18.5 line r=.5 w=1.4 held
+  path M6.4 13L6.6 20 2.6 20.6 line r=.5 w=1.4 held
+  path M9.8 8.3L15.75 10.5 16.4 15.4 line r=.5 w=1.4
+  key y 0:0 .1:-.75:out .2:0 .35:-.75:out .45:0 1:0
+  path M11.25 17.5H14L18.5 19.2A1.4 1.4 0 0 1 19.25 21.75H11.25z full r=.5 w=0
 
 icon strap-hanger in=people tags=commuter,bus,metro,standing,transit fit=auto
   motion 1800
@@ -2092,19 +2058,16 @@ icon dog-petting in=people tags=dog,pet,stroke,puppy,affection fit=auto
 
 icon massage in=people tags=spa,therapist,relax,back,wellness fit=auto
   motion 2200
-  circle 7.4 4 1.9 full w=0
-  path M6.96 9.05L6.64 12.15 line w=2 held
-  path M7 8.6L10.8 8.4 line w=1.4
-  key turn 0:0 .04:1.44 .08:5.77 .12:13.17 .16:23.88 .2:23.73 .24:18.26 .28:4.12 .32:-4.6 .36:-9.38 .4:-10.84 .44:-9.38 .48:-4.6 .52:4.12 .56:18.26 .6:23.73 .64:23.88 .68:13.17 .72:5.77 .76:1.44 .8:0 1:0 ease=linear about=7,8.6
-  path M10.8 8.4L13.4 11.6 line w=1.4
-  key turn 0:0 .04:1.44 .08:5.77 .12:13.17 .16:23.88 .2:23.73 .24:18.26 .28:4.12 .32:-4.6 .36:-9.38 .4:-10.84 .44:-9.38 .48:-4.6 .52:4.12 .56:18.26 .6:23.73 .64:23.88 .68:13.17 .72:5.77 .76:1.44 .8:0 1:0 ease=linear about=7,8.6
-  key turn 0:0 .04:-3.1 .08:-12.25 .12:-27.45 .16:-48.79 .2:-48.79 .24:-37.24 .28:-7.16 .32:13.76 .36:26.95 .4:31.47 .44:26.95 .48:13.76 .52:-7.16 .56:-37.24 .6:-48.79 .64:-48.79 .68:-27.45 .72:-12.25 .76:-3.1 .8:0 1:0 ease=linear about=10.8,8.4
-  circle 4.4 14.4 1.9 full w=0
-  path M8.2 14.4L15 14.4 line w=2 held
-  line 15 14.4 21 14.4 line w=1.5 held
-  line 2.75 18.5 21.25 18.5 line held
-  line 5.5 18.5 5.5 21.75 line held
-  line 18.5 18.5 18.5 21.75 line held
+  circle 7.75 4 1.9 full w=0 held
+  path M5.75 8.4L4.6 12.5 line w=2 held
+  path M4.5 12.9L3.4 21 line w=1.4 held
+  path M6 8L11.4 11.6 line w=1.4
+  key turn 0:0 .15:5:sine .3:0:sine .45:5:sine .6:0:sine 1:0 about=6,8
+  line 9.5 14 16 14 line w=2 held
+  circle 19.5 13.5 1.9 full w=0 held
+  line 7.5 17.25 21.75 17.25 line held
+  line 10 17.25 10 21.25 line held
+  line 19.25 17.25 19.25 21.25 line held
 
 icon cpr in=people tags=resuscitation,first-aid,rescue,emergency,chest fit=auto
   motion 1200

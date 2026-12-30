@@ -181,17 +181,15 @@ icon robot-gripper in=development tags=claw,grab,manipulator,pick-and-place,end-
 
 icon telepresence-robot in=development tags=remote,video-call,screen-robot,rolling,virtual-visit
   motion 3200
-  rect 5 2.75 14 9.75 2
-  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,17.75
-  dot 9.25 6.6 1.1
-  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,17.75
-  dot 14.75 6.6 1.1
-  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,17.75
-  line 10.25 9.4 13.75 9.4
-  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,17.75
-  line 12 12.5 12 17.75
-  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,17.75
-  path M6.5 21.25a5.5 3.5 0 0 1 11 0z
+  rect 5 1.75 14 11.5 2.25
+  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,18
+  circle 12 5.75 1.75 full w=0
+  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,18
+  path M8.25 13V12C8.25 9.75 10 8.75 12 8.75S15.75 9.75 15.75 12V13z full w=0
+  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,18
+  line 12 13.25 12 18
+  key turn 0:0 .2:-6 .35:-6 .6:6 .75:6 .9:0 1:0 ease=sine about=12,18
+  path M6 21.25C6 19 8.5 17.5 12 17.5S18 19 18 21.25z full r=.5 held
 
 icon mech-walker in=development tags=mech,walking-robot,cockpit,giant-robot,pilot
   motion 1800
@@ -624,13 +622,12 @@ icon perceptron in=development tags=neuron,weights,sum,activation,neural-net
 
 icon convolution in=development tags=kernel,filter,sliding-window,cnn,feature-map
   motion 4000
-  dot 4 4 .9 repeat=4 step=5.33,0
-  dot 4 9.33 .9 repeat=4 step=5.33,0
-  dot 4 14.67 .9 repeat=4 step=5.33,0
-  dot 4 20 .9 repeat=4 step=5.33,0
-  rect 6.67 6.67 10.67 10.67 2 line
-  key x 0:0 .08:0 .22:-5.33:sine .32:-5.33 .46:5.33:sine .56:5.33 .7:0:sine 1:0
-  key y 0:0 .08:0 .22:-5.33:sine .56:-5.33 .7:0:sine 1:0
+  path M3 7.5L10.5 3V16.5L3 21z r=1 held
+  path M5 12.5L8.5 10.4V14.4L5 16.5z full r=.4 w=0
+  key y 0:0 .2:-3.4:sine .35:-3.4 .6:1.9:sine .75:1.9 .95:0:sine 1:0
+  path M16.5 9.5L21 6.75V13.75L16.5 16.5z r=.75 held
+  line 10.5 9.5 16.5 11.5 held
+  line 10.5 14 16.5 12.75 held
 
 icon convolutional-network in=development tags=cnn,layers,deep-learning,feature-maps,vision-model
   motion 2600
@@ -786,14 +783,13 @@ icon pose-estimation in=development tags=skeleton,keypoints,motion-capture,body-
 
 icon face-mesh in=development tags=landmarks,face-tracking,facial-keypoints,avatar,depth-map
   motion 2600
-  path M4.75 9.5a7.25 6.75 0 0 1 14.5 0C19.25 15.5 16 21.25 12 21.25S4.75 15.5 4.75 9.5z
-  line 8.5 9.75 15.5 9.75 12 14.5 8.5 9.75 cut r=.2 held
-  line 12 14.5 12 17.75 cut
-  dot 8.5 9.75 1.35
+  poly 8 2.75 16 2.75 20 8.5 18.25 16 12 21.25 5.75 16 4 8.5 r=1.25
+  path M8 2.75L8.5 9.75L5.75 16M16 2.75L15.5 9.75L18.25 16M8.5 9.75H15.5M8.5 9.75L12 15 15.5 9.75M12 15V21.25 cut w=.8 held
+  dot 8.5 9.75 1.5
   key scale 0:1 .08:1 .16:1.35:out .28:1:sine 1:1
-  dot 15.5 9.75 1.35
+  dot 15.5 9.75 1.5
   key scale 0:1 .2:1 .28:1.35:out .4:1:sine 1:1
-  dot 12 14.5 1.35
+  dot 12 15 1.5
   key scale 0:1 .32:1 .4:1.35:out .52:1:sine 1:1
 
 icon ocr in=development tags=text-recognition,scan-text,letter,document-ai,read-image,text-recognition
@@ -1146,14 +1142,30 @@ icon autopilot in=development tags=self-driving,steering,hands-free,autonomous,c
 icon chain-reaction in=development tags=dominoes,trigger,cascade,automation,knock-on fit=auto
   motion 3200
   line 2 20.75 22 20.75 held
-  rect 2.5 8.5 2.5 11.5 .75 full w=0 turn=30 about=5,20
-  key turn 0:0 .1:0 .2:-30:sine .28:-30 .4:0:fall 1:0 about=5,20
-  rect 8 8.5 2.5 11.5 .75 full w=0 turn=18 about=10.5,20
-  key turn 0:0 .1:0 .2:-18:sine .36:-18 .46:0:fall 1:0 about=10.5,20
-  rect 13 8.5 2.5 11.5 .75 full w=0 turn=8 about=15.5,20
-  key turn 0:0 .1:0 .2:-8:sine .43:-8 .5:0:fall 1:0 about=15.5,20
-  rect 18.25 8.5 2.5 11.5 .75 full w=0
-  key turn 0:0 .5:0 .56:3:out .68:-1.5:sine .78:0:sine 1:0 about=20.75,20
+  rect 1.25 9 3.5 11 .75 full w=0 turn=50 about=4.75,20
+  key turn 0:0 .1:0 .22:-50:sine .3:-50 .42:0:fall 1:0 about=4.75,20
+  dot 3 11.75 .85 cut full w=0 turn=50 about=4.75,20
+  key turn 0:0 .1:0 .22:-50:sine .3:-50 .42:0:fall 1:0 about=4.75,20
+  dot 3 17.25 .85 cut full w=0 turn=50 about=4.75,20
+  key turn 0:0 .1:0 .22:-50:sine .3:-50 .42:0:fall 1:0 about=4.75,20
+  rect 6.75 9 3.5 11 .75 full w=0 turn=29 about=10.25,20
+  key turn 0:0 .1:0 .22:-29:sine .38:-29 .48:0:fall 1:0 about=10.25,20
+  dot 8.5 11.75 .85 cut full w=0 turn=29 about=10.25,20
+  key turn 0:0 .1:0 .22:-29:sine .38:-29 .48:0:fall 1:0 about=10.25,20
+  dot 8.5 17.25 .85 cut full w=0 turn=29 about=10.25,20
+  key turn 0:0 .1:0 .22:-29:sine .38:-29 .48:0:fall 1:0 about=10.25,20
+  rect 12.5 9 3.5 11 .75 full w=0 turn=10 about=16,20
+  key turn 0:0 .1:0 .22:-10:sine .45:-10 .53:0:fall 1:0 about=16,20
+  dot 14.25 11.75 .85 cut full w=0 turn=10 about=16,20
+  key turn 0:0 .1:0 .22:-10:sine .45:-10 .53:0:fall 1:0 about=16,20
+  dot 14.25 17.25 .85 cut full w=0 turn=10 about=16,20
+  key turn 0:0 .1:0 .22:-10:sine .45:-10 .53:0:fall 1:0 about=16,20
+  rect 18.25 9 3.5 11 .75 full w=0
+  key turn 0:0 .52:0 .58:3:out .7:-1.5:sine .8:0:sine 1:0 about=21.75,20
+  dot 20 11.75 .85 cut full w=0
+  key turn 0:0 .52:0 .58:3:out .7:-1.5:sine .8:0:sine 1:0 about=21.75,20
+  dot 20 17.25 .85 cut full w=0
+  key turn 0:0 .52:0 .58:3:out .7:-1.5:sine .8:0:sine 1:0 about=21.75,20
 
 icon if-else in=development tags=condition,branch,decision,rule,logic
   motion 2800
@@ -1343,15 +1355,14 @@ icon data-ingestion in=development tags=load,import-data,collect,sources,intake
 
 icon data-silo in=development tags=isolated-data,separate-stores,disconnected,storage-towers,barrier
   motion 3200
-  path M2.75 21.25V7a4.25 4.25 0 0 1 8.5 0V21.25z r=.75 held
-  path M14.25 21.25V12a3.5 3.5 0 0 1 7 0V21.25z r=.75 held
-  line 2.75 8 11.25 8 cut held
-  line 2.75 12.25 11.25 12.25 cut held
-  line 14.25 13 21.25 13 cut held
-  dot 7 17 1.4
-  key y 0:0 .08:0 .24:-1.75:throw .4:0:fall .48:-.5:throw .56:0:fall 1:0
-  dot 17.75 17.25 1.25
-  key y 0:0 .45:0 .59:-1.25:throw .73:0:fall .8:-.4:throw .87:0:fall 1:0
+  path M2.5 21.25V6.5a3.75 3.75 0 0 1 7.5 0V21.25z r=.75 held
+  path M2.5 7.5c0 1.25 1.75 2 3.75 2s3.75-.75 3.75-2 cut held
+  path M2.5 13.25c0 1.25 1.75 2 3.75 2s3.75-.75 3.75-2 cut
+  key y 0:0 .1:0 .28:-2:sine .5:0:sine 1:0
+  path M14 21.25V6.5a3.75 3.75 0 0 1 7.5 0V21.25z r=.75 held
+  path M14 7.5c0 1.25 1.75 2 3.75 2s3.75-.75 3.75-2 cut held
+  path M14 13.25c0 1.25 1.75 2 3.75 2s3.75-.75 3.75-2 cut
+  key y 0:0 .4:0 .62:2:sine .85:0:sine 1:0
 
 icon missing-data in=development tags=null-values,gap,empty-cell,incomplete,not-available
   motion 2200

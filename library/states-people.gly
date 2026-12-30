@@ -895,9 +895,11 @@ icon calendar-download in=office tags=export,save,import,date,event
 
 icon calendar-video in=office tags=online-meeting,webinar,call,date,event
   motion 1900
-  use office-calendar
-  use states-people-film over at=6.5,6
-  key turn 0:0 .15:-12:sine .4:8:sine .6:0:sine 1:0 about=18.5,18
+  use office-calendar held
+  rect 6.5 12.25 6.75 5.75 1.25 full w=0
+  key turn 0:0 .15:-12:sine .4:8:sine .6:0:sine 1:0 about=12,15.1
+  poly 14.25 14.5 17.5 12.5 17.5 17.75 14.25 15.75 full r=.4 w=0
+  key turn 0:0 .15:-12:sine .4:8:sine .6:0:sine 1:0 about=12,15.1
 
 icon chat-plus in=communication tags=new,add,start,message,bubble
   motion 1500

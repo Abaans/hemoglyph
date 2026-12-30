@@ -938,16 +938,14 @@ icon wetsuit in=clothing tags=diving,surfing,neoprene,scuba,triathlon fit=auto
   line 12 9.5 12 2.75
   key draw 0:1 .14:2:in .18:0:hold .58:1:out 1:1
 
-icon burkini in=clothing tags=modest-swimwear,muslim,swimsuit,hooded,beach fit=auto
+icon modest-swimsuit in=clothing tags=swimwear,muslim,swimsuit,hooded,beach fit=auto
   motion 2500
-  path M7.75 8.25L5.25 9.5 3 16.25l2.75 1 1.75-3.5L7 18.25h10l-.5-4.5 1.75 3.5 2.75-1L18.75 9.5l-2.5-1.25 body r=.6
-  path M12 2.5c2.75 0 4.25 1.75 4.25 4.25 0 2.25-1.5 4-4.25 4.75C9.25 10.75 7.75 9 7.75 6.75 7.75 4.25 9.25 2.5 12 2.5z body
-  path M7.6 7.9C8.5 9.9 10.25 11 12 11.5c1.75-.5 3.5-1.6 4.4-3.6 cut only=filled
-  path M12 5c1.25 0 1.9.7 1.9 1.75S13.25 8.6 12 9.25c-1.25-.65-1.9-1.45-1.9-2.5S10.75 5 12 5z full w=0
-  path M7.75 18.25H11.25L11 21.75H8.25z full r=.4 w=.6 mirror=12
-  path M7.25 15.25c1.6-1 3.2-1 4.8 0s3.2 1 4.7 0
-  key draw 0:1 .14:2:in .18:0:hold .6:1:out 1:1
-  line 7 18.25 17 18.25 cut only=filled
+  path M9.25 7.75L6.75 8.5 4.25 14.25 6.5 15.25 8.75 11.5 7.25 16.5H16.75L15.25 11.5 17.5 15.25 19.75 14.25 17.25 8.5 14.75 7.75 body r=.6
+  path M12 1.75c2.5 0 3.75 1.75 3.75 3.75S14.5 9.25 12 10C9.5 9.25 8.25 7.5 8.25 5.5S9.5 1.75 12 1.75z full over w=0
+  ellipse 12 5.4 1.7 1.9 cut full w=0
+  path M9.75 16.5V19M14.25 16.5V19 line w=1.6
+  path M3.75 21.25c1.4 0 1.4-1 2.75-1s1.35 1 2.75 1 1.4-1 2.75-1 1.35 1 2.75 1 1.4-1 2.75-1 1.35 1 2.75 1 line
+  key x 0:0 .5:1 1:0 ease=sine
 
 icon kimono in=clothing tags=japanese,robe,obi,traditional,yukata fit=auto
   motion 2400
@@ -1000,33 +998,24 @@ icon cheongsam in=clothing tags=qipao,chinese,mandarin-collar,traditional,dress 
 
 icon ao-dai in=clothing tags=vietnamese,tunic,traditional,dress,silk fit=auto
   motion 2700
-  path M10 4.25L7 5.5 3 14.25l2.75 1.25 2.5-4.5L6.75 18h10.5L15.75 11l2.5 4.5L21 14.25 17 5.5 14 4.25z r=.6
+  path M8.75 16.5L6 21.75H11V16.5z full r=.4
+  play sway by=1.5 about=12,3
+  path M15.25 16.5L18 21.75H13V16.5z full r=.4
+  play sway by=1.5 about=12,3
+  path M10.25 4.25L7.75 5.25 5 13.5 7.25 14.25 9.25 9.25 8 18H16L14.75 9.25 16.75 14.25 19 13.5 16.25 5.25 13.75 4.25z over r=.6
   play sway by=2.5 about=12,3
-  path M12 4.25c.25 1.75 1.25 3 3.75 3.75
+  rect 10.25 2 3.5 2.25 .4 full
   play sway by=2.5 about=12,3
-  rect 10 2.5 4 1.75 .3 full
-  play sway by=2.5 about=12,3
-  line 10 4.5 14 4.5 cut only=filled
-  play sway by=2.5 about=12,3
-  line 10.25 12 9.75 18
-  play sway by=4 about=12,3 delay=.04
-  line 13.75 12 14.25 18
-  play sway by=4 about=12,3 delay=.04
-  path M7.5 18.25H11.25L10.75 21.5H7.25z full r=.4 w=.6
-  play sway by=2 about=12,3
-  path M16.5 18.25H12.75L13.25 21.5H16.75z full r=.4 w=.6
-  play sway by=2 about=12,3
-  line 6.75 18.25 17.25 18.25 cut only=filled
+  path M12 4.75C12.25 6.75 13.25 7.75 15 8.25 cut
   play sway by=2.5 about=12,3
 
 icon sari in=clothing tags=saree,indian,draped,traditional,pallu fit=auto
   motion 2700
-  path M8.25 3.5c.75 1.75 2 2.5 3.75 2.5s3-.75 3.75-2.5l2 .75L19 8l-2.75 1V12l2.25 9.25h-13L7.75 12V9L5 8l1.25-3.75z r=.5
-  path M18.1 5.3C15.75 9 12 11 7.75 12
-  path M10.5 21.25L11 15.5
-  path M16.25 5.5l3.25-.25L21.75 16.5l-3.75.75L15.5 9z full over r=.6 w=.5
-  play sway by=7 about=17.5,5.5
-  path M13.75 21.25L13.25 15.5
+  path M8 2.75C8.5 4.25 9.75 5 11 5S13.5 4.25 14 2.75L16.25 3.5 17 7 15 8.25V11.25L17.25 21.25H4.75L7 11.25V8.25L4.5 7.25 5.75 3.5z r=.5 held
+  path M8.5 21.25L9.5 15.5M12 21.25L12 15.5 held
+  path M7 11.5C10.5 10.75 13.5 8 14.5 3 cut held
+  path M15 3L18 3.75C19.25 8 20.25 12 20.5 16.75L16.75 17.5C17 12 16.25 7.5 15 3z full over r=.5 w=.6
+  play sway by=5 about=16.5,3.5
 
 icon salwar-kameez in=clothing tags=shalwar,punjabi,tunic,trousers,south-asian fit=auto
   motion 2500
@@ -1051,16 +1040,12 @@ icon kurta in=clothing tags=tunic,indian,long-shirt,festive,menswear fit=auto
 
 icon lehenga in=clothing tags=choli,indian,wedding,skirt,bridal fit=auto
   motion 2600
-  path M8.5 2.75c.75 1.5 2 2.25 3.5 2.25s2.75-.75 3.5-2.25l2.25 1 1 4-2.5.9H7.75l-2.5-.9 1-4z r=.5
-  path M8.25 11.25h7.5L21.5 20c-3 1-6.15 1.5-9.5 1.5S5.5 21 2.5 20z body r=.6
+  path M9 2.75C9.5 4.25 10.75 5 12 5S14.5 4.25 15 2.75L17 3.5 18.25 7 15.75 7.75V8.5H8.25V7.75L5.75 7 7 3.5z r=.5 held
+  path M8.5 11.25H15.5C16.5 15 18.25 17.75 20.75 20 18 21.25 15 21.75 12 21.75S6 21.25 3.25 20C5.75 17.75 7.5 15 8.5 11.25z body r=.6
   play sway by=3 about=12,11.25
-  path M4.4 17.1c2.35.6 4.85.9 7.6.9s5.25-.3 7.6-.9
+  path M5.4 17.6C7.5 18.25 9.75 18.5 12 18.5S16.5 18.25 18.6 17.6 cut
   play sway by=3 about=12,11.25
-  dot 12 14.5 .9
-  play sway by=3 about=12,11.25
-  dot 8.75 14.75 .9
-  play sway by=3 about=12,11.25
-  dot 15.25 14.75 .9
+  path M10.75 11.25L9.9 18.4M13.25 11.25L14.1 18.4 cut
   play sway by=3 about=12,11.25
 
 icon dhoti in=clothing tags=lungi,veshti,indian,wrap,cotton fit=auto
@@ -1073,12 +1058,11 @@ icon dhoti in=clothing tags=lungi,veshti,indian,wrap,cotton fit=auto
   play sway by=5 about=12,7
 
 icon thobe in=clothing tags=thawb,dishdasha,kandura,arab,robe fit=auto
-  motion 2500
-  play ring by=4 about=12,2.75
-  path M9 2.75h6l2.75 1.25L21.25 14l-3 1L16.25 10.5 17.5 21.25h-11L7.75 10.5 5.75 15l-3-1L6.25 4z r=.6
-  path M9 2.75L12 6.75l3-4
-  line 12 6.75 12 12
-  dot 14.6 10.25 .9
+  motion 2800
+  play ring by=3 about=12,2.75
+  path M9.75 2.25h4.5l2.75 1.25L19.5 12.25l-2.25.75L15.5 8.75 17 21.75h-10L8.5 8.75 6.75 13l-2.25-.75L7 3.5z r=.6
+  path M9.75 2.25L12 6.25l2.25-4
+  line 12 6.25 12 12
 
 icon abaya in=clothing tags=robe,modest,cloak,muslim,long fit=auto
   motion 2800
