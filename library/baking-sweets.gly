@@ -331,17 +331,6 @@ icon souffle in=food tags=french,ramekin,egg,baked,dessert fit=auto
   key tall 0:.55 .5:1.05:sine .6:1:sine .85:1 1:.55:sine about=12,12
   line 2 12 22 12 cut only=filled w=1.5
 
-icon creme-brulee in=food tags=custard,caramel,ramekin,french,spoon fit=auto
-  motion 900
-  path M1 17H21.5V21.25a1.5 1.5 0 0 1-1.5 1.5H2.5a1.5 1.5 0 0 1-1.5-1.5z held
-  line 6.25 19.5 6.25 22.75 held
-  line 11.25 19.5 11.25 22.75 held
-  line 16.25 19.5 16.25 22.75 held
-  rect 0 15.25 22.5 2.75 1 full w=0 held
-  path M15.25 5C13 3.5 10 4.25 8.75 6.5 7.5 8.75 8 10.5 5.5 12.5 9 12.75 12.5 12.5 14.25 10 15.5 8.25 15.75 6.75 15.25 5z full r=.3 w=.5
-  key scale 0:1 .2:1.1:sine .4:.85:sine .6:1.08:sine .8:.9:sine 1:1:sine about=15.25,5
-  path M17.75 3.5L20.5 1.5H26V12H21V6.25L19.25 7z body r=1 held
-
 icon flan in=food tags=pudding,caramel,custard,creme-caramel,wobble fit=auto
   motion 1500
   path M5 18.5l1.9-9.6a2.75 2.75 0 0 1 2.7-2.2h4.8a2.75 2.75 0 0 1 2.7 2.2L19 18.5z
@@ -770,7 +759,7 @@ icon snow-cone in=food tags=shaved-ice,syrup,summer,slush,paper-cup fit=auto
   dot 15 8 .9
   key scale 0:1 .3:1 .4:.4:sine .55:1.3:out .65:1:sine 1:1
 
-icon twin-popsicle in=food tags=ice-lolly,double,share,summer,two-sticks fit=auto
+icon twin-ice-pop in=food tags=ice-lolly,double,share,summer,two-sticks fit=auto
   motion 2400
   path M12 6.75v10.5H6.75a2 2 0 0 1-2-2v-8.5a3.625 3.625 0 0 1 7.25 0z body
   key x 0:0 .15:.2:sine .3:-1:out .6:-1 .85:0:sine 1:0
@@ -782,7 +771,7 @@ icon twin-popsicle in=food tags=ice-lolly,double,share,summer,two-sticks fit=aut
   line 15.65 17.25 15.65 21.25 line
   key x 0:0 .15:-.2:sine .3:1:out .6:1 .85:0:sine 1:0
 
-icon rocket-popsicle in=food tags=ice-lolly,summer,striped,frozen,treat fit=auto
+icon rocket-ice-pop in=food tags=ice-lolly,summer,striped,frozen,treat fit=auto
   motion 1800
   path M12 3c2 1.5 3.25 3.5 3.25 5.5v2.25l2.25 2V16.5h-11v-3.75l2.25-2V8.5C8.75 6.5 10 4.5 12 3z r=.75 held
   line 8.75 8.25 15.25 8.25 held
@@ -832,14 +821,6 @@ icon cookie-cutter in=food tags=star,dough,shape,christmas,biscuit fit=auto
   star 9 15.25 4.75 2.2 5 cut full w=0
   star 16.5 6.75 5 2.4 5 over r=.3
   key y 0:0 .25:1.25:in .5:0 1:0
-
-icon pastry-blender in=food tags=dough-cutter,butter,wires,pie-crust,tool fit=auto
-  motion 2200
-  key turn 0:0 .2:-7 .5:7 .75:0 1:0 ease=sine about=12,20
-  rect 1.5 1 21 4 2 full w=0
-  path M3 4.5V9.5a9 9 0 0 0 18 0V4.5 line
-  path M6.25 4.5V9.5a5.75 5.75 0 0 0 11.5 0V4.5 line
-  path M9.5 4.5V9.5a2.5 2.5 0 0 0 5 0V4.5 line
 
 icon flour-sifter in=food tags=sieve,crank,baking,sugar,strainer fit=auto
   motion 1400

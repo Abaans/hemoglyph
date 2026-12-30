@@ -971,25 +971,6 @@ icon livestream in=communication tags=live-video,streaming,play,broadcast,webcas
   path M4 17.75a10 10 0 0 1 0-11.5M20 17.75a10 10 0 0 0 0-11.5
   play radiate by=.8 about=12,12 delay=.14
 
-icon morse-key in=communication tags=telegraph,code,tapper,signal,sos fit=auto
-  motion 2400
-  dot 2.5 1.5 1.3
-  key fade 0:1 .02:.15 .06:1 1:1
-  dot 6.5 1.5 1.3
-  key fade 0:1 .02:.15 .1:.15 .14:1 1:1
-  dot 10.5 1.5 1.3
-  key fade 0:1 .02:.15 .18:.15 .22:1 1:1
-  line 15.5 1.5 21.5 1.5 line w=1.75 held
-  rect 1 20 22 3 1 full w=0 held
-  path M14 20V13.5H17V20z full r=.3 w=0 held
-  line 5 15 21.5 15 line w=1.3
-  key turn 0:0 .06:-6:in .1:0 .14:-6:in .18:0 .22:-6:in .26:0 1:0 about=15.5,15
-  line 5 15 5 11 line w=1.3
-  key turn 0:0 .06:-6:in .1:0 .14:-6:in .18:0 .22:-6:in .26:0 1:0 about=15.5,15
-  path M1.75 7H8.25L7.5 11H2.5z full r=1 w=.5
-  key turn 0:0 .06:-6:in .1:0 .14:-6:in .18:0 .22:-6:in .26:0 1:0 about=15.5,15
-  path M8.5 15.5V20 line w=.9 held
-
 icon morse-code in=communication tags=dots,dashes,telegraph,sos,signal
   motion 2800
   dot 4.5 7.5 1.4

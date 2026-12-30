@@ -710,7 +710,7 @@ icon wheelchair-tennis in=sport tags=paralympic,adaptive-sport,disability,athlet
   ellipse 20 4.4 2.9 2.2 line turn=-42 about=20,4.4
   key turn 0:0 .18:30:sine .38:-14:in .5:-15.4:out .86:0:sine 1:0 about=9.8,8.3
 
-icon frisbee-thrower in=sport tags=ultimate,disc,flying-disc,throw,park fit=auto
+icon disc-thrower in=sport tags=ultimate,disc,flying-disc,throw,park fit=auto
   motion 2000
   circle 9.6 4 1.9 full w=0 held
   path M9.12 9.24L8.48 12.56 line w=2 held
@@ -979,7 +979,7 @@ icon tennis-net in=sport tags=court,mesh,rally,centre-strap,barrier fit=auto
   key y 0:0 .1:0 .4:4:fall .42:4:hold .75:0:throw 1:0
   key fade 0:1 .28:1 .38:0 .44:0 .55:1 1:1
 
-icon ping-pong-table in=sport tags=table-tennis,net,rec-room,bounce,games-room fit=auto
+icon table-tennis-table in=sport tags=table-tennis,net,rec-room,bounce,games-room fit=auto
   motion 1800
   poly 6 9 18 9 21.75 16 2.25 16 r=.6
   line 4.1 12.5 19.9 12.5

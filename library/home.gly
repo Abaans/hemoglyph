@@ -508,7 +508,7 @@ icon ice-cream in=food tags=cone,dessert,gelato,summer fit=auto
   key turn 0:0 .18:7:sine .36:-4:sine .5:2:sine .62:0:sine 1:0 about=12,11.25
   key tall 0:1 .18:.93:sine .36:1.02:sine .5:1:sine 1:1 about=12,11.25
 
-icon popsicle in=food tags=ice,lolly,dessert,summer fit=auto
+icon ice-pop in=food tags=ice,lolly,dessert,summer fit=auto
   motion 2200
   path M6 9a6 6 0 0 1 12 0v6.25a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z
   line 9.75 9 9.75 13

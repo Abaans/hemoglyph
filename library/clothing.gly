@@ -880,7 +880,7 @@ icon nightgown in=clothing tags=nightdress,chemise,sleepwear,bedtime,long fit=au
   path M12 9.9L13.5 13
   play sway by=9 about=12,9.9 delay=.07
 
-icon animal-onesie in=clothing tags=kigurumi,costume,pajamas,bear,cozy fit=auto
+icon animal-pajamas in=clothing tags=kigurumi,costume,pajamas,bear,cozy fit=auto
   motion 2300
   path M7.25 8L4.5 9.25 2 15.75l3 1.25 2-3.5V21.5h4L12 18.5l1 3h4v-8l2 3.5 3-1.25L19.5 9.25 16.75 8 body r=.6
   dot 7.9 3.6 1.6 full

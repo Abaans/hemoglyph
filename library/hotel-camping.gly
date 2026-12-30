@@ -1149,7 +1149,7 @@ icon photo-spot in=travel tags=viewpoint,scenic,selfie-point,camera,sign
   line 12 15.5 12 21.25 line
   line 8 21.25 16 21.25 line
 
-icon safari-jeep in=travel tags=game-drive,4x4,wildlife,offroad,tour
+icon safari-truck in=travel tags=game-drive,4x4,wildlife,offroad,tour
   motion 1800
   path M5.25 17H3.75a1 1 0 0 1-1-1V11.75H15.25L16 12.75H19.5a1.75 1.75 0 0 1 1.75 1.75V16a1 1 0 0 1-1 1h-1.5 body
   key turn 0:0 .1:0 .22:-2.6:out .36:.4 .48:2.2:out .62:-.8 .74:0 1:0 ease=sine about=12,17

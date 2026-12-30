@@ -1134,7 +1134,7 @@ icon rope-jumper in=people tags=skipping,jump-rope,exercise,play,cardio fit=auto
   key y 0:0 .2:0:sine .5:2:fall .55:2:sine .85:0:throw 1:0:sine
   key tall 0:1 .5:-1.05:sine 1:1:sine about=12,12.4
 
-icon hula-hoop in=people tags=hoop,spin,play,fitness,waist fit=auto
+icon toy-hoop in=people tags=hoop,spin,play,fitness,waist fit=auto
   circle 12 3.8 1.9 full w=0
   path M12 8.4L12 13.4 line w=2
   key x 0:0 .25:.4 .5:0 .75:-.4 1:0 ease=sine
