@@ -1,6 +1,6 @@
 part office-page
-  path M7.25 2.75H13.75L19 8V19A2.25 2.25 0 0 1 16.75 21.25H7.25A2.25 2.25 0 0 1 5 19V5A2.25 2.25 0 0 1 7.25 2.75z
-  path M13.5 3V6.75A1.5 1.5 0 0 0 15 8.25H18.75 cut
+  path M7.25 2.75H12.9L19 8.85V19A2.25 2.25 0 0 1 16.75 21.25H7.25A2.25 2.25 0 0 1 5 19V5A2.25 2.25 0 0 1 7.25 2.75z r=.5
+  path M12.75 3V7.25A1.75 1.75 0 0 0 14.5 9H18.75 cut
 
 part office-folder
   path M2.75 7A2.25 2.25 0 0 1 5 4.75H8.5A2 2 0 0 1 10 5.4L11.75 7.25H19A2.25 2.25 0 0 1 21.25 9.5V17A2.25 2.25 0 0 1 19 19.25H5A2.25 2.25 0 0 1 2.75 17z
@@ -414,10 +414,10 @@ icon pencil in=editing tags=edit,write,draw fit=auto
   line 9 6 15 6 turn=45
 
 icon pen in=editing tags=ballpoint,write,ink fit=auto
-  path M9.25 5.25A1.5 1.5 0 0 1 10.75 3.75H13.25A1.5 1.5 0 0 1 14.75 5.25V17L13 22.75H11L9.25 17z turn=45
-  line 9.25 14 14.75 14 turn=45
-  line 12 1 12 3.75 line turn=45
-  path M14.75 7H17.75V12 line r=1 turn=45
+  path M9.25 4.75a1.5 1.5 0 0 1 1.5-1.5h4V15.5c0 2.75-1 4.5-2.75 7.75-1.75-3.25-2.75-5-2.75-7.75z r=.5 turn=45
+  line 9.25 15 14.75 15 turn=45
+  line 11.75 .5 11.75 3.25 line turn=45
+  path M14.75 3.25H17.75V11 line r=1.5 turn=45
 
 icon pen-nib in=editing tags=fountain,vector,calligraphy
   path M12 21.25L5.75 12.75L8 7H16L18.25 12.75z
@@ -434,13 +434,13 @@ icon quill in=editing tags=feather,write,author,signature fit=auto
   line 9.25 20.75 19 20.75 line
 
 icon highlighter in=editing tags=marker,emphasis,text fit=auto
-  path M8 1A1.5 1.5 0 0 1 9.5 -.5H14.5A1.5 1.5 0 0 1 16 1V9L14.25 13H9.75L8 9z r=.75 turn=45
-  line 8 9 16 9 turn=45
+  path M9.5-.5h5a1.5 1.5 0 0 1 1.5 1.5v7.5c0 2-1.75 2.25-1.75 4.5h-4.5C9.75 10.75 8 10.5 8 8.5V1A1.5 1.5 0 0 1 9.5-.5z r=.75 turn=45
   poly 9.75 13 14.25 13 14.25 16 9.75 18.5 full r=.5 turn=45
+  line 8 13 16 13 cut only=filled turn=45
   line 3 20.75 21 20.75 line
 
 icon paintbrush in=editing tags=art,paint,color
-  rect 10.25 1.75 3.5 13.5 1.75 turn=45
+  path M12-.25a1.5 1.5 0 0 1 1.5 1.5c0 4 1 6.5 1 9.5v4h-5v-4c0-3 1-5.5 1-9.5a1.5 1.5 0 0 1 1.5-1.5z r=.75 turn=45
   path M7.4 13.25C9.4 13.25 10.75 14.75 10.75 16.75C10.75 19.4 8.7 21 6.2 21C4.9 21 3.6 20.7 2.9 20.1C3.9 19.4 3.9 18.2 4 16.8C4.15 14.7 5.5 13.25 7.4 13.25z over
 
 icon eraser in=editing tags=rubber,delete,undo fit=auto
@@ -505,10 +505,10 @@ icon paint-bucket in=editing tags=fill,color,pour
 
 icon spray-can in=editing tags=paint,graffiti,aerosol
   motion 1400
-  path M6 21.25A2 2 0 0 1 4 19.25V12A3.5 3.5 0 0 1 7.5 8.5H11.5A3.5 3.5 0 0 1 15 12V19.25A2 2 0 0 1 13 21.25z
-  rect 7.25 4 4.5 4.5 1
-  line 4 14 15 14
-  dot 15.5 6 1.1
+  path M4 12.25A3.75 3.75 0 0 1 7.75 8.5h3.5A3.75 3.75 0 0 1 15 12.25v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z
+  path M7 8.5L7.4 4.75a1.1 1.1 0 0 1 1.1-1h2a1.1 1.1 0 0 1 1.1 1L12 8.5z
+  line 4 13 15 13
+  dot 15.25 6 1.1
   play blink
   dot 19 3.75 1.1
   play blink
@@ -587,11 +587,11 @@ icon perspective in=editing tags=distort,grid,skew
 
 icon scissors in=editing tags=cut,trim,clip
   motion 900
-  circle 6 6 3 line
-  circle 6 18 3 line
-  line 8.5 7.75 20.5 17.5
+  circle 5.75 6.5 3 line
+  circle 5.75 17.5 3 line
+  path M8 8.5L12.25 11.25L21.5 17.25C18.75 18.25 16.25 17.5 14 15.25L8 9.25z full w=.75
   key turn 0:0 .5:-12 1:0 about=13.5,12
-  line 8.5 16.25 20.5 6.5
+  path M8 15.5L12.25 12.75L21.5 6.75C18.75 5.75 16.25 6.5 14 8.75L8 14.75z full w=.75
   key turn 0:0 .5:12 1:0 about=13.5,12
 
 icon copy in=editing tags=duplicate,clone,clipboard
@@ -663,7 +663,7 @@ icon journal in=office tags=diary,planner,elastic
 
 icon rubber-stamp in=office tags=approve,seal,mark
   motion 1200
-  path M9.5 13L10.25 9.25A3.6 3.6 0 1 1 13.75 9.25L14.5 13H17.5A2.25 2.25 0 0 1 19.75 15.25V17.25H4.25V15.25A2.25 2.25 0 0 1 6.5 13z
+  path M12 2.75a3.75 3.75 0 0 1 3.75 3.75c0 2-1.5 2.75-1.5 4.5 0 1.25.75 2 2.25 2h1a2.25 2.25 0 0 1 2.25 2.25v2H4.25v-2A2.25 2.25 0 0 1 6.5 13h1c1.5 0 2.25-.75 2.25-2 0-1.75-1.5-2.5-1.5-4.5A3.75 3.75 0 0 1 12 2.75z
   key y 0:0 .35:-1 .55:.25 .7:0 1:0
   line 4.25 21 19.75 21 line
 

@@ -482,3 +482,9 @@ test "a hole without a line opens a solid in the outline too" {
     let l = one("  circle 12 12 8 full\n  circle 12 12 3 hole w=0\n")
     assert l.draw(l.icons[0], l.family.style(.Outline, 1.5)).cover(24, .None).px[12 * 24 + 12] < 0.1
 }
+
+test "a cut that ends on a slope clears it across its whole width" {
+    let l = one("  poly 9 3 15 21 3 21\n  line 12 12 12 21 cut only=filled\n")
+    let c = l.draw(l.icons[0], l.family.style(.Filled, 1.5)).cover(192, .None)
+    for y in 0..160 { for x in 93..99 { assert c.px[y * 192 + x] < 0.1 } }
+}

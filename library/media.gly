@@ -8,10 +8,11 @@ part media-stage
   path M7.25 6.25c3 1.25 6.5 1.25 9.5 0
 
 part media-guitar
-  path M10.75 12.5C8.25 11.5 7.25 13 7.75 15c.3 1.2-1.25 1.7-1.25 4a5.5 5.25 0 0 0 11 0c0-2.3-1.55-2.8-1.25-4c.5-2-.5-3.5-3-2.5z
-  line 12 15.75 12 3.5 invert
-  dot 12 17.5 1.75 hole
-  rect 10.5 -1 3 4.5 1
+  path M12 9c2.75 0 4.25 1.25 4.25 3.1 0 1.5-.9 2-.9 3.1 0 1.35 2.4 1.85 2.4 4.55 0 3-2.4 4.75-5.75 4.75s-5.75-1.75-5.75-4.75c0-2.7 2.4-3.2 2.4-4.55 0-1.1-.9-1.6-.9-3.1C7.75 10.25 9.25 9 12 9z
+  line 12 3 12 8.85 line w=1.2
+  dot 12 14.5 1.4 hole
+  line 10.25 20.25 13.75 20.25
+  path M10.75-1h2.5l.6 4a.75.75 0 0 1-.75.85h-2.2a.75.75 0 0 1-.75-.85z full
 
 part media-clap
   rect 3 7 18 4 1 body over
@@ -175,9 +176,8 @@ icon microphone-boom in=media tags=podcast,studio,arm
   line 13 15.25 16 15.25
 
 icon headphones in=media tags=listen,audio,music
-  path M4.5 13.5v-2.25a7.5 7.5 0 0 1 15 0v2.25
-  rect 2.75 13.5 4.75 7 1.75
-  rect 16.5 13.5 4.75 7 1.75
+  path M2.75 17.5V12.25a9.25 9.25 0 0 1 18.5 0V17.5 line
+  path M2.75 14.25h2.1a2.25 2.25 0 0 1 2.2 1.8l.55 2.75a2 2 0 0 1-1.95 2.45H5a2.25 2.25 0 0 1-2.25-2.25z mirror=12
 
 icon headset in=devices tags=support,call,gaming
   path M4.5 11v-.75a7.5 7.5 0 0 1 15 0v.75
@@ -234,18 +234,18 @@ icon drum in=media tags=snare,beat,percussion
 
 icon trumpet in=media tags=brass,horn,instrument
   line 2.75 9 2.75 13
-  line 2.75 11 13 11
-  path M13 11c3.5 0 6.5-1.5 8.25-5.25v10.5c-1.75-3.75-4.75-5.25-8.25-5.25z
-  rect 5.75 11 8.25 6 3 line
-  line 6.75 6.75 6.75 11
-  line 9.75 6.75 9.75 11
-  line 12.75 6.75 12.75 11
+  line 2.75 11 11 11
+  path M10.75 11c5.25-.1 8.5-1.75 10.5-5.5v11c-2-3.75-5.25-5.4-10.5-5.5z
+  rect 5.25 11 8.75 5.75 2.75 line
+  line 6.5 7 6.5 11
+  line 9.5 7 9.5 11
+  line 12.5 7 12.5 11
 
 icon saxophone in=media tags=brass,jazz,instrument
-  path M8.75 6L8 15a6.25 6.25 0 0 0 12.5 .5c0-2.25.25-3.75 1-6H14c.6 1.75.75 3.5.75 5.5a1.5 1.5 0 0 1-3 0V6z
-  path M10.25 6V5A2.25 2.25 0 0 0 8 2.75H4 line
-  line 5 10 8.4 10 line
-  line 4.75 13.5 8.1 13.5 line
+  path M9.75 5L7.6 14.3c-1 4.4 2.4 7.1 6.3 7.1 3.9 0 6.35-2.75 6.35-5.9 0-2.25.5-4.25 1.5-6.25H13.75c.75 1.75 1 3.75 1 5.75 0 1.1-.7 1.8-1.55 1.8s-1.42-.8-1.6-1.8z
+  path M9.75 5C9.75 3.5 8.75 2.75 7.25 2.75 5.75 2.75 4.5 3.5 3.25 4.75 line
+  line 5 9 8.5 9.4 line
+  line 4.25 12.5 7.75 12.95 line
 
 icon harp in=media tags=strings,classical,instrument
   path M5 20.5V3.5C6.5 6.5 10 7.25 13 5.25C15 3.9 17.75 3.5 20 5.75
@@ -443,11 +443,11 @@ icon aperture in=media tags=iris,shutter,exposure
   play spin about=12,12
 
 icon tripod in=media tags=camera,stand,stabilize
-  rect 6.5 2.75 11 7 2
-  dot 12 6.25 1.5
-  line 12 9.75 12 19
-  line 12 12.5 5.5 21.25
-  line 12 12.5 18.5 21.25
+  path M7.5 4.5h1.4l.8-1.25a1.1 1.1 0 0 1 .95-.5h2.7a1.1 1.1 0 0 1 .95.5l.8 1.25h1.4a1.75 1.75 0 0 1 1.75 1.75v3a1.75 1.75 0 0 1-1.75 1.75h-9a1.75 1.75 0 0 1-1.75-1.75v-3A1.75 1.75 0 0 1 7.5 4.5z
+  dot 12 7.5 1.5
+  line 12 11 12 20 line
+  line 11.75 11 6 21.25 line
+  line 12.25 11 18 21.25 line
 
 icon camera-flash in=media tags=strobe,photo,light,bolt
   motion 1400
@@ -535,17 +535,17 @@ icon audio-jack in=devices tags=headphone,plug,aux
   use media-jack scale=.95 turn=45
 
 icon gramophone in=media tags=phonograph,antique,record
-  path M10.4 13.1C8.75 14.75 8 15.5 8 17 line
-  path M9.5 12.25C12 9.75 12.25 6.5 12 3.25L20.25 11.5C17 11.25 13.75 11.5 11.25 14z r=.75
-  rect 3.25 17 13.5 4.25 1.5
+  path M10.9 13.1c-2 1.9-3.4 2.15-3.4 3.9 line
+  path M9.75 12C11.5 9.75 11.5 6.5 10.75 3.25 16.5 2.5 21.5 7.5 20.75 13.25 17.5 12.5 14.25 12.5 12 14.25z r=.75
+  path M5 17h9.5a1 1 0 0 1 .95.7l.8 2.5a.8.8 0 0 1-.75 1.05H4a.8.8 0 0 1-.75-1.05l.8-2.5A1 1 0 0 1 5 17z
 
 icon desktop in=devices tags=computer,pc,workstation
-  rect 2.75 6.25 10.5 8 2
-  line 8 14.25 8 19.25
-  line 5.25 19.25 10.75 19.25
-  rect 16.25 3.75 5 15.5 1.75
-  line 18.75 7 18.75 9.5
-  dot 18.75 15.75 .9
+  rect 2.75 3.75 17 12 2.5
+  line 8.75 15.75 8.75 20.25
+  line 5.5 20.25 11.5 20.25
+  rect 15.25 9.75 6 10.5 1.75 over
+  line 18.25 12.75 18.25 14
+  dot 18.25 17.25 .9
 
 icon monitor in=devices tags=screen,display,computer
   rect 2.75 3.5 18.5 13.25 2.5
@@ -611,10 +611,11 @@ icon fitness-band in=devices tags=tracker,health,wearable
   line 7.5 12 10.75 12 12 10 13.25 14 14 12 16.5 12
 
 icon keyboard in=devices tags=typing,keys,input
-  rect 2.75 5.5 18.5 13 2.5
-  dot 6.75 9.25 .9 repeat=4 step=3.5,0
-  dot 6.75 12 .9 repeat=4 step=3.5,0
-  line 8.75 15 15.25 15
+  rect 2.25 5.5 19.5 13 2.5
+  dot 6.25 9 .8 repeat=5 step=2.875,0
+  dot 6.25 12 .8 repeat=5 step=2.875,0
+  dot 6.25 15 .8 mirror=12
+  line 9.25 15 14.75 15
 
 icon mouse in=devices tags=pointer,click,cursor
   rect 6 2.75 12 18.5 6
@@ -815,8 +816,8 @@ icon joystick in=devices tags=arcade,gaming,lever
   motion 1600
   use media-stick
   key turn 0:0 .25:-14 .75:14 1:0 about=12,15
-  rect 3 15 18 5.75 2.25
-  line 15.5 17.9 17 17.9
+  path M7 15h10a2 2 0 0 1 1.85 1.25l1.6 4.1a1 1 0 0 1-.9 1.4H4.45a1 1 0 0 1-.9-1.4l1.6-4.1A2 2 0 0 1 7 15z
+  line 14.5 18.4 16 18.4
 
 icon arcade-cabinet in=devices tags=gaming,retro,machine
   path M5.5 2.75H14.5A1 1 0 0 1 15.5 3.75V6L11.5 7.75L10.5 13.5H19A1 1 0 0 1 20 14.5V16L17 18V21.25H4V4.25A1.5 1.5 0 0 1 5.5 2.75z r=1
@@ -853,11 +854,11 @@ icon smart-glasses in=devices tags=ar,wearable,eyewear
 icon drone in=devices tags=quadcopter,aerial,flying
   motion 2000
   play float
-  line 7.7 7.7 9.25 9.25 about=12,12 repeat=4
-  circle 5.75 5.75 2.75 about=12,12 repeat=4
-  dot 5.75 5.75 .9 about=12,12 repeat=4
-  rect 8.75 8.75 6.5 6.5 2
-  dot 12 12 1
+  line 2.75 6 8.25 6 line mirror=12
+  path M5.5 6V7.75a3 3 0 0 0 3 3 line mirror=12
+  rect 8.5 8.25 7 6.5 2.5
+  path M9.5 14.65l-2.25 4.1 line mirror=12
+  dot 12 11.5 1
 
 icon smart-speaker in=devices tags=assistant,voice,home
   rect 5 2.75 14 18.5 4.5
@@ -893,9 +894,10 @@ icon projector in=devices tags=beamer,presentation,cinema fit=auto
   line 17.75 17.5 17.75 19.5
 
 icon webcam in=devices tags=camera,video,streaming
-  circle 12 9.75 7
-  circle 12 9.75 2.75
-  path M8 15.5L6.25 19.4a1.3 1.3 0 0 0 1.2 1.85h9.1a1.3 1.3 0 0 0 1.2-1.85L16 15.5 line
+  path M8.6 15.33c-.3 1.95-.95 3.05-2.1 4.17a1 1 0 0 0 .7 1.75h9.6a1 1 0 0 0 .7-1.75c-1.15-1.12-1.8-2.22-2.1-4.17 body
+  circle 12 9.5 6.75 body
+  arc 12 9.5 8.1 57 123 cut only=filled
+  circle 12 9.5 2.5
 
 icon walkie-talkie in=devices tags=radio,twoway,intercom
   line 8.5 2.75 8.5 7.5

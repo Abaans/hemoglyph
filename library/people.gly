@@ -488,9 +488,9 @@ icon raise-hand in=people tags=volunteer,question,person,attendance
 icon meditation in=people tags=calm,lotus,mindful,zen,stretch,wellness,yoga
   motion 3000
   play float
-  circle 12 5 2.25
-  path M4 17l3-1 1-3.75c.5-1.75 1.75-2.75 4-2.75s3.5 1 4 2.75L17 16l3 1 line
-  path M9.75 16.75L5 20.75h14l-4.75-4 line
+  circle 12 4.75 2.25
+  path M12 9C14.5 9 15.75 10 16.25 12L17.25 15.75 20.25 17.25C22 18.25 21.5 20.75 19.5 20.75H4.5C2.5 20.75 2 18.25 3.75 17.25L6.75 15.75 7.75 12C8.25 10 9.5 9 12 9z
+  path M9.9 12.75L9 16.25 12 17.5 15 16.25 14.1 12.75 r=.75
 
 icon chef in=people tags=cook,kitchen,restaurant,job
   use people-jaw
@@ -691,7 +691,9 @@ icon broken-heart in=people tags=heartbreak,breakup,sad,love
 
 icon thumb-up in=people tags=like,approve,yes,good
   path M4.75 10.75h2.5L10.6 4.4a2 2 0 0 1 1.8-1.15 2.35 2.35 0 0 1 2.3 2.85L13.9 9.75h4.9a2.45 2.45 0 0 1 2.4 3l-1.35 5.7a2.4 2.4 0 0 1-2.35 1.8H4.75a2 2 0 0 1-2-2v-5.5a2 2 0 0 1 2-2z
-  line 7.25 10.75 7.25 20.25
+  line 7.25 10.75 7.25 20.25 only=outline
+  line 7.25 10.75 7.25 20.25 only=duo
+  line 7.25 7.5 7.25 22.5 cut only=filled
 
 icon thumb-down in=people tags=dislike,reject,no,bad
   use thumb-up scale=1,-1
@@ -751,7 +753,7 @@ icon shaka in=people tags=call-me,hang-loose,surf,gesture fit=auto
 icon pray in=people tags=please,thanks,namaste,hope
   path M12 15.25V4.25a1.5 1.5 0 0 0-3 0V11L3.6 17.5l3.85 3.2z
   path M12 15.25V4.25a1.5 1.5 0 0 1 3 0V11l5.4 6.5-3.85 3.2z
-  line 12 4 12 15.25 cut only=filled
+  line 12 1.5 12 17.5 cut only=filled
   line 5.5 15.21 9.35 18.41 mirror=12
 
 icon clap in=people tags=applause,bravo,praise,cheer fit=auto
@@ -773,7 +775,9 @@ icon handshake in=people tags=deal,agreement,partner,meet
   rect 2.75 6 3 9.5 .75
   rect 18.25 6 3 9.5 .75
   path M5.75 7.25L9.25 6.5L12 7.5L14.75 6.5L18.25 7.25V14.25L13.6 18.9a2.25 2.25 0 0 1-3.2 0L5.75 14.25z
-  path M12 7.5L9 10.5a1.55 1.55 0 0 0 2.2 2.2L13.25 11L17.38 15.12
+  path M12 7.5L9 10.5a1.55 1.55 0 0 0 2.2 2.2L13.25 11L17.38 15.12 only=outline
+  path M12 7.5L9 10.5a1.55 1.55 0 0 0 2.2 2.2L13.25 11L17.38 15.12 only=duo
+  path M13.5 6L9 10.5a1.55 1.55 0 0 0 2.2 2.2L13.25 11L17.38 15.12 cut only=filled
   line 11.75 14.25 15 17.5
   line 5.75 7 5.75 14.5 cut only=filled
   line 18.25 7 18.25 14.5 cut only=filled

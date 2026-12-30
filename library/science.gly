@@ -101,10 +101,10 @@ icon lungs in=health tags=respiratory,breathing,organ
   line 9.5 12.25 12 10 14.5 12.25 line
 
 icon brain in=health tags=mind,neurology,organ
-  path M12 5.5A2.6 2.6 0 0 0 7 5 3 3 0 0 0 4.5 9.75 3.1 3.1 0 0 0 4.75 15 3.1 3.1 0 0 0 8 19.25a2.5 2.5 0 0 0 4-.75 2.5 2.5 0 0 0 4 .75A3.1 3.1 0 0 0 19.25 15a3.1 3.1 0 0 0 .25-5.25A3 3 0 0 0 17 5a2.6 2.6 0 0 0-5 .5z
-  line 12 5.5 12 18.5
-  path M9 8.5a2.25 2.25 0 0 1-2 2.25 cut mirror=12
-  path M9 16a2.25 2.25 0 0 0-1.75-2 cut mirror=12
+  path M12 5C11.75 3.25 10.5 2.5 9.25 2.5 7.5 2.5 6.5 3.75 6.5 5.25 4.5 5.75 3.5 7.75 4.25 9.75 2.25 11.25 2.25 14.25 4.25 15.75 3.75 18 5 19.5 7 19.5 7.5 21 8.5 21.5 9.5 21.5 11 21.5 12 20.5 12 19 12 20.5 13 21.5 14.5 21.5 15.5 21.5 16.5 21 17 19.5 19 19.5 20.25 18 19.75 15.75 21.75 14.25 21.75 11.25 19.75 9.75 20.5 7.75 19.5 5.75 17.5 5.25 17.5 3.75 16.5 2.5 14.75 2.5 13.5 2.5 12.25 3.25 12 5z
+  line 12 5 12 19
+  path M6.75 9c1.5.25 2.5-.75 2.5-2.5 cut mirror=12
+  path M4.25 15.75c2.75.25 4.75-1 4.75-3.5 cut mirror=12
 
 icon stomach in=health tags=digestion,organ,gastric
   path M8.75 2.75c.25 1.25.25 2.75 0 4.5-.4 2.75-1.75 4-3.5 5-1.75 1-2.5 2.5-2.5 4.5v4.5h3.5V18c0-1 .85-1.4 1.65-.85C9.1 18 10.6 18.5 12.25 18.5c5.25 0 9-3.75 9-8.75 0-3.75-2-6.25-4.75-6.25-1.9 0-3.4 1-4.25 2.75V2.75 body r=.75
@@ -212,9 +212,10 @@ icon iv-drip in=health tags=infusion,saline,fluid
   key fade 0:0 .2:1 .6:1 .9:0 1:0
 
 icon stethoscope in=health tags=doctor,checkup,diagnosis
-  path M6.75 3H5.25a1.75 1.75 0 0 0-1.75 1.75v4a5 5 0 0 0 10 0v-4A1.75 1.75 0 0 0 11.75 3h-1.5
+  path M6.5 3H5.25a1.75 1.75 0 0 0-1.75 1.75v3.5c0 3.25 2.25 5.5 5 5.5s5-2.25 5-5.5v-3.5A1.75 1.75 0 0 0 11.75 3h-1.25
   path M8.5 13.75v2.25a5.25 5.25 0 0 0 10.5 0v-3
-  circle 19 10.75 2.25
+  circle 19 10.5 2.5 line
+  dot 19 10.5 .7 only=filled
 
 icon clinical-thermometer in=health tags=fever,temperature,digital fit=auto
   rect 8.25 1.5 7.5 14.5 3 turn=45
@@ -237,8 +238,8 @@ icon first-aid-kit in=health tags=emergency,medical,help
   line 9.15 13.625 14.85 13.625
 
 icon crutch in=health tags=injury,walking,support fit=auto
-  line 7.75 4 16.25 4 turn=30
-  path M9 4v7.75l3 5.75v5M15 4v7.75l-3 5.75 line turn=30
+  path M7.25 3c2 1.25 7.5 1.25 9.5 0 w=1.6 turn=30
+  path M9 4v7.75l3 5.75v5.5M15 4v7.75l-3 5.75 line r=1 turn=30
   line 9 9.25 15 9.25 turn=30
 
 icon dna in=health tags=genetics,helix,gene
@@ -315,16 +316,16 @@ icon mental-health in=health tags=mind,wellbeing,therapy
   play beat
 
 icon pregnancy in=health tags=maternity,mother,expecting
-  circle 10 5 2.25
-  path M7 21.25v-8.5a3 3 0 0 1 3-3c1.75 0 2.75 1 3 2.5 2.25.4 4 1.9 4 3.9 0 1.85-1.5 2.85-3.25 2.85v2.25z r=.75
-  path M10 13.25c0 1.75 1 2.75 2.75 2.75 cut
+  circle 10 4.25 2 full
+  path M6.5 21.5C7 18.5 7 16.5 6.75 13 6.5 10.25 7.75 8.75 10 8.75 11.75 8.75 12.75 9.5 13 11.25 15.5 11.5 17.25 13 17.25 15 17.25 17 15.5 18.25 13 18.25V21.5z
+  path M9.75 12.25C9.75 14.25 11 15.25 13.25 15 cut
 
 icon inhaler in=health tags=asthma,breathing,puffer
-  rect 11.5 2.75 7 5.5 1.25
-  path M10 8.25h10.25l-1.25 11a2 2 0 0 1-2 1.75H7v-5.5h2.25z
-  dot 3.25 15.75
-  dot 3.25 20.25
-  line 13 12 16.5 12
+  path M12 8.25V4a1.25 1.25 0 0 1 1.25-1.25H17A1.25 1.25 0 0 1 18.25 4v4.25z
+  path M9.75 8.25h10.5l-1.4 11a2 2 0 0 1-2 1.75H8a1 1 0 0 1-1-1v-3.75C9 15.5 9.75 13.75 9.75 11z r=.75
+  line 9 8.25 21 8.25 cut only=filled w=1.6
+  dot 3.5 16
+  dot 3.5 20.25
 
 icon mortar-pestle in=health tags=pharmacy,apothecary,grind
   path M12.25 10.5l4.4-6.6a1.8 1.8 0 0 1 3 2L16.5 10.5 body
@@ -417,10 +418,10 @@ icon beaker in=science tags=lab,measure,liquid fit=auto
   line 15.5 17.25 18.75 17.25
 
 icon microscope in=science tags=lab,magnify,research
-  rect 6.25 2.75 5.5 9 1.25
-  rect 7.75 11.75 2.5 2.25 .5 full w=0
-  path M11.75 7h.5a7.5 7.5 0 0 1 4.15 13.75 line
-  line 5 17 13 17
+  path M7.5 3.25h4.5a1 1 0 0 1 1 1V11.5a1 1 0 0 1-1 1h-4.5a1 1 0 0 1-1-1V4.25a1 1 0 0 1 1-1z turn=-25 about=9.75,8
+  rect 8.25 12.5 3 2.25 .5 full w=0 turn=-25 about=9.75,8
+  path M13 6.25c4 .5 6.5 3.5 6.5 7.25 0 3-1.5 5.5-4 7.25 line
+  line 6.5 17.5 14.25 17.5
   line 4 20.75 20 20.75
 
 icon petri-dish in=science tags=culture,lab,bacteria,colony
@@ -438,11 +439,11 @@ icon pipette in=science tags=dropper,lab,sample
 
 icon bunsen-burner in=science tags=flame,lab,heat
   motion 900
-  path M12 2.5c2 2 3.5 3.4 3.5 5.5a3.5 3.5 0 0 1-7 0c0-2.1 1.5-3.5 3.5-5.5z
+  path M12.5 1.75C13 4.25 15.5 5.25 15.5 8a3.5 3.5 0 0 1-7 0c0-1.25.5-2.25 1.25-3 .25.75.75 1 1.25 1C10.5 4.75 11 3 12.5 1.75z r=.5
   key scale 0:1 .3:.9 .6:1.05 1:1 about=12,11.5
-  path M9.75 18.25V14h4.5v4.25 body
-  path M5.5 21.25a3 3 0 0 1 3-3h7a3 3 0 0 1 3 3z
-  path M14.25 15.5h3M17.25 14v3 line
+  path M10 14.25h4v2.75c0 1.75 3.75 1.25 3.75 4.25H6.25c0-3 3.75-2.5 3.75-4.25z body r=.75
+  line 14 15.75 17 15.75 line
+  dot 17.25 15.75 1.25
 
 icon centrifuge in=science tags=lab,separate,rotor
   path M4.75 12.5h14.5a1.5 1.5 0 0 1 1.5 1.35l.5 5.15a2.25 2.25 0 0 1-2.25 2.25H5A2.25 2.25 0 0 1 2.75 19l.5-5.15a1.5 1.5 0 0 1 1.5-1.35z
@@ -494,10 +495,9 @@ icon prism in=science tags=optics,refraction,rainbow
   line 16.55 14.75 21.25 16.25
 
 icon telescope in=science tags=astronomy,stars,observe
-  rect 9 5 10.25 6 1.25 turn=-20 about=12,8
-  rect 3.25 6.25 5.75 3.5 1 turn=-20 about=12,8
-  line 15.75 5 15.75 11 turn=-20 about=12,8
-  line 9.5 21.25 14 10.5 18.5 21.25 line
+  path M3.75 6.5L9 5.5l7-1.25h2.5a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H16L9 10.5 3.75 9.5z r=.75 turn=-20 about=12,8
+  line 15.75 4.25 15.75 11.75 turn=-20 about=12,8
+  path M8.75 21.25L12.5 11.5L16.25 21.25 line r=.5
 
 icon satellite in=science tags=orbit,space,signal
   rect 8.75 8.75 6.5 6.5 1.25 turn=45

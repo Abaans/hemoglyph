@@ -524,19 +524,23 @@ priv fn way_out(regions: Vec<Region>, p: Pt, dir: Pt, width: f64, curved: bool) 
 priv fn room(d: Drawing, p: Pt, dir: Pt, width: f64, r: f64, gap: f64) -> f64 {
     if dir.len() == 0.0 { return 0.0 }
     let far = width
-    // In a notch, such as between two fingers, the sides stay close for longer. A side it runs along is no notch.
-    for _ in 0..4 {
-        let q = p.add(dir.mul(far))
+    // In a notch, such as between two fingers, or at a sloped edge, one side of the cut leaves the ink later
+    // than its middle. A cut that would never get clear runs along a side, and stays as it is.
+    let side = dir.normal().mul(r * 0.9)
+    let clear = false
+    for i in 0..=12u64 {
+        far = width * (1.0 + i.to_f64() * 0.25)
         let tight = false
         for s in d.ink {
             let m = d.marks[s.mark]
             if !(s.mode is .Add) || m.halo || centerline_gap(m.path, p) >= s.width * 0.5 { continue }
-            let near = centerline_gap(m.path, q)
-            if near > s.width * 0.1 && near < s.width * 0.5 { tight = true }
+            let q = p.add(dir.mul(far))
+            if centerline_gap(m.path, q) < s.width * 0.1 { return width }
+            for k in [q, q.add(side), q.sub(side)] { if centerline_gap(m.path, k) < s.width * 0.5 { tight = true } }
         }
-        if !tight { break }
-        far += width * 0.25
+        if !tight { clear = true; break }
     }
+    if !clear { far = width }
     let most = far
     for s in d.ink {
         let m = d.marks[s.mark]
