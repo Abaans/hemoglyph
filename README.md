@@ -12,7 +12,7 @@ Hemoglyph draws icons from short text recipes. You draw an icon once, as lines o
 
 There is a native Mac app for humans and a command for agents. Both use the same engine and the same files, so you can fix by hand what an agent drew, and the other way round.
 
-It comes with **1,618 icons**, 349 of them animated so far. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 2.8 MB download.
+It comes with **10,431 icons**, and every one is animated. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 4 MB download.
 
 ![One recipe drawn in three looks and three weights](docs/images/looks.svg)
 
@@ -105,16 +105,16 @@ Measured on an Apple M5 Pro with 18 cores. Median of 7 runs.
 
 | Work | Time |
 | --- | ---: |
-| Check all 1,618 icons, and compare each with every other | 134 ms |
-| Work out 14,562 drawings, three looks in three weights | 166 ms |
-| The same, written to disk as 14,562 SVG files | 813 ms |
-| Draw 1,618 PNG files in memory at 96 px | 20 ms |
+| Check all 10,431 icons, and compare each with every other | 1.28 s |
+| Work out 93,879 drawings, three looks in three weights | 1.32 s |
+| The same, written to disk as 93,879 SVG files | 4.03 s |
+| Draw 10,431 PNG files in memory at 96 px | 127 ms |
 
-The 1,618 icons are different drawings. Looks and weights are never counted as icons. [The benchmark](docs/benchmark.md) has the method, the spread and the limits.
+The 10,431 icons are different drawings. Looks and weights are never counted as icons. [The benchmark](docs/benchmark.md) has the method, the spread and the limits.
 
 ## Limits
 
-- This is version 0.4. The recipe language may still change.
+- This is version 0.5. The recipe language may still change.
 - SVG import skips style sheets, masks and gradients, and says so.
 - The library leaves out logos and brand marks.
 - Some drawings are weaker than others. [Tell us which](https://github.com/Abaans/hemoglyph/issues/new?template=icon.yml).

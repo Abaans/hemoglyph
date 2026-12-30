@@ -2,7 +2,7 @@
 /// and exits 0 when it did the work, 1 when the recipes have errors, 2 when it could not run.
 namespace hemoglyph.cli
 
-pub const VERSION: str = "0.4.0"
+pub const VERSION: str = "0.5.0"
 
 /// Make, check and export icon libraries.
 @derive(cli.Command)

@@ -8,7 +8,7 @@ Run it again with:
 scripts/bench.sh > results.md
 ```
 
-The script builds the command, times it on `library/`, and prints the tables under [Results](#results). It takes about two minutes. `hemoglyph bench library --json` gives the stage timings alone, for programs.
+The script builds the command, times it on `library/`, and prints the tables under [Results](#results). It takes about 13 minutes, most of it on one worker. `hemoglyph bench library --json` gives the stage timings alone, for programs.
 
 ## What is counted
 
@@ -37,35 +37,35 @@ The script builds the command, times it on `library/`, and prints the tables und
 | Memory | 48 GiB |
 | System | macOS 27.2.1 |
 | Compiler | blood 0.0.26 (#26b18274, store vintage #33f2e756) |
-| Load average before the run | 6.40 |
-| Size of the `hemoglyph` binary | 1.99 MiB |
-| Peak memory, `check` | 63.0 MiB |
-| Peak memory, `build` of every drawing as SVG | 34.5 MiB |
+| Load average before the run | 5.86 |
+| Size of the `hemoglyph` binary | 2.07 MiB |
+| Peak memory, `check` | 257.9 MiB |
+| Peak memory, `build` of every drawing as SVG | 139.4 MiB |
 
 ### Stages
 
 | What | Amount |
 | --- | --- |
-| Authored: recipe files | 11, 459.21 KiB |
-| Authored: icons | 1618 in 27 groups, 349 with motion |
-| Authored: parts | 58 |
-| Authored: layers | 7038 |
-| Distinct concepts | 1618; 0 exact copies, 0 near-duplicate pairs |
-| Derived: drawings | 14562 (1618 icons x 3 looks x 3 weights) |
-| Derived: SVG text | 17189.09 KiB |
-| Derived: files on disk | 14563, 17394.08 KiB |
+| Authored: recipe files | 81, 4738.75 KiB |
+| Authored: icons | 10431 in 41 groups, 10431 with motion |
+| Authored: parts | 480 |
+| Authored: layers | 51885 |
+| Distinct concepts | 10431; 0 exact copies, 0 near-duplicate pairs |
+| Derived: drawings | 93879 (10431 icons x 3 looks x 3 weights) |
+| Derived: SVG text | 125413.55 KiB |
+| Derived: files on disk | 93880, 126927.95 KiB |
 
 Milliseconds: median (fastest to slowest) of 7 runs after one warm-up.
 
 | Stage | Covers | Items | 1 worker | 18 workers |
 | --- | --- | ---: | ---: | ---: |
-| parse | recipe text to a library in memory | 1618 | 4.79 (4.73 to 5.06) | runs on one |
-| draw+fold | every drawing resolved and folded into one path | 14562 | 1936.95 (1905.99 to 1954.84) | 165.86 (161.43 to 188.76) |
-| svg | draw+fold again, then SVG text, in memory | 14562 | 2271.3 (2223.15 to 2347.56) | 186.35 (176.62 to 249.61) |
-| png | one 96 px outline PNG per icon, encoded, in memory | 1618 | 235.38 (232.27 to 245.42) | 20.21 (18.53 to 22.75) |
-| validate | every measurement `check` makes of an icon | 1618 | 1627.04 (1579.83 to 1652.56) | 123.7 (117.5 to 135.99) |
-| build | every drawing as an SVG file on disk, and a manifest | 14562 | 3120.26 (3064.15 to 3448.87) | 813.35 (713.68 to 908.05) |
-| compare | every icon against every other, for copies | 1618 | 10.12 (10.03 to 10.49) | runs on one |
+| parse | recipe text to a library in memory | 10431 | 45.2 (43.01 to 48.72) | runs on one |
+| draw+fold | every drawing resolved and folded into one path | 93879 | 16472.32 (16221.23 to 17006.32) | 1322.65 (1284.96 to 1517.27) |
+| svg | draw+fold again, then SVG text, in memory | 93879 | 18534.1 (18265.1 to 18822.73) | 1468.74 (1439.92 to 1609.65) |
+| png | one 96 px outline PNG per icon, encoded, in memory | 10431 | 1640.52 (1619.51 to 1709.93) | 127.42 (124.83 to 152.66) |
+| validate | every measurement `check` makes of an icon | 10431 | 15852.64 (15281.08 to 16286.63) | 1121.7 (1086.43 to 1273.58) |
+| build | every drawing as an SVG file on disk, and a manifest | 93879 | 23292.49 (23100.84 to 23788.04) | 4029.99 (3786.92 to 4097.63) |
+| compare | every icon against every other, for copies | 10431 | 155.51 (152.22 to 163.81) | runs on one |
 
 ### Beside another renderer
 
@@ -73,11 +73,11 @@ Milliseconds: median (fastest to slowest) of 7 runs after one warm-up.
 
 | Command | Work | ms per icon |
 | --- | --- | ---: |
-| `rsvg-convert ICON.svg` | one process per icon: start, read an SVG, draw, write a PNG | 12.74 (12.60 to 13.29) |
-| `rsvg-convert` on an empty SVG | one process per icon: start, write a blank PNG | 12.66 (12.30 to 13.23) |
-| `hemoglyph render` | one process per icon: start, read a recipe, derive the drawing, draw, write a PNG | 2.92 (2.86 to 2.99) |
-| `hemoglyph --version` | one process per icon: start only | 2.62 (2.47 to 2.69) |
-| `hemoglyph build --formats png` | all 200 icons in one process, on every core | 0.08 (0.07 to 0.09) |
+| `rsvg-convert ICON.svg` | one process per icon: start, read an SVG, draw, write a PNG | 14.34 (12.71 to 14.60) |
+| `rsvg-convert` on an empty SVG | one process per icon: start, write a blank PNG | 13.59 (12.54 to 13.71) |
+| `hemoglyph render` | one process per icon: start, read a recipe, derive the drawing, draw, write a PNG | 3.09 (3.02 to 3.27) |
+| `hemoglyph --version` | one process per icon: start only | 2.77 (2.56 to 2.92) |
+| `hemoglyph build --formats png` | all 200 icons in one process, on every core | 0.09 (0.09 to 0.10) |
 
 Drawn with rsvg-convert version 2.62.4.
 
