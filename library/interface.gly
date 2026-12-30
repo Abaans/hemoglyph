@@ -790,3 +790,11 @@ icon square in=interface tags=shape,box,quad
 
 icon triangle in=interface tags=shape,three,delta
   poly 12 3.75 21 19.5 3 19.5 r=2
+
+icon tap-screen in=interface tags=touch,touchscreen,press,gesture
+  rect 2.75 2.75 18.5 13.5 2.5
+  use interface-hand over at=.25,3.25 scale=.7
+
+icon bookmark-off in=interface tags=unsave,remove,disabled
+  use bookmark at=-2,0
+  use slash over

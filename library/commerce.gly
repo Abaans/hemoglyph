@@ -1034,3 +1034,8 @@ icon target in=charts tags=goal,aim,objective,kpi,bullseye,arrow,archery,sport
   path M11.5 12.5L17 7M17 7V4.75l1.9-1.9.6 1.65 1.65.6L19.25 7z line full over
   key x 0:0 .4:1 .6:0 1:0
   key y 0:0 .4:-1 .6:0 1:0
+
+icon star-medal in=commerce tags=military,honor,decoration,bravery
+  path M7 2.75h10l-1.5 5h-7z r=.75
+  line 12 2.75 12 7.75
+  star 12 16.25 6.5 3.1 5 r=.75

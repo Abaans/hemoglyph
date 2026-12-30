@@ -895,3 +895,36 @@ icon pocket-watch in=office tags=antique,time,vintage
   circle 12 14 7.25
   circle 12 4.5 1.75 line
   line 12 9.75 12 14 15 14
+
+icon locked-files in=files tags=secure,private,documents,encrypted
+  use files at=-1,-1
+  use badge-lock over at=6,5
+
+icon draw-by-hand in=editing tags=sketch,finger,freehand,doodle
+  path M8.5 14V4.75a1.75 1.75 0 0 1 3.5 0V9.5H16.5a3.25 3.25 0 0 1 3.25 3.25V15a6 6 0 0 1-6 6H12.5a6 6 0 0 1-4.9-2.55L4.6 14.7a1.7 1.7 0 0 1 2.6-2.2z at=1.5,4.25 scale=.86
+  line 13.5 14.1 13.5 16.5 line only=outline repeat=2 step=3.1,0
+  line 13.5 14.1 13.5 16.5 line only=duo repeat=2 step=3.1,0
+  line 13.5 15.5 13.5 17 cut only=filled repeat=2 step=3.1,0
+  path M2.75 10.5C3 6 4.25 2.25 6 2.25c2.25 0 .75 4.5 2.75 4.5 1.75 0 1.75-3.5 4.25-3.5 2 0 2.25 2 4.25 2 1.75 0 2.5-1.25 4-2 line
+
+icon wand-rays in=editing tags=magic,wizard,auto,effect
+  rect 10.13 9 3.75 14.5 1.25 turn=45
+  line 10.13 12.5 13.88 12.5 turn=45
+  line 15.75 2.75 15.75 5
+  line 21.25 8.25 19 8.25
+  line 19.75 4.25 18.25 5.75
+  line 11 4.25 12.25 5.5
+  line 19.75 13 18.5 11.75
+
+icon newspaper in=office tags=news,press,article,journal
+  path M17 8.5h2.5a1.75 1.75 0 0 1 1.75 1.75V17.625a2.125 2.125 0 0 1-4.25 0z
+  path M4.5 4H15.25A1.75 1.75 0 0 1 17 5.75V17.625a2.125 2.125 0 0 0 2.125 2.125H5A2.25 2.25 0 0 1 2.75 17.5V5.75A1.75 1.75 0 0 1 4.5 4z
+  line 18.4 7 18.4 21 cut only=filled
+  rect 6 7.25 7.75 3.5 .75 full w=0
+  line 6.75 13.5 13 13.5
+  line 6.75 16.5 10.5 16.5
+
+icon file-settings in=files tags=document,configuration,gear,options
+  use office-page
+  gear 12 14.75 3.75 2.6 6 full r=.4 w=0
+  dot 12 14.75 1

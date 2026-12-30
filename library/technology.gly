@@ -1050,3 +1050,17 @@ icon watering-hose in=tools tags=garden,spray,water,nozzle fit=auto
   line 17.25 8 21.25 8
   line 16.75 5.75 20.25 4
   line 16.75 10.25 20.25 12
+
+icon sensor in=security tags=motion,detector,pir,presence
+  rect 2.75 3.5 9 17 2.5
+  dot 7.25 8.75 1.75
+  line 6.25 16.25 8.25 16.25
+  path M15.25 9a4.5 4.5 0 0 1 0 6 line
+  path M18.25 6a9 9 0 0 1 0 12 line
+
+icon keypad-lock in=security tags=code,pin,entry,smart-lock
+  rect 4 2.75 16 18.5 2.5
+  dot 8 6.5 1.2 repeat=3 step=4,0
+  dot 8 10.25 1.2 repeat=2 step=4,0
+  dot 8 14 1.2
+  use badge-lock over at=6.5,5.5

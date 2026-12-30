@@ -209,7 +209,7 @@ priv fn Library.manners(l: Library, icon: Icon, mut r: Report) {
             let worn = false
             for layer in icon.layers { if layer.shape is .Use(name) && (name == badge || name == "mark-$state") { worn = true } }
             let how = if state == "off" { "use slash over" } else { "use $badge over at=6.5,6" }
-            if !worn { note(mut r, icon, .Warning, "badge.own", "shows its state in its own way", "draw `$base` as it is, then `$how`. A sign in the middle of a shield or a circle is `use mark-$state`") }
+            if !worn { note(mut r, icon, .Warning, "badge.own", "shows its state in its own way", "draw `$base` as it is, then `$how`${if l.part("mark-$state") is .Some(_) { ". A sign in the middle of a shield or a circle is `use mark-$state`" } else { "" }}") }
         }
     }
     if icon.fit is .Drawn && f.size > 0.0 {
@@ -264,7 +264,10 @@ priv fn joints(d: Drawing, icon: Icon, w: f64, back: Affine, mut r: Report) {
                     let gap = centerline_gap(o.path, p)
                     if !o.halo && covered(d, j, o.path, p) { continue }
                     // A shape in front clears the end away.
-                    if o.halo { if gap < w * 1.5 { best = 0.0 } } else { best = std.f64.min(best, gap) }
+                    if o.halo { if gap < w * 1.5 { best = 0.0 } }
+                    // Lines of different widths meet cleanly while the end of one stays inside the other.
+                    else if gap <= ((m.width - o.width).abs() / 2.0 + 0.1) * w { best = 0.0 }
+                    else { best = std.f64.min(best, gap) }
                 }
                 if best > w * 0.3 && best < w * 0.75 && !loose.any(|x| x.0 == m.layer) { loose.push((m.layer, p)) }
             }

@@ -950,3 +950,60 @@ icon optical-disc in=devices tags=cd,dvd,blu-ray,media
   circle 12 12 1.75
   path M12.74 7.81L13.22 5.11A7 7 0 0 1 17.73 7.98L15.48 9.56A4.25 4.25 0 0 0 12.74 7.81z full w=.4
   path M11.26 16.19L10.78 18.89A7 7 0 0 1 6.27 16.02L8.52 14.44A4.25 4.25 0 0 0 11.26 16.19z full w=.4
+
+icon cable-connector in=devices tags=plug,socket,disconnect,adapter,join
+  path M9.5 7.75v8.5H7.75a4.25 4.25 0 0 1 0-8.5z r=.5 turn=-45
+  line 9.5 10.25 12 10.25 line turn=-45
+  line 9.5 13.75 12 13.75 line turn=-45
+  line 3.5 12 -.5 12 line turn=-45
+  path M15 7.75v8.5h1.75a4.25 4.25 0 0 0 0-8.5z r=.5 turn=-45
+  line 21 12 24.5 12 line turn=-45
+
+icon network-drive in=devices tags=nas,shared,storage,server
+  rect 2.75 3.75 18.5 9.5 2.5
+  dot 17 8.5
+  line 6.75 8.5 11 8.5
+  line 12 13.25 12 17
+  line 2.75 19.25 21.25 19.25
+  circle 12 19.25 2.25 full w=0
+
+icon light-panel in=media tags=led,studio,lighting,video
+  rect 5.75 3.25 12.5 10 1
+  path M5.75 4.25L2.75 2.75V13.75L5.75 12.25 r=.5 mirror=12
+  dot 9 6.75 1 repeat=3 step=3,0
+  dot 9 9.75 1 repeat=3 step=3,0
+  line 12 13.25 12 17.5
+  path M7.5 21.25L12 17.5 16.5 21.25 line
+
+icon guitars in=media tags=acoustic,electric,instrument,band,strings
+  use media-guitar at=-5.6,.5 scale=.74
+  path M17.6 12.75C15.9 12.75 16 10 14.5 10c-1.1 0-1.4 1.1-1.15 2.35.25 1.25.65 1.9.15 3.15-.4 1-.6 1.6-.6 2.4 0 2.2 1.85 3.5 4.7 3.5s4.7-1.3 4.7-3.5c0-1-.5-1.75-.75-2.6-.35-1.25.35-1.8.35-3 0-.9-.5-1.55-1.3-1.55-1.4 0-1.2 2-3 2z
+  line 17.6 5 17.6 12.75 line w=1.2
+  line 16.4 15.75 18.8 15.75
+  line 16.4 18.5 18.8 18.5
+  path M16.25 2.75L19 2l-.4 3.5h-2z full r=.4
+
+icon speaker-pair in=media tags=stereo,sound,hifi,audio
+  rect 2.25 4 8.5 16 2
+  rect 13.25 4 8.5 16 2
+  dot 6.5 14.25 2
+  dot 17.5 14.25 2
+  dot 6.5 8 1
+  dot 17.5 8 1
+
+icon camera-metering in=media tags=exposure,spot,light,photo
+  path M2.75 9.25a2.5 2.5 0 0 1 2.5-2.5h1.4a1.5 1.5 0 0 0 1.25-.65l.95-1.45A1.5 1.5 0 0 1 10.1 4h3.8a1.5 1.5 0 0 1 1.25.65l.95 1.45a1.5 1.5 0 0 0 1.25.65h1.4a2.5 2.5 0 0 1 2.5 2.5V17.5a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5z
+  dot 12 13.25 1.5
+  arc 12 13.25 4.75 -40 40 mirror=12
+
+icon camera-switch in=media tags=flip,selfie,front,rotate
+  path M2.75 9.25a2.5 2.5 0 0 1 2.5-2.5h1.4a1.5 1.5 0 0 0 1.25-.65l.95-1.45A1.5 1.5 0 0 1 10.1 4h3.8a1.5 1.5 0 0 1 1.25.65l.95 1.45a1.5 1.5 0 0 0 1.25.65h1.4a2.5 2.5 0 0 1 2.5 2.5V17.5a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5z
+  arc 12 13.25 3.75 215 320 about=12,13.25 repeat=2
+  poly 16.5 9.5 13.25 12.25 16.75 13.25 full r=.4 w=0 about=12,13.25 repeat=2
+
+icon piano-keys in=media tags=keyboard,music,octave,instrument
+  path M2.75 5.5a1.5 1.5 0 0 1 1.5-1.5H19.75a1.5 1.5 0 0 1 1.5 1.5V18.75a1.25 1.25 0 0 1-1.25 1.25H4a1.25 1.25 0 0 1-1.25-1.25z
+  rect 6.63 4 1.5 8.25 full only=outline repeat=3 step=4.62,0
+  rect 6.63 4 1.5 8.25 full only=duo repeat=3 step=4.62,0
+  rect 5.93 2 2.9 10.75 .5 hole only=filled w=0 repeat=3 step=4.62,0
+  line 7.38 12.25 7.38 20 repeat=3 step=4.62,0

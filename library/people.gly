@@ -447,11 +447,13 @@ icon baby-rattle in=people tags=toy,infant,shake,newborn
   line 10 13.5 6.75 16.75 line
   circle 5.25 18.5 2.25 line
 
-icon elder in=people tags=senior,grandparent,old,cane
-  circle 12 4.75 2 full
-  path M10.5 9c-3 .75-4.25 3-4 6.25l3.5 2v4M6.5 15.25L5 21.25
-  path M10.5 9l1.25 4h4
-  path M15.75 21.25V12.5a1.75 1.75 0 0 1 3.5 0v.25
+icon elder in=people tags=senior,grandparent,old,cane fit=auto
+  circle 12.4 4 1.9 full w=0
+  path M10.6 8.9C8.6 9.9 7.7 11.8 7.8 14 line w=2
+  path M7.8 14L5.6 21 line r=.5 w=1.4
+  path M7.8 14L11 16.8V21 line r=.5 w=1.4
+  path M10.6 8.9L12.2 12.2 15.7 12.6 line r=.5 w=1.4
+  path M16 21V11.75a1.75 1.75 0 0 1 3.5 0v.5 line
 
 icon restroom in=people tags=toilet,bathroom,wc,gender
   circle 6 4.75 2.25 full w=0
@@ -460,11 +462,12 @@ icon restroom in=people tags=toilet,bathroom,wc,gender
   circle 18 4.75 2.25 full w=0
   path M17.5 9.25h1c.6 0 1 .35 1.15.9l1.6 6.6H19.5v4.5h-3v-4.5h-1.75l1.6-6.6c.15-.55.55-.9 1.15-.9z
 
-icon wheelchair in=people tags=accessible,disability,mobility,access
-  circle 10 4.25 1.5 full
-  path M10 9v5.5h5.75l2 4.5 2.25-.75
-  line 10 11.25 14.75 11.25
-  path M7 12.25a4.75 4.75 0 1 0 7.25 5.5
+icon wheelchair in=people tags=accessible,disability,mobility,access fit=auto
+  circle 9.8 3.6 1.9 full w=0
+  path M9.80 8.75L9.80 13.15 line w=2
+  path M9.8 13.6H15.4L17.4 18.8 19.7 18 line r=.5 w=1.4
+  path M9.8 8.3H14.6 line r=.5 w=1.4
+  path M6.4 11.9a5 5 0 1 0 7.8 6 line
 
 icon accessibility in=people tags=a11y,inclusive,person,access
   use people-face
@@ -480,9 +483,13 @@ icon braille in=people tags=blind,tactile,reading,accessibility
   circle 8 19 2.25 line
   circle 16 19 2.25 full
 
-icon walking in=people tags=person,pedestrian,stroll,walk
-  circle 13 4.25 1.5 full
-  path M9 21l2.25-5.5M8 12.75l1.5-3.25 3.25-.75 1.75 3.25 3 1M12.5 9.25l-1.25 5 3.25 2.5 1.25 4.25 at=-.5,.2
+icon walking in=people tags=person,pedestrian,stroll,walk fit=auto
+  circle 13.2 4.1 1.9 full w=0
+  path M12.03 9.24L11.47 12.96 line w=2
+  path M11.4 13.4L14.4 16.6 15.3 20.6 line r=.5 w=1.4
+  path M11.4 13.4L10.4 17 7.8 20.6 line r=.5 w=1.4
+  path M12.1 8.8L8.9 9.7 8.1 13.1 line r=.5 w=1.4
+  path M12.1 8.8L14.4 11.3 17.2 12.4 line r=.5 w=1.4
 
 icon raise-hand in=people tags=volunteer,question,person,attendance
   circle 8.75 8.5 3.5
@@ -1055,3 +1062,72 @@ icon megaphone-stand in=communication tags=speaker,pa,announce,tripod fit=auto
   line 10.25 11.2 10.25 21.25 line
   line 5.75 21.25 10.25 15.5 14.75 21.25 line
   path M19.25 5.75a4.5 4.5 0 0 1 0 5 line
+
+icon profile-photo in=people tags=avatar,camera,picture,account,upload
+  use people-face
+  circle 12 9.5 3.25
+  path M5.9 18.5c1-2.5 3.1-3.75 6.1-3.75s5.1 1.25 6.1 3.75
+  path M14.5 17a1 1 0 0 1 1-1h1.15l.75-1.25h2.7l.75 1.25H22a1 1 0 0 1 1 1v4.25a1 1 0 0 1-1 1h-6.5a1 1 0 0 1-1-1z full over w=0
+  dot 18.75 19 1.5 hole
+
+icon pointing-finger in=people tags=hand,direction,right,index
+  path M10 8.5H19.25a1.75 1.75 0 0 1 0 3.5H14.5V16.5a3.25 3.25 0 0 1-3.25 3.25H6.5V7L9.3 4.6a1.7 1.7 0 0 1 2.2 2.6z r=.5
+  line 14.5 12 11.5 12 line only=outline
+  line 14.5 12 11.5 12 line only=duo
+  line 14.5 15.75 11.5 15.75 line only=outline
+  line 14.5 15.75 11.5 15.75 line only=duo
+  line 13 12.25 11 12.25 cut only=filled
+  line 13 16 11 16 cut only=filled
+  rect 1.75 5.75 2.75 14.75 .75 full w=0
+
+icon spread-hand in=people tags=five,fingers,open,gesture fit=auto
+  path M9.5 20.5L8.78 19.86L3.28 16.68A1.45 1.45 0 0 1 4.73 14.17L7.94 16.02L4.45 6.44A1.45 1.45 0 0 1 7.18 5.45L10.47 14.50L9.37 4.05A1.45 1.45 0 0 1 12.26 3.75L13.27 13.43L14.50 4.73A1.45 1.45 0 0 1 17.37 5.13L16.14 13.86L18.58 8.39A1.45 1.45 0 0 1 21.23 9.57L18.25 16.75C17.25 19.75 15.5 21.5 13 21.5C11.5 21.5 10.5 21.25 9.5 20.5z only=outline r=.5
+  path M9.5 20.5L8.78 19.86L3.28 16.68A1.45 1.45 0 0 1 4.73 14.17L7.94 16.02L4.45 6.44A1.45 1.45 0 0 1 7.18 5.45L10.47 14.50L9.37 4.05A1.45 1.45 0 0 1 12.26 3.75L13.27 13.43L14.50 4.73A1.45 1.45 0 0 1 17.37 5.13L16.14 13.86L18.58 8.39A1.45 1.45 0 0 1 21.23 9.57L18.25 16.75C17.25 19.75 15.5 21.5 13 21.5C11.5 21.5 10.5 21.25 9.5 20.5z only=duo r=.5
+  path M9.5 20.5L8.78 19.86L3.28 16.68A1.45 1.45 0 0 1 4.73 14.17L7.94 16.02L4.45 6.44A1.45 1.45 0 0 1 7.18 5.45L10.47 14.50L9.37 4.05A1.45 1.45 0 0 1 12.26 3.75L13.27 13.43L14.50 4.73A1.45 1.45 0 0 1 17.37 5.13L16.14 13.86L18.58 8.39A1.45 1.45 0 0 1 21.23 9.57L18.25 16.75C17.25 19.75 15.5 21.5 13 21.5C11.5 21.5 10.5 21.25 9.5 20.5z only=filled r=.5 w=.6
+
+icon bell-badge in=communication tags=notification,unread,alert
+  use people-bell
+  path M9.75 20.25a3 3 0 0 0 4.5 0
+  circle 17.5 6 3.5 full over w=0
+
+icon dancing in=people tags=dance,dancer,party,joy fit=auto
+  circle 12 3.6 1.9 full w=0
+  path M12.00 8.95L12.00 12.35 line w=2
+  path M12 8.5L7.8 7.3 6 3.7 line r=.5 w=1.4
+  path M12 8.5L16.2 9.4 18.8 6.6 line r=.5 w=1.4
+  path M12 12.8L9.8 17 11.2 21.2 line r=.5 w=1.4
+  path M12 12.8L16.6 14.4 17.4 18.2 line r=.5 w=1.4
+
+icon yoga in=people tags=stretch,warrior,pose,balance fit=auto
+  circle 12 4 1.9 full w=0
+  path M12.00 9.45L12.00 12.95 line w=2
+  path M12 9H3.5 line r=.5 w=1.4
+  path M12 9H20.5 line r=.5 w=1.4
+  path M12 13.4L4.8 20.8 line r=.5 w=1.4
+  path M12 13.4L17.4 14.4V20.8H19.6 line r=.5 w=1.4
+
+icon climbing-stairs in=people tags=stairs,up,steps,climb fit=auto
+  circle 11.4 3.4 1.9 full w=0
+  path M9.81 8.44L9.09 11.76 line w=2
+  path M9 12.2L7.4 15.4 4.6 17.6 line r=.5 w=1.4
+  path M9 12.2L13 12.3 12.7 14.8 line r=.5 w=1.4
+  path M9.9 8L12.6 10.4 15.8 10 line r=.5 w=1.4
+  path M2.75 21.25H9.5V17.5H15.25V13.5H21.25 line
+
+icon falling-person in=people tags=fall,slip,accident,trip fit=auto
+  circle 5.4 5.4 1.9 full w=0
+  path M8.24 9.90L10.96 12.30 line w=2
+  path M7.9 9.6L11.8 7.8 13 4.4 line r=.5 w=1.4
+  path M7.9 9.6L5 12 5.4 15.4 line r=.5 w=1.4
+  path M11.3 12.6L16.4 10.9 18 7.4 line r=.5 w=1.4
+  path M11.3 12.6L15.8 15.4 20.4 14.4 line r=.5 w=1.4
+  line 3 20.25 21 20.25
+
+icon waving-person in=people tags=wave,hello,greeting,goodbye fit=auto
+  circle 10.8 3.8 1.9 full w=0
+  path M10.80 9.33L10.80 12.88 line w=2.1
+  path M10.8 8.8L14.8 9.3 16.8 5.6 line r=.5 w=1.4
+  path M10.8 8.8L7.6 10 7 13.7 line r=.5 w=1.4
+  path M10.8 13.4L9 21 line r=.5 w=1.4
+  path M10.8 13.4L13.2 21 line r=.5 w=1.4
+  path M19.5 2.75a5.5 5.5 0 0 1 0 5.5 line

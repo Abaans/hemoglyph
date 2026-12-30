@@ -264,6 +264,18 @@ One hand draws the whole set. The engine keeps line width, corner shape, gaps an
 
 **Make small parts solid.** A knob, a pupil, a wheel hub, a pushpin head, the stripe of a card: anything under about 4 units across is `dot`, or `full w=0`, and not a ring. A solid accent also tells a part from the body, as in the header of a calendar or the pocket of a wallet. Use one or two at most.
 
+**Give people a body.** A whole person in action is a solid figure in every look, not a stick man. Limbs are `line w=1.4`, the trunk is `line w=2`, and the head is a `circle` of about 1.9 units with `full w=0`, a line's width clear of the shoulders. All arms start at one point and all legs at another. The trunk runs between the two and starts and ends 0.45 units inside them, so that no lump shows. Things the person holds or rides keep the normal line:
+
+```text
+icon walking in=people tags=person,pedestrian fit=auto
+  circle 13.2 4.1 1.9 full w=0
+  path M12 9.2L11.5 13 line w=2
+  path M11.4 13.4L14.4 16.6 15.3 20.6 line w=1.4 r=.5
+  path M11.4 13.4L10.4 17 7.8 20.6 line w=1.4 r=.5
+  path M12.1 8.8L8.9 9.7 8.1 13.1 line w=1.4 r=.5
+  path M12.1 8.8L14.4 11.3 17.2 12.4 line w=1.4 r=.5
+```
+
 **Put things in front with `over`.** Only for a separate thing that covers another: a badge, a hand holding a card, a second window. Parts of one object join without a gap: they share a line. Where the filled look should still tell them apart, run a cut along that line with `cut only=filled`.
 
 **Make the filled look read by itself.** The body is solid and the details are cut out of it. The gaps between solid parts are as wide as a line. Cuts part a solid cleanly or lie well inside it: keep 1.5 units of ink between a cut and any edge or other cut, and do not let two cuts run together in a point. Side by side parts, such as fingers, are separate solids with a gap between them. A shape that only an outline can tell needs a role or an `only=filled` layer.
@@ -291,7 +303,7 @@ Draw your own. Do not copy another set's path data, and leave out logos.
 | `counter.closed` | An opening disappears at the heaviest weight. |
 | `detail.tight` | Lines too close to tell apart. |
 | `corner.sharp` | A square corner in a round family. |
-| `line.thin` | A line made too fine with `w=`. |
+| `line.thin` | A line made too fine with `w=`. Keep it at 0.6 or more, or use `w=0`. |
 | `path.kink` | A curve meets the next piece at a slight angle. |
 | `joint.loose` | A line stops just beside the line it should meet. |
 | `badge.own` | A state is drawn in its own way and not with the shared sign. |

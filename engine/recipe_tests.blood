@@ -452,6 +452,13 @@ test "a path that really differs from its layers is noticed" {
     assert sure(30, a, b, 4.0) == 30 && sure(30, a, a[0].shape, 4.0) == 0
 }
 
+test "a thick line may start inside the shoulder of a thinner one, but not beside it" {
+    let l = styled("  path M12 9.5V14 line w=2\n  path M5 9H19 line w=1.4\n")
+    assert !codes(l.inspect(l.icons[0]).findings).contains("joint.loose")
+    let off = styled("  path M12 10V14 line w=2\n  path M5 9H19 line w=1.4\n")
+    assert codes(off.inspect(off.icons[0]).findings).contains("joint.loose")
+}
+
 test "a finding names the place in the recipe's own coordinates" {
     let l = styled("  rect 6 6 12 12 2\n  line 6.8 12 14 12\n")
     let found = l.inspect(l.icons[0]).findings

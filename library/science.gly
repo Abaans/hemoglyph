@@ -798,3 +798,33 @@ icon medicine-case in=health tags=pills,organizer,pharmacy,capsule fit=auto
   path M12 11h2.25a2.5 2.5 0 0 1 0 5H12z full only=outline w=0 turn=-35 about=12,13.5
   path M12 11h2.25a2.5 2.5 0 0 1 0 5H12z full only=duo w=0 turn=-35 about=12,13.5
   path M12 11.75h2.25a1.75 1.75 0 0 1 0 3.5H12z full only=filled w=0 turn=-35 about=12,13.5
+
+icon books-row in=education tags=library,shelf,read,volumes
+  rect 2.75 4.75 4.5 16 1
+  rect 10 2.75 4.5 18 1
+  rect 17.25 6.75 4.5 14 1
+  line 2.75 9 7.25 9
+  line 10 6.5 14.5 6.5
+  line 17.25 16.5 21.75 16.5
+
+icon dictionary in=education tags=language,words,reference,vocabulary
+  path M5 5.25a2.5 2.5 0 0 1 2.5-2.5H19.25v18.5H7.5a2.5 2.5 0 0 1-2.5-2.5z
+  path M5 18.75a2.5 2.5 0 0 1 2.5-2.5H19.25 only=outline
+  path M5 18.75a2.5 2.5 0 0 1 2.5-2.5H19.25 only=duo
+  path M3.5 17.75C4.75 16.5 6 16.25 7.5 16.25H20.75 cut only=filled
+  path M8.6 13L12.125 5.75 15.65 13
+  line 9.7 10.75 14.55 10.75
+
+icon closed-textbook in=education tags=book,study,course,school
+  path M5 5.25a2.5 2.5 0 0 1 2.5-2.5H19.25v18.5H7.5a2.5 2.5 0 0 1-2.5-2.5z
+  path M5 18.75a2.5 2.5 0 0 1 2.5-2.5H19.25 only=outline
+  path M5 18.75a2.5 2.5 0 0 1 2.5-2.5H19.25 only=duo
+  path M3.5 17.75C4.75 16.5 6 16.25 7.5 16.25H20.75 cut only=filled
+  line 8.5 2.75 8.5 16.25
+  rect 11.25 6 5 3.5 .75 full w=0
+
+icon heart-chart in=health tags=statistics,cardio,report,analytics
+  use heart
+  line 8.5 12 8.5 14
+  line 12 10.5 12 14
+  line 15.5 9 15.5 14
