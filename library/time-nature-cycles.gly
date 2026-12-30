@@ -1,0 +1,1183 @@
+part time-nature-cycles-dial
+  circle 11.25 11.25 8.5
+  line 11.25 6.5 11.25 11.25 14.25 12.75 held
+
+part time-nature-cycles-alarm
+  circle 12 13 7.75
+  line 12 9 12 13 14.75 14.5 held
+  path M2.75 6.5L6 3.5 held
+  path M21.25 6.5L18 3.5 held
+  path M6.5 18.75L4.75 20.75 line
+
+part time-nature-cycles-stopwatch
+  circle 12 13.5 7.75
+  line 9.5 2.75 14.5 2.75
+  line 12 2.75 12 5.75 line
+  line 17.48 8.02 19.25 6.25 line
+
+part time-nature-cycles-glass
+  line 5 2.75 19 2.75 line
+  line 5 21.25 19 21.25 line
+  path M7 2.75H17V6.75C17 9.5 13.5 10.5 13.5 12S17 14.5 17 17.25V21.25H7V17.25C7 14.5 10.5 13.5 10.5 12S7 9.5 7 6.75z
+
+icon clock-plus in=time tags=time,hour,add-time,extend,new
+  motion 1500
+  use time-nature-cycles-dial
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon clock-minus in=time tags=time,hour,less-time,reduce,shorten
+  motion 1500
+  use time-nature-cycles-dial
+  use badge-minus over at=6.5,6
+  key scale 0:1 .3:.8:sine .55:1.05:out .7:1:sine 1:1
+
+icon clock-check in=time tags=time,hour,on-time,punctual,done
+  motion 1500
+  use time-nature-cycles-dial
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon clock-x in=time tags=time,hour,missed,cancelled,no-time
+  motion 1500
+  use time-nature-cycles-dial
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon clock-alert in=time tags=time,hour,urgent,due,warning
+  motion 1800
+  use time-nature-cycles-dial
+  use sign-alert over at=6.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon clock-off in=time tags=time,hour,timeless,disabled,no-clock
+  motion 1800
+  circle 12 12 9.25
+  line 12 2.75 12 5.5 repeat=4 held
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon clock-edit in=time tags=time,hour,change-time,adjust,write
+  motion 1800
+  use time-nature-cycles-dial
+  use sign-pencil over at=6.5,6
+  key x 0:0 .12:-1.5:sine .24:-.5:sine .36:-1:sine .5:.5:sine .65:0:sine 1:0
+  key y 0:0 .12:0 .24:-.7:sine .36:.3:sine .5:-.5:sine .65:0:sine 1:0
+
+icon clock-lock in=time tags=time,hour,locked,fixed-time,reserved
+  motion 1800
+  use time-nature-cycles-dial
+  use badge-lock over at=6.5,6
+  key y 0:0 .25:-.7:out .4:0:fall .5:-.2:throw .58:0:fall 1:0
+
+icon clock-heart in=time tags=time,hour,favorite-time,quality-time,love
+  motion 1300
+  use time-nature-cycles-dial
+  use sign-heart over at=6.5,6
+  play beat about=18.5,18
+
+icon clock-bolt in=time tags=time,hour,quick,fast,instant
+  motion 1700
+  use time-nature-cycles-dial
+  use sign-bolt over at=6.5,6
+  key fade 0:1 .1:.15:hold .18:1:hold .27:.15:hold .37:1:hold 1:1
+
+icon clock-settings in=time tags=time,hour,time-settings,configure,options
+  motion 2600
+  use time-nature-cycles-dial
+  circle 12 12 6.2 cut full only=filled w=0 at=6.5,6
+  use sign-gear over at=6.5,6
+  key turn 0:0 .12:0 .6:102.86 1:102.86 about=18.5,18
+
+icon clock-refresh in=time tags=time,hour,reset-time,repeat,update
+  motion 2300
+  use time-nature-cycles-dial
+  use sign-reload over at=6.5,6
+  key turn 0:0 .14:-18 .75:360 1:360 about=18.5,18
+
+icon clock-user in=time tags=time,hour,personal-time,attendance,person
+  motion 2200
+  use time-nature-cycles-dial
+  circle 12 12 6 cut full only=filled w=0 at=6.5,6
+  path M7.25 17.25c0-3.1 2-4.75 4.75-4.75s4.75 1.65 4.75 4.75z full over r=.6 w=0 at=6.5,6
+  circle 12 8.9 2.25 full over w=0 at=6.5,6
+  key y 0:0 .12:0 .24:.8:sine .36:0:sine .48:.8:sine .6:0:sine 1:0
+
+icon clock-search in=time tags=time,hour,find-time,look-up,free-slot
+  motion 2600
+  use time-nature-cycles-dial
+  use states-devices-lens over at=6.5,6
+  key x 0:0 .2:-2.5 .42:-1.5 .62:0 1:0 ease=sine
+  key y 0:0 .2:-1 .42:-3 .62:0 1:0 ease=sine
+
+icon clock-pin in=time tags=time,hour,time-and-place,arrival,location
+  motion 1700
+  use time-nature-cycles-dial
+  use sign-pin over at=6.5,6
+  play bounce by=2.5
+
+icon clock-shield in=time tags=time,hour,warranty,guarantee-period,protected
+  motion 2200
+  use time-nature-cycles-dial
+  use sign-shield over at=6.5,6
+  line 9.9 12 11.4 13.5 14.1 10.4 at=6.5,6
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon alarm-plus in=time tags=alarm-clock,wake,add,new,set
+  motion 1500
+  use time-nature-cycles-alarm
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon alarm-check in=time tags=alarm-clock,wake,alarm-set,on,confirmed
+  motion 1500
+  use time-nature-cycles-alarm
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon alarm-off in=time tags=alarm-clock,wake,disabled,mute,no-alarm
+  motion 1800
+  circle 12 13 7.75
+  path M21.25 6.5L18 3.5 held
+  path M6.5 18.75L4.75 20.75M17.5 18.75L19.25 20.75 line
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon alarm-x in=time tags=alarm-clock,wake,delete,cancel,remove
+  motion 1500
+  use time-nature-cycles-alarm
+  use badge-x over at=6.5,6
+  play shake by=.8 during=.1,.6
+
+icon alarm-snooze in=time tags=sleep,later,nap,zzz,alarm-clock
+  motion 2600
+  circle 12 13 7.75
+  path M2.75 6.5L6 3.5 held
+  path M21.25 6.5L18 3.5 held
+  path M6.5 18.75L4.75 20.75M17.5 18.75L19.25 20.75 line
+  path M9.75 10.25H14.25L9.75 15.75H14.25
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon stopwatch-check in=time tags=timer,timing,finished,time-up,done
+  motion 1500
+  use time-nature-cycles-stopwatch
+  line 12 9.25 12 13.5 held
+  use badge-check over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon stopwatch-plus in=time tags=timer,timing,add,new-timer,lap
+  motion 1500
+  use time-nature-cycles-stopwatch
+  line 12 9.25 12 13.5 held
+  use badge-plus over at=6.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon stopwatch-off in=time tags=timer,timing,disabled,untimed,no-timer
+  motion 1800
+  use time-nature-cycles-stopwatch
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon stopwatch-play in=time tags=start-timer,begin,timing,go
+  motion 1600
+  use time-nature-cycles-stopwatch
+  poly 10 10.5 15.25 13.5 10 16.5 full r=.5 w=.5
+  key x 0:0 .1:0 .35:1:out .6:0:sine 1:0
+
+icon stopwatch-pause in=time tags=pause-timer,hold,timing,break
+  motion 1600
+  use time-nature-cycles-stopwatch
+  line 10.25 11.25 10.25 15.75
+  key scale 0:1 .12:1 .28:.65:out .46:1.08:sine .58:1:sine 1:1 about=12,13.5
+  line 13.75 11.25 13.75 15.75
+  key scale 0:1 .12:1 .28:.65:out .46:1.08:sine .58:1:sine 1:1 about=12,13.5
+
+icon stopwatch-reset in=time tags=reset-timer,restart,zero,back
+  motion 2300
+  use time-nature-cycles-stopwatch
+  arc 12 13.5 3 120 380
+  key turn 0:0 .14:-18 .75:360 1:360 about=12,13.5
+  poly 16.4 11.6 13 12 15.3 14.7 full r=.3 w=0
+  key turn 0:0 .14:-18 .75:360 1:360 about=12,13.5
+
+icon hourglass-start in=time tags=begin,full,sand,wait,just-started
+  motion 2600
+  use time-nature-cycles-glass
+  path M8.75 5.5H15.25V6.75C15.25 8 13.25 8.75 12 9.75C10.75 8.75 8.75 8 8.75 6.75z full w=0
+  key tall 0:1 .2:1 .9:.8:linear 1:1 about=12,9.75
+  line 12 12.5 12 18.5
+  key draw 0:0 .2:0 .5:1:in .7:1 .9:2:in 1:2
+
+icon hourglass-half in=time tags=halfway,sand,wait,in-progress
+  motion 1800
+  use time-nature-cycles-glass
+  path M9.25 7.25H14.75C14.25 8.6 12.9 9.6 12 10.6C11.1 9.6 9.75 8.6 9.25 7.25z full w=0
+  path M9 19.25C9 17.9 10.5 16.5 12 16.5S15 17.9 15 19.25z full w=0
+  line 12 10.5 12 16
+  key draw 0:0 .4:1 .6:1 1:2
+
+icon hourglass-end in=time tags=time-up,empty,sand,finished
+  motion 2200
+  play ring by=9 about=12,21.25 during=.1,.8
+  use time-nature-cycles-glass
+  path M8.75 19.5V17.25C8.75 15.5 10.5 14.75 12 14.5C13.5 14.75 15.25 15.5 15.25 17.25V19.5z full w=0
+
+icon hourglass-check in=time tags=sand,wait,finished-waiting,done,ready
+  motion 1500
+  use time-nature-cycles-glass
+  use badge-check over at=5.5,6
+  key scale 0:1 .3:1.15 .42:.88:fall .52:1.05:out .64:1:sine 1:1
+
+icon hourglass-off in=time tags=sand,wait,no-wait,instant,disabled
+  motion 1800
+  use time-nature-cycles-glass
+  use slash over
+  key draw 0:0 .5:1 .88:1 1:2:in
+
+icon hourglass-alert in=time tags=sand,wait,running-out,urgent,deadline
+  motion 1800
+  use time-nature-cycles-glass
+  use sign-alert over at=5.5,6
+  key y 0:0 .1:0 .24:-1.75:throw .38:0:fall .47:-.6:throw .56:0:fall 1:0
+
+icon calendar-dollar in=time tags=payday,due,bill,money,rent
+  motion 2400
+  use office-calendar
+  use money-banking-s at=0,3.25
+  play flip about=12,15.25
+  rect 11.4 11.3 1.2 1.4 .3 full w=0
+  play flip about=12,15.25
+  rect 11.4 17.9 1.2 1.4 .3 full w=0
+  play flip about=12,15.25
+
+icon calendar-cake in=time tags=birthday,anniversary,party,celebrate
+  motion 1300
+  use office-calendar
+  path M8 19V16.5a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1V19z full w=0
+  line 12 15.5 12 14
+  path M12 11.25c.7.8.95 1.2.95 1.65a.95.95 0 0 1-1.9 0c0-.45.25-.85.95-1.65z full w=0
+  play flicker by=.35 about=12,13.85
+
+icon calendar-plane in=time tags=travel-date,flight,trip,vacation
+  motion 2400
+  use office-calendar
+  use rail-air-sea-plane at=0,3.35 scale=.4 turn=45
+  key x 0:0 .12:-.6:sine .5:7:in .51:-7:hold .85:0:out 1:0
+  key y 0:0 .12:.6:sine .5:-7:in .51:7:hold .85:0:out 1:0
+  key fade 0:1 .35:1 .45:0 .52:0 .65:1 1:1
+
+icon calendar-leaf in=time tags=autumn,season,garden-date,eco
+  motion 2600
+  use office-calendar
+  use sign-leaf at=.3,2.9 scale=.75
+  play sway by=9 about=7.5,20
+
+icon calendar-gift in=time tags=present,birthday,wish-list,holiday
+  motion 1700
+  use office-calendar
+  path M8.75 16.4V19.2H15.25V16.4z full r=.4 w=0
+  rect 8 13.5 8 1.7 .4 full w=0
+  key y 0:0 .12:0 .28:-.9:throw .44:0:fall 1:0
+  path M12 13.5C11.25 12.1 9.6 11.5 9.5 12.5C9.45 13.3 10.6 13.5 12 13.5C13.4 13.5 14.55 13.3 14.5 12.5C14.4 11.5 12.75 12.1 12 13.5 w=.75
+  key y 0:0 .12:0 .28:-.9:throw .44:0:fall 1:0
+
+icon calendar-medical in=time tags=appointment,doctor,checkup,hospital,vaccine
+  motion 1300
+  use office-calendar
+  path M10.75 11.6H13.25V14.1H15.75V16.6H13.25V19.1H10.75V16.6H8.25V14.1H10.75z full r=.3 w=0
+  play beat about=12,15.35
+
+icon calendar-music in=time tags=concert,gig,event,festival
+  motion 1600
+  use office-calendar
+  ellipse 10.4 17.5 1.9 1.6 full w=0
+  key turn 0:0 .25:-10:sine .5:0:sine .75:10:sine 1:0:sine about=12,15.25
+  path M11.6 17.4V11.9C12 13.4 14.5 13.4 14.5 15.4
+  key turn 0:0 .25:-10:sine .5:0:sine .75:10:sine 1:0:sine about=12,15.25
+
+icon calendar-flame in=time tags=streak,habit,daily-goal,hot
+  motion 1300
+  use office-calendar
+  use sign-flame at=0,3.1 scale=.9
+  play flicker about=12,19
+
+icon calendar-pill in=time tags=medication,dose,reminder,treatment
+  motion 2200
+  use office-calendar
+  path M11.4 13.3V17.3H9.7A2 2 0 0 1 9.7 13.3z full w=0 turn=-40 about=12,15.3
+  play ring by=20 about=12,15.3
+  path M12.6 13.3V17.3H14.3A2 2 0 0 0 14.3 13.3z full w=0 turn=-40 about=12,15.3
+  play ring by=20 about=12,15.3
+
+icon calendar-paw in=time tags=vet,pet,dog-walk,grooming
+  motion 1800
+  use office-calendar
+  use farm-pets-paw at=0,1.05
+  play press by=.9
+
+icon calendar-graduation in=time tags=degree,school,exam,ceremony
+  motion 2200
+  use office-calendar
+  path M9.3 16.2V17.9C10.6 19.1 13.4 19.1 14.7 17.9V16.2L12 17.6z full w=0
+  key y 0:0 .25:-1.2:throw .5:0:fall 1:0
+  poly 12 11.6 16.6 13.9 12 16.2 7.4 13.9 full r=.3 w=0
+  key y 0:0 .25:-1.2:throw .5:0:fall 1:0
+  line 16.25 14.25 16.25 16.75 w=.8
+  key y 0:0 .25:-1.2:throw .5:0:fall 1:0
+
+icon calendar-book in=time tags=reading,class,study,homework
+  motion 2600
+  use office-calendar
+  path M11.4 13.3C10.4 12.5 9 12.25 7.75 12.35V17.6C9 17.5 10.4 17.75 11.4 18.55z full r=.2 w=0
+  path M12.6 13.3C13.6 12.5 15 12.25 16.25 12.35V17.6C15 17.5 13.6 17.75 12.6 18.55z full r=.2 w=0
+  key wide 0:1 .15:1 .4:.1:in .6:1:out 1:1 about=12.6,15.5
+
+icon calendar-dumbbell in=time tags=workout,gym,training-plan,fitness
+  motion 2400
+  use office-calendar
+  rect 9 12.6 1.9 5.3 .5 full w=0
+  key y 0:0 .1:0 .38:-1:out .5:-1 .8:0 1:0
+  rect 13.1 12.6 1.9 5.3 .5 full w=0
+  key y 0:0 .1:0 .38:-1:out .5:-1 .8:0 1:0
+  line 7.5 15.25 16.5 15.25
+  key y 0:0 .1:0 .38:-1:out .5:-1 .8:0 1:0
+
+icon calendar-car in=time tags=rental,road-trip,service-date,pick-up
+  motion 2400
+  use office-calendar
+  path M7.5 17.5V15.6a.8.8 0 0 1 .7-.8L9 14.6 10 12.9a1 1 0 0 1 .9-.5h2.3a1 1 0 0 1 .9.5L15 14.6l.8.2a.8.8 0 0 1 .7.8v1.9z full w=0
+  key y 0:0 .1:-.7:throw .2:0:fall .3:-.4:throw .38:0:fall 1:0
+  dot 9.75 17.75 1.05
+  dot 14.25 17.75 1.05
+
+icon calendar-meal in=time tags=meal-plan,dinner,reservation,food,lunch
+  motion 1800
+  use office-calendar
+  path M8 12V13.75a1.75 1.75 0 0 0 3.5 0V12
+  key y 0:0 .15:.7:sine .7:.7 .85:0:sine 1:0
+  line 9.75 15.5 9.75 18.75
+  key y 0:0 .15:.7:sine .7:.7 .85:0:sine 1:0
+  path M14 16V11.75C15.4 12.5 15.75 14 15.6 16z full w=.4
+  key y 0:0 .15:0 .26:.8:sine .37:-.8:sine .48:.8:sine .59:-.8:sine .7:0:sine 1:0
+  line 14.25 15.5 14.25 18.75
+  key y 0:0 .15:0 .26:.8:sine .37:-.8:sine .48:.8:sine .59:-.8:sine .7:0:sine 1:0
+
+icon calendar-truck in=time tags=delivery-date,shipping,moving-day,arrival
+  motion 2400
+  use office-calendar
+  rect 6.4 12.75 5.6 4.5 .5 full w=0
+  key x 0:0 .15:.9:out .45:0:sine 1:0
+  path M13.3 14H15.6L17.5 15.6V17.25H13.3z full r=.3 w=0
+  key x 0:0 .15:.9:out .45:0:sine 1:0
+  dot 9 17.9 1.05
+  key x 0:0 .15:.9:out .45:0:sine 1:0
+  dot 15.25 17.9 1.05
+  key x 0:0 .15:.9:out .45:0:sine 1:0
+
+icon calendar-wrench in=time tags=maintenance,repair,service-date,inspection
+  motion 2000
+  use office-calendar
+  use sign-wrench at=0,3.4 scale=.8
+  key turn 0:0 .25:-22:out .45:14:in .6:0:sine 1:0 about=9.5,17.8
+
+icon grandfather-clock in=time tags=longcase,pendulum,antique,tall-clock,hall
+  motion 2000
+  path M5.5 11V8a6.5 5.25 0 0 1 13 0V11H16.25V18H18.25V21.25H5.75V18H7.75V11z r=.75
+  line 12 5.5 12 8.25 14 9.25 held
+  line 12 13 12 16
+  play swing by=12 about=12,10
+  dot 12 16.5 1.35
+  play swing by=12 about=12,10
+
+icon cuckoo-clock in=time tags=bird,black-forest,chalet,hourly,wooden
+  motion 2400
+  path M4.75 8.25V17.25H19.25V8.25L12 2.75z body
+  line 2.75 9.75 12 2.75 21.25 9.75 line
+  line 12 11 12 13.25 14 14.25 held
+  path M10.6 7.5a1.4 1.4 0 0 1 2.6-.7L14.75 7.5 13.2 8.2a1.4 1.4 0 0 1-2.6-.7z full w=0
+  key scale 0:1 .1:.5:in .2:1.3:out .28:.5:in .38:1.3:out .5:1:sine 1:1 about=11.5,7.5
+  line 8.75 17.25 8.75 19.5 line
+  key tall 0:1 .5:1.4:linear .9:1:sine 1:1 about=8.75,17.25
+  dot 8.75 20 1.3
+  key y 0:0 .5:.9:linear .9:0:sine 1:0
+  line 15.25 17.25 15.25 20.5 line
+  key tall 0:1 .5:.7:linear .9:1:sine 1:1 about=15.25,17.25
+  dot 15.25 21 1.3
+  key y 0:0 .5:-.9:linear .9:0:sine 1:0
+
+icon mantel-clock in=time tags=shelf,fireplace,antique,tambour,chime
+  motion 3000
+  path M2.75 18.25V17C6 17 5.5 14 6.4 11.25a5.85 5.85 0 0 1 11.2 0C18.5 14 18 17 21.25 17V18.25z r=.4
+  line 12 13 14.25 14.25 held
+  line 12 9.5 12 13
+  play tick times=6 about=12,13
+  line 5.75 18.5 5.75 20.25 line held
+  line 18.25 18.5 18.25 20.25 line held
+
+icon flip-clock in=time tags=split-flap,retro,digital,desk-clock
+  motion 2200
+  rect 2.75 4.5 8 13 1.75
+  line 2.75 11 4.25 11 held
+  line 9.25 11 10.75 11 held
+  line 6.75 7.75 6.75 14.25 held
+  rect 13.25 4.5 8 13 1.75
+  key tall 0:1 .2:1 .42:.05:in .64:1:out 1:1 about=17.25,11
+  rect 15.75 7.75 3 6.5 1.5
+  key tall 0:1 .2:1 .42:.05:in .64:1:out 1:1 about=17.25,11
+  line 6 20.5 18 20.5 line held
+
+icon digital-clock in=time tags=led,time,display,bedside,lcd
+  motion 2000
+  rect 2.75 5.5 18.5 11.75 2.5
+  line 6.1 8.75 6.1 14 w=.9 held
+  dot 8.75 10 .8
+  key fade 0:1 .5:1 .51:0:hold .99:0 1:1:hold
+  dot 8.75 12.75 .8
+  key fade 0:1 .5:1 .51:0:hold .99:0 1:1:hold
+  rect 11.25 8.75 2.5 5.25 1.2 w=.9
+  rect 15.9 8.75 2.5 5.25 1.2 w=.9
+  line 6.5 17.5 6.5 19.5 line held
+  line 17.5 17.5 17.5 19.5 line held
+
+icon anniversary-clock in=time tags=glass-dome,torsion,400-day,antique,rotating
+  motion 4000
+  path M5.5 18V9.25a6.5 6.5 0 0 1 13 0V18 body
+  rect 3.5 18 17 3.25 1
+  line 12 6 12 8.75 14.25 10 held
+  line 9 14.5 15 14.5
+  key wide 0:1 .5:-1 1:1 ease=sine about=12,14.5
+  dot 9 14.5 1.3
+  key x 0:0 .5:6 1:0 ease=sine
+  dot 15 14.5 1.3
+  key x 0:0 .5:-6 1:0 ease=sine
+
+icon carriage-clock in=time tags=brass,handle,antique,mantel,officer
+  motion 2600
+  path M8 6V4.25a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 1 1.5 1.5V6 line
+  key tall 0:1 .15:1 .4:.3:in .6:.3 .85:1:sine 1:1 about=12,6
+  rect 6.25 6 11.5 12.25 1
+  rect 4.25 18.25 15.5 3 1
+  line 12 9.5 12 12.5 held
+  line 12 12.5 14 13.75 held
+
+icon water-clock in=time tags=clepsydra,ancient,drip,vessel,egypt
+  motion 1800
+  path M5.25 2.75H18.75L15.75 8.75H8.25z r=.75
+  dot 12 11.75 1
+  play drip by=5
+  path M5.75 14V18.75a2.5 2.5 0 0 0 2.5 2.5h7.5a2.5 2.5 0 0 0 2.5-2.5V14 line only=outline
+  path M5.75 14V18.75a2.5 2.5 0 0 0 2.5 2.5h7.5a2.5 2.5 0 0 0 2.5-2.5V14 line only=duo
+  path M5.75 14V18.75a2.5 2.5 0 0 0 2.5 2.5h7.5a2.5 2.5 0 0 0 2.5-2.5V14 line only=filled
+  path M7.5 17.5H16.5V19.5H7.5z full r=.8 w=0
+  key tall 0:.6 .55:.6 .7:1.25:out .8:1:sine .92:1 1:.6:sine about=12,19.5
+
+icon candle-clock in=time tags=burning,hours,medieval,pin,wax
+  motion 2600
+  use kitchen-flame at=-1.5,0
+  play flicker by=.18 times=3 about=10.5,9
+  rect 6.5 11 8 10.25 1
+  line 6.5 14.25 9.5 14.25 held
+  line 6.5 17.5 9.5 17.5 held
+  dot 18.75 14.25 1.3
+  key y 0:0 .25:0 .5:6:fall .58:5.2:throw .66:6:fall .9:6 .92:0:hold 1:0
+  key fade 0:1 .84:1 .9:0 .93:0 1:1
+  line 14.5 14.25 16 14.25 line held
+  line 3.5 21.25 21.25 21.25 line held
+
+icon clockwork in=time tags=gear,mechanism,movement,mechanical,horology
+  motion 6000
+  gear 12 12 9.5 7.6 12 r=.6
+  key turn 0:0 .08:30:out .167:30 .25:60:out .333:60 .417:90:out .5:90 .583:120:out .667:120 .75:150:out .833:150 .917:180:out 1:180 about=12,12
+  line 12 7.5 12 12 14.75 13.75 held
+
+icon winding-key in=time tags=wind-up,clock-key,toy,spring,butterfly
+  motion 2400
+  circle 7 7 4.25
+  key wide 0:1 .35:-1:sine .5:-1 .85:1:sine 1:1 about=12,7
+  circle 7 7 2 cut full only=filled w=0
+  key wide 0:1 .35:-1:sine .5:-1 .85:1:sine 1:1 about=12,7
+  circle 17 7 4.25
+  key wide 0:1 .35:-1:sine .5:-1 .85:1:sine 1:1 about=12,7
+  circle 17 7 2 cut full only=filled w=0
+  key wide 0:1 .35:-1:sine .5:-1 .85:1:sine 1:1 about=12,7
+  path M10.25 6H13.75V21.25H10.25z full r=1 w=0
+
+icon quarter-hour in=time tags=fifteen-minutes,quarter-past,15-min,interval
+  motion 2600
+  circle 12 12 9.25
+  path M12 12V6A6 6 0 0 1 18 12z full r=.4 w=0
+  key scale 0:0 .1:0 .5:1:out .9:1 1:0:in about=12,12
+
+icon broken-clock in=time tags=stopped,cracked,out-of-order,repair,damaged
+  motion 2600
+  circle 12 12 9.25
+  line 18.5 5.5 15 7.25 16.75 9.75 14.75 12 held
+  line 12 6.5 12 12 held
+  line 12 12 8 13.75
+  key turn 0:0 .08:0 .22:-62:fall .34:-25:throw .48:-52:fall .6:-38:throw .7:-46:sine .85:-46 1:0:sine about=12,12
+
+icon schoolhouse-clock in=time tags=regulator,wall-clock,pendulum,classroom,antique
+  motion 1800
+  path M7.5 13.5V18.5L12 21.25 16.5 18.5V13.5 body r=.6
+  circle 12 8.75 6 over
+  line 12 5.75 12 8.75 14 9.9 held
+  dot 12 17.75 1.3
+  play swing by=14 about=12,9
+
+icon sunburst-clock in=time tags=starburst,mid-century,retro,wall-clock,rays
+  motion 4000
+  star 12 12 9.9 6 12 r=.4
+  line 12 12 14.25 13.25 held
+  line 12 8.5 12 12
+  play tick times=12 about=12,12
+
+icon atomic-clock in=time tags=precision,atom,cesium,exact,science
+  motion 5000
+  ellipse 12 12 9.75 4 line turn=45
+  play spin by=180 about=12,12
+  ellipse 12 12 9.75 4 line turn=-45
+  play spin by=180 about=12,12
+  circle 12 12 3.75 full over w=0
+  line 12 10 12 12 13.4 12.9 cut w=.7 held
+
+icon marine-chronometer in=time tags=navigation,longitude,ship,box,gimbal
+  motion 3000
+  rect 3.25 3.25 17.5 17.5 2.5
+  line 3.25 12 6.75 12 held
+  line 17.25 12 20.75 12 held
+  circle 12 12 5.25
+  key tall 0:1 .25:.82:sine .5:1:sine .75:.82:sine 1:1:sine about=12,12
+  line 12 9 12 12 14 13
+  key turn 0:0 .25:-14:sine .5:0:sine .75:14:sine 1:0:sine about=12,12
+
+icon astronomical-clock in=time tags=zodiac,prague,planets,medieval,sky-clock
+  motion 6000
+  circle 12 12 9.25
+  circle 12.5 14 3.75
+  play spin about=12,12
+  line 9.85 11.35 7.75 7.75
+  play spin about=12,12
+  dot 7.5 7.35 1.5
+  play spin about=12,12
+
+icon vertical-sundial in=time tags=wall-sundial,shadow,church,gnomon,hours
+  motion 5000
+  path M3.75 21.25V10a8.25 7.25 0 0 1 16.5 0V21.25z r=2
+  line 12 16.25 12 18 held
+  line 12 16 12 18 turn=38 about=12,8 held
+  line 12 16 12 18 turn=-38 about=12,8 held
+  line 12 7.5 12 13
+  key turn 0:0 .25:38:sine .75:-38:sine 1:0:sine about=12,7.5
+  dot 12 7.5 1.3
+
+icon flower-clock in=time tags=floral,garden,park,petals,spring
+  motion 3400
+  path M17.5 12A3 3 0 1 1 14.75 16.76 3 3 0 1 1 9.25 16.76 3 3 0 1 1 6.5 12 3 3 0 1 1 9.25 7.24 3 3 0 1 1 14.75 7.24 3 3 0 1 1 17.5 12z
+  line 12 12 14.75 13.5 held
+  line 12 7.75 12 12
+  play tick times=6 about=12,12
+
+icon digital-timer in=time tags=kitchen-timer,lab,countdown,magnetic,buttons
+  motion 1900
+  rect 4.75 2.75 14.5 18.5 3
+  rect 7.5 5.75 9 4.75 1 full w=0
+  dot 8.75 14 1.1
+  key scale 0:1 .1:.6:in .22:1:out 1:1
+  dot 12 14 1.1
+  key scale 0:1 .28:1 .38:.6:in .5:1:out 1:1
+  dot 15.25 14 1.1
+  line 8.75 17.75 15.25 17.75
+  key wide 0:1 .55:1 .65:.7:in .78:1:out 1:1
+
+icon talking-clock in=time tags=ask-time,what-time,speak,announce,bubble
+  motion 3000
+  use people-bubble
+  line 12 10.5 15 12 held
+  line 12 6.5 12 10.5
+  play tick times=6 about=12,10.5
+
+icon tide-clock in=time tags=high-tide,low-tide,sea,surf,wave
+  motion 3600
+  circle 12 12 9.25
+  line 12 6 12 10.5
+  key turn 0:0 .5:180:sine 1:360:sine about=12,10.5
+  path M3.7 16C5.5 14.75 7.25 14.75 9 16S12 17.25 13.5 16S18.25 14.75 20.3 16 cut
+  key y 0:0 .5:-1:sine 1:0:sine
+
+icon countdown in=time tags=film-leader,3-2-1,launch,start,cinema
+  motion 1500
+  circle 12 12 9.25
+  path M9.4 9.4a2.5 2.1 0 1 1 2.8 2.6a2.6 2.2 0 1 1-2.9 2.7
+  key scale 0:1 .12:1.35:out .4:1:sine 1:1 about=12,12
+  line 12 2.75 12 4.75 about=12,12 repeat=4 held
+
+icon visual-timer in=time tags=time-left,classroom,remaining,wedge,focus
+  motion 4000
+  circle 12 12 9.25
+  path M12 12V5.75A6.25 6.25 0 1 1 5.75 12z full r=.4 w=0
+  key turn 0:0 .15:-40:back .85:0:linear 1:0 about=12,12
+
+icon pomodoro in=time tags=focus,tomato-timer,productivity,work-session,study
+  motion 3000
+  path M12 6.75c1-.5 2.1-.75 3.25-.75 3.5 0 6 2.75 6 6.75 0 4.75-3.9 8-9.25 8s-9.25-3.25-9.25-8C2.75 8.75 5.25 6 8.75 6c1.15 0 2.25.25 3.25.75z
+  path M12 6.75C12 4.75 13 3.25 14.75 2.75M12 6.75C10.5 6.5 9 5.5 8.5 3.75 line
+  line 12 10.5 12 14.25 14.75 15.75
+  key turn 0:0 .12:30:out .85:0:linear 1:0 about=12,14.25
+
+icon interval-timer in=time tags=hiit,rounds,work-rest,workout,training
+  motion 3000
+  arc 12 12 8.75 -75 15 line w=1.6
+  key fade 0:1 .33:1 .34:.3:hold .96:.3 .97:1:hold 1:1
+  arc 12 12 8.75 45 135 line w=1.6
+  key fade 0:.3 .33:.3 .34:1:hold .66:1 .67:.3:hold 1:.3
+  arc 12 12 8.75 165 255 line w=1.6
+  key fade 0:.3 .66:.3 .67:1:hold .96:1 .97:.3:hold 1:.3
+  line 12 7.5 12 12 15 13.75 held
+
+icon last-minute in=time tags=almost-twelve,deadline,eleventh-hour,doomsday,urgent
+  motion 2400
+  circle 12 12 9.25
+  path M12 12V5.25A6.75 6.75 0 0 0 7.2 7.2z full r=.3 w=0
+  line 12 5.75 12 12
+  key turn 0:0 .05:-45:in .15:-45 .6:0:linear 1:0 about=12,12
+  dot 12 12 1.5
+
+icon hunter-watch in=time tags=pocket-watch,lid,cover,antique,open fit=auto
+  motion 2800
+  circle 8.5 14 5.75
+  line 8.5 11.25 8.5 14 10.5 15 held
+  dot 8.5 6 1.4
+  line 14.25 14 16.25 14 line held
+  ellipse 19 14 2.75 5.75
+  key wide 0:1 .15:1 .4:-.5:sine .6:-.5 .85:1:sine 1:1 about=16.25,14
+
+icon nurse-watch in=time tags=fob,pin,lapel,hospital,hanging
+  motion 2000
+  rect 6.75 2.75 10.5 3.5 1.5 full w=0
+  line 12 6 12 9
+  play swing by=9 about=12,5
+  circle 12 15 6.25
+  play swing by=9 about=12,5
+  line 12 18 12 15 9.75 13.75
+  play swing by=9 about=12,5
+
+icon chronograph in=time tags=sport-watch,subdial,pilot,racing,tachymeter
+  motion 2400
+  path M8 6L8.6 2.75H15.4L16 6 line
+  path M8 18L8.6 21.25H15.4L16 18 line
+  circle 11.75 12 7.25
+  dot 8.4 12.75 1.35
+  dot 11.75 15.75 1.35
+  line 11.75 7.75 11.75 11.75
+  key turn 0:0 .15:0 .85:360:linear 1:360 about=11.75,11.75
+  line 11.75 11.75 14.75 13.25 held
+  line 17.69 7.84 19.6 6.5 line
+  key x 0:0 .06:-.9:in .15:0:out 1:0
+  key y 0:0 .06:.6:in .15:0:out 1:0
+  line 17.69 16.16 19.6 17.5 line held
+
+icon dive-watch in=time tags=diver,bezel,waterproof,scuba,underwater
+  motion 2400
+  path M8.5 4.75L9 2.25H15L15.5 4.75 line
+  path M8.5 19.25L9 21.75H15L15.5 19.25 line
+  gear 12 12 8 7 12 r=.5
+  play tick by=60 times=2
+  line 12 8 12 12 14.5 13.5 held
+
+icon calculator-watch in=time tags=retro,eighties,digital,geek,keypad
+  motion 1800
+  path M8.5 5L9 2.25H15L15.5 5 line
+  path M8.5 19L9 21.75H15L15.5 19 line
+  rect 5.75 5 12.5 14 2.25
+  rect 8.25 7.5 7.5 2.75 .6 full w=0
+  dot 9 13 1
+  key scale 0:1 .1:.5:in .22:1:out 1:1
+  dot 12 13 1
+  dot 15 13 1
+  key scale 0:1 .28:1 .38:.5:in .5:1:out 1:1
+  dot 9 16 1
+  dot 12 16 1
+  key scale 0:1 .55:1 .65:.5:in .77:1:out 1:1
+  dot 15 16 1
+
+icon moonphase-watch in=time tags=lunar,complication,dress-watch,luxury,dial
+  motion 4000
+  path M8.5 5L9 2.25H15L15.5 5 line
+  path M8.5 19L9 21.75H15L15.5 19 line
+  circle 12 12 7.5
+  line 12 7 12 10 held
+  path M7.25 13A4.75 4.5 0 0 0 16.75 13z full r=.4 w=0
+  dot 10.5 14.9 1.2 cut only=outline
+  key x 0:0 .5:3:sine 1:0:sine
+  dot 10.5 14.9 1.2 cut only=duo
+  key x 0:0 .5:3:sine 1:0:sine
+  dot 10.5 14.9 1.2 body only=filled
+  key x 0:0 .5:3:sine 1:0:sine
+
+icon mainspring in=time tags=coil,wind-up,spiral,power,horology
+  motion 3000
+  circle 12 12 9.25
+  path M12 12a1.75 1.75 0 0 1 3.25 1C15.25 15 13.75 16 12 16A4.25 4.25 0 0 1 7.75 11.75C7.75 9 9.75 6.5 12.75 6.5C16.75 6.5 18.5 9 18.75 12
+  key turn 0:0 .4:-60:out .5:-60 .9:0:sine 1:0 about=12,12
+
+icon escapement in=time tags=anchor,ratchet,tick,movement,horology
+  motion 2000
+  gear 12 14.5 6.75 4.75 10 r=.4
+  key turn 0:0 .22:36:sine .5:36 .72:72:sine 1:72 about=12,14.5
+  dot 12 14.5 1.25
+  path M5.5 8.5C6.5 5.5 8.75 4 12 4S17.5 5.5 18.5 8.5 line r=.5
+  key turn 0:-6 .22:6:sine .5:6 .72:-6:sine 1:-6 about=12,4
+  dot 12 4 1.4
+
+icon watch-repair in=time tags=watchmaker,service,fix,jeweler,maintenance
+  motion 2000
+  use states-devices-watch
+  use sign-wrench over at=6.5,6
+  key turn 0:0 .25:-22:out .45:14:in .6:0:sine 1:0 about=18.5,18
+
+icon leap-year in=time tags=february-29,leap-day,extra-day,bissextile
+  motion 2200
+  use office-calendar
+  path M7 13.25a1.9 1.75 0 0 1 3.7.4C10.7 15 8 16 6.9 18H10.8
+  key y 0:0 .1:0 .28:-1:throw .46:0:fall 1:0
+  circle 15.25 14 1.9 line only=outline
+  key y 0:0 .18:0 .36:-1:throw .54:0:fall 1:0
+  circle 15.25 14 1.9 line only=duo
+  key y 0:0 .18:0 .36:-1:throw .54:0:fall 1:0
+  arc 15.25 14 1.9 0 359 cut only=filled
+  key y 0:0 .18:0 .36:-1:throw .54:0:fall 1:0
+  line 17.1 14.5 15.25 18.25
+  key y 0:0 .18:0 .36:-1:throw .54:0:fall 1:0
+
+icon weekend in=time tags=saturday,sunday,days-off,two-days
+  motion 2400
+  use office-calendar
+  dot 7 13.25 1
+  dot 10.25 13.25 1
+  dot 7 17 1
+  dot 10.25 17 1
+  rect 13.25 12.25 4.75 5.75 1.25 full w=0
+  key tall 0:0 .1:0 .35:1:out .9:1 1:0:in about=15.6,12.25
+  key fade 0:0 .1:0 .14:1 .94:1 1:0
+
+icon recurring-event in=time tags=repeat,every-week,recurring,routine,calendar
+  motion 2300
+  use office-calendar
+  arc 12 15.25 2.9 195 320
+  key turn 0:0 .14:-18 .75:360 1:360 about=12,15.25
+  arc 12 15.25 2.9 15 140
+  key turn 0:0 .14:-18 .75:360 1:360 about=12,15.25
+  poly 13.1 14.3 16.2 14.6 15.6 11.6 full r=.2 w=0
+  key turn 0:0 .14:-18 .75:360 1:360 about=12,15.25
+  poly 10.9 16.2 7.8 15.9 8.4 18.9 full r=.2 w=0
+  key turn 0:0 .14:-18 .75:360 1:360 about=12,15.25
+
+icon week-view in=time tags=calendar-columns,weekly,layout,planner
+  motion 2600
+  rect 2.75 4.5 18.5 15 2.5
+  line 2.75 9 21.25 9
+  line 9 9 9 19.5
+  line 15 9 15 19.5
+  rect 10.75 11 2.5 4 .6 full w=0
+  key y 0:0 .15:0 .4:2.5:sine .75:2.5 .95:0:sine 1:0
+
+icon day-view in=time tags=calendar-agenda,daily,layout,hours
+  motion 2600
+  rect 4.5 2.75 15 18.5 2.5
+  line 4.5 7.25 19.5 7.25
+  rect 7.25 9.75 9.5 3.5 .9 full w=0
+  key wide 0:0 .08:0 .3:1:out .9:1 1:0:in about=7.25,11.5
+  key fade 0:0 .08:0 .1:1 .96:1 1:0
+  line 7.75 17 13 17 held
+
+icon year-view in=time tags=twelve-months,annual,calendar,overview
+  motion 3000
+  rect 3.25 3.25 17.5 17.5 2.5
+  rect 6.25 6.5 3 2.5 .5 full w=0 repeat=3 step=4.25,0 stagger=.06
+  key scale 0:1 .08:.5:in .2:1:out 1:1
+  rect 6.25 10.75 3 2.5 .5 full w=0 repeat=3 step=4.25,0 stagger=.06
+  key scale 0:1 .18:1 .26:.5:in .38:1:out 1:1
+  rect 6.25 15 3 2.5 .5 full w=0 repeat=3 step=4.25,0 stagger=.06
+  key scale 0:1 .36:1 .44:.5:in .56:1:out 1:1
+
+icon crossed-off-days in=time tags=countdown,days-passed,cross-out,counting-days
+  motion 3000
+  use office-calendar
+  line 6.75 12.5 9.25 15
+  key draw 0:0 .12:1 .9:1 1:2:in
+  line 9.25 12.5 6.75 15
+  key draw 0:0 .1:0 .22:1 .9:1 1:2:in
+  line 12 12.5 14.5 15
+  key draw 0:0 .35:0 .47:1 .9:1 1:2:in
+  line 14.5 12.5 12 15
+  key draw 0:0 .45:0 .57:1 .9:1 1:2:in
+  dot 8 18
+  dot 13.25 18
+  dot 17.5 13.75
+
+icon reschedule in=time tags=postpone,move-date,delay,change-day
+  motion 2600
+  use office-calendar
+  rect 6.25 12.5 3.5 3.5 .8 full w=0
+  key x 0:0 .15:0 .55:8 .88:8 .95:8 .96:0:hold 1:0
+  key fade 0:1 .85:1 .95:0 .96:0 1:1
+  path M8 18.25H16M14.5 16.9L16 18.25 14.5 19.6
+
+icon double-booked in=time tags=conflict,overlap,clash,scheduling,busy
+  motion 2000
+  use office-calendar
+  rect 6 11.75 7.5 4 1 full w=0
+  key x 0:0 .15:0 .3:.8:in .45:-.3:out .55:0:sine 1:0
+  rect 10.5 14.25 7.5 4 1 full over w=0
+  key x 0:0 .15:0 .3:-.8:in .45:.3:out .55:0:sine 1:0
+
+icon appointment-card in=time tags=reminder-card,booking,visit,slip
+  motion 3000
+  rect 2.75 5 18.5 14 2.5
+  circle 8.25 12 3.25 full w=0
+  line 8.25 10.2 8.25 12 9.6 12.8 cut only=outline w=.65 held
+  line 8.25 10.2 8.25 12 9.6 12.8 cut only=duo w=.65 held
+  line 8.25 10.2 8.25 12 9.6 12.8 body only=filled w=.65 held
+  line 14.5 10 18 10
+  key draw 0:0 .15:0 .4:1 .9:1 1:2:in
+  line 14.5 14 17 14
+  key draw 0:0 .35:0 .6:1 .9:1 1:2:in
+
+icon time-off in=time tags=vacation,holiday,leave,beach,pto
+  motion 2600
+  use office-calendar
+  path M7 15.5a5 4 0 0 1 10 0z full r=.3 w=0
+  play sway by=6 about=12,19
+  line 12 15 12 19
+  play sway by=6 about=12,19
+
+icon working-hours in=time tags=nine-to-five,full-time,shift,business-hours
+  motion 3000
+  circle 12 12 9.25
+  path M12 12H5.75A6.25 6.25 0 1 1 15.1 17.4z full r=.4 w=0
+  key scale 0:0 .1:0 .5:1:out .9:1 1:0:in about=12,12
+
+icon chicken-life-cycle in=time tags=egg,chick,hatch,which-came-first,biology
+  motion 3000
+  path M6.5 7.5c2.25 0 4 3 4 5.5a4 4 0 0 1-8 0c0-2.5 1.75-5.5 4-5.5z
+  key turn 0:0 .06:-8:sine .12:8:sine .18:-5:sine .24:0:sine 1:0 about=6.5,17
+  path M13 14.5C13 11 15 9.5 17 9.5C19 9.5 20 11 20 12.25L22 13.25 20 14C20 16 18.5 17 16.5 17C14.5 17 13 16 13 14.5z r=.4
+  key y 0:0 .5:0 .6:-1:throw .7:0:fall .78:-.6:throw .85:0:fall 1:0
+  dot 17.25 12.25 .8
+  key y 0:0 .5:0 .6:-1:throw .7:0:fall .78:-.6:throw .85:0:fall 1:0
+  path M7.5 4.5A9 9 0 0 1 16 4.5M14.5 2.5L16.25 4.6L13.75 5.75 line held
+  path M16 20A9 9 0 0 1 7.5 20M9 22L7.25 19.9L9.75 18.75 line held
+
+icon sleep-cycle in=time tags=rem,deep-sleep,hypnogram,sleep-stages,tracker
+  motion 3200
+  path M2.75 11H6V20H10.5V14.5H14.5V18H18V11H21.25 line r=1
+  key draw 0:0 .55:1 .88:1 1:2:in
+  use sign-moon at=0,-6.25 scale=.75
+
+icon cycle-tracker in=time tags=period,menstrual,ovulation,fertility,cycle
+  motion 3600
+  dot 12 3.75 1.25 about=12,12 repeat=10 stagger=.06
+  key scale 0:1 .1:1.5:sine .2:1:sine 1:1
+  use sign-drop
+
+icon food-chain in=time tags=predator,prey,big-fish,ecosystem,fish
+  motion 2000
+  path M9.5 7.75C12.25 5.5 15.5 7.25 17.5 10.25L21.25 6.75V17.25L17.5 13.75C15.5 16.75 12.25 18.5 9.5 16.25L12.75 12z r=.6
+  key x 0:0 .15:.5:sine .35:-1.25:in .6:0:sine 1:0
+  dot 12.75 9.25 1
+  key x 0:0 .15:.5:sine .35:-1.25:in .6:0:sine 1:0
+  path M2.75 12C4 10 5.75 10 7 11.4L9 10V14L7 12.6C5.75 14 4 14 2.75 12z full r=.3 w=0
+  key x 0:0 .25:0 .4:-.8:out .7:0:sine 1:0
+
+icon blossom-tree in=time tags=spring,cherry,sakura,bloom,season
+  motion 3400
+  path M8.25 16.5a5 5 0 0 1-2.6-8.9 6.5 6.5 0 0 1 12.7 0 5 5 0 0 1-2.6 8.9z
+  line 12 16.5 12 21.25 line
+  circle 12 6.4 1.05 full w=0 about=12,8 repeat=5
+  key turn 0:0 .5:72:sine 1:72 about=12,8
+  dot 8 12.75 1.1
+  dot 16 12.75 1.1
+  dot 18.5 18.5 1.1
+  key y 0:-1.5 1:2.25
+  key x 0:0 .5:1:sine 1:0:sine
+  key fade 0:0 .15:1 .8:1 1:0
+
+icon hibernation in=time tags=bear,winter-sleep,den,cave,dormant
+  motion 3400
+  path M2.75 20.25C2.75 9 6.5 3.75 12 3.75S21.25 9 21.25 20.25z r=.75
+  path M6.5 18C6.5 15.5 7 14.5 7.75 13.75A1.6 1.6 0 0 1 10.25 12.5H13.75A1.6 1.6 0 0 1 16.25 13.75C17 14.5 17.5 15.5 17.5 18z full w=0
+  key tall 0:1 .4:1.12:sine .9:1:sine 1:1 about=12,18
+  path M10.5 6.5H13.5L10.5 9.75H13.5
+  key draw 0:0 .4:1 .86:1 1:2:in
+
+icon regrowth in=time tags=stump,renewal,new-life,resilience,sprout
+  motion 3400
+  path M6.5 13V17c0 1.5-.75 2.75-2.25 4.25h15.5C18.25 19.75 17.5 18.5 17.5 17V13 body
+  ellipse 12 13 5.5 2.25 over
+  line 12 12.75 12 7.5 line
+  key draw 0:0 .4:1:out 1:1
+  key fade 0:1 .92:1 1:0
+  path M12 9.5C9 9.5 6.75 7.75 6.75 4.25C10 4.25 12 6.25 12 9.5z full w=0
+  key scale 0:0 .25:0 .55:1:back 1:1 about=12,9.5
+  key fade 0:1 .92:1 1:0
+  path M12 8C12 5 14 2.75 17.25 2.75C17.25 6 15 8 12 8z full w=0
+  key scale 0:0 .35:0 .65:1:back 1:1 about=12,8
+  key fade 0:1 .92:1 1:0
+
+icon burning-both-ends in=time tags=overwork,burnout,exhausted,candle,busy
+  motion 1300
+  path M7 12.75H17V18.25H7z r=1
+  path M7 15.5H3.75V12.75 line held
+  path M17 15.5H20.25V12.75 line held
+  use kitchen-flame at=-8.25,2.75
+  play flicker by=.14 about=3.75,12.25
+  use kitchen-flame at=8.25,2.75
+  play flicker by=.14 about=20.25,12.25 delay=.15
+
+icon earth-orbit in=time tags=year,revolution,sun,365-days,seasons
+  motion 6000
+  circle 12 12 3.5 full w=0
+  circle 12 12 8.5 line
+  dot 18 6 2.5 over
+  play spin about=12,12
+
+icon time-zone in=time tags=world-time,gmt,utc,region,international
+  motion 2400
+  circle 11.25 11.25 8.5
+  ellipse 11.25 11.25 3.5 8.5 only=outline
+  ellipse 11.25 11.25 3.5 8.5 only=duo
+  ellipse 11.25 11.25 3.5 8.9 cut only=filled
+  line 3.3 8.25 19.2 8.25
+  circle 12 12 5 full over w=0 at=6.5,6.5
+  line 12 9 12 12 cut at=6.5,6.5 apart
+  play tick about=18.5,18.5
+  line 12 12 14 13.1 cut at=6.5,6.5 held
+
+icon dual-time in=time tags=two-clocks,second-time-zone,home-and-away,travel
+  motion 3000
+  circle 8.25 8.25 5.5
+  line 8.25 5.5 8.25 8.25 6.25 8.25 held
+  circle 15.75 15.75 5.5 over
+  line 15.75 15.75 13.5 15.75 held
+  line 15.75 13 15.75 15.75
+  play tick times=6 about=15.75,15.75
+
+icon jet-lag in=time tags=time-difference,long-flight,tired,travel,night-and-day
+  motion 3600
+  use rail-air-sea-plane scale=.62 turn=90
+  key x 0:0 .1:-1:sine .5:2:sine .9:0:sine 1:0
+  dot 4.5 4.5 1.75
+  use sign-moon at=7.25,6.5 scale=.75
+  key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=19.25,18.5
+
+icon time-is-money in=time tags=cost,hourly-rate,billing,value,wage
+  motion 2600
+  circle 8.75 8.75 6
+  line 8.75 5.75 8.75 8.75 10.75 10 held
+  circle 15.75 15.75 5.5 over
+  key wide 0:1 .15:1 .35:-1:sine .5:-1 .7:1:sine 1:1 about=15.75,15.75
+  use money-banking-s at=3.75,3.75 scale=.9
+  key wide 0:1 .15:1 .35:-1:sine .5:-1 .7:1:sine 1:1 about=15.75,15.75
+
+icon time-flies in=time tags=winged-clock,fast,fleeting,hurry
+  motion 900
+  path M7.5 15C4.5 15 1.75 12.5 1.75 7.5C4 9 5.5 9.25 7.75 9 body
+  key turn 0:0 .4:22:sine 1:0:sine about=8,12
+  path M16.5 15C19.5 15 22.25 12.5 22.25 7.5C20 9 18.5 9.25 16.25 9 body
+  key turn 0:0 .4:-22:sine 1:0:sine about=16,12
+  circle 12 12 5.25 over
+  line 12 9.25 12 12 13.75 13 held
+
+icon save-time in=time tags=time-saving,efficiency,deposit,piggy-bank
+  motion 2400
+  circle 12 7.5 4.75 inside=0,0,24,14
+  key y 0:0 .15:0 .5:8:in .75:8 .76:-13:hold .95:0:out 1:0
+  key fade 0:1 .72:1 .74:0 .78:0 .8:1 1:1
+  line 12 5.25 12 7.5 13.5 8.5 inside=0,0,24,14
+  key y 0:0 .15:0 .5:8:in .75:8 .76:-13:hold .95:0:out 1:0
+  key fade 0:1 .72:1 .74:0 .78:0 .8:1 1:1
+  path M3.75 14H20.25V18.75a2.5 2.5 0 0 1-2.5 2.5H6.25a2.5 2.5 0 0 1-2.5-2.5z r=.5
+  line 9.5 17.5 14.5 17.5
+
+icon clock-forward in=time tags=spring-forward,later,skip-ahead,daylight-saving
+  motion 2400
+  path M20.25 8.6L17.83 6.17A8.25 8.25 0 1 0 19.97 14.14
+  line 20.25 3.75 20.25 8.6 15.4 8.6
+  line 12 7.5 12 12
+  key turn 0:0 .1:0 .6:360 1:360 about=12,12
+  line 12 12 14.75 13.75 held
+
+icon schedule-send in=time tags=send-later,delayed-message,timed-email,paper-plane
+  motion 2400
+  poly 21.25 2.75 14.25 19.75 10.75 12.75 3.75 9.25 r=1.25
+  line 10.75 12.75 15.25 8.25
+  use badge-disc over at=6,6.5
+  line 12 9.4 12 12 at=6,6.5
+  play tick about=18,18.5
+  line 12 12 13.75 13 at=6,6.5 held
+
+icon bedtime in=time tags=sleep-time,night,lights-out,routine
+  motion 3000
+  line 2.75 10.5 2.75 20.5 line held
+  path M2.75 17.5H21.25V15.5a3 3 0 0 0-3-3H9.5V17.5 body
+  line 21.25 17.5 21.25 20.5 line held
+  dot 6.25 14.25 1.6
+  use sign-moon at=5,-6 scale=.8
+  key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=17,6
+
+icon lunchtime in=time tags=lunch-break,noon,meal-time,eat,break
+  motion 2600
+  circle 12 12 5.25
+  line 12 9.5 12 12 13.5 13 held
+  path M2.25 4V7.25a1.75 1.75 0 0 0 3.5 0V4M4 9V20 line
+  key y 0:0 .15:.9:sine .7:.9 .85:0:sine 1:0
+  path M20 14V4C21.5 5 22 7.5 22 9.75C22 12.5 21.5 14 20 14z full
+  key y 0:0 .15:0 .26:.9:sine .37:-.9:sine .48:.9:sine .59:-.9:sine .7:0:sine 1:0
+  line 20 13 20 20 line
+  key y 0:0 .15:0 .26:.9:sine .37:-.9:sine .48:.9:sine .59:-.9:sine .7:0:sine 1:0
+
+icon office-hours in=time tags=business-hours,workday,open-hours,consultation
+  motion 3000
+  path M8 7V5.25A2.25 2.25 0 0 1 10.25 3H13.75A2.25 2.25 0 0 1 16 5.25V7 line
+  rect 2.75 7 18.5 13.25 2.25
+  line 12 10 12 13.5
+  play tick times=6 about=12,13.5
+  line 12 13.5 14.5 15 held
+
+icon rush-hour in=time tags=traffic,commute,congestion,peak-time
+  motion 2400
+  path M3 19.25V16a1.75 1.75 0 0 1 1.5-1.75L6 10.75a1.75 1.75 0 0 1 1.6-1h6.3a1.75 1.75 0 0 1 1.6 1l1.5 3.5A1.75 1.75 0 0 1 18.5 16V19.25z r=.5
+  dot 6.5 16.5 1.1
+  dot 15 16.5 1.1
+  line 5 19.25 5 21.25 line held
+  line 16.5 19.25 16.5 21.25 line held
+  use badge-disc over at=6.25,-6
+  line 12 9.4 12 12 at=6.25,-6
+  play tick about=18.25,6
+  line 12 12 13.75 13 at=6.25,-6 held
+
+icon expiry-date in=time tags=best-before,milk,use-by,shelf-life,expired
+  motion 2400
+  path M6 10L8.5 5.75H15.5L18 10V19a2.25 2.25 0 0 1-2.25 2.25H8.25A2.25 2.25 0 0 1 6 19z r=.5
+  rect 8.5 2.75 7 3 .75
+  line 6 10 18 10
+  line 12 12.75 12 15.5
+  play tick times=6 about=12,15.5
+  line 12 15.5 14 16.75 held
+
+icon slow-clock in=time tags=snail,slow,time-drags,waiting,boring
+  motion 4000
+  path M2.75 20.25C4 19.25 5 17.75 5.5 15.75H14c1.75 0 2.75-1 2.75-2.75V12a2 2 0 0 1 4 0V15.5c0 3-1.75 4.75-4.5 4.75z
+  circle 9 10 5.75 over
+  line 9 7 9 10 11 11.25 held
+  path M17.5 10.5C17.4 9.25 17 8 16.25 7
+  key turn 0:0 .35:10:sine .7:-10:sine .9:0:sine 1:0 about=17.5,10.5
+  path M20 10.5C20.1 9.25 20.5 8 21.25 7
+  key turn 0:0 .4:12:sine .75:-8:sine .9:0:sine 1:0 about=20,10.5
+
+icon clock-fast in=time tags=quick,express,speed,rush,hurry
+  motion 1200
+  circle 14.25 12 7.25
+  line 14.25 8 14.25 12 17 13.5 held
+  line 3.4 8.25 5.25 8.25 line
+  play stream by=-1.6,0
+  line 3.1 12 4.75 12 line
+  play stream by=-1.6,0 delay=.35
+  line 3.4 15.75 5.25 15.75 line
+  play stream by=-1.6,0 delay=.7
+
+icon wasted-time in=time tags=trash,procrastination,time-waster,bin
+  motion 2400
+  circle 12 6.75 4 inside=0,0,24,12.5
+  key y 0:0 .12:-1:throw .45:9:fall .75:9 .76:-10:hold .95:0:out 1:0
+  key fade 0:1 .72:1 .74:0 .83:0 .88:1 1:1
+  line 12 4.75 12 6.75 13.25 7.5 w=.8 inside=0,0,24,12.5
+  key y 0:0 .12:-1:throw .45:9:fall .75:9 .76:-10:hold .95:0:out 1:0
+  key fade 0:1 .72:1 .74:0 .83:0 .88:1 1:1
+  path M6.25 12.5L7 19.25a2.25 2.25 0 0 0 2.2 2H14.8a2.25 2.25 0 0 0 2.2-2L17.75 12.5 body
+  line 4.5 12.5 19.5 12.5 line
+  line 10 15.5 10.25 18.25
+  line 14 15.5 13.75 18.25
+
+icon time-lock in=time tags=vault,safe,bank,delayed-opening,timer-lock
+  motion 3000
+  rect 3.25 3.25 17.5 16 2.5
+  line 6.5 19.5 6.5 21.25 line held
+  line 17.5 19.5 17.5 21.25 line held
+  circle 11 11.25 4.25
+  line 11 9 11 11.25 12.5 12.25
+  play tick times=6 about=11,11.25
+  line 17.5 9 17.5 13.5 held
+
+icon clock-sync in=time tags=synchronize,set-time,update-time,automatic-time fit=drawn
+  motion 2600
+  path M4 10A8.25 8.25 0 0 1 17.83 6.17L19.4 7.9 line
+  key turn 0:0 .14:-18 .8:180 1:180 about=12,12
+  line 19.4 4.4 19.4 7.9 15.9 7.9 line
+  key turn 0:0 .14:-18 .8:180 1:180 about=12,12
+  path M20 14A8.25 8.25 0 0 1 6.17 17.83L4.6 16.1 line
+  key turn 0:0 .14:-18 .8:180 1:180 about=12,12
+  line 4.6 19.6 4.6 16.1 8.1 16.1 line
+  key turn 0:0 .14:-18 .8:180 1:180 about=12,12
+  circle 12 12 4.25
+  line 12 10 12 12 13.25 12.75 w=.8 held
+
+icon time-card in=time tags=punch-card,attendance,shift,clock-in,hours
+  motion 2600
+  rect 4.75 2.75 14.5 18.5 2.25
+  circle 12 8.25 3 full w=0
+  line 12 6.5 12 8.25 13.2 9 cut only=outline w=.65 held
+  line 12 6.5 12 8.25 13.2 9 cut only=duo w=.65 held
+  line 12 6.5 12 8.25 13.2 9 body only=filled w=.65 held
+  line 7.75 14.5 10.25 14.5 held
+  line 13.75 14.5 16.25 14.5
+  line 7.75 17.75 10.25 17.75
+  key draw 0:0 .15:0 .35:1 .9:1 1:2:in
+  line 13.75 17.75 16.25 17.75
+  key draw 0:0 .4:0 .6:1 .9:1 1:2:in
+
+icon timesheet in=time tags=hours-worked,payroll,time-tracking,log
+  motion 2800
+  use office-page
+  line 8.25 12 11 12
+  use badge-disc over at=5.5,6
+  line 12 9.4 12 12 at=5.5,6
+  play tick about=17.5,18
+  line 12 12 13.75 13 at=5.5,6 held
+
+icon night-shift in=time tags=graveyard-shift,late-work,working-nights,nurse,security
+  motion 3200
+  path M7.5 11V9.75A1.75 1.75 0 0 1 9.25 8h3.5A1.75 1.75 0 0 1 14.5 9.75V11 line
+  rect 3 11 16 10.25 2
+  line 3 15.5 19 15.5
+  use sign-moon at=6.75,-6.25 scale=.85
+  key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=18.75,5.75
+
+icon running-late in=time tags=late,hurry,rush,tardy,race-against-time
+  motion 720
+  circle 8 4.25 1.9 full w=0
+  path M6.2 9.2L5.2 12.8 line w=2 held
+  path M5.1 13.2L8 15.9 7.1 20.5 line r=.5 w=1.4
+  key turn 0:0 .5:48 1:0 ease=sine about=5.1,13.2
+  path M5.1 13.2L3.6 17.4 1.5 19 line r=.5 w=1.4
+  key turn 0:0 .5:-48 1:0 ease=sine about=5.1,13.2
+  path M6.4 8.8L9 11.4 12 11.1 line r=.5 w=1.4
+  key turn 0:0 .5:40 1:0 ease=sine about=6.4,8.8
+  circle 17.5 7.5 4.75
+  line 17.5 5 17.5 7.5 19 8.5 held
+
+icon foot-tapping in=time tags=impatient,waiting,shoe,bored,rhythm
+  motion 1400
+  path M4.5 4.5H10.25V9C11.75 11.25 15 11 18.5 12.5A4 4 0 0 1 21.25 16.25V18.5H4.5z r=.75
+  key turn 0:0 .12:-12:sine .22:0:fall .34:-12:sine .44:0:fall .56:-12:sine .66:0:fall 1:0 about=4.5,18.5
+  line 4.5 15.25 21 15.25
+  key turn 0:0 .12:-12:sine .22:0:fall .34:-12:sine .44:0:fall .56:-12:sine .66:0:fall 1:0 about=4.5,18.5
+  line 2.75 21.25 21.25 21.25 line held
+
+icon quiet-hours in=time tags=do-not-disturb,silence,bell,night,mute
+  motion 3000
+  use people-bell at=-2.25,0
+  path M7.25 20.25a2.75 2.75 0 0 0 5 0 line held
+  circle 12 12 6 cut full only=filled w=0 at=6.5,5.5
+  use sign-moon over at=6.5,5.5
+  key turn 0:0 .3:-14:sine .7:5:sine .85:0:sine 1:0 about=18.5,17.5
