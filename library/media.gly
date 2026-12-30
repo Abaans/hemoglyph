@@ -10,7 +10,7 @@ part media-stage
 part media-guitar
   path M10.75 12.5C8.25 11.5 7.25 13 7.75 15c.3 1.2-1.25 1.7-1.25 4a5.5 5.25 0 0 0 11 0c0-2.3-1.55-2.8-1.25-4c.5-2-.5-3.5-3-2.5z
   line 12 15.75 12 3.5 invert
-  circle 12 17.5 1.5
+  dot 12 17.5 1.75 hole
   rect 10.5 -1 3 4.5 1
 
 part media-clap
@@ -30,7 +30,7 @@ part media-battery
   line 21.25 10.5 21.25 13.5
 
 part media-stick
-  line 12 8.5 12 15
+  line 12 8.75 12 15
   circle 12 5.75 3
 
 icon play in=media tags=start,resume,video
@@ -40,14 +40,15 @@ icon pause in=media tags=hold,wait,break
   rect 5 4 4.5 16 1.5
   rect 14.5 4 4.5 16 1.5
 
-icon stop in=media tags=end,halt,playback
-  rect 4.5 4.5 15 15 3
+icon stop in=media tags=end,halt,playback fit=drawn
+  rect 5.25 5.25 13.5 13.5 3
 
 icon record in=media tags=rec,capture,start
   motion 1600
   circle 12 12 9.25
-  circle 12 12 5.25 full
+  circle 12 12 5.25 full only=outline
   play pulse
+  circle 12 12 6 cut only=filled
 
 icon skip-next in=media tags=track,forward,song
   poly 4.5 4.75 15.5 12 4.5 19.25 r=1.75
@@ -102,11 +103,12 @@ icon playlist in=media tags=queue,list,tracks
   poly 14 10 21.25 14.75 14 19.5 r=1.25
 
 icon song-queue in=media tags=playlist,music,next
-  line 2.75 5 12.5 5
-  line 2.75 10 12.5 10
+  line 2.75 5 11.5 5
+  line 2.75 10 11.5 10
   line 2.75 15 8 15
-  circle 14.5 17 2.75
-  path M17.25 17V4.5c.25 2.25 4 2.25 4 5.5
+  circle 13.25 17 2.75
+  line 16 17 16 4.5
+  poly 16 4.5 21 6 21 9.25 16 7.75 full
 
 icon volume-off in=media tags=mute,silent,sound
   use media-cone
@@ -135,8 +137,9 @@ icon soundbar in=media tags=speaker,home,theater,tv fit=auto
   rect 2.75 15 18.5 5 2.25
   line 6.75 17.5 9.5 17.5
   dot 17 17.5 .9
-  circle 10.25 9.25 2.25
-  path M12.5 9.25V2.75c.25 1.5 3 1.75 3 4.5 line
+  circle 10 9.25 2.25
+  line 12.25 9.25 12.25 2.75
+  poly 12.25 2.75 16 3.9 16 6.15 12.25 5 full
 
 icon amplifier in=media tags=guitar,amp,loud
   path M8 5.75V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v.75 line
@@ -165,10 +168,11 @@ icon microphone-stage in=media tags=karaoke,sing,vocal
   use media-stage scale=.93 turn=45
 
 icon microphone-boom in=media tags=podcast,studio,arm
-  path M6.25 21.25V6a2.5 2.5 0 0 1 2.5-2.5h5.75A2.5 2.5 0 0 1 17 6v2
-  line 3 21.25 9.5 21.25
-  rect 13.5 8 7 10.5 3.5
-  line 13.5 12.5 20.5 12.5
+  path M5.75 21.25V6a2.5 2.5 0 0 1 2.5-2.5h5.75A2.5 2.5 0 0 1 16.5 6v2
+  line 2.75 21.25 8.75 21.25
+  rect 13 8 7 11.5 3.5
+  line 13 12.25 16 12.25
+  line 13 15.25 16 15.25
 
 icon headphones in=media tags=listen,audio,music
   path M4.5 13.5v-2.25a7.5 7.5 0 0 1 15 0v2.25
@@ -189,23 +193,25 @@ icon earbuds in=devices tags=wireless,earphones,listen
 icon music-note in=media tags=song,sound,tune
   motion 1400
   key y 0:0 .4:1.25 .7:-.25 1:0
-  circle 8.75 17 3.5
-  path M12.25 17V3.25c.5 3.25 6 3.5 6 8.25
+  circle 8.75 17.25 3.5
+  line 12.25 17.25 12.25 3.25
+  poly 12.25 3.25 18.5 5.25 18.5 9.25 12.25 7.25 full
 
 icon music-notes in=media tags=song,melody,tune
-  path M8.5 17V6.5L20.5 4v10.5
-  line 8.5 10.75 20.5 8.25
+  line 8.5 17.25 8.5 6.5
+  line 20.5 14.75 20.5 4
+  poly 8.5 6.5 20.5 4 20.5 7.25 8.5 9.75 full
   circle 5.75 17.25 2.75
   circle 17.75 14.75 2.75
 
 icon treble-clef in=media tags=music,notation,score
-  path M10.9 14.2c-1.1-1.5 0-3.7 1.9-3.7c2.1 0 3.7 1.5 3.7 3.5c0 2.2-1.9 3.75-4.25 3.75c-2.9 0-5-1.9-5-4.75c0-4.25 6.5-5.25 6.5-8.75c0-1-.4-1.5-.9-1.5c-1.2 0-1.9 1.75-1.6 3.75l1.9 12.5c.2 1.4-.6 2.25-1.7 2.25c-.9 0-1.5-.4-1.8-1
+  path M10 14.75C9 12.5 10.5 10.5 12.5 10.5C14.75 10.5 16.5 12 16.5 14.25C16.5 16.5 14.75 18 12.25 18C9.25 18 7 16 7 13.25C7 9.25 14.25 7.75 14.25 4.5C14.25 3.25 13.75 2.5 13 2.5C11.5 2.5 10.6 4.5 11 7L12.9 19.25C13.2 21 12.25 22 11 22C10 22 9.25 21.5 9 20.5
 
 icon sheet-music in=media tags=score,notation,page
   rect 4 2.75 16 18.5 2.5
   path M10.25 15.25V8.5l5-1.25v6.5
-  dot 9 15.25 1.4
-  dot 14 13.75 1.4
+  dot 9.5 15.25 1.5
+  dot 14.5 13.75 1.5
 
 icon guitar in=media tags=acoustic,instrument,strings
   use media-guitar scale=.92 turn=45
@@ -219,55 +225,60 @@ icon piano in=media tags=keys,keyboard,instrument
 
 icon drum in=media tags=snare,beat,percussion
   path M2.75 10.5v6c0 2.1 4.1 3.75 9.25 3.75s9.25-1.65 9.25-3.75v-6c0-2.1-4.1-3.75-9.25-3.75S2.75 8.4 2.75 10.5z
-  path M2.75 10.5c0 2.1 4.1 3.75 9.25 3.75s9.25-1.65 9.25-3.75 cut
-  line 7 13.75 7 19.5
-  line 12 14.25 12 20
-  line 17 13.75 17 19.5
+  path M2.75 10.5c0 2.1 4.1 3.75 9.25 3.75s9.25-1.65 9.25-3.75 cut only=outline
+  path M2.75 11.5c1.6 1.75 5 2.75 9.25 2.75s7.65-1 9.25-2.75 cut only=filled
+  line 7 13.75 7 19.75
+  line 12 14.25 12 20.25
+  line 17 13.75 17 19.75
   line 11.5 9.5 19.5 3 over
 
 icon trumpet in=media tags=brass,horn,instrument
   line 2.75 9 2.75 13
-  path M2.75 11H12
-  path M12 11c4 0 7.25-1.5 9.25-5.25v10.5c-2-3.75-5.25-5.25-9.25-5.25z
-  rect 5.75 11 8.5 6.5 3 line
-  line 7 6.75 7 11
-  line 10 6.75 10 11
-  line 13 6.75 13 10.5
+  line 2.75 11 13 11
+  path M13 11c3.5 0 6.5-1.5 8.25-5.25v10.5c-1.75-3.75-4.75-5.25-8.25-5.25z
+  rect 5.75 11 8.25 6 3 line
+  line 6.75 6.75 6.75 11
+  line 9.75 6.75 9.75 11
+  line 12.75 6.75 12.75 11
 
 icon saxophone in=media tags=brass,jazz,instrument
-  path M9 5.75L8.25 15a6 6 0 0 0 12 .75c0-2.25.25-3.75 1-5.75H14.25c.5 1.75.5 3.25.5 5a1.25 1.25 0 0 1-2.5 0L12 5.75z
-  path M10.5 5.75V5a2.25 2.25 0 0 0-2.25-2.25H4 line
-  line 4.75 9.5 6 9.5
-  line 4.5 13 5.75 13
+  path M8.75 6L8 15a6.25 6.25 0 0 0 12.5 .5c0-2.25.25-3.75 1-6H14c.6 1.75.75 3.5.75 5.5a1.5 1.5 0 0 1-3 0V6z
+  path M10.25 6V5A2.25 2.25 0 0 0 8 2.75H4 line
+  line 5 10 8.4 10 line
+  line 4.75 13.5 8.1 13.5 line
 
 icon harp in=media tags=strings,classical,instrument
-  path M5.5 20.75a.75.75 0 0 1-.75-.75V4c3.25 4 6.25 3.75 8.5 2s4.25-2.5 6-1c1.25 1.1 1 2.5.25 3.75L8 20.75z
-  line 8.5 9.5 8.5 16.5
-  line 12 9 12 13
-  line 15.5 7.5 15.5 9
+  path M5 20.5V3.5C6.5 6.5 10 7.25 13 5.25C15 3.9 17.75 3.5 20 5.75
+  poly 16.75 5 20 5.75 10 20.5 5 20.5 full
+  line 8.5 6.25 8.5 16
+  line 11.75 6 11.75 12
 
 icon accordion in=media tags=squeezebox,folk,instrument
-  rect 2.75 4 5 16 1.75
-  rect 16.25 4 5 16 1.75
-  path M7.75 7L9.9 8.75L12 7L14.1 8.75L16.25 7V17L14.1 15.25L12 17L9.9 15.25L7.75 17 body
-  line 12 10.25 12 13.75
-  line 5.25 8 5.25 16
-  dot 18.75 8.5 .9 repeat=3 step=0,3.5
+  poly 7.25 7.25 9.2 5.5 12 7.75 14.8 5.5 16.75 7.25 16.75 16.75 14.8 18.5 12 16.25 9.2 18.5 7.25 16.75
+  rect 2.75 4.25 4.5 15.5 1.75
+  rect 16.75 4.25 4.5 15.5 1.75
+  line 12 7.75 12 16.25 only=outline
+  line 12 10.5 12 13.5 cut only=filled
+  line 8.6 5 8.6 19 cut only=filled mirror=12
+  dot 19 8.5 .9 repeat=3 step=0,3.5
+  line 5 8.5 5 15.5
 
 icon metronome in=media tags=tempo,beat,rhythm
   motion 1600
   poly 8 3 16 3 19.75 21 4.25 21 r=2
   line 5.25 16.5 18.75 16.5
-  line 12 16.5 12 7
+  line 12 16.5 12 6.5
+  key turn 0:-14 .5:14 1:-14 about=12,16.5
+  dot 12 9.25 1.6
   key turn 0:-14 .5:14 1:-14 about=12,16.5
 
 icon violin in=media tags=fiddle,strings,classical,bow fit=auto
-  path M9.5 8.5C12.25 8.5 14 9.5 14 11.25C14 12.25 13.75 12.75 13.25 13.25L12.5 14.5L13.75 15.5C14.5 16 14.75 17 14.75 18C14.75 20.25 12.5 21.25 9.5 21.25S4.25 20.25 4.25 18C4.25 17 4.5 16 5.25 15.5L6.5 14.5L5.75 13.25C5.25 12.75 5 12.25 5 11.25C5 9.5 6.75 8.5 9.5 8.5z
-  line 9.5 2.75 9.5 13 invert
-  line 7.5 4.5 11.5 4.5 line
-  line 8 17.5 11 17.5
+  path M9 8.25C11.5 8.25 13.25 9.25 13.25 11C13.25 11.6 13.1 12.2 12.75 12.75C11.5 13.25 11.5 15 13 15.5C13.9 16.25 14.25 17.25 14.25 18C14.25 20.25 12 21.25 9 21.25S3.75 20.25 3.75 18C3.75 17.25 4.1 16.25 5 15.5C6.5 15 6.5 13.25 5.25 12.75C4.9 12.2 4.75 11.6 4.75 11C4.75 9.25 6.5 8.25 9 8.25z
+  line 9 2.75 9 12.75 invert
+  line 7 4.5 11 4.5 line
+  line 7.25 16.75 7.25 18.25 mirror=9
   line 19 2.75 19 21.25
-  rect 17.25 15 1.75 3.75 .5 full
+  rect 17 15 2 4 .5 full w=0
 
 icon maracas in=media tags=shaker,latin,percussion
   motion 700
@@ -357,21 +368,21 @@ icon podcast in=media tags=show,broadcast,episode
   arc 12 11.5 8.75 128 412
   arc 12 11.5 5 140 400
   dot 12 11.25 2
-  rect 10.25 15.25 3.5 6 1.75
+  rect 10 15 4 6.5 2 full w=0
 
 icon music-album in=media tags=cover,record,sleeve
   path M15.75 5.75a6.5 6.5 0 0 1 0 12.5 line
   rect 2.75 4 13 16 2.25
-  path M8.25 15V8.75c.4 1.75 3.25 1.75 3.25 4
-  dot 7.1 15 1.4
+  path M8.25 14.75V7.75L12.75 9.1V11.85L9.5 10.9V14.75z hole full r=.5 w=0
+  dot 7.9 14.75 1.6 hole
 
 icon video-camera in=media tags=film,call,recording
   rect 2.75 5.75 12.5 12.5 2.75
   path M15.25 10.25l4.3-2.9a1.1 1.1 0 0 1 1.7.9v7.5a1.1 1.1 0 0 1-1.7.9l-4.3-2.9 body
 
 icon movie-camera in=media tags=cinema,film,reels
-  circle 6.25 6.5 3.5
-  circle 13.75 7.25 2.75
+  circle 6.25 6 3
+  circle 13.5 6.75 2.25
   rect 2.75 12 13 8.5 2
   path M15.75 15l3.9-2.4a1.05 1.05 0 0 1 1.6.9v5.5a1.05 1.05 0 0 1-1.6.9l-3.9-2.4 body
 
@@ -386,7 +397,7 @@ icon film-strip in=media tags=movie,frames,cinema
 icon film-reel in=media tags=movie,cinema,spool
   motion 3000
   circle 12 12 9.25
-  circle 12 6.75 1.6 repeat=5
+  dot 12 6.75 1.8 repeat=5
   play spin about=12,12
   dot 12 12
   line 12 21.25 21.25 21.25
@@ -417,15 +428,15 @@ icon camera-lens in=media tags=zoom,optics,photo
   rect 2.75 8 3.75 8 1
   rect 6.5 5.75 8.5 12.5 1
   rect 15 3.25 6.25 17.5 1.75
-  line 15 6.5 15 17.5 cut only=filled
-  line 6.5 8.75 6.5 15.25 cut only=filled
-  line 9.35 9 9.35 15
-  line 12.15 9 12.15 15
+  line 13.65 5.75 13.65 18.25 cut only=filled
+  line 5.15 8 5.15 16 cut only=filled
+  line 8.9 9 8.9 15
+  line 11.5 9 11.5 15
 
 icon aperture in=media tags=iris,shutter,exposure
   motion 5000
   circle 12 12 9.25
-  line 16.25 11.55 10.75 21.1 about=12,12 repeat=6
+  line 16.17 12.13 10.94 21.19 about=12,12 repeat=6
   play spin about=12,12
 
 icon tripod in=media tags=camera,stand,stabilize
@@ -496,12 +507,12 @@ icon video-player in=media tags=watch,movie,clip
 icon film-roll in=media tags=35mm,analog,negative
   rect 5 3.5 4.5 2.75 .75
   rect 2.75 6.25 9 14.25 1.75
-  path M11.75 8.75h8a1.5 1.5 0 0 1 1.5 1.5v7.5a1.5 1.5 0 0 1-1.5 1.5h-8 body
-  line 11.75 9.5 11.75 18.5 cut only=filled
-  dot 15 11.5 .9
-  dot 18.25 11.5 .9
-  dot 15 16.25 .9
-  dot 18.25 16.25 .9
+  path M11.75 8.5h8a1.5 1.5 0 0 1 1.5 1.5v6.75a1.5 1.5 0 0 1-1.5 1.5h-8 body
+  line 13.1 8.5 13.1 18.25 cut only=filled
+  dot 15.75 11.5 .9
+  dot 18.75 11.5 .9
+  dot 15.75 15.25 .9
+  dot 18.75 15.25 .9
 
 icon director-chair in=media tags=film,seat,set
   rect 5 4 14 5 1
@@ -513,7 +524,7 @@ icon director-chair in=media tags=film,seat,set
 
 icon ring-light in=media tags=selfie,studio,lighting
   circle 12 9.5 6.75
-  circle 12 9.5 3.25
+  circle 12 9.5 3.75
   line 12 16.25 12 21.25
   line 8.5 21.25 15.5 21.25
 
@@ -521,17 +532,17 @@ icon audio-jack in=devices tags=headphone,plug,aux
   use media-jack scale=.95 turn=45
 
 icon gramophone in=media tags=phonograph,antique,record
-  path M7.5 16.25C7.5 14 8.25 12.25 10 11.25 line
-  path M9.25 9.75C12.75 8.75 14 6.5 13.9 3.6a.8.8 0 0 1 1.4-.55l5.7 6.6a.8.8 0 0 1-.65 1.35c-3.5-.1-6.5.25-8.75 2.5z
-  rect 3.25 16.25 13.5 5 1.75
+  path M10.4 13.1C8.75 14.75 8 15.5 8 17 line
+  path M9.5 12.25C12 9.75 12.25 6.5 12 3.25L20.25 11.5C17 11.25 13.75 11.5 11.25 14z r=.75
+  rect 3.25 17 13.5 4.25 1.5
 
 icon desktop in=devices tags=computer,pc,workstation
-  rect 2.75 4.5 10 9 2
-  line 7.75 13.5 7.75 19.25
-  line 4.75 19.25 10.75 19.25
-  rect 15.75 2.75 5.5 18.5 1.75
-  line 18.5 6 18.5 9
-  dot 18.5 17.5 .9
+  rect 2.75 6.25 10.5 8 2
+  line 8 14.25 8 19.25
+  line 5.25 19.25 10.75 19.25
+  rect 16.25 3.75 5 15.5 1.75
+  line 18.75 7 18.75 9.5
+  dot 18.75 15.75 .9
 
 icon monitor in=devices tags=screen,display,computer
   rect 2.75 3.5 18.5 13.25 2.5
@@ -574,7 +585,7 @@ icon tablet in=devices tags=slate,touchscreen,portable
 
 icon drawing-tablet in=devices tags=stylus,pen,sketch
   path M12.5 5H5.25a2.5 2.5 0 0 0-2.5 2.5v10a2.5 2.5 0 0 0 2.5 2.5h13.5a2.5 2.5 0 0 0 2.5-2.5V12.5 body
-  path M5.9 15.75c.7-2.2 1.9-2.2 2.4 0
+  line 6 16.25 8.25 16.25
   path M12.25 14.25l.6-3 6.5-6.5a1.7 1.7 0 0 1 2.4 2.4l-6.5 6.5z body over at=-.9,.9
 
 icon e-reader in=devices tags=ebook,book,reading
@@ -687,7 +698,7 @@ icon battery-cell in=devices tags=aa,alkaline,power
 
 icon power-bank in=devices tags=portable,charger,backup
   rect 5 2.75 14 18.5 2.75
-  poly 13 6 8.5 12 11.25 12 11 16 15.5 10 12.5 10 r=.5
+  poly 13.25 5.25 7.75 12.5 11.5 12.5 10.75 16.25 16.25 9 12.5 9 full r=.5 w=0
   dot 9.5 18.4 .8 repeat=3 step=2.5,0
 
 icon wireless-charging in=devices tags=qi,power,inductive
@@ -719,8 +730,9 @@ icon graphics-card in=devices tags=gpu,video,hardware
 icon cooling-fan in=devices tags=pc,airflow,heatsink
   motion 1200
   rect 2.75 2.75 18.5 18.5 3
-  path M12.1 11.8C9.25 10.5 9 6.75 11.5 5.6C14.75 5.25 15 9 12.1 11.8z about=12,12 repeat=4
+  path M12 12C9.5 10 9.5 6 12.5 5.5C15.5 5 16.5 8 14.5 9.5C13.25 10.4 12.5 10.75 12 12z full w=0 about=12,12 repeat=4
   play spin about=12,12
+  dot 12 12 1.4
 
 icon motherboard in=devices tags=mainboard,circuit,hardware
   rect 2.75 2.75 18.5 18.5 2.5
@@ -744,10 +756,9 @@ icon router in=devices tags=modem,internet,network
 
 icon antenna in=devices tags=tower,broadcast,signal,transmitter,mast,radio
   motion 1600
-  line 10.9 9.25 6.75 21.25
-  line 13.1 9.25 17.25 21.25
-  line 9.5 13.25 14.5 13.25
-  line 8.1 17.25 15.9 17.25
+  line 12 7.5 6.75 21.25 mirror=12
+  line 9.8 13.25 14.2 13.25
+  line 8.28 17.25 15.72 17.25
   dot 12 7.5 1.75
   arc 12 7.5 5 -40 40 mirror=12
   arc 12 7.5 8.75 -33 33 mirror=12
@@ -805,7 +816,7 @@ icon joystick in=devices tags=arcade,gaming,lever
   line 15.5 17.9 17 17.9
 
 icon arcade-cabinet in=devices tags=gaming,retro,machine
-  path M5.5 2.75H14.5A1 1 0 0 1 15.5 3.75V6L11.5 7.75L10.5 13.5H19A1 1 0 0 1 20 14.5V16L17 18V21.25H4V4.25A1.5 1.5 0 0 1 5.5 2.75z
+  path M5.5 2.75H14.5A1 1 0 0 1 15.5 3.75V6L11.5 7.75L10.5 13.5H19A1 1 0 0 1 20 14.5V16L17 18V21.25H4V4.25A1.5 1.5 0 0 1 5.5 2.75z r=1
   line 16 13.5 16 10.5 line
   dot 16 9.5 1.6
   line 7.25 17.5 13 17.5
@@ -830,19 +841,20 @@ icon vr-headset in=devices tags=virtual,reality,goggles
   line 7 11.5 10 11.5
 
 icon smart-glasses in=devices tags=ar,wearable,eyewear
-  path M2.75 12V8a2.5 2.5 0 0 1 2.5-2.5h.75 mirror=12
+  path M2.75 13.75V8a2.5 2.5 0 0 1 2.5-2.5h.75 line mirror=12
   rect 2.75 11 7.5 7 2.75
   rect 13.75 11 7.5 7 2.75
-  path M10.25 13.5c1-.9 2.5-.9 3.5 0
+  path M10.25 13.75c1-.9 2.5-.9 3.5 0
   line 16.5 14.5 18.5 14.5
 
 icon drone in=devices tags=quadcopter,aerial,flying
   motion 2000
   play float
-  line 5.75 5.75 9.5 9.5 about=12,12 repeat=4
-  circle 5.75 5.75 3 about=12,12 repeat=4
-  rect 9 8.5 6 7 2
-  dot 12 12 .9
+  line 7.7 7.7 9.25 9.25 about=12,12 repeat=4
+  circle 5.75 5.75 2.75 about=12,12 repeat=4
+  dot 5.75 5.75 .9 about=12,12 repeat=4
+  rect 8.75 8.75 6.5 6.5 2
+  dot 12 12 1
 
 icon smart-speaker in=devices tags=assistant,voice,home
   rect 5 2.75 14 18.5 4.5

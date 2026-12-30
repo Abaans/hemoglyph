@@ -37,7 +37,7 @@ icon shopping-bag in=commerce tags=buy,shop,store,purchase
 icon bag-heart in=commerce tags=shopping,wishlist,favorite
   use commerce-bag
   path M8.5 7.5V6.25a3.5 3.5 0 0 1 7 0V7.5 line
-  path M12 17.75c-2.5-1.6-3.75-2.9-3.75-4.4A1.9 1.9 0 0 1 12 12.6a1.9 1.9 0 0 1 3.75.75c0 1.5-1.25 2.8-3.75 4.4z
+  path M12 17.75c-2.6-1.6-3.7-3.4-4-4.8a2.1 2.1 0 0 1 4-.9 2.1 2.1 0 0 1 4 .9c-.3 1.4-1.4 3.2-4 4.8z full w=0
   play beat
 
 icon bag-check in=commerce tags=shopping,ordered,purchased
@@ -60,15 +60,18 @@ icon handbag in=commerce tags=purse,fashion,accessory
   line 12 13.5 12 17
 
 icon grocery-bag in=commerce tags=food,paper,market,shopping
-  path M9 10c0-3.6.6-5.75 2.25-7.25 1.35 1.5 2 3.7 2 7.25 line
-  path M13.25 6.25a2.9 2.9 0 0 1 4.75 2.25V10 line
+  path M9 10c0-3.6.6-5.75 2.25-7.25 1.35 1.5 2 3.7 2 7.25 body
+  path M13.25 6.25a2.9 2.9 0 0 1 4.75 2.25V10 line only=outline
+  path M13.25 6.25a2.9 2.9 0 0 1 4.75 2.25V10 line only=duo
+  path M15.25 9.5C15.2 7.8 15.05 6.4 14.75 5a3.6 3.6 0 0 1 4 3.5V9.5z body only=filled w=0
+  line 7 8.7 20 8.7 cut only=filled
   path M4.75 10h14.5v9a2.25 2.25 0 0 1-2.25 2.25H7A2.25 2.25 0 0 1 4.75 19z body
   line 8.5 14 15.5 14
 
 icon storefront in=commerce tags=shop,store,market,retail
-  path M4.75 12.1v6.15a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2V12.1 body
-  path M5.7 3.75h12.6a1.5 1.5 0 0 1 1.4.95l1.55 4.05a3.1 3.1 0 0 1-6.17.5 3.1 3.1 0 0 1-6.16 0 3.1 3.1 0 0 1-6.17-.5L4.3 4.7a1.5 1.5 0 0 1 1.45-.95z body
-  path M22.5 10.6a4 4 0 0 1-7.4 1 4 4 0 0 1-6.2 0 4 4 0 0 1-7.4-1 cut only=filled
+  path M4.75 11.9V18.25a2 2 0 0 0 2 2h10.5a2 2 0 0 0 2-2V11.9 body
+  path M21.25 9a3.08 3.08 0 0 1-6.17 0 3.08 3.08 0 0 1-6.16 0 3.08 3.08 0 0 1-6.17 0 cut only=filled w=3.25
+  path M6 3.75h12a1.5 1.5 0 0 1 1.4.95L21.25 9a3.08 3.08 0 0 1-6.17 0 3.08 3.08 0 0 1-6.16 0 3.08 3.08 0 0 1-6.17 0L4.6 4.7A1.5 1.5 0 0 1 6 3.75z body
   path M9.5 20.25V16.75a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3.5 cut
 
 icon open-sign in=commerce tags=shop,hours,store,door
@@ -154,7 +157,9 @@ icon gift in=commerce tags=present,birthday,reward
   path M12 7.5C10.5 4.5 9.25 3 7.6 3a2.25 2.25 0 0 0 0 4.5M12 7.5C13.5 4.5 14.75 3 16.4 3a2.25 2.25 0 0 1 0 4.5 line
   rect 2.75 7.5 18.5 4.25 1.25 body
   line 3 13.1 21 13.1 cut only=filled
-  line 11.97 7.5 12 21 cut
+  line 12 7.5 12 21 cut only=outline
+  line 12 7.5 12 21 cut only=duo
+  line 12 13.1 12 21 cut only=filled
 
 icon gift-card in=commerce tags=voucher,present,credit
   rect 2.75 4.5 18.5 15 2.5
@@ -208,32 +213,34 @@ icon pallet in=commerce tags=freight,logistics,skid
   line 19.5 14.5 19.5 20.25
 
 icon cart-off in=commerce tags=shopping,unavailable,soldout
-  use commerce-cart
+  path M2.75 3.75h1.35a1.25 1.25 0 0 1 1.2.95L5.9 7 line
+  path M5.9 7H20a1.25 1.25 0 0 1 1.2 1.6l-1.65 5.6a2 2 0 0 1-1.9 1.4H9.55a2 2 0 0 1-1.95-1.5z body
+  dot 9.25 19.75 1.5
+  dot 14.25 19.75 1.5
   use slash over
 
 icon cart-full in=commerce tags=shopping,items,groceries
-  path M2.75 5.75h1.35a1.25 1.25 0 0 1 1.2.95L6.4 11 line
-  path M9 10.75V6a1.25 1.25 0 0 1 1.25-1.25h3A1.25 1.25 0 0 1 14.5 6v4.75 body
-  path M14.5 7.75h2.75A1.25 1.25 0 0 1 18.5 9v1.75 body
-  line 14.5 3.75 14.5 11 cut only=filled
-  path M6.4 11H20a1.25 1.25 0 0 1 1.2 1.6l-.75 2.6a2 2 0 0 1-1.9 1.4H9.55a2 2 0 0 1-1.95-1.5z body
-  line 5 10.75 22 10.75 cut only=filled
-  dot 10 20 1.4
+  path M9 11V5a1.25 1.25 0 0 1 1.25-1.25h2.75A1.25 1.25 0 0 1 14.25 5v6z body
+  path M14.25 11V7.25H17A1.25 1.25 0 0 1 18.25 8.5V11z body
+  line 14.25 2.5 14.25 11 cut only=filled
+  line 7 9.7 20 9.7 cut only=filled
+  path M2.75 6.25h1.1a1.25 1.25 0 0 1 1.2.95L6 11 line
+  path M6 11H20a1.25 1.25 0 0 1 1.2 1.6l-.8 2.6a2 2 0 0 1-1.9 1.4H9.1a2 2 0 0 1-1.95-1.5z body
+  dot 9.75 20 1.4
   dot 17.25 20 1.4
 
 icon forklift in=commerce tags=warehouse,logistics,lift
-  path M5.25 10.5V5.25a1.5 1.5 0 0 1 1.5-1.5h3.5a1.5 1.5 0 0 1 1.4.95l2.3 5.8 line
-  path M4.25 10.5h9l1.5 1.5v4.75h-12V12a1.5 1.5 0 0 1 1.5-1.5z body
-  dot 5 18.75 1.9 over
-  dot 12.5 18.75 1.9 over
-  path M18 3.75V19a1 1 0 0 0 1 1h2.25 line
+  path M5.5 9.75V5.25A1.5 1.5 0 0 1 7 3.75h3.35a1.5 1.5 0 0 1 1.4.95L13.75 9.75 line
+  rect 2.5 9.75 13 6 1.75
+  dot 5.75 19 1.75
+  dot 12.25 19 1.75
+  path M18.5 3.75V19a1 1 0 0 0 1 1h2.25 line
 
 icon hand-truck in=commerce tags=dolly,trolley,moving
-  path M3 3.25h1.6a1.5 1.5 0 0 1 1.45 1.1L9 15.4 line
-  rect 9.6 4.4 9.25 8.75 1.75 turn=-15 about=14.2,8.75
-  line 13.4 5.2 14.1 7.8
-  line 12.4 17.3 21 15 line
-  circle 9.75 18.25 2.75
+  path M4.75 2.75h1.5a1.75 1.75 0 0 1 1.75 1.75V18.75H20 line turn=-15
+  rect 11 6.75 9 9 2 turn=-15
+  line 15.5 6.75 15.5 9.75 turn=-15
+  dot 8 18.75 2.6 turn=-15
 
 icon conveyor in=commerce tags=belt,factory,production
   motion 1800
@@ -241,10 +248,10 @@ icon conveyor in=commerce tags=belt,factory,production
   dot 6.25 17.1 1.1
   dot 12 17.1 1.1
   dot 17.75 17.1 1.1
-  path M8.5 3.75h7A1.5 1.5 0 0 1 17 5.25V11H7V5.25a1.5 1.5 0 0 1 1.5-1.5z
+  rect 7.25 3.5 9.5 7.5 1.75
   key x 0:-3 1:3
   key fade 0:0 .2:1 .8:1 1:0
-  line 12 3.75 12 6.5
+  line 12 3.5 12 6.5
   key x 0:-3 1:3
   key fade 0:0 .2:1 .8:1 1:0
 
@@ -257,11 +264,10 @@ icon warehouse in=commerce tags=storage,depot,logistics
 icon shelf in=commerce tags=inventory,rack,stock
   line 3.75 2.75 3.75 21.25
   line 20.25 2.75 20.25 21.25
-  line 3.75 10.75 20.25 10.75
-  line 3.75 18.75 20.25 18.75
-  rect 6.75 5.25 4 5.5 1
-  rect 12.25 13.25 5 5.5 1
-  circle 15.75 8.5 2.25
+  line 3.75 10.5 20.25 10.5
+  line 3.75 18.5 20.25 18.5
+  path M7 10.5V6.25a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4.25z body
+  path M11 18.5V14.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4z body
 
 icon hanger in=commerce tags=clothes,wardrobe,fashion
   motion 1800
@@ -275,7 +281,7 @@ icon clothes-rack in=commerce tags=fashion,apparel,boutique
   line 2.75 20.25 6.75 20.25
   line 17.25 20.25 21.25 20.25
   line 12 3.75 12 7 line
-  path M10 7h4l2.75 2-1.25 3-1-.5V17h-5v-5.5l-1 .5-1.25-3z body r=.4
+  path M10 7.25h4l2.75 2-1.25 3-1-.5V17h-5v-5.25l-1 .5-1.25-3z full r=.4
 
 icon cash-register in=commerce tags=till,checkout,pos
   rect 6.75 2.75 10.5 4.25 1.25
@@ -298,11 +304,11 @@ icon card-terminal in=commerce tags=pos,payment,reader
 
 icon vending-machine in=commerce tags=snack,drinks,dispenser
   rect 4.25 2.75 15.5 18.5 2.5
-  rect 7.25 5.75 5.75 7.75 1
-  line 7.25 9.6 13 9.6
-  line 16.4 6 16.4 8.5
-  dot 16.4 11.75 1
-  line 7.5 17.25 13 17.25
+  rect 7.25 5.75 6 7.75 1
+  line 7.25 9.6 13.25 9.6
+  dot 16.5 7 1
+  dot 16.5 10.5 1
+  line 8 17.25 16 17.25
 
 icon shipping-container in=commerce tags=freight,cargo,export
   rect 2.75 5.5 18.5 13 1.75
@@ -313,12 +319,12 @@ icon shipping-container in=commerce tags=freight,cargo,export
 
 icon shipping-label in=commerce tags=address,postage,parcel
   rect 4.25 2.75 15.5 18.5 2.5
-  line 4.25 9.75 19.75 9.75
-  line 7.75 6.25 12.25 6.25
-  line 7.75 13 7.75 17.75
-  line 10.5 13 10.5 17.75
-  line 13.5 13 13.5 17.75
-  line 16.25 13 16.25 17.75
+  line 8 6.75 13.5 6.75
+  line 8 9.75 11 9.75
+  line 8 13.25 8 17.5
+  line 10.67 13.25 10.67 17.5
+  line 13.33 13.25 13.33 17.5
+  line 16 13.25 16 17.5
 
 icon fragile in=commerce tags=glass,delicate,shipping
   path M7 2.75h10l.6 6.1a5.6 5.6 0 0 1-11.2 0z
@@ -359,10 +365,11 @@ icon parcel-locker in=commerce tags=pickup,storage,delivery
 
 icon gem in=commerce tags=diamond,jewel,premium,luxury
   path M7.3 3.75h9.4a2 2 0 0 1 1.6.8l2.6 3.5a1.75 1.75 0 0 1-.08 2.18l-7.5 9.3a1.7 1.7 0 0 1-2.64 0l-7.5-9.3A1.75 1.75 0 0 1 3.1 8.05l2.6-3.5a2 2 0 0 1 1.6-.8z
-  line 3.2 9.25 20.8 9.25
-  line 12 19.25 8.25 9.25 12 4 15.75 9.25 12 19.25 only=outline
-  line 12 16.8 8.5 9.25 12 4.25 15.5 9.25 12 16.75 cut only=filled
-  line 12 19.25 8.25 9.25 12 4 15.75 9.25 12 19.25 only=duo
+  line 2.75 9.25 21.25 9.25 cut
+  line 8.25 9.25 12 3.75 15.75 9.25 cut
+  line 8.25 9.25 12 20.15 15.75 9.25 only=outline
+  line 8.25 9.25 12 20.15 15.75 9.25 only=duo
+  line 8.25 9.25 12 17.75 15.75 9.25 cut only=filled
 
 icon diamond-ring in=commerce tags=jewelry,engagement,wedding
   circle 12 15 6.25 line
@@ -425,7 +432,8 @@ icon hot-deal in=commerce tags=flame,popular,offer
 
 icon flash-sale in=commerce tags=lightning,deal,discount
   path M4 5.75A1.75 1.75 0 0 1 5.75 4h6.2a2.5 2.5 0 0 1 1.77.73l6.3 6.3a2.5 2.5 0 0 1 0 3.54l-5.45 5.45a2.5 2.5 0 0 1-3.54 0l-6.3-6.3A2.5 2.5 0 0 1 4 11.95z
-  line 13 7.75 9.5 12 13.5 12.5 11 16.75
+  dot 7.5 7.5 1.2
+  line 13.75 8.75 10.5 12.5 14.25 13 12 17
 
 icon loyalty-card in=commerce tags=stamps,rewards,points
   rect 2.75 5 18.5 14 2.5
@@ -450,7 +458,7 @@ icon subscription in=commerce tags=recurring,renewal,membership
   line 3.25 19.5 3.25 15 7.75 15
   play spin about=12,12
   key scale 0:1 .15:.9 .85:.9 1:1 about=12,12
-  star 12 12.2 4 1.9 5 body r=.4
+  star 12 12.2 4 1.9 5 full r=.4 w=.4
 
 icon wishlist in=commerce tags=favorites,saved,list
   path M4.75 4.75a2 2 0 0 1 2-2h10.5a2 2 0 0 1 2 2v14.5a2 2 0 0 1-2 2H6.75a2 2 0 0 1-2-2z
@@ -471,14 +479,13 @@ icon online-store in=commerce tags=ecommerce,webshop,browser
 
 icon price-scanner in=commerce tags=scangun,barcode,retail,laser
   motion 1400
-  path M4.75 3h8.5V9.75h-2.5l1 9.65a1.6 1.6 0 0 1-1.6 1.85H7.75a1.6 1.6 0 0 1-1.55-1.3L4.5 9.75a1.75 1.75 0 0 1-1.75-1.75V5a2 2 0 0 1 2-2z r=1
-  line 16.5 4.25 20.75 3
+  poly 2.75 3.75 14.25 3.75 14.25 10.5 10.75 10.5 12.25 21 6.5 21 5 10.5 2.75 10.5 r=1.75
+  line 17.5 4.25 21.25 3
   key fade 0:1 .5:.2 1:1
-  line 16.5 8.5 20.75 9.75
+  line 17.5 7.1 21.5 7.1
   key fade 0:1 .5:.2 1:1
-  line 14.75 13.5 14.75 21
-  line 17.75 13.5 17.75 21
-  line 21 13.5 21 21
+  line 17.5 10 21.25 11.25
+  key fade 0:1 .5:.2 1:1
 
 icon coin-dollar in=finance tags=money,currency,usd
   motion 1600
@@ -570,13 +577,14 @@ icon coin-stack in=finance tags=money,savings,piles
   path M13.25 9.5a4 1.75 0 0 1 8 0v9a4 1.75 0 0 1-8 0z
   use commerce-coin-rims cut only=outline
   use commerce-coin-rims cut only=duo
-  path M1.75 6C2.75 6 4 7.25 6.75 7.25S10 6 11 6M1.75 10.5C2.75 10.5 4 11.75 6.75 11.75S10 10.5 11 10.5M1.75 15C2.75 15 4 16.25 6.75 16.25S10 15 11 15 cut only=filled
-  path M13 10.5C14 10.5 14.5 11.75 17.25 11.75S21.25 10.5 22.25 10.5M13 15C14 15 14.5 16.25 17.25 16.25S21.25 15 22.25 15 cut only=filled
+  path M2.4 5.5Q6.75 8.25 11.1 5.5M2.4 10Q6.75 12.75 11.1 10M2.4 14.5Q6.75 17.25 11.1 14.5 cut only=filled
+  path M12.9 10Q17.25 12.75 21.6 10M12.9 14.5Q17.25 17.25 21.6 14.5 cut only=filled
 
 icon wallet in=finance tags=money,payment,purse
   path M4.5 7.25 15.6 3.4A1.5 1.5 0 0 1 17.6 4.8V7.25 line
   rect 2.75 7.25 18.5 13 2.5
-  path M21.25 11.25H16.5a2.5 2.5 0 0 0 0 5h4.75 cut
+  path M21.25 11H16.5a2.75 2.75 0 0 0 0 5.5h4.75 cut
+  dot 17 13.75 1
 
 icon money-bag in=finance tags=wealth,sack,funds,savings
   path M9.25 7C5.5 9.5 3.75 13 3.75 16.25a5 5 0 0 0 5 5h6.5a5 5 0 0 0 5-5C20.25 13 18.5 9.5 14.75 7z body
@@ -594,9 +602,9 @@ icon bank in=finance tags=institution,finance,savings
 icon vault in=finance tags=bank,secure,deposit
   motion 3200
   rect 2.75 2.75 18.5 18.5 3
-  circle 12 12 5.75
-  line 12 12 12 8.75 about=12,12 repeat=3
-  key turn 0:0 .5:240 1:240 about=12,12
+  circle 12 12 3.5
+  line 12 8.5 12 5.25 turn=45 about=12,12 repeat=4
+  key turn 0:0 .5:180 1:180 about=12,12
 
 icon safe in=finance tags=lockbox,secure,savings
   rect 2.75 3.75 18.5 14.75 2.5
@@ -606,10 +614,10 @@ icon safe in=finance tags=lockbox,secure,savings
   line 6.5 8.5 6.5 13.75
 
 icon piggy-bank in=finance tags=savings,money,deposit
-  path M4.4 9.9A7.25 7.25 0 0 1 10.75 6h3.1c.85-1.2 2.15-1.9 3.65-2v3.35a6.7 6.7 0 0 1 1.85 2.65h.9a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1.1a7 7 0 0 1-1.9 2.2v2.3a1 1 0 0 1-1 1h-1.75a1 1 0 0 1-1-1v-1h-3v1a1 1 0 0 1-1 1H7.75a1 1 0 0 1-1-1v-2.4A6.8 6.8 0 0 1 4.4 9.9z body
-  path M4.3 10.2C3.2 10 2.75 9.2 2.75 8 line
-  line 10 9.5 13 9.5
-  dot 16.25 11 1
+  path M6.75 17.5A7.5 6.25 0 0 1 11.25 6.25H13.5C14.3 5 15.6 4.25 17 4.25V7.75c.9.7 1.5 1.5 1.9 2.5h1.35a1 1 0 0 1 1 1V14a1 1 0 0 1-1 1H18.6c-.5.9-1.3 1.7-2.35 2.25v2.5a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1h-3.5v1a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1z body
+  path M4 11C3 10.6 2.6 9.5 2.75 8.25 line
+  line 9.75 9.75 13 9.75
+  dot 16.25 11.25 1
 
 icon invoice in=finance tags=bill,payment,billing
   path M4.25 4.75a2 2 0 0 1 2-2h7.1a2 2 0 0 1 1.4.6l4.4 4.4a2 2 0 0 1 .6 1.4v10.1a2 2 0 0 1-2 2H6.25a2 2 0 0 1-2-2z
@@ -637,21 +645,25 @@ icon scale-of-justice in=finance tags=balance,law,fairness,legal
   line 12 3 12 20.5
   line 8 20.5 16 20.5
   path M4.5 6.25H8c1.75 0 2.25-1 4-1s2.25 1 4 1h3.5 line
-  path M5.75 6.25 2.75 13.5a3.1 3.1 0 0 0 6 0z body
+  line 2.75 14 5.75 6.25 8.75 14 line
   key y 0:0 .25:.6 .75:-.6 1:0
-  path M18.25 6.25l-3 7.25a3.1 3.1 0 0 0 6 0z body
+  path M2.75 14h6a3 3 0 0 1-6 0z full
+  key y 0:0 .25:.6 .75:-.6 1:0
+  line 15.25 14 18.25 6.25 21.25 14 line
+  key y 0:0 .25:-.6 .75:.6 1:0
+  path M15.25 14h6a3 3 0 0 1-6 0z full
   key y 0:0 .25:-.6 .75:.6 1:0
 
 icon contract in=finance tags=agreement,signature,legal,deal
-  path M18.75 9V4.75a2 2 0 0 0-2-2H5.25a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2H9.5 body
+  path M18.75 9V4.75a2 2 0 0 0-2-2H5.25a2 2 0 0 0-2 2v14.5a2 2 0 0 0 2 2H8.75 body
   line 7 7 15 7
   line 7 10.75 11.5 10.75
-  path M11.5 21.25l.75-3.5 5.75-5.75a1.8 1.8 0 0 1 2.5 2.5l-5.75 5.75z over
+  path M16 9.5a2 2 0 0 1 4 0V17.5l-2 3.75-2-3.75z over r=.5 at=-1.5,1 turn=45 about=18,15
 
 icon gold-bars in=finance tags=bullion,ingot,reserve
-  path M9.3 4.5h5.4a1 1 0 0 1 .95.7l1.6 5.3H6.75l1.6-5.3a1 1 0 0 1 .95-.7z body
-  path M4.9 13.5h4.2a1 1 0 0 1 .95.7l1.45 5.3H2.75l1.2-5.3a1 1 0 0 1 .95-.7z body
-  path M14.9 13.5h4.2a1 1 0 0 1 .95.7l1.2 5.3H12.5l1.45-5.3a1 1 0 0 1 .95-.7z body
+  poly 9.5 4.5 14.5 4.5 16 10.5 8 10.5 r=1
+  poly 4.25 13.5 9.25 13.5 10.75 19.5 2.75 19.5 r=1
+  poly 14.75 13.5 19.75 13.5 21.25 19.5 13.25 19.5 r=1
 
 icon cheque in=finance tags=check,payment,bank
   rect 2.75 5.5 18.5 13 2.25
@@ -673,8 +685,10 @@ icon currency-exchange in=finance tags=forex,convert,swap,money
   motion 1800
   circle 7.25 7.25 4.5
   key scale 0:1 .25:.88 .5:1 1:1
+  line 7.25 6.25 7.25 8.25
   circle 16.75 16.75 4.5
   key scale 0:1 .5:1 .75:.88 1:1
+  line 16.75 15.75 16.75 17.75
   path M14.75 4h1.5a2.5 2.5 0 0 1 2.5 2.5v3.25
   line 16.5 7.5 18.75 9.75 21 7.5
   path M9.25 20h-1.5a2.5 2.5 0 0 1-2.5-2.5v-3.25
@@ -684,16 +698,17 @@ icon hand-coin in=finance tags=donate,payment,give,charity
   motion 1600
   circle 14.5 6.5 3.75
   key y 0:-.5 .5:.75 1:-.5
-  rect 2.75 12.25 3.5 8.5 1
-  path M6.25 13.5h3.1a3 3 0 0 1 1.7.5l1.6 1.1h2.6a1.4 1.4 0 0 1 0 2.8h-3 line
-  path M15.8 15.8l3.4-1.7a1.45 1.45 0 0 1 1.4 2.5l-5.3 3.4a3 3 0 0 1-1.6.5H6.25 line
+  rect 2.75 13 3.75 8 1 body
+  path M6.5 14h3c1.2 0 2.1.5 3 1.25h2.25a1.5 1.5 0 0 1 1.5 1.5v.75l3.2-1.95a1.5 1.5 0 0 1 1.7 2.5l-4 2.45H6.5z body
+  line 6.5 11.75 6.5 22.25 cut only=filled
 
 icon savings-jar in=finance tags=coins,tips,fund
-  line 7.25 3.5 16.75 3.5
-  path M7.75 3.5v2.25C5.75 6.75 4.75 8.2 4.75 10v8.25a3 3 0 0 0 3 3h8.5a3 3 0 0 0 3-3V10c0-1.8-1-3.25-3-4.25V3.5z body
-  circle 9.25 16.25 1.75
-  circle 14.75 16.25 1.75
-  circle 12 11.75 1.75
+  path M7.75 6.25C7.75 8.25 4.75 8.25 4.75 11.25V18.25a3 3 0 0 0 3 3h8.5a3 3 0 0 0 3-3V11.25C19.25 8.25 16.25 8.25 16.25 6.25z body
+  rect 6.5 2.75 11 3.5 1.25 body
+  line 7 6.25 17 6.25 cut
+  dot 12 12.25 1.6
+  dot 9.5 16.5 1.6
+  dot 14.5 16.5 1.6
 
 icon chart-bar in=charts tags=horizontal,graph,ranking
   use commerce-axes
@@ -711,12 +726,11 @@ icon chart-column in=charts tags=bar,graph,statistics,analytics
   key y 0:0 .4:0 .65:-1 .9:0 1:0
 
 icon chart-column-grouped in=charts tags=comparison,cluster,graph
-  rect 3 11.25 3.5 9 .75
-  rect 6.5 4.5 3.5 15.75 .75 full
-  rect 14 7.75 3.5 12.5 .75
-  rect 17.5 13 3.5 7.25 .75 full
-  line 6.25 3 6.25 21.5 cut only=filled
-  line 17.75 3 17.75 21.5 cut only=filled
+  line 4.75 12.25 4.75 16 w=1.7
+  line 8.75 5 8.75 16 w=1.7
+  line 15.25 8.25 15.25 16 w=1.7
+  line 19.25 13.25 19.25 16 w=1.7
+  line 2.75 20.25 21.25 20.25
 
 icon chart-column-stacked in=charts tags=composition,graph,parts
   rect 3 9 4.25 3.75 1
@@ -808,7 +822,7 @@ icon chart-treemap in=charts tags=hierarchy,proportion,blocks
 
 icon chart-gauge in=charts tags=meter,speed,performance,gauge,benchmark,fast
   motion 2000
-  path M5.1 19.75a9.25 9.25 0 1 1 13.8 0 line
+  path M5.1 19.75a9.25 9.25 0 1 1 13.8 0 body
   line 12 13.75 16 9.25
   key turn 0:0 .3:-80 .75:8 .9:0 1:0 about=12,13.75
   dot 12 13.75 1.75
@@ -826,18 +840,9 @@ icon chart-heatmap in=charts tags=matrix,density,grid
 
 icon chart-histogram in=charts tags=distribution,frequency,bins
   path M2.75 20.25V16.5a1 1 0 0 1 1-1h2.7V10a1 1 0 0 1 1-1h2.7V4.75a1 1 0 0 1 1-1h1.7a1 1 0 0 1 1 1V9h2.7a1 1 0 0 1 1 1v5.5h2.7a1 1 0 0 1 1 1v3.75z
-  line 6.45 15.5 6.45 20.25 only=outline
-  line 10.15 9 10.15 20.25 only=outline
-  line 13.85 9 13.85 20.25 only=outline
-  line 17.55 15.5 17.55 20.25 only=outline
-  line 6.45 15.5 6.45 20.25 only=duo
-  line 10.15 9 10.15 20.25 only=duo
-  line 13.85 9 13.85 20.25 only=duo
-  line 17.55 15.5 17.55 20.25 only=duo
-  line 6.45 17 6.45 22 cut only=filled
-  line 10.15 10.75 10.15 22 cut only=filled
-  line 13.85 10.75 13.85 22 cut only=filled
-  line 17.55 17 17.55 22 cut only=filled
+  path M6.45 15.5v4.75M10.15 9v11.25M13.85 9v11.25M17.55 15.5v4.75 cut only=outline
+  path M6.45 15.5v4.75M10.15 9v11.25M13.85 9v11.25M17.55 15.5v4.75 cut only=duo
+  path M5.6 2v20.5M9.8 2v20.5M14.2 2v20.5M18.4 2v20.5 cut only=filled
 
 icon chart-waterfall in=charts tags=cumulative,bridge,profit
   line 4.25 16.25 4.25 12.5 w=1.8
@@ -913,15 +918,15 @@ icon price-drop in=finance tags=reduced,cheaper,markdown
   line 9.25 14.75 12 17.5 14.75 14.75
 
 icon chart-polar in=charts tags=rose,wind,sectors
-  path M11 11V3.75a1 1 0 0 0-1.15-1A9.4 9.4 0 0 0 2.8 9.85 1 1 0 0 0 3.8 11z body
-  path M14 11h4.5a.9.9 0 0 0 .9-1.05A6.6 6.6 0 0 0 15 5.6.9.9 0 0 0 14 6.45z body
-  path M14 14v6.25a1 1 0 0 0 1.15 1 8 8 0 0 0 6.1-6.1 1 1 0 0 0-1-1.15z body
-  path M11 14H7a.8.8 0 0 0-.8.95A5 5 0 0 0 10.05 18.8a.8.8 0 0 0 .95-.8z body
+  path M10.5 10.5V2.75A7.75 7.75 0 0 0 2.75 10.5z body
+  path M13.5 10.5V5.25A5.25 5.25 0 0 1 18.75 10.5z body
+  path M13.5 13.5V21.25A7.75 7.75 0 0 0 21.25 13.5z body
+  path M10.5 13.5V18.75A5.25 5.25 0 0 1 5.25 13.5z body
 
 icon chart-sunburst in=charts tags=hierarchy,rings,radial
-  circle 12 12 3
-  arc 12 12 6.1 -80 60
-  arc 12 12 6.1 95 235
+  dot 12 12 2.75
+  arc 12 12 6 -80 60
+  arc 12 12 6 95 235
   arc 12 12 9.25 -90 -25
   arc 12 12 9.25 5 80
   arc 12 12 9.25 110 175
@@ -978,8 +983,8 @@ icon chart-combo in=charts tags=bar,line,mixed,pareto
   line 4 11.25 9.5 5.75 13.75 8.75 20 3.75 r=.75
 
 icon chart-bell-curve in=charts tags=normal,distribution,gaussian
-  path M2.75 17c4.5-.75 5-13.25 9.25-13.25S16.75 16.25 21.25 17 body
-  line 12 8 12 13
+  path M2.75 17c4.5 0 5-13.25 9.25-13.25S16.75 17 21.25 17 body
+  line 12 3.75 12 17 cut
   line 2.75 20.25 21.25 20.25
 
 icon growth in=charts tags=increase,bars,progress,revenue
@@ -997,9 +1002,6 @@ icon target in=charts tags=goal,aim,objective,kpi,bullseye,arrow,archery,sport
   motion 1500
   path M19.8 9.5a8.75 8.75 0 1 1-5.2-5.2 body
   circle 11.5 12.5 4 hole
-  line 11.5 12.5 17 7 over
-  key x 0:0 .4:1 .6:0 1:0
-  key y 0:0 .4:-1 .6:0 1:0
-  path M17 7V4.75l1.9-1.9.6 1.65 1.65.6L19.25 7z line
+  path M11.5 12.5L17 7M17 7V4.75l1.9-1.9.6 1.65 1.65.6L19.25 7z line full over
   key x 0:0 .4:1 .6:0 1:0
   key y 0:0 .4:-1 .6:0 1:0

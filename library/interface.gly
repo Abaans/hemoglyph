@@ -1,6 +1,12 @@
 part interface-cursor
   poly 0 0 9.25 3.5 5 5 3.5 9.25 r=.75
 
+part interface-hand
+  path M8.5 14V4.75a1.75 1.75 0 0 1 3.5 0V9.5H16.5a3.25 3.25 0 0 1 3.25 3.25V15a6 6 0 0 1-6 6H12.5a6 6 0 0 1-4.9-2.55L4.6 14.7a1.7 1.7 0 0 1 2.6-2.2z
+  line 12 9.5 12 12.5 line only=outline repeat=2 step=3.75,0
+  line 12 9.5 12 12.5 line only=duo repeat=2 step=3.75,0
+  line 12 10.75 12 13 only=filled repeat=2 step=3.75,0
+
 icon arrow-up in=interface tags=direction,north,ascend
   line 12 20.25 12 3.75
   line 5.25 10.5 12 3.75 18.75 10.5
@@ -41,20 +47,20 @@ icon refresh in=interface tags=reload,sync,update
   motion 1600
   play spin about=12,12
   key scale 0:1 .15:.9 .85:.9 1:1 about=12,12
-  path M3.95 11A8.1 8.1 0 0 1 19.5 9 about=12,12 repeat=2
-  line 20 4 20 9 15 9 about=12,12 repeat=2
+  path M3.75 12A8.25 8.25 0 0 1 17.83 6.17L20.25 8.6 about=12,12 repeat=2
+  line 20.25 3.75 20.25 8.6 15.4 8.6 about=12,12 repeat=2
 
 icon rotate in=interface tags=turn,clockwise,orientation
   motion 1600
   key turn 0:0 .7:360 1:360 about=12,12
   key scale 0:1 .15:.9 .5:.9 .7:1 1:1 about=12,12
-  path M19.5 9A8.1 8.1 0 1 0 20 13.5
-  line 20 4 20 9 15 9
+  path M20.25 8.6L17.83 6.17A8.25 8.25 0 1 0 19.97 14.14
+  line 20.25 3.75 20.25 8.6 15.4 8.6
 
 icon history in=interface tags=recent,past,versions,time,undo,clock,rewind
   motion 2000
-  path M4.5 9A8.1 8.1 0 1 1 4 13.5
-  line 4 4 4 9 9 9
+  path M3.75 8.6L6.17 6.17A8.25 8.25 0 1 1 4.03 14.14
+  line 3.75 3.75 3.75 8.6 8.6 8.6
   line 12 7.5 12 12 15 14
   key turn 0:0 .7:-360 1:-360 about=12,12
 
@@ -76,11 +82,11 @@ icon sort-descending in=interface tags=order,largest,arrange
   line 13.25 15.75 17 19.5 20.75 15.75
 
 icon sort-alphabet in=interface tags=order,az,letters,name
-  line 3.75 10 6.75 3.75 9.75 10 r=.5
-  line 5 8 8.5 8
-  line 4 14 9.5 14 4 20.25 9.5 20.25 r=.25
-  line 17 4 17 20
-  line 13.25 16.25 17 20 20.75 16.25
+  line 2.75 10.75 6.25 3 9.75 10.75 r=.5
+  line 3.75 8.75 8.75 8.75
+  line 3.25 14 9.25 14 3.25 21 9.25 21 r=.25
+  line 17.25 4 17.25 20
+  line 13.5 16.25 17.25 20 21 16.25
 
 icon move in=interface tags=drag,pan,position,arrows
   line 12 3 12 21
@@ -104,11 +110,11 @@ icon fullscreen-exit in=interface tags=windowed,leave,corners
   path M9 3.75V6.5A2.5 2.5 0 0 1 6.5 9H3.75 about=12,12 repeat=4
 
 icon arrow-split in=interface tags=fork,diverge,branch
-  path M5.75 4V8.5C5.75 13 12 12 12 17V20.5M12 17C12 12 18.25 13 18.25 8.5V4
+  line 12 20.5 12 15.25 5.75 9 5.75 4 r=3 mirror=12
   line 2.75 7 5.75 4 8.75 7 mirror=12
 
 icon arrow-merge in=interface tags=join,combine,converge
-  path M5.25 20.5V18.5c0-4.5 6.75-4 6.75-9V3.75 mirror=12
+  line 5.25 20.5 5.25 17.25 12 10.5 12 3.75 r=3 mirror=12
   line 7.25 8.5 12 3.75 16.75 8.5
 
 icon enter in=interface tags=return,key,submit
@@ -155,8 +161,8 @@ icon check in=interface tags=done,yes,confirm,tick
   play draw
 
 icon check-double in=interface tags=read,all,done,tick
-  line 2.75 12.75 7.25 17.25 15.5 7
-  line 12.25 16.5 13 17.25 21.25 7
+  line 2.25 12.5 6.5 16.75 14.25 7.25
+  line 11.5 14.5 13.75 16.75 21.5 7.25
 
 icon plus-circle in=interface tags=add,new,create
   circle 12 12 9.25
@@ -219,9 +225,9 @@ icon more in=interface tags=options,ellipsis,overflow
   dot 19.25 12 1.75
 
 icon apps in=interface tags=launcher,grid,menu
-  circle 5.25 5.25 1.75 repeat=3 step=6.75,0
-  circle 5.25 12 1.75 repeat=3 step=6.75,0
-  circle 5.25 18.75 1.75 repeat=3 step=6.75,0
+  dot 5.25 5.25 1.9 repeat=3 step=6.75,0
+  dot 5.25 12 1.9 repeat=3 step=6.75,0
+  dot 5.25 18.75 1.9 repeat=3 step=6.75,0
 
 icon dropdown in=interface tags=select,combobox,picker
   rect 2.75 6 18.5 12 3
@@ -230,9 +236,9 @@ icon dropdown in=interface tags=select,combobox,picker
 
 icon context-menu in=interface tags=right-click,options,popup
   rect 3.5 3.5 14 15 2.5
-  line 7 8 14 8
-  line 7 12 10.5 12
-  use interface-cursor over at=12,12
+  line 7 7.75 14 7.75
+  line 7 11.5 9.75 11.5
+  use interface-cursor over at=13,12.75
 
 icon toggle-on in=interface tags=switch,enabled,active
   motion 1600
@@ -253,11 +259,11 @@ icon slider in=interface tags=range,value,adjust
 
 icon sliders in=interface tags=adjust,controls,preferences,tune
   line 2.75 5.5 21.25 5.5
-  circle 14.5 5.5 2.25 over
+  circle 15.5 5.5 2.25 over
   line 2.75 12 21.25 12
-  circle 9.5 12 2.25 over
+  circle 8.5 12 2.25 over
   line 2.75 18.5 21.25 18.5
-  circle 13.5 18.5 2.25 over
+  circle 15.5 18.5 2.25 over
 
 icon checkbox in=interface tags=selected,tick,form
   rect 3.75 3.75 16.5 16.5 3.5
@@ -282,18 +288,18 @@ icon text-field in=interface tags=input,form,type
   motion 1100
   rect 2.75 6.5 18.5 11 2.5
   line 6.5 12 10 12
-  path M13.5 3.25c1.5 0 2.25.75 2.25 2v13.5c0 1.25-.75 2-2.25 2M18 3.25c-1.5 0-2.25.75-2.25 2M15.75 18.75c0 1.25.75 2 2.25 2 over
+  path M15.75 3.25V20.75M13.25 3.25H18.25M13.25 20.75H18.25 over
   play blink
 
 icon button in=interface tags=press,click,action
   rect 2.75 4 18.5 11 3
-  line 6.75 9.5 11 9.5
-  use interface-cursor over at=12,11.5
+  line 6.75 8.75 12 8.75
+  use interface-cursor over at=13,12
 
 icon progress-bar in=interface tags=loading,percent,status
   motion 1800
   rect 2.75 7.25 18.5 9.5 4.75
-  line 7.25 12 13 12
+  line 7.5 12 13.25 12 w=2.5
   play draw
   key fade 0:1 .88:1 1:0
 
@@ -341,7 +347,7 @@ icon zoom-in in=interface tags=enlarge,magnify,closer
 icon zoom-out in=interface tags=reduce,magnify,farther
   circle 10.5 10.5 7
   line 15.5 15.5 20.5 20.5 line
-  line 8.25 10.5 12.75 10.5
+  line 6.75 10.5 14.25 10.5
 
 icon no-results in=interface tags=search,empty,missing
   circle 10.5 10.5 7
@@ -360,12 +366,12 @@ icon filter-lines in=interface tags=refine,sort,narrow
 icon settings in=interface tags=gear,preferences,options
   motion 6000
   play spin about=12,12
-  gear 12 12 9.5 7 8 r=1
+  path M10.25 4.37L10.60 2.40L13.40 2.40L13.75 4.37A1.55 1.55 0 0 0 16.16 5.37L17.80 4.22L19.78 6.20L18.63 7.84A1.55 1.55 0 0 0 19.63 10.25L21.60 10.60L21.60 13.40L19.63 13.75A1.55 1.55 0 0 0 18.63 16.16L19.78 17.80L17.80 19.78L16.16 18.63A1.55 1.55 0 0 0 13.75 19.63L13.40 21.60L10.60 21.60L10.25 19.63A1.55 1.55 0 0 0 7.84 18.63L6.20 19.78L4.22 17.80L5.37 16.16A1.55 1.55 0 0 0 4.37 13.75L2.40 13.40L2.40 10.60L4.37 10.25A1.55 1.55 0 0 0 5.37 7.84L4.22 6.20L6.20 4.22L7.84 5.37A1.55 1.55 0 0 0 10.25 4.37z r=.75
   circle 12 12 3
 
 icon home in=interface tags=house,start,main
-  path M4 10.7a2.25 2.25 0 0 1 .8-1.7l5.75-4.85a2.25 2.25 0 0 1 2.9 0L19.2 9a2.25 2.25 0 0 1 .8 1.7V18a2.25 2.25 0 0 1-2.25 2.25H6.25A2.25 2.25 0 0 1 4 18z
-  path M9.25 20.25V15.5a2.75 2.75 0 0 1 5.5 0V20.25 cut
+  poly 12 3 20.25 10 20.25 20.5 3.75 20.5 3.75 10 r=2
+  path M9.25 20.5V13.75H14.75V20.5 cut r=1.25
 
 icon dashboard in=layout tags=overview,widgets,tiles
   rect 3.75 3.75 6.75 9 1.75
@@ -379,10 +385,8 @@ icon pin in=interface tags=attach,keep,fix,location,board,push-pin,thumbtack
   line 12 14 12 21 line
 
 icon unpin in=interface tags=detach,release,remove
-  path M8.5 3.25V8.5C6.75 9.5 5.5 11.25 5.5 14H18.5c0-2.75-1.25-4.5-3-5.5V3.25z
-  line 7 3.25 17 3.25 line
-  line 12 14 12 21 line
-  line 3.5 3.5 20.5 20.5 over
+  use pin
+  use slash over
 
 icon bookmark in=interface tags=save,later,favorite
   path M5.75 5.75A2.5 2.5 0 0 1 8.25 3.25h7.5A2.5 2.5 0 0 1 18.25 5.75V20.75L12 16.5 5.75 20.75z
@@ -403,11 +407,10 @@ icon tag in=interface tags=label,category,keyword,price,sale
 
 icon eye in=interface tags=view,visible,show
   path M2.75 12C4.75 7.9 8 5.5 12 5.5s7.25 2.4 9.25 6.5c-2 4.1-5.25 6.5-9.25 6.5S4.75 16.1 2.75 12z
-  circle 12 12 3
+  circle 12 12 2.75 full
 
 icon eye-off in=interface tags=hide,hidden,invisible
-  path M2.75 12C4.75 7.9 8 5.5 12 5.5s7.25 2.4 9.25 6.5c-2 4.1-5.25 6.5-9.25 6.5S4.75 16.1 2.75 12z
-  circle 12 12 3
+  use eye
   use slash over
 
 icon login in=interface tags=signin,enter,access
@@ -433,18 +436,12 @@ icon cursor in=interface tags=pointer,mouse,select
 icon pointer-hand in=interface tags=link,click,finger,index,one,attention,point,up,gesture
   motion 1300
   key scale 0:1 .3:.9 .6:1 1:1 about=12,12
-  path M8.5 14V4.75a1.75 1.75 0 0 1 3.5 0V9.5H16.5a3.25 3.25 0 0 1 3.25 3.25V15a6 6 0 0 1-6 6H12.5a6 6 0 0 1-4.9-2.55L4.6 14.7a1.7 1.7 0 0 1 2.6-2.2z
-  line 12 9.5 12 12.5 only=outline
-  line 12 9.5 12 12.5 only=duo
-  line 12 10.75 12 13 only=filled
-  line 15.75 9.5 15.75 12.5 only=outline
-  line 15.75 9.5 15.75 12.5 only=duo
-  line 15.75 10.75 15.75 13 only=filled
+  use interface-hand
 
 icon grab in=interface tags=hand,drag,hold,fist
-  path M6.75 12V7.25a1.6 1.6 0 0 1 3.2 0a1.6 2 0 0 1 3.2 0a1.6 2 0 0 1 3.2 0a1.6 1.6 0 0 1 3.2 0V13.25a6.5 6.5 0 0 1-6.5 6.5H10.5a6.75 6.75 0 0 1-6.75-6.75V13.75a1.75 1.75 0 0 1 1.75-1.75z
-  line 9.95 7.5 9.95 11.5 only=outline repeat=3 step=3.2,0
-  line 9.95 7.5 9.95 11.5 only=duo repeat=3 step=3.2,0
+  path M6.75 12V7.25a1.6 1.6 0 0 1 3.2 0a1.6 2 0 0 1 3.2 0a1.6 2 0 0 1 3.2 0a1.6 1.6 0 0 1 3.2 0V13.75a6.5 6.5 0 0 1-6.5 6.5H10.25a6.5 6.5 0 0 1-6.5-6.5a1.75 1.75 0 0 1 1.75-1.75z
+  line 9.95 7.25 9.95 11.5 line only=outline repeat=3 step=3.2,0
+  line 9.95 7.25 9.95 11.5 line only=duo repeat=3 step=3.2,0
   line 9.95 9 9.95 11.75 only=filled repeat=3 step=3.2,0
 
 icon crosshair in=interface tags=aim,precise,locate
@@ -482,10 +479,9 @@ icon click in=interface tags=tap,press,mouse fit=auto
 
 icon swipe in=interface tags=gesture,slide,touch
   motion 1500
-  circle 7.25 12 4.5
-  key x 0:0 .5:2 1:0
-  line 15 12 21.25 12
-  line 18 8.75 21.25 12 18 15.25
+  use interface-hand at=-2,1
+  path M14.5 5H21.25M18.5 2.25L21.25 5L18.5 7.75
+  key x 0:0 .5:1 1:0
 
 icon select-all in=interface tags=selection,everything,highlight
   path M3.75 7V6.25a2.5 2.5 0 0 1 2.5-2.5H7 about=12,12 repeat=4
@@ -505,7 +501,7 @@ icon contrast in=interface tags=theme,dark,light,mode
 icon sparkles in=interface tags=new,magic,feature,generate,artificial,intelligence,ai
   motion 1800
   path M10 5c.9 4.9 2.6 6.6 7.5 7.5-4.9.9-6.6 2.6-7.5 7.5-.9-4.9-2.6-6.6-7.5-7.5C7.4 11.6 9.1 9.9 10 5z
-  path M18.5 2.75V7.25M16.25 5H20.75
+  path M18.5 2.75c.35 1.65.85 2.15 2.5 2.5-1.65.35-2.15.85-2.5 2.5-.35-1.65-.85-2.15-2.5-2.5 1.65-.35 2.15-.85 2.5-2.5z full w=.5
   play pop
   key fade 0:1 .88:1 1:0
 
@@ -543,8 +539,8 @@ icon windows in=layout tags=cascade,restore,multiple
 
 icon tabs in=layout tags=browser,pages,switch
   rect 2.75 4 18.5 16 2.5
-  path M9 4V9.25H21.25 cut
-  line 15.25 4 15.25 9.25
+  path M9 4V7a2 2 0 0 0 2 2H21.25
+  line 15.25 4 15.25 9
 
 icon new-tab in=layout tags=open,browser,add
   rect 2.75 4 18.5 16 2.5
@@ -612,8 +608,8 @@ icon modal in=layout tags=dialog,popup,overlay
 
 icon bottom-sheet in=layout tags=drawer,mobile,panel
   rect 4.75 2.75 14.5 18.5 3
-  path M4.75 13a2.25 2.25 0 0 1 2.25-2.25h10a2.25 2.25 0 0 1 2.25 2.25V18.25a3 3 0 0 1-3 3H7.75a3 3 0 0 1-3-3z over
-  line 10.25 14.5 13.75 14.5
+  rect 7.75 10.75 8.5 7.5 1.5 hole full
+  line 11 13.5 13 13.5
 
 icon tab-bar in=layout tags=navigation,mobile,bottom
   rect 4.75 2.75 14.5 18.5 3
@@ -623,10 +619,9 @@ icon tab-bar in=layout tags=navigation,mobile,bottom
   dot 15.75 18.4 .9
 
 icon toast in=layout tags=snackbar,notice,message
-  rect 2.75 4 18.5 11.5 3
-  line 6.25 10 8 11.75 11 8
-  line 14 9.75 17.75 9.75
-  line 6 19.5 18 19.5
+  rect 2.75 7 18.5 10 3
+  line 6.5 12.25 8.25 14 11.25 10.25
+  line 14.25 12 17.5 12
 
 icon align-objects-center in=layout tags=objects,middle,arrange
   rect 3.5 5.25 17 5 1.5
@@ -669,12 +664,13 @@ icon send-to-back in=layout tags=order,below,stack
 
 icon group in=layout tags=combine,together,objects
   path M3 7V5.25A2.25 2.25 0 0 1 5.25 3H7 about=12,12 repeat=4
-  rect 6.75 6.75 7 7 1.25
-  rect 10.25 10.25 7 7 1.25 over
+  rect 6.5 6.5 7.5 7.5 1.5 full w=0
+  rect 10 10 7.5 7.5 1.5 full over w=0
 
 icon responsive in=layout tags=breakpoints,adaptive,screens
   rect 2.75 4.25 16 12 2.25
-  line 7 20 11 20
+  line 9 16.25 9 20
+  line 6 20 11 20
   rect 14 8.75 7.25 11.75 2 over
 
 icon collapsible in=layout tags=accordion,disclosure,sections
@@ -758,15 +754,15 @@ icon link in=interface tags=url,hyperlink,connect,chain,address
   line 8.5 12 15.5 12 line
 
 icon unlink in=interface tags=url,disconnect,detach,broken
-  path M10 7.25H7.5a4.75 4.75 0 0 0 0 9.5H10 line
-  path M14 7.25H16.5a4.75 4.75 0 0 1 0 9.5H14 line
-  line 12 2.75 12 5 line
-  line 12 19 12 21.25 line
+  path M9.5 7.25H7a4.75 4.75 0 0 0 0 9.5H9.5 line
+  path M14.5 7.25H17a4.75 4.75 0 0 1 0 9.5H14.5 line
+  line 12 2.75 12 5.5 line
+  line 12 18.5 12 21.25 line
 
 icon save in=interface tags=floppy,disk,store,keep
   path M6 3.75H15.5L20.25 8.5V18A2.25 2.25 0 0 1 18 20.25H6A2.25 2.25 0 0 1 3.75 18V6A2.25 2.25 0 0 1 6 3.75z
-  path M8 3.75V8H14V3.75
-  path M7.5 20.25V14H16.5V20.25
+  path M8 3.75V8H14V3.75 r=1
+  path M7.5 20.25V14H16.5V20.25 r=1
 
 icon power in=interface tags=on,off,shutdown,switch
   path M7.25 5.75A8.25 8.25 0 1 0 16.75 5.75 line
