@@ -797,18 +797,6 @@ icon mallard in=animals tags=wild-duck,drake,pond,waterfowl
   line 17.25 21.75 21.75 21.75 line
   key x 0:0 .5:-1.5:sine 1:0:sine
 
-icon dabbling-duck in=animals tags=upside-down,tail-up,feeding,pond,funny
-  motion 1800
-  path M15.25 6L18.25 4 line
-  key turn 0:0 .08:-14:sine .18:12:sine .28:-14:sine .38:12:sine .5:0:sine 1:0 about=15.25,6
-  poly 17.75 4.4 19.25 .9 22.25 4.9 full r=.4 w=.5
-  key turn 0:0 .08:-14:sine .18:12:sine .28:-14:sine .38:12:sine .5:0:sine 1:0 about=15.25,6
-  path M9.25 1.5L13.25 4C16.5 5.75 18 9 17.25 12.5C16.75 15 14.5 15.5 14 17C13.75 18 14.25 18.5 14.25 19.5C14.25 21.25 13 22.5 11.25 22.5C10 22.5 9 21.75 8.5 21L4 22V19L8.25 18C8.75 16.75 9.75 16.25 9 15.25L7.75 13.75C7 13 6.75 12.5 6.75 11.5C6.75 8.5 9 6.5 10 5z r=.3 held
-  dot 11.25 19.25 .9 held
-  path M10.75 11C11 8.75 12 7.5 13.5 7.25 held
-  path M.75 12C1.75 11 3 11 3.75 11.75S5.75 12.75 6.8 12 line held
-  path M17.3 12C18.25 11 19.5 11 20.25 11.75S22.25 12.75 23.25 12 line held
-
 icon swan-couple in=animals tags=love,heart,pair,romance,lake
   motion 3600
   use birds-swan-heart
@@ -830,15 +818,6 @@ icon nuthatch in=animals tags=tree-climber,trunk,upside-down,woodland
   key y 0:0 .12:1:out .3:1 .42:-.2:out .6:-.2 .72:-1:out .85:-1 1:0:sine
   line 3 2 3 22 line
   line 8.25 2 8.25 22 line
-
-icon crossbill in=animals tags=finch,conifer,crossed-beak,head
-  motion 2200
-  path M2.5 21.75C1.25 13 2.25 3 9 3C12.75 3 14.75 5.25 15 8.25C15.25 12 14.25 17 16 21.75z r=.4 held
-  dot 9.75 8 1.1 held
-  path M14.25 5.75C18.5 5.75 21.5 8 21.5 15C20 12 18 10.5 14.25 10.25z full w=0
-  key turn 0:0 .08:-8:sine .16:0:sine .24:-8:sine .32:0:sine 1:0 about=14.5,8
-  path M14.25 14C18.5 14.5 21.25 12 23 7.75C20.5 10 17.5 11 14.25 10.75z full w=0
-  key turn 0:0 .08:8:sine .16:0:sine .24:8:sine .32:0:sine 1:0 about=14.5,12
 
 icon guineafowl in=animals tags=guinea-hen,spots,helmet,farm,africa
   motion 1800

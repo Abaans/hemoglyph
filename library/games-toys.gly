@@ -274,16 +274,6 @@ icon ludo-board in=games tags=parcheesi,pachisi,board-game,kids,race
   play bounce by=-1.25 during=.4,.8
   star 12 12 3 1.5 5 full r=.2 w=0
 
-icon mancala in=games tags=kalaha,oware,seeds,board-game,african
-  motion 2600
-  rect 1 9.5 22 11.5 3.5
-  dot 8.4 13 1.25 repeat=3 step=3.6,0
-  dot 8.4 17.5 1.25 repeat=3 step=3.6,0
-  line 4.4 14 4.4 16.5 w=1.8
-  line 19.6 14 19.6 16.5 w=1.8
-  path M7.5 6.5C9 1.5 15 1.5 16.25 6M13.75 5L16.25 6.5 18 4 line w=1.4
-  key draw 0:1 .1:0:hold .5:1 1:1
-
 icon chinese-checkers in=games tags=star,marbles,halma,board-game,hexagram
   motion 2600
   star 12 12 11 6.8 6 r=.5

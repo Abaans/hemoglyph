@@ -1223,15 +1223,6 @@ icon c-hand in=people tags=letter-c,finger-spelling,sign-language,grip,holding-s
   line 12.5 4.75 18.5 4.75
   key wide 0:1 .2:.92:sine .5:.92 .7:1:sine 1:1 about=5.25,12
 
-icon o-hand in=people tags=letter-o,zero,finger-spelling,sign-language,circle fit=auto
-  motion 2200
-  path M3.75 22.75V16.5C1.2 12.8 1.5 1.5 11.5 1.5H15C19.5 1.5 21.75 5 21.75 8.75 21.75 10.5 20.5 11.25 19.25 11.25 21.75 12 21.5 15.4 19.25 16.4L12.75 18.75V22.75z body r=.6
-  key turn 0:0 .2:-5:sine .5:5:sine .75:0:sine 1:0 about=8,22
-  circle 12.4 10.75 3.1
-  key turn 0:0 .2:-5:sine .5:5:sine .75:0:sine 1:0 about=8,22
-  path M12.25 4.75H14.5C17 4.75 18.4 6.25 18.6 8.25
-  key turn 0:0 .2:-5:sine .5:5:sine .75:0:sine 1:0 about=8,22
-
 icon head-profile in=people tags=side-view,face,silhouette,person,side-face
   motion 2800
   use faces-hands-profile held

@@ -95,20 +95,6 @@ icon belt-sander in=construction tags=power-tool,sanding,wood,smooth fit=auto
   dot 21.25 14.25 .9
   play burst by=1 delay=.4
 
-icon orbital-sander in=construction tags=palm-sander,power-tool,sanding,polish,dust fit=auto
-  motion 1200
-  path M2.5 7.25C2.5 4 6 2 9.5 2S16.5 4 16.5 7.25c0 2-2 2.25-2 4.5h-10C4.5 9.5 2.5 9.25 2.5 7.25z body
-  key x 0:0 .12:.6 .36:-.6 .6:.6 .72:0 1:0 ease=sine
-  path M6 6.5C7 5.25 8.25 4.75 9.75 4.75
-  key x 0:0 .12:.6 .36:-.6 .6:.6 .72:0 1:0 ease=sine
-  path M16.25 6h1.5l.75 1.5h2.25a1.25 1.25 0 0 1 1.25 1.25v3a1.25 1.25 0 0 1-1.25 1.25H18.5A1.25 1.25 0 0 1 17.25 11.75V9z full r=.3
-  key x 0:0 .12:.6 .36:-.6 .6:.6 .72:0 1:0 ease=sine
-  rect 1.5 11.75 16 3.75 1 full w=0
-  key x 0:0 .12:.6 .36:-.6 .6:.6 .72:0 1:0 ease=sine
-  line 2 18.5 17 18.5 line
-  key x 0:0 .12:.6 .36:-.6 .6:.6 .72:0 1:0 ease=sine
-  line 1.75 21.75 22.25 21.75 line w=1.2 held
-
 icon chainsaw in=construction tags=power-tool,cut,tree,logging,lumberjack fit=auto
   motion 1200
   play vibrate by=.5
@@ -277,33 +263,6 @@ icon rotary-tool in=construction tags=power-tool,engraver,hobby,grind,polish fit
   line 2 17.5 .9 15.75
   play burst by=1 delay=.4
 
-icon tile-cutter in=construction tags=ceramic,snap,score,tiling,rail fit=auto
-  motion 2600
-  rect 3 13 8 6 .5 full w=0
-  rect 13 13 8 6 .5 full w=0
-  line 1.75 21.75 22.25 21.75 line
-  line 2.5 7.5 21.5 7.5 line
-  line 2.5 7.5 2.5 11 line
-  line 21.5 7.5 21.5 11 line
-  rect 9.5 5.5 5 4 .8 full w=0
-  key x 0:0 .25:-2 .6:2 .85:0 1:0
-  line 13 6 18.5 2 line w=1.8
-  key x 0:0 .25:-2 .6:2 .85:0 1:0
-  dot 12 10.75 1.3
-  key x 0:0 .25:-2 .6:2 .85:0 1:0
-
-icon cut-off-saw in=construction tags=concrete-saw,disc-cutter,demolition,power-tool,sparks fit=auto
-  motion 1600
-  line 13.5 18.5 22.25 18.5 held
-  rect 12 7.5 7 7 1.25
-  line 18.25 8 21.25 3 line w=1.8
-  dot 17.5 16.75 1.75
-  gear 7.5 15 5.75 4.4 11 over r=.4
-  play spin about=7.5,15
-  dot 7.5 15 1.3
-  play spin about=7.5,15
-  path M7.5 6.5a8.5 8.5 0 0 1 6 2.5 line w=1.6
-
 icon pressure-washer in=construction tags=jet-wash,power-washer,clean,spray,water fit=auto
   motion 1100
   path M2 8.25A1.25 1.25 0 0 1 3.25 7H9.5v3H6.75L6 14.75H2.75a.75.75 0 0 1-.75-.75z
@@ -315,19 +274,6 @@ icon pressure-washer in=construction tags=jet-wash,power-washer,clean,spray,wate
   line 18 11.25 21.5 12.75
   play stream by=2,.85 delay=.65
   path M4.25 14.75c0 3.25 2 5 5 5s3-3 5.75-3 3.25 2.25 6 2.25 line
-
-icon stud-finder in=construction tags=wall-scanner,detector,sensor,drywall,joist fit=auto
-  motion 2000
-  rect 1.75 2 4 20 .3 full w=0
-  rect 18.25 2 4 20 .3 full w=0
-  rect 8 8 8 13.5 2
-  rect 10.25 10.5 3.5 3 .4 full w=0
-  dot 12 17.5 1.2
-  play blink
-  path M9.25 5.75a4 4 0 0 1 5.5 0 line
-  play radiate about=12,8
-  path M8 3.25a6 6 0 0 1 8 0 line
-  play radiate about=12,8 delay=.15
 
 icon work-light in=construction tags=floodlight,lamp,led,job-site,portable fit=auto
   motion 2600
@@ -732,22 +678,6 @@ icon construction-hoist in=construction tags=material-lift,elevator,building-sit
   line 14 15.75 16.5 15.75
   key y 0:0 .1:0 .45:-5:sine .65:-5 .95:0:sine 1:0
 
-icon debris-chute in=construction tags=rubble,skip,demolition,waste,building fit=auto
-  motion 1800
-  rect 1.5 1.75 10 20 .8
-  dot 4.75 5.5 1 full w=0
-  dot 8.25 5.5 1
-  dot 4.75 10 1
-  dot 8.25 10 1
-  dot 4.75 14.5 1
-  dot 8.25 14.5 1
-  path M13.25 2h6.5l-1.1 3.25h-4.3z full r=.2 w=0
-  path M13.75 6.25h5.5l-1 3.25h-3.5z full r=.2 w=0
-  path M13.75 10.5h5.5l-1 3.25h-3.5z full r=.2 w=0
-  dot 16.5 15.25 1
-  play drip by=2
-  path M13.25 18h9.25L21.25 21.75h-6.75z full r=.3
-
 icon light-tower in=construction tags=site-lighting,floodlight,mast,night-work fit=auto
   motion 2600
   rect 6.5 2 5 3.75 .5 full w=0
@@ -1002,25 +932,6 @@ icon concrete-pour in=construction tags=cement,casting,slab,chute,wet fit=auto
   key draw 0:0 .1:0 .3:1 .65:1 .85:2 1:2
   path M2.75 21.25c2-3 5-2.5 7-2.75 2.5-.25 4-2.5 6.5-2.5s4 1.75 5 5.25z full w=0
   key tall 0:.6 .3:.6 .8:1:sine .92:1 1:.6:sine about=12,21.25
-
-icon drywall in=construction tags=plasterboard,gypsum,sheet,wall,screws fit=auto
-  motion 2200
-  line 15 3 21 3 line
-  line 15 21 21 21 line
-  line 21 3 21 21 line
-  line 16.5 3 16.5 21
-  path M3 4.5H11.5l-1 3 2.75 1.5V19.5H3z full over
-  key x 0:0 .25:-1:out .45:0:in 1:0
-  dot 5.75 7.5 .9 cut full w=0
-  key x 0:0 .25:-1:out .45:0:in 1:0
-  dot 5.75 12 .9 cut full w=0
-  key x 0:0 .25:-1:out .45:0:in 1:0
-  dot 5.75 16.5 .9 cut full w=0
-  key x 0:0 .25:-1:out .45:0:in 1:0
-  dot 10.25 12 .9 cut full w=0
-  key x 0:0 .25:-1:out .45:0:in 1:0
-  dot 10.25 16.5 .9 cut full w=0
-  key x 0:0 .25:-1:out .45:0:in 1:0
 
 icon insulation-roll in=construction tags=wool,batting,thermal,attic,glass-wool fit=auto
   motion 2800
@@ -1576,19 +1487,6 @@ icon beam-carrier in=construction tags=labourer,carrying,plank,lifting,worker fi
   key y 0:0 .25:-.6 .5:0 .75:-.6 1:0 ease=sine
   path M12 10.8L8.6 12.4 8 8.5 line r=.5 w=1.4
   key y 0:0 .25:-.6 .5:0 .75:-.6 1:0 ease=sine
-
-icon rubble-skip in=construction tags=debris-container,waste,demolition,haulage,bin fit=auto
-  motion 2400
-  path M1.5 12H22.5L18.75 21H5.25z full r=.5
-  line 6 15 18 15 cut
-  line 7 18 17 18 cut
-  path M4 11C4.5 8.5 6 7.25 8 7.5L9.5 11z full r=.4 w=0
-  rect 10.25 6.75 5.25 3.25 .3 full w=0 turn=-14
-  path M16.5 11L17 8.25 19.5 8.5 20.5 11z full r=.4 w=0
-  line 8.5 5.25 4.75 1.75 line w=1.8
-  rect 15.25 2.5 4.75 3 .3 full w=0 turn=18
-  key fade 0:0 .06:1 .94:1 1:0
-  key y 0:-1.5 .25:0:fall .33:-.4:out .4:0:fall 1:0
 
 icon site-office in=construction tags=portacabin,container,cabin,temporary,foreman fit=auto
   motion 3200

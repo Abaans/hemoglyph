@@ -1349,17 +1349,6 @@ icon coveralls in=clothing tags=boiler-suit,mechanic,jumpsuit,workwear,overall f
   line 12 12.5 12 4.75
   key draw 0:1 .14:2:in .18:0:hold .58:1:out 1:1
 
-icon sailor-suit in=clothing tags=sailor-collar,school-uniform,marine,navy,seifuku fit=auto
-  motion 2800
-  path M4.5 4C4.5 1.75 7 .5 12 .5S19.5 1.75 19.5 4z full r=.5 w=.2
-  key turn 0:0 .25:-5 .5:0 .75:5 1:0 ease=sine about=12,5
-  rect 7 5.25 10 2 .6 full w=0
-  key turn 0:0 .25:-5 .5:0 .75:5 1:0 ease=sine about=12,5
-  path M8 9.5H16L22.5 13 21 17 18 15.75V23H6V15.75L3 17 1.5 13z
-  path M8.5 9.5L12 15 15.5 9.5M6.75 10V15.5H10M17.25 10V15.5H14 line only=outline,duo w=1.2
-  path M8.5 9.5L12 14.5 15.5 9.5M6.75 10V16H10M17.25 10V16H14 cut only=filled
-  path M12 15.5L9.5 20.5M12 15.5L14.5 20.5 w=1.6
-
 icon cheerleader-uniform in=clothing tags=cheer,pleated,sport,school,spirit fit=auto
   motion 2100
   path M7.75 2.75h2L12 7l2.25-4.25h2c0 3 .35 5 1.5 6.5L16.5 12.5h-9L6.25 9.25c1.15-1.5 1.5-3.5 1.5-6.5z body r=.5

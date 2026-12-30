@@ -1103,24 +1103,6 @@ icon jumping-spider in=animals tags=cute-spider,eyes,face,arachnid,fuzzy
   line 7.5 16.4 6.75 21 line mirror=12
   line 10.75 16.75 10.75 19 line w=1.4 mirror=12
 
-icon trapdoor-spider in=animals tags=burrow,lid,ambush,hidden,ground
-  motion 2800
-  path M1.75 14H7v5h6V14h9.25v7.75H1.75z full r=.4
-  line 17.5 13.5 21 4.5 line w=2.4
-  key turn 0:0 .3:-12:in .5:-12 .75:0 1:0 about=17.5,13.5
-  circle 10 10.25 3 full w=0
-  key y 0:0 .25:1 .5:1 .75:0 1:0
-  line 8 8.5 5 5.5 2.25 11 line r=.4
-  key y 0:0 .25:1 .5:1 .75:0 1:0
-  line 7.5 10.25 5.5 9.75 5 11.75 line r=.4
-  key y 0:0 .25:1 .5:1 .75:0 1:0
-  line 12 8.5 14 5.5 16 9 line r=.4
-  key y 0:0 .25:1 .5:1 .75:0 1:0
-  dot 9 9.75 .7 cut full w=0
-  key y 0:0 .25:1 .5:1 .75:0 1:0
-  dot 11 9.75 .7 cut full w=0
-  key y 0:0 .25:1 .5:1 .75:0 1:0
-
 icon spider-glass in=animals tags=catch,tumbler,trapped,rescue,cup
   motion 1800
   path M7.25 3.5H16.75L19 18.5H5z r=1.5
@@ -1282,37 +1264,6 @@ icon bug-jar in=animals tags=catch,insect,collect,kids,nature
   line 6.25 6.5 17.75 6.5 cut only=filled
   use sign-bug cut at=0,1.75
   key y 0:0 .1:.5 .22:-1.5:throw .34:0:fall .44:-.6:throw .54:0:fall 1:0
-
-icon glow-worm in=animals tags=glowing,larva,night,grass,light
-  motion 2800
-  line 1.75 21.25 22.25 21.25 line
-  circle 5.25 15 3
-  circle 9.75 15.5 2.5 over
-  circle 13.5 15.75 2.25 over
-  circle 17 15.75 2.5 full over
-  dot 4.75 14.25 .9
-  line 17 11 17 8.5
-  play radiate about=17,15.75
-  line 20 12.5 21.75 10.75
-  play radiate about=17,15.75
-  line 14 12.5 12.25 10.75
-  play radiate about=17,15.75
-  path M7.5 2.5a4 4 0 1 0 3.25 6.25A5 5 0 0 1 7.5 2.5z full
-
-icon woodworm in=animals tags=wood,holes,termite,furniture,damage
-  motion 2800
-  path M18.5 11H5C2.5 11 1.5 13.5 1.5 16.25S2.5 21.5 5 21.5H18.5 line
-  ellipse 18.5 16.25 3.5 5.25
-  dot 18.5 16.25 1.3
-  dot 5.5 14.5 1.1
-  dot 11.75 18.5 1.1
-  line 4.75 18.25 8 18.25
-  path M10 14V7.75C10 5 12 3.75 14 4 line over w=2.6
-  key y 0:0 .3:1.75 .45:1.75 .75:0 1:0
-  dot 15.75 4.25 2.4
-  key y 0:0 .3:1.75 .45:1.75 .75:0 1:0
-  dot 16 4 .8 cut full w=0
-  key y 0:0 .3:1.75 .45:1.75 .75:0 1:0
 
 icon clothes-moth in=animals tags=moth-hole,sweater,wool,damage,closet
   motion 2600

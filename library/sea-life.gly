@@ -673,20 +673,6 @@ icon fiddler-crab in=animals tags=big-claw,waving,mangrove,crustacean
   path M20.5 14.5L22 12.5L21 11 line
   path M9 18L6.75 21.25M12 19L11 21.5M16 19L17 21.5M19 18L21.25 21.25 line
 
-icon copepod in=animals tags=plankton,zooplankton,microscopic,krill
-  motion 1700
-  key y 0:0 .1:.4:sine .22:-1:out .6:0:sine 1:0
-  path M12 3C15 4.25 16.25 7 16.25 9.5C16.25 12.25 14.75 14.75 13.25 16H10.75C9.25 14.75 7.75 12.25 7.75 9.5C7.75 7 9 4.25 12 3z r=.5
-  path M12 16V19.5M9.75 22L12 19.5L14.25 22 line
-  ellipse 8 17 1.5 2.5 full w=0 turn=20 about=8,17
-  ellipse 16 17 1.5 2.5 full w=0 turn=-20 about=16,17
-  path M9.75 4.25C6.5 2.5 3.5 4 1.75 9.5 line
-  key turn 0:0 .1:8:sine .22:-22:out .6:0:sine 1:0 about=9.75,4.25
-  path M14.25 4.25C17.5 2.5 20.5 4 22.25 9.5 line
-  key turn 0:0 .1:-8:sine .22:22:out .6:0:sine 1:0 about=14.25,4.25
-  dot 12 6.5 1.2
-  path M8 11.25L16 11.25
-
 icon oyster in=animals tags=pearl,shell,mollusk,treasure,jewel
   motion 3000
   path M5 12.5L3.25 9.5C2.21 7.72 4 6 5.75 5.75C6 4 7.75 3 9.25 3.5C10.75 2.25 13.25 2.25 14.75 3.5C16.25 3 18 4 18.25 5.75C20 6 21.79 7.72 20.75 9.5L19 12.5z
@@ -717,17 +703,6 @@ icon mussel in=animals tags=shellfish,bivalve,seafood,blue-mussel
   key turn 0:0 .2:-8:sine .5:-8 .6:0:in 1:0 about=4.5,3.5
   path M4.5 3.5C10.5 4.5 20.25 10.5 20.25 16.75C20.25 19.75 17.5 21.5 14.25 20.75C8 19.25 3 10.5 4.5 3.5z over
   path M5 11.25C8.25 11 10.25 9.25 10.75 6.75M7.75 15.75C11.5 15.25 14.25 13 15 9.5M11.25 19.25C15 18.75 17.75 16.25 18.75 12.75 held
-
-icon razor-clam in=animals tags=jackknife,sand,burrow,shellfish
-  motion 3200
-  path M5.5 13C10.25 11 14 7.5 16.25 3L21 5.5C18.75 11 14.5 15.75 8.25 18.25z r=1.25
-  key x 0:0 .2:-.7:in .3:0:sine .5:-.7:in .6:0:sine 1:0
-  key y 0:0 .2:.6:in .3:0:sine .5:.6:in .6:0:sine 1:0
-  path M9 14.75C12.5 13 15 10.5 16.75 7.25
-  key x 0:0 .2:-.7:in .3:0:sine .5:-.7:in .6:0:sine 1:0
-  key y 0:0 .2:.6:in .3:0:sine .5:.6:in .6:0:sine 1:0
-  path M6.9 15.6C5 15.25 2.5 17 2.5 19.25 2.5 21.5 5.75 21.75 7 20.25 7.75 19.25 7.75 17.75 6.9 15.6z full w=0
-  key scale 0:1 .15:1.2:sine .3:.9:sine .45:1.2:sine .6:1:sine 1:1 about=6.9,15.6
 
 icon conch in=animals tags=seashell,horn,queen-conch,beach,trumpet
   motion 2800

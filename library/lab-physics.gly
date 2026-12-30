@@ -488,16 +488,6 @@ icon osmosis in=science tags=membrane,concentration,diffusion,solvent,permeable
   dot 17.75 14.75 1.1
   key y 0:0 .5:-.8 1:0 ease=sine
 
-icon crystal-growing in=science tags=crystallization,seed,thread,supersaturated,experiment
-  motion 3400
-  path M3.75 5.5V19A2.75 2.75 0 0 0 6.5 21.75H17.5A2.75 2.75 0 0 0 20.25 19V5.5 line held
-  line 2.5 2.25 21.5 2.25 w=1.75 held
-  line 12 2.25 12 8.5 held
-  path M8.75 8H15.25L18 11.75L12 19.5L6 11.75z full r=.2 w=0
-  key scale 0:1 .1:.3:in .7:1:out 1:1 about=12,8
-  path M6 11.75H18 cut w=.8
-  key scale 0:1 .1:.3:in .7:1:out 1:1 about=12,8
-
 icon foam-eruption in=science tags=elephant-toothpaste,peroxide,overflow,experiment,catalyst
   motion 2600
   path M10 10.25v3.25L6.25 19.4a1.25 1.25 0 0 0 1 1.85h9.5a1.25 1.25 0 0 0 1-1.85L14 13.5v-3.25z
@@ -775,15 +765,6 @@ icon atomic-nucleus in=science tags=protons,neutrons,alpha-particle,nuclear,heli
   circle 7.9 9.6 2 full w=0
   play vibrate by=.45 delay=.91
 
-icon p-orbital in=science tags=electron-cloud,quantum,dumbbell,lobes,chemistry
-  motion 3000
-  path M12 12C8.5 6.5 2 6.5 2 12S8.5 17.5 12 12z
-  play pulse by=.85 about=12,12
-  path M12 12C15.5 6.5 22 6.5 22 12S15.5 17.5 12 12z full w=.5
-  play pulse by=.85 about=12,12 delay=.5
-  line 12 2 12 22 held
-  line 8.5 18.5 15.5 5.5 w=.75 held
-
 icon bohr-model in=science tags=electron-shells,atom,nucleus,orbit,chemistry
   motion 4000
   circle 12 12 9.25 line
@@ -906,14 +887,6 @@ icon particle-accelerator in=science tags=synchrotron,collider,ring,beamline,cyc
   play spin about=12,12
   dot 12 15.75 1.25
   play spin about=12,12
-
-icon cloud-chamber in=science tags=particle-track,cosmic-ray,detector,vapour-trail,spiral
-  motion 3000
-  rect 1.75 3 20.5 18 2 held
-  path M5 17.5C8.25 15.25 9.75 11 9 6.5 w=1.1
-  key draw 0:1 .1:1 .12:0:hold .3:1:out 1:1
-  path M9.25 17.75C14 17.5 19.75 15 19.25 9.75C18.75 5.5 12.75 5.75 13 9.75C13.25 12 15.75 12 16.1 10.25 w=1.1
-  key draw 0:1 .3:1 .32:0:hold .6:1:out 1:1
 
 icon geiger-counter in=science tags=radiation-detector,dosimeter,counter,radioactive,meter
   motion 1600
@@ -1046,17 +1019,6 @@ icon polarizer in=science tags=polarized-light,filter,optics,glare,wave-plate
   key turn 0:0 .15:0 .4:90 .6:90 .85:180 1:180 ease=sine about=12,12
   line 16.25 6.5 16.25 17.5
   key turn 0:0 .15:0 .4:90 .6:90 .85:180 1:180 ease=sine about=12,12
-
-icon burning-glass in=science tags=magnifier,focus-sunlight,fire-starter,lens,ignite
-  motion 2000
-  dot 5 5 2 held
-  line 5 1.55 5 1.15 line about=5,5 repeat=8 held
-  ellipse 11.75 11 5.5 2.5 turn=-45 held
-  line 15.6 7.1 21 1.75 w=2 held
-  path M18.25 12C19.25 14.75 22.5 16 22.5 19.25C22.5 21.5 20.75 22.75 18.25 22.75S14 21.5 14 19.25C14 17.5 15 16.75 15.5 15.5C16 16 16.5 16.75 16.75 17.25C18 15.75 18.5 14 18.25 12z full w=0
-  play flicker
-  path M18.25 17.25C19 18.25 19.6 18.75 19.6 19.75S19.1 21 18.25 21S16.9 20.75 16.9 19.75S17.75 18.25 18.25 17.25z hole
-  play flicker
 
 icon pencil-in-water in=science tags=refraction,glass,optical-illusion,bent,experiment fit=auto
   motion 3000
@@ -1243,17 +1205,6 @@ icon triple-beam-balance in=science tags=weighing,mass,lab-scale,rider,measure f
   line 2.75 21.25 21.25 21.25 w=1.35 held
   line 5.5 17 5.5 21.25 held
   line 20.5 13.75 22.75 13.75 held
-
-icon analytical-balance in=science tags=digital-scale,weighing,precision,lab-scale,draft-shield
-  motion 2800
-  path M4 15.5V3.25A1.5 1.5 0 0 1 5.5 1.75H18.5A1.5 1.5 0 0 1 20 3.25V15.5 line held
-  path M2 15.5H22V21A1.25 1.25 0 0 1 20.75 22.25H3.25A1.25 1.25 0 0 1 2 21z body held
-  path M10.25 5.5H13.75V7L14.75 11H9.25L10.25 7z full r=.3 w=0
-  key y 0:0 .1:-2:out .25:-2 .4:0:in 1:0
-  line 7.75 12.25 16.25 12.25
-  line 12 12.25 12 15.5
-  path M5.75 18.9H8M10.9 18.9H13.1M16 18.9H18.25 w=1.6
-  key fade 0:1 .25:1 .3:.3 .4:1:hold .45:.3 .55:1:hold 1:1
 
 icon dial-indicator in=science tags=gauge,precision,runout,machinist,measure fit=auto
   motion 2600
@@ -1477,16 +1428,6 @@ icon ohms-law in=science tags=voltage,current,resistance,triangle,formula
   key scale 0:1 .28:1 .36:1.25 .5:1 1:1 ease=sine about=7.75,17
   path M15.1 18.75V15.25h1.4a1.1 1.1 0 0 1 0 2.2H15.1M16.4 17.45l1.2 1.3 cut w=.75
   key scale 0:1 .56:1 .64:1.2 .78:1 1:1 ease=sine about=16.25,17
-
-icon cathode-ray-tube in=science tags=crt,electron-beam,vacuum-tube,deflection,screen
-  motion 2200
-  path M4 9.75H9.5L17 3C20.5 3.5 22 7.5 22 12S20.5 20.5 17 21L9.5 14.25H4z body r=.4 held
-  line 1 10.75 4 10.75 line w=1.1 held
-  line 1 13.25 4 13.25 line w=1.1 held
-  line 6.5 12 18.5 8.5 w=1.1
-  key turn 0:0 .25:26 .5:0 .75:26 1:0 about=6.5,12
-  dot 18.5 8.5 1.3
-  key turn 0:0 .25:26 .5:0 .75:26 1:0 about=6.5,12
 
 icon phase-diagram in=science tags=triple-point,solid-liquid-gas,pressure,temperature,thermodynamics
   motion 3400

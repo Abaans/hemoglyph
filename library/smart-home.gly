@@ -1392,19 +1392,3 @@ icon double-socket in=home tags=twin,outlet,wall,power,duplex fit=auto
   key scale 0:1 .16:.5:in .24:.6:sine .55:.6 .68:1.2:out .78:1:sine 1:1
   dot 17.8 12 .75
   key scale 0:1 .16:.5:in .24:.6:sine .55:.6 .68:1.2:out .78:1:sine 1:1
-
-icon pop-up-socket in=home tags=worktop,kitchen,outlet,tower,desk fit=auto
-  motion 2600
-  rect 3.5 4.5 8.5 13 .5 inside=0,0,24,17.5
-  key y 0:0 .15:0 .35:10:sine .5:10 .75:0:sine 1:0
-  rect 2 1.75 11.5 3 1 full w=0
-  key y 0:0 .15:0 .35:10:sine .5:10 .75:0:sine 1:0
-  line 6.4 9.25 6.4 12.75 inside=0,0,24,16.7
-  key y 0:0 .15:0 .35:10:sine .5:10 .75:0:sine 1:0
-  line 9.1 9.25 9.1 12.75 inside=0,0,24,16.7
-  key y 0:0 .15:0 .35:10:sine .5:10 .75:0:sine 1:0
-  path M14.5 8.25H17A2.75 2.75 0 0 1 17 13.75H14.5z full r=.3 w=0
-  key x 0:0 .1:2 .85:2 1:0
-  path M19 11H20.75V17.5 line
-  key x 0:0 .1:2 .85:2 1:0
-  path M1.75 17.5H22.25V22H1.75z r=.75 held

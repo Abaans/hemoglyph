@@ -303,27 +303,6 @@ icon wind-pump in=nature tags=windmill,ranch,water-pump,farm,prairie fit=auto
   play spin about=10.5,8
   dot 10.5 8 1.5
 
-icon ox-yoke in=nature tags=oxen,plough,harness,cattle,team
-  motion 2800
-  rect 1 6.75 22 2.75 1.25 full w=0 held
-  path M3 11H9C9 13.75 8.25 16 8.5 18.25C8.75 20.5 7.75 21.75 6 21.75S3.25 20.5 3.5 18.25C3.75 16 3 13.75 3 11z full w=0
-  play sway by=3 about=6,8
-  path M15 11H21C21 13.75 20.25 16 20.5 18.25C20.75 20.5 19.75 21.75 18 21.75S15.25 20.5 15.5 18.25C15.75 16 15 13.75 15 11z full w=0
-  play sway by=-3 about=18,8
-  path M3.5 12L1.5 14M8.5 12L10.5 14 line
-  play sway by=3 about=6,8
-  path M15.5 12L13.5 14M20.5 12L22.5 14 line
-  play sway by=-3 about=18,8
-  path M4.75 7.25C2.5 6.75 1.75 4.25 3 1.75M7.25 7.25C9.5 6.75 10.25 4.25 9 1.75M16.75 7.25C14.5 6.75 13.75 4.25 15 1.75M19.25 7.25C21.5 6.75 22.25 4.25 21 1.75 line held
-  dot 4.9 14 .7 hole
-  play sway by=3 about=6,8
-  dot 7.1 14 .7 hole
-  play sway by=3 about=6,8
-  dot 16.9 14 .7 hole
-  play sway by=-3 about=18,8
-  dot 19.1 14 .7 hole
-  play sway by=-3 about=18,8
-
 icon fruit-press in=nature tags=cider,wine-press,grapes,juice,apple
   motion 3200
   path M4.5 9.75L5.25 17H18.75L19.5 9.75z r=.5 held

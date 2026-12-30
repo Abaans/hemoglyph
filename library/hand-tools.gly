@@ -324,30 +324,6 @@ icon speed-square in=tools tags=rafter,triangle,roofing,carpenter
   line 4.5 3.75 4.5 20.25 w=2
   path M9.5 16.25V12.75L13 16.25z full r=.4 w=.6
 
-icon marking-gauge in=tools tags=scribe,woodwork,joinery,line fit=auto
-  motion 2600
-  rect 1.75 5.5 20.5 4 .5
-  key x 0:0 .15:0 .45:1:sine .75:0:sine 1:0
-  path M2.75 9.5H5.75L4.25 15.5z full r=.2 w=0
-  key x 0:0 .15:0 .45:1:sine .75:0:sine 1:0
-  rect 10.75 2.75 5 13 1.25 full over w=0 held
-  dot 13.25 7.5 1 cut held
-  path M1.75 17.5H9.25V22.25H1.75z r=.4 held
-
-icon micrometer in=tools tags=gauge,precision,thickness,machinist fit=auto
-  motion 2400
-  path M3.75 7.25V13.5A3.5 3.5 0 0 0 10.75 13.5V9.25 line w=2 held
-  line 3.75 7.25 5.25 7.25 line w=1.8 held
-  path M10.75 5.25H15V9.25H10.75z held
-  line 7.5 7.25 10.75 7.25 line w=1.8
-  key x 0:0 .15:0 .5:.6:sine 1:0:sine
-  rect 15 3.5 6.25 7.5 .75 full w=0
-  key x 0:0 .15:0 .5:.6:sine 1:0:sine
-  line 16.9 5.5 16.9 9 cut w=.7
-  key x 0:0 .15:0 .5:.6:sine 1:0:sine
-  line 19.4 5.5 19.4 9 cut w=.7
-  key x 0:0 .15:0 .5:.6:sine 1:0:sine
-
 icon dial-gauge in=tools tags=indicator,runout,precision,machinist
   motion 2600
   circle 12 9.5 6.75
@@ -611,18 +587,6 @@ icon sandpaper in=tools tags=abrasive,grit,smooth,sheet fit=auto
   key x 0:0 .2:-1 .5:1 .75:0 1:0 ease=sine
   path M12 21.5V15A1.5 1.5 0 0 1 13.5 13.5H20z over r=.4
   key x 0:0 .2:-1 .5:1 .75:0 1:0 ease=sine
-
-icon sanding-block in=tools tags=abrasive,smooth,dust,hand-sander
-  motion 1600
-  path M7 7.5V5.75A4 4 0 0 1 11 1.75H13A4 4 0 0 1 17 5.75V7.5z full w=0
-  key x 0:0 .2:-1 .5:1 .75:0 1:0 ease=sine
-  rect 3 7.5 18 5.5 .75
-  key x 0:0 .2:-1 .5:1 .75:0 1:0 ease=sine
-  path M2.25 13H21.75V17H2.25z full w=0
-  key x 0:0 .2:-1 .5:1 .75:0 1:0 ease=sine
-  dot 4.5 15 .55 cut repeat=6 step=3,0
-  key x 0:0 .2:-1 .5:1 .75:0 1:0 ease=sine
-  rect 1.75 19.25 20.5 3 .5 full w=0 held
 
 icon wood-glue in=tools tags=adhesive,bottle,carpenter,pva fit=auto
   motion 2200
@@ -1108,14 +1072,6 @@ icon hot-glue-gun in=tools tags=craft,glue-stick,adhesive,diy
   path M3.5 12.75C4.5 14 5 14.75 5 15.5A1.5 1.5 0 0 1 2 15.5C2 14.75 2.5 14 3.5 12.75z full w=.5
   play drip by=4
   path M9.5 11C9.5 13 10 14 12.75 14 line
-
-icon suction-lifter in=tools tags=glass,vacuum-cup,carry,glazier
-  motion 2400
-  key y 0:0 .15:.5 .45:-1 .65:-1 .9:0 1:0 ease=sine
-  rect 1.75 1.75 20.5 20.5 1
-  path M9.6 10.8H14.4A3.4 3.4 0 1 1 14.4 13.2H9.6A3.4 3.4 0 1 1 9.6 10.8z full w=0
-  line 4.75 6.75 7.25 4.5
-  line 16.75 19.5 19.25 17.25
 
 icon nails in=tools tags=fasteners,hardware,pins,brads
   motion 2200

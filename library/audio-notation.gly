@@ -306,20 +306,6 @@ icon first-ending in=music tags=volta,bracket,repeat,notation,prima-volta
   line 2.75 16 21.25 16 held
   line 2.75 20.5 21.25 20.5 held
 
-icon gregorian-chant in=music tags=neumes,plainsong,church,medieval,square-notes
-  motion 2600
-  path M8 1.5C3.75 1.75 2.25 5 2.25 9C2.25 11.5 2 13 1.5 15V22.25H14.5V15C14 13 13.75 11.5 13.75 9C13.75 5 12.25 1.75 8 1.5z full r=.6 w=0 held
-  ellipse 8 8.5 3.5 4.25 hole held
-  ellipse 8 9.75 1.2 1.5 body full w=0
-  key tall 0:1 .2:.5:sine .4:1.1:sine .6:.5:sine .8:1:sine 1:1 about=8,9.75
-  path M4 17.5L8 18.5L12 17.5M8 18.5V22.25 cut w=.8 held
-  path M18 10.5V4.5M22 8V2 line w=.7
-  key y 0:0 .25:-.5:sine .5:.5:sine .75:-.25:sine 1:0:sine
-  rect 15.5 8.5 3 3 full w=0
-  key y 0:0 .25:-.5:sine .5:.5:sine .75:-.25:sine 1:0:sine
-  rect 19.5 6 3 3 full w=0
-  key y 0:0 .25:-.5:sine .5:.5:sine .75:-.25:sine 1:0:sine
-
 icon octave-up in=music tags=ottava,8va,higher,notation,transpose
   motion 1800
   circle 6.25 6.25 2 line
@@ -357,15 +343,6 @@ icon forte in=music tags=loud,dynamics,strong,notation,f
   line 7.5 10 17 10 w=1.15
   dot 17.25 5.5 1.5
   dot 6 19.25 1.5
-
-icon piano-dynamic in=music tags=soft,quiet,dynamics,notation,p
-  motion 2400
-  path M3.5 9.25L5 8.5L2.75 18M1.5 18H4.5M4.75 10C6 8.25 8.5 8.25 8.25 11C8 13.5 5.5 15 3.75 13.75
-  key scale 0:1 .15:.88:sine .4:1:sine 1:1 about=5,13
-  path M16 8L10.5 11.75L16 15.5 r=.3
-  key wide 0:1 .15:.3:sine .55:1:out 1:1 about=10.5,11.75
-  path M22.5 5.25C20.75 4 19.75 5.75 19.5 8L18.5 15.5C18.25 17.75 17.5 18.75 16 18M17.75 9.25H21.75
-  key scale 0:1 .4:1 .6:1.12:out .8:1:sine 1:1 about=19.5,11.75
 
 icon sforzando in=music tags=sfz,sudden-accent,dynamics,forced,notation
   motion 1500

@@ -316,21 +316,6 @@ icon upright-piano in=music tags=keyboard,parlour,saloon,practice,instrument fit
   use sign-note at=18.5,-17
   play rise by=1,-1.5
 
-icon piano-pedals in=music tags=sustain,damper,soft-pedal,sostenuto,foot fit=auto
-  motion 2000
-  path M-4-4V8M28-4V8 line held
-  path M-4-4H28V3H-4z r=.75 held
-  path M2.5-4V-.5M8-4V-.5M16-4V-.5M21.5-4V-.5 line only=outline,duo w=1.4 held
-  path M2.5-4V3M12-4V3M21.5-4V3 cut only=filled held
-  path M-4 8H28 line w=1.6 held
-  path M1 8V12.5C-1.75 15-1.25 20.5 1.5 20.5S4.75 15 2 12.5V8z full r=.3 w=.5 held
-  path M11.5 8V12.5C8.75 15 9.25 20.5 12 20.5S15.25 15 12.5 12.5V8z full r=.3 w=.5 held
-  path M22.5 8V12 line w=1.5 held
-  path M18.5 27V17.5C18.5 13.5 20 11.5 22.5 11.5S26.5 13.5 26.5 17.5V27A4 3 0 0 1 18.5 27z r=.5
-  key y 0:0 .2:.9:sine .55:.9 .75:0:sine 1:0
-  path M18.5 22.5H26.5 cut
-  key y 0:0 .2:.9:sine .55:.9 .75:0:sine 1:0
-
 icon piano-bench in=music tags=stool,seat,tufted,keyboard,pianist fit=auto
   motion 2400
   rect 2.75 7 18.5 6.5 2
@@ -1050,22 +1035,6 @@ icon glass-harp in=music tags=wine-glasses,rim,water,crystal,ringing fit=auto
   line 16 3 17.25 6.75 line w=1.6
   key x 0:0 .25:3:sine .75:-3:sine 1:0:sine
 
-icon theremin in=music tags=electronic,antenna,no-touch,eerie,sci-fi fit=auto
-  motion 2400
-  circle 10 -2 2.7 full w=0 held
-  path M10 3.5V11 line w=2.6 held
-  path M9 4.5L4 8.5.5 7 line r=.6 w=1.3
-  key y 0:0 .3:-1:sine .6:.5:sine 1:0:sine
-  path M11 4.5L15.5 8 19 5 line r=.6 w=1.3
-  key x 0:0 .25:-1:sine .5:.5:sine .75:-1:sine 1:0:sine
-  rect 2 12 17 6 1.25 body held
-  path M6.5 15H6.51M13 15H13.01 cut w=1.2 held
-  path M10.5 18V27M5.5 27H15.5 line held
-  path M19 15H23.5V-3 line r=1 held
-  path M2 13.5H-3A1.75 1.75 0 0 0-3 17H2 line held
-  use sign-note at=16,-13
-  play rise by=1,-1.5
-
 icon dhol in=music tags=bhangra,punjab,barrel-drum,india,dholak fit=auto
   motion 1500
   path M3.75 9C8.5 6 13.5 6 18.25 9V18C13.5 21 8.5 21 3.75 18z only=outline,duo turn=-18 about=11,13.5 held
@@ -1251,23 +1220,6 @@ icon capo in=music tags=guitar,clamp,key-change,fret,neck fit=auto
   line 7.5 20.5 16.5 20.5 held
   poly 3.5 11 19 11 23 20 20.5 21 17.75 14.75 3.5 14.75 full over r=.75
   key y 0:0 .2:-3.5:sine .5:-3.5 .75:0:sine 1:0
-
-icon guitar-pickup in=music tags=humbucker,single-coil,magnet,electric,pole-piece fit=auto
-  motion 1500
-  rect -4 7.5 32 10 3.5 held
-  path M1-3V7.5M5.4-3V7.5M9.8-3V7.5M14.2-3V7.5M18.6-3V7.5M23-3V7.5 line w=.9 held
-  path M1 17.5V28M5.4 17.5V28M9.8 17.5V28M14.2 17.5V28M18.6 17.5V28M23 17.5V28 line w=.9 held
-  path M1 12.5H1.01M5.4 12.5H5.41M9.8 12.5H9.81M14.2 12.5H14.21M18.6 12.5H18.61M23 12.5H23.01 cut w=1.4
-  key fade 0:1 .1:.3:out .4:1 1:1
-
-icon violin-bridge in=music tags=strings,luthier,cello,maple,support fit=auto
-  motion 1600
-  path M2 21.5V19.5C4 19 4.5 17 3.5 15 2 12 2 9.5 2.5 7 8 4 16 4 21.5 7 22 9.5 22 12 20.5 15 19.5 17 20 19 22 19.5V21.5H15.5V19.5C15.5 17 14 16.5 12 16.5S8.5 17 8.5 19.5V21.5z full r=.5 w=.5 held
-  path M12 13.5C10 12 9.25 11 9.25 9.9 9.25 8.5 11.25 8.3 12 9.6 12.75 8.3 14.75 8.5 14.75 9.9 14.75 11 14 12 12 13.5z hole w=0 held
-  path M5.5 5.75V-4M9.85 4.9V-4M14.15 4.9V-4M18.5 5.75V-4 line
-  play vibrate by=.5
-  path M-3 21.75H27 line held
-  path M-3 9C-5.5 9.5-5.5 13-3.5 14.5S-1.5 19-4.5 19M27 9C29.5 9.5 29.5 13 27.5 14.5S25.5 19 28.5 19 line held
 
 icon keyboard-stand in=music tags=synth,x-stand,stage-piano,gig,digital-piano fit=auto
   motion 1600

@@ -1050,18 +1050,6 @@ icon billiard-cue in=sport tags=pool-cue,snooker,stick,shot,cue-ball
   key x 0:0 .25:.6:sine .38:-.3:in .6:0:sine 1:0
   key y 0:0 .25:-.6:sine .38:.3:in .6:0:sine 1:0
 
-icon cue-chalk in=sport tags=chalk,pool,snooker,billiards,cube fit=auto
-  motion 2200
-  path M1.75 14L8.5 11 15.25 14V19.5L8.5 22.5 1.75 19.5z r=.75 held
-  path M1.75 14L8.5 17 15.25 14M8.5 17V22.5 only=outline,duo held
-  path M3.5 14.75L8.5 17 13.5 14.75M8.5 17V22.5 cut only=filled held
-  path M7.5 12L7.75 9.5 16.5 0 19 2 10 11.6z full over r=.3 w=0
-  key turn 0:0 .15:7:sine .3:-5:sine .45:6:sine .6:0:sine 1:0 about=8.25,13
-  line 8.75 7.75 11.25 9.85 cut w=.8
-  key turn 0:0 .15:7:sine .3:-5:sine .45:6:sine .6:0:sine 1:0 about=8.25,13
-  circle 18.5 17.75 4.5 full over w=0 held
-  circle 17.4 16.4 1.3 cut full w=0 held
-
 icon dartboard in=sport tags=darts,bullseye,pub,oche,target fit=auto
   motion 2200
   circle 11 13 9 held

@@ -233,36 +233,6 @@ icon money-tree in=finance tags=wealth,growth,riches,income,dollar
   play sway by=3 about=12,21.25
   line 7.5 21.25 16.5 21.25 line
 
-icon money-counter in=finance tags=bill-counter,counting-machine,cash,banknotes,bank
-  motion 2600
-  rect 4.5 1.5 15 10 1 line
-  key y 0:0 .3:1:sine .5:0:sine .75:1:sine 1:0:sine
-  path M13.75 9.9C13.4 9.4 12.8 9.1 12 9.1C10.8 9.1 10 9.7 10 10.5C10 12.4 14 11.6 14 13.5C14 14.3 13.2 14.9 12 14.9C11.2 14.9 10.6 14.6 10.25 14.1 w=.85 at=0,-6
-  key y 0:0 .3:1:sine .5:0:sine .75:1:sine 1:0:sine
-  dot 7.25 6 .7
-  key y 0:0 .3:1:sine .5:0:sine .75:1:sine 1:0:sine
-  dot 16.75 6 .7
-  key y 0:0 .3:1:sine .5:0:sine .75:1:sine 1:0:sine
-  rect 1.75 11.5 20.5 7 1.5 full w=0 held
-  path M7.5 13.5V16.5M10.5 13.5H13V16.5H10.5zM15.75 13.5H18.25V16.5H15.75z cut w=.6 held
-  path M4.5 20.25V22.25H19.5V20.25 line held
-
-icon counterfeit-check in=finance tags=fake-money,magnifier,verify,forgery,banknote
-  motion 3000
-  rect 1.25 2.75 21.5 12.5 1.5 full w=0 held
-  circle 8.5 9 4 cut full w=0 held
-  dot 8.5 7.75 1.4 body held
-  path M6 11.5C6.25 9.75 7.25 9.5 8.5 9.5S10.75 9.75 11 11.5z body full w=0 held
-  path M18.25 5.5H20.5M3.25 5.5V5.6 cut w=.8 held
-  circle 16.5 15.75 4.5 line over
-  key x 0:0 .2:-1.5:sine .4:0:sine 1:0
-  key y 0:0 .2:-1:sine .4:0:sine 1:0
-  line 19.75 19 22.5 21.75 line
-  key x 0:0 .2:-1.5:sine .4:0:sine 1:0
-  key y 0:0 .2:-1:sine .4:0:sine 1:0
-  path M15 14.25L18 17.25M18 14.25L15 17.25 line w=.9
-  key scale 0:1 .4:1 .5:1.25:out .65:1:sine 1:1 about=16.5,15.75
-
 icon hand-cash in=finance tags=pay,give-money,banknote,cash-payment,tip
   motion 1900
   rect 6.5 3.5 14.75 8.25 1.75

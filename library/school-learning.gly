@@ -974,18 +974,6 @@ icon paper-airplane in=education tags=dart,fold,fly,origami,loop
   path M10.5 12.75C9 15 6.75 16 5 15.25S3.5 11.75 5.5 11.5s3 2 2.25 4.5S5 20.75 2.75 21.25 line
   key draw 0:1 .1:1 .35:2:in .36:0:hold .7:1:out 1:1
 
-icon paper-bag-puppet in=education tags=craft,hand-puppet,kids,brown-bag,face
-  motion 2000
-  path M5 9V18.5H19V9 body r=.5 held
-  path M8 11.5H16V12A4 4 0 0 1 8 12z full w=0 held
-  rect 5 1.75 14 9.25 .5 over
-  key tall 0:1 .15:1 .25:.88:sine .35:1:sine .45:.88:sine .55:1:sine 1:1 about=12,1.75
-  dot 9 6.5 1.75
-  key tall 0:1 .15:1 .25:.88:sine .35:1:sine .45:.88:sine .55:1:sine 1:1 about=12,1.75
-  dot 15 6.5 1.75
-  key tall 0:1 .15:1 .25:.88:sine .35:1:sine .45:.88:sine .55:1:sine 1:1 about=12,1.75
-  path M8.5 18.5H15.5V22.75H8.5z full w=0 held
-
 icon googly-eyes in=education tags=craft,wiggle-eyes,funny,kids,sticker
   motion 2000
   circle 6.75 12 4.25

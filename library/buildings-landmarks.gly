@@ -105,15 +105,6 @@ icon twin-towers-bridge in=places tags=kuala-lumpur,malaysia,skybridge,skyscrape
   key x 0:0 .12:0 .45:2.5:sine .6:2.5 .93:0:sine 1:0
   line 2.25 21.25 21.75 21.25 line
 
-icon three-tower-hotel in=places tags=singapore,marina,three-towers,infinity-pool,resort fit=auto
-  motion 3000
-  path M1.25 2.25H22.75C22 4.75 20.5 6 18 6H5.5C3 6 1.75 4.5 1.25 2.25z full r=.3 w=.3 held
-  path M3.75 7.25H7.5L8.25 18H3zM10.25 7.25H13.75L14.25 18H9.75zM16.5 7.25H20.25L21 18H15.75z full w=0 held
-  path M5.6 9.75V15.5M12 9.75V15.5M18.4 9.75V15.5 cut
-  play blink during=.1,.7
-  path M1.5 21C3 19.75 4.75 19.75 6.25 21S9.5 22.25 11 21S14.25 19.75 15.75 21S19 22.25 22.5 20.75 line
-  key x 0:0 .25:.6:sine .75:-.6:sine 1:0:sine
-
 icon observation-tower in=places tags=seattle,lookout,viewpoint,saucer,landmark fit=auto
   motion 3000
   path M12 .75V4 line held

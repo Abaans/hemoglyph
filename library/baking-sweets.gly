@@ -838,21 +838,6 @@ icon pastry-blender in=food tags=dough-cutter,butter,wires,pie-crust,tool fit=au
   path M8 5.5V14.5C8 17.5 9.5 19.5 12 21.25 14.5 19.5 16 17.5 16 14.5V5.5 line
   line 12 5.5 12 21.25 line
 
-icon dough-scraper in=food tags=bench-knife,cutter,baker,blade,bread fit=auto
-  motion 2000
-  rect 1.75 2 13.5 4 2 full w=0
-  key y 0:0 .25:1.75:in .5:0 1:0
-  path M2.75 6H14.25V18H2.75z r=.5
-  key y 0:0 .25:1.75:in .5:0 1:0
-  line 5.75 15.25 5.75 18
-  key y 0:0 .25:1.75:in .5:0 1:0
-  line 8.5 14.25 8.5 18
-  key y 0:0 .25:1.75:in .5:0 1:0
-  line 11.25 15.25 11.25 18
-  key y 0:0 .25:1.75:in .5:0 1:0
-  path M16.5 21.25C16.5 16.5 17.5 14 19.25 14S22 16.5 22 21.25z full r=.4
-  line 1.75 21.25 22.25 21.25 line
-
 icon flour-sifter in=food tags=sieve,crank,baking,sugar,strainer fit=auto
   motion 1400
   path M3.5 4h11.5v8.5a1.75 1.75 0 0 1-1.75 1.75H5.25A1.75 1.75 0 0 1 3.5 12.5z held
@@ -1047,22 +1032,6 @@ icon chewing-gum in=food tags=stick,bubblegum,mint,wrapper,foil fit=auto
   key y 0:0 .3:-.85:out .6:-.85 .85:0:sine 1:0
   path M7.25 10l1.6 1.5 1.55-1.5 1.6 1.5 1.6-1.5 1.55 1.5 1.6-1.5V23.5H7.25z over r=.4 turn=35 apart
   line 7.25 18.5 16.75 18.5 turn=35
-
-icon popsicle-mold in=food tags=ice-lolly,tray,freezer,homemade,maker fit=auto
-  motion 2600
-  rect 1.75 2.5 20.5 14.5 2
-  path M4.75 14V8a1.75 1.75 0 0 1 3.5 0v6z full w=0
-  key y 0:0 .15:-.9:out .3:0:in 1:0
-  path M10.25 14V8a1.75 1.75 0 0 1 3.5 0v6z full w=0
-  key y 0:0 .15:-.9:out .3:0:in 1:0 delay=.12
-  path M15.75 14V8a1.75 1.75 0 0 1 3.5 0v6z full w=0
-  key y 0:0 .15:-.9:out .3:0:in 1:0 delay=.24
-  line 6.5 17 6.5 21.5 line w=1.4
-  key y 0:0 .15:-.9:out .3:0:in 1:0
-  line 12 17 12 21.5 line w=1.4
-  key y 0:0 .15:-.9:out .3:0:in 1:0 delay=.12
-  line 17.5 17 17.5 21.5 line w=1.4
-  key y 0:0 .15:-.9:out .3:0:in 1:0 delay=.24
 
 icon heart-lollipop in=food tags=candy,valentine,love,sucker,sweet fit=auto
   motion 1600

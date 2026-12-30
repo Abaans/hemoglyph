@@ -539,15 +539,6 @@ icon astronomical-clock in=time tags=zodiac,prague,planets,medieval,sky-clock
   path M10.6 17A2.9 2.9 0 1 1 7 13.4A2.5 2.5 0 0 0 10.6 17z full w=0
   play spin about=12,12
 
-icon vertical-sundial in=time tags=wall-sundial,shadow,church,gnomon,hours
-  motion 4000
-  rect 2.25 8.75 19.5 13.5 1.5 held
-  path M12 11.25L5 13.5M12 11.25L6.25 19.25M12 11.25L17.75 19.25M12 11.25L19 13.5 w=.7 held
-  path M10.75 11H13.25L12 20z full r=.2 w=0
-  key turn 0:0 .45:-25:sine .85:0:sine 1:0 about=12,11
-  star 17 4 3.4 2 8 full w=0
-  key x 0:0 .45:-10:sine .85:0:sine 1:0
-
 icon flower-clock in=time tags=floral,garden,park,petals,spring
   motion 3400
   path M17.5 12A3 3 0 1 1 14.75 16.76 3 3 0 1 1 9.25 16.76 3 3 0 1 1 6.5 12 3 3 0 1 1 9.25 7.24 3 3 0 1 1 14.75 7.24 3 3 0 1 1 17.5 12z
