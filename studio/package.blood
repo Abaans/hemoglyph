@@ -1,7 +1,7 @@
 /// Hemoglyph Studio: the visual editor, a native window over the same engine and files.
 Package {
     name: "hemoglyph.studio"
-    version: "0.7.0"
+    version: "0.7.1"
     entry: "hemoglyph.studio.main"
     caps: [.Env, .Fs, .Scheduler]
     deps: [

@@ -27,10 +27,10 @@ Lock {
     LockedDep {
       name: "liquid"
       url: "https://github.com/Abaans/liquid-blood.git"
-      version: "0.1.0"
-      ref: "refs/tags/v0.1.0"
-      commit: "25f7041bac1049c1f9d7a011ea19865f2a655528"
-      hash: "blake3:a359aa623315d863c85cc9a950d5e756c5066eb3898e7e502ca0292b3701c961"
+      version: "0.1.1"
+      ref: "refs/tags/v0.1.1"
+      commit: "1865e145d28b0a5d99c8bdddfbd1d8c829b1e1a4"
+      hash: "blake3:4497d33cf88bebef7c7c8190bbb22480ef1c841b51492a4a5e9dafa38bccce19"
       path: "glass"
       caps: [.Scheduler]
     }

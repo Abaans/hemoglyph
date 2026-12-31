@@ -17,6 +17,44 @@ test "a plain solid is seen twice, a busy one or a small one once" {
     assert panes(COIN, 96, Coat {}).len() == 4
 }
 
+test "only one plain shape is copied, never parts that already overlap" {
+    // A card with a badge.
+    assert panes("icon a in=b tags=c\n  rect 3 3 15 15 2\n  circle 18 18 3\n", 96).len() == 2
+    // A cup with a handle over its edge: the cup, and the handle.
+    assert panes("icon a in=b tags=c\n  rect 3 5 13 13 2\n  line 14 11 21 11\n", 96).len() == 2
+    // Too small to be more than a part.
+    assert panes("icon a in=b tags=c\n  circle 12 12 4\n", 96).len() == 1
+    // Many signs on one card.
+    let signs = ""
+    for y in 0..3u64 { for x in 0..3u64 { signs.push("  line ${7 + x * 4} ${8 + y * 4} ${8 + x * 4} ${8 + y * 4}\n") } }
+    assert panes("icon a in=b tags=c\n  rect 3 3 18 18 3\n$signs", 96).len() == 2
+    assert panes("icon a in=b tags=c\n  rect 3 3 18 18 3\n  line 8 12 16 12\n", 96).len() == 3
+}
+
+test "the edge of the sheet below bends near the rim" {
+    let p = panes(COIN, 96)
+    let below = p[0]
+    let main = p[1]
+    // It reaches past its round edge, and lets most of what is under it through.
+    assert main.bend > main.bevel && main.hide < 0.2
+    // Without the bend the picture is another one, and by a lot.
+    let l = library(COIN)
+    let s = liquid.Scene {}
+    let n = lay(mut s, l, l.icons[0], 1.5, .None, 96, Coat { tile: false })
+    s.view = view(24.0, 96, Coat { tile: false }, n)
+    let bent = Vec.filled<u8>(96 * 4, 0)
+    let flat = Vec.filled<u8>(96 * 4, 0)
+    let most: u8 = 0
+    for y in 0..96u64 {
+        s.panes[1].bend = main.bend
+        s.row(y, mut bent)
+        s.panes[1].bend = 0.0
+        s.row(y, mut flat)
+        for i in 0..96 * 4u64 { most = std.num.max(most, if bent[i] > flat[i] { bent[i] - flat[i] } else { flat[i] - bent[i] }) }
+    }
+    assert most > 60 && below.present > 0.9
+}
+
 test "a moving icon keeps the sheets it has at rest" {
     // Halfway it is squeezed to a sliver, as a coin on its edge. That outline alone would not count as plain.
     let l = library("icon a in=b tags=c\n  motion 1800\n  key wide 0:1 .5:.06 1:1 about=12,12\n  circle 12 12 9.25\n")
