@@ -1,4 +1,4 @@
-<p align="center"><a href="https://abaans.github.io/hemoglyph/"><picture>
+<p align="center"><a href="https://hemoglyph.abaans.dev/"><picture>
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/images/hero-light.png">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/hero.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/hero-light.webp">
@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/Abaans/hemoglyph/releases/latest"><b>Download</b></a> ·
-  <a href="https://abaans.github.io/hemoglyph/">Website</a> ·
+  <a href="https://hemoglyph.abaans.dev/">Website</a> ·
   <a href="docs/guide.md">Guide</a> ·
   <a href="skills/hemoglyph/SKILL.md">Agent skill</a> ·
   <a href="docs/benchmark.md">Benchmark</a> ·

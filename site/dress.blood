@@ -1,7 +1,7 @@
 /// The style sheet.
 namespace hemoglyph.site
 
-pub const CSS: str = r##"@font-face{font-family:Figtree;src:url(/hemoglyph/figtree.ttf) format("truetype");font-weight:300 900;font-display:swap}
+pub const CSS: str = r##"@font-face{font-family:Figtree;src:url(/figtree.ttf) format("truetype");font-weight:300 900;font-display:swap}
 :root{color-scheme:dark;--ground:#120809;--ink:#faf7f6;--soft:#b5a3a5;--line:#352023;--blood:#e0202b;--fill:#b20a14;--tint:#29171a;--field:#190d0f;--slab:#27151a;--faint:#6d585b;--edge:clamp(20px,4vw,64px);--bar:82px}
 .light{color-scheme:light;--ground:#fafaf9;--ink:#1b0508;--soft:#6f5c5f;--line:#e8e2e2;--blood:#a4060f;--fill:#a4060f;--tint:#f3ecec;--field:#fff;--slab:#1b0508;--faint:#b9abad}
 .away{--bar:0px}

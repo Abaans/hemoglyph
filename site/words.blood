@@ -1,7 +1,7 @@
 /// What the pages say.
 namespace hemoglyph.site
 
-pub const HOME: str = "https://abaans.github.io/hemoglyph/"
+pub const HOME: str = "https://hemoglyph.abaans.dev/"
 pub const REPO: str = "https://github.com/Abaans/hemoglyph"
 /// When the pages last changed, for search engines.
 pub const UPDATED: str = "2026-12-31"
@@ -67,7 +67,7 @@ pub const FRONT: str = r##"<main>
 <section id="match">
 <h2>Ask AI for ten icons and you get ten styles</h2>
 <p>The top row is one AI model, asked ten times. The bottom row is Hemoglyph. Here the agent writes a recipe and the engine measures it: line weight, size, gaps, balance, motion. If it breaks a rule, it does not get saved.</p>
-<figure><img class="night" src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"><img class="day" src="/hemoglyph/consistency-light.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
+<figure><img class="night" src="/consistency.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"><img class="day" src="/consistency-light.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
 </section>
 
 <section id="agents">
@@ -80,7 +80,7 @@ pub const FRONT: str = r##"<main>
 {{install}}
 {{ask}}
 {{mcp}}
-<p class="small">Works with Claude Code, Codex, Cursor and Gemini CLI. <a href="/hemoglyph/agents/">How agents use it</a></p>
+<p class="small">Works with Claude Code, Codex, Cursor and Gemini CLI. <a href="/agents/">How agents use it</a></p>
 </div>
 <div class="stage" data-stage="agent"><i>{{robot}}</i></div>
 </div>
@@ -88,7 +88,7 @@ pub const FRONT: str = r##"<main>
 
 <section id="film">
 <h2>Two minutes, start to finish</h2>
-<figure><video controls preload="none" playsinline poster="/hemoglyph/film.jpg" width="1280" height="720"><source src="/hemoglyph/film.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/hemoglyph/film.vtt"></video></figure>
+<figure><video controls preload="none" playsinline poster="/film.jpg" width="1280" height="720"><source src="/film.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/film.vtt"></video></figure>
 </section>
 
 <section id="page">
@@ -136,13 +136,13 @@ pub const AGENTS: str = r##"<main class="page">
 {{codex}}
 <h2>Why AI-generated icons do not match</h2>
 <p>Ask a model for one SVG and it may look fine. Ask for ten and the styles drift, because the model draws each one alone. Nothing tells it that they belong together.</p>
-<figure><img class="night" src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"><img class="day" src="/hemoglyph/consistency-light.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
+<figure><img class="night" src="/consistency.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"><img class="day" src="/consistency-light.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
 <h2>How Hemoglyph keeps them together</h2>
 <p>The agent never writes raw SVG. It writes a recipe, which is a few lines of text with one shape on each. The engine turns it into outline, filled, duo and glass looks, in any weight, with motion.</p>
 <p>Before a recipe is saved, the engine measures line weight, size, gaps, balance and motion. If something breaks a rule, it names the line and the fix, and the agent tries again. The same recipe always gives the same file.</p>
 <p>What a check cannot judge is whether a drawing looks like its name. So the skill makes the agent look at a sheet of its work first.</p>
 <h2>Take one icon by hand</h2>
 {{bell}}
-<p>The file moves with CSS and holds no script. You can also export PNG, animated PNG and Lottie. Or <a href="/hemoglyph/?icon=bell">pour yourself a bell</a> right here.</p>
+<p>The file moves with CSS and holds no script. You can also export PNG, animated PNG and Lottie. Or <a href="/?icon=bell">pour yourself a bell</a> right here.</p>
 </main>
 "##

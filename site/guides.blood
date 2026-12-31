@@ -26,7 +26,7 @@ pub fn guides() -> Vec<Guide> {
             lead: "Hemoglyph has 10,431 animated SVG icons in one matching style. Each is a single file that moves with CSS. There is no script to load and no package to install, and they are free under the MIT license.",
             shows: "bell heart rocket coffee octopus umbrella crown guitar ghost cactus gem coin-dollar",
             body: r##"<h2>Get one from this site</h2>
-<p><a href="/hemoglyph/#icons">Search the icons</a>, pick one and press Save animated. You get an SVG that loops.</p>
+<p><a href="/#icons">Search the icons</a>, pick one and press Save animated. You get an SVG that loops.</p>
 <h2>Put it on a page</h2>
 <p>As an image, it plays by itself:</p>
 {{img}}
@@ -50,12 +50,12 @@ pub fn guides() -> Vec<Guide> {
             lead: "Any of the 10,431 icons in Hemoglyph can be saved as Lottie JSON. They share one style, and they are free under the MIT license.",
             shows: "heart bell rocket gift crown gem coffee umbrella octopus ghost guitar help",
             body: r##"<h2>Save one from this site</h2>
-<p><a href="/hemoglyph/#icons">Search the icons</a>, pick one and press Lottie. The file is made in your browser.</p>
+<p><a href="/#icons">Search the icons</a>, pick one and press Lottie. The file is made in your browser.</p>
 <h2>Export from the command line</h2>
 <p>This writes a bell as Lottie JSON:</p>
 {{lottie}}
 <h2>Lottie or animated SVG?</h2>
-<p>Use Lottie when a Lottie player is already in your app, or when you need the same file on the web, iOS and Android. Use <a href="/hemoglyph/animated-svg-icons/">animated SVG</a> on a website, since it needs no player. The bell is 3.2 KB as Lottie and 1.7 KB as animated SVG.</p>"##,
+<p>Use Lottie when a Lottie player is already in your app, or when you need the same file on the web, iOS and Android. Use <a href="/animated-svg-icons/">animated SVG</a> on a website, since it needs no player. The bell is 3.2 KB as Lottie and 1.7 KB as animated SVG.</p>"##,
             asks: [
                 Ask { q: "Where can I get free Lottie icons that match each other?", a: "Hemoglyph has 10,431 icons in one style, and each can be saved as Lottie JSON for free. An engine measures line weight, size and motion, so the set stays consistent." },
                 Ask { q: "Can I make my own Lottie icon without After Effects?", a: "Yes. Write the icon as a few lines of text, or ask an AI agent to, and Hemoglyph exports it as Lottie JSON." },
@@ -103,7 +103,7 @@ pub fn guides() -> Vec<Guide> {
             shows: "octopus cactus ghost guitar robot-happy umbrella rocket crown coffee gem bell heart",
             body: r##"<h2>The same ten icons, twice</h2>
 <p>The top row is one AI model, asked for one SVG at a time. The bottom row is Hemoglyph.</p>
-<figure><img class="night" src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"><img class="day" src="/hemoglyph/consistency-light.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
+<figure><img class="night" src="/consistency.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"><img class="day" src="/consistency-light.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
 <h2>Try it</h2>
 <p>Paste this into Claude Code, Codex, Cursor or Gemini CLI:</p>
 {{setup}}
