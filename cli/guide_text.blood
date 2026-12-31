@@ -299,7 +299,7 @@ One rule makes the sheets. Each solid is a sheet. Lines and dots on it share a l
 
 | Word | Effect |
 | --- | --- |
-| `front` `back` | The sheet lies above or below all the others. |
+| `front` `back` | The sheet lies above or below all the others. Put what is really behind there: the arms of glasses, the shackle of a lock, the handle of a cup. |
 | `deep` `thin` | A wide round edge and a long shadow, or a narrow edge and a short one. |
 | `dark` `light` `white` | How much white is in the colour. A `dark` opening is a hole to look into. |
 | `off` | The glass look leaves the shape out. |

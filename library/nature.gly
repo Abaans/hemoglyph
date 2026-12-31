@@ -290,8 +290,8 @@ icon umbrella in=weather tags=rain,cover,protection
   path M2.75 13c0-5.5 4-9.25 9.25-9.25s9.25 3.75 9.25 9.25c-1.75-1.9-4.4-1.9-6.15 0-1.75-1.9-4.45-1.9-6.2 0-1.75-1.9-4.4-1.9-6.15 0z
   key wide 0:1 .2:.3:in .4:.3 .52:1.06:out .6:.98:sine .68:1:sine 1:1 about=12,13
   key tall 0:1 .2:1.04:in .4:1.04 .52:.97:out .6:1.01:sine .68:1:sine 1:1 about=12,3.75
-  path M12 12v6.75a2.5 2.5 0 0 1-5 0 line
-  line 12 2.5 12 3.75
+  path M12 12v6.75a2.5 2.5 0 0 1-5 0 line glass=back
+  line 12 2.5 12 3.75 glass=back
 
 icon humidity in=weather tags=moisture,percent,damp,drop
   motion 3000

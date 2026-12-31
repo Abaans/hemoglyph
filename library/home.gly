@@ -568,7 +568,7 @@ icon honey in=food tags=jar,bee,sweet,syrup fit=auto
 icon coffee in=food tags=cup,mug,drink,hot,cafe fit=auto
   motion 2400
   path M3.5 9.75h13v6.5a4 4 0 0 1-4 4h-5a4 4 0 0 1-4-4z
-  path M16.5 11.75h1.25a2.75 2.75 0 0 1 0 5.5H16.5 line
+  path M16.5 11.75h1.25a2.75 2.75 0 0 1 0 5.5H16.5 line glass=back
   path M7.75 6.5c-1-1.25 1-2.25 0-3.75 line
   play rise by=3
   path M12.25 6.5c-1-1.25 1-2.25 0-3.75 line
@@ -1700,8 +1700,8 @@ icon glasses in=clothing tags=eyewear,spectacles,reading,vision fit=auto
   key y 0:0 .45:1.8:in .56:1.8 .66:-.4:out .74:0:sine 1:0
   circle 6.75 14 4
   circle 17.25 14 4
-  path M10.5 12.75c.85-.9 2.15-.9 3 0 line
-  path M2.75 13.5 4.5 7.25a1.5 1.5 0 0 1 1.75-1M21.25 13.5 19.5 7.25a1.5 1.5 0 0 0-1.75-1 line
+  path M10.5 12.75c.85-.9 2.15-.9 3 0 line glass=back
+  path M2.75 13.5 4.5 7.25a1.5 1.5 0 0 1 1.75-1M21.25 13.5 19.5 7.25a1.5 1.5 0 0 0-1.75-1 line glass=back
 
 icon sunglasses in=clothing tags=shades,eyewear,summer,cool fit=auto
   motion 2600
@@ -1986,7 +1986,7 @@ icon chandelier in=home tags=light,ceiling,lampshade,luxury,ballroom fit=auto
 icon mug in=food tags=cup,coffee,drink,tea,ceramic fit=auto
   motion 1500
   path M3.5 3.5h13V17a3.25 3.25 0 0 1-3.25 3.25h-6.5A3.25 3.25 0 0 1 3.5 17z r=.75
-  path M16.5 7h1a3.25 3.25 0 0 1 3.25 3.25v3a3.25 3.25 0 0 1-3.25 3.25h-1 line
+  path M16.5 7h1a3.25 3.25 0 0 1 3.25 3.25v3a3.25 3.25 0 0 1-3.25 3.25h-1 line glass=back
   path M10 14.75c-2.25-1.5-3-2.6-3-3.85a1.6 1.6 0 0 1 3-.75 1.6 1.6 0 0 1 3 .75c0 1.25-.75 2.35-3 3.85z full w=.4
   play beat
 
