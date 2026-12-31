@@ -83,6 +83,8 @@ on("pointerover", see); on("focusin", see)
 on("focusin", ev => { if (ev.target.id == "ask") ev.target.select() })
 on("resize", () => document.querySelectorAll("[data-fit]").forEach(fit))
 await document.fonts.load("800 100px Figtree"); document.querySelectorAll("[data-fit]").forEach(fit)
+const lamp = () => tell("lamp", root.classList.contains("light") ? "light" : "dark")
+addEventListener("lamp", lamp); lamp()
 root.classList.add("live")
 place()
 const asked = new URLSearchParams(location.search).get("icon")
@@ -96,7 +98,7 @@ root.classList.add("ready")
 })()
 "##
 
-/// Manners that every page has: the menu steps aside while you read on and comes back when you look up,
+/// Manners that every page has: it is dark until you switch the lamp on, the menu steps aside while you read on and comes back when you look up,
 /// and a line to copy is copied.
 pub const MANNERS: str = r##"(() => {
 const on = document.documentElement.classList
@@ -108,6 +110,16 @@ const look = () => {
   if (y < 120 || Math.abs(d) > 6) was = y
 }
 addEventListener("scroll", look, { passive: true }); look()
+const lamp = document.getElementById("lamp"), hue = document.querySelector("meta[name=theme-color]")
+const tint = () => hue.content = on.contains("light") ? "#fafaf9" : "#120809"
+tint()
+lamp.addEventListener("click", () => {
+  const flip = () => { const light = on.toggle("light"); tint(); try { localStorage.lamp = light ? "light" : "dark" } catch {} dispatchEvent(new Event("lamp")) }
+  if (!document.startViewTransition || matchMedia("(prefers-reduced-motion:reduce)").matches) return flip()
+  // The new light spreads from the switch, as a drop does.
+  const r = lamp.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, far = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+  document.startViewTransition(flip).ready.then(() => document.documentElement.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${far}px at ${x}px ${y}px)`] }, { duration: 480, easing: "cubic-bezier(.4,.1,.2,1)", pseudoElement: "::view-transition-new(root)" })).catch(() => {})
+})
 document.addEventListener("click", async ev => {
   const b = ev.target.closest("[data-copy]"); if (!b) return
   const say = b.querySelector("b")

@@ -1,5 +1,7 @@
 <p align="center"><a href="https://abaans.github.io/hemoglyph/"><picture>
+  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/images/hero-light.png">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/hero.png">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/hero-light.webp">
   <img src="docs/images/hero.webp" alt="Hemoglyph. Pour me a heart: liquid blood takes the form of one icon after another. Free, animated icons for humans and AI agents.">
 </picture></a></p>
 
@@ -18,7 +20,10 @@ There is a native Mac app for humans and a command for agents. Both use the same
 
 It comes with **10,431 icons**, and every one is animated. All of it is written in [Blood](https://blood-lang.org), with no web view and no other icon library. The Mac app is a 4 MB download.
 
-![One recipe drawn in three looks and three weights](docs/images/looks.svg)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/looks-light.svg">
+  <img src="docs/images/looks.svg" alt="One recipe drawn in three looks and three weights">
+</picture>
 
 ## The studio
 
@@ -70,7 +75,10 @@ Then ask Claude Code, Codex, Cursor or Gemini CLI for an icon, in any project. T
 
 ### Icons that match, every time
 
-![Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match](docs/images/consistency.png)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/consistency-light.png">
+  <img src="docs/images/consistency.png" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match">
+</picture>
 
 Ask a model for one SVG and it may look fine. Ask for ten and the styles drift. The top row is one model, one prompt an icon, with the first answers unedited. Nothing tells the model that they do not belong together.
 
@@ -98,7 +106,10 @@ Any other client takes the command `hemoglyph` with the argument `mcp`.
 
 ## Glass
 
-![Icons drawn as sheets of red glass on dark tiles](docs/images/glass.png)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/glass-light.png">
+  <img src="docs/images/glass.png" alt="Icons drawn as sheets of red glass on dark tiles">
+</picture>
 
 `--look glass` draws any of the 10,431 icons as sheets of coloured glass that bend what is under them and catch light on their edges. One rule makes them all, so nobody drew them twice. Any colour, with a tile or on nothing, still or moving:
 
@@ -110,7 +121,10 @@ The glass is drawn by [Liquid Blood](https://github.com/Abaans/liquid-blood), a 
 
 ## Icons that move
 
-![Twenty animated icons](docs/images/motion.svg)
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/motion-light.svg">
+  <img src="docs/images/motion.svg" alt="Twenty animated icons">
+</picture>
 
 Motion is part of the recipe, and each move has the timing of the real thing: a struck bell swings, its clapper lags and the sound spreads, a dropped ball keeps half its speed, paper comes out of the slot. `hemoglyph check` warns when rain, sound or steam stands still beside something that moves.
 

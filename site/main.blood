@@ -2,7 +2,7 @@
 namespace hemoglyph.site
 
 /// The icons the page needs before the rest has arrived.
-const FIRST: str = "heart coin-dollar bell octopus rocket coffee crown guitar umbrella gem ghost cactus robot-happy blood-drop help gift"
+const FIRST: str = "sun moon heart coin-dollar bell octopus rocket coffee crown guitar umbrella gem ghost cactus robot-happy blood-drop help gift"
 /// Recipes in one piece of the library, in bytes.
 const PIECE: u64 = 120000
 
@@ -63,13 +63,14 @@ priv fn Site.wrap(s: Site, path: str, title: str, about: str, data: str, body: s
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>$title</title><meta name="description" content="$about"><link rel="canonical" href="$url">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hemoglyph"><meta property="og:title" content="$title"><meta property="og:description" content="$about"><meta property="og:url" content="$url"><meta property="og:image" content="${HOME}social.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Hemoglyph, a free open source icon maker for humans and AI agents"><meta name="robots" content="max-image-preview:large,max-snippet:-1">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf9">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#120809">
+<script>try{if(localStorage.lamp=="light")document.documentElement.className="light"}catch{}</script>
 <link rel="icon" href="/hemoglyph/icon.svg" type="image/svg+xml"><link rel="preload" href="/hemoglyph/figtree.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/hemoglyph/style.css">
 $data</head><body>
 """
     let canvas = if live { "<canvas id=\"blood\" aria-hidden=\"true\"></canvas>\n" } else { "" }
     let tail = if live { "<div id=\"toast\" role=\"status\"></div><script src=\"/hemoglyph/live.js\" async></script>\n" } else { "" }
-    "$head$canvas<header><a class=\"logo\" href=\"/hemoglyph/\" aria-label=\"Hemoglyph\">${s.logo}</a><a href=\"/hemoglyph/#icons\">Icons</a><a href=\"/hemoglyph/agents/\">Agents</a><a class=\"hub\" href=\"$REPO\">${s.pic("star", .Filled)}<span>Star on GitHub</span></a></header>\n$body<script src=\"/hemoglyph/page.js\"></script>\n$tail</body></html>\n"
+    "$head$canvas<header><a class=\"logo\" href=\"/hemoglyph/\" aria-label=\"Hemoglyph\">${s.logo}</a><a href=\"/hemoglyph/#icons\">Icons</a><a href=\"/hemoglyph/agents/\">Agents</a><button id=\"lamp\" type=\"button\" aria-label=\"Switch between dark and light\" title=\"Dark or light\">${s.pic("sun", .Outline)}${s.pic("moon", .Outline)}</button><a class=\"hub\" href=\"$REPO\">${s.pic("star", .Filled)}<span>Star on GitHub</span></a></header>\n$body<script src=\"/hemoglyph/page.js\"></script>\n$tail</body></html>\n"
 }
 
 const END: str = r##"<div class="me"><p>Made by Mohamed Abaan<small>Say hi anywhere</small></p><a rel="me" href="https://x.com/mohamed_abaan"><small>X</small>@mohamed_abaan</a><a rel="me" href="https://www.instagram.com/mohamed_abaan/"><small>Instagram</small>@mohamed_abaan</a><a rel="me" href="https://www.linkedin.com/in/mohamed-abaan/"><small>LinkedIn</small>mohamed-abaan</a><a rel="me" href="https://www.behance.net/mohamedabaan"><small>Behance</small>mohamedabaan</a><a rel="me" href="https://github.com/Abaans"><small>GitHub</small>Abaans</a><a rel="me" href="https://m-abaan.vercel.app"><small>Portfolio</small>m-abaan.vercel.app</a></div><div class="end"><span>MIT licensed. Free for anything.</span><nav><a href="/hemoglyph/icons/">All icon groups</a><a href="/hemoglyph/animated-svg-icons/">Animated SVG icons</a><a href="/hemoglyph/lottie-icons/">Lottie icons</a><a href="/hemoglyph/icon-mcp-server/">Icon MCP server</a><a href="/hemoglyph/ai-icon-generator/">AI icon generator</a><a href="/hemoglyph/agents/">For agents</a><a href="https://github.com/Abaans/hemoglyph/blob/main/docs/guide.md">Recipe guide</a><a href="https://github.com/Abaans/liquid-blood">Liquid Blood</a><a href="https://blood-lang.org">Blood</a></nav></div>"##
@@ -137,7 +138,7 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
         }
     }
     groups.sort_by_key(|g: (str, Vec<u64>)| g.0.clone())
-    let logo = std.sys.Fs.read_text("$repo/brand/wordmark-light.svg")?.replace("<title>hemoglyph</title>", "")
+    let logo = std.sys.Fs.read_text("$repo/brand/wordmark-light.svg")?.replace("<title>hemoglyph</title>", "").replace("#1B0508", "currentColor").replace("#A4060F", "var(--blood)")
     let s = Site { lib, groups, logo, out: out.clone() }
     std.sys.Fs.make_dir_all(out)?
 
@@ -145,7 +146,7 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
     let wasm = std.sys.Fs.read(module)?
     let kb = std.compress.gzip.compress(wasm).len() / 1000
     std.sys.Fs.write("$out/live.wasm", wasm)?
-    for (from, to) in [("site/fonts/Figtree.ttf", "figtree.ttf"), ("site/fonts/Figtree-OFL.txt", "figtree-license.txt"), ("brand/icon-small.svg", "icon.svg"), ("docs/images/social.png", "social.png"), ("docs/images/consistency.png", "consistency.png"), ("llms.txt", "llms.txt")] { std.sys.Fs.write("$out/$to", std.sys.Fs.read("$repo/$from")?)? }
+    for (from, to) in [("site/fonts/Figtree.ttf", "figtree.ttf"), ("site/fonts/Figtree-OFL.txt", "figtree-license.txt"), ("brand/icon-small.svg", "icon.svg"), ("docs/images/social.png", "social.png"), ("docs/images/consistency.png", "consistency.png"), ("docs/images/consistency-light.png", "consistency-light.png"), ("llms.txt", "llms.txt")] { std.sys.Fs.write("$out/$to", std.sys.Fs.read("$repo/$from")?)? }
     for x in std.sys.Fs.list(media)? { std.sys.Fs.write("$out/${x.name}", std.sys.Fs.read("$media/${x.name}")?)? }
     std.sys.write_text("$out/style.css", CSS)?
     std.sys.write_text("$out/live.js", LOADER)?

@@ -103,7 +103,7 @@ pub fn guides() -> Vec<Guide> {
             shows: "octopus cactus ghost guitar robot-happy umbrella rocket crown coffee gem bell heart",
             body: r##"<h2>The same ten icons, twice</h2>
 <p>The top row is one AI model, asked for one SVG at a time. The bottom row is Hemoglyph.</p>
-<figure><img src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
+<figure><img class="night" src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"><img class="day" src="/hemoglyph/consistency-light.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
 <h2>Try it</h2>
 <p>Paste this into Claude Code, Codex, Cursor or Gemini CLI:</p>
 {{setup}}

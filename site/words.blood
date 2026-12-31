@@ -67,7 +67,7 @@ pub const FRONT: str = r##"<main>
 <section id="match">
 <h2>Ask AI for ten icons and you get ten styles</h2>
 <p>The top row is one AI model, asked ten times. The bottom row is Hemoglyph. Here the agent writes a recipe and the engine measures it: line weight, size, gaps, balance, motion. If it breaks a rule, it does not get saved.</p>
-<figure><img src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
+<figure><img class="night" src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"><img class="day" src="/hemoglyph/consistency-light.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
 </section>
 
 <section id="agents">
@@ -136,7 +136,7 @@ pub const AGENTS: str = r##"<main class="page">
 {{codex}}
 <h2>Why AI-generated icons do not match</h2>
 <p>Ask a model for one SVG and it may look fine. Ask for ten and the styles drift, because the model draws each one alone. Nothing tells it that they belong together.</p>
-<figure><img src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
+<figure><img class="night" src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"><img class="day" src="/hemoglyph/consistency-light.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
 <h2>How Hemoglyph keeps them together</h2>
 <p>The agent never writes raw SVG. It writes a recipe, which is a few lines of text with one shape on each. The engine turns it into outline, filled, duo and glass looks, in any weight, with motion.</p>
 <p>Before a recipe is saved, the engine measures line weight, size, gaps, balance and motion. If something breaks a rule, it names the line and the fix, and the agent tries again. The same recipe always gives the same file.</p>

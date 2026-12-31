@@ -221,6 +221,10 @@ pub fn Page.event(mut p: Page, what: str, v: str) -> str {
                 if p.stage == "make" { p.fill(mut o) }
             }
         }
+        "lamp" => {
+            p.shine = Shine.new(v != "light")
+            p.pool.stir = std.f32.max(p.pool.stir, 0.2)
+        }
         "wall" => {
             p.wall = v.trim()
             p.shown = SHEET

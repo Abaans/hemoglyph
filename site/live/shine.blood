@@ -1,4 +1,4 @@
-/// The look of the surface: a glossy, deep red liquid under a studio window, on white porcelain.
+/// The look of the surface: a glossy, deep red liquid under a studio window, on dark stone or white porcelain.
 namespace hemoglyph.live
 
 /// Directions a surface can face, across one side of the table.
@@ -13,6 +13,9 @@ pub struct Shine {
     pub flesh: Vec<f32> = []
     /// Linear light to screen values.
     pub tone: Vec<u8> = []
+    /// What it casts on the table, as a screen colour and how strong. On dark stone that is a glow.
+    pub cast: [f32; 3] = [92.0, 4.0, 14.0]
+    pub under: f32 = 0.34
 }
 
 /// A soft-edged box of light: 1 inside, falling to 0 over `soft`.
@@ -23,7 +26,7 @@ priv fn lamp(u: f32, v: f32, cx: f32, cy: f32, hw: f32, hh: f32, soft: f32) -> f
 }
 
 /// The studio, seen in the mirror of a surface that faces (nx, ny, nz).
-priv fn studio(nx: f32, ny: f32, nz: f32) -> f32 {
+priv fn studio(nx: f32, ny: f32, nz: f32, dark: bool) -> f32 {
     // The eye looks straight down, so the mirrored ray is 2 nz n - z.
     let rx = 2.0 * nz * nx
     let ry = 2.0 * nz * ny
@@ -35,15 +38,19 @@ priv fn studio(nx: f32, ny: f32, nz: f32) -> f32 {
         // The bars of the window.
         let bars = std.f32.clamp(((rx + 0.44).abs() - 0.03) / 0.05, 0.0, 1.0) * std.f32.clamp(((ry + 0.5).abs() - 0.03) / 0.05, 0.0, 1.0)
         light += window * bars * 11.0
-        light += lamp(rx, ry, 0.72, 0.28, 0.09, 0.5, 0.12) * 4.5
+        light += lamp(rx, ry, 0.72, 0.28, 0.09, 0.5, 0.12) * (if dark { 7.5 } else { 4.5 })
     }
     // Low rays find the bright table.
-    if rz < 0.1 { light += std.f32.clamp((0.1 - rz) * 1.2, 0.0, 1.0) * 0.35 }
+    if rz < 0.1 { light += std.f32.clamp((0.1 - rz) * 1.2, 0.0, 1.0) * (if dark { 0.1 } else { 0.35 }) }
     light
 }
 
-pub fn Shine.new() -> Shine {
+pub fn Shine.new(dark: bool) -> Shine {
     let s = Shine {}
+    if dark {
+        s.cast = [150.0, 6.0, 16.0]
+        s.under = 0.3
+    }
     for j in 0..FACES {
         for i in 0..FACES {
             let nx = (i.to_f32() + 0.5) / FACES.to_f32() * 2.0 - 1.0
@@ -52,18 +59,19 @@ pub fn Shine.new() -> Shine {
             let nz = std.f32.sqrt(1.0 - d)
             let one = 1.0 - nz
             let fresnel = 0.036 + 0.964 * one * one * one * one * one
-            let l = studio(nx, ny, nz) * fresnel * 3.4
+            let l = studio(nx, ny, nz, dark) * fresnel * 3.4
             s.glint.push(l)
             s.glint.push(l * 0.965)
             s.glint.push(l * 0.95)
         }
     }
     // Thin blood is bright and lets the porcelain through. Deep blood swallows everything but red.
+    let deepest: f32 = if dark { 0.42 } else { 0.27 }
     for j in 0..DEPTHS {
         let lit = 0.35 + 0.85 * j.to_f32() / (DEPTHS - 1).to_f32()
         for i in 0..DEPTHS {
             let deep = i.to_f32() / (DEPTHS - 1).to_f32() * 1.7
-            s.flesh.push((0.27 + 0.8 * std.f32.exp(0.0 - deep * 2.0)) * lit)
+            s.flesh.push((deepest + 0.8 * std.f32.exp(0.0 - deep * 2.0)) * lit)
             s.flesh.push((0.0004 + 0.13 * std.f32.exp(0.0 - deep * 10.0)) * lit)
             s.flesh.push((0.0016 + 0.12 * std.f32.exp(0.0 - deep * 9.0)) * lit)
         }
@@ -175,10 +183,10 @@ pub fn Pool.paint(p: Pool, s: Shine, mut out: [u8], w: u64, h: u64, wipe: Dirty)
                 let dark = (p.shade[q] * (1.0 - stx) + p.shade[q + 1] * stx) * (1.0 - sty) + (p.shade[q + cw] * (1.0 - stx) + p.shade[q + cw + 1] * stx) * sty
                 if dark < 0.012 { continue }
                 let i = (y * w + x) * 4
-                out[i] = 92
-                out[i + 1] = 4
-                out[i + 2] = 14
-                out[i + 3] = (dark * 86.7 + 0.5).to_u8()
+                out[i] = s.cast[0].to_u8()
+                out[i + 1] = s.cast[1].to_u8()
+                out[i + 2] = s.cast[2].to_u8()
+                out[i + 3] = (dark * s.under * 255.0 + 0.5).to_u8()
                 if x < d.x0 { d.x0 = x }
                 if x + 1 > d.x1 { d.x1 = x + 1 }
                 any = true
@@ -196,7 +204,7 @@ pub fn Pool.paint(p: Pool, s: Shine, mut out: [u8], w: u64, h: u64, wipe: Dirty)
             let stx = sx - six.to_f32()
             let q = siy * cw + six
             let dark = (p.shade[q] * (1.0 - stx) + p.shade[q + 1] * stx) * (1.0 - sty) + (p.shade[q + cw] * (1.0 - stx) + p.shade[q + cw + 1] * stx) * sty
-            let under = dark * 0.34
+            let under = dark * s.under
             if f < 0.38 && under < 0.004 { continue }
             let i = (y * w + x) * 4
             let over: f32 = 0.0
@@ -242,9 +250,9 @@ pub fn Pool.paint(p: Pool, s: Shine, mut out: [u8], w: u64, h: u64, wipe: Dirty)
             if alpha < 0.004 { continue }
             let mine = over / alpha
             let rest = 1.0 - mine
-            out[i] = mix8(s, r, mine, rest * 92.0)
-            out[i + 1] = mix8(s, g, mine, rest * 4.0)
-            out[i + 2] = mix8(s, bl, mine, rest * 14.0)
+            out[i] = mix8(s, r, mine, rest * s.cast[0])
+            out[i + 1] = mix8(s, g, mine, rest * s.cast[1])
+            out[i + 2] = mix8(s, bl, mine, rest * s.cast[2])
             out[i + 3] = (alpha * 255.0 + 0.5).to_u8()
             if x < d.x0 { d.x0 = x }
             if x + 1 > d.x1 { d.x1 = x + 1 }

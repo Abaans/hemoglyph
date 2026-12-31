@@ -65,7 +65,10 @@ priv fn start() -> u8 needs { ui.WindowHost, ui.desktop.Host, std.sys.Env, std.s
     let ask = asked()
     let app = App.of(hemoglyph.store.Project { root: "" })
     app.welcome = true
-    app.dark = !ask.light
+    // It is dark, unless it was left light.
+    let lamp: str = match std.sys.Env.var("HOME") { .Some(home) => "$home/Library/Application Support/Hemoglyph/lamp", .None => "" }
+    app.dark = !ask.light && (ask.shot is .Some(_) || !left_light(lamp))
+    let dark = app.dark
     if ask.path is .Some(p) {
         try { app = opened(p, app.dark)? } catch { hemoglyph.store.Refused { why } => app.say(why, true) }
     }
@@ -112,9 +115,24 @@ priv fn start() -> u8 needs { ui.WindowHost, ui.desktop.Host, std.sys.Env, std.s
             }
         }
         look_at_disk(mut d.app, mut k)
+        if d.app.dark != dark {
+            dark = d.app.dark
+            keep_lamp(lamp, dark)
+        }
     }
     sh.close()
     0
+}
+
+priv fn left_light(path: str) -> bool needs { std.sys.Fs } {
+    if path.is_empty() { return false }
+    ((try std.sys.Fs.read_text(path)).ok() ?? "").trim() == "light"
+}
+
+/// Remembers dark or light for the next time. Not being able to is no reason to stop anybody.
+priv fn keep_lamp(path: str, dark: bool) needs { std.sys.Fs } {
+    if path.is_empty() { return }
+    if (try std.sys.Fs.make_dir_all((try std.path.parent(path)).ok() ?? "")).is_ok() { let _ = try std.sys.write_text(path, if dark { "dark" } else { "light" }) }
 }
 
 priv fn theme(dark: bool) -> ui.tokens.Theme { if dark { .Dark } else { .Light } }
@@ -351,4 +369,16 @@ priv fn shoot(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: Loop,
         c.px.push(255)
     }
     (try std.sys.Fs.write(out, c.png())).is_ok()
+}
+
+test "it opens dark until it is left light" {
+    provide { std.sys.MemFs } {
+        let lamp = "/home/Hemoglyph/lamp"
+        assert !left_light("")
+        assert !left_light(lamp)
+        keep_lamp(lamp, false)
+        assert left_light(lamp)
+        keep_lamp(lamp, true)
+        assert !left_light(lamp)
+    }
 }
