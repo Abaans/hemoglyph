@@ -12,7 +12,7 @@
 
 Install the command, the icons and the agent skill:
 
-    curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh
+    curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh -o /tmp/hemoglyph.sh && sh /tmp/hemoglyph.sh
 
 Ask an agent for icons:
 

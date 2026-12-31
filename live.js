@@ -1,12 +1,12 @@
 (async () => {
 const root = document.documentElement, pick = s => document.querySelector(s)
-const base = "/hemoglyph/", text = new TextEncoder, back = new TextDecoder
-const [wasm, start] = await Promise.all([WebAssembly.instantiateStreaming(fetch(base + "live.wasm"), {}), fetch(base + "start.txt").then(r => r.arrayBuffer())])
+const base = "/hemoglyph/", mark = new URL(document.currentScript.src).search, text = new TextEncoder, back = new TextDecoder
+const [wasm, start] = await Promise.all([WebAssembly.instantiateStreaming(fetch(base + "blood.wasm" + mark), {}), fetch(base + "start.txt" + mark).then(r => r.arrayBuffer())])
 const e = wasm.instance.exports, page = (e.__wasm_call_ctors && e.__wasm_call_ctors(), e.live_new())
 const put = b => { const p = e.blood_alloc(b.length || 1, 16) >>> 0; new Uint8Array(e.memory.buffer, p, b.length).set(b); return p }
 const lend = (f, ...parts) => { const at = parts.map(put), r = f(...parts.flatMap((b, i) => [at[i], b.length])); at.forEach((p, i) => e.blood_free(p, parts[i].length || 1)); return r }
 const feed = (b, first) => lend((p, n) => e.live_feed(page, p, n, first), b)
-const take = p => { p >>>= 0; if (!p) return; const n = new DataView(e.memory.buffer).getUint32(p, true), s = back.decode(new Uint8Array(e.memory.buffer, p + 4, n)); e.blood_free(p, n + 4); s.split("\x1e").forEach(o => o && obey(o.split("\x1f"))) }
+const take = n => { n >>>= 0; if (!n) return; const p = e.blood_alloc(n, 16) >>> 0; e.live_said(page, p, n); const s = back.decode(new Uint8Array(e.memory.buffer, p, n)); e.blood_free(p, n); s.split("\x1e").forEach(o => o && obey(o.split("\x1f"))) }
 const tell = (what, v) => take(lend((a, b, c, d) => e.live_event(page, a, b, c, d), text.encode(what), text.encode(v || "")))
 const ruler = document.createElement("canvas").getContext("2d")
 const fit = i => { const c = getComputedStyle(i); ruler.font = c.fontWeight + " " + c.fontSize + " Figtree"; ruler.letterSpacing = c.letterSpacing; ruler.fontKerning = "none"; i.style.width = Math.ceil(ruler.measureText(i.value || i.placeholder).width + parseFloat(c.fontSize) * .12) + "px" }
@@ -87,7 +87,7 @@ place()
 const asked = new URLSearchParams(location.search).get("icon")
 if (matchMedia("(prefers-reduced-motion:reduce)").matches) tell("clean"), awake = false; else wake()
 if (asked) tell("arrive", asked)
-const all = new Uint8Array(await (await fetch(base + "icons.txt")).arrayBuffer())
+const all = new Uint8Array(await (await fetch(base + "icons.txt" + mark)).arrayBuffer())
 for (let at = 0; at < all.length;) { let to = all.indexOf(12, at); if (to < 0) to = all.length; feed(all.subarray(at, to), 0); at = to + 1; await new Promise(r => setTimeout(r, 24)) }
 if (asked) tell("arrive", asked)
 tell("ready")
