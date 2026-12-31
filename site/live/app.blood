@@ -5,7 +5,7 @@ namespace hemoglyph.live
 /// Line weight of the liquid icon. Liquid wants a fuller line than ink does.
 const WET: f64 = 2.1
 /// Seconds an icon stays before the next one, until somebody types.
-const TURN: f32 = 5.2
+const TURN: f32 = 8.5
 const PARADE: str = "heart coin-dollar bell octopus rocket coffee crown guitar umbrella diamond ghost cactus"
 const SHELF: u64 = 9
 const SHEET: u64 = 168
@@ -58,6 +58,24 @@ pub fn article(name: str) -> str {
     match name.byte(0) { 'a' | 'e' | 'i' | 'o' => "an", 'u' => (if name.starts_with("un") && !name.starts_with("uni") || name.starts_with("um") || name.starts_with("up") { "an" } else { "a" }), _ => "a" }
 }
 
+/// The word in the headline, a letter at a time: the last one sinks into the line and the next one rises out of it.
+pub fn letters(was: str, now: str) -> str {
+    let out = "<i></i>"
+    for (class, word) in [("out", was.clone()), ("in", now.clone())] {
+        if word.is_empty() { continue }
+        out.push("<span class=\"$class\">")
+        let n: u64 = 0
+        for c in word.chars() {
+            let one = ""
+            std.text.push_char(mut one, c)
+            out.push("<b style=\"--i:$n\">${if one == " " { "&nbsp;" } else { escape(one) }}</b>")
+            n += 1
+        }
+        out.push("</span>")
+    }
+    out
+}
+
 pub fn escape(s: str) -> str { s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;") }
 
 /// One icon as a drawing that follows the text colour, without width or height.
@@ -86,6 +104,13 @@ priv fn Page.fill(mut p: Page, mut o: Orders) {
     p.icon = .Some(i)
     p.since = 0.0
     p.pool.stir = 1.0
+    p.pool.call = 0.0
+}
+
+/// Writes a name in the headline.
+priv fn Page.write(p: Page, was: str, name: str, mut o: Orders) {
+    o.set("#ask", "value", spoken(name))
+    o.html("#word", letters(if was == name { "" } else { spoken(was) }, spoken(name)))
 }
 
 /// Puts an icon in the opening, and its recipe in the editor.
@@ -160,6 +185,7 @@ pub fn Page.event(mut p: Page, what: str, v: str) -> str {
             let hits = if q.is_empty() { [] } else { p.lib.search(q) }
             p.shelve(q, hits, mut o)
             o.say("#an", article(q))
+            o.html("#word", letters("", v))
             if hits.len() > 0 && p.lib.icons[hits[0]].name != p.hero {
                 p.pour(p.lib.icons[hits[0]].name.clone(), mut o)
                 o.say("#an", article(q))
@@ -167,7 +193,7 @@ pub fn Page.event(mut p: Page, what: str, v: str) -> str {
         }
         "pour" => {
             p.touched = true
-            o.set("#ask", "value", spoken(v))
+            p.write(p.hero, v, mut o)
             p.pour(v, mut o)
         }
         "look" => if hemoglyph.Look.parse(v) is .Some(look) {
@@ -218,10 +244,6 @@ pub fn Page.event(mut p: Page, what: str, v: str) -> str {
             if p.lib.find(v) is .Some(i) { p.hand(p.lib.icons[i], "copy", mut o) }
         }
         "copy" | "motion" | "lottie" | "link" => if p.current() is .Some(icon) { p.hand(icon, what, mut o) }
-        "prompt" => {
-            o.add(["copy", v.clone()])
-            o.say("#toast", "Copied")
-        }
         "clean" => if p.drain.is_some() {
             p.drain = .None
             p.pool.wet = false
@@ -233,7 +255,7 @@ pub fn Page.event(mut p: Page, what: str, v: str) -> str {
         }
         "arrive" => if p.lib.find(v).is_some() {
             p.touched = true
-            o.set("#ask", "value", spoken(v))
+            p.write(p.hero, v, mut o)
             p.pour(v, mut o)
         }
         "ready" => {
@@ -290,14 +312,15 @@ pub fn Page.step(mut p: Page, dt: f32) -> str {
         let names = PARADE.split(" ")
         p.parade = (p.parade + 1) % names.len()
         let next = names[p.parade].clone()
-        o.set("#ask", "value", spoken(next))
+        p.write(p.hero, next, mut o)
         p.pour(next, mut o)
         return o.text
     }
-    let long = icon.motion_ms.to_f32() / 1000.0
+    // Liquid cannot keep up with ink, so it moves at its own pace.
+    let long = icon.motion_ms.to_f32() / 1000.0 * 2.4
     // It settles, then moves, then rests a while.
-    let lead: f32 = 1.5
-    let at = if p.since < lead { 0.0 } else { (p.since - lead) % (long + 0.9) }
+    let lead: f32 = 2.8
+    let at = if p.since < lead { 0.0 } else { (p.since - lead) % (long + 1.8) }
     let t = if at >= long { 0.0 } else { (at / long).to_f64() }
     p.dip(t)
     p.pool.flow(dt)

@@ -4,6 +4,8 @@ namespace hemoglyph.site
 pub const HOME: str = "https://abaans.github.io/hemoglyph/"
 pub const REPO: str = "https://github.com/Abaans/hemoglyph"
 pub const INSTALL: str = "curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh"
+/// The one thing to paste. An agent that reads it sets up everything.
+pub const SETUP: str = "Set up Hemoglyph for me, the open source icon maker. Run: curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh. That installs the command, 10,431 animated icons and the agent skill. Then add an MCP server named hemoglyph that runs: ~/.local/bin/hemoglyph mcp. Check that it works with: ~/.local/bin/hemoglyph list bundled heart. Then read the hemoglyph skill and tell me what I can ask for."
 pub const TITLE: str = "Hemoglyph: 10,431 free animated SVG icons and an icon maker for AI agents"
 pub const ABOUT: str = "Hemoglyph is a free, open source icon maker for humans and AI agents. Type a word and get a matching, animated SVG icon. 10,431 icons, MIT licensed, written 100% in Blood."
 
@@ -26,7 +28,7 @@ pub const FRONT: str = r##"<main>
 <div id="pour">
 <div class="stage" data-stage="hero"><i>{{heart}}</i></div>
 <div>
-<div class="say"><label for="ask">Pour me <span id="an">a</span></label><input id="ask" type="text" data-on="find" data-fit value="heart" placeholder="thing" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="28"></div>
+<div class="say"><label for="ask">Pour me <span id="an">a</span></label><span class="word"><input id="ask" type="text" data-on="find" data-fit value="heart" placeholder="thing" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="28"><span id="word" aria-hidden="true">{{word}}</span></span></div>
 <div id="shelf"></div>
 <p id="count" role="status"></p>
 <h1 class="what">Hemoglyph is a free, open source icon maker for humans and AI agents.</h1>
@@ -68,10 +70,12 @@ pub const FRONT: str = r##"<main>
 <div class="pair">
 <div>
 <h2>Give it to your agent</h2>
-<p class="lead">One line installs the command, the icons and a skill. Then just ask.</p>
-<button class="line" data-on="prompt" data-v="{{install}}"><code>{{install}}</code><b>Copy</b></button>
-<button class="line" data-on="prompt" data-v="/hemoglyph Give my app 1,000 animated icons"><code>/hemoglyph Give my app 1,000 animated icons</code><b>Copy</b></button>
-<button class="line" data-on="prompt" data-v="claude mcp add hemoglyph -- hemoglyph mcp"><code>claude mcp add hemoglyph -- hemoglyph mcp</code><b>Copy</b></button>
+<p class="lead">Paste this into it. The command, the icons, the skill and MCP all get set up.</p>
+{{setup}}
+<p class="small">Or do it yourself, a line at a time.</p>
+{{install}}
+{{ask}}
+{{mcp}}
 <p class="small">Works with Claude Code, Codex, Cursor and Gemini CLI. <a href="/hemoglyph/agents/">How agents use it</a></p>
 </div>
 <div class="stage" data-stage="agent"><i>{{robot}}</i></div>
@@ -86,7 +90,7 @@ pub const FRONT: str = r##"<main>
 <section id="page">
 <div class="pair">
 <div><h2>Yes, this page is written in Blood too</h2>
-<p class="lead">There is no video of a liquid here, no 3D library and no WebGL. The physics, the light, the search and every line of this page come from Blood. JavaScript only starts it and passes on your clicks, because browsers insist.</p></div>
+<p class="lead">There is no video of a liquid here, no 3D library and no WebGL. The physics, the light, the search and every line of this page come from Blood. JavaScript only starts it, passes on your clicks and tucks the menu away, because browsers insist.</p></div>
 <div class="stage" data-stage="page"><i>{{drop}}</i></div>
 </div>
 <dl>
@@ -113,16 +117,19 @@ pub const FRONT: str = r##"<main>
 pub const AGENTS: str = r##"<main class="page">
 <h1>Animated SVG icons from Claude Code</h1>
 <p class="lead">Hemoglyph gives Claude Code, Codex, Cursor and Gemini CLI a library of 10,431 animated icons, and an engine that keeps every new icon in the same style.</p>
-<h2>Install it</h2>
+<h2>Paste this into your agent</h2>
+<p>It installs the command, the icons and the skill, connects MCP, and checks that it all works.</p>
+{{setup}}
+<h2>Or install it yourself</h2>
 <p>This puts the command, the icons and an agent skill on macOS with Apple silicon or Linux on x86-64.</p>
-<p class="line"><code>{{install}}</code></p>
+{{install}}
 <h2>Ask for icons</h2>
 <p>Ask in plain words, in any project. The agent looks in the library first and draws what is missing.</p>
-<p class="line"><code>/hemoglyph Give my app 1,000 animated icons</code></p>
-<h2>Or connect it over MCP</h2>
+{{ask}}
+<h2>Connect it over MCP</h2>
 <p>The same work, served as tools. The agent can search, draw, check, look at and export icons.</p>
-<p class="line"><code>claude mcp add hemoglyph -- hemoglyph mcp</code></p>
-<p class="line"><code>codex mcp add hemoglyph -- hemoglyph mcp</code></p>
+{{mcp}}
+{{codex}}
 <h2>Why AI-generated icons do not match</h2>
 <p>Ask a model for one SVG and it may look fine. Ask for ten and the styles drift, because the model draws each one alone. Nothing tells it that they belong together.</p>
 <figure><img src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
@@ -131,7 +138,7 @@ pub const AGENTS: str = r##"<main class="page">
 <p>Before a recipe is saved, the engine measures line weight, size, gaps, balance and motion. If something breaks a rule, it names the line and the fix, and the agent tries again. The same recipe always gives the same file.</p>
 <p>What a check cannot judge is whether a drawing looks like its name. So the skill makes the agent look at a sheet of its work first.</p>
 <h2>Take one icon by hand</h2>
-<p class="line"><code>hemoglyph render bundled bell --format motion --play hover -o bell.svg</code></p>
+{{bell}}
 <p>The file moves with CSS and holds no script. You can also export PNG, animated PNG and Lottie. Or <a href="/hemoglyph/?icon=bell">pour yourself a bell</a> right here.</p>
 </main>
 "##

@@ -13,7 +13,7 @@ const feed = (b, first) => lend((p, n) => e.live_feed(page, p, n, first), b)
 const take = p => { p >>>= 0; if (!p) return; const n = new DataView(e.memory.buffer).getUint32(p, true), s = back.decode(new Uint8Array(e.memory.buffer, p + 4, n)); e.blood_free(p, n + 4); s.split("\x1e").forEach(o => o && obey(o.split("\x1f"))) }
 const tell = (what, v) => take(lend((a, b, c, d) => e.live_event(page, a, b, c, d), text.encode(what), text.encode(v || "")))
 const ruler = document.createElement("canvas").getContext("2d")
-const fit = i => { const c = getComputedStyle(i); ruler.font = c.fontWeight + " " + c.fontSize + " Figtree"; ruler.letterSpacing = c.letterSpacing; i.style.width = Math.ceil(ruler.measureText(i.value || i.placeholder).width + parseFloat(c.fontSize) * .12) + "px" }
+const fit = i => { const c = getComputedStyle(i); ruler.font = c.fontWeight + " " + c.fontSize + " Figtree"; ruler.letterSpacing = c.letterSpacing; ruler.fontKerning = "none"; i.style.width = Math.ceil(ruler.measureText(i.value || i.placeholder).width + parseFloat(c.fontSize) * .12) + "px" }
 let hush
 const obey = ([op, at, a, b]) => {
   if (op == "copy") return navigator.clipboard.writeText(at)
@@ -65,9 +65,9 @@ const draw = t => {
 }
 const wake = () => { if (!awake) { awake = true; last = performance.now(); requestAnimationFrame(frame) } }
 const on = (kind, f) => addEventListener(kind, f, { passive: true })
-let mx = 0, my = 0, was = ""
-on("pointermove", ev => { if (awake) e.live_touch(page, ev.clientX, ev.clientY, (ev.clientX - mx) * 60, (ev.clientY - my) * 60, 0); mx = ev.clientX; my = ev.clientY })
-on("pointerdown", ev => { if (awake && !ev.target.closest("button,a,input,textarea,summary,video")) e.live_touch(page, ev.clientX, ev.clientY, 0, 0, Math.min(W, 900) * 5) })
+let mx = 0, my = 0, mt = 0, was = ""
+on("pointermove", ev => { const pace = 1e3 / Math.max(ev.timeStamp - mt, 4), near = ev.timeStamp - mt < 120; if (awake) e.live_touch(page, ev.clientX, ev.clientY, near ? (ev.clientX - mx) * pace : 0, near ? (ev.clientY - my) * pace : 0, 0); mx = ev.clientX; my = ev.clientY; mt = ev.timeStamp })
+on("pointerdown", ev => { if (awake && !ev.target.closest("button,a,input,textarea,summary,video")) e.live_touch(page, ev.clientX, ev.clientY, 0, 0, Math.min(W, 900) * 1.7) })
 on("pointerup", ev => { if (ev.pointerType == "touch") e.live_touch(page, -9999, -9999, 0, 0, 0) })
 document.addEventListener("pointerleave", () => e.live_touch(page, -9999, -9999, 0, 0, 0))
 on("click", ev => { const b = ev.target.closest("[data-on]"); if (b && b.type != "text") tell(b.dataset.on, b.dataset.v) })
@@ -86,5 +86,26 @@ for (let at = 0; at < all.length;) { let to = all.indexOf(12, at); if (to < 0) t
 if (asked) tell("arrive", asked)
 tell("ready")
 root.classList.add("ready")
+})()
+"##
+
+/// Manners that every page has: the menu steps aside while you read on and comes back when you look up,
+/// and a line to copy is copied.
+pub const MANNERS: str = r##"(() => {
+const on = document.documentElement.classList
+let was = scrollY
+const look = () => {
+  const y = Math.max(0, scrollY), d = y - was
+  on.toggle("past", y > 24)
+  if (y < 120) on.remove("away"); else if (Math.abs(d) > 6) on.toggle("away", d > 0)
+  if (y < 120 || Math.abs(d) > 6) was = y
+}
+addEventListener("scroll", look, { passive: true }); look()
+document.addEventListener("click", async ev => {
+  const b = ev.target.closest("[data-copy]"); if (!b) return
+  const say = b.querySelector("b")
+  try { await navigator.clipboard.writeText(b.dataset.copy); say.textContent = "Copied" } catch { getSelection().selectAllChildren(b.querySelector("code")); say.textContent = "Selected" }
+  clearTimeout(b.wait); b.wait = setTimeout(() => say.textContent = "Copy", 1800)
+})
 })()
 "##

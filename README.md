@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/Abaans/hemoglyph/releases/latest"><b>Download</b></a> ·
+  <a href="https://abaans.github.io/hemoglyph/">Website</a> ·
   <a href="docs/guide.md">Guide</a> ·
   <a href="skills/hemoglyph/SKILL.md">Agent skill</a> ·
   <a href="docs/benchmark.md">Benchmark</a> ·

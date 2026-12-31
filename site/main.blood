@@ -49,6 +49,12 @@ priv fn Site.pic(s: Site, name: str, look: hemoglyph.Look) -> str {
     match s.lib.find(name) { .Some(i) => hemoglyph.live.picture(s.lib, s.lib.icons[i], look, false), .None => "" }
 }
 
+/// Something to copy, whole, with one click.
+priv fn line(text: str, class: str) -> str {
+    let t = hemoglyph.live.escape(text)
+    "<button class=\"$class\" data-copy=\"$t\"><code>$t</code><b aria-live=\"polite\">Copy</b></button>"
+}
+
 /// A whole page around `body`.
 priv fn Site.wrap(s: Site, path: str, title: str, about: str, data: str, body: str, live: bool) -> str {
     let url = "${HOME}$path"
@@ -64,7 +70,7 @@ $data</head><body>
     let canvas = if live { "<canvas id=\"blood\" aria-hidden=\"true\"></canvas>\n" } else { "" }
     let tidy = if live { "<button class=\"tidy\" data-on=\"clean\">Clean up</button>" } else { "" }
     let tail = if live { "<div id=\"toast\" role=\"status\"></div><script src=\"/hemoglyph/live.js\" async></script>\n" } else { "" }
-    "$head$canvas<header><a class=\"logo\" href=\"/hemoglyph/\" aria-label=\"Hemoglyph\">${s.logo}</a><a href=\"/hemoglyph/#icons\">Icons</a><a href=\"/hemoglyph/agents/\">Agents</a><a href=\"$REPO\">GitHub</a>$tidy</header>\n$body$tail</body></html>\n"
+    "$head$canvas<header><a class=\"logo\" href=\"/hemoglyph/\" aria-label=\"Hemoglyph\">${s.logo}</a><a href=\"/hemoglyph/#icons\">Icons</a><a href=\"/hemoglyph/agents/\">Agents</a><a class=\"hub\" href=\"$REPO\"><span>GitHub</span></a>$tidy</header>\n$body<script src=\"/hemoglyph/page.js\"></script>\n$tail</body></html>\n"
 }
 
 const END: str = r##"<div class="end"><span>MIT licensed. Free for anything.</span><nav><a href="/hemoglyph/icons/">All icon groups</a><a href="/hemoglyph/agents/">For agents</a><a href="https://github.com/Abaans/hemoglyph/blob/main/docs/guide.md">Recipe guide</a><a href="https://github.com/Abaans/liquid-blood">Liquid Blood</a><a href="https://blood-lang.org">Blood</a></nav></div>"##
@@ -130,11 +136,12 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
     for x in std.sys.Fs.list(media)? { std.sys.Fs.write("$out/${x.name}", std.sys.Fs.read("$media/${x.name}")?)? }
     std.sys.write_text("$out/style.css", CSS)?
     std.sys.write_text("$out/live.js", LOADER)?
+    std.sys.write_text("$out/page.js", MANNERS)?
     std.sys.write_text("$out/.nojekyll", "")?
 
     s.recipes()?
     let (cw, ch) = png_size(std.sys.Fs.read("$repo/docs/images/consistency.png")?)
-    let sizes: Vec<(str, str)> = [("cw", "$cw"), ("ch", "$ch"), ("install", hemoglyph.live.escape(INSTALL))]
+    let sizes: Vec<(str, str)> = [("cw", "$cw"), ("ch", "$ch"), ("setup", line(SETUP, "line whole")), ("install", line(INSTALL, "line")), ("ask", line("/hemoglyph Give my app 1,000 animated icons", "line")), ("mcp", line("claude mcp add hemoglyph -- hemoglyph mcp", "line")), ("codex", line("codex mcp add hemoglyph -- hemoglyph mcp", "line")), ("bell", line("hemoglyph render bundled bell --format motion --play hover -o bell.svg", "line"))]
 
     // The opening page.
     let wall = ""
@@ -145,7 +152,7 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
     let recipe = match s.lib.find("heart") { .Some(i) => hemoglyph.live.escape(s.lib.icons[i].text()), .None => "" }
     let front = fill(fill(FRONT, [
         ("heart", s.pic("heart", .Outline)), ("octopus", s.pic("octopus", .Outline)), ("robot", s.pic("robot-happy", .Filled)), ("drop", s.pic("blood-drop", .Outline)), ("help", s.pic("help", .Outline)), ("gift", s.pic("gift", .Outline)),
-        ("recipe", recipe), ("wall", wall), ("groups", list.clone()), ("faq", faq_html()), ("kb", "$kb"), ("repo", REPO.clone()), ("end", END.clone()),
+        ("recipe", recipe), ("word", hemoglyph.live.letters("", "heart")), ("wall", wall), ("groups", list.clone()), ("faq", faq_html()), ("kb", "$kb"), ("repo", REPO.clone()), ("end", END.clone()),
     ]), sizes)
     std.sys.write_text("$out/index.html", s.wrap("", TITLE, ABOUT, data(kb), front, true))?
 
