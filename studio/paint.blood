@@ -70,7 +70,7 @@ pub fn App.stage(a: App, side: u64, scale: f64) -> hemoglyph.Canvas needs { std.
             small.lay(hemoglyph.glass.wide_picture(lib, a.icon, a.width(), .Some(a.t), GLASS_MOVING, coat()), 0, 0)
             return small
         }
-        out.lay(hemoglyph.glass.wide_picture(lib, a.icon, a.width(), if editing { .None } else { .Some(a.t) }, side, coat()), 0, 0)
+        out.lay(hemoglyph.glass.wide_picture(lib, a.icon, a.width(), if editing { .None } else { .Some(a.t) }, side, if editing { hemoglyph.glass.Coat { tile: false, air: 0.0, in_place: true } } else { coat() }), 0, 0)
     } else {
         let d = lib.draw(a.icon, fam.style(a.look, a.width()))
         out.paint(d.cover(side, if editing { .None } else { .Some(a.t) }), 0, 0, s.ink)

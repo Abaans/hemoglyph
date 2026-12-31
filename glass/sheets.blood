@@ -12,6 +12,8 @@ pub struct Coat {
     pub tile: bool = true
     /// Room around the canvas for a shadow, as a share of it, when there is no tile.
     pub air: f64 = 0.04
+    /// Leaves the icon where it was drawn, for a view with handles on it. Otherwise it makes a little room for a second sheet.
+    pub in_place: bool = false
 }
 
 /// From this many pixels on, an icon can carry a second sheet behind it. Smaller, it would only blur the outline.
@@ -134,9 +136,11 @@ pub fn lay(mut s: liquid.Scene, l: hemoglyph.Library, icon: hemoglyph.Icon, widt
     let unit = grid / 24.0
     let all = pieces(l, icon, width, t)
     let solids: Vec<u64> = [i for i in 0..all.len() if all[i].part == .Solid]
-    let echo = solids.len() == 1 && size >= ECHO_FROM && match icon.echo { .One => false, .Two => true, .Auto => is_plain(all[solids[0]].path) }
+    // The icon at rest says which sheets there are. A coin on its edge is not plain, but it must not lose a sheet as it turns.
+    let rest: Vec<hemoglyph.Path> = [p.path.clone() for p in if t is .None { all.clone() } else { pieces(l, icon, width, .None) } if p.part == .Solid]
+    let echo = rest.len() == 1 && !solids.is_empty() && size >= ECHO_FROM && match icon.echo { .One => false, .Two => true, .Auto => is_plain(rest[0]) }
     let mid = hemoglyph.pt(grid * 0.5, grid * 0.5)
-    let near = if echo { hemoglyph.Affine.move_by(-0.75 * unit, -0.6 * unit).after(hemoglyph.Affine.scale_at(0.95, 0.95, mid)) } else { hemoglyph.Affine {} }
+    let near = if echo && !coat.in_place { hemoglyph.Affine.move_by(-0.75 * unit, -0.6 * unit).after(hemoglyph.Affine.scale_at(0.95, 0.95, mid)) } else { hemoglyph.Affine {} }
     let sheets: Vec<Sheet> = []
     if echo {
         let far = hemoglyph.Affine.move_by(1.7 * unit, 1.35 * unit).after(hemoglyph.Affine.scale_at(0.98, 0.98, mid)).after(near)
@@ -151,7 +155,7 @@ pub fn lay(mut s: liquid.Scene, l: hemoglyph.Library, icon: hemoglyph.Icon, widt
         sheets.push(Sheet { shapes: [shape_of(p.path.map(near))], pane: suited(pane, p.glass, p.alpha), order: p.glass.order })
     }
     // An icon that is all lines has nothing to lie on, so its lines are the sheet.
-    let bare = solids.is_empty()
+    let bare = rest.is_empty()
     for part in [Part.Detail, Part.Opening] {
         let used = Vec.filled<bool>(all.len(), false)
         for i in 0..all.len() {

@@ -46,10 +46,16 @@ pub struct ManifestIcon { pub name: str, pub group: str, pub tags: Vec<str>, pub
 pub struct Manifest { pub library: str, pub author: str, pub license: str, pub grid: f64, pub count: u64, pub variants: Vec<str>, pub icons: Vec<ManifestIcon> }
 
 /// The weights a plan asks for in glass, with their folder names.
-priv fn glazes(l: hemoglyph.Library, p: Plan) -> Vec<(f64, str)> {
+priv fn glazes(l: hemoglyph.Library, p: Plan) -> Vec<(f64, str)> fails { Refused } {
     if p.glass is .None { return [] }
     if p.weights.is_empty() { return [(l.family.drawn(), "glass")] }
-    [(v, "glass-$w") for w in p.weights if l.family.weight(w) is .Some(v)]
+    let out: Vec<(f64, str)> = []
+    for w in p.weights { out.push((weight(l, w)?, "glass-$w")) }
+    out
+}
+
+priv fn weight(l: hemoglyph.Library, w: str) -> f64 fails { Refused } {
+    l.family.weight(w) ?? fail Refused { why: "`$w` is not a weight of this library; use ${std.text.join([x.name.clone() for x in l.family.weights], ", ")} or all" }
 }
 
 /// The look and weight pairs a plan asks for, with their folder names.
@@ -59,10 +65,7 @@ priv fn variants(l: hemoglyph.Library, p: Plan) -> Vec<(hemoglyph.Look, f64, str
         if p.weights.is_empty() {
             out.push((look, l.family.drawn(), look.name()))
         } else {
-            for w in p.weights {
-                let .Some(v) = l.family.weight(w) else { fail Refused { why: "`$w` is not a weight of this library; use ${std.text.join([x.name.clone() for x in l.family.weights], ", ")} or all" } }
-                out.push((look, v, "${look.name()}-$w"))
-            }
+            for w in p.weights { out.push((look, weight(l, w)?, "${look.name()}-$w")) }
         }
     }
     out
@@ -72,7 +75,7 @@ priv fn variants(l: hemoglyph.Library, p: Plan) -> Vec<(hemoglyph.Look, f64, str
 pub fn build(l: hemoglyph.Library, only: Vec<u64>, p: Plan) -> Built needs { std.sys.Fs, std.tasks.Tasks } fails { Refused } {
     let start = std.perf.now_ns()
     let kinds = variants(l, p)?
-    let panes = glazes(l, p)
+    let panes = glazes(l, p)?
     if kinds.is_empty() && panes.is_empty() { fail Refused { why: "no look was asked for; use outline, filled, duo or glass" } }
     if !panes.is_empty() && !p.has("png") && !p.has("apng") { fail Refused { why: "glass is made of light, so it needs a picture; add png or apng to the formats" } }
     let dirs: Vec<str> = [p.out.clone()]

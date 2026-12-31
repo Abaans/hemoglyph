@@ -153,7 +153,7 @@ The command also builds on Linux. The studio is for the Mac only.
 
 ## How fast
 
-Measured on an Apple M5 Pro with 18 cores. Median of 7 runs, and of 5 for the glass.
+Measured on an Apple M5 Pro with 18 cores. Median of 7 runs.
 
 | Work | Time |
 | --- | ---: |
@@ -161,7 +161,6 @@ Measured on an Apple M5 Pro with 18 cores. Median of 7 runs, and of 5 for the gl
 | Work out 93,879 drawings, three looks in three weights | 1.32 s |
 | The same, written to disk as 93,879 SVG files | 4.03 s |
 | Draw 10,431 PNG files in memory at 96 px | 127 ms |
-| Draw all 10,431 icons in glass at 96 px, written to disk as PNG files | 1.64 s |
 
 The 10,431 icons are different drawings. Looks and weights are never counted as icons. [The benchmark](docs/benchmark.md) has the method, the spread and the limits.
 

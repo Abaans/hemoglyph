@@ -32,6 +32,8 @@ test "a weight the library does not have stops the build" {
     provide { std.sys.SystemEnv, std.sys.SystemFs, std.tasks.PoolTasks } {
         let why = try { let _ = build(read(PAIR).library, [0], Plan { out: "/nowhere", weights: ["regular", "heavy"] })?; "" } catch { Refused { why } => why }
         assert why.contains("`heavy`") && why.contains("light, regular, bold")
+        let glass = try { let _ = build(read(PAIR).library, [0], Plan { out: "/nowhere", looks: [], glass: .Some(hemoglyph.glass.Coat {}), formats: ["png"], weights: ["regular", "heavy"] })?; "" } catch { Refused { why } => why }
+        assert glass == why
     }
 }
 

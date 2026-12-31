@@ -29,6 +29,14 @@ echo "timing the stages, $runs runs" >&2
 check_peak=$(peak "$g" check "$lib")
 build_peak=$(peak "$g" build "$lib" -o "$tmp/full" --formats svg --weights all --expand)
 
+
+# The glass look, written to disk. The command says itself how long it took.
+echo "timing the glass, $runs runs" >&2
+"$g" build "$lib" -o "$tmp/glass" --looks glass --formats png --sizes 96 > /dev/null
+for _ in $(seq "$runs"); do "$g" build "$lib" -o "$tmp/glass" --looks glass --formats png --sizes 96 | sed -n 's/.* in \([0-9.]*\) ms.*/\1/p'; done | sort -n > "$tmp/glass.ms"
+glass=$(awk '{ t[NR] = $1 } END { printf "%s (%s to %s)", t[int((NR + 1) / 2)], t[1], t[NR] }' "$tmp/glass.ms")
+glass_peak=$(peak "$g" build "$lib" -o "$tmp/glass" --looks glass --formats png --sizes 96)
+
 echo "### Machine"
 echo
 echo "| What | Value |"
@@ -45,6 +53,14 @@ echo
 echo "### Stages"
 echo
 cat "$tmp/stages.md"
+echo
+echo "### Glass"
+echo
+echo "Every icon in the glass look as a 96 px PNG file on disk, on every core. Milliseconds: median (fastest to slowest) of $runs runs after one warm-up."
+echo
+echo "| Icons | ms | Peak memory |"
+echo "| ---: | ---: | ---: |"
+echo "| $(find "$tmp/glass/png" -name '*.png' | wc -l | tr -d ' ') | $glass | $glass_peak |"
 
 if ! command -v rsvg-convert > /dev/null; then
     echo "rsvg-convert is not installed, so the renderer comparison was left out" >&2

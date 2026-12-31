@@ -17,6 +17,24 @@ test "a plain solid is seen twice, a busy one or a small one once" {
     assert panes(COIN, 96, Coat {}).len() == 4
 }
 
+test "a moving icon keeps the sheets it has at rest" {
+    // Halfway it is squeezed to a sliver, as a coin on its edge. That outline alone would not count as plain.
+    let l = library("icon a in=b tags=c\n  motion 1800\n  key wide 0:1 .5:.06 1:1 about=12,12\n  circle 12 12 9.25\n")
+    let s = liquid.Scene {}
+    for i in 0..=20u64 {
+        s.panes.clear()
+        assert lay(mut s, l, l.icons[0], 1.5, .Some(i.to_f64() / 20.0), 96, Coat { tile: false }) == 2
+    }
+}
+
+test "in place, the icon stays under its handles" {
+    let two = library("icon a in=b tags=c\n  circle 12 12 9.25\n")
+    let s = liquid.Scene {}
+    let _ = lay(mut s, two, two.icons[0], 1.5, .None, 96, Coat { tile: false, in_place: true })
+    let alone = panes("icon a in=b tags=c glass=one\n  circle 12 12 9.25\n", 96)
+    assert s.panes.len() == 2 && s.panes[1].cx == alone[0].cx && s.panes[1].cy == alone[0].cy
+}
+
 test "the icon line can ask for one sheet or two" {
     assert panes(COIN.replace("tags=c", "tags=c glass=one"), 96).len() == 2
     assert panes("icon a in=b tags=c glass=two\n  gear 12 12 9.25 5 9\n", 96).len() == 2
