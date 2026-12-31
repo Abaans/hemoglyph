@@ -2,7 +2,7 @@
   <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="docs/images/hero-light.png">
   <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/hero.png">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/hero-light.webp">
-  <img src="docs/images/hero.webp" alt="Hemoglyph. Pour me a heart: liquid blood takes the form of one icon after another. Free, animated icons for humans and AI agents.">
+  <img src="docs/images/hero.webp" alt="Hemoglyph. Blood pours from the half-drawn heart in the name, with glass icons floating around it. 10,431 animated icons, free for humans and AI agents.">
 </picture></a></p>
 
 <p align="center">
