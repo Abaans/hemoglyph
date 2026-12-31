@@ -80,7 +80,7 @@ Then ask Claude Code, Codex, Cursor or Gemini CLI for an icon, in any project. T
   <img src="docs/images/consistency.png" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match">
 </picture>
 
-Ask a model for one SVG and it may look fine. Ask for ten and the styles drift. The top row is one model, one prompt an icon, with the first answers unedited. Nothing tells the model that they do not belong together.
+Ask a model for one SVG and it may look fine. Ask for ten and the styles drift. The top row is one model, one prompt an icon, with the first answers unedited, except that dark lines turn light in dark mode. Nothing tells the model that they do not belong together.
 
 With Hemoglyph the agent writes a recipe, and the engine measures it. `apply --strict` does not save an icon that breaks a rule of the family, on line weight, size, gaps, balance or motion. It names the line and the fix, and the agent tries again. The same recipe always gives the same file. Every icon comes in four looks and any weight, and it can move.
 
