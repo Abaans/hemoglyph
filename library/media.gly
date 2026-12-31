@@ -625,7 +625,7 @@ icon clapper in=media tags=film,scene,director fit=auto
   key turn 0:0 .32:-10 .44:12:fall .52:7:throw .6:12:fall .72:12 .92:0 1:0 about=3.5,11
   key y 0:0 .44:0 .5:.5:out .62:0:sine 1:0
 
-icon camera in=media tags=photo,picture,shoot glass=one
+icon camera in=media tags=photo,picture,shoot
   motion 1500
   path M2.75 9.25a2.5 2.5 0 0 1 2.5-2.5h1.4a1.5 1.5 0 0 0 1.25-.65l.95-1.45A1.5 1.5 0 0 1 10.1 4h3.8a1.5 1.5 0 0 1 1.25.65l.95 1.45a1.5 1.5 0 0 0 1.25.65h1.4a2.5 2.5 0 0 1 2.5 2.5V17.5a2.5 2.5 0 0 1-2.5 2.5H5.25a2.5 2.5 0 0 1-2.5-2.5z
   circle 12 13 3.75

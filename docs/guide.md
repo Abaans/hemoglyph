@@ -292,7 +292,7 @@ hemoglyph build icons.gly -o dist --looks glass --formats png,apng --sizes 128,5
 
 Glass is made of light, so it is a picture: `png` and `apng` only. `--color` sets the one colour it has. It lies on a dark tile, and `--bare` leaves the tile out and the background clear.
 
-One rule makes the sheets. Each solid is a sheet. Lines and dots on it share a lighter one. What the filled look cuts out becomes a nearly white sheet on top. Where sheets overlap, the edge below bends under the one above. An icon that is one large plain shape with a few signs on it, like a coin or a folder, has no overlap, so from 40 pixels up it gets the same shape once more behind it. Nothing is copied when an icon has several parts, when a line crosses the edge, as the handle of a cup does, or when the shape is bent, wavy or bitten. When that does not suit an icon, say so in the recipe with `glass=` on a shape:
+One rule makes the sheets. Each solid is a sheet. Lines and dots on it share a lighter one. What the filled look cuts out becomes a nearly white sheet on top. Where sheets overlap, the edge below bends under the one above. An icon built on one plain shape, like a coin, a camera or a lock, gets that shape once more behind it from 40 pixels up, so it reads as thick glass. An icon of several solids does not: they already lie on each other. Neither does a pair of like parts, a deeply bent shape, or a shape with many signs on it. When that does not suit an icon, say so in the recipe with `glass=` on a shape:
 
 | Word | Effect |
 | --- | --- |

@@ -555,7 +555,7 @@ icon fusilli in=food tags=spiral-pasta,rotini,corkscrew,noodle,twist fit=auto
   rect 6.75 12 10.5 4.5 2.25 over turn=-24 about=12,14.25
   rect 8 17.25 9 4.5 2.25 over turn=-24 about=12.5,19.5
 
-icon macaroni in=food tags=elbow-pasta,mac-and-cheese,noodle,tube,italian fit=auto
+icon macaroni in=food tags=elbow-pasta,mac-and-cheese,noodle,tube,italian fit=auto glass=one
   motion 2000
   key turn 0:0 .2:-10:sine .4:8:sine .56:-4:sine .7:0:sine 1:0 about=9,15
   path M3 5.5C3 14.5 9.5 21 18.5 21c3 0 3-8 0-8C14 13 11 10 11 5.5c0-3-8-3-8 0z
