@@ -24,6 +24,8 @@ const PLAIN: f64 = 1.4
 /// The least room a shape needs to be seen twice, in square units, and the most signs that may lie on it.
 const ROOM: f64 = 130.0
 const SIGNS: u64 = 5
+/// How much of the shape drawn tight around it the outline fills. Bent, wavy and bitten shapes fill less, and two of them are a tangle.
+const FULL: f64 = 0.968
 /// How far a sign may stand out over the edge and still count as lying on the shape.
 const OVER: f64 = 0.9
 
@@ -96,6 +98,28 @@ priv fn outside(p: hemoglyph.Pt, r: Vec<hemoglyph.Pt>) -> f64 {
     if within { 0.0 } else { near }
 }
 
+/// The room inside a string pulled tight around the points.
+priv fn hull(r: Vec<hemoglyph.Pt>) -> f64 {
+    let p = r.clone()
+    p.sort_by(|a, b| if a.x < b.x || (a.x == b.x && a.y < b.y) { .Less } else if a.x == b.x && a.y == b.y { .Equal } else { .Greater })
+    let twice: f64 = 0.0
+    // Along the top from left to right, then along the bottom.
+    for way in [1.0f64, -1.0] {
+        let line: Vec<hemoglyph.Pt> = []
+        for q in p {
+            while line.len() > 1 {
+                let a = line[line.len() - 2]
+                let b = line[line.len() - 1]
+                if ((b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x)) * way > 0.0 { break }
+                let _ = line.pop() catch { _ => break }
+            }
+            line.push(q)
+        }
+        for i in 1..line.len() { twice += (line[i - 1].x * line[i].y - line[i].x * line[i - 1].y) * way }
+    }
+    twice.abs() * 0.5
+}
+
 /// Whether an icon is one simple shape and nothing else but a few signs on it. Only then does a second sheet make sense.
 /// Where parts already overlap, as a handle does on a cup, those overlaps are the glass, and a copy would only confuse.
 priv fn is_plain(all: Vec<Piece>, unit: f64) -> bool {
@@ -115,6 +139,7 @@ priv fn is_plain(all: Vec<Piece>, unit: f64) -> bool {
         long += (b.x - body[i].x).hypot(b.y - body[i].y)
     }
     if long * long / (4.0 * std.f64.PI * most) >= PLAIN { return false }
+    if most < hull(body) * FULL { return false }
     let signs: u64 = 0
     for p in all {
         if p.part != .Solid { signs += p.path.contours.len() }
@@ -207,6 +232,11 @@ pub fn lay(mut s: liquid.Scene, l: hemoglyph.Library, icon: hemoglyph.Icon, widt
                 colored(liquid.Pane { body: 0.8, hide: 0.5, bevel: 0.9, bend: 0.5 }, coat.color, paleness(0.06, g), lowness(0.3, g))
             } else {
                 colored(liquid.Pane { body: 0.66, hide: 0.3, bevel: 0.9, bend: 1.5, frost: 0.06, shade: 0.45, drop: 0.35, soft: 0.6 }, coat.color, paleness(if part == .Detail { 0.3 } else { 0.78 }, g), lowness(0.5, g))
+            }
+            // A dark opening is a hole to look into. It covers what is under it and adds little light.
+            if part == .Opening && g.tint < 0 {
+                pane.body = 0.1
+                pane.hide = 0.94
             }
             sheets.push(Sheet { shapes, pane: suited(pane, g, all[i].alpha), order: g.order })
         }

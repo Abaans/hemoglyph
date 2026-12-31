@@ -295,13 +295,13 @@ hemoglyph build icons.gly -o dist --looks glass --formats png,apng --sizes 128,5
 
 Glass is made of light, so it is a picture: `png` and `apng` only. `--color` sets the one colour it has. It lies on a dark tile, and `--bare` leaves the tile out and the background clear.
 
-One rule makes the sheets. Each solid is a sheet. Lines and dots on it share a lighter one. What the filled look cuts out becomes a nearly white sheet on top. Where sheets overlap, the edge below bends under the one above. An icon that is one large plain shape with a few signs on it, like a coin or a folder, has no overlap, so from 40 pixels up it gets the same shape once more behind it. Parts are never copied when an icon has several, or when a line crosses the edge, as the handle of a cup does. When that does not suit an icon, say so in the recipe with `glass=` on a shape:
+One rule makes the sheets. Each solid is a sheet. Lines and dots on it share a lighter one. What the filled look cuts out becomes a nearly white sheet on top. Where sheets overlap, the edge below bends under the one above. An icon that is one large plain shape with a few signs on it, like a coin or a folder, has no overlap, so from 40 pixels up it gets the same shape once more behind it. Nothing is copied when an icon has several parts, when a line crosses the edge, as the handle of a cup does, or when the shape is bent, wavy or bitten. When that does not suit an icon, say so in the recipe with `glass=` on a shape:
 
 | Word | Effect |
 | --- | --- |
 | `front` `back` | The sheet lies above or below all the others. |
 | `deep` `thin` | A wide round edge and a long shadow, or a narrow edge and a short one. |
-| `dark` `light` `white` | How much white is in the colour. |
+| `dark` `light` `white` | How much white is in the colour. A `dark` opening is a hole to look into. |
 | `off` | The glass look leaves the shape out. |
 
 Put several together with commas. On the `icon` line, `glass=one` leaves out the second sheet and `glass=two` asks for it:

@@ -24,6 +24,8 @@ test "only one plain shape is copied, never parts that already overlap" {
     assert panes("icon a in=b tags=c\n  rect 3 5 13 13 2\n  line 14 11 21 11\n", 96).len() == 2
     // Too small to be more than a part.
     assert panes("icon a in=b tags=c\n  circle 12 12 4\n", 96).len() == 1
+    // A bent tube.
+    assert panes("icon a in=b tags=c\n  path M3 5.5C3 14.5 9.5 21 18.5 21c3 0 3-8 0-8C14 13 11 10 11 5.5c0-3-8-3-8 0z\n", 96).len() == 1
     // Many signs on one card.
     let signs = ""
     for y in 0..3u64 { for x in 0..3u64 { signs.push("  line ${7 + x * 4} ${8 + y * 4} ${8 + x * 4} ${8 + y * 4}\n") } }
@@ -90,6 +92,13 @@ test "a shape can be left out, put behind, made deep and made white" {
     assert panes("$two glass=thin\n", 96)[1].bevel < was[1].bevel
     let white = panes("$two glass=white\n", 96)[1]
     assert white.top_g > was[1].top_g * 4.0 && white.top_r >= white.top_g
+}
+
+test "a dark opening is a hole, not a light" {
+    let tube = "icon a in=b tags=c\n  circle 12 12 9\n  circle 12 12 3 hole"
+    let hole = panes("$tube glass=dark\n", 32)[1]
+    let sign = panes("$tube\n", 32)[1]
+    assert hole.hide > 0.8 && hole.body < sign.body && hole.top_g < sign.top_g
 }
 
 test "an icon of lines alone is glass in its own colour" {
