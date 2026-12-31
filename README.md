@@ -8,7 +8,7 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-Hemoglyph draws icons from short text recipes. You draw an icon once, as lines on a 24 unit canvas. The engine works out the outline, filled, duo and glass looks, every weight, the motion and the exports.
+**Hemoglyph is a free, open source icon maker for humans and AI agents.** It draws matching, animated icons from short text recipes and exports them as SVG, animated SVG, PNG, animated PNG and Lottie. You draw an icon once, as lines on a 24 unit canvas. The engine works out the outline, filled, duo and glass looks, every weight, the motion and the exports.
 
 There is a native Mac app for humans and a command for agents. Both use the same engine and the same files, so you can fix by hand what an agent drew, and the other way round.
 
@@ -163,6 +163,51 @@ Measured on an Apple M5 Pro with 18 cores. Median of 7 runs.
 | Draw 10,431 PNG files in memory at 96 px | 127 ms |
 
 The 10,431 icons are different drawings. Looks and weights are never counted as icons. [The benchmark](docs/benchmark.md) has the method, the spread and the limits.
+
+## Questions
+
+### What is Hemoglyph?
+
+A free, open source icon maker with a native Mac app for humans and a command line tool and MCP server for AI agents. It comes with 10,431 animated icons under the MIT license, and it draws new ones that match them. It is written in the Blood programming language.
+
+### How do I make animated SVG icons with Claude Code?
+
+Install Hemoglyph with the [one line above](#for-your-agent). Then ask Claude Code in plain words, or name the skill:
+
+```text
+/hemoglyph Give my app 1,000 animated icons
+```
+
+Claude Code takes icons from the library when they are there and draws the ones that are missing. The same skill works for Codex, Cursor and Gemini CLI.
+
+### Why do AI-generated icons not match, and how do I fix it?
+
+A model draws each SVG on its own, so line weight, size and corners drift from one icon to the next. Hemoglyph has the agent write a recipe instead. The engine draws it, measures it against the rules of the family, and refuses to save it until it fits.
+
+### Can I use the icons in a commercial project?
+
+Yes. The code and the icons are under the [MIT license](LICENSE). Keep its notice when you pass on copies.
+
+### Do I need the app, or an AI agent?
+
+Neither. The command works alone, and every release has the icons as a zip of ready SVG files.
+
+### How do I get one icon as an animated SVG?
+
+```sh
+hemoglyph list bundled bell
+hemoglyph render bundled bell --format motion --play hover -o bell.svg
+```
+
+The file moves with CSS and holds no script. Use `--format lottie` for Lottie JSON or `--format apng` for an animated PNG.
+
+### Is there an MCP server for icons?
+
+Yes, `hemoglyph mcp`. An agent can use it to search, draw, check, look at and export icons. See [Headless, or over MCP](#headless-or-over-mcp).
+
+### Which systems does it run on?
+
+The app needs macOS 14 on Apple silicon. The command runs on macOS on Apple silicon and on Linux on x86-64. There is no Windows version yet.
 
 ## Limits
 
