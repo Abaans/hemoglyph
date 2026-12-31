@@ -7,9 +7,9 @@ pub const REPO: str = "https://github.com/Abaans/hemoglyph"
 pub const UPDATED: str = "2026-12-31"
 /// Shows IndexNow that this site may announce its own pages. It is public by design.
 pub const INDEXNOW: str = "7d1f0c5e9ab24c6f8e3b52a0c47d6e19"
-pub const INSTALL: str = "curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh"
+pub const INSTALL: str = "curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh -o /tmp/hemoglyph.sh && sh /tmp/hemoglyph.sh"
 /// The one thing to paste. An agent that reads it sets up everything.
-pub const SETUP: str = "Set up Hemoglyph for me, the open source icon maker. Run: curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh. That installs the command, 10,431 animated icons and the agent skill. Then add an MCP server named hemoglyph that runs: ~/.local/bin/hemoglyph mcp. Check that it works with: ~/.local/bin/hemoglyph list bundled heart. Then read the hemoglyph skill and tell me what I can ask for."
+pub const SETUP: str = "Set up Hemoglyph for me, the open source icon maker. Run: curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh -o /tmp/hemoglyph.sh && sh /tmp/hemoglyph.sh. That installs the command, 10,431 animated icons and the agent skill. Then add an MCP server named hemoglyph that runs: ~/.local/bin/hemoglyph mcp. Check that it works with: ~/.local/bin/hemoglyph list bundled heart. Then read the hemoglyph skill and tell me what I can ask for."
 pub const TITLE: str = "Hemoglyph: 10,431 free animated SVG icons and an icon maker for AI agents"
 pub const ABOUT: str = "Hemoglyph is a free, open source icon maker for humans and AI agents. Type a word and get a matching, animated SVG icon. 10,431 icons, MIT licensed, written 100% in Blood."
 

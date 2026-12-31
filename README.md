@@ -68,7 +68,7 @@ hemoglyph build icons.gly -o dist --weights all
 One line installs the command, the 10,431 icons and a skill that teaches your agents to use them:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh -o /tmp/hemoglyph.sh && sh /tmp/hemoglyph.sh
 ```
 
 Then ask Claude Code, Codex, Cursor or Gemini CLI for an icon, in any project. The skill tells the agent to look in the library first, to draw what is missing, and to look at its own work before it calls an icon finished. If you have the command already, `hemoglyph skill install` adds the skill alone.
@@ -154,7 +154,7 @@ The picture above is one SVG file made from the engine's own exports. It respect
 **Command.** For macOS on Apple silicon and Linux on x86-64, with the icons and the [agent skill](#for-your-agent):
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh -o /tmp/hemoglyph.sh && sh /tmp/hemoglyph.sh
 ```
 
 It writes to `~/.local`, and to the skills folders `~/.claude/skills` and `~/.agents/skills`. Put `HEMOGLYPH_SKILL=0` before `sh` to leave your agents alone. The Mac app carries the command too, at `Hemoglyph.app/Contents/MacOS/hemoglyph`.

@@ -12,7 +12,7 @@ It runs without a window and never asks a question. Do not draw icon paths by ha
 If the command is missing, ask the user before you install it. This is the whole installation, for macOS on Apple silicon and Linux on x86-64:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh -o /tmp/hemoglyph.sh && sh /tmp/hemoglyph.sh
 ```
 
 If `hemoglyph` is connected as an MCP server, the `icon_*` tools do the same work as the verbs below.

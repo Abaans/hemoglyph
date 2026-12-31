@@ -1,6 +1,6 @@
 #!/bin/sh
 # Installs the hemoglyph command, its 10,431 icons and the agent skill, all in your home folder.
-#   curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh -o /tmp/hemoglyph.sh && sh /tmp/hemoglyph.sh
 # HEMOGLYPH_PREFIX  where to put it, ~/.local unless you say otherwise
 # HEMOGLYPH_SKILL=0 leaves your agents alone
 set -eu

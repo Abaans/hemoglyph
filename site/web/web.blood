@@ -1,21 +1,6 @@
-/// What the page may call.
+/// What the page may call. Text goes back in two steps: a call says how long its answer is, and
+/// `live_said` copies it into room the page made. So nothing here touches a bare address.
 namespace hemoglyph.web
-
-/// Memory that the page reads and gives back.
-shareable extern service Heap {
-    fn alloc(size: u32, align: u32) -> Option<std.ffi.MutPtr<u8>> = "blood_alloc"
-}
-
-priv fn answer(text: str) -> Option<std.ffi.MutPtr<u8>> needs { Heap, std.Unsafe } {
-    if text.is_empty() { return .None }
-    let out = std.bytes.Bytes.with_capacity(text.len() + 4)
-    out.push_u32_le(text.len().to_u32())
-    out.push_str(text)
-    let .Some(to) = Heap.alloc(out.len().to_u32(), 16) else { return .None }
-    let all = out.view_of()
-    for i in 0..all.len() { to.write_at(i, all[i]) }
-    .Some(to)
-}
 
 @export("live_new")
 pub fn live_new() -> u64 {
@@ -38,11 +23,12 @@ pub fn live_feed(page: u64, text: [u8], first: u32) {
 }
 
 @export("live_event")
-pub fn live_event(page: u64, what: [u8], value: [u8]) -> Option<std.ffi.MutPtr<u8>> {
+pub fn live_event(page: u64, what: [u8], value: [u8]) -> u32 {
     let p = std.hot.box_take<hemoglyph.live.Page>(page)
-    let out = p.event(std.text.from_utf8_lossy(what), std.text.from_utf8_lossy(value))
+    p.said = p.event(std.text.from_utf8_lossy(what), std.text.from_utf8_lossy(value))
+    let long = p.said.len().to_u32()
     std.hot.box_put(page, move p)
-    provide { Heap, std.Unsafe } { answer(out) }
+    long
 }
 
 @export("live_stage")
@@ -65,11 +51,21 @@ pub fn live_touch(page: u64, x: f32, y: f32, vx: f32, vy: f32, press: f32) {
 }
 
 @export("live_step")
-pub fn live_step(page: u64, dt: f32) -> Option<std.ffi.MutPtr<u8>> {
+pub fn live_step(page: u64, dt: f32) -> u32 {
     let p = std.hot.box_take<hemoglyph.live.Page>(page)
-    let out = p.step(dt)
+    p.said = p.step(dt)
+    let long = p.said.len().to_u32()
     std.hot.box_put(page, move p)
-    provide { Heap, std.Unsafe } { answer(out) }
+    long
+}
+
+/// Copies the last answer out, as much of it as fits.
+@export("live_said")
+pub fn live_said(page: u64, mut out: [u8]) {
+    let p = std.hot.box_take<hemoglyph.live.Page>(page)
+    let all = std.bytes.of_str(p.said)
+    for i in 0..std.num.min(all.len(), out.len()) { out[i] = all[i] }
+    std.hot.box_put(page, move p)
 }
 
 /// How restless the blood is, so the page can rest when it does.

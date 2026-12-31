@@ -28,6 +28,8 @@ pub struct Page {
     pub pool: Pool = Pool {}
     pub shine: Shine = Shine {}
     pub dirty: Dirty = Dirty {}
+    /// What it last had to tell the page.
+    pub said: str = ""
     /// The part of the page the blood is in.
     pub stage: str = ""
     pub look: hemoglyph.Look = .Outline

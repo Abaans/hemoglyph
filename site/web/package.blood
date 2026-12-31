@@ -1,9 +1,9 @@
-/// The page's living half as a WebAssembly module. This is the only package that touches raw memory.
+/// The page's living half as a WebAssembly module. Its symbols are the calls the page makes; it uses no unsafe code.
 Package {
     name: "hemoglyph.web"
     version: "0.7.2"
     caps: []
-    ffi: Ffi { symbols: ["blood_alloc", "live_new", "live_feed", "live_event", "live_stage", "live_touch", "live_step", "live_stir", "live_paint"] }
+    ffi: Ffi { symbols: ["live_new", "live_feed", "live_event", "live_said", "live_stage", "live_touch", "live_step", "live_stir", "live_paint"] }
     deps: [
         Dep { name: "hemoglyph", caps: [] }
         Dep { name: "hemoglyph.live", caps: [] }

@@ -37,6 +37,8 @@ pub struct Site {
     pub lib: hemoglyph.Library
     pub groups: Vec<(str, Vec<u64>)>
     pub logo: str
+    /// Changes when any file the pages load does, so nobody is left with half of an old site.
+    pub mark: str = ""
     pub out: str
 }
 
@@ -65,12 +67,12 @@ priv fn Site.wrap(s: Site, path: str, title: str, about: str, data: str, body: s
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hemoglyph"><meta property="og:title" content="$title"><meta property="og:description" content="$about"><meta property="og:url" content="$url"><meta property="og:image" content="${HOME}social.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Hemoglyph, a free open source icon maker for humans and AI agents"><meta name="robots" content="max-image-preview:large,max-snippet:-1">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#120809">
 <script>try{if(localStorage.lamp=="light")document.documentElement.className="light"}catch{}</script>
-<link rel="icon" href="/hemoglyph/icon.svg" type="image/svg+xml"><link rel="preload" href="/hemoglyph/figtree.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/hemoglyph/style.css">
+<link rel="icon" href="/hemoglyph/icon.svg" type="image/svg+xml"><link rel="preload" href="/hemoglyph/figtree.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/hemoglyph/style.css?${s.mark}">
 $data</head><body>
 """
     let canvas = if live { "<canvas id=\"blood\" aria-hidden=\"true\"></canvas>\n" } else { "" }
-    let tail = if live { "<div id=\"toast\" role=\"status\"></div><script src=\"/hemoglyph/live.js\" async></script>\n" } else { "" }
-    "$head$canvas<header><a class=\"logo\" href=\"/hemoglyph/\" aria-label=\"Hemoglyph\">${s.logo}</a><a href=\"/hemoglyph/#icons\">Icons</a><a href=\"/hemoglyph/agents/\">Agents</a><button id=\"lamp\" type=\"button\" aria-label=\"Switch between dark and light\" title=\"Dark or light\">${s.pic("sun", .Outline)}${s.pic("moon", .Outline)}</button><a class=\"hub\" href=\"$REPO\">${s.pic("star", .Filled)}<span>Star on GitHub</span></a></header>\n$body<script src=\"/hemoglyph/page.js\"></script>\n$tail</body></html>\n"
+    let tail = if live { "<div id=\"toast\" role=\"status\"></div><script src=\"/hemoglyph/live.js?${s.mark}\" async></script>\n" } else { "" }
+    "$head$canvas<header><a class=\"logo\" href=\"/hemoglyph/\" aria-label=\"Hemoglyph\">${s.logo}</a><a href=\"/hemoglyph/#icons\">Icons</a><a href=\"/hemoglyph/agents/\">Agents</a><button id=\"lamp\" type=\"button\" aria-label=\"Switch between dark and light\" title=\"Dark or light\">${s.pic("sun", .Outline)}${s.pic("moon", .Outline)}</button><a class=\"hub\" href=\"$REPO\">${s.pic("star", .Filled)}<span>Star on GitHub</span></a></header>\n$body<script src=\"/hemoglyph/page.js?${s.mark}\"></script>\n$tail</body></html>\n"
 }
 
 const END: str = r##"<div class="me"><p>Made by Mohamed Abaan<small>Say hi anywhere</small></p><a rel="me" href="https://x.com/mohamed_abaan"><small>X</small>@mohamed_abaan</a><a rel="me" href="https://www.instagram.com/mohamed_abaan/"><small>Instagram</small>@mohamed_abaan</a><a rel="me" href="https://www.linkedin.com/in/mohamed-abaan/"><small>LinkedIn</small>mohamed-abaan</a><a rel="me" href="https://www.behance.net/mohamedabaan"><small>Behance</small>mohamedabaan</a><a rel="me" href="https://github.com/Abaans"><small>GitHub</small>Abaans</a><a rel="me" href="https://m-abaan.vercel.app"><small>Portfolio</small>m-abaan.vercel.app</a></div><div class="end"><span>MIT licensed. Free for anything.</span><nav><a href="/hemoglyph/icons/">All icon groups</a><a href="/hemoglyph/animated-svg-icons/">Animated SVG icons</a><a href="/hemoglyph/lottie-icons/">Lottie icons</a><a href="/hemoglyph/icon-mcp-server/">Icon MCP server</a><a href="/hemoglyph/ai-icon-generator/">AI icon generator</a><a href="/hemoglyph/agents/">For agents</a><a href="https://github.com/Abaans/hemoglyph/blob/main/docs/guide.md">Recipe guide</a><a href="https://github.com/Abaans/liquid-blood">Liquid Blood</a><a href="https://blood-lang.org">Blood</a></nav></div>"##
@@ -145,7 +147,7 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
     // Things that are copied as they are.
     let wasm = std.sys.Fs.read(module)?
     let kb = std.compress.gzip.compress(wasm).len() / 1000
-    std.sys.Fs.write("$out/live.wasm", wasm)?
+    std.sys.Fs.write("$out/blood.wasm", wasm)?
     for (from, to) in [("site/fonts/Figtree.ttf", "figtree.ttf"), ("site/fonts/Figtree-OFL.txt", "figtree-license.txt"), ("brand/icon-small.svg", "icon.svg"), ("docs/images/social.png", "social.png"), ("docs/images/consistency.png", "consistency.png"), ("docs/images/consistency-light.png", "consistency-light.png"), ("llms.txt", "llms.txt")] { std.sys.Fs.write("$out/$to", std.sys.Fs.read("$repo/$from")?)? }
     for x in std.sys.Fs.list(media)? { std.sys.Fs.write("$out/${x.name}", std.sys.Fs.read("$media/${x.name}")?)? }
     std.sys.write_text("$out/style.css", CSS)?
@@ -154,6 +156,9 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
     std.sys.write_text("$out/.nojekyll", "")?
 
     s.recipes()?
+    let sum = std.hash.Xxh64.new(0)
+    for x in ["blood.wasm", "style.css", "live.js", "page.js", "start.txt", "icons.txt"] { sum.update(std.sys.Fs.read("$out/$x")?) }
+    s.mark = "v=${sum.finish()}"
     let (cw, ch) = png_size(std.sys.Fs.read("$repo/docs/images/consistency.png")?)
     let sizes: Vec<(str, str)> = [("cw", "$cw"), ("ch", "$ch"), ("setup", line(SETUP, "line whole")), ("install", line(INSTALL, "line")), ("ask", line("/hemoglyph Give my app 1,000 animated icons", "line")), ("mcp", line("claude mcp add hemoglyph -- hemoglyph mcp", "line")), ("codex", line("codex mcp add hemoglyph -- hemoglyph mcp", "line")), ("bell", line("hemoglyph render bundled bell --format motion --play hover -o bell.svg", "line"))]
 

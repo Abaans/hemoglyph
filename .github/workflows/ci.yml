@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
-      - uses: anomalyco/blood/.github/actions/setup-blood@v0.0.26
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: anomalyco/blood/.github/actions/setup-blood@5e39bf1df33b6f948a10ad29dc8060682bf0233d # v0.0.26
       - run: blood check cli
       - run: blood test engine
       - run: blood test glass
@@ -28,7 +28,7 @@ jobs:
       - run: test -s ~/.claude/skills/hemoglyph/SKILL.md && test -s ~/.agents/skills/hemoglyph/SKILL.md
       - run: |
           echo '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"icon_sheet","arguments":{"library":"bundled","only":"bell,"}}}' | "$RUNNER_TEMP/in/bin/hemoglyph" mcp | grep -q '"image/png"'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: { name: hemoglyph-linux-x86_64, path: dist/ }
 
   # One job for everything on the Mac, because Mac runners can take long to arrive.
@@ -36,8 +36,8 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
-      - uses: anomalyco/blood/.github/actions/setup-blood@v0.0.26
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: anomalyco/blood/.github/actions/setup-blood@5e39bf1df33b6f948a10ad29dc8060682bf0233d # v0.0.26
       - run: blood check .
       - run: for p in engine glass store cli studio; do blood test "$p"; done
       - run: scripts/app.sh "$RUNNER_TEMP/app"
