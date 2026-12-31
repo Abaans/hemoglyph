@@ -135,8 +135,14 @@ footer .last h2{margin:0 auto}
 .page{width:min(1240px,100% - 2*var(--edge));margin:0 auto;padding-top:clamp(30px,6vw,80px)}
 .page h1{font-size:clamp(40px,6.4vw,92px);line-height:1;letter-spacing:-.045em;font-weight:800;text-wrap:balance;max-width:12em}
 .page h2{font-size:clamp(26px,3vw,40px);margin-top:1.6em}
-.page h2+p,.page p+p{margin-top:16px}
+.page h2+p,.page p+p{margin-top:16px}.page .line+p{margin-top:30px}
 .page .line{max-width:760px}
+.page p code,.tools b{font:600 .88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 0 -16px}
+.row a{padding:16px;border-radius:14px}.row a:hover{color:var(--blood);background:#f3ecec}
+.row svg{width:44px;height:44px}
+.tools{list-style:none;padding:0;margin-top:20px}.tools li{padding:9px 0;max-width:42em}
+.page h2+details{margin-top:24px}
 .sheet{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:4px;list-style:none;padding:0;margin-top:48px}
 .sheet a{display:flex;flex-direction:column;align-items:center;gap:10px;padding:20px 6px 14px;text-decoration:none;text-align:center;font-size:13px;line-height:1.25;color:var(--soft);border-radius:12px}
 .sheet svg{width:36px;height:36px;color:var(--ink)}

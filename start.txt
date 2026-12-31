@@ -57,6 +57,18 @@ icon gift in=commerce tags=present,birthday,reward
   line 12 11.75 12 21 cut only=duo
   line 12 13.1 12 21 cut only=filled
 
+icon gem in=commerce tags=diamond,jewel,premium,luxury
+  motion 2200
+  key turn 0:0 .14:-8 .3:7 .46:-4 .62:2 .76:0 1:0 ease=sine about=12,20.5
+  path M7.3 3.75h9.4a2 2 0 0 1 1.6.8l2.6 3.5a1.75 1.75 0 0 1-.08 2.18l-7.5 9.3a1.7 1.7 0 0 1-2.64 0l-7.5-9.3A1.75 1.75 0 0 1 3.1 8.05l2.6-3.5a2 2 0 0 1 1.6-.8z
+  line 2.75 9.25 21.25 9.25 cut
+  line 8.25 9.25 12 3.75 15.75 9.25 only=outline
+  line 8.25 9.25 12 3.75 15.75 9.25 only=duo
+  line 8.25 9.25 10.4 3.75 cut only=filled mirror=12
+  line 8.25 9.25 12 20.15 15.75 9.25 only=outline
+  line 8.25 9.25 12 20.15 15.75 9.25 only=duo
+  line 8.25 9.25 12 17.75 15.75 9.25 cut only=filled
+
 icon crown in=commerce tags=premium,king,royal,vip
   motion 2000
   key y 0:0 .22:-1.75:sine .32:-1.75 .44:0:fall .49:-.27:throw .54:0:fall 1:0
