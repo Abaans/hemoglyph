@@ -46,7 +46,7 @@ test "the blood settles into the icon" {
     let p = open_page()
     let _ = p.event("stage", "hero")
     p.touched = true
-    for _ in 0..300u64 { let _ = p.step(1.0 / 60.0) }
+    for _ in 0..88u64 { let _ = p.step(1.0 / 60.0) }
     p.pool.surface()
     // Nearly every drop has to be in a cell that wants ink, or beside one.
     let inside: u64 = 0

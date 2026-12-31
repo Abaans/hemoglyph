@@ -5,7 +5,7 @@ namespace hemoglyph.live
 /// Line weight of the liquid icon. Liquid wants a fuller line than ink does.
 const WET: f64 = 2.1
 /// Seconds an icon stays before the next one, until somebody types.
-const TURN: f32 = 8.5
+const TURN: f32 = 5.4
 const PARADE: str = "heart coin-dollar bell octopus rocket coffee crown guitar umbrella gem ghost cactus"
 const SHELF: u64 = 9
 const SHEET: u64 = 168
@@ -317,10 +317,10 @@ pub fn Page.step(mut p: Page, dt: f32) -> str {
         return o.text
     }
     // Liquid cannot keep up with ink, so it moves at its own pace.
-    let long = icon.motion_ms.to_f32() / 1000.0 * 2.4
+    let long = icon.motion_ms.to_f32() / 1000.0 * 1.15
     // It settles, then moves, then rests a while.
-    let lead: f32 = 2.8
-    let at = if p.since < lead { 0.0 } else { (p.since - lead) % (long + 1.8) }
+    let lead: f32 = 1.5
+    let at = if p.since < lead { 0.0 } else { (p.since - lead) % (long + 1.0) }
     let t = if at >= long { 0.0 } else { (at / long).to_f64() }
     p.dip(t)
     p.pool.flow(dt)

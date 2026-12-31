@@ -76,7 +76,7 @@ pub fn live_step(page: u64, dt: f32) -> Option<std.ffi.MutPtr<u8>> {
 @export("live_stir")
 pub fn live_stir(page: u64) -> f32 {
     let p = std.hot.box_take<hemoglyph.live.Page>(page)
-    let out = if p.drain is .Some(t) { if t > 3.6 { -1.0 } else { 1.0 } } else { p.pool.stir }
+    let out = if p.drain is .Some(t) { if t > 2.6 { -1.0 } else { 1.0 } } else { p.pool.stir }
     std.hot.box_put(page, move p)
     out
 }

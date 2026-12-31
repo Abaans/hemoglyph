@@ -138,7 +138,7 @@ pub fn Pool.pour(mut p: Pool) {
         p.x.push(cx + std.f32.cos(a) * d * (if up < 0.0 { 1.0 + up / r * 0.55 } else { 1.0 }))
         p.y.push(cy + (if up < 0.0 { up * 1.9 } else { up }))
         p.vx.push(0.0)
-        p.vy.push(p.win_h * 0.6)
+        p.vy.push(p.win_h * 1.1)
     }
     p.wet = true
     p.stir = 1.0
@@ -234,16 +234,16 @@ pub fn Pool.flow(mut p: Pool, dt: f32) {
     let my = p.mouse_y - p.top
     let size = p.stage.size
     let reach = size * 0.24
-    let limit = size * 1.7 + p.win_h * 0.5
-    p.call = std.f32.min(p.call + dt * 0.75, 1.0)
+    let limit = size * 3.8 + p.win_h * 0.9
+    p.call = std.f32.min(p.call + dt * 6.0, 1.0)
     let firm = 0.03 + 0.97 * p.call * p.call
-    let force = p.cell * p.cell * 1.25 * firm
-    let drag = std.f32.exp(0.0 - dt * (1.4 + 4.6 * firm))
+    let force = p.cell * p.cell * 6.8 * firm
+    let drag = std.f32.exp(0.0 - dt * (1.6 + 5.2 * firm))
     // Blood is thick: a drop goes where the blood around it goes.
     p.gather_run()
     let cling = 1.0 - std.f32.exp(0.0 - dt * 16.0)
     let mouse_speed = std.f32.sqrt(p.mouse_vx * p.mouse_vx + p.mouse_vy * p.mouse_vy)
-    let hold = 1.0 - std.f32.exp(0.0 - dt * 30.0 * std.f32.min(mouse_speed / size, 1.0))
+    let hold = 1.0 - std.f32.exp(0.0 - dt * 50.0 * std.f32.min(mouse_speed / size, 1.0))
     // It has weight, which shows while it is on its way.
     let sag = size * (0.35 + 0.35 * (1.0 - firm)) * p.stir
     let moving: f32 = 0.0
@@ -266,7 +266,7 @@ pub fn Pool.flow(mut p: Pool, dt: f32) {
         let ay = 0.0 - ((c - a) * (1.0 - fx) + (d - b) * fx) * force
         // Far away the pull is weak: never let a drop dawdle.
         let pullen = std.f32.sqrt(ax * ax + ay * ay) + 0.001
-        let least = size * 1.9 * firm * std.f32.min(1.0, pullen / (size * 0.6))
+        let least = size * 6.8 * firm * std.f32.min(1.0, pullen / (size * 0.6))
         let gain = if pullen < least { least / pullen } else { 1.0 }
         let vx = p.vx[i]
         let vy = p.vy[i]
@@ -284,7 +284,7 @@ pub fn Pool.flow(mut p: Pool, dt: f32) {
         let hy = home_y - p.y[i]
         let away = std.f32.sqrt(hx * hx + hy * hy) + 1.0
         if away > p.stage.size * 0.75 {
-            let call = (size * 1.8 + away * 4.0) * firm
+            let call = (size * 6.8 + away * 11.0) * firm
             vx += hx / away * call * dt
             vy += hy / away * call * dt
         }
@@ -295,8 +295,8 @@ pub fn Pool.flow(mut p: Pool, dt: f32) {
             let r = std.f32.sqrt(d2) + 0.5
             let s = 1.0 - r / reach
             // A finger parts it, and drags along what it touches.
-            vx += dx / r * size * 7.0 * s * s * dt + (p.mouse_vx * 0.8 - vx) * hold * s
-            vy += dy / r * size * 7.0 * s * s * dt + (p.mouse_vy * 0.8 - vy) * hold * s
+            vx += dx / r * size * 20.0 * s * s * dt + (p.mouse_vx * 0.8 - vx) * hold * s
+            vy += dy / r * size * 20.0 * s * s * dt + (p.mouse_vy * 0.8 - vy) * hold * s
         }
         // A slow swirl, only while there is something to stir.
         let sx = std.f32.sin(p.y[i] * 0.013 + t * 0.7) * p.stir * size * 0.3
@@ -315,7 +315,7 @@ pub fn Pool.flow(mut p: Pool, dt: f32) {
         p.y[i] = p.y[i] + vy * dt
     }
     let speed = moving / DROPS.to_f32() / p.stage.size
-    p.stir = std.f32.clamp(std.f32.max(p.stir - dt * 0.6, speed * 2.4), 0.0, 1.0)
+    p.stir = std.f32.clamp(std.f32.max(p.stir - dt * 0.9, speed * 2.4), 0.0, 1.0)
     p.mouse_vx *= 0.88
     p.mouse_vy *= 0.88
 }
@@ -353,7 +353,7 @@ pub fn Pool.fall(mut p: Pool, dt: f32) {
     for i in 0..DROPS {
         // Neighbours fall together, so it runs in streams.
         let lag = 0.55 + 0.45 * std.f32.sin(p.x[i] * 0.045 + std.f32.sin(p.x[i] * 0.017) * 2.0)
-        p.vy[i] += p.win_h * (0.25 + 1.1 * lag * lag) * dt
+        p.vy[i] += p.win_h * (0.7 + 2.0 * lag * lag) * dt
         p.vx[i] *= 0.94
         p.x[i] += p.vx[i] * dt
         p.y[i] = std.f32.min(p.y[i] + p.vy[i] * dt, floor)
@@ -444,7 +444,7 @@ pub fn Pool.surface(mut p: Pool) {
             }
             // It lets go faster than it seeps in.
             let goal = share * share * (3.0 - 2.0 * share)
-            p.full[i] += (goal - p.full[i]) * (if goal < p.full[i] { 0.3 } else { 0.11 })
+            p.full[i] += (goal - p.full[i]) * (if goal < p.full[i] { 0.42 } else { 0.36 })
         }
     }
     let at = p.find_patch()

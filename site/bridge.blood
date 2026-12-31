@@ -47,7 +47,7 @@ const frame = t => {
   try { draw(t); if (awake) requestAnimationFrame(frame) } catch (wrong) { awake = false; root.classList.remove("live"); pen.clearRect(0, 0, w, h); console.error(wrong) }
 }
 const draw = t => {
-  const dt = Math.min((t - last) / 1e3, .05); last = t
+  const dt = Math.min((t - last) / 1e3, .1); last = t
   const began = performance.now()
   size()
   const [s, r] = nearest()
@@ -69,7 +69,7 @@ const wake = () => { if (!awake) { awake = true; last = performance.now(); reque
 const on = (kind, f) => addEventListener(kind, f, { passive: true })
 let mx = 0, my = 0, mt = 0, was = ""
 on("pointermove", ev => { const pace = 1e3 / Math.max(ev.timeStamp - mt, 4), near = ev.timeStamp - mt < 120; if (awake) e.live_touch(page, ev.clientX, ev.clientY, near ? (ev.clientX - mx) * pace : 0, near ? (ev.clientY - my) * pace : 0, 0); mx = ev.clientX; my = ev.clientY; mt = ev.timeStamp })
-on("pointerdown", ev => { if (awake && !ev.target.closest("button,a,input,textarea,summary,video")) e.live_touch(page, ev.clientX, ev.clientY, 0, 0, Math.min(W, 900) * 1.7) })
+on("pointerdown", ev => { if (awake && !ev.target.closest("button,a,input,textarea,summary,video")) e.live_touch(page, ev.clientX, ev.clientY, 0, 0, Math.min(W, 900) * 3.4) })
 on("pointerup", ev => { if (ev.pointerType == "touch") e.live_touch(page, -9999, -9999, 0, 0, 0) })
 document.addEventListener("pointerleave", () => e.live_touch(page, -9999, -9999, 0, 0, 0))
 on("click", ev => { const b = ev.target.closest("[data-on]"); if (b && b.type != "text") place(), tell(b.dataset.on, b.dataset.v) })
