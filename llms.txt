@@ -1,0 +1,40 @@
+# Hemoglyph
+
+> Hemoglyph is a free, open source icon maker for humans and AI agents, written in the Blood programming language. It has a native Mac app, a command line tool, an agent skill and an MCP server. It comes with 10,431 animated icons and draws new ones that match, from short text recipes.
+
+- Website: https://abaans.github.io/hemoglyph/ has every icon to search, copy and save, and runs the engine in the browser.
+- License: MIT, for the code and the icons.
+- Exports: SVG, animated SVG (CSS, no script), PNG, animated PNG, Lottie JSON and an SVG sprite.
+- Looks: outline, filled, duo and glass, with any line weight. Glass exports as PNG and animated PNG only.
+- Agents: Claude Code, Codex, Cursor and Gemini CLI through the skill, and any MCP client through `hemoglyph mcp`.
+- Systems: the app needs macOS 14 on Apple silicon. The command runs on macOS on Apple silicon and Linux on x86-64.
+- Until version 0.3 the project was called Glyphemia.
+
+Install the command, the icons and the agent skill:
+
+    curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh
+
+Ask an agent for icons:
+
+    /hemoglyph Give my app 1,000 animated icons
+
+Find an icon and export it as an animated SVG that plays on hover:
+
+    hemoglyph list bundled bell
+    hemoglyph render bundled bell --format motion --play hover -o bell.svg
+
+Use the bundled library first. When an icon is missing, write a recipe and save it with `hemoglyph apply LIBRARY --strict`, which refuses an icon that breaks the rules of the set. Do not write raw SVG paths by hand.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/Abaans/hemoglyph/main/README.md): what it does, how to install it, and common questions
+- [Guide](https://raw.githubusercontent.com/Abaans/hemoglyph/main/docs/guide.md): the recipe language, the workflow and every finding code
+- [Agent skill](https://raw.githubusercontent.com/Abaans/hemoglyph/main/skills/hemoglyph/SKILL.md): how an agent finds, draws, checks and exports icons
+- [Benchmark](https://raw.githubusercontent.com/Abaans/hemoglyph/main/docs/benchmark.md): speed, method and limits
+
+## Optional
+
+- [Releases](https://github.com/Abaans/hemoglyph/releases/latest): the Mac app, the command and zips of ready SVG icons
+- [Glossary](https://raw.githubusercontent.com/Abaans/hemoglyph/main/GLOSSARY.md): the words the project uses
+- [Contributing](https://raw.githubusercontent.com/Abaans/hemoglyph/main/CONTRIBUTING.md): how to add or fix an icon
+- [Liquid Blood](https://github.com/Abaans/liquid-blood): the glass renderer behind the glass look
