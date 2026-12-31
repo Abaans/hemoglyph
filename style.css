@@ -21,13 +21,13 @@ header{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:28px;
 header .logo{margin-right:auto}
 header .logo svg{width:148px;height:33px}
 header a{text-decoration:none;font-weight:500}
-.hub{position:relative;isolation:isolate;padding:8px 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--blood);font-weight:600!important;transition:color .3s .12s}
+.hub{display:flex;align-items:center;gap:8px;white-space:nowrap;position:relative;isolation:isolate;padding:8px 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--blood);font-weight:600!important;transition:color .3s .12s}
 .hub::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='70' viewBox='0 0 48 70'%3E%3Cpath d='M0 4Q12 0 24 4T48 4V70H0z' fill='%23a4060f'/%3E%3C/svg%3E") repeat-x 0 32px;transition:background-position-y .45s cubic-bezier(.3,.7,.3,1);animation:lap 5s linear infinite}
 .hub:hover,.hub:focus-visible{color:#fff}
 .hub:hover::before,.hub:focus-visible::before{background-position-y:-8px}
+.hub svg{width:20px;height:20px;color:var(--blood);transition:color .2s,rotate .4s cubic-bezier(.3,1.6,.5,1)}
+.hub:hover svg,.hub:focus-visible svg{color:#fff;rotate:72deg}
 @keyframes lap{to{background-position-x:48px}}
-.tidy{white-space:nowrap;font-weight:600;background:var(--ink);color:#fff;border-radius:99px;padding:8px 18px;transition:background .15s}
-.tidy:hover{background:var(--blood)}
 .stage{position:relative;aspect-ratio:1;flex:none;touch-action:pan-y}
 .stage i{position:absolute;inset:0;color:var(--blood)}
 .stage i svg{width:100%;height:100%}
@@ -129,6 +129,10 @@ footer .last h2{margin:0 auto}
 .gets a{font-weight:600;border:2px solid var(--ink);border-radius:99px;padding:12px 26px;text-decoration:none}
 .gets a:first-child,.gets a:hover{background:var(--blood);border-color:var(--blood);color:#fff}
 .end{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;margin-top:90px;font-size:16px;color:var(--soft)}
+.me{display:flex;flex-wrap:wrap;gap:14px 26px;margin-top:90px;padding-top:28px;border-top:1.5px solid var(--line)}
+.me a{text-decoration:none;font-weight:600}.me small{display:block;font-size:14px;font-weight:400;color:var(--soft)}
+.me p{font-weight:600;flex:1 0 100%;max-width:none;margin-bottom:6px}
+.me+.end{margin-top:34px}
 .end nav{display:flex;flex-wrap:wrap;gap:8px 22px}
 #toast{position:fixed;left:50%;bottom:28px;translate:-50% 0;z-index:5;background:var(--ink);color:#fff;font-weight:600;font-size:16px;border-radius:99px;padding:11px 22px;opacity:0;pointer-events:none;transition:opacity .15s;width:max-content;max-width:calc(100vw - 40px)}
 #toast.on{opacity:1}
@@ -148,7 +152,7 @@ footer .last h2{margin:0 auto}
 .sheet svg{width:36px;height:36px;color:var(--ink)}
 .sheet a:hover,.sheet a:hover svg{color:var(--blood);background:#f3ecec}
 @media(max-width:820px){
-html{--bar:66px}.away{--bar:0px}header{gap:10px;padding:14px 20px}header a:not(.logo,.hub){display:none}.hub,.tidy{padding-inline:14px}.whole{flex-direction:column;align-items:stretch}header .logo svg{width:124px;height:28px}
+html{--bar:66px}.away{--bar:0px}header{gap:10px;padding:14px 20px}header a:not(.logo,.hub){display:none}.whole{flex-direction:column;align-items:stretch}header .logo svg{width:124px;height:28px}
 .pair,.pair.top,.hall{grid-template-columns:minmax(0,1fr)}.pair.top .stage{position:relative;top:0;width:min(56vw,30svh)}
 .pair .stage{order:-1;width:min(74vw,44svh)}
 .say{flex-direction:column;align-items:center;font-size:clamp(46px,14.5vw,84px)}.say input,#word{text-align:center}
