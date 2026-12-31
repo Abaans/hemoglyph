@@ -290,15 +290,23 @@ hemoglyph render bundled bell --look glass --format apng --color 1b6cff --bare -
 hemoglyph build icons.gly -o dist --looks glass --formats png,apng --sizes 128,512
 ```
 
-Glass is made of light, so it is a picture: `png` and `apng` only. `--color` sets the one colour it has. It lies on a dark tile, and `--bare` leaves the tile out and the background clear.
+Glass is made of light, so it is a picture: `png` and `apng` only. It lies on a dark tile, and `--bare` leaves the tile out and the background see-through.
 
-One rule makes the sheets. Each solid is a sheet. Lines and dots on it share a lighter one. What the filled look cuts out becomes a nearly white sheet on top. An icon with a single plain solid gets the same shape once more behind it, from 40 pixels up. When that does not suit an icon, say so in the recipe with `glass=` on a shape:
+`--color` says how a set is coloured, and every icon follows it:
+
+| `--color` | Gives |
+| --- | --- |
+| `1b6cff` | One colour for all of them. Without it that is red |
+| `own` | A colour for each group: nature is green, weather is blue |
+| `clear` | No colour. The tile turns into frosted glass, and what you lay the picture on shows through |
+
+One rule makes the sheets. Each solid is a sheet. Lines and dots on it share a lighter one. What the filled look cuts out becomes a nearly white sheet on top. Where sheets overlap, the edge below bends under the one above. An icon built on one plain shape, like a coin, a camera or a lock, gets that shape once more behind it from 40 pixels up, so it reads as thick glass. An icon of several solids does not: they already lie on each other. Neither does a pair of like parts, a deeply bent shape, or a shape with many signs on it. When that does not suit an icon, say so in the recipe with `glass=` on a shape:
 
 | Word | Effect |
 | --- | --- |
-| `front` `back` | The sheet lies above or below all the others. |
+| `front` `back` | The sheet lies above or below all the others. Put what is really behind there: the arms of glasses, the shackle of a lock, the handle of a cup. |
 | `deep` `thin` | A wide round edge and a long shadow, or a narrow edge and a short one. |
-| `dark` `light` `white` | How much white is in the colour. |
+| `dark` `light` `white` | How much white is in the colour. A `dark` opening is a hole to look into. |
 | `off` | The glass look leaves the shape out. |
 
 Put several together with commas. On the `icon` line, `glass=one` leaves out the second sheet and `glass=two` asks for it:
@@ -504,7 +512,7 @@ One JSON-RPC message goes on each line. The tools are `icon_guide`, `icon_search
 
 ### render
 
-`--format` is `svg`, `motion`, `png`, `apng`, `lottie` or `path`. `--weight` is a weight name or a width in units. `--color` is six hex digits and colors `png` and `apng`. The text formats use the color of the text around them. `--size` is in pixels, 96 for pictures and 240 for Lottie unless you say otherwise.
+`--format` is `svg`, `motion`, `png`, `apng`, `lottie` or `path`. `--weight` is a weight name or a width in units. `--color` is six hex digits and colors `png` and `apng`. Glass also takes `own` and `clear`. The text formats use the color of the text around them. `--size` is in pixels, 96 for pictures and 240 for Lottie unless you say otherwise.
 
 In a `motion` SVG, Chrome, Edge and Firefox bend the paths themselves. Safari cannot do that in CSS yet and scales the finished shape instead, so a line there thins while its shape is squeezed. PNG, APNG, Lottie and the app keep it even everywhere.
 

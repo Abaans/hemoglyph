@@ -750,7 +750,7 @@ icon step-over in=development tags=debugger,skip,next fit=auto
 
 icon lock in=security tags=secure,private,padlock,closed
   motion 2200
-  path M7.75 10.25v-3a4.25 4.25 0 0 1 8.5 0v3 line apart
+  path M7.75 10.25v-3a4.25 4.25 0 0 1 8.5 0v3 line glass=back apart
   key turn 0:0 .1:0 .28:-15:out .5:-15 .6:0:fall 1:0 about=7.75,10.25
   key y 0:0 .59:0 .64:.5 .74:0 1:0
   rect 4.5 10.25 15 11 2.5
@@ -760,7 +760,7 @@ icon lock in=security tags=secure,private,padlock,closed
 
 icon lock-open in=security tags=unlock,unlocked,access
   motion 2600
-  path M7.75 10.25v-3.75a4.25 4.25 0 0 1 8.25-1.4 line
+  path M7.75 10.25v-3.75a4.25 4.25 0 0 1 8.25-1.4 line glass=back
   key turn 0:0 .2:0 .3:-17:out .4:-10 .48:-13 .72:-13 .9:0 1:0 about=7.75,10.25
   rect 4.5 10.25 15 11 2.5
   path M12 14.5v2.5 w=1.2

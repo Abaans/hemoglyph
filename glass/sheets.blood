@@ -4,10 +4,43 @@
 /// white one that lies on it. An icon with a single plain solid gets the same shape once more behind it.
 namespace hemoglyph.glass
 
+/// Which colours the glass has.
+@derive(Copy, Eq)
+pub enum Tone {
+    /// `Coat.color`, for every icon.
+    One
+    /// Each icon in the colour of its group, so a page of them reads at a glance.
+    Own
+    /// None. The tile turns into frosted glass, and what lies behind shows through.
+    Clear
+}
+
+/// The colour of a group in `Tone.Own`. A group the table does not know gets one of the same colours, always the same.
+pub fn color_of(group: str) -> hemoglyph.Ink {
+    let i: u64 = match group {
+        "health" | "celebration" | "media" => 0
+        "food" | "construction" | "tools" | "clothing" => 1
+        "commerce" | "office" | "education" | "files" => 2
+        "nature" | "garden" | "finance" | "sport" => 3
+        "travel" | "places" | "science" | "home" => 4
+        "weather" | "communication" | "interface" | "devices" => 5
+        "music" | "space" | "games" | "beauty" => 6
+        "industry" | "layout" | "arrows" => 7
+        _ => {
+            let n: u64 = 7
+            for i in 0..group.len() { n = (n * 31 + group.byte(i).to_u64()) % 1009 }
+            n % 8
+        }
+    }
+    let all: [(u8, u8, u8); 8] = [(242, 31, 43), (250, 115, 26), (250, 191, 31), (31, 204, 89), (13, 184, 191), (38, 115, 255), (128, 77, 255), (191, 194, 204)]
+    hemoglyph.Ink { r: all[i].0, g: all[i].1, b: all[i].2 }
+}
+
 /// How the glass is drawn.
 @derive(Copy)
 pub struct Coat {
     pub color: hemoglyph.Ink = hemoglyph.Ink { r: 242, g: 31, b: 43 }
+    pub tone: Tone = .One
     /// Lies on a dark tile, which is glass too. Without it the icon stands on nothing.
     pub tile: bool = true
     /// Room around the canvas for a shadow, as a share of it, when there is no tile.
@@ -21,6 +54,13 @@ pub const ECHO_FROM: u64 = 40
 
 /// How far an outline is from a circle of the same area. A square is 1.27, a gear more than 2.
 const PLAIN: f64 = 1.75
+/// The least room a shape needs to be seen twice, in square units, and the most signs that may lie on it.
+const ROOM: f64 = 60.0
+const SIGNS: u64 = 5
+/// How much of the shape drawn tight around it the outline fills. A deeply bent shape fills far less, and two of them are a tangle.
+const FULL: f64 = 0.88
+/// How far a part of the solid may stand out over its main outline and still belong to it.
+const OVER: f64 = 0.9
 
 priv struct Sheet { shapes: Vec<liquid.Shape>, pane: liquid.Pane, order: i8 }
 /// What the rule sees in a piece of ink.
@@ -69,30 +109,106 @@ priv fn tile(grid: f64) -> liquid.Shape {
     t.into_shape()
 }
 
-/// Whether the outline is simple enough to be seen twice. Only the outermost ring counts, not the line drawn along it.
-priv fn is_plain(p: hemoglyph.Path) -> bool {
-    let most: f64 = 0.0
-    let turn: f64 = 99.0
-    for c in p.contours {
-        let area = c.area().abs()
-        if area <= most { continue }
-        most = area
-        let long: f64 = 0.0
-        for s in c.segs {
-            let last = s.a
-            for i in 1..=8u64 {
-                let q = s.at(i.to_f64() / 8.0)
-                long += (q.x - last.x).hypot(q.y - last.y)
-                last = q
-            }
-        }
-        turn = long * long / (4.0 * std.f64.PI * area)
+/// A ring as points, eight for each segment.
+priv fn ring(c: hemoglyph.Contour) -> Vec<hemoglyph.Pt> {
+    let out: Vec<hemoglyph.Pt> = []
+    for s in c.segs { for i in 0..8u64 { out.push(s.at(i.to_f64() / 8.0)) } }
+    out
+}
+
+/// How far a point lies outside a ring, or 0 inside it.
+priv fn outside(p: hemoglyph.Pt, r: Vec<hemoglyph.Pt>) -> f64 {
+    let near: f64 = 999.0
+    let within = false
+    for i in 0..r.len() {
+        let a = r[i]
+        let b = r[(i + 1) % r.len()]
+        if (a.y > p.y) != (b.y > p.y) && p.x < (b.x - a.x) * (p.y - a.y) / (b.y - a.y) + a.x { within = !within }
+        let (dx, dy) = (b.x - a.x, b.y - a.y)
+        let u = std.f64.clamp(((p.x - a.x) * dx + (p.y - a.y) * dy) / std.f64.max(dx * dx + dy * dy, 0.000001), 0.0, 1.0)
+        near = std.f64.min(near, (p.x - a.x - dx * u).hypot(p.y - a.y - dy * u))
     }
-    turn < PLAIN
+    if within { 0.0 } else { near }
+}
+
+/// The room inside a string pulled tight around the points.
+priv fn hull(r: Vec<hemoglyph.Pt>) -> f64 {
+    let p = r.clone()
+    p.sort_by(|a, b| if a.x < b.x || (a.x == b.x && a.y < b.y) { .Less } else if a.x == b.x && a.y == b.y { .Equal } else { .Greater })
+    let twice: f64 = 0.0
+    // Along the top from left to right, then along the bottom.
+    for way in [1.0f64, -1.0] {
+        let line: Vec<hemoglyph.Pt> = []
+        for q in p {
+            while line.len() > 1 {
+                let a = line[line.len() - 2]
+                let b = line[line.len() - 1]
+                if ((b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x)) * way > 0.0 { break }
+                let _ = line.pop() catch { _ => break }
+            }
+            line.push(q)
+        }
+        for i in 1..line.len() { twice += (line[i - 1].x * line[i].y - line[i].x * line[i - 1].y) * way }
+    }
+    twice.abs() * 0.5
+}
+
+/// Whether an icon is built on one simple shape. Then a second sheet behind it reads as thick glass.
+/// Where several solids already overlap, those overlaps are the glass, and copies would only confuse.
+priv fn is_plain(all: Vec<Piece>, unit: f64) -> bool {
+    let body: Vec<hemoglyph.Pt> = []
+    let solids: u64 = 0
+    let most: f64 = 0.0
+    for p in all {
+        if p.part != .Solid { continue }
+        solids += 1
+        for c in p.path.contours { if c.area().abs() > most { most = c.area().abs()
+            body = ring(c) } }
+    }
+    if solids != 1 || most < ROOM * unit * unit { return false }
+    let long: f64 = 0.0
+    for i in 0..body.len() {
+        let b = body[(i + 1) % body.len()]
+        long += (b.x - body[i].x).hypot(b.y - body[i].y)
+    }
+    if long * long / (4.0 * std.f64.PI * most) >= PLAIN { return false }
+    if most < hull(body) * FULL { return false }
+    let signs: u64 = 0
+    for p in all {
+        if p.part != .Solid {
+            signs += p.path.contours.len()
+            continue
+        }
+        // Two parts side by side, as the cups of headphones, are not one shape.
+        for c in p.path.contours { for q in ring(c) { if outside(q, body) > OVER * unit { return false } } }
+    }
+    signs <= SIGNS
+}
+
+/// A line that lies behind a thick solid, ended where it meets the edge. Further in, the round edge would show only
+/// its tip, as a stray dot.
+priv fn tucked(c: hemoglyph.Contour, body: Vec<hemoglyph.Pt>) -> hemoglyph.Contour {
+    if c.closed || c.segs.is_empty() || body.is_empty() { return c.clone() }
+    let whole = c.len()
+    let from: f64 = -1.0
+    let to: f64 = 1.0
+    let gone: f64 = 0.0
+    for s in c.segs {
+        let n = s.len()
+        for i in 0..=16u64 {
+            let part = i.to_f64() / 16.0
+            if outside(s.at(part), body) <= 0.0 { continue }
+            to = (gone + n * part) / whole
+            if from < 0.0 { from = to }
+        }
+        gone += n
+    }
+    // Wholly on the solid, there is no edge to end at.
+    if from < 0.0 || to <= from { c.clone() } else { c.trim(from, to) }
 }
 
 /// The pieces of ink, each with what its layer says about glass.
-priv fn pieces(l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, t: Option<f64>) -> Vec<Piece> {
+priv fn pieces(l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, t: Option<f64>, thick: Vec<hemoglyph.Pt>) -> Vec<Piece> {
     let d = l.draw(icon, l.family.style(.Filled, width))
     let out: Vec<Piece> = []
     for k in d.ink {
@@ -106,9 +222,21 @@ priv fn pieces(l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, t: Option
         if k.mode != .Add && line && m.only.filled && !m.only.outline { continue }
         let one = hemoglyph.Drawing { marks: [m.clone()], ink: [hemoglyph.Stroke { mode: k.mode, paint: k.paint, width: if line { k.width * 1.25 } else { k.width }, mark: 0 }], corners: d.corners, grid: d.grid }
         let part: Part = if k.mode != .Add { .Opening } else if line { .Detail } else { .Solid }
+        if part == .Detail && glass.order < 0 && !thick.is_empty() {
+            one.marks[0].path = hemoglyph.Path { contours: [tucked(c, thick) for c in m.path.contours] }
+        }
         for p in one.ink_plies(t) { if p.alpha > 0.004 { out.push(Piece { path: p.shape.clone(), part, glass, alpha: p.alpha }) } }
     }
     out
+}
+
+/// Whether two shapes have the same size and take the same room.
+priv fn alike(a: hemoglyph.Path, b: hemoglyph.Path) -> bool {
+    let (p, q) = (a.bounds(), b.bounds())
+    let (m, n): (f64, f64) = (0.0, 0.0)
+    for c in a.contours { m += c.area().abs() }
+    for c in b.contours { n += c.area().abs() }
+    (p.w() - q.w()).abs() < 0.02 * p.w() && (p.h() - q.h()).abs() < 0.02 * p.h() && (m - n).abs() < 0.02 * m
 }
 
 priv fn suited(p: liquid.Pane, g: hemoglyph.Glass, alpha: f64) -> liquid.Pane {
@@ -129,33 +257,52 @@ priv fn paleness(rule: f32, g: hemoglyph.Glass) -> f32 {
 priv fn lowness(rule: f32, g: hemoglyph.Glass) -> f32 { if g.tint < 0 { rule * 0.6 } else { rule } }
 
 /// Lays one icon into the scene and gives the number of sheets it took. `size` is the pixels it will be drawn at.
-pub fn lay(mut s: liquid.Scene, l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, t: Option<f64>, size: u64, coat: Coat) -> u32 {
+pub fn lay(mut s: liquid.Scene, l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, t: Option<f64>, size: u64, asked: Coat) -> u32 {
+    let coat = asked
+    if coat.tone == .Own { coat.color = color_of(icon.group) }
     let from = s.panes.len()
     let grid = l.family.grid
     // The numbers below are for a canvas of 24 units.
     let unit = grid / 24.0
-    let all = pieces(l, icon, width, t)
+    let all = pieces(l, icon, width, t, [])
     let solids: Vec<u64> = [i for i in 0..all.len() if all[i].part == .Solid]
     // The icon at rest says which sheets there are. A coin on its edge is not plain, but it must not lose a sheet as it turns.
-    let rest: Vec<hemoglyph.Path> = [p.path.clone() for p in if t is .None { all.clone() } else { pieces(l, icon, width, .None) } if p.part == .Solid]
-    let echo = rest.len() == 1 && !solids.is_empty() && size >= ECHO_FROM && match icon.echo { .One => false, .Two => true, .Auto => is_plain(rest[0]) }
+    let rest = if t is .None { all.clone() } else { pieces(l, icon, width, .None, []) }
+    let bodies: u64 = 0
+    for p in rest { if p.part == .Solid { bodies += 1 } }
+    let echo = bodies == 1 && !solids.is_empty() && size >= ECHO_FROM && match icon.echo { .One => false, .Two => true, .Auto => is_plain(rest, unit) }
+    if echo && rest.any(|p| p.part == .Detail && p.glass.order < 0) {
+        let thick: Vec<hemoglyph.Pt> = []
+        let most: f64 = 0.0
+        for p in rest { if p.part == .Solid { for c in p.path.contours { if c.area().abs() > most {
+            most = c.area().abs()
+            thick = ring(c)
+        } } } }
+        all = pieces(l, icon, width, t, thick)
+    }
     let mid = hemoglyph.pt(grid * 0.5, grid * 0.5)
     let near = if echo && !coat.in_place { hemoglyph.Affine.move_by(-0.75 * unit, -0.6 * unit).after(hemoglyph.Affine.scale_at(0.95, 0.95, mid)) } else { hemoglyph.Affine {} }
     let sheets: Vec<Sheet> = []
     if echo {
         let far = hemoglyph.Affine.move_by(1.7 * unit, 1.35 * unit).after(hemoglyph.Affine.scale_at(0.98, 0.98, mid)).after(near)
         let p = all[solids[0]]
-        sheets.push(Sheet { shapes: [shape_of(p.path.map(far))], pane: suited(colored(liquid.Pane { body: 0.5, hide: 0.6 }, coat.color, 0.0, 0.25), hemoglyph.Glass {}, p.alpha), order: -2 })
+        sheets.push(Sheet { shapes: [shape_of(p.path.map(far))], pane: suited(colored(liquid.Pane { body: 0.72, hide: 0.7, rim: 0.09, rim_top: 1.3, rim_low: 0.7, rim_side: 0.35 }, coat.color, 0.0, 0.25), hemoglyph.Glass {}, p.alpha), order: -2 })
     }
     let n = solids.len().to_f32()
     for i in 0..solids.len() {
         let p = all[solids[i]]
-        let up: f32 = if n > 1.0 { i.to_f32() / (n - 1.0) } else { 0.5 }
-        let pane = colored(liquid.Pane { body: 0.62, hide: 0.45 }, coat.color, paleness(up * 0.1, p.glass), lowness(0.22, p.glass))
+        // Two of a kind, as the lenses of glasses, have one colour.
+        let at = i
+        for j in 0..i { if alike(p.path, all[solids[j]].path) { at = j
+            break } }
+        let up: f32 = if n > 1.0 { at.to_f32() / (n - 1.0) } else { 0.5 }
+        // Over its own second sheet a solid is clear and bends far, so the edge below curls. Among others it bends less, to stay calm.
+        let glass = if echo { liquid.Pane { body: 0.46, hide: 0.16, bevel: 1.7, bend: 2.8, frost: 0.03, rim: 0.08, rim_top: 1.3, rim_low: 0.6, rim_side: 0.2 } } else { liquid.Pane { body: 0.62, hide: 0.36, bevel: 1.7, bend: 1.5, frost: 0.05 } }
+        let pane = colored(glass, coat.color, paleness(up * 0.1, p.glass), lowness(0.22, p.glass))
         sheets.push(Sheet { shapes: [shape_of(p.path.map(near))], pane: suited(pane, p.glass, p.alpha), order: p.glass.order })
     }
     // An icon that is all lines has nothing to lie on, so its lines are the sheet.
-    let bare = rest.is_empty()
+    let bare = bodies == 0
     for part in [Part.Detail, Part.Opening] {
         let used = Vec.filled<bool>(all.len(), false)
         for i in 0..all.len() {
@@ -170,7 +317,12 @@ pub fn lay(mut s: liquid.Scene, l: hemoglyph.Library, icon: hemoglyph.Icon, widt
             let pane = if part == .Detail && bare {
                 colored(liquid.Pane { body: 0.8, hide: 0.5, bevel: 0.9, bend: 0.5 }, coat.color, paleness(0.06, g), lowness(0.3, g))
             } else {
-                colored(liquid.Pane { body: 0.72, hide: 0.5, bevel: 0.7, bend: 0.5, shade: 0.45, drop: 0.35, soft: 0.6 }, coat.color, paleness(if part == .Detail { 0.3 } else { 0.78 }, g), lowness(0.5, g))
+                colored(liquid.Pane { body: 0.72, hide: 0.46, bevel: 0.8, bend: 0.9, frost: 0.07, shade: 0.45, drop: 0.35, soft: 0.6 }, coat.color, paleness(if part == .Detail { 0.3 } else { 0.78 }, g), lowness(0.5, g))
+            }
+            // A dark opening is a hole to look into. It covers what is under it and adds little light.
+            if part == .Opening && g.tint < 0 {
+                pane.body = 0.1
+                pane.hide = 0.94
             }
             sheets.push(Sheet { shapes, pane: suited(pane, g, all[i].alpha), order: g.order })
         }
@@ -188,6 +340,7 @@ pub fn lay(mut s: liquid.Scene, l: hemoglyph.Library, icon: hemoglyph.Icon, widt
             s.panes.push(sized(x.pane, unit).lay(f, liquid.Place {}))
         }
     }
+    if coat.tone == .Clear { s.tone(.Clear, from) }
     (s.panes.len() - from).to_u32()
 }
 

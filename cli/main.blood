@@ -2,7 +2,7 @@
 /// and exits 0 when it did the work, 1 when the recipes have errors, 2 when it could not run.
 namespace hemoglyph.cli
 
-pub const VERSION: str = "0.7.0"
+pub const VERSION: str = "0.7.1"
 
 /// Make, check and export icon libraries.
 @derive(cli.Command)
@@ -151,7 +151,7 @@ pub struct RenderOpts {
     weight: Option<str>,
     @cli.Command(value_name: "PX")
     size: Option<u64>,
-    @cli.Command(value_name: "RRGGBB", help: "Ink color for png and apng, six hex digits; black, or red in glass")
+    @cli.Command(value_name: "RRGGBB", help: "Ink color for png and apng, six hex digits; black, or red in glass. Glass also takes own and clear")
     color: Option<str>,
     @cli.Command(help: "Glass without its dark tile")
     bare: bool = false,
@@ -175,7 +175,7 @@ pub struct BuildOpts {
     formats: str = "svg,motion,sprite",
     @cli.Command(value_name: "LIST", help: "Any of outline,filled,duo,glass; glass is for png and apng")
     looks: str = "outline,filled,duo",
-    @cli.Command(value_name: "RRGGBB", help: "Ink color for png and apng, six hex digits; black, or red in glass")
+    @cli.Command(value_name: "RRGGBB", help: "Ink color for png and apng, six hex digits; black, or red in glass. Glass also takes own and clear")
     color: Option<str>,
     @cli.Command(help: "Glass without its dark tile")
     bare: bool = false,
@@ -204,7 +204,7 @@ pub struct SheetOpts {
     only: Option<str>,
     @cli.Command(value_name: "LIST", help: "Any of outline,filled,duo,glass")
     looks: str = "outline,filled",
-    @cli.Command(value_name: "RRGGBB", help: "The color of the glass, six hex digits")
+    @cli.Command(value_name: "RRGGBB", help: "The color of the glass: six hex digits, own or clear")
     color: Option<str>,
     @cli.Command(help: "Glass without its dark tile")
     bare: bool = false,
@@ -354,9 +354,17 @@ priv fn looks_of(list: str) -> Looks fails { hemoglyph.store.Refused } {
     out
 }
 
+/// The ink of the flat looks. `own` and `clear` are ways to colour glass, so they need it.
+priv fn ink_of(color: Option<str>, glass: bool) -> hemoglyph.Ink fails { hemoglyph.store.Refused } {
+    let .Some(x) = color else { return hex("000000")? }
+    if !(x is "own" | "clear") { return hex(x)? }
+    if !glass { fail refuse("`$x` is a colour for glass; add glass to the looks, or write six hex digits") }
+    hex("000000")?
+}
+
 priv fn coat_of(color: Option<str>, bare: bool) -> hemoglyph.glass.Coat fails { hemoglyph.store.Refused } {
     let c = hemoglyph.glass.Coat { tile: !bare }
-    if color is .Some(x) { c.color = hex(x)? }
+    if color is .Some(x) { match x { "own" => c.tone = .Own, "clear" => c.tone = .Clear, _ => c.color = hex(x)? } }
     c
 }
 
@@ -742,7 +750,7 @@ priv fn render(o: RenderOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks
     if looks.glass && !(o.format is "png" | "apng") { fail refuse("glass is made of light, so it needs a picture; use --format png or apng") }
     let coat = coat_of(o.color, o.bare)?
     let width = width_of(l, o.weight)?
-    let ink = hex(o.color ?? "000000")?
+    let ink = ink_of(o.color, looks.glass)?
     let size = o.size ?? 96
     if size == 0 || size > 4096 { fail refuse("size must be from 1 to 4096 pixels") }
     if o.fps == 0 || o.fps > 120 { fail refuse("fps must be from 1 to 120") }
@@ -796,7 +804,7 @@ priv fn build(o: BuildOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
     if weights.len() == 1 && weights[0] == "all" { weights = [x.name.clone() for x in l.family.weights] }
     let looks = looks_of(o.looks)?
     let coat: Option<hemoglyph.glass.Coat> = if looks.glass { .Some(coat_of(o.color, o.bare)?) } else { .None }
-    let plan = hemoglyph.store.Plan { out: o.out.clone(), looks: looks.flat.clone(), glass: coat, ink: hex(o.color ?? "000000")?, weights, formats, sizes: numbers_of(o.sizes)?, expand: o.expand, fps: o.fps, play: cue_of(o.play)? }
+    let plan = hemoglyph.store.Plan { out: o.out.clone(), looks: looks.flat.clone(), glass: coat, ink: ink_of(o.color, looks.glass)?, weights, formats, sizes: numbers_of(o.sizes)?, expand: o.expand, fps: o.fps, play: cue_of(o.play)? }
     if l.icons.is_empty() { fail refuse("`${o.library}` holds no icons; add some with `hemoglyph apply`") }
     let only = picked(p, o.only)?
     let bad = [f.clone() for f in p.findings if f.level is .Error]

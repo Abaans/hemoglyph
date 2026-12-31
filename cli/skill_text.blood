@@ -32,7 +32,7 @@ hemoglyph render bundled bell --look filled --weight bold --format png --size 25
 hemoglyph render bundled bell --look glass --format png --size 512 --color 1b6cff --bare -o bell.png
 ```
 
-`glass` draws the icon as sheets of coloured glass. It is a picture, so it takes `png` and `apng` only. Without `--bare` it lies on a dark tile.
+`glass` draws the icon as sheets of coloured glass. It is a picture, so it takes `png` and `apng` only. Without `--bare` it lies on a dark tile. `--color own` gives each group its colour, and `--color clear` makes clear glass.
 
 Take every icon of one product from the same library, in one look and one weight. When the icon you need is not there, draw it in a library of your own, as below. `hemoglyph show bundled NAME` prints a recipe to start from.
 
