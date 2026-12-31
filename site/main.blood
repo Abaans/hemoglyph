@@ -2,7 +2,7 @@
 namespace hemoglyph.site
 
 /// The icons the page needs before the rest has arrived.
-const FIRST: str = "heart coin-dollar bell octopus rocket coffee crown guitar umbrella diamond ghost cactus robot-happy blood-drop help gift"
+const FIRST: str = "heart coin-dollar bell octopus rocket coffee crown guitar umbrella gem ghost cactus robot-happy blood-drop help gift"
 /// Recipes in one piece of the library, in bytes.
 const PIECE: u64 = 120000
 
@@ -62,7 +62,7 @@ priv fn Site.wrap(s: Site, path: str, title: str, about: str, data: str, body: s
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>$title</title><meta name="description" content="$about"><link rel="canonical" href="$url">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Hemoglyph"><meta property="og:title" content="$title"><meta property="og:description" content="$about"><meta property="og:url" content="$url"><meta property="og:image" content="${HOME}social.png">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hemoglyph"><meta property="og:title" content="$title"><meta property="og:description" content="$about"><meta property="og:url" content="$url"><meta property="og:image" content="${HOME}social.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Hemoglyph, a free open source icon maker for humans and AI agents"><meta name="robots" content="max-image-preview:large,max-snippet:-1">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf9">
 <link rel="icon" href="/hemoglyph/icon.svg" type="image/svg+xml"><link rel="preload" href="/hemoglyph/figtree.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/hemoglyph/style.css">
 $data</head><body>
@@ -73,20 +73,33 @@ $data</head><body>
     "$head$canvas<header><a class=\"logo\" href=\"/hemoglyph/\" aria-label=\"Hemoglyph\">${s.logo}</a><a href=\"/hemoglyph/#icons\">Icons</a><a href=\"/hemoglyph/agents/\">Agents</a><a class=\"hub\" href=\"$REPO\"><span>GitHub</span></a>$tidy</header>\n$body<script src=\"/hemoglyph/page.js\"></script>\n$tail</body></html>\n"
 }
 
-const END: str = r##"<div class="end"><span>MIT licensed. Free for anything.</span><nav><a href="/hemoglyph/icons/">All icon groups</a><a href="/hemoglyph/agents/">For agents</a><a href="https://github.com/Abaans/hemoglyph/blob/main/docs/guide.md">Recipe guide</a><a href="https://github.com/Abaans/liquid-blood">Liquid Blood</a><a href="https://blood-lang.org">Blood</a></nav></div>"##
+const END: str = r##"<div class="end"><span>MIT licensed. Free for anything.</span><nav><a href="/hemoglyph/icons/">All icon groups</a><a href="/hemoglyph/animated-svg-icons/">Animated SVG icons</a><a href="/hemoglyph/lottie-icons/">Lottie icons</a><a href="/hemoglyph/icon-mcp-server/">Icon MCP server</a><a href="/hemoglyph/ai-icon-generator/">AI icon generator</a><a href="/hemoglyph/agents/">For agents</a><a href="https://github.com/Abaans/hemoglyph/blob/main/docs/guide.md">Recipe guide</a><a href="https://github.com/Abaans/liquid-blood">Liquid Blood</a><a href="https://blood-lang.org">Blood</a></nav></div>"##
 
 priv fn jstr(s: str) -> str { std.json.encode(s) }
 
-priv fn faq_html() -> str {
+priv fn faq_html(asks: Vec<Ask>) -> str {
     let out = ""
-    for x in asks() { out.push("<details><summary>${x.q}</summary><p>${hemoglyph.live.escape(x.a)}</p></details>") }
+    for x in asks { out.push("<details><summary>${x.q}</summary><p>${hemoglyph.live.escape(x.a)}</p></details>") }
     out
 }
 
+priv fn faq_data(asks: Vec<Ask>) -> str {
+    let qs = ["{\"@type\":\"Question\",\"name\":${jstr(x.q)},\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":${jstr(x.a)}}}" for x in asks]
+    "{\"@type\":\"FAQPage\",\"mainEntity\":[${std.text.join(qs, ",")}]}"
+}
+
+priv fn graph(things: Vec<str>) -> str { "<script type=\"application/ld+json\">{\"@context\":\"https://schema.org\",\"@graph\":[${std.text.join(things, ",").replace("</", "<\\/")}]}</script>" }
+
+/// Where a page sits under the opening one.
+priv fn crumbs(steps: Vec<(str, str)>) -> str {
+    let list: Vec<str> = ["{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Hemoglyph\",\"item\":${jstr(HOME)}}"]
+    for (name, path) in steps { list.push("{\"@type\":\"ListItem\",\"position\":${list.len() + 1},\"name\":${jstr(name)},\"item\":${jstr("${HOME}$path")}}") }
+    "{\"@type\":\"BreadcrumbList\",\"itemListElement\":[${std.text.join(list, ",")}]}"
+}
+
 priv fn data(kb: u64) -> str {
-    let qs = [ "{\"@type\":\"Question\",\"name\":${jstr(x.q)},\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":${jstr(x.a)}}}" for x in asks()]
     """
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Hemoglyph","url":${jstr(HOME)},"description":${jstr(ABOUT)},"applicationCategory":"DesignApplication","operatingSystem":"macOS, Linux","softwareVersion":"0.7.1","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":[${jstr(REPO)}]},{"@type":"FAQPage","mainEntity":[${std.text.join(qs, ",")}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Hemoglyph","url":${jstr(HOME)},"description":${jstr(ABOUT)},"applicationCategory":"DesignApplication","operatingSystem":"macOS, Linux","softwareVersion":"0.7.1","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":[${jstr(REPO)}]},{"@type":"WebSite","name":"Hemoglyph","url":${jstr(HOME)}},{"@type":"VideoObject","name":"Hemoglyph: open source icon maker for humans and AI agents","description":"Two minutes from an empty folder to 1,000 matching, animated SVG icons.","thumbnailUrl":"${HOME}film.jpg","contentUrl":"${HOME}film.mp4","uploadDate":"2026-12-31T00:00:00+05:00","duration":"PT2M16S"},${faq_data(asks())}]}</script>
 """
 }
 
@@ -114,6 +127,7 @@ priv fn gather(lib: hemoglyph.Library, icon: hemoglyph.Icon, mut names: Set<str>
 
 priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { std.sys.Fs } fails { std.sys.IoError, hemoglyph.store.Refused, std.Malformed } {
     let lib = hemoglyph.store.open("$repo/library")?.library
+    for n in FIRST.split(" ") { if lib.find(n) is .None { fail hemoglyph.store.Refused { why: "the library has no icon called $n" } } }
     let groups: Vec<(str, Vec<u64>)> = []
     let where_is: Map<str, u64> = Map.new()
     for i in 0..lib.icons.len() {
@@ -152,16 +166,30 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
     let recipe = match s.lib.find("heart") { .Some(i) => hemoglyph.live.escape(s.lib.icons[i].text()), .None => "" }
     let front = fill(fill(FRONT, [
         ("heart", s.pic("heart", .Outline)), ("octopus", s.pic("octopus", .Outline)), ("robot", s.pic("robot-happy", .Filled)), ("drop", s.pic("blood-drop", .Outline)), ("help", s.pic("help", .Outline)), ("gift", s.pic("gift", .Outline)),
-        ("recipe", recipe), ("word", hemoglyph.live.letters("", "heart")), ("wall", wall), ("groups", list.clone()), ("faq", faq_html()), ("kb", "$kb"), ("repo", REPO.clone()), ("end", END.clone()),
+        ("recipe", recipe), ("word", hemoglyph.live.letters("", "heart")), ("wall", wall), ("groups", list.clone()), ("faq", faq_html(asks())), ("kb", "$kb"), ("repo", REPO.clone()), ("end", END.clone()),
     ]), sizes)
     std.sys.write_text("$out/index.html", s.wrap("", TITLE, ABOUT, data(kb), front, true))?
 
     // The guide for agents.
     std.sys.Fs.make_dir_all("$out/agents")?
-    std.sys.write_text("$out/agents/index.html", s.wrap("agents/", "Animated SVG icons with Claude Code, Codex and Cursor | Hemoglyph", "How to give Claude Code, Codex, Cursor or Gemini CLI 10,431 animated SVG icons that match, with one install line, an agent skill and an MCP server.", "", "${fill(AGENTS, sizes)}<footer>$END</footer>", false))?
+    std.sys.write_text("$out/agents/index.html", s.wrap("agents/", "Animated SVG icons with Claude Code, Codex and Cursor | Hemoglyph", "How to give Claude Code, Codex, Cursor or Gemini CLI 10,431 animated SVG icons that match, with one install line, an agent skill and an MCP server.", graph([crumbs([("For agents", "agents/")])]), "${fill(AGENTS, sizes)}<footer>$END</footer>", false))?
+
+    // A page for each question.
+    let paths: Vec<str> = ["", "agents/", "icons/"]
+    let more: Vec<(str, str)> = [("img", line("<img src=\"bell.svg\" width=\"32\" height=\"32\" alt=\"Notifications\">", "line")), ("hover", line("hemoglyph render bundled bell --format motion --play hover -o bell.svg", "line")), ("lottie", line("hemoglyph render bundled bell --format lottie -o bell.json", "line"))]
+    for g in guides() {
+        let shows = ""
+        for name in g.shows.split(" ") {
+            if s.lib.find(name) is .Some(i) { shows.push("<a href=\"/hemoglyph/?icon=$name\" aria-label=\"${hemoglyph.live.spoken(name)}\">${hemoglyph.live.picture(s.lib, s.lib.icons[i], .Outline, true)}</a>") }
+        }
+        let body = "<main class=\"page\"><h1>${g.head}</h1><p class=\"lead\">${g.lead}</p><div class=\"row\">$shows</div>${fill(fill(g.body, sizes), more)}<h2>Questions</h2>${faq_html(g.asks)}</main><footer>$END</footer>"
+        let about = "{\"@type\":\"TechArticle\",\"headline\":${jstr(g.head)},\"description\":${jstr(g.about)},\"url\":${jstr("${HOME}${g.path}")},\"image\":\"${HOME}social.png\",\"dateModified\":\"$UPDATED\",\"author\":{\"@type\":\"Organization\",\"name\":\"Hemoglyph\",\"url\":${jstr(HOME)}}}"
+        std.sys.Fs.make_dir_all("$out/${g.path}")?
+        std.sys.write_text("$out/${g.path}index.html", s.wrap(g.path, g.title, g.about, graph([crumbs([(g.short.clone(), g.path.clone())]), about, faq_data(g.asks)]), body, false))?
+        paths.push(g.path.clone())
+    }
 
     // A page for each group, and one that lists them.
-    let paths: Vec<str> = ["", "agents/", "icons/"]
     for (g, all) in s.groups {
         let sheet = ""
         for i in all {
@@ -172,13 +200,14 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
         let some = hemoglyph.live.spoken(std.text.join([s.lib.icons[all[k]].name.clone() for k in 0..std.num.min(all.len(), 6)], ", "))
         let body = "<main class=\"page\"><h1>$n free ${single(g)} icons</h1><p class=\"lead\">Every one is animated, matches the rest of the set, and is free under the MIT license. Pick one to pour it, then copy it as SVG, animated SVG or Lottie.</p><ul class=\"sheet\">$sheet</ul></main><footer><ul class=\"groups\">$list</ul>$END</footer>"
         std.sys.Fs.make_dir_all("$out/icons/$g")?
-        std.sys.write_text("$out/icons/$g/index.html", s.wrap("icons/$g/", "$n free animated ${single(g)} icons in SVG and Lottie | Hemoglyph", "$n free ${single(g)} icons that match and move: $some and more. Copy as SVG, animated SVG or Lottie. MIT licensed.", "", body, false))?
+        std.sys.write_text("$out/icons/$g/index.html", s.wrap("icons/$g/", "$n free animated ${single(g)} icons in SVG and Lottie | Hemoglyph", "$n free ${single(g)} icons that match and move: $some and more. Copy as SVG, animated SVG or Lottie. MIT licensed.", graph([crumbs([("Icons", "icons/"), (capital(g), "icons/$g/")]), "{\"@type\":\"CollectionPage\",\"name\":${jstr("$n free animated ${single(g)} icons")},\"url\":${jstr("${HOME}icons/$g/")},\"license\":\"https://opensource.org/license/mit\",\"isAccessibleForFree\":true}"]), body, false))?
         paths.push("icons/$g/")
     }
     let body = "<main class=\"page\"><h1>10,431 free animated icons</h1><p class=\"lead\">One style, ${s.groups.len()} groups, free under the MIT license.</p><ul class=\"sheet\">${std.text.join(["<li><a href=\"/hemoglyph/icons/$g/\">${hemoglyph.live.picture(s.lib, s.lib.icons[all[0]], .Outline, false)}${capital(g)}<span>${all.len()}</span></a></li>" for (g, all) in s.groups], "")}</ul></main><footer>$END</footer>"
-    std.sys.write_text("$out/icons/index.html", s.wrap("icons/", "10,431 free animated SVG icons, by group | Hemoglyph", "Browse 10,431 free animated icons in ${s.groups.len()} groups. One matching style, as SVG, animated SVG or Lottie. MIT licensed.", "", body, false))?
-    let map = std.text.join(["<url><loc>${HOME}$p</loc></url>" for p in paths], "")
+    std.sys.write_text("$out/icons/index.html", s.wrap("icons/", "10,431 free animated SVG icons, by group | Hemoglyph", "Browse 10,431 free animated icons in ${s.groups.len()} groups. One matching style, as SVG, animated SVG or Lottie. MIT licensed.", graph([crumbs([("Icons", "icons/")])]), body, false))?
+    let map = std.text.join(["<url><loc>${HOME}$p</loc><lastmod>$UPDATED</lastmod></url>" for p in paths], "")
     std.sys.write_text("$out/sitemap.xml", "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">$map</urlset>\n")?
+    std.sys.write_text("$out/$INDEXNOW.txt", INDEXNOW)?
     std.sys.write_text("$out/404.html", s.wrap("", "Nothing poured here | Hemoglyph", ABOUT, "<meta name=\"robots\" content=\"noindex\">", "<main class=\"page\"><h1>Nothing poured here</h1><p class=\"lead\">That page does not exist. <a href=\"/hemoglyph/\">Pour something else</a>.</p></main>", false))?
     paths.len()
 }

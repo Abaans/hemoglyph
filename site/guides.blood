@@ -1,0 +1,122 @@
+/// Pages that each answer one question somebody types into a search box or asks an assistant.
+namespace hemoglyph.site
+
+pub struct Guide {
+    pub path: str
+    /// The name in a list of links.
+    pub short: str
+    pub title: str
+    pub about: str
+    /// The heading, and the answer in one breath under it.
+    pub head: str
+    pub lead: str
+    /// Icons to show.
+    pub shows: str
+    pub body: str
+    pub asks: Vec<Ask>
+}
+
+pub fn guides() -> Vec<Guide> {
+    [
+        Guide {
+            path: "animated-svg-icons/", short: "Animated SVG icons",
+            title: "Free animated SVG icons: 10,431 that match, no JavaScript | Hemoglyph",
+            about: "10,431 free animated SVG icons in one style. They move with CSS inside the file, need no script or library, and are MIT licensed. Copy one or take them all.",
+            head: "Free animated SVG icons",
+            lead: "Hemoglyph has 10,431 animated SVG icons in one matching style. Each is a single file that moves with CSS. There is no script to load and no package to install, and they are free under the MIT license.",
+            shows: "bell heart rocket coffee octopus umbrella crown guitar ghost cactus gem coin-dollar",
+            body: r##"<h2>Get one from this site</h2>
+<p><a href="/hemoglyph/#icons">Search the icons</a>, pick one and press Save animated. You get an SVG that loops.</p>
+<h2>Put it on a page</h2>
+<p>As an image, it plays by itself:</p>
+{{img}}
+<p>To play it when somebody points at it, export it for hover and paste the SVG into your HTML. A hover inside an image file does not reach the page.</p>
+{{hover}}
+<h2>Take all of them</h2>
+<p>Every <a href="https://github.com/Abaans/hemoglyph/releases/latest">release</a> has a zip with the whole set, plain and animated, in outline, filled and duo.</p>
+<h2>How the motion is made</h2>
+<p>A bell swings from where it hangs, and a heart beats. The motion is part of the recipe that draws the icon, so it is checked with the drawing: does it start and end in the same place, and does it stay inside the canvas?</p>"##,
+            asks: [
+                Ask { q: "Do animated SVG icons need JavaScript?", a: "No. These use CSS keyframes inside the SVG file, so the browser plays them alone. There is no script in the file." },
+                Ask { q: "Can I change the color of the icons?", a: "Yes. When the SVG is in your HTML it takes the text color around it, because it is drawn with currentColor." },
+                Ask { q: "Are the animated icons free for commercial use?", a: "Yes. They are under the MIT license. Keep its notice when you pass on copies." },
+            ],
+        },
+        Guide {
+            path: "lottie-icons/", short: "Lottie icons",
+            title: "Free Lottie icons: 10,431 animated icons as Lottie JSON | Hemoglyph",
+            about: "10,431 free Lottie icons in one matching style. Save any of them as Lottie JSON from the browser, or export them from the command line. MIT licensed.",
+            head: "Free Lottie icons",
+            lead: "Any of the 10,431 icons in Hemoglyph can be saved as Lottie JSON. They share one style, and they are free under the MIT license.",
+            shows: "heart bell rocket gift crown gem coffee umbrella octopus ghost guitar help",
+            body: r##"<h2>Save one from this site</h2>
+<p><a href="/hemoglyph/#icons">Search the icons</a>, pick one and press Lottie. The file is made in your browser.</p>
+<h2>Export from the command line</h2>
+<p>This writes a bell as Lottie JSON:</p>
+{{lottie}}
+<h2>Lottie or animated SVG?</h2>
+<p>Use Lottie when a Lottie player is already in your app, or when you need the same file on the web, iOS and Android. Use <a href="/hemoglyph/animated-svg-icons/">animated SVG</a> on a website, since it needs no player. The bell is 3.2 KB as Lottie and 1.7 KB as animated SVG.</p>"##,
+            asks: [
+                Ask { q: "Where can I get free Lottie icons that match each other?", a: "Hemoglyph has 10,431 icons in one style, and each can be saved as Lottie JSON for free. An engine measures line weight, size and motion, so the set stays consistent." },
+                Ask { q: "Can I make my own Lottie icon without After Effects?", a: "Yes. Write the icon as a few lines of text, or ask an AI agent to, and Hemoglyph exports it as Lottie JSON." },
+            ],
+        },
+        Guide {
+            path: "icon-mcp-server/", short: "Icon MCP server",
+            title: "An MCP server for icons: search, draw and export SVG | Hemoglyph",
+            about: "Hemoglyph is a free, open source MCP server for icons. It gives Claude Code, Codex and any MCP client 10 tools to search 10,431 icons, draw new ones that match and export SVG.",
+            head: "An MCP server for icons",
+            lead: "Hemoglyph is a free, open source MCP server that runs on your own machine. It gives an AI agent 10,431 animated icons to search, and tools to draw, check and export new ones that match.",
+            shows: "robot-happy bell heart rocket help gift coffee crown octopus umbrella guitar gem",
+            body: r##"<h2>Set it up</h2>
+<p>Paste this into your agent and it does the rest:</p>
+{{setup}}
+<p>Or install the command yourself, then add the server to Claude Code or Codex:</p>
+{{install}}
+{{mcp}}
+{{codex}}
+<p>Any other MCP client takes the command <code>hemoglyph</code> with the argument <code>mcp</code>. It talks over stdin and stdout.</p>
+<h2>The tools</h2>
+<ul class="tools">
+<li><b>icon_search</b> finds icons by name, tag or group.</li>
+<li><b>icon_show</b> gives the recipe and the SVG of one icon.</li>
+<li><b>icon_render</b> exports one icon as SVG, animated SVG, PNG, animated PNG or Lottie.</li>
+<li><b>icon_guide</b> teaches the agent the recipe language.</li>
+<li><b>icon_new_library</b> starts a set with its own rules.</li>
+<li><b>icon_apply</b> adds or changes icons, and saves nothing while one breaks a rule.</li>
+<li><b>icon_check</b> measures every icon and names the line and the fix.</li>
+<li><b>icon_feel</b> says in words what a human would see move.</li>
+<li><b>icon_sheet</b> draws the icons on one picture for the agent to look at.</li>
+<li><b>icon_build</b> exports a whole library to a folder.</li>
+</ul>"##,
+            asks: [
+                Ask { q: "What is the difference between the skill and the MCP server?", a: "They do the same work. The skill teaches an agent to run the hemoglyph command. The MCP server offers it as tools, for clients that cannot run commands. The installer adds the skill." },
+                Ask { q: "Does the icon MCP server send my data anywhere?", a: "No. It runs on your machine, with the icons on your disk, and needs no account or key." },
+            ],
+        },
+        Guide {
+            path: "ai-icon-generator/", short: "AI icon generator",
+            title: "An AI icon generator whose icons match, free and open source | Hemoglyph",
+            about: "Ask AI for ten icons and you get ten styles. Hemoglyph lets Claude Code, Codex, Cursor or Gemini CLI make SVG icons that match, because an engine measures each one. Free and open source.",
+            head: "An AI icon generator whose icons match",
+            lead: "Hemoglyph is a free, open source way to make icons with the AI agent you already have. The agent writes a short recipe, and an engine draws it and refuses to save it until it fits the set. So the tenth icon looks like the first.",
+            shows: "octopus cactus ghost guitar robot-happy umbrella rocket crown coffee gem bell heart",
+            body: r##"<h2>The same ten icons, twice</h2>
+<p>The top row is one AI model, asked for one SVG at a time. The bottom row is Hemoglyph.</p>
+<figure><img src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
+<h2>Try it</h2>
+<p>Paste this into Claude Code, Codex, Cursor or Gemini CLI:</p>
+{{setup}}
+<p>Then ask in plain words, or like this:</p>
+{{ask}}
+<h2>What you get</h2>
+<p>Real SVG paths, not traced pictures. Each icon comes in outline, filled, duo and glass, in any line weight, with motion. Export it as SVG, animated SVG, PNG, animated PNG or Lottie. Glass is a picture, so it comes as PNG only.</p>
+<h2>What it does not do</h2>
+<p>It makes one kind of picture: icons on a 24 unit canvas. It does not draw logos, illustrations or photos. An engine can measure whether an icon fits the set, but not whether a drawing looks like its name, so the agent looks at a sheet of its work, and you should too.</p>"##,
+            asks: [
+                Ask { q: "Is there a free AI icon generator that makes SVG?", a: "Yes. Hemoglyph is free and open source, and makes real SVG. It has no AI of its own: it works with the agent you use, such as Claude Code, Codex, Cursor or Gemini CLI." },
+                Ask { q: "How do I make AI icons in a consistent style?", a: "Do not ask the model for raw SVG. Have it describe each icon to an engine that holds the style. In Hemoglyph the agent writes a recipe, and line weight, size, gaps, balance and motion are measured before it is saved." },
+            ],
+        },
+    ]
+}

@@ -6,7 +6,7 @@ namespace hemoglyph.live
 const WET: f64 = 2.1
 /// Seconds an icon stays before the next one, until somebody types.
 const TURN: f32 = 8.5
-const PARADE: str = "heart coin-dollar bell octopus rocket coffee crown guitar umbrella diamond ghost cactus"
+const PARADE: str = "heart coin-dollar bell octopus rocket coffee crown guitar umbrella gem ghost cactus"
 const SHELF: u64 = 9
 const SHEET: u64 = 168
 

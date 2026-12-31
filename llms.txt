@@ -32,6 +32,14 @@ Use the bundled library first. When an icon is missing, write a recipe and save 
 - [Agent skill](https://raw.githubusercontent.com/Abaans/hemoglyph/main/skills/hemoglyph/SKILL.md): how an agent finds, draws, checks and exports icons
 - [Benchmark](https://raw.githubusercontent.com/Abaans/hemoglyph/main/docs/benchmark.md): speed, method and limits
 
+## Website
+
+- [Every icon, by group](https://abaans.github.io/hemoglyph/icons/): 41 groups, to search, copy and save
+- [Animated SVG icons](https://abaans.github.io/hemoglyph/animated-svg-icons/): how to get them and put them on a page
+- [Lottie icons](https://abaans.github.io/hemoglyph/lottie-icons/): how to save an icon as Lottie JSON
+- [Icon MCP server](https://abaans.github.io/hemoglyph/icon-mcp-server/): setup and the ten tools
+- [AI icon generator](https://abaans.github.io/hemoglyph/ai-icon-generator/): how an agent makes icons that match
+
 ## Optional
 
 - [Releases](https://github.com/Abaans/hemoglyph/releases/latest): the Mac app, the command and zips of ready SVG icons
