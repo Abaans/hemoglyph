@@ -69,6 +69,8 @@ pub struct Pool {
     pub stir: f32 = 1.0
     /// How firmly the icon calls, from 0 to 1. A new icon starts with a whisper, so the old one lets go first.
     pub call: f32 = 0.0
+    /// Someone is running along a row of icons: no whisper and no weight, it only has to be there.
+    pub quick: bool = false
     pub seed: u32 = 7
     /// The drops have been poured.
     pub wet: bool = false
@@ -265,18 +267,19 @@ pub fn Pool.flow(mut p: Pool, dt: f32) {
     let my = p.mouse_y - p.top
     let size = p.stage.size
     let reach = size * 0.24
-    let limit = size * 3.8 + p.win_h * 0.9
+    let limit = if p.quick { size * 4.6 + p.win_h } else { size * 3.8 + p.win_h * 0.9 }
     p.call = std.f32.min(p.call + dt * 6.0, 1.0)
-    let firm = 0.03 + 0.97 * p.call * p.call
-    let force = p.cell * p.cell * 6.8 * firm
-    let drag = std.f32.exp(0.0 - dt * (1.6 + 5.2 * firm))
+    let firm = if p.quick { 1.0 } else { 0.03 + 0.97 * p.call * p.call }
+    let force = p.cell * p.cell * (if p.quick { 9.5 } else { 6.8 }) * firm
+    let drag = std.f32.exp(0.0 - dt * (if p.quick { 7.0 } else { 1.6 + 5.2 * firm }))
+    let haste: f32 = if p.quick { 9.0 } else { 6.8 }
     // Blood is thick: a drop goes where the blood around it goes.
-    p.gather_run()
-    let cling = 1.0 - std.f32.exp(0.0 - dt * 16.0)
+    if !p.quick { p.gather_run() }
+    let cling = if p.quick { 0.0 } else { 1.0 - std.f32.exp(0.0 - dt * 16.0) }
     let mouse_speed = std.f32.sqrt(p.mouse_vx * p.mouse_vx + p.mouse_vy * p.mouse_vy)
     let hold = 1.0 - std.f32.exp(0.0 - dt * 50.0 * std.f32.min(mouse_speed / size, 1.0))
     // It has weight, which shows while it is on its way.
-    let sag = size * (0.35 + 0.35 * (1.0 - firm)) * p.stir
+    let sag = if p.quick { 0.0 } else { size * (0.35 + 0.35 * (1.0 - firm)) * p.stir }
     let moving: f32 = 0.0
     let t = p.clock
     let home_x = p.stage.x - p.left + p.stage.size * 0.5
@@ -297,7 +300,7 @@ pub fn Pool.flow(mut p: Pool, dt: f32) {
         let ay = 0.0 - ((c - a) * (1.0 - fx) + (d - b) * fx) * force
         // Far away the pull is weak: never let a drop dawdle.
         let pullen = std.f32.sqrt(ax * ax + ay * ay) + 0.001
-        let least = size * 6.8 * firm * std.f32.min(1.0, pullen / (size * 0.6))
+        let least = size * haste * firm * std.f32.min(1.0, pullen / (size * (if p.quick { 2.0 } else { 0.6 })))
         let gain = if pullen < least { least / pullen } else { 1.0 }
         let vx = p.vx[i]
         let vy = p.vy[i]
@@ -315,7 +318,7 @@ pub fn Pool.flow(mut p: Pool, dt: f32) {
         let hy = home_y - p.y[i]
         let away = std.f32.sqrt(hx * hx + hy * hy) + 1.0
         if away > size * 0.75 && p.ride >= 1.0 {
-            let call = (size * 6.8 + away * 11.0) * firm
+            let call = (size * haste + away * (if p.quick { 14.0 } else { 11.0 })) * firm
             vx += hx / away * call * dt
             vy += hy / away * call * dt
         }
@@ -346,7 +349,7 @@ pub fn Pool.flow(mut p: Pool, dt: f32) {
         p.y[i] = p.y[i] + vy * dt
     }
     let speed = moving / DROPS.to_f32() / p.stage.size
-    p.stir = std.f32.clamp(std.f32.max(p.stir - dt * 0.9, speed * 2.4), 0.0, 1.0)
+    p.stir = std.f32.clamp(std.f32.max(p.stir - dt * (if p.quick { 1.1 } else { 0.9 }), speed * (if p.quick { 0.8 } else { 2.4 })), 0.0, 1.0)
     p.mouse_vx *= 0.88
     p.mouse_vy *= 0.88
 }
@@ -475,7 +478,7 @@ pub fn Pool.surface(mut p: Pool) {
             }
             // It lets go faster than it seeps in.
             let goal = share * share * (3.0 - 2.0 * share)
-            p.full[i] += (goal - p.full[i]) * (if goal < p.full[i] { 0.42 } else { 0.36 })
+            p.full[i] += (goal - p.full[i]) * (if p.quick { 0.45 } else if goal < p.full[i] { 0.42 } else { 0.36 })
         }
     }
     let at = p.find_patch()
@@ -484,7 +487,7 @@ pub fn Pool.surface(mut p: Pool) {
     let m = at.w * at.h
     clear(mut p.body.items.slice_mut(0, m))
     let inv = FINE.to_f32() / p.cell
-    let heavy = p.mass * (1.0 + p.stir * 1.9)
+    let heavy = p.mass * (1.0 + p.stir * (if p.quick { 1.5 } else { 1.9 }))
     let ox = at.x.to_f32()
     let oy = at.y.to_f32()
     let rx = (at.w - 2).to_f32()
@@ -495,7 +498,8 @@ pub fn Pool.surface(mut p: Pool) {
         if x > 1.0 && y > 1.0 && x < rx && y < ry { drop_into(mut p.body.items.slice_mut(0, m), at.w, at.h, x, y, heavy) }
     }
     // Twice, so that loose blood is smooth and round and never grainy.
-    for _ in 0..2 { blur(mut p.body, mut p.spare, mut p.line, at.w, at.h, (p.half * 0.36).to_u64() + 1) }
+    let (times, soft): (u64, f32) = if p.quick { (1, 0.24) } else { (2, 0.36) }
+    for _ in 0..times { blur(mut p.body, mut p.spare, mut p.line, at.w, at.h, (p.half * soft).to_u64() + 1) }
     let still = 0.25 + 0.75 * p.stir
     let part = 1.0 / FINE.to_f32()
     let fw = w * FINE

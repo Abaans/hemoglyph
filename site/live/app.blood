@@ -105,6 +105,7 @@ priv fn Page.fill(mut p: Page, mut o: Orders) {
     p.since = 0.0
     p.pool.stir = 1.0
     p.pool.call = 0.0
+    p.pool.quick = p.stage == "wall"
 }
 
 /// Writes a name in the headline.
