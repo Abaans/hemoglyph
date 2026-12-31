@@ -58,6 +58,23 @@ test "the blood settles into the icon" {
     assert(inside * 100 > DROPS * 95)
 }
 
+test "the blood rides to the next part of the page in a quarter of a second" {
+    let p = open_page()
+    let _ = p.event("stage", "hero")
+    p.touched = true
+    for _ in 0..88u64 { let _ = p.step(1.0 / 60.0) }
+    let to = Stage { x: 100.0, y: 420.0, size: 150.0 }
+    p.pool.move_to(800.0, 600.0, to)
+    for _ in 0..16u64 { let _ = p.step(1.0 / 60.0) }
+    let there: u64 = 0
+    for i in 0..DROPS {
+        let x = p.pool.x[i] + p.pool.left - to.x
+        let y = p.pool.y[i] + p.pool.top - to.y
+        if x > -20.0 && y > -20.0 && x < 170.0 && y < 170.0 { there += 1 }
+    }
+    assert(there * 100 > DROPS * 90)
+}
+
 test "typing pours the best match" {
     let p = open_page()
     let out = p.event("find", "octo")

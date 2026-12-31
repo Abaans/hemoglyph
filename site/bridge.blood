@@ -20,7 +20,7 @@ const obey = ([op, at, a, b]) => {
   if (op == "link") { history.replaceState(null, "", at); return navigator.clipboard.writeText(location.href) }
   if (op == "save") { const l = document.createElement("a"); l.href = URL.createObjectURL(new Blob([b], { type: a })); l.download = at; l.click(); return }
   if (op == "pick") return document.querySelectorAll("[data-on=" + at + "]").forEach(x => x.setAttribute("aria-pressed", x.dataset.v == a))
-  if (op == "clean" || op == "mess") { root.classList.toggle("clean", op == "clean"); pick(".tidy").textContent = op == "clean" ? "Make a mess" : "Clean up"; wake(); return }
+  if (op == "clean" || op == "mess") { root.classList.toggle("clean", op == "clean"); wake(); return }
   const el = pick(at); if (!el) return
   if (op == "html") el.innerHTML = a
   if (op == "text") { el.textContent = a; if (at == "#toast") { el.classList.add("on"); clearTimeout(hush); hush = setTimeout(() => el.classList.remove("on"), 1800) } }
@@ -37,9 +37,13 @@ const size = () => {
   px = e.blood_alloc(w * h * 4, 16) >>> 0; new Uint8Array(e.memory.buffer, px, w * h * 4).fill(0); image = null
 }
 const stages = [...document.querySelectorAll("[data-stage]")]
+// It looks a little ahead of a moving page, so the blood is there when you are.
+let ahead = 0, top = scrollY
 const nearest = () => {
+  ahead += ((scrollY - top) * 14 - ahead) * .25; top = scrollY
+  const mid = innerHeight * .5 + Math.max(-.4, Math.min(.4, ahead / innerHeight)) * innerHeight
   let best, far = 1e9
-  for (const s of stages) { const r = s.getBoundingClientRect(), d = Math.max(0, r.top - innerHeight * .5, innerHeight * .5 - r.bottom) - (s.dataset.stage == now ? 60 : 0); if (d < far) far = d, best = [s, r] }
+  for (const s of stages) { const r = s.getBoundingClientRect(), d = Math.max(0, r.top - mid, mid - r.bottom) - (s.dataset.stage == now ? 60 : 0); if (d < far) far = d, best = [s, r] }
   return best
 }
 const frame = t => {

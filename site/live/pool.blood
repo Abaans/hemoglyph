@@ -11,6 +11,8 @@ const DROPS: u64 = 5200
 const FINE: u64 = 4
 /// Coarse cells across an icon.
 const ACROSS: f32 = 56.0
+/// Seconds the blood takes from one part of the page to the next.
+const RIDE: f32 = 0.24
 
 /// Where on the page the blood gathers, in CSS pixels from the top left of the window.
 @derive(Copy, Eq)
@@ -25,6 +27,9 @@ pub struct Pool {
     pub win_w: f32 = 0.0
     pub win_h: f32 = 0.0
     pub stage: Stage = Stage {}
+    /// Where the blood set off from, in the basin, and how far along it is, from 0 to 1.
+    pub from: Stage = Stage {}
+    pub ride: f32 = 1.0
     /// The basin: the part of the page the drops may be in. It is tied to the stage, so scrolling moves both.
     pub left: f32 = 0.0
     pub top: f32 = 0.0
@@ -78,7 +83,8 @@ priv fn Pool.fine_w(p: Pool) -> u64 { p.cw * FINE }
 
 /// Ties the basin to a stage. The drops stay where they are in the window.
 pub fn Pool.move_to(mut p: Pool, win_w: f32, win_h: f32, stage: Stage) {
-    let same = p.wet && win_w == p.win_w && win_h == p.win_h && stage.size == p.stage.size && stage.x == p.stage.x
+    let same = p.wet && win_w == p.win_w && win_h == p.win_h && stage.size == p.stage.size && stage.x == p.stage.x && (stage.y - p.stage.y).abs() < win_h * 0.5
+    let was = p.frame()
     if same {
         // The page scrolled: everything goes with it.
         p.top += stage.y - p.stage.y
@@ -118,6 +124,30 @@ pub fn Pool.move_to(mut p: Pool, win_w: f32, win_h: f32, stage: Stage) {
             p.x[i] += was_left - p.left
             p.y[i] += was_top - p.top
         }
+        p.from = Stage { x: was.x + was_left - p.left, y: was.y + was_top - p.top, size: was.size }
+        p.ride = 0.0
+    }
+}
+
+/// The square the blood is in, in the basin. On its way to another stage it is somewhere between the two.
+priv fn Pool.frame(p: Pool) -> Stage {
+    let left = 1.0 - p.ride
+    let s = 1.0 - left * left
+    let x = p.stage.x - p.left
+    let y = p.stage.y - p.top
+    Stage { x: p.from.x + (x - p.from.x) * s, y: p.from.y + (y - p.from.y) * s, size: p.from.size + (p.stage.size - p.from.size) * s }
+}
+
+/// Carries all of it along in one piece, so it arrives as quickly from afar as from nearby.
+priv fn Pool.carry(mut p: Pool, dt: f32) {
+    if p.ride >= 1.0 { return }
+    let a = p.frame()
+    p.ride = std.f32.min(p.ride + dt / RIDE, 1.0)
+    let b = p.frame()
+    let k = b.size / a.size
+    for i in 0..DROPS {
+        p.x[i] = b.x + (p.x[i] - a.x) * k
+        p.y[i] = b.y + (p.y[i] - a.y) * k
     }
 }
 
@@ -223,6 +253,7 @@ priv fn settle(mut pull: [f32], have: [f32], want: [f32], w: u64, h: u64, sweeps
 /// Moves the drops on by `dt` seconds.
 pub fn Pool.flow(mut p: Pool, dt: f32) {
     p.clock += dt
+    p.carry(dt)
     let w = p.cw
     let h = p.ch
     let n = w * h
@@ -283,7 +314,7 @@ pub fn Pool.flow(mut p: Pool, dt: f32) {
         let hx = home_x - p.x[i]
         let hy = home_y - p.y[i]
         let away = std.f32.sqrt(hx * hx + hy * hy) + 1.0
-        if away > p.stage.size * 0.75 {
+        if away > size * 0.75 && p.ride >= 1.0 {
             let call = (size * 6.8 + away * 11.0) * firm
             vx += hx / away * call * dt
             vy += hy / away * call * dt
