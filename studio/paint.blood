@@ -43,7 +43,13 @@ priv fn hemoglyph.Canvas.set(mut c: hemoglyph.Canvas, x: u64, y: u64, i: hemogly
 }
 
 /// The open icon at `side` pixels, with the guides, the chosen layer and its handles.
-pub fn App.stage(a: App, side: u64, scale: f64) -> hemoglyph.Canvas {
+/// While glass moves it is drawn no larger than this, and the screen makes up the rest.
+const GLASS_MOVING: u64 = 640
+
+/// The glass the studio shows: no tile, and exactly as large as the canvas, so handles sit on what they move.
+pub fn coat() -> hemoglyph.glass.Coat { hemoglyph.glass.Coat { tile: false, air: 0.0 } }
+
+pub fn App.stage(a: App, side: u64, scale: f64) -> hemoglyph.Canvas needs { std.tasks.Tasks } {
     let s = skin(a.dark)
     let lib = a.project.library
     let fam = lib.family
@@ -58,8 +64,17 @@ pub fn App.stage(a: App, side: u64, scale: f64) -> hemoglyph.Canvas {
         lay(mut out, live.ink(hemoglyph.Nib { width: scale }), s.faint, 0.55)
         lay(mut out, hemoglyph.Shape.Circle { c: hemoglyph.pt(side.to_f64() * 0.5, side.to_f64() * 0.5), r: (if fam.size == 0.0 { fam.live } else { fam.size }) * k * 0.5 }.path(0.0).ink(hemoglyph.Nib { width: scale }), s.faint, 0.4)
     }
-    let d = lib.draw(a.icon, fam.style(a.look, a.width()))
-    out.paint(d.cover(side, if editing { .None } else { .Some(a.t) }), 0, 0, s.ink)
+    if a.glass {
+        if !editing && side > GLASS_MOVING {
+            let small = hemoglyph.Canvas.filled(GLASS_MOVING, GLASS_MOVING, s.stage)
+            small.lay(hemoglyph.glass.wide_picture(lib, a.icon, a.width(), .Some(a.t), GLASS_MOVING, coat()), 0, 0)
+            return small
+        }
+        out.lay(hemoglyph.glass.wide_picture(lib, a.icon, a.width(), if editing { .None } else { .Some(a.t) }, side, if editing { hemoglyph.glass.Coat { tile: false, air: 0.0, in_place: true } } else { coat() }), 0, 0)
+    } else {
+        let d = lib.draw(a.icon, fam.style(a.look, a.width()))
+        out.paint(d.cover(side, if editing { .None } else { .Some(a.t) }), 0, 0, s.ink)
+    }
     if !editing { return out }
     let marks = lib.marks(a.icon, a.width())
     for m in marks {
@@ -99,6 +114,12 @@ pub fn App.stage(a: App, side: u64, scale: f64) -> hemoglyph.Canvas {
         }
     }
     out
+}
+
+/// One icon in the look that is chosen, on nothing.
+pub fn App.small(a: App, icon: hemoglyph.Icon, side: u64, t: Option<f64>) -> hemoglyph.Canvas {
+    let lib = a.project.library
+    if a.glass { hemoglyph.glass.picture(lib, icon, a.width(), t, side, coat()) } else { plain(lib, icon, a.look, a.width(), side, t, skin(a.dark).ink) }
 }
 
 /// One icon as ink on nothing.

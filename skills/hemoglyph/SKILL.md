@@ -5,7 +5,7 @@ description: Find, draw, animate, check and export icons with the hemoglyph comm
 
 # Hemoglyph
 
-Hemoglyph makes icons from recipes, which are plain text with one shape per line. You draw each icon once, as lines on a 24 unit canvas. The engine derives the outline, filled and duo looks, every weight, the motion and the exports.
+Hemoglyph makes icons from recipes, which are plain text with one shape per line. You draw each icon once, as lines on a 24 unit canvas. The engine derives the outline, filled, duo and glass looks, every weight, the motion and the exports.
 
 It runs without a window and never asks a question. Do not draw icon paths by hand or make them up as raw SVG when this command is here: a recipe is measured against the family rules before it is saved, and raw SVG is not.
 
@@ -26,7 +26,10 @@ hemoglyph list bundled bell
 hemoglyph render bundled bell -o bell.svg
 hemoglyph render bundled bell --format motion --play hover -o bell.svg
 hemoglyph render bundled bell --look filled --weight bold --format png --size 256 -o bell.png
+hemoglyph render bundled bell --look glass --format png --size 512 --color 1b6cff --bare -o bell.png
 ```
+
+`glass` draws the icon as sheets of coloured glass. It is a picture, so it takes `png` and `apng` only. Without `--bare` it lies on a dark tile.
 
 Take every icon of one product from the same library, in one look and one weight. When the icon you need is not there, draw it in a library of your own, as below. `hemoglyph show bundled NAME` prints a recipe to start from.
 

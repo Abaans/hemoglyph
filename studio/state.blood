@@ -44,6 +44,7 @@ pub enum Msg {
     Query { change: ui.FieldChange }
     ClearQuery
     LookTo { look: hemoglyph.Look }
+    Glaze
     WeightTo { index: u64 }
     Variant { look: hemoglyph.Look, index: u64 }
     Theme
@@ -152,6 +153,8 @@ pub struct App {
     /// The icon the pen started from.
     pub pen_base: Option<hemoglyph.Icon> = .None
     pub look: hemoglyph.Look = .Outline
+    /// Shown as glass. `look` stays what it was, for everything glass cannot be.
+    pub glass: bool = false
     pub weight: u64 = 1
     pub dark: bool = true
     pub guides: bool = true
@@ -747,8 +750,14 @@ pub fn App.on(mut a: App, move msg: Msg) {
             a.query = ui.TextField {}
             a.search()
         }
+        .Glaze => {
+            a.glass = true
+            a.shelf_rev += 1
+            a.changed()
+        }
         .LookTo { look } => {
             a.look = look
+            a.glass = false
             a.shelf_rev += 1
             a.changed()
         }
@@ -759,6 +768,7 @@ pub fn App.on(mut a: App, move msg: Msg) {
         }
         .Variant { look, index } => {
             a.look = look
+            a.glass = false
             a.weight = index
             a.shelf_rev += 1
             a.changed()

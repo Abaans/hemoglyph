@@ -172,7 +172,8 @@ icon drawer in=objects tags=storage,cabinet
 | `body` `hole` `cut` `line` `invert` | Set the role. |
 | `full` | Solid inside in every look. One `full` inside another cannot be seen: use `cut` for the inner one. |
 | `over` | In front: clears a gap around itself. Use it wherever shapes overlap. |
-| `only=outline` | Appears only in the looks you name: `outline`, `filled`, `duo`, or two of them, as in `only=outline,duo`. |
+| `only=outline` | Appears only in the looks you name: `outline`, `filled`, `duo`, or two of them, as in `only=outline,duo`. The glass look follows `filled`. |
+| `glass=front` | How the layer lies in the glass look. See [The glass look](#the-glass-look). |
 | `r=1` | Rounds the straight corners of `line`, `poly`, `star`, `ngon`, `gear` and `path`. On `rect` it means the same as the fifth number. |
 | `w=0.75` | Line width as a multiple. |
 | `at=2,-1` | Moves it. |
@@ -278,6 +279,38 @@ Or set keys yourself: `key turn 0:0 0.5:20 1:0 ease=sine about=12,12`. Propertie
 An icon placed with `use` brings its own motion as soon as the icon that uses it has a `motion` line. A `part` brings none: move the `use` line instead.
 
 The formats `motion`, `apng` and `lottie` need an icon that moves. `render` refuses a still icon, and `build` skips it for those formats.
+
+## The glass look
+
+`glass` is the fourth look. It draws an icon as sheets of coloured glass that lie on each other, bend what is under them and catch light on their edges. Every icon has it, without a change to its recipe.
+
+```sh
+hemoglyph render bundled coin-dollar --look glass --format png --size 512 -o coin.png
+hemoglyph render bundled bell --look glass --format apng --color 1b6cff --bare -o bell.png
+hemoglyph build icons.gly -o dist --looks glass --formats png,apng --sizes 128,512
+```
+
+Glass is made of light, so it is a picture: `png` and `apng` only. `--color` sets the one colour it has. It lies on a dark tile, and `--bare` leaves the tile out and the background clear.
+
+One rule makes the sheets. Each solid is a sheet. Lines and dots on it share a lighter one. What the filled look cuts out becomes a nearly white sheet on top. An icon with a single plain solid gets the same shape once more behind it, from 40 pixels up. When that does not suit an icon, say so in the recipe with `glass=` on a shape:
+
+| Word | Effect |
+| --- | --- |
+| `front` `back` | The sheet lies above or below all the others. |
+| `deep` `thin` | A wide round edge and a long shadow, or a narrow edge and a short one. |
+| `dark` `light` `white` | How much white is in the colour. |
+| `off` | The glass look leaves the shape out. |
+
+Put several together with commas. On the `icon` line, `glass=one` leaves out the second sheet and `glass=two` asks for it:
+
+```gly
+icon token in=money tags=coin,cash glass=one
+  circle 12 12 9.25
+  circle 12 12 5 glass=deep,light
+  line 12 9.5 12 14.5
+```
+
+`glass=` belongs to the shapes of the icon itself. Inside a `part` it does nothing: write it on the `use` line. It never changes another look.
 
 ## Drawing well
 

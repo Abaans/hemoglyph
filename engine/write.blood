@@ -35,6 +35,7 @@ pub fn Layer.text(l: Layer) -> str {
     if l.full { out = "$out full" }
     if l.over { out = "$out over" }
     if !l.only.always() { out = "$out only=${l.only.text()}" }
+    if !(l.glass == Glass {}) { out = "$out glass=${l.glass.text()}" }
     if l.round != 0.0 { out = "$out r=${n(l.round)}" }
     if l.width != 1.0 { out = "$out w=${n(l.width)}" }
     if !(l.at == Pt {}) { out = "$out at=${at(l.at)}" }
@@ -93,6 +94,7 @@ priv fn block(i: Icon, word: str) -> str {
     if !i.group.is_empty() { out = "$out in=${i.group}" }
     if !i.tags.is_empty() { out = "$out tags=${std.text.join(i.tags, ",")}" }
     match i.fit { .None => {}, .Drawn => out = "$out fit=drawn", .Auto => out = "$out fit=auto", .Circle => out = "$out fit=circle", .Square => out = "$out fit=square", .Wide => out = "$out fit=wide", .Tall => out = "$out fit=tall" }
+    match i.echo { .Auto => {}, .One => out = "$out glass=one", .Two => out = "$out glass=two" }
     out = "$out\n"
     if i.motion_ms != 1000 || i.once { out = "$out  motion ${i.motion_ms}${if i.once { " once" } else { "" }}\n" }
     motion_lines(i.tracks, mut out)

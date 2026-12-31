@@ -25,6 +25,16 @@ Lock {
       path: "pkg/gpu"
     }
     LockedDep {
+      name: "liquid"
+      url: "https://github.com/Abaans/liquid-blood.git"
+      version: "0.1.0"
+      ref: "refs/tags/v0.1.0"
+      commit: "25f7041bac1049c1f9d7a011ea19865f2a655528"
+      hash: "blake3:a359aa623315d863c85cc9a950d5e756c5066eb3898e7e502ca0292b3701c961"
+      path: "glass"
+      caps: [.Scheduler]
+    }
+    LockedDep {
       name: "motion"
       url: "https://github.com/anomalyco/blood.git"
       version: "0.1.0"

@@ -259,6 +259,14 @@ priv fn export(mut a: App, folder: str) needs { ui.desktop.Host, std.sys.Fs, std
     let fam = a.project.library.family
     let plan = hemoglyph.store.Plan { out: "$folder/${fam.name}-export" }
     plan.looks = if a.export_looks { [.Outline, .Filled, .Duo] } else { [a.look] }
+    // Glass is a picture, so it goes along only where pictures are asked for.
+    if (a.export_looks || a.glass) && (a.formats.contains(.Png) || a.formats.contains(.Apng)) {
+        plan.glass = .Some(hemoglyph.glass.Coat {})
+        if !a.export_looks { plan.looks = [] }
+    } else if a.glass && !a.export_looks {
+        a.say("Glass is a picture. Choose PNG or animated PNG.", true)
+        return
+    }
     if a.export_weights { plan.weights = [w.name.clone() for w in fam.weights] } else if a.weight < fam.weights.len() { plan.weights = [fam.weights[a.weight].name.clone()] }
     plan.formats = []
     for f in a.formats {

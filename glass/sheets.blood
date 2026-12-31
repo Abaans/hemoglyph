@@ -1,0 +1,240 @@
+/// One rule turns every drawing into sheets of glass. `glass=` in a recipe says where an icon needs something else.
+///
+/// Each solid is a sheet. Lines and dots of ink share a lighter one, and what is cut out of a solid becomes a nearly
+/// white one that lies on it. An icon with a single plain solid gets the same shape once more behind it.
+namespace hemoglyph.glass
+
+/// How the glass is drawn.
+@derive(Copy)
+pub struct Coat {
+    pub color: hemoglyph.Ink = hemoglyph.Ink { r: 242, g: 31, b: 43 }
+    /// Lies on a dark tile, which is glass too. Without it the icon stands on nothing.
+    pub tile: bool = true
+    /// Room around the canvas for a shadow, as a share of it, when there is no tile.
+    pub air: f64 = 0.04
+    /// Leaves the icon where it was drawn, for a view with handles on it. Otherwise it makes a little room for a second sheet.
+    pub in_place: bool = false
+}
+
+/// From this many pixels on, an icon can carry a second sheet behind it. Smaller, it would only blur the outline.
+pub const ECHO_FROM: u64 = 40
+
+/// How far an outline is from a circle of the same area. A square is 1.27, a gear more than 2.
+const PLAIN: f64 = 1.75
+
+priv struct Sheet { shapes: Vec<liquid.Shape>, pane: liquid.Pane, order: i8 }
+/// What the rule sees in a piece of ink.
+@derive(Copy, Eq)
+priv enum Part { Solid, Detail, Opening }
+priv struct Piece { path: hemoglyph.Path, part: Part, glass: hemoglyph.Glass, alpha: f64 }
+
+priv fn dot(p: hemoglyph.Pt) -> liquid.Dot { liquid.Dot { x: p.x, y: p.y } }
+
+priv fn shape_of(p: hemoglyph.Path) -> liquid.Shape {
+    let t = liquid.Trace {}
+    for c in p.contours {
+        if c.segs.is_empty() { continue }
+        t.move_to(dot(c.segs[0].a))
+        for s in c.segs { if s.line { t.line_to(dot(s.d)) } else { t.cubic_to(dot(s.b), dot(s.c), dot(s.d)) } }
+    }
+    t.into_shape()
+}
+
+priv fn paled(v: u8, by: f32) -> f32 {
+    let s = v.to_f32() / 255.0
+    liquid.from_screen(s + (1.0 - s) * by)
+}
+
+priv fn colored(p: liquid.Pane, c: hemoglyph.Ink, pale: f32, low: f32) -> liquid.Pane {
+    let q = p
+    q.top_r = paled(c.r, pale)
+    q.top_g = paled(c.g, pale)
+    q.top_b = paled(c.b, pale)
+    q.low_r = q.top_r * low
+    q.low_g = q.top_g * low
+    q.low_b = q.top_b * low
+    q
+}
+
+/// A square whose corners take their curve gradually.
+priv fn tile(grid: f64) -> liquid.Shape {
+    let t = liquid.Trace {}
+    let h = grid * 0.5
+    for i in 0..=256u64 {
+        let (s, c) = (i.to_f64() / 256.0 * std.f64.TAU).sin_cos()
+        let k = grid * 0.65
+        let p = liquid.Dot { x: h + k * std.f64.copysign(c.abs().pow(0.4), c), y: h + k * std.f64.copysign(s.abs().pow(0.4), s) }
+        if i == 0 { t.move_to(p) } else { t.line_to(p) }
+    }
+    t.into_shape()
+}
+
+/// Whether the outline is simple enough to be seen twice. Only the outermost ring counts, not the line drawn along it.
+priv fn is_plain(p: hemoglyph.Path) -> bool {
+    let most: f64 = 0.0
+    let turn: f64 = 99.0
+    for c in p.contours {
+        let area = c.area().abs()
+        if area <= most { continue }
+        most = area
+        let long: f64 = 0.0
+        for s in c.segs {
+            let last = s.a
+            for i in 1..=8u64 {
+                let q = s.at(i.to_f64() / 8.0)
+                long += (q.x - last.x).hypot(q.y - last.y)
+                last = q
+            }
+        }
+        turn = long * long / (4.0 * std.f64.PI * area)
+    }
+    turn < PLAIN
+}
+
+/// The pieces of ink, each with what its layer says about glass.
+priv fn pieces(l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, t: Option<f64>) -> Vec<Piece> {
+    let d = l.draw(icon, l.family.style(.Filled, width))
+    let out: Vec<Piece> = []
+    for k in d.ink {
+        let m = d.marks[k.mark]
+        // Glass shows what lies behind it, so nothing needs a gap around it.
+        if m.halo { continue }
+        let glass = if m.layer < icon.layers.len() { icon.layers[m.layer].glass } else { hemoglyph.Glass {} }
+        if glass.off { continue }
+        let line = k.paint == .Stroke
+        // A line drawn only to part the solid look has no use where sheets already part.
+        if k.mode != .Add && line && m.only.filled && !m.only.outline { continue }
+        let one = hemoglyph.Drawing { marks: [m.clone()], ink: [hemoglyph.Stroke { mode: k.mode, paint: k.paint, width: if line { k.width * 1.25 } else { k.width }, mark: 0 }], corners: d.corners, grid: d.grid }
+        let part: Part = if k.mode != .Add { .Opening } else if line { .Detail } else { .Solid }
+        for p in one.ink_plies(t) { if p.alpha > 0.004 { out.push(Piece { path: p.shape.clone(), part, glass, alpha: p.alpha }) } }
+    }
+    out
+}
+
+priv fn suited(p: liquid.Pane, g: hemoglyph.Glass, alpha: f64) -> liquid.Pane {
+    let q = p
+    let k: f32 = if g.depth < 0 { 0.55 } else if g.depth > 0 { 1.6 } else { 1.0 }
+    q.bevel = q.bevel * k
+    q.bend = q.bend * k
+    q.drop = q.drop * k
+    q.soft = q.soft * k
+    q.present = alpha.to_f32()
+    q
+}
+
+/// How pale a piece is: what the rule gives, or what the recipe asks for.
+priv fn paleness(rule: f32, g: hemoglyph.Glass) -> f32 {
+    match g.tint { -1 => 0.0, 1 => 0.45, 2 => 0.88, _ => rule }
+}
+priv fn lowness(rule: f32, g: hemoglyph.Glass) -> f32 { if g.tint < 0 { rule * 0.6 } else { rule } }
+
+/// Lays one icon into the scene and gives the number of sheets it took. `size` is the pixels it will be drawn at.
+pub fn lay(mut s: liquid.Scene, l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, t: Option<f64>, size: u64, coat: Coat) -> u32 {
+    let from = s.panes.len()
+    let grid = l.family.grid
+    // The numbers below are for a canvas of 24 units.
+    let unit = grid / 24.0
+    let all = pieces(l, icon, width, t)
+    let solids: Vec<u64> = [i for i in 0..all.len() if all[i].part == .Solid]
+    // The icon at rest says which sheets there are. A coin on its edge is not plain, but it must not lose a sheet as it turns.
+    let rest: Vec<hemoglyph.Path> = [p.path.clone() for p in if t is .None { all.clone() } else { pieces(l, icon, width, .None) } if p.part == .Solid]
+    let echo = rest.len() == 1 && !solids.is_empty() && size >= ECHO_FROM && match icon.echo { .One => false, .Two => true, .Auto => is_plain(rest[0]) }
+    let mid = hemoglyph.pt(grid * 0.5, grid * 0.5)
+    let near = if echo && !coat.in_place { hemoglyph.Affine.move_by(-0.75 * unit, -0.6 * unit).after(hemoglyph.Affine.scale_at(0.95, 0.95, mid)) } else { hemoglyph.Affine {} }
+    let sheets: Vec<Sheet> = []
+    if echo {
+        let far = hemoglyph.Affine.move_by(1.7 * unit, 1.35 * unit).after(hemoglyph.Affine.scale_at(0.98, 0.98, mid)).after(near)
+        let p = all[solids[0]]
+        sheets.push(Sheet { shapes: [shape_of(p.path.map(far))], pane: suited(colored(liquid.Pane { body: 0.5, hide: 0.6 }, coat.color, 0.0, 0.25), hemoglyph.Glass {}, p.alpha), order: -2 })
+    }
+    let n = solids.len().to_f32()
+    for i in 0..solids.len() {
+        let p = all[solids[i]]
+        let up: f32 = if n > 1.0 { i.to_f32() / (n - 1.0) } else { 0.5 }
+        let pane = colored(liquid.Pane { body: 0.62, hide: 0.45 }, coat.color, paleness(up * 0.1, p.glass), lowness(0.22, p.glass))
+        sheets.push(Sheet { shapes: [shape_of(p.path.map(near))], pane: suited(pane, p.glass, p.alpha), order: p.glass.order })
+    }
+    // An icon that is all lines has nothing to lie on, so its lines are the sheet.
+    let bare = rest.is_empty()
+    for part in [Part.Detail, Part.Opening] {
+        let used = Vec.filled<bool>(all.len(), false)
+        for i in 0..all.len() {
+            if used[i] || !(all[i].part == part) { continue }
+            let shapes: Vec<liquid.Shape> = []
+            for j in i..all.len() {
+                if used[j] || !(all[j].part == part) || !(all[j].glass == all[i].glass) || (all[j].alpha - all[i].alpha).abs() > 0.002 { continue }
+                used[j] = true
+                shapes.push(shape_of(all[j].path.map(near)))
+            }
+            let g = all[i].glass
+            let pane = if part == .Detail && bare {
+                colored(liquid.Pane { body: 0.8, hide: 0.5, bevel: 0.9, bend: 0.5 }, coat.color, paleness(0.06, g), lowness(0.3, g))
+            } else {
+                colored(liquid.Pane { body: 0.72, hide: 0.5, bevel: 0.7, bend: 0.5, shade: 0.45, drop: 0.35, soft: 0.6 }, coat.color, paleness(if part == .Detail { 0.3 } else { 0.78 }, g), lowness(0.5, g))
+            }
+            sheets.push(Sheet { shapes, pane: suited(pane, g, all[i].alpha), order: g.order })
+        }
+    }
+    let cells = std.f64.clamp(size.to_f64() / 40.0, 4.0, 12.0) / unit
+    if coat.tile {
+        let glass = liquid.Pane { body: 1.0, hide: 1.0, bend: 0.0, line: 0.0, shade: 0.0, rim: 0.06, rim_top: 0.5, rim_low: 0.35, rim_side: 0.05, sheen: 0.012, bevel: 2.0 }
+        let f = s.fields.add([tile(grid)], cells * 0.5)
+        s.panes.push(sized(colored(glass, hemoglyph.Ink { r: 31, g: 31, b: 34 }, 0.0, 0.12), unit).lay(f, liquid.Place {}))
+    }
+    for order in -2..=1i8 {
+        for x in sheets {
+            if x.order != order { continue }
+            let f = s.fields.add(x.shapes, cells)
+            s.panes.push(sized(x.pane, unit).lay(f, liquid.Place {}))
+        }
+    }
+    (s.panes.len() - from).to_u32()
+}
+
+/// The lengths of a pane, for a canvas that is not 24 units wide.
+priv fn sized(p: liquid.Pane, k: f64) -> liquid.Pane {
+    let q = p
+    let u = k.to_f32()
+    q.bevel = q.bevel * u
+    q.bend = q.bend * u
+    q.frost = q.frost * u
+    q.rim = q.rim * u
+    q.drop = q.drop * u
+    q.soft = q.soft * u
+    q
+}
+
+/// What of the canvas is seen: all of the tile, or the icon with a little air for its shadow.
+priv fn view(grid: f64, size: u64, coat: Coat, panes: u32) -> liquid.View {
+    let wide = if coat.tile { grid * 1.36 } else { grid * (1.0 + 2.0 * coat.air) }
+    let edge = ((grid - wide) * 0.5).to_f32()
+    liquid.View { x: edge, y: edge, unit: (wide / size.to_f64()).to_f32(), panes }
+}
+
+/// One picture of an icon, at rest or at `t` from 0 to 1 of its motion.
+pub fn picture(l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, t: Option<f64>, size: u64, coat: Coat) -> hemoglyph.Canvas {
+    let s = liquid.Scene {}
+    let panes = lay(mut s, l, icon, width, t, size, coat)
+    s.view = view(l.family.grid, size, coat, panes)
+    let c = hemoglyph.Canvas { w: size, h: size, px: Vec.filled<u8>(size * size * 4, 0) }
+    for y in 0..size { s.row(y, mut c.px.items.slice_mut(y * size * 4, (y + 1) * size * 4)) }
+    c
+}
+
+/// The same picture with its rows shared out over every core, for one large view.
+pub fn wide_picture(l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, t: Option<f64>, size: u64, coat: Coat) -> hemoglyph.Canvas needs { std.tasks.Tasks } {
+    let s = liquid.Scene {}
+    let panes = lay(mut s, l, icon, width, t, size, coat)
+    s.view = view(l.family.grid, size, coat, panes)
+    let p = s.draw(size, size)
+    hemoglyph.Canvas { w: size, h: size, px: std.mem.take(mut p.px) }
+}
+
+/// The motion as an animated PNG at `fps`.
+pub fn apng(l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, size: u64, fps: u64, coat: Coat) -> Vec<u8> needs { std.tasks.Tasks } {
+    let n = std.num.max(icon.motion_ms.to_u64() * fps / 1000, 2)
+    let last = if icon.once { n - 1 } else { n }
+    let times: Vec<u64> = [i for i in 0..n]
+    let frames = std.tasks.par_map_dynamic(times.view_of(), 1, |i: u64| -> hemoglyph.Canvas { picture(l, icon, width, .Some(i.to_f64() / last.to_f64()), size, coat) })
+    hemoglyph.apng(frames, (icon.motion_ms.to_u64() / n).to_u32(), icon.once)
+}

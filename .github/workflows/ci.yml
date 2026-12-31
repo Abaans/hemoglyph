@@ -14,6 +14,7 @@ jobs:
       - uses: anomalyco/blood/.github/actions/setup-blood@v0.0.26
       - run: blood check cli
       - run: blood test engine
+      - run: blood test glass
       - run: blood test store
       - run: blood test cli
       - run: blood build hemoglyph.cli.main --opt 1 --lto thin -o build/hemoglyph
@@ -37,6 +38,6 @@ jobs:
       - uses: actions/checkout@v5
       - uses: anomalyco/blood/.github/actions/setup-blood@v0.0.26
       - run: blood check .
-      - run: for p in engine store cli studio; do blood test "$p"; done
+      - run: for p in engine glass store cli studio; do blood test "$p"; done
       - run: scripts/app.sh "$RUNNER_TEMP/app"
       - run: $RUNNER_TEMP/app/Hemoglyph.app/Contents/MacOS/hemoglyph check library --strict
