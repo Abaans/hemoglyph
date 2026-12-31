@@ -1,4 +1,4 @@
 Workspace {
     toolchain: "0.0.26"
-    members: ["engine", "store", "cli", "studio", "glass"]
+    members: ["engine", "store", "cli", "studio", "glass", "site", "site/live", "site/web"]
 }

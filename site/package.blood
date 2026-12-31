@@ -1,0 +1,12 @@
+/// Writes the website: `blood run hemoglyph.site.main -- . build/site`.
+Package {
+    name: "hemoglyph.site"
+    version: "0.7.1"
+    entry: "hemoglyph.site.main"
+    caps: [.Env, .Fs, .Stdio, .Scheduler]
+    deps: [
+        Dep { name: "hemoglyph", caps: [] }
+        Dep { name: "hemoglyph.live", caps: [] }
+        Dep { name: "hemoglyph.store", caps: [.Fs, .Scheduler] }
+    ]
+}

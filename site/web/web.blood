@@ -1,0 +1,96 @@
+/// What the page may call.
+namespace hemoglyph.web
+
+/// Memory that the page reads and gives back.
+shareable extern service Heap {
+    fn alloc(size: u32, align: u32) -> Option<std.ffi.MutPtr<u8>> = "blood_alloc"
+}
+
+priv fn answer(text: str) -> Option<std.ffi.MutPtr<u8>> needs { Heap, std.Unsafe } {
+    if text.is_empty() { return .None }
+    let out = std.bytes.Bytes.with_capacity(text.len() + 4)
+    out.push_u32_le(text.len().to_u32())
+    out.push_str(text)
+    let .Some(to) = Heap.alloc(out.len().to_u32(), 16) else { return .None }
+    let all = out.view_of()
+    for i in 0..all.len() { to.write_at(i, all[i]) }
+    .Some(to)
+}
+
+@export("live_new")
+pub fn live_new() -> u64 {
+    match std.hot.try_box_new(hemoglyph.live.Page { shine: hemoglyph.live.Shine.new() }) {
+        .Ok(h) => h
+        .Err(_) => 0
+    }
+}
+
+/// Adds recipes. The library comes in pieces, so that reading it never holds the page up for long.
+@export("live_feed")
+pub fn live_feed(page: u64, text: [u8], first: u32) {
+    let read = hemoglyph.parse(std.text.from_utf8_lossy(text))
+    let p = std.hot.box_take<hemoglyph.live.Page>(page)
+    if first == 1 { p.lib = read.library } else {
+        for x in read.library.parts { p.lib.parts.push(x.clone()) }
+        for x in read.library.icons { p.lib.icons.push(x.clone()) }
+    }
+    std.hot.box_put(page, move p)
+}
+
+@export("live_event")
+pub fn live_event(page: u64, what: [u8], value: [u8]) -> Option<std.ffi.MutPtr<u8>> {
+    let p = std.hot.box_take<hemoglyph.live.Page>(page)
+    let out = p.event(std.text.from_utf8_lossy(what), std.text.from_utf8_lossy(value))
+    std.hot.box_put(page, move p)
+    provide { Heap, std.Unsafe } { answer(out) }
+}
+
+@export("live_stage")
+pub fn live_stage(page: u64, win_w: f32, win_h: f32, x: f32, y: f32, size: f32) {
+    let p = std.hot.box_take<hemoglyph.live.Page>(page)
+    p.pool.move_to(win_w, win_h, hemoglyph.live.Stage { x, y, size })
+    if !p.pool.wet { p.pool.pour() }
+    std.hot.box_put(page, move p)
+}
+
+@export("live_touch")
+pub fn live_touch(page: u64, x: f32, y: f32, vx: f32, vy: f32, press: f32) {
+    let p = std.hot.box_take<hemoglyph.live.Page>(page)
+    p.pool.mouse_x = x
+    p.pool.mouse_y = y
+    p.pool.mouse_vx = vx
+    p.pool.mouse_vy = vy
+    if press > 0.0 { p.pool.splash(x, y, press) }
+    std.hot.box_put(page, move p)
+}
+
+@export("live_step")
+pub fn live_step(page: u64, dt: f32) -> Option<std.ffi.MutPtr<u8>> {
+    let p = std.hot.box_take<hemoglyph.live.Page>(page)
+    let out = p.step(dt)
+    std.hot.box_put(page, move p)
+    provide { Heap, std.Unsafe } { answer(out) }
+}
+
+/// How restless the blood is, so the page can rest when it does.
+@export("live_stir")
+pub fn live_stir(page: u64) -> f32 {
+    let p = std.hot.box_take<hemoglyph.live.Page>(page)
+    let out = if p.drain is .Some(t) { if t > 2.2 { -1.0 } else { 1.0 } } else { p.pool.stir }
+    std.hot.box_put(page, move p)
+    out
+}
+
+/// Paints a frame and says which pixels changed, as four numbers of 16 bits.
+@export("live_paint")
+pub fn live_paint(page: u64, mut out: [u8], w: u32, h: u32) -> u64 {
+    let p = std.hot.box_take<hemoglyph.live.Page>(page)
+    p.pool.surface()
+    // The canvas may have shrunk since the last frame.
+    let was = p.dirty.within(w.to_u64(), h.to_u64())
+    let d = p.pool.paint(p.shine, mut out, w.to_u64(), h.to_u64(), was)
+    p.dirty = d
+    std.hot.box_put(page, move p)
+    let all = if d.x1 == 0 { was } else if was.x1 == 0 { d } else { hemoglyph.live.Dirty { x0: std.num.min(d.x0, was.x0), y0: std.num.min(d.y0, was.y0), x1: std.num.max(d.x1, was.x1), y1: std.num.max(d.y1, was.y1) } }
+    all.x0 | (all.y0 << 16) | (all.x1 << 32) | (all.y1 << 48)
+}

@@ -1,0 +1,462 @@
+/// A pool of blood that takes the form of an icon.
+///
+/// The liquid is some thousands of drops. Each carries a charge, and the icon is the opposite charge, so the
+/// drops stream to wherever ink is missing and come to rest when every line holds its share. Nothing here is
+/// keyframed: a new icon, or the same icon a moment later in its motion, is only a new charge to settle into.
+namespace hemoglyph.live
+
+/// How many drops there are. Together they always hold exactly enough for the icon.
+const DROPS: u64 = 5200
+/// Fine cells along one coarse cell. The charge is solved on coarse cells and the surface lives on fine ones.
+const FINE: u64 = 4
+/// Coarse cells across an icon.
+const ACROSS: f32 = 56.0
+
+/// Where on the page the blood gathers, in CSS pixels from the top left of the window.
+@derive(Copy, Eq)
+pub struct Stage {
+    pub x: f32 = 0.0
+    pub y: f32 = 0.0
+    pub size: f32 = 1.0
+}
+
+pub struct Pool {
+    /// The window, in CSS pixels.
+    pub win_w: f32 = 0.0
+    pub win_h: f32 = 0.0
+    pub stage: Stage = Stage {}
+    /// The basin: the part of the page the drops may be in. It is tied to the stage, so scrolling moves both.
+    pub left: f32 = 0.0
+    pub top: f32 = 0.0
+    pub cell: f32 = 10.0
+    pub cw: u64 = 0
+    pub ch: u64 = 0
+    pub x: Vec<f32> = []
+    pub y: Vec<f32> = []
+    pub vx: Vec<f32> = []
+    pub vy: Vec<f32> = []
+    /// What one drop holds, in fine cells.
+    pub mass: f32 = 1.0
+    /// Coarse: the icon, the drops and the potential between them.
+    pub want: Vec<f32> = []
+    pub have: Vec<f32> = []
+    pub pull: Vec<f32> = []
+    pub full: Vec<f32> = []
+    /// Fine: the icon, the loose drops, the surface and its shadow.
+    pub ink: Vec<f32> = []
+    pub body: Vec<f32> = []
+    pub shade: Vec<f32> = []
+    pub spare: Vec<f32> = []
+    pub line: Vec<f32> = []
+    pub patch: Patch = Patch {}
+    /// Line half width in fine cells.
+    pub half: f32 = 9.0
+    pub mouse_x: f32 = -9999.0
+    pub mouse_y: f32 = -9999.0
+    pub mouse_vx: f32 = 0.0
+    pub mouse_vy: f32 = 0.0
+    pub clock: f32 = 0.0
+    /// How restless the drops are: 1 right after a change, 0 when they have settled.
+    pub stir: f32 = 1.0
+    pub seed: u32 = 7
+    /// The drops have been poured.
+    pub wet: bool = false
+}
+
+priv fn Pool.chance(mut p: Pool) -> f32 {
+    p.seed = std.u32.wrapping_add(std.u32.wrapping_mul(p.seed, 1664525), 1013904223)
+    (p.seed >> 8).to_f32() / 16777216.0
+}
+
+priv fn Pool.fine_w(p: Pool) -> u64 { p.cw * FINE }
+
+/// Ties the basin to a stage. The drops stay where they are in the window.
+pub fn Pool.move_to(mut p: Pool, win_w: f32, win_h: f32, stage: Stage) {
+    let same = p.wet && win_w == p.win_w && win_h == p.win_h && stage.size == p.stage.size && stage.x == p.stage.x
+    if same {
+        // The page scrolled: everything goes with it.
+        p.top += stage.y - p.stage.y
+        p.stage = stage
+        return
+    }
+    let was_left = p.left
+    let was_top = p.top
+    p.win_w = win_w
+    p.win_h = win_h
+    p.stage = stage
+    p.cell = std.f32.max(stage.size / ACROSS, std.f32.sqrt(win_w * win_h / 16000.0))
+    // Whole cells from the basin's corner to the stage keep the icon on the grid.
+    let before = (stage.x / p.cell).ceil() + 2.0
+    let above = (win_h * 0.55 / p.cell).ceil()
+    p.left = stage.x - before * p.cell
+    p.top = stage.y - above * p.cell
+    p.cw = (((win_w - p.left) / p.cell).ceil() + 3.0).to_u64()
+    p.ch = ((above * 2.0 + stage.size / p.cell).ceil() + 1.0).to_u64()
+    let n = p.cw * p.ch
+    p.want = Vec.filled<f32>(n, 0.0)
+    p.have = Vec.filled<f32>(n, 0.0)
+    p.pull = Vec.filled<f32>(n, 0.0)
+    p.full = Vec.filled<f32>(n, 0.0)
+    let m = n * FINE * FINE
+    p.ink = Vec.filled<f32>(m, 0.0)
+    p.body = Vec.filled<f32>(m, 0.0)
+    p.shade = Vec.filled<f32>(n, 0.0)
+    p.spare = Vec.filled<f32>(m, 0.0)
+    p.line = Vec.filled<f32>(p.cw * FINE, 0.0)
+    p.stir = 1.0
+    if p.wet {
+        for i in 0..DROPS {
+            p.x[i] += was_left - p.left
+            p.y[i] += was_top - p.top
+        }
+    }
+}
+
+/// One fat drop above the window, on its way down.
+pub fn Pool.pour(mut p: Pool) {
+    p.x = Vec.with_capacity<f32>(DROPS)
+    p.y = Vec.with_capacity<f32>(DROPS)
+    p.vx = Vec.with_capacity<f32>(DROPS)
+    p.vy = Vec.with_capacity<f32>(DROPS)
+    let cx = p.stage.x + p.stage.size * 0.5 - p.left
+    let r = p.stage.size * 0.17
+    let cy = 0.0 - p.top - r * 1.6
+    for _ in 0..DROPS {
+        let a = p.chance() * 6.2831853
+        let d = std.f32.sqrt(p.chance()) * r
+        // A falling drop trails a tail.
+        let up = std.f32.sin(a) * d
+        p.x.push(cx + std.f32.cos(a) * d * (if up < 0.0 { 1.0 + up / r * 0.55 } else { 1.0 }))
+        p.y.push(cy + (if up < 0.0 { up * 1.9 } else { up }))
+        p.vx.push(0.0)
+        p.vy.push(p.win_h * 0.9)
+    }
+    p.wet = true
+    p.stir = 1.0
+}
+
+/// Pushes the drops away from a point in the window, as a finger does.
+pub fn Pool.splash(mut p: Pool, wx: f32, wy: f32, force: f32) {
+    let mx = wx - p.left
+    let my = wy - p.top
+    let reach = p.stage.size * 0.6
+    for i in 0..p.x.len() {
+        let dx = p.x[i] - mx
+        let dy = p.y[i] - my
+        let d = std.f32.sqrt(dx * dx + dy * dy) + 1.0
+        if d < reach {
+            let k = (1.0 - d / reach) * force * (0.55 + p.chance() * 0.9)
+            p.vx[i] += dx / d * k
+            p.vy[i] += dy / d * k
+        }
+    }
+    p.stir = 1.0
+}
+
+/// The icon at this moment, already drawn on fine cells as a square of `side` from the stage's corner.
+pub fn Pool.want_cover(mut p: Pool, c: hemoglyph.Cover, half: f32) {
+    p.half = half
+    let fw = p.fine_w()
+    let x0 = ((p.stage.x - p.left) / p.cell).round().to_u64() * FINE
+    let y0 = ((p.stage.y - p.top) / p.cell).round().to_u64() * FINE
+    clear(mut p.want.items.slice_mut(0, p.want.len()))
+    let sum: f32 = 0.0
+    for y in 0..c.h {
+        let to = (y0 + y) * fw + x0
+        let row = (y0 + y) / FINE * p.cw
+        for x in 0..c.w {
+            let a = c.px[y * c.w + x]
+            p.ink[to + x] = a
+            if a > 0.0 {
+                p.want[row + (x0 + x) / FINE] += a
+                sum += a
+            }
+        }
+    }
+    if sum > 1.0 { p.mass = sum / DROPS.to_f32() }
+}
+
+priv fn clear(mut a: [f32]) { for i in 0..a.len() { a[i] = 0.0 } }
+
+/// Shares `amount` among the four cells around a point.
+priv fn drop_into(mut a: [f32], w: u64, h: u64, x: f32, y: f32, amount: f32) {
+    let gx = x - 0.5
+    let gy = y - 0.5
+    if gx < 0.0 || gy < 0.0 || gx > w.to_f32() - 2.001 || gy > h.to_f32() - 2.001 { return }
+    let ix = gx.to_u64()
+    let iy = gy.to_u64()
+    let fx = gx - ix.to_f32()
+    let fy = gy - iy.to_f32()
+    let i = iy * w + ix
+    a[i] += amount * (1.0 - fx) * (1.0 - fy)
+    a[i + 1] += amount * fx * (1.0 - fy)
+    a[i + w] += amount * (1.0 - fx) * fy
+    a[i + w + 1] += amount * fx * fy
+}
+
+/// The potential whose slope moves the drops: red and black sweeps over last frame's answer.
+priv fn settle(mut pull: [f32], have: [f32], want: [f32], w: u64, h: u64, sweeps: u64) {
+    let over: f32 = 1.88
+    for s in 0..sweeps * 2 {
+        for y in 1..h - 1 {
+            let x = 1 + (y + s) % 2
+            let row = y * w
+            while x + 1 < w {
+                let i = row + x
+                let next = (pull[i - 1] + pull[i + 1] + pull[i - w] + pull[i + w] + have[i] - want[i]) * 0.25
+                pull[i] += (next - pull[i]) * over
+                x += 2
+            }
+        }
+    }
+}
+
+/// Moves the drops on by `dt` seconds.
+pub fn Pool.flow(mut p: Pool, dt: f32) {
+    p.clock += dt
+    let w = p.cw
+    let h = p.ch
+    let n = w * h
+    clear(mut p.have.items.slice_mut(0, n))
+    let inv = 1.0 / p.cell
+    for i in 0..DROPS { drop_into(mut p.have.items.slice_mut(0, n), w, h, p.x[i] * inv, p.y[i] * inv, p.mass) }
+    settle(mut p.pull.items.slice_mut(0, n), p.have.view_of(), p.want.view_of(), w, h, if p.stir > 0.3 { 44 } else { 20 })
+    let mx = p.mouse_x - p.left
+    let my = p.mouse_y - p.top
+    let reach = p.stage.size * 0.085
+    let limit = p.stage.size * 4.6 + p.win_h
+    let force = p.cell * p.cell * 9.5
+    let drag = std.f32.exp(0.0 - dt * 7.0)
+    let moving: f32 = 0.0
+    let t = p.clock
+    let home_x = p.stage.x - p.left + p.stage.size * 0.5
+    let home_y = p.stage.y - p.top + p.stage.size * 0.5
+    for i in 0..DROPS {
+        let gx = std.f32.clamp(p.x[i] * inv - 0.5, 1.0, w.to_f32() - 3.001)
+        let gy = std.f32.clamp(p.y[i] * inv - 0.5, 1.0, h.to_f32() - 3.001)
+        let ix = gx.to_u64()
+        let iy = gy.to_u64()
+        let fx = gx - ix.to_f32()
+        let fy = gy - iy.to_f32()
+        let k = iy * w + ix
+        let a = p.pull[k]
+        let b = p.pull[k + 1]
+        let c = p.pull[k + w]
+        let d = p.pull[k + w + 1]
+        let ax = 0.0 - ((b - a) * (1.0 - fy) + (d - c) * fy) * force
+        let ay = 0.0 - ((c - a) * (1.0 - fx) + (d - b) * fx) * force
+        // Far away the pull is weak: never let a drop dawdle.
+        let pullen = std.f32.sqrt(ax * ax + ay * ay) + 0.001
+        let least = p.stage.size * 9.0 * std.f32.min(1.0, pullen / (p.stage.size * 2.0))
+        let gain = if pullen < least { least / pullen } else { 1.0 }
+        let vx = p.vx[i] * drag + ax * gain * dt
+        let vy = p.vy[i] * drag + ay * gain * dt
+        // Drops far from the stage are called home.
+        let hx = home_x - p.x[i]
+        let hy = home_y - p.y[i]
+        let away = std.f32.sqrt(hx * hx + hy * hy) + 1.0
+        if away > p.stage.size * 0.75 {
+            let call = p.stage.size * 9.0 + away * 14.0
+            vx += hx / away * call * dt
+            vy += hy / away * call * dt
+        }
+        let dx = p.x[i] - mx
+        let dy = p.y[i] - my
+        let d2 = dx * dx + dy * dy
+        if d2 < reach * reach {
+            let r = std.f32.sqrt(d2) + 0.5
+            let s = 1.0 - r / reach
+            vx += (dx / r * p.stage.size * 16.0 * s + p.mouse_vx * 9.0 * s) * dt
+            vy += (dy / r * p.stage.size * 16.0 * s + p.mouse_vy * 9.0 * s) * dt
+        }
+        // A slow swirl, only while there is something to stir.
+        let sx = std.f32.sin(p.y[i] * 0.013 + t * 1.7) * p.stir * p.stage.size * 0.7
+        let sy = std.f32.cos(p.x[i] * 0.011 - t * 1.3) * p.stir * p.stage.size * 0.7
+        vx += sx * dt
+        vy += sy * dt
+        let v = std.f32.sqrt(vx * vx + vy * vy)
+        if v > limit {
+            vx *= limit / v
+            vy *= limit / v
+        }
+        moving += std.f32.min(v, p.stage.size)
+        p.vx[i] = vx
+        p.vy[i] = vy
+        p.x[i] = p.x[i] + vx * dt
+        p.y[i] = p.y[i] + vy * dt
+    }
+    let speed = moving / DROPS.to_f32() / p.stage.size
+    p.stir = std.f32.clamp(std.f32.max(p.stir - dt * 1.1, speed * 0.8), 0.0, 1.0)
+    p.mouse_vx *= 0.8
+    p.mouse_vy *= 0.8
+}
+
+/// The part of the fine grid with blood in it, in whole coarse cells. The surface is only worked out there.
+@derive(Copy, Eq)
+pub struct Patch { pub x: u64 = 0, pub y: u64 = 0, pub w: u64 = 0, pub h: u64 = 0 }
+
+/// Lets go of the icon: the drops run off the bottom of the page.
+pub fn Pool.fall(mut p: Pool, dt: f32) {
+    p.clock += dt
+    p.stir = 1.0
+    clear(mut p.want.items.slice_mut(0, p.want.len()))
+    clear(mut p.ink.items.slice_mut(0, p.ink.len()))
+    clear(mut p.have.items.slice_mut(0, p.have.len()))
+    let floor = p.ch.to_f32() * p.cell - p.cell * 1.5
+    for i in 0..DROPS {
+        // Neighbours fall together, so it runs in streams.
+        let lag = 0.55 + 0.45 * std.f32.sin(p.x[i] * 0.045 + std.f32.sin(p.x[i] * 0.017) * 2.0)
+        p.vy[i] += p.win_h * 3.2 * lag * dt
+        p.vx[i] *= 0.9
+        p.x[i] += p.vx[i] * dt
+        p.y[i] = std.f32.min(p.y[i] + p.vy[i] * dt, floor)
+    }
+}
+
+/// A running average over `2 r + 1` cells along each row.
+priv fn blur_rows(from: [f32], mut to: [f32], w: u64, h: u64, r: u64) {
+    let k = 1.0 / (2 * r + 1).to_f32()
+    for y in 0..h {
+        let row = from[y * w..y * w + w]
+        let sum: f32 = 0.0
+        for x in 0..r { sum += row[x] }
+        for x in 0..r + 1 {
+            sum += row[x + r]
+            to[y * w + x] = sum * k
+        }
+        for x in r + 1..w - r {
+            sum += row[x + r] - row[x - r - 1]
+            to[y * w + x] = sum * k
+        }
+        for x in w - r..w {
+            sum -= row[x - r - 1]
+            to[y * w + x] = sum * k
+        }
+    }
+}
+
+/// The same down each column, a whole row at a time.
+priv fn blur_columns(from: [f32], mut to: [f32], mut sum: [f32], w: u64, h: u64, r: u64) {
+    let k = 1.0 / (2 * r + 1).to_f32()
+    clear(mut sum)
+    for y in 0..r { row_add(mut sum, from[y * w..y * w + w]) }
+    for y in 0..h {
+        if y + r < h { row_add(mut sum, from[(y + r) * w..(y + r) * w + w]) }
+        if y > r { row_take(mut sum, from[(y - r - 1) * w..(y - r) * w]) }
+        for x in 0..w { to[y * w + x] = sum[x] * k }
+    }
+}
+
+priv fn row_add(mut sum: [f32], row: [f32]) { for x in 0..sum.len() { sum[x] += row[x] } }
+priv fn row_take(mut sum: [f32], row: [f32]) { for x in 0..sum.len() { sum[x] -= row[x] } }
+
+priv fn blur(mut a: Vec<f32>, mut b: Vec<f32>, mut line: Vec<f32>, w: u64, h: u64, r: u64) {
+    let n = w * h
+    blur_rows(a[0..n], mut b.items.slice_mut(0, n), w, h, r)
+    blur_columns(b[0..n], mut a.items.slice_mut(0, n), mut line.items.slice_mut(0, w), w, h, r)
+}
+
+/// Finds the patch: around the drops and the icon, and no further than the window.
+priv fn Pool.find_patch(p: Pool) -> Patch {
+    let x0 = p.stage.x - p.left
+    let y0 = p.stage.y - p.top
+    let x1 = x0 + p.stage.size
+    let y1 = y0 + p.stage.size
+    for i in 0..DROPS {
+        x0 = std.f32.min(x0, p.x[i])
+        x1 = std.f32.max(x1, p.x[i])
+        y0 = std.f32.min(y0, p.y[i])
+        y1 = std.f32.max(y1, p.y[i])
+    }
+    let pad = p.cell * 5.0
+    x0 = std.f32.max(x0, 0.0 - p.left) - pad
+    y0 = std.f32.max(y0, 0.0 - p.top) - pad
+    x1 = std.f32.min(x1, p.win_w - p.left) + pad
+    y1 = std.f32.min(y1, p.win_h - p.top) + pad
+    let cx0 = std.f32.max(x0 / p.cell, 1.0).to_u64()
+    let cy0 = std.f32.max(y0 / p.cell, 1.0).to_u64()
+    let cx1 = std.num.min(std.f32.max(x1 / p.cell, 0.0).ceil().to_u64(), p.cw - 2)
+    let cy1 = std.num.min(std.f32.max(y1 / p.cell, 0.0).ceil().to_u64(), p.ch - 2)
+    if cx1 < cx0 + 8 || cy1 < cy0 + 8 { return Patch {} }
+    Patch { x: cx0 * FINE, y: cy0 * FINE, w: (cx1 - cx0) * FINE, h: (cy1 - cy0) * FINE }
+}
+
+/// Raises the surface: the icon where its share has arrived, and loose drops everywhere else.
+pub fn Pool.surface(mut p: Pool) {
+    let w = p.cw
+    let h = p.ch
+    // How much of its share each coarse cell holds, over its neighbours too.
+    for y in 1..h - 1 {
+        for x in 1..w - 1 {
+            let i = y * w + x
+            let want = p.want[i] * 2.0 + p.want[i - 1] + p.want[i + 1] + p.want[i - w] + p.want[i + w]
+            let share: f32 = 0.0
+            if want >= 0.5 {
+                let have = p.have[i] * 2.0 + p.have[i - 1] + p.have[i + 1] + p.have[i - w] + p.have[i + w]
+                share = std.f32.clamp((have / want - 0.18) * 1.9, 0.0, 1.0)
+            }
+            p.full[i] += (share * share * (3.0 - 2.0 * share) - p.full[i]) * 0.45
+        }
+    }
+    let at = p.find_patch()
+    p.patch = at
+    if at.w == 0 { return }
+    let m = at.w * at.h
+    clear(mut p.body.items.slice_mut(0, m))
+    let inv = FINE.to_f32() / p.cell
+    let heavy = p.mass * (1.0 + p.stir * 1.5)
+    let ox = at.x.to_f32()
+    let oy = at.y.to_f32()
+    let rx = (at.w - 2).to_f32()
+    let ry = (at.h - 2).to_f32()
+    for i in 0..DROPS {
+        let x = p.x[i] * inv - ox
+        let y = p.y[i] * inv - oy
+        if x > 1.0 && y > 1.0 && x < rx && y < ry { drop_into(mut p.body.items.slice_mut(0, m), at.w, at.h, x, y, heavy) }
+    }
+    blur(mut p.body, mut p.spare, mut p.line, at.w, at.h, (p.half * 0.24).to_u64() + 1)
+    let still = 0.25 + 0.75 * p.stir
+    let part = 1.0 / FINE.to_f32()
+    let fw = w * FINE
+    for y in 0..at.h {
+        let gy = ((at.y + y).to_f32() + 0.5) * part - 0.5
+        let iy = gy.to_u64()
+        let ty = gy - iy.to_f32()
+        let from = (at.y + y) * fw + at.x
+        for x in 0..at.w {
+            let i = y * at.w + x
+            let ink = p.ink[from + x]
+            let loose = std.f32.min(p.body[i], 1.0)
+            if ink > 0.0 {
+                let gx = ((at.x + x).to_f32() + 0.5) * part - 0.5
+                let ix = gx.to_u64()
+                let tx = gx - ix.to_f32()
+                let k = iy * w + ix
+                let full = (p.full[k] * (1.0 - tx) + p.full[k + 1] * tx) * (1.0 - ty) + (p.full[k + w] * (1.0 - tx) + p.full[k + w + 1] * tx) * ty
+                p.body[i] = std.f32.max(ink * full, loose * (1.0 - full))
+            } else {
+                // Grains that sit right beside a full line belong to it.
+                p.body[i] = loose * still
+            }
+        }
+    }
+    for _ in 0..2 { blur(mut p.body, mut p.spare, mut p.line, at.w, at.h, (p.half * 0.3).to_u64() + 1) }
+    p.cast()
+}
+
+/// The shadow: the surface again, much softer, on the patch's coarse cells.
+priv fn Pool.cast(mut p: Pool) {
+    let at = p.patch
+    let w = at.w / FINE
+    let h = at.h / FINE
+    let k = 1.0 / (FINE * FINE).to_f32()
+    clear(mut p.shade.items.slice_mut(0, w * h))
+    for y in 0..at.h {
+        let row = y / FINE * w
+        for x in 0..at.w {
+            let v = p.body[y * at.w + x]
+            if v > 0.35 { p.shade[row + x / FINE] += std.f32.min((v - 0.35) * 4.0, 1.0) * k }
+        }
+    }
+    for _ in 0..2 { blur(mut p.shade, mut p.spare, mut p.line, w, h, 2) }
+}

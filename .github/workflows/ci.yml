@@ -17,6 +17,7 @@ jobs:
       - run: blood test glass
       - run: blood test store
       - run: blood test cli
+      - run: blood check site && blood test site/live
       - run: blood build hemoglyph.cli.main --opt 1 --lto thin -o build/hemoglyph
       - run: build/hemoglyph check library --strict
       - run: build/hemoglyph fmt library --check

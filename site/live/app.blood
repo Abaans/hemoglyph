@@ -1,0 +1,313 @@
+/// What the page does. Every event comes in as a name and a text, and what should change on the page goes back
+/// as a list of small orders, so the page itself decides nothing.
+namespace hemoglyph.live
+
+/// Line weight of the liquid icon. Liquid wants a fuller line than ink does.
+const WET: f64 = 2.1
+/// Seconds an icon stays before the next one, until somebody types.
+const TURN: f32 = 5.2
+const PARADE: str = "heart coin-dollar bell octopus rocket coffee crown guitar umbrella diamond ghost cactus"
+const SHELF: u64 = 9
+const SHEET: u64 = 168
+
+/// Orders for the page. `ORDER` closes one and `FIELD` divides it.
+pub struct Orders { pub text: str = "" }
+
+priv fn Orders.add(mut o: Orders, parts: Vec<str>) {
+    o.text.push(std.text.join(parts, "\u{1f}"))
+    o.text.push("\u{1e}")
+}
+priv fn Orders.html(mut o: Orders, at: str, html: str) { o.add(["html", at.clone(), html.clone()]) }
+priv fn Orders.say(mut o: Orders, at: str, text: str) { o.add(["text", at.clone(), text.clone()]) }
+priv fn Orders.set(mut o: Orders, at: str, name: str, value: str) { o.add(["set", at.clone(), name.clone(), value.clone()]) }
+
+pub struct Page {
+    pub lib: hemoglyph.Library = hemoglyph.Library {}
+    /// Every icon has arrived, and not only the ones the page opens with.
+    pub whole: bool = false
+    pub pool: Pool = Pool {}
+    pub shine: Shine = Shine {}
+    pub dirty: Dirty = Dirty {}
+    /// The part of the page the blood is in.
+    pub stage: str = ""
+    pub look: hemoglyph.Look = .Outline
+    /// The icon in the opening, the one on the shelf, and the one in the editor.
+    pub hero: str = "heart"
+    pub shelf: str = "octopus"
+    pub own: Option<hemoglyph.Icon> = .None
+    /// What the blood is holding.
+    pub icon: Option<hemoglyph.Icon> = .None
+    pub drawing: hemoglyph.Drawing = hemoglyph.Drawing {}
+    /// Seconds since the blood was told to become this icon.
+    pub since: f32 = 0.0
+    pub parade: u64 = 0
+    pub touched: bool = false
+    pub wall: str = ""
+    pub shown: u64 = SHEET
+    /// Seconds of draining left, or none when the blood is out.
+    pub drain: Option<f32> = .None
+}
+
+/// `coin-dollar` as somebody would say it: dollar coin.
+pub fn spoken(name: str) -> str { if name.starts_with("coin-") { "${name[5..name.len()]} coin" } else { name.replace("-", " ") } }
+
+/// The right word before a name.
+pub fn article(name: str) -> str {
+    if name.ends_with("s") && !name.ends_with("ss") && !name.ends_with("us") && !name.ends_with("cactus") { return "some" }
+    if name.is_empty() { return "a" }
+    match name.byte(0) { 'a' | 'e' | 'i' | 'o' => "an", 'u' => (if name.starts_with("un") && !name.starts_with("uni") || name.starts_with("um") || name.starts_with("up") { "an" } else { "a" }), _ => "a" }
+}
+
+pub fn escape(s: str) -> str { s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;") }
+
+/// One icon as a drawing that follows the text colour, without width or height.
+pub fn picture(lib: hemoglyph.Library, icon: hemoglyph.Icon, look: hemoglyph.Look, motion: bool) -> str {
+    let d = lib.draw(icon, lib.family.style(look, lib.family.drawn()))
+    let s = d.svg(icon, look, hemoglyph.SvgOptions { motion, play: .Hover })
+    s.replace("<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\"", "<svg aria-hidden=\"true\"")
+}
+
+/// A button on the wall or the shelf.
+pub fn cell(lib: hemoglyph.Library, icon: hemoglyph.Icon, look: hemoglyph.Look, does: str) -> str {
+    "<button data-on=\"$does\" data-v=\"${icon.name}\" aria-label=\"${icon.name.replace("-", " ")}\">${picture(lib, icon, look, false)}</button>"
+}
+
+/// Tells the blood what to be, from the part of the page it is in.
+priv fn Page.fill(mut p: Page, mut o: Orders) {
+    let icon: Option<hemoglyph.Icon> = .None
+    if p.stage == "make" && p.own.is_some() { icon = p.own.clone() } else {
+        let name: str = match p.stage { "hero" | "make" => p.hero.clone(), "wall" => p.shelf.clone(), "agent" => "robot-happy", "page" => "blood-drop", "faq" => "help", "foot" => "gift", _ => p.hero.clone() }
+        icon = match p.lib.find(name) { .Some(i) => .Some(p.lib.icons[i].clone()), .None => .None }
+    }
+    let .Some(i) = icon else { return }
+    let look: hemoglyph.Look = if p.stage == "agent" { .Filled } else if p.stage == "faq" || p.stage == "foot" || p.stage == "page" { .Outline } else { p.look }
+    p.drawing = p.lib.draw(i, p.lib.family.style(look, if look is .Outline { WET } else { 1.7 }))
+    o.html("[data-stage=${p.stage}] i", picture(p.lib, i, look, false))
+    p.icon = .Some(i)
+    p.since = 0.0
+    p.pool.stir = 1.0
+}
+
+/// Puts an icon in the opening, and its recipe in the editor.
+priv fn Page.pour(mut p: Page, name: str, mut o: Orders) {
+    let .Some(i) = p.lib.find(name) else { return }
+    p.hero = name.clone()
+    p.own = .None
+    o.say("#an", article(spoken(name)))
+    o.set("#recipe", "value", p.lib.icons[i].text())
+    p.recipe_ok(p.lib.icons[i].clone(), mut o)
+    if p.stage == "hero" || p.stage == "make" { p.fill(mut o) }
+}
+
+priv fn Page.recipe_ok(p: Page, icon: hemoglyph.Icon, mut o: Orders) {
+    let n = icon.layers.len()
+    o.set("#verdict", "data-is", "good")
+    o.say("#verdict", "$n ${if n == 1 { "shape" } else { "shapes" }}, ${icon.motion_ms} ms of motion, no mistakes")
+}
+
+/// The icon the visitor is looking at.
+priv fn Page.current(p: Page) -> Option<hemoglyph.Icon> {
+    if p.stage == "make" && p.own.is_some() { return p.own.clone() }
+    let name = if p.stage == "wall" { p.shelf.clone() } else { p.hero.clone() }
+    match p.lib.find(name) { .Some(i) => .Some(p.lib.icons[i].clone()), .None => .None }
+}
+
+priv fn Page.shelve(p: Page, query: str, hits: Vec<u64>, mut o: Orders) {
+    let out = ""
+    for k in 0..std.num.min(hits.len(), SHELF) { out.push(cell(p.lib, p.lib.icons[hits[k]], p.look, "pour")) }
+    o.html("#shelf", out)
+    let n = hits.len()
+    o.say("#count", if query.is_empty() { "" } else if n == 0 { "Nothing by that name yet. Try a shorter word." } else if n == 1 { "1 icon" } else { "${thousands(n)} icons" })
+}
+
+pub fn thousands(n: u64) -> str {
+    if n < 1000 { return "$n" }
+    let low = n % 1000
+    "${n / 1000},${if low < 10 { "00" } else if low < 100 { "0" } else { "" }}$low"
+}
+
+/// Every icon once, in an order that puts strangers side by side.
+pub fn mixed(n: u64) -> Vec<u64> { [(i * 4177 + 611) % n for i in 0..n] }
+
+priv fn Page.hang(p: Page, mut o: Orders) {
+    let hits = if p.wall.is_empty() { mixed(p.lib.icons.len()) } else { p.lib.search(p.wall) }
+    let out = ""
+    for k in 0..std.num.min(hits.len(), p.shown) { out.push(cell(p.lib, p.lib.icons[hits[k]], p.look, "take")) }
+    o.html("#wall", out)
+    o.say("#found", if hits.is_empty() { "Nothing by that name yet. Try a shorter word." } else { "${thousands(hits.len())} icons" })
+    o.set("#more", "hidden", if hits.len() > p.shown { "" } else { "1" })
+}
+
+priv fn Page.see(mut p: Page, name: str, mut o: Orders) {
+    let .Some(i) = p.lib.find(name) else { return }
+    let icon = p.lib.icons[i].clone()
+    p.shelf = name.clone()
+    o.say("#name", spoken(name))
+    o.say("#group", icon.group)
+    if p.stage == "wall" { p.fill(mut o) }
+}
+
+pub fn Page.event(mut p: Page, what: str, v: str) -> str {
+    let o = Orders {}
+    match what {
+        "stage" => if p.stage != v {
+            p.stage = v.clone()
+            p.fill(mut o)
+        }
+        "find" => {
+            p.touched = true
+            let q = v.trim()
+            let hits = if q.is_empty() { [] } else { p.lib.search(q) }
+            p.shelve(q, hits, mut o)
+            o.say("#an", article(q))
+            if hits.len() > 0 && p.lib.icons[hits[0]].name != p.hero {
+                p.pour(p.lib.icons[hits[0]].name.clone(), mut o)
+                o.say("#an", article(q))
+            }
+        }
+        "pour" => {
+            p.touched = true
+            o.set("#ask", "value", spoken(v))
+            p.pour(v, mut o)
+        }
+        "look" => if hemoglyph.Look.parse(v) is .Some(look) {
+            p.look = look
+            o.add(["pick", "look", v.clone()])
+            p.fill(mut o)
+            p.hang(mut o)
+            let q = if p.touched { p.hero.replace("-", " ") } else { "" }
+            if p.touched { p.shelve(q, p.lib.search(q), mut o) }
+        }
+        "recipe" => {
+            p.touched = true
+            let read = hemoglyph.parse(v)
+            let wrong: Option<str> = .None
+            for f in read.findings { if f.level is .Error && wrong.is_none() { wrong = .Some("Line ${f.line}: ${f.message}${if f.fix.is_empty() { "" } else { ". " }}${f.fix}") } }
+            if read.library.icons.is_empty() && wrong.is_none() { wrong = .Some("Start with a line like: icon my-icon") }
+            if wrong is .Some(w) {
+                o.set("#verdict", "data-is", "bad")
+                o.say("#verdict", w)
+            } else {
+                let icon = read.library.icons[0].clone()
+                p.recipe_ok(icon, mut o)
+                p.own = .Some(icon)
+                if p.stage == "make" { p.fill(mut o) }
+            }
+        }
+        "wall" => {
+            p.wall = v.trim()
+            p.shown = SHEET
+            p.hang(mut o)
+        }
+        "group" => {
+            p.wall = v.clone()
+            p.shown = SHEET
+            o.set("#seek", "value", v)
+            p.hang(mut o)
+        }
+        "more" => {
+            p.shown += SHEET * 2
+            p.hang(mut o)
+        }
+        "see" => {
+            if p.lib.find(v) is .Some(i) { o.html("#wall [data-v=\"$v\"]", picture(p.lib, p.lib.icons[i], p.look, true)) }
+            p.see(v, mut o)
+        }
+        "take" => {
+            p.see(v, mut o)
+            if p.lib.find(v) is .Some(i) { p.hand(p.lib.icons[i], "copy", mut o) }
+        }
+        "copy" | "motion" | "lottie" | "link" => if p.current() is .Some(icon) { p.hand(icon, what, mut o) }
+        "prompt" => {
+            o.add(["copy", v.clone()])
+            o.say("#toast", "Copied")
+        }
+        "clean" => if p.drain.is_some() {
+            p.drain = .None
+            p.pool.wet = false
+            o.add(["mess"])
+            p.fill(mut o)
+        } else {
+            p.drain = .Some(0.0)
+            o.add(["clean"])
+        }
+        "arrive" => if p.lib.find(v).is_some() {
+            p.touched = true
+            o.set("#ask", "value", spoken(v))
+            p.pour(v, mut o)
+        }
+        "ready" => {
+            p.whole = true
+            if !p.touched {
+                let row: Vec<u64> = []
+                for n in PARADE.split(" ") { if p.lib.find(n) is .Some(i) { row.push(i) } }
+                p.shelve("", row, mut o)
+            }
+            if p.touched && p.stage != "make" {
+                let q = p.hero.replace("-", " ")
+                p.shelve(q, p.lib.search(q), mut o)
+            }
+        }
+        _ => ()
+    }
+    o.text
+}
+
+/// Gives an icon away.
+priv fn Page.hand(p: Page, icon: hemoglyph.Icon, how: str, mut o: Orders) {
+    let d = p.lib.draw(icon, p.lib.family.style(p.look, p.lib.family.drawn()))
+    match how {
+        "copy" => {
+            o.add(["copy", d.svg(icon, p.look, hemoglyph.SvgOptions {})])
+            o.say("#toast", "Copied ${spoken(icon.name)} as SVG")
+        }
+        "motion" => {
+            o.add(["save", "${icon.name}.svg", "image/svg+xml", d.svg(icon, p.look, hemoglyph.SvgOptions { motion: true, play: .Loop })])
+            o.say("#toast", "Saved ${icon.name}.svg")
+        }
+        "lottie" => {
+            o.add(["save", "${icon.name}.json", "application/json", d.lottie(icon, 512)])
+            o.say("#toast", "Saved ${icon.name}.json")
+        }
+        _ => {
+            o.add(["link", "?icon=${icon.name}"])
+            o.say("#toast", "Copied a link that pours ${article(spoken(icon.name))} ${spoken(icon.name)}")
+        }
+    }
+}
+
+/// Moves the blood on. Answers with orders when the parade goes to its next icon.
+pub fn Page.step(mut p: Page, dt: f32) -> str {
+    let o = Orders {}
+    if p.drain is .Some(for_long) {
+        p.drain = .Some(for_long + dt)
+        p.pool.fall(dt)
+        return o.text
+    }
+    let .Some(icon) = p.icon else { return o.text }
+    p.since += dt
+    if !p.touched && p.stage == "hero" && p.since > TURN {
+        let names = PARADE.split(" ")
+        p.parade = (p.parade + 1) % names.len()
+        let next = names[p.parade].clone()
+        o.set("#ask", "value", spoken(next))
+        p.pour(next, mut o)
+        return o.text
+    }
+    let long = icon.motion_ms.to_f32() / 1000.0
+    // It settles, then moves, then rests a while.
+    let lead: f32 = 1.5
+    let at = if p.since < lead { 0.0 } else { (p.since - lead) % (long + 0.9) }
+    let t = if at >= long { 0.0 } else { (at / long).to_f64() }
+    p.dip(t)
+    p.pool.flow(dt)
+    o.text
+}
+
+/// Draws the icon at a moment of its motion for the blood to follow.
+priv fn Page.dip(mut p: Page, t: f64) {
+    let side = (p.pool.stage.size / p.pool.cell * FINE.to_f32()).to_u64()
+    let unit = side.to_f64() / 24.0
+    let cover = hemoglyph.stack_cover(p.drawing.ink_plies(.Some(t)), hemoglyph.Affine.scale_at(unit, unit, hemoglyph.pt(0.0, 0.0)), side, side)
+    p.pool.want_cover(cover, (unit * WET * 0.5).to_f32())
+}

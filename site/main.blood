@@ -1,0 +1,207 @@
+/// Writes the website into a folder: pages, style, the recipes the page reads, and a map for search engines.
+namespace hemoglyph.site
+
+/// The icons the page needs before the rest has arrived.
+const FIRST: str = "heart coin-dollar bell octopus rocket coffee crown guitar umbrella diamond ghost cactus robot-happy blood-drop help gift"
+/// Recipes in one piece of the library, in bytes.
+const PIECE: u64 = 120000
+
+pub fn main() -> u8 {
+    provide { std.sys.Host, std.tasks.PoolTasks } {
+        let a = std.os.args()
+        if a.len() < 4 {
+            std.sys.Stdio.eprintln("usage: site REPOSITORY MODULE MEDIA OUT")
+            return 2
+        }
+        let why = ""
+        let n = write_all(a[0], a[1], a[2], a[3]) catch {
+            hemoglyph.store.Refused { why: w } => {
+                why = w
+                0
+            }
+            std.Malformed { .. } => {
+                why = "a file is not text"
+                0
+            }
+            _ => {
+                why = "a file could not be read or written"
+                0
+            }
+        }
+        std.sys.Stdio.eprintln(if n > 0 { "wrote $n pages" } else { "could not write the site: $why" })
+        if n > 0 { 0 } else { 1 }
+    }
+}
+
+pub struct Site {
+    pub lib: hemoglyph.Library
+    pub groups: Vec<(str, Vec<u64>)>
+    pub logo: str
+    pub out: str
+}
+
+priv fn capital(s: str) -> str { if s.is_empty() { "" } else { "${s[0..1].upper()}${s[1..s.len()]}" } }
+
+/// `animals` as it stands before another word: animal icons.
+priv fn single(group: str) -> str { if group.ends_with("s") { "${group[0..group.len() - 1]}" } else { group.clone() } }
+
+priv fn Site.pic(s: Site, name: str, look: hemoglyph.Look) -> str {
+    match s.lib.find(name) { .Some(i) => hemoglyph.live.picture(s.lib, s.lib.icons[i], look, false), .None => "" }
+}
+
+/// A whole page around `body`.
+priv fn Site.wrap(s: Site, path: str, title: str, about: str, data: str, body: str, live: bool) -> str {
+    let url = "${HOME}$path"
+    let head = """
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title</title><meta name="description" content="$about"><link rel="canonical" href="$url">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Hemoglyph"><meta property="og:title" content="$title"><meta property="og:description" content="$about"><meta property="og:url" content="$url"><meta property="og:image" content="${HOME}social.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf9">
+<link rel="icon" href="/hemoglyph/icon.svg" type="image/svg+xml"><link rel="preload" href="/hemoglyph/figtree.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/hemoglyph/style.css">
+$data</head><body>
+"""
+    let canvas = if live { "<canvas id=\"blood\" aria-hidden=\"true\"></canvas>\n" } else { "" }
+    let tidy = if live { "<button class=\"tidy\" data-on=\"clean\">Clean up</button>" } else { "" }
+    let tail = if live { "<div id=\"toast\" role=\"status\"></div><script src=\"/hemoglyph/live.js\" async></script>\n" } else { "" }
+    "$head$canvas<header><a class=\"logo\" href=\"/hemoglyph/\" aria-label=\"Hemoglyph\">${s.logo}</a><a href=\"/hemoglyph/#icons\">Icons</a><a href=\"/hemoglyph/agents/\">Agents</a><a href=\"$REPO\">GitHub</a>$tidy</header>\n$body$tail</body></html>\n"
+}
+
+const END: str = r##"<div class="end"><span>MIT licensed. Free for anything.</span><nav><a href="/hemoglyph/icons/">All icon groups</a><a href="/hemoglyph/agents/">For agents</a><a href="https://github.com/Abaans/hemoglyph/blob/main/docs/guide.md">Recipe guide</a><a href="https://github.com/Abaans/liquid-blood">Liquid Blood</a><a href="https://blood-lang.org">Blood</a></nav></div>"##
+
+priv fn jstr(s: str) -> str { std.json.encode(s) }
+
+priv fn faq_html() -> str {
+    let out = ""
+    for x in asks() { out.push("<details><summary>${x.q}</summary><p>${hemoglyph.live.escape(x.a)}</p></details>") }
+    out
+}
+
+priv fn data(kb: u64) -> str {
+    let qs = [ "{\"@type\":\"Question\",\"name\":${jstr(x.q)},\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":${jstr(x.a)}}}" for x in asks()]
+    """
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"SoftwareApplication","name":"Hemoglyph","url":${jstr(HOME)},"description":${jstr(ABOUT)},"applicationCategory":"DesignApplication","operatingSystem":"macOS, Linux","softwareVersion":"0.7.1","license":"https://opensource.org/license/mit","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"sameAs":[${jstr(REPO)}]},{"@type":"FAQPage","mainEntity":[${std.text.join(qs, ",")}]}]}</script>
+"""
+}
+
+/// Width and height of a PNG file.
+priv fn png_size(b: [u8]) -> (u64, u64) {
+    (std.bytes.load_u32_be(b, 16).to_u64(), std.bytes.load_u32_be(b, 20).to_u64())
+}
+
+priv fn fill(page: str, words: Vec<(str, str)>) -> str {
+    let out = page.clone()
+    for (k, v) in words { out = out.replace("{{$k}}", v) }
+    out
+}
+
+/// The parts an icon draws with, and the parts those use.
+priv fn gather(lib: hemoglyph.Library, icon: hemoglyph.Icon, mut names: Set<str>) {
+    for l in icon.layers {
+        if l.shape is .Use { part } {
+            if names.insert(part.clone()) {
+                if lib.part(part) is .Some(i) { gather(lib, lib.parts[i], mut names) }
+            }
+        }
+    }
+}
+
+priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { std.sys.Fs } fails { std.sys.IoError, hemoglyph.store.Refused, std.Malformed } {
+    let lib = hemoglyph.store.open("$repo/library")?.library
+    let groups: Vec<(str, Vec<u64>)> = []
+    let where_is: Map<str, u64> = Map.new()
+    for i in 0..lib.icons.len() {
+        let g = lib.icons[i].group.clone()
+        if where_is.lookup(g) is .Some(k) { groups[k].1.push(i) } else {
+            where_is.insert(g.clone(), groups.len())
+            groups.push((g, [i]))
+        }
+    }
+    groups.sort_by_key(|g: (str, Vec<u64>)| g.0.clone())
+    let logo = std.sys.Fs.read_text("$repo/brand/wordmark-light.svg")?.replace("<title>hemoglyph</title>", "")
+    let s = Site { lib, groups, logo, out: out.clone() }
+    std.sys.Fs.make_dir_all(out)?
+
+    // Things that are copied as they are.
+    let wasm = std.sys.Fs.read(module)?
+    let kb = std.compress.gzip.compress(wasm).len() / 1000
+    std.sys.Fs.write("$out/live.wasm", wasm)?
+    for (from, to) in [("site/fonts/Figtree.ttf", "figtree.ttf"), ("site/fonts/Figtree-OFL.txt", "figtree-license.txt"), ("brand/icon-small.svg", "icon.svg"), ("docs/images/social.png", "social.png"), ("docs/images/consistency.png", "consistency.png"), ("llms.txt", "llms.txt")] { std.sys.Fs.write("$out/$to", std.sys.Fs.read("$repo/$from")?)? }
+    for x in std.sys.Fs.list(media)? { std.sys.Fs.write("$out/${x.name}", std.sys.Fs.read("$media/${x.name}")?)? }
+    std.sys.write_text("$out/style.css", CSS)?
+    std.sys.write_text("$out/live.js", LOADER)?
+    std.sys.write_text("$out/.nojekyll", "")?
+
+    s.recipes()?
+    let (cw, ch) = png_size(std.sys.Fs.read("$repo/docs/images/consistency.png")?)
+    let sizes: Vec<(str, str)> = [("cw", "$cw"), ("ch", "$ch"), ("install", hemoglyph.live.escape(INSTALL))]
+
+    // The opening page.
+    let wall = ""
+    let hits = hemoglyph.live.mixed(s.lib.icons.len())
+    for k in 0..168u64 { wall.push(hemoglyph.live.cell(s.lib, s.lib.icons[hits[k]], .Outline, "take")) }
+    let list = ""
+    for (g, all) in s.groups { list.push("<li><a href=\"/hemoglyph/icons/$g/\">${capital(g)} <span>${all.len()}</span></a></li>") }
+    let recipe = match s.lib.find("heart") { .Some(i) => hemoglyph.live.escape(s.lib.icons[i].text()), .None => "" }
+    let front = fill(fill(FRONT, [
+        ("heart", s.pic("heart", .Outline)), ("octopus", s.pic("octopus", .Outline)), ("robot", s.pic("robot-happy", .Filled)), ("drop", s.pic("blood-drop", .Outline)), ("help", s.pic("help", .Outline)), ("gift", s.pic("gift", .Outline)),
+        ("recipe", recipe), ("wall", wall), ("groups", list.clone()), ("faq", faq_html()), ("kb", "$kb"), ("repo", REPO.clone()), ("end", END.clone()),
+    ]), sizes)
+    std.sys.write_text("$out/index.html", s.wrap("", TITLE, ABOUT, data(kb), front, true))?
+
+    // The guide for agents.
+    std.sys.Fs.make_dir_all("$out/agents")?
+    std.sys.write_text("$out/agents/index.html", s.wrap("agents/", "Animated SVG icons with Claude Code, Codex and Cursor | Hemoglyph", "How to give Claude Code, Codex, Cursor or Gemini CLI 10,431 animated SVG icons that match, with one install line, an agent skill and an MCP server.", "", "${fill(AGENTS, sizes)}<footer>$END</footer>", false))?
+
+    // A page for each group, and one that lists them.
+    let paths: Vec<str> = ["", "agents/", "icons/"]
+    for (g, all) in s.groups {
+        let sheet = ""
+        for i in all {
+            let icon = s.lib.icons[i]
+            sheet.push("<li><a href=\"/hemoglyph/?icon=${icon.name}\">${hemoglyph.live.picture(s.lib, icon, .Outline, false)}${hemoglyph.live.spoken(icon.name)}</a></li>")
+        }
+        let n = hemoglyph.live.thousands(all.len())
+        let some = hemoglyph.live.spoken(std.text.join([s.lib.icons[all[k]].name.clone() for k in 0..std.num.min(all.len(), 6)], ", "))
+        let body = "<main class=\"page\"><h1>$n free ${single(g)} icons</h1><p class=\"lead\">Every one is animated, matches the rest of the set, and is free under the MIT license. Pick one to pour it, then copy it as SVG, animated SVG or Lottie.</p><ul class=\"sheet\">$sheet</ul></main><footer><ul class=\"groups\">$list</ul>$END</footer>"
+        std.sys.Fs.make_dir_all("$out/icons/$g")?
+        std.sys.write_text("$out/icons/$g/index.html", s.wrap("icons/$g/", "$n free animated ${single(g)} icons in SVG and Lottie | Hemoglyph", "$n free ${single(g)} icons that match and move: $some and more. Copy as SVG, animated SVG or Lottie. MIT licensed.", "", body, false))?
+        paths.push("icons/$g/")
+    }
+    let body = "<main class=\"page\"><h1>10,431 free animated icons</h1><p class=\"lead\">One style, ${s.groups.len()} groups, free under the MIT license.</p><ul class=\"sheet\">${std.text.join(["<li><a href=\"/hemoglyph/icons/$g/\">${hemoglyph.live.picture(s.lib, s.lib.icons[all[0]], .Outline, false)}${capital(g)}<span>${all.len()}</span></a></li>" for (g, all) in s.groups], "")}</ul></main><footer>$END</footer>"
+    std.sys.write_text("$out/icons/index.html", s.wrap("icons/", "10,431 free animated SVG icons, by group | Hemoglyph", "Browse 10,431 free animated icons in ${s.groups.len()} groups. One matching style, as SVG, animated SVG or Lottie. MIT licensed.", "", body, false))?
+    let map = std.text.join(["<url><loc>${HOME}$p</loc></url>" for p in paths], "")
+    std.sys.write_text("$out/sitemap.xml", "<?xml version=\"1.0\" encoding=\"UTF-8\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">$map</urlset>\n")?
+    std.sys.write_text("$out/404.html", s.wrap("", "Nothing poured here | Hemoglyph", ABOUT, "<meta name=\"robots\" content=\"noindex\">", "<main class=\"page\"><h1>Nothing poured here</h1><p class=\"lead\">That page does not exist. <a href=\"/hemoglyph/\">Pour something else</a>.</p></main>", false))?
+    paths.len()
+}
+
+/// The library as the page reads it: a small file to open with, then the rest in pieces.
+priv fn Site.recipes(s: Site) needs { std.sys.Fs } fails { std.sys.IoError } {
+    let early: Set<str> = Set.new()
+    for n in FIRST.split(" ") { early.insert(n.clone()) }
+    let parts: Set<str> = Set.new()
+    for i in s.lib.icons { if early.contains(i.name) { gather(s.lib, i, mut parts) } }
+    let start = hemoglyph.Library { family: s.lib.family.clone() }
+    let rest = hemoglyph.Library {}
+    for x in s.lib.parts { if parts.contains(x.name) { start.parts.push(x.clone()) } else { rest.parts.push(x.clone()) } }
+    let text = ""
+    let size: u64 = 0
+    for x in s.lib.icons {
+        if early.contains(x.name) {
+            start.icons.push(x.clone())
+            continue
+        }
+        size += x.layers.len() * 60
+        rest.icons.push(x.clone())
+        if size > PIECE {
+            text.push(rest.text(false))
+            text.push("\u{c}")
+            rest = hemoglyph.Library {}
+            size = 0
+        }
+    }
+    text.push(rest.text(false))
+    std.sys.write_text("${s.out}/start.txt", start.text(true))?
+    std.sys.write_text("${s.out}/icons.txt", text)?
+}

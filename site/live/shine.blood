@@ -1,0 +1,264 @@
+/// The look of the surface: a glossy, deep red liquid under a studio window, on white porcelain.
+namespace hemoglyph.live
+
+/// Directions a surface can face, across one side of the table.
+const FACES: u64 = 512
+const DEPTHS: u64 = 64
+
+/// Every colour the blood can have, worked out once.
+pub struct Shine {
+    /// Reflected light by where the surface faces, three to a face.
+    pub glint: Vec<f32> = []
+    /// Light that came back out of the liquid, by depth and by how much the surface faces the window.
+    pub flesh: Vec<f32> = []
+    /// Linear light to screen values.
+    pub tone: Vec<u8> = []
+}
+
+/// A soft-edged box of light: 1 inside, falling to 0 over `soft`.
+priv fn lamp(u: f32, v: f32, cx: f32, cy: f32, hw: f32, hh: f32, soft: f32) -> f32 {
+    let dx = std.f32.clamp((hw - (u - cx).abs()) / soft + 0.5, 0.0, 1.0)
+    let dy = std.f32.clamp((hh - (v - cy).abs()) / soft + 0.5, 0.0, 1.0)
+    dx * dx * (3.0 - 2.0 * dx) * dy * dy * (3.0 - 2.0 * dy)
+}
+
+/// The studio, seen in the mirror of a surface that faces (nx, ny, nz).
+priv fn studio(nx: f32, ny: f32, nz: f32) -> f32 {
+    // The eye looks straight down, so the mirrored ray is 2 nz n - z.
+    let rx = 2.0 * nz * nx
+    let ry = 2.0 * nz * ny
+    let rz = 2.0 * nz * nz - 1.0
+    // The room is a dome of dim light with the window on it, up and to the left.
+    let light: f32 = 0.02 + 0.03 * std.f32.max(rz, 0.0)
+    if rz > -0.2 {
+        let window = lamp(rx, ry, -0.44, -0.52, 0.3, 0.34, 0.06)
+        // The bars of the window.
+        let bars = std.f32.clamp(((rx + 0.44).abs() - 0.03) / 0.05, 0.0, 1.0) * std.f32.clamp(((ry + 0.5).abs() - 0.03) / 0.05, 0.0, 1.0)
+        light += window * bars * 11.0
+        light += lamp(rx, ry, 0.72, 0.28, 0.09, 0.5, 0.12) * 4.5
+    }
+    // Low rays find the bright table.
+    if rz < 0.1 { light += std.f32.clamp((0.1 - rz) * 1.2, 0.0, 1.0) * 0.35 }
+    light
+}
+
+pub fn Shine.new() -> Shine {
+    let s = Shine {}
+    for j in 0..FACES {
+        for i in 0..FACES {
+            let nx = (i.to_f32() + 0.5) / FACES.to_f32() * 2.0 - 1.0
+            let ny = (j.to_f32() + 0.5) / FACES.to_f32() * 2.0 - 1.0
+            let d = std.f32.min(nx * nx + ny * ny, 0.985)
+            let nz = std.f32.sqrt(1.0 - d)
+            let one = 1.0 - nz
+            let fresnel = 0.036 + 0.964 * one * one * one * one * one
+            let l = studio(nx, ny, nz) * fresnel * 3.4
+            s.glint.push(l)
+            s.glint.push(l * 0.965)
+            s.glint.push(l * 0.95)
+        }
+    }
+    // Thin blood is bright and lets the porcelain through. Deep blood swallows everything but red.
+    for j in 0..DEPTHS {
+        let lit = 0.35 + 0.85 * j.to_f32() / (DEPTHS - 1).to_f32()
+        for i in 0..DEPTHS {
+            let deep = i.to_f32() / (DEPTHS - 1).to_f32() * 1.7
+            s.flesh.push((0.27 + 0.8 * std.f32.exp(0.0 - deep * 2.0)) * lit)
+            s.flesh.push((0.0004 + 0.13 * std.f32.exp(0.0 - deep * 10.0)) * lit)
+            s.flesh.push((0.0016 + 0.12 * std.f32.exp(0.0 - deep * 9.0)) * lit)
+        }
+    }
+    for i in 0..1025u64 {
+        let v = i.to_f32() / 1024.0 * 1.6
+        // Bright light rolls off instead of clipping.
+        let r = if v < 0.7 { v } else { 0.7 + 0.3 * (1.0 - std.f32.exp(0.0 - (v - 0.7) / 0.3)) }
+        let g = if r <= 0.0031308 { r * 12.92 } else { 1.055 * std.f32.pow(r, 0.41666667) - 0.055 }
+        s.tone.push((std.f32.clamp(g, 0.0, 1.0) * 255.0 + 0.5).to_u8())
+    }
+    s
+}
+
+/// What was painted, in canvas pixels, so the page can put only that on the screen.
+@derive(Copy, Eq)
+pub struct Dirty { pub x0: u64 = 0, pub y0: u64 = 0, pub x1: u64 = 0, pub y1: u64 = 0 }
+
+pub fn Dirty.within(d: Dirty, w: u64, h: u64) -> Dirty {
+    Dirty { x0: std.num.min(d.x0, w), y0: std.num.min(d.y0, h), x1: std.num.min(d.x1, w), y1: std.num.min(d.y1, h) }
+}
+
+/// What each coarse cell of the patch needs: 0 nothing, 1 a shadow, 2 blood.
+priv fn Pool.find_busy(p: Pool) -> Vec<u8> {
+    let at = p.patch
+    let w = at.w / FINE
+    let h = at.h / FINE
+    let out = Vec.filled<u8>(w * h, 0)
+    for y in 0..h {
+        for x in 0..w {
+            // The shadow falls down and to the right, by less than two cells.
+            for (sx, sy) in [(0u64, 0u64), (1, 0), (0, 1), (1, 1), (2, 1), (1, 2), (0, 2)] {
+                if x >= sx && y >= sy && p.shade[(y - sy) * w + x - sx] > 0.012 { out[y * w + x] = std.num.max(out[y * w + x], 1) }
+            }
+        }
+    }
+    for y in 0..at.h {
+        let row = y / FINE * w
+        for x in 0..at.w {
+            if p.body[y * at.w + x] > 0.36 {
+                let i = row + x / FINE
+                // A pixel reads one cell to the right and one below.
+                out[i] = 2
+                if x % FINE == 0 && x > 0 { out[i - 1] = 2 }
+                if y % FINE == 0 && y > 0 {
+                    out[i - w] = 2
+                    if x % FINE == 0 && x > 0 { out[i - w - 1] = 2 }
+                }
+            }
+        }
+    }
+    out
+}
+
+/// Paints the window's part of the pool into `out`: `w` by `h` pixels of red, green, blue and alpha.
+pub fn Pool.paint(p: Pool, s: Shine, mut out: [u8], w: u64, h: u64, wipe: Dirty) -> Dirty {
+    for y in wipe.y0..wipe.y1 {
+        for i in (y * w + wipe.x0) * 4..(y * w + wipe.x1) * 4 { out[i] = 0 }
+    }
+    let d = Dirty { x0: w, y0: h }
+    let at = p.patch
+    if at.w == 0 { return Dirty {} }
+    let fw = at.w
+    let cw = at.w / FINE
+    // Fine cells for each canvas pixel.
+    let step = p.win_w / w.to_f32() * FINE.to_f32() / p.cell
+    let off_x = (0.0 - p.left) * FINE.to_f32() / p.cell - 0.5 + step * 0.5 - at.x.to_f32()
+    let off_y = (0.0 - p.top) * FINE.to_f32() / p.cell - 0.5 + step * 0.5 - at.y.to_f32()
+    let drop = p.stage.size * 0.03 * FINE.to_f32() / p.cell
+    let lift = p.half * 1.05
+    let t = p.clock
+    let faces = FACES.to_f32() * 0.5
+    let quarter = 1.0 / FINE.to_f32()
+    // The canvas pixels whose cells and neighbours are all inside the patch.
+    let px0 = std.f32.max((1.5 - off_x) / step, 0.0).ceil().to_u64()
+    let py0 = std.f32.max((1.5 - off_y) / step, 0.0).ceil().to_u64()
+    let px1 = std.num.min(std.f32.max((at.w.to_f32() - 4.0 - off_x) / step, 0.0).to_u64(), w)
+    let py1 = std.num.min(std.f32.max((at.h.to_f32() - 4.0 - off_y) / step, 0.0).to_u64(), h)
+    let room_y = (at.h / FINE).to_f32() - 2.001
+    let busy = p.find_busy()
+    for y in py0..py1 {
+        let gy = y.to_f32() * step + off_y
+        let iy = gy.to_u64()
+        let ty = gy - iy.to_f32()
+        let sy = std.f32.clamp((gy - drop) * quarter - 0.375, 0.0, room_y)
+        let siy = sy.to_u64()
+        let sty = sy - siy.to_f32()
+        let any = false
+        let wave_y = std.f32.sin((gy + at.y.to_f32()) * 0.043 + t * 1.9)
+        let cells = iy / FINE * cw
+        let next = px0
+        while next < px1 {
+            let x = next
+            next += 1
+            let gx = x.to_f32() * step + off_x
+            let ix = gx.to_u64()
+            let kind = busy[cells + ix / FINE]
+            if kind == 0 {
+                // Bare porcelain up to the next cell.
+                next = std.num.max(next, (std.f32.max(((ix / FINE + 1) * FINE).to_f32() - off_x, 0.0) / step).to_u64())
+                continue
+            }
+            let tx = gx - ix.to_f32()
+            if kind == 1 {
+                let sx = std.f32.max((gx - drop * 0.45) * quarter - 0.375, 0.0)
+                let six = sx.to_u64()
+                let stx = sx - six.to_f32()
+                let q = siy * cw + six
+                let dark = (p.shade[q] * (1.0 - stx) + p.shade[q + 1] * stx) * (1.0 - sty) + (p.shade[q + cw] * (1.0 - stx) + p.shade[q + cw + 1] * stx) * sty
+                if dark < 0.012 { continue }
+                let i = (y * w + x) * 4
+                out[i] = 92
+                out[i + 1] = 4
+                out[i + 2] = 14
+                out[i + 3] = (dark * 86.7 + 0.5).to_u8()
+                if x < d.x0 { d.x0 = x }
+                if x + 1 > d.x1 { d.x1 = x + 1 }
+                any = true
+                continue
+            }
+            let k = iy * fw + ix
+            let a = p.body[k]
+            let b = p.body[k + 1]
+            let c = p.body[k + fw]
+            let e = p.body[k + fw + 1]
+            let f = (a * (1.0 - tx) + b * tx) * (1.0 - ty) + (c * (1.0 - tx) + e * tx) * ty
+            // The shadow under this pixel.
+            let sx = std.f32.max((gx - drop * 0.45) * quarter - 0.375, 0.0)
+            let six = sx.to_u64()
+            let stx = sx - six.to_f32()
+            let q = siy * cw + six
+            let dark = (p.shade[q] * (1.0 - stx) + p.shade[q + 1] * stx) * (1.0 - sty) + (p.shade[q + cw] * (1.0 - stx) + p.shade[q + cw + 1] * stx) * sty
+            let under = dark * 0.34
+            if f < 0.38 && under < 0.004 { continue }
+            let i = (y * w + x) * 4
+            let over: f32 = 0.0
+            let (r, g, bl) = (0.0f32, 0.0f32, 0.0f32)
+            if f >= 0.38 {
+                // Slopes of the surface, smooth across cells.
+                let l0 = p.body[k - 1]
+                let l1 = p.body[k + fw - 1]
+                let r0 = p.body[k + 2]
+                let r1 = p.body[k + fw + 2]
+                let u0 = p.body[k - fw]
+                let u1 = p.body[k - fw + 1]
+                let d0 = p.body[k + 2 * fw]
+                let d1 = p.body[k + 2 * fw + 1]
+                let sxl = ((b - l0) * (1.0 - ty) + (e - l1) * ty) * 0.5
+                let sxr = ((r0 - a) * (1.0 - ty) + (r1 - c) * ty) * 0.5
+                let slope_x = sxl * (1.0 - tx) + sxr * tx
+                let syu = ((c - u0) * (1.0 - tx) + (e - u1) * tx) * 0.5
+                let syd = ((d0 - a) * (1.0 - tx) + (d1 - b) * tx) * 0.5
+                let slope_y = syu * (1.0 - ty) + syd * ty
+                let steep = std.f32.sqrt(slope_x * slope_x + slope_y * slope_y)
+                over = std.f32.clamp((f - 0.5) / std.f32.max(steep * step, 0.02) + 0.5, 0.0, 1.0)
+                let u = std.f32.clamp((f - 0.5) * 2.0, 0.004, 0.996)
+                // A bead: the surface stands up at its edge and lies flat on top.
+                let bead = (1.0 - u) / std.f32.sqrt(u * (2.0 - u)) * lift * 2.0
+                let wave_x = std.f32.sin((gx + at.x.to_f32()) * 0.037 - t * 1.6 + wave_y)
+                let hx = 0.0 - slope_x * bead + wave_x * 0.05
+                let hy = 0.0 - slope_y * bead + wave_y * 0.05
+                let len = 1.0 / std.f32.sqrt(hx * hx + hy * hy + 1.0)
+                let nx = hx * len
+                let ny = hy * len
+                let fi = std.f32.clamp((nx + 1.0) * faces, 0.0, FACES.to_f32() - 1.0).to_u64()
+                let fj = std.f32.clamp((ny + 1.0) * faces, 0.0, FACES.to_f32() - 1.0).to_u64()
+                let m = (fj * FACES + fi) * 3
+                let deep = std.f32.sqrt(u * (2.0 - u))
+                let lit = std.f32.clamp(0.5 - nx * 0.32 - ny * 0.42, 0.0, 1.0)
+                let v = ((lit * 63.0).to_u64() * DEPTHS + (deep * 63.0).to_u64()) * 3
+                r = s.glint[m] + s.flesh[v]
+                g = s.glint[m + 1] + s.flesh[v + 1]
+                bl = s.glint[m + 2] + s.flesh[v + 2]
+            }
+            let alpha = over + under * (1.0 - over)
+            if alpha < 0.004 { continue }
+            let mine = over / alpha
+            let rest = 1.0 - mine
+            out[i] = mix8(s, r, mine, rest * 92.0)
+            out[i + 1] = mix8(s, g, mine, rest * 4.0)
+            out[i + 2] = mix8(s, bl, mine, rest * 14.0)
+            out[i + 3] = (alpha * 255.0 + 0.5).to_u8()
+            if x < d.x0 { d.x0 = x }
+            if x + 1 > d.x1 { d.x1 = x + 1 }
+            any = true
+        }
+        if any {
+            if y < d.y0 { d.y0 = y }
+            d.y1 = y + 1
+        }
+    }
+    if d.x1 == 0 { Dirty {} } else { d }
+}
+
+priv fn mix8(s: Shine, light: f32, mine: f32, rest: f32) -> u8 {
+    let i = std.f32.clamp(light * 640.0, 0.0, 1024.0).to_u64()
+    (s.tone[i].to_f32() * mine + rest + 0.5).to_u8()
+}

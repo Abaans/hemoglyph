@@ -1,0 +1,137 @@
+/// What the pages say.
+namespace hemoglyph.site
+
+pub const HOME: str = "https://abaans.github.io/hemoglyph/"
+pub const REPO: str = "https://github.com/Abaans/hemoglyph"
+pub const INSTALL: str = "curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh | sh"
+pub const TITLE: str = "Hemoglyph: 10,431 free animated SVG icons and an icon maker for AI agents"
+pub const ABOUT: str = "Hemoglyph is a free, open source icon maker for humans and AI agents. Type a word and get a matching, animated SVG icon. 10,431 icons, MIT licensed, written 100% in Blood."
+
+pub struct Ask { pub q: str, pub a: str }
+
+pub fn asks() -> Vec<Ask> {
+    [
+        Ask { q: "What is Hemoglyph?", a: "A free, open source icon maker with a native Mac app for humans, and a command line tool and MCP server for AI agents. It comes with 10,431 animated icons and draws new ones that match them. It is written in the Blood programming language." },
+        Ask { q: "How do I make animated SVG icons with Claude Code?", a: "Run the install line above, then ask in plain words, or type: /hemoglyph Give my app 1,000 animated icons. Claude Code takes icons from the library when they are there and draws the ones that are missing. The same skill works for Codex, Cursor and Gemini CLI." },
+        Ask { q: "Why do AI-generated icons not match, and how do I fix it?", a: "A model draws each SVG on its own, so line weight, size and corners drift from one icon to the next. Hemoglyph has the agent write a recipe instead. The engine draws it, measures it against the rules of the family, and refuses to save it until it fits." },
+        Ask { q: "Can I use the icons in a commercial project?", a: "Yes. The code and the icons are under the MIT license. Keep its notice when you pass on copies." },
+        Ask { q: "Do I need the app, or an AI agent?", a: "Neither. Copy any icon from this page. The command works alone too, and every release has the icons as a zip of ready SVG files." },
+        Ask { q: "Is there an MCP server for icons?", a: "Yes. Run: claude mcp add hemoglyph -- hemoglyph mcp. An agent can use it to search, draw, check, look at and export icons." },
+        Ask { q: "Which systems does it run on?", a: "The app needs macOS 14 on Apple silicon. The command runs on macOS on Apple silicon and on Linux on x86-64. There is no Windows version yet. This page runs in any current browser." },
+    ]
+}
+
+/// The opening page. Words in double braces are filled in by the generator.
+pub const FRONT: str = r##"<main>
+<div id="pour">
+<div class="stage" data-stage="hero"><i>{{heart}}</i></div>
+<div>
+<div class="say"><label for="ask">Pour me <span id="an">a</span></label><input id="ask" type="text" data-on="find" data-fit value="heart" placeholder="thing" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="28"></div>
+<div id="shelf"></div>
+<p id="count" role="status"></p>
+<h1 class="what">Hemoglyph is a free, open source icon maker for humans and AI agents.</h1>
+<div class="acts"><button data-on="copy">Copy SVG</button><button data-on="motion">Save animated SVG</button><button data-on="lottie">Save Lottie</button><button data-on="link">Copy link</button></div>
+</div>
+</div>
+
+<section id="make">
+<h2>An icon is a few lines of text</h2>
+<p>This is the real engine, running right here in your browser. Change a number and the blood follows. Agents write these lines too, so you always get something you can read and fix.</p>
+<div class="pair">
+<div><textarea id="recipe" data-on="recipe" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Icon recipe" aria-describedby="verdict">{{recipe}}</textarea><p id="verdict" role="status"></p></div>
+<div class="stage" data-stage="make"><i>{{heart}}</i></div>
+</div>
+</section>
+
+<section id="icons">
+<h2>10,431 icons, and every one moves</h2>
+<p>Point at one and the blood goes there. Click to copy it as SVG.</p>
+<div class="hall">
+<aside><div class="stage" data-stage="wall"><i>{{octopus}}</i></div><p id="name">octopus</p><p id="group">animals</p><div class="acts"><button data-on="motion">Save animated</button><button data-on="lottie">Lottie</button><button data-on="link">Link</button></div></aside>
+<div>
+<input id="seek" type="text" data-on="wall" placeholder="Search all of them" aria-label="Search all icons" autocomplete="off" autocapitalize="off" spellcheck="false">
+<div class="bar"><span id="found" role="status">10,431 icons</span><div class="looks" role="group" aria-label="Look"><button data-on="look" data-v="outline" aria-pressed="true">Outline</button><button data-on="look" data-v="filled" aria-pressed="false">Filled</button><button data-on="look" data-v="duo" aria-pressed="false">Duo</button></div></div>
+<div id="wall">{{wall}}</div>
+<button id="more" data-on="more">Show more</button>
+</div>
+</div>
+<ul class="groups">{{groups}}</ul>
+</section>
+
+<section id="match">
+<h2>Ask AI for ten icons and you get ten styles</h2>
+<p>The top row is one AI model, asked ten times. The bottom row is Hemoglyph. Here the agent writes a recipe and the engine measures it: line weight, size, gaps, balance, motion. If it breaks a rule, it does not get saved.</p>
+<figure><img src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" loading="lazy" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
+</section>
+
+<section id="agents">
+<div class="pair">
+<div>
+<h2>Give it to your agent</h2>
+<p class="lead">One line installs the command, the icons and a skill. Then just ask.</p>
+<button class="line" data-on="prompt" data-v="{{install}}"><code>{{install}}</code><b>Copy</b></button>
+<button class="line" data-on="prompt" data-v="/hemoglyph Give my app 1,000 animated icons"><code>/hemoglyph Give my app 1,000 animated icons</code><b>Copy</b></button>
+<button class="line" data-on="prompt" data-v="claude mcp add hemoglyph -- hemoglyph mcp"><code>claude mcp add hemoglyph -- hemoglyph mcp</code><b>Copy</b></button>
+<p class="small">Works with Claude Code, Codex, Cursor and Gemini CLI. <a href="/hemoglyph/agents/">How agents use it</a></p>
+</div>
+<div class="stage" data-stage="agent"><i>{{robot}}</i></div>
+</div>
+</section>
+
+<section id="film">
+<h2>Two minutes, start to finish</h2>
+<figure><video controls preload="none" playsinline poster="/hemoglyph/film.jpg" width="1280" height="720"><source src="/hemoglyph/film.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="/hemoglyph/film.vtt"></video></figure>
+</section>
+
+<section id="page">
+<div class="pair">
+<div><h2>Yes, this page is written in Blood too</h2>
+<p class="lead">There is no video of a liquid here, no 3D library and no WebGL. The physics, the light, the search and every line of this page come from Blood. JavaScript only starts it and passes on your clicks, because browsers insist.</p></div>
+<div class="stage" data-stage="page"><i>{{drop}}</i></div>
+</div>
+<dl>
+<div><dt>5,200</dt><dd>drops, each pulled to where the icon still needs ink</dd></div>
+<div><dt>{{kb}} KB</dt><dd>for the engine, the liquid and the page, zipped</dd></div>
+<div><dt>1.28 s</dt><dd>to check all 10,431 icons against each other on an M5 Pro</dd></div>
+<div><dt>0</dt><dd>cookies and trackers</dd></div>
+</dl>
+</section>
+
+<section id="faq">
+<h2>Questions</h2>
+<div class="pair top"><div>{{faq}}</div><div class="stage" data-stage="faq"><i>{{help}}</i></div></div>
+</section>
+</main>
+<footer>
+<div class="stage" data-stage="foot"><i>{{gift}}</i></div>
+<div class="last"><h2>Take what you need</h2>
+<div class="gets"><a href="{{repo}}/releases/latest">Download for Mac</a><a href="{{repo}}">Star it on GitHub</a></div></div>
+{{end}}
+</footer>
+"##
+
+pub const AGENTS: str = r##"<main class="page">
+<h1>Animated SVG icons from Claude Code</h1>
+<p class="lead">Hemoglyph gives Claude Code, Codex, Cursor and Gemini CLI a library of 10,431 animated icons, and an engine that keeps every new icon in the same style.</p>
+<h2>Install it</h2>
+<p>This puts the command, the icons and an agent skill on macOS with Apple silicon or Linux on x86-64.</p>
+<p class="line"><code>{{install}}</code></p>
+<h2>Ask for icons</h2>
+<p>Ask in plain words, in any project. The agent looks in the library first and draws what is missing.</p>
+<p class="line"><code>/hemoglyph Give my app 1,000 animated icons</code></p>
+<h2>Or connect it over MCP</h2>
+<p>The same work, served as tools. The agent can search, draw, check, look at and export icons.</p>
+<p class="line"><code>claude mcp add hemoglyph -- hemoglyph mcp</code></p>
+<p class="line"><code>codex mcp add hemoglyph -- hemoglyph mcp</code></p>
+<h2>Why AI-generated icons do not match</h2>
+<p>Ask a model for one SVG and it may look fine. Ask for ten and the styles drift, because the model draws each one alone. Nothing tells it that they belong together.</p>
+<figure><img src="/hemoglyph/consistency.png" width="{{cw}}" height="{{ch}}" alt="Ten icons drawn by an AI model one at a time, in a mix of styles, above the same ten from Hemoglyph, which match"></figure>
+<h2>How Hemoglyph keeps them together</h2>
+<p>The agent never writes raw SVG. It writes a recipe, which is a few lines of text with one shape on each. The engine turns it into outline, filled, duo and glass looks, in any weight, with motion.</p>
+<p>Before a recipe is saved, the engine measures line weight, size, gaps, balance and motion. If something breaks a rule, it names the line and the fix, and the agent tries again. The same recipe always gives the same file.</p>
+<p>What a check cannot judge is whether a drawing looks like its name. So the skill makes the agent look at a sheet of its work first.</p>
+<h2>Take one icon by hand</h2>
+<p class="line"><code>hemoglyph render bundled bell --format motion --play hover -o bell.svg</code></p>
+<p>The file moves with CSS and holds no script. You can also export PNG, animated PNG and Lottie. Or <a href="/hemoglyph/?icon=bell">pour yourself a bell</a> right here.</p>
+</main>
+"##

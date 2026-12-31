@@ -1,0 +1,83 @@
+namespace hemoglyph.live
+
+const SET: str = r##"library test
+  grid 24
+
+icon bell in=communication tags=notification,alert
+  motion 1200
+  path M6.25 9a5.75 5.75 0 0 1 11.5 0c0 5 2 6 2 7.25H4.25c0-1.25 2-2.25 2-7.25z
+  play ring
+
+icon coin-dollar in=finance tags=money
+  motion 1000
+  circle 12 12 8
+  play beat
+
+icon octopus in=animals
+  motion 1000
+  circle 12 12 6
+  play beat
+"##
+
+priv fn open_page() -> Page {
+    let p = Page { lib: hemoglyph.parse(SET).library, hero: "bell" }
+    p.pool.move_to(800.0, 600.0, Stage { x: 250.0, y: 100.0, size: 300.0 })
+    p.pool.pour()
+    p
+}
+
+test "names read as somebody would say them" {
+    assert(spoken("coin-dollar") == "dollar coin")
+    assert(article("octopus") == "an")
+    assert(article("umbrella") == "an")
+    assert(article("unicorn") == "a")
+    assert(article("bell") == "a")
+    assert(thousands(10431) == "10,431")
+    assert(thousands(1007) == "1,007")
+}
+
+test "every icon is on the wall once" {
+    let seen: Set<u64> = Set.new()
+    for i in mixed(10431) { seen.insert(i) }
+    assert(seen.len() == 10431)
+}
+
+test "the blood settles into the icon" {
+    let p = open_page()
+    let _ = p.event("stage", "hero")
+    p.touched = true
+    for _ in 0..80u64 { let _ = p.step(1.0 / 60.0) }
+    p.pool.surface()
+    // Nearly every drop has to be in a cell that wants ink, or beside one.
+    let inside: u64 = 0
+    let w = p.pool.cw
+    for i in 0..DROPS {
+        let k = (p.pool.y[i] / p.pool.cell).to_u64() * w + (p.pool.x[i] / p.pool.cell).to_u64()
+        if p.pool.want[k] + p.pool.want[k - 1] + p.pool.want[k + 1] + p.pool.want[k - w] + p.pool.want[k + w] > 0.0 { inside += 1 }
+    }
+    assert(inside * 100 > DROPS * 95)
+}
+
+test "typing pours the best match" {
+    let p = open_page()
+    let out = p.event("find", "octo")
+    assert(p.hero == "octopus")
+    assert(out.contains("an"))
+    assert(p.event("find", "zzz").contains("Nothing by that name yet"))
+    assert(p.hero == "octopus")
+}
+
+test "a mistake in a recipe is explained and the old drawing stays" {
+    let p = open_page()
+    let _ = p.event("recipe", "icon mine\n  motion 900\n  circle 12 12 7\n  play beat\n")
+    assert(p.own.is_some())
+    let out = p.event("recipe", "icon mine\n  circel 12 12 7\n")
+    assert(out.contains("bad"))
+    assert(out.contains("Line 2"))
+    assert(p.own.is_some())
+}
+
+test "a smaller canvas forgets the pixels it lost" {
+    let d = Dirty { x0: 10, y0: 10, x1: 900, y1: 700 }.within(400, 300)
+    assert(d.x1 == 400 && d.y1 == 300)
+}
