@@ -1,4 +1,4 @@
-/// The studio's colours: bone, oxblood and one arterial red.
+/// The studio's colours: porcelain, ink and blood, as on the website.
 namespace hemoglyph.studio
 
 pub struct Skin {
@@ -20,9 +20,9 @@ priv fn hex(v: u32) -> hemoglyph.Ink { hemoglyph.Ink { r: ((v >> 16) & 255).to_u
 
 pub fn skin(dark: bool) -> Skin {
     if dark {
-        return Skin { dark, ground: hex(0x120C0D), panel: hex(0x1A1213), raised: hex(0x281C1D), edge: hex(0x332627), ink: hex(0xF6EEE6), soft: hex(0xB09E99), faint: hex(0x7A6865), blood: hex(0xFF4238), warn: hex(0xF2B25C), stage: hex(0x0D0809), rule: hex(0x2A1D1F) }
+        return Skin { dark, ground: hex(0x120809), panel: hex(0x190D0F), raised: hex(0x29171A), edge: hex(0x352023), ink: hex(0xFAF7F6), soft: hex(0xB5A3A5), faint: hex(0x806C6F), blood: hex(0xE0202B), warn: hex(0xF2B25C), stage: hex(0x0C0506), rule: hex(0x2A191C) }
     }
-    Skin { dark, ground: hex(0xEFE8DE), panel: hex(0xF8F3EB), raised: hex(0xE9DFD2), edge: hex(0xDCCFC0), ink: hex(0x2A0D10), soft: hex(0x6F5752), faint: hex(0x967F78), blood: hex(0xC9202A), warn: hex(0x9A5B00), stage: hex(0xFFFDF9), rule: hex(0xEDE2D5) }
+    Skin { dark, ground: hex(0xF3F1F0), panel: hex(0xFAFAF9), raised: hex(0xECE7E7), edge: hex(0xE1DADA), ink: hex(0x1B0508), soft: hex(0x6F5C5F), faint: hex(0x8F7E81), blood: hex(0xA4060F), warn: hex(0x9A5B00), stage: hex(0xFFFFFF), rule: hex(0xEFEAEA) }
 }
 
 pub fn shade(i: hemoglyph.Ink, a: f32) -> ui.Color { ui.Color.srgb(i.r, i.g, i.b, a) }

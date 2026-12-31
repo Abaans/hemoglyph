@@ -9,15 +9,15 @@ trap 'rm -rf "$work"' EXIT
 
 d=$("$bin" render brand/mark.gly mark --look filled --format path)
 mark() { printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="%s" fill-rule="evenodd" d="%s"/></svg>\n' "$1" "$d"; }
-mark '#E3262B' > brand/mark.svg
-mark '#F6EEE6' > brand/mark-bone.svg
+mark '#A4060F' > brand/mark.svg
+mark '#FAFAF9' > brand/mark-bone.svg
 
 letters=$("$bin" render brand/wordmark.gly letters --look filled --format path)
 drawn=$("$bin" render brand/wordmark.gly drawn --look filled --format path)
 solid=$("$bin" render brand/wordmark.gly solid --look filled --format path)
 word() { printf '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 23 140.42 31"><title>hemoglyph</title><path fill="%s" fill-rule="evenodd" d="%s"/><path fill="%s" fill-rule="evenodd" d="%s"/><path fill="%s" fill-rule="evenodd" d="%s"/></svg>\n' "$1" "$letters" "$1" "$drawn" "$2" "$solid"; }
-word '#F6EEE6' '#FF4238' > brand/wordmark-dark.svg
-word '#2A0D10' '#C9202A' > brand/wordmark-light.svg
+word '#FAFAF9' '#E0202B' > brand/wordmark-dark.svg
+word '#1B0508' '#A4060F' > brand/wordmark-light.svg
 
 # The app icon, on Apple's 1024 grid, is drawn by hand in brand/icon.svg.
 # brand/icon-small.svg leaves out the curve handles and thickens the line, for 16 and 32 pixels.

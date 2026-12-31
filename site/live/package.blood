@@ -1,7 +1,7 @@
 /// What the website does: a pool of blood, its look, and every answer the page gives. It never touches the host.
 Package {
     name: "hemoglyph.live"
-    version: "0.7.1"
+    version: "0.7.2"
     caps: []
     deps: [
         Dep { name: "hemoglyph", caps: [] }

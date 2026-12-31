@@ -1,4 +1,7 @@
-<p align="center"><a href="https://github.com/Abaans/hemoglyph/releases/latest"><img src="docs/images/hero.png" alt="hemoglyph. Native icon maker for humans and agents."></a></p>
+<p align="center"><a href="https://abaans.github.io/hemoglyph/"><picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/images/hero.png">
+  <img src="docs/images/hero.webp" alt="Hemoglyph. Pour me a heart: liquid blood takes the form of one icon after another. Free, animated icons for humans and AI agents.">
+</picture></a></p>
 
 <p align="center">
   <a href="https://github.com/Abaans/hemoglyph/releases/latest"><b>Download</b></a> ·

@@ -1,7 +1,7 @@
 /// The glass look: turns a drawing into sheets of glass and has Liquid Blood draw them.
 Package {
     name: "hemoglyph.glass"
-    version: "0.7.1"
+    version: "0.7.2"
     caps: [.Scheduler]
     deps: [
         Dep { name: "hemoglyph", caps: [] }

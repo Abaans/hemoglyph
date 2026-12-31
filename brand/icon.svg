@@ -2,16 +2,16 @@
   <defs>
     <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D0A0D"/><stop offset="1" stop-color="#080304"/></linearGradient>
     <linearGradient id="e" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".35" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity=".14"/></linearGradient>
-    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6553"/><stop offset="1" stop-color="#C20D1A"/></linearGradient>
+    <linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DB1B27"/><stop offset="1" stop-color="#8C040C"/></linearGradient>
     <clipPath id="c"><path d="M100 372C100 236 104 188 146 146S236 100 372 100H652C788 100 836 104 878 146S924 236 924 372V652C924 788 920 836 878 878S788 924 652 924H372C236 924 188 920 146 878S100 788 100 652Z"/></clipPath>
   </defs>
   <g clip-path="url(#c)">
     <path fill="url(#g)" d="M100 372C100 236 104 188 146 146S236 100 372 100H652C788 100 836 104 878 146S924 236 924 372V652C924 788 920 836 878 878S788 924 652 924H372C236 924 188 920 146 878S100 788 100 652Z"/>
     <g transform="translate(512 512) scale(1.12) translate(-512 -521)">
       <path fill="url(#h)" d="M512 742C400 660 280 566 280 440C280 356 342 300 412 300C458 300 494 324 512 362Z"/>
-      <path d="M512 362C530 324 566 300 612 300C682 300 744 356 744 440C744 566 624 660 512 742" fill="none" stroke="#FFF3EA" stroke-width="30" stroke-linecap="round"/>
-      <g fill="#FF5A4A" stroke="#FF5A4A"><path d="M744 300V580" stroke-width="12"/><circle cx="744" cy="300" r="22" stroke="none"/><circle cx="744" cy="580" r="22" stroke="none"/></g>
-      <g fill="#0E0506" stroke="#FFF3EA" stroke-width="16"><rect x="716" y="412" width="56" height="56" rx="14"/><rect x="484" y="714" width="56" height="56" rx="14"/><rect x="484" y="334" width="56" height="56" rx="14"/></g>
+      <path d="M512 362C530 324 566 300 612 300C682 300 744 356 744 440C744 566 624 660 512 742" fill="none" stroke="#FAFAF9" stroke-width="30" stroke-linecap="round"/>
+      <g fill="#E0202B" stroke="#E0202B"><path d="M744 300V580" stroke-width="12"/><circle cx="744" cy="300" r="22" stroke="none"/><circle cx="744" cy="580" r="22" stroke="none"/></g>
+      <g fill="#0E0506" stroke="#FAFAF9" stroke-width="16"><rect x="716" y="412" width="56" height="56" rx="14"/><rect x="484" y="714" width="56" height="56" rx="14"/><rect x="484" y="334" width="56" height="56" rx="14"/></g>
     </g>
     <path d="M100 372C100 236 104 188 146 146S236 100 372 100H652C788 100 836 104 878 146S924 236 924 372V652C924 788 920 836 878 878S788 924 652 924H372C236 924 188 920 146 878S100 788 100 652Z" fill="none" stroke="url(#e)" stroke-width="8"/>
   </g>
