@@ -117,7 +117,7 @@ Any other client takes the command `hemoglyph` with the argument `mcp`.
 hemoglyph render bundled coin-dollar --look glass --format apng --size 512 -o coin.png
 ```
 
-The glass is drawn by [Liquid Blood](https://github.com/Abaans/liquid-blood), a renderer of our own that is also written in Blood.
+The glass is drawn by [Liquid Blood](https://liquidblood.abaans.dev/), a renderer of our own that is also written in Blood.
 
 ## Icons that move
 
