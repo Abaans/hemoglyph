@@ -28,7 +28,8 @@ Lock {
       name: "liquid"
       url: "https://github.com/Abaans/liquid-blood.git"
       version: "0.1.3"
-      commit: "1d65cab3d4bbbd4b775be201419f9bae6dd2f079"
+      ref: "refs/tags/v0.1.3"
+      commit: "6ad07568b8208035d211ca3489196ab51386a7b6"
       hash: "blake3:d98c564d7fce884a4d82e60c68c708cf7f1af5a9ff4e9ca10de5aaadba0c317f"
       path: "glass"
       caps: [.Scheduler]
