@@ -24,7 +24,8 @@ const obey = ([op, at, a, b]) => {
   if (el.dataset.fit != null) fit(el)
 }
 feed(new Uint8Array(start), 1)
-const canvas = pick("#blood"), pen = canvas.getContext("2d")
+// Kept off the GPU: there Safari swaps red and blue while a view transition takes its picture.
+const canvas = pick("#blood"), pen = canvas.getContext("2d", { willReadFrequently: true })
 let w = 0, h = 0, W = 0, H = 0, px = 0, sharp = Math.min(devicePixelRatio, 1.5), image, now = "", last = 0, cost = 6, odd = 0, awake = false
 const size = () => {
   const r = canvas.getBoundingClientRect(); if (r.width == W && r.height == H && w) return
