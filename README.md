@@ -157,6 +157,8 @@ The picture above is one SVG file made from the engine's own exports. It respect
 curl -fsSL https://raw.githubusercontent.com/Abaans/hemoglyph/main/install.sh -o /tmp/hemoglyph.sh && sh /tmp/hemoglyph.sh
 ```
 
+What it installs, what it cannot do and how to remove it: [Is it safe?](https://hemoglyph.abaans.dev/safe/)
+
 It writes to `~/.local`, and to the skills folders `~/.claude/skills` and `~/.agents/skills`. Put `HEMOGLYPH_SKILL=0` before `sh` to leave your agents alone. The Mac app carries the command too, at `Hemoglyph.app/Contents/MacOS/hemoglyph`.
 
 **From source.** Install [Blood](https://blood-lang.org) 0.0.26, then:

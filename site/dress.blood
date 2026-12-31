@@ -153,6 +153,7 @@ footer .last h2{margin:0 auto}
 .page h2{font-size:clamp(26px,3vw,40px);margin-top:1.6em}
 .page h2+p,.page p+p{margin-top:16px}.page .line+p{margin-top:30px}
 .page .line{max-width:760px}
+.page .plain{margin:18px 0;padding-left:1.2em;line-height:1.5}.page .plain li+li{margin-top:8px}.page .plain code{font:600 .88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .page p code,.tools b{font:600 .88em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin:36px 0 0 -16px}
 .row a{padding:16px;border-radius:14px}.row a:hover{color:var(--blood);background:var(--tint)}

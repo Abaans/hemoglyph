@@ -118,5 +118,35 @@ pub fn guides() -> Vec<Guide> {
                 Ask { q: "How do I make AI icons in a consistent style?", a: "Do not ask the model for raw SVG. Have it describe each icon to an engine that holds the style. In Hemoglyph the agent writes a recipe, and line weight, size, gaps, balance and motion are measured before it is saved." },
             ],
         },
+        Guide {
+            path: "safe/", short: "Is it safe?",
+            title: "Is Hemoglyph safe? What it installs and how to remove it | Hemoglyph",
+            about: "What Hemoglyph puts on your computer, what it can and cannot do there, what this site knows about you, and how to check a download or remove everything.",
+            head: "What you let in",
+            lead: "You should not have to trust a stranger's install line. Here is what it does, what it cannot do, and how to undo it.",
+            shows: "shield lock key gem heart bell rocket coffee gift octopus umbrella crown",
+            body: r##"<h2>What the install line does</h2>
+<p>It downloads the newest release from GitHub, checks it against its published checksum, and copies files into your own home folder. It never asks for your password. Nothing starts by itself afterwards.</p>
+<ul class="plain"><li><code>~/.local/bin/hemoglyph</code> the command</li><li><code>~/.local/share/hemoglyph</code> the icons</li><li><code>~/.claude/skills/hemoglyph</code> and <code>~/.agents/skills/hemoglyph</code> a text file that tells your agent how to use it</li></ul>
+<p>The script is short. <a href="https://github.com/Abaans/hemoglyph/blob/main/install.sh">Read it first</a>.</p>
+<h2>What the command cannot do</h2>
+<p>It cannot go online, and it cannot start other programs. A program in Blood has to declare what it uses, and this one declares files, settings, the terminal and threads. <a href="https://github.com/Abaans/hemoglyph/blob/main/cli/package.blood">See the list</a>. It has no account, no ads and no usage reports.</p>
+<h2>Remove everything</h2>
+{{remove}}
+<h2 id="mac">The Mac app</h2>
+<p>Apple has not checked the app yet, because that needs a paid developer account. So macOS blocks it the first time. If you want to open it anyway, go to System Settings, then Privacy &amp; Security, and choose Open Anyway. If you would rather not, the command has the same icons and engine, or you can <a href="https://github.com/Abaans/hemoglyph#install">build the app yourself</a>.</p>
+<h2>Check a download</h2>
+<p>Every <a href="https://github.com/Abaans/hemoglyph/releases/latest">release</a> has a file called SHA256SUMS. This prints the number to compare:</p>
+{{sum}}
+<h2>What this site knows about you</h2>
+<p>It has no cookies, no trackers and no analytics. What you type stays in your browser, where the icons are searched and drawn. The only thing it remembers is whether you like it dark or light, and that stays in your browser too. The pages come from GitHub, which sees your address as any web host does. Its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a> covers that.</p>
+<h2>Who makes it</h2>
+<p>Mohamed Abaan, a designer in the Maldives, <a href="https://x.com/mohamed_abaan">on X</a> and <a href="https://www.linkedin.com/in/mohamed-abaan/">on LinkedIn</a>. Every line is <a href="https://github.com/Abaans/hemoglyph">in the open</a>. Found a hole in it? <a href="https://github.com/Abaans/hemoglyph/security/advisories/new">Report it in private</a>.</p>"##,
+            asks: [
+                Ask { q: "Does Hemoglyph send my icons or files anywhere?", a: "No. The command cannot go online, and the website draws the icons inside your browser. If you use it through an AI agent, that agent has its own privacy rules." },
+                Ask { q: "Is Hemoglyph really free?", a: "Yes. The app, the command and all 10,431 icons are under the MIT license, also for commercial work. There is no paid version." },
+                Ask { q: "How do I remove Hemoglyph?", a: "Delete the command, its icons and the two skill folders in your home folder. For the Mac app, move it to the Trash." },
+            ],
+        },
     ]
 }

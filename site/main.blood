@@ -57,6 +57,9 @@ priv fn line(text: str, class: str) -> str {
     "<button class=\"$class\" data-copy=\"$t\"><code>$t</code><b aria-live=\"polite\">Copy</b></button>"
 }
 
+/// What a page may load: only our own files, and the one inline script that sets the light.
+const RULES: str = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Ghefti2NpGuFJkGku2pvfO3nLzFCFsBxYVZY/vlAviY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+
 /// A whole page around `body`.
 priv fn Site.wrap(s: Site, path: str, title: str, about: str, data: str, body: str, live: bool) -> str {
     let url = "${HOME}$path"
@@ -65,7 +68,7 @@ priv fn Site.wrap(s: Site, path: str, title: str, about: str, data: str, body: s
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>$title</title><meta name="description" content="$about"><link rel="canonical" href="$url">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hemoglyph"><meta property="og:title" content="$title"><meta property="og:description" content="$about"><meta property="og:url" content="$url"><meta property="og:image" content="${HOME}social.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="Hemoglyph, a free open source icon maker for humans and AI agents"><meta name="robots" content="max-image-preview:large,max-snippet:-1">
-<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#120809">
+<meta http-equiv="Content-Security-Policy" content="$RULES"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#120809">
 <script>try{if(localStorage.lamp=="light")document.documentElement.className="light"}catch{}</script>
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="preload" href="/figtree.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/style.css?${s.mark}">
 $data</head><body>
@@ -75,7 +78,7 @@ $data</head><body>
     "$head$canvas<header><a class=\"logo\" href=\"/\" aria-label=\"Hemoglyph\">${s.logo}</a><a href=\"/#icons\">Icons</a><a href=\"/agents/\">Agents</a><button id=\"lamp\" type=\"button\" aria-label=\"Switch between dark and light\" title=\"Dark or light\">${s.pic("sun", .Outline)}${s.pic("moon", .Outline)}</button><a class=\"hub\" href=\"$REPO\">${s.pic("star", .Filled)}<span>Star on GitHub</span></a></header>\n$body<script src=\"/page.js?${s.mark}\"></script>\n$tail</body></html>\n"
 }
 
-const END: str = r##"<div class="me"><p>Made by Mohamed Abaan<small>Say hi anywhere</small></p><a rel="me" href="https://x.com/mohamed_abaan"><small>X</small>@mohamed_abaan</a><a rel="me" href="https://www.instagram.com/mohamed_abaan/"><small>Instagram</small>@mohamed_abaan</a><a rel="me" href="https://www.linkedin.com/in/mohamed-abaan/"><small>LinkedIn</small>mohamed-abaan</a><a rel="me" href="https://www.behance.net/mohamedabaan"><small>Behance</small>mohamedabaan</a><a rel="me" href="https://github.com/Abaans"><small>GitHub</small>Abaans</a><a rel="me" href="https://m-abaan.vercel.app"><small>Portfolio</small>m-abaan.vercel.app</a></div><div class="end"><span>MIT licensed. Free for anything.</span><nav><a href="/icons/">All icon groups</a><a href="/animated-svg-icons/">Animated SVG icons</a><a href="/lottie-icons/">Lottie icons</a><a href="/icon-mcp-server/">Icon MCP server</a><a href="/ai-icon-generator/">AI icon generator</a><a href="/agents/">For agents</a><a href="https://github.com/Abaans/hemoglyph/blob/main/docs/guide.md">Recipe guide</a><a href="https://github.com/Abaans/liquid-blood">Liquid Blood</a><a href="https://blood-lang.org">Blood</a></nav></div>"##
+const END: str = r##"<div class="me"><p>Made by Mohamed Abaan<small>Say hi anywhere</small></p><a rel="me" href="https://x.com/mohamed_abaan"><small>X</small>@mohamed_abaan</a><a rel="me" href="https://www.instagram.com/mohamed_abaan/"><small>Instagram</small>@mohamed_abaan</a><a rel="me" href="https://www.linkedin.com/in/mohamed-abaan/"><small>LinkedIn</small>mohamed-abaan</a><a rel="me" href="https://www.behance.net/mohamedabaan"><small>Behance</small>mohamedabaan</a><a rel="me" href="https://github.com/Abaans"><small>GitHub</small>Abaans</a><a rel="me" href="https://m-abaan.vercel.app"><small>Portfolio</small>m-abaan.vercel.app</a></div><div class="end"><span>MIT licensed. Free for anything.</span><nav><a href="/safe/">Is it safe?</a><a href="/icons/">All icon groups</a><a href="/animated-svg-icons/">Animated SVG icons</a><a href="/lottie-icons/">Lottie icons</a><a href="/icon-mcp-server/">Icon MCP server</a><a href="/ai-icon-generator/">AI icon generator</a><a href="/agents/">For agents</a><a href="https://github.com/Abaans/hemoglyph/blob/main/docs/guide.md">Recipe guide</a><a href="https://github.com/Abaans/liquid-blood">Liquid Blood</a><a href="https://blood-lang.org">Blood</a></nav></div>"##
 
 priv fn jstr(s: str) -> str { std.json.encode(s) }
 
@@ -154,6 +157,8 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
     std.sys.write_text("$out/live.js", LOADER)?
     std.sys.write_text("$out/page.js", MANNERS)?
     std.sys.write_text("$out/.nojekyll", "")?
+    std.sys.Fs.make_dir_all("$out/.well-known")?
+    std.sys.write_text("$out/.well-known/security.txt", "Contact: $REPO/security/advisories/new\nExpires: 2027-12-01T00:00:00Z\nPreferred-Languages: en\nCanonical: ${HOME}.well-known/security.txt\nPolicy: $REPO/security/policy\n")?
     std.sys.write_text("$out/CNAME", "hemoglyph.abaans.dev\n")?
 
     s.recipes()?
@@ -182,7 +187,7 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
 
     // A page for each question.
     let paths: Vec<str> = ["", "agents/", "icons/"]
-    let more: Vec<(str, str)> = [("img", line("<img src=\"bell.svg\" width=\"32\" height=\"32\" alt=\"Notifications\">", "line")), ("hover", line("hemoglyph render bundled bell --format motion --play hover -o bell.svg", "line")), ("lottie", line("hemoglyph render bundled bell --format lottie -o bell.json", "line"))]
+    let more: Vec<(str, str)> = [("remove", line("rm -r ~/.local/bin/hemoglyph ~/.local/share/hemoglyph ~/.claude/skills/hemoglyph ~/.agents/skills/hemoglyph", "line")), ("sum", line("shasum -a 256 Hemoglyph-*.zip", "line")), ("img", line("<img src=\"bell.svg\" width=\"32\" height=\"32\" alt=\"Notifications\">", "line")), ("hover", line("hemoglyph render bundled bell --format motion --play hover -o bell.svg", "line")), ("lottie", line("hemoglyph render bundled bell --format lottie -o bell.json", "line"))]
     for g in guides() {
         let shows = ""
         for name in g.shows.split(" ") {
