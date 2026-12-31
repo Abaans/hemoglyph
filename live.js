@@ -35,7 +35,7 @@ const size = () => {
 const stages = [...document.querySelectorAll("[data-stage]")]
 const nearest = () => {
   let best, far = 1e9
-  for (const s of stages) { const r = s.getBoundingClientRect(), d = Math.max(0, r.top - H * .5, H * .5 - r.bottom) - (s.dataset.stage == now ? 60 : 0); if (d < far) far = d, best = [s, r] }
+  for (const s of stages) { const r = s.getBoundingClientRect(), d = Math.max(0, r.top - innerHeight * .5, innerHeight * .5 - r.bottom) - (s.dataset.stage == now ? 60 : 0); if (d < far) far = d, best = [s, r] }
   return best
 }
 const frame = t => {
@@ -59,6 +59,8 @@ const draw = t => {
   cost += (performance.now() - began - cost) * .06
   if (cost > 13 && sharp > .75) { sharp *= .8; cost = 6; if (px) e.blood_free(px, w * h * 4); px = w = 0 }
 }
+// With the blood away no frame looks where the visitor is, so an event does.
+const place = () => { if (awake) return; const [s] = nearest(); if (s.dataset.stage != now) tell("stage", now = s.dataset.stage) }
 const wake = () => { if (!awake) { awake = true; last = performance.now(); requestAnimationFrame(frame) } }
 const on = (kind, f) => addEventListener(kind, f, { passive: true })
 let mx = 0, my = 0, mt = 0, was = ""
@@ -66,14 +68,15 @@ on("pointermove", ev => { const pace = 1e3 / Math.max(ev.timeStamp - mt, 4), nea
 on("pointerdown", ev => { if (awake && !ev.target.closest("button,a,input,textarea,summary,video")) e.live_touch(page, ev.clientX, ev.clientY, 0, 0, Math.min(W, 900) * 1.7) })
 on("pointerup", ev => { if (ev.pointerType == "touch") e.live_touch(page, -9999, -9999, 0, 0, 0) })
 document.addEventListener("pointerleave", () => e.live_touch(page, -9999, -9999, 0, 0, 0))
-on("click", ev => { const b = ev.target.closest("[data-on]"); if (b && b.type != "text") tell(b.dataset.on, b.dataset.v) })
-on("input", ev => { const i = ev.target.closest("[data-on]"); if (i) { tell(i.dataset.on, i.value); if (i.dataset.fit != null) fit(i) } })
-const see = ev => { const b = ev.target.closest && ev.target.closest("#wall button"); if (b && b.dataset.v != was) tell("see", was = b.dataset.v) }
+on("click", ev => { const b = ev.target.closest("[data-on]"); if (b && b.type != "text") place(), tell(b.dataset.on, b.dataset.v) })
+on("input", ev => { const i = ev.target.closest("[data-on]"); if (i) { place(); tell(i.dataset.on, i.value); if (i.dataset.fit != null) fit(i) } })
+const see = ev => { const b = ev.target.closest && ev.target.closest("#wall button"); if (b && b.dataset.v != was) place(), tell("see", was = b.dataset.v) }
 on("pointerover", see); on("focusin", see)
 on("focusin", ev => { if (ev.target.id == "ask") ev.target.select() })
 on("resize", () => document.querySelectorAll("[data-fit]").forEach(fit))
 await document.fonts.load("800 100px Figtree"); document.querySelectorAll("[data-fit]").forEach(fit)
 root.classList.add("live")
+place()
 const asked = new URLSearchParams(location.search).get("icon")
 if (matchMedia("(prefers-reduced-motion:reduce)").matches) tell("clean"), awake = false; else wake()
 if (asked) tell("arrive", asked)
