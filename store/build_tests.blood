@@ -44,3 +44,21 @@ test "a folder that cannot be made is refused" {
         assert why.contains("cannot make")
     }
 }
+
+test "glass is built as pictures, beside the looks or alone, and refused as anything else" {
+    provide { std.sys.SystemEnv, std.sys.SystemFs, std.tasks.PoolTasks } {
+        let dir = std.r#test.TempDir.with_prefix("gly")?
+        defer tidy(move dir)
+        let l = read(PAIR).library
+        let out = dir.join("dist")?
+        let b = build(l, [0, 1], Plan { out: out.clone(), looks: [.Outline], glass: .Some(hemoglyph.glass.Coat {}), formats: ["svg", "png", "apng"], sizes: [32], fps: 5 })?
+        // Two svg. In each look two png and one apng. Then the manifest.
+        assert b.failed.is_empty() && b.files == 9
+        assert std.sys.Fs.exists("$out/png/glass-32/still.png")? && std.sys.Fs.exists("$out/apng/glass-32/moving.png")?
+        let text = std.sys.Fs.read_text("$out/manifest.json")?
+        let m = std.json.decode<Manifest>(text)?
+        assert m.variants == ["outline", "glass"] && m.icons[0].looks == ["outline", "glass"]
+        let why = try { let _ = build(l, [0], Plan { out: out.clone(), looks: [], glass: .Some(hemoglyph.glass.Coat {}), formats: ["svg"] })?; "" } catch { Refused { why } => why }
+        assert why.contains("png")
+    }
+}

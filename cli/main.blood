@@ -2,7 +2,7 @@
 /// and exits 0 when it did the work, 1 when the recipes have errors, 2 when it could not run.
 namespace hemoglyph.cli
 
-pub const VERSION: str = "0.6.0"
+pub const VERSION: str = "0.7.0"
 
 /// Make, check and export icon libraries.
 @derive(cli.Command)
@@ -145,14 +145,16 @@ pub struct RenderOpts {
     out: Option<str>,
     @cli.Command(value_name: "KIND", help: "svg, motion, png, apng, lottie or path")
     format: str = "svg",
-    @cli.Command(value_name: "LOOK", help: "outline, filled or duo")
+    @cli.Command(value_name: "LOOK", help: "outline, filled, duo or glass; glass is for png and apng")
     look: str = "outline",
     @cli.Command(value_name: "NAME", help: "A weight of the library, or a number of units")
     weight: Option<str>,
     @cli.Command(value_name: "PX")
     size: Option<u64>,
-    @cli.Command(value_name: "RRGGBB", help: "Ink color for png and apng, six hex digits")
-    color: str = "000000",
+    @cli.Command(value_name: "RRGGBB", help: "Ink color for png and apng, six hex digits; black, or red in glass")
+    color: Option<str>,
+    @cli.Command(help: "Glass without its dark tile")
+    bare: bool = false,
     @cli.Command(value_name: "N", help: "Frames per second for apng")
     fps: u64 = 30,
     @cli.Command(value_name: "CUE", help: "When a motion svg moves: loop, hover or press")
@@ -171,8 +173,12 @@ pub struct BuildOpts {
     out: str = "dist",
     @cli.Command(value_name: "LIST", help: "Any of svg,motion,png,apng,lottie,sprite")
     formats: str = "svg,motion,sprite",
-    @cli.Command(value_name: "LIST")
+    @cli.Command(value_name: "LIST", help: "Any of outline,filled,duo,glass; glass is for png and apng")
     looks: str = "outline,filled,duo",
+    @cli.Command(value_name: "RRGGBB", help: "Ink color for png and apng, six hex digits; black, or red in glass")
+    color: Option<str>,
+    @cli.Command(help: "Glass without its dark tile")
+    bare: bool = false,
     @cli.Command(value_name: "LIST", help: "Weight names, or all; without it only the weight you draw at")
     weights: Option<str>,
     @cli.Command(value_name: "LIST", help: "Pixel sizes for png and apng")
@@ -196,8 +202,12 @@ pub struct SheetOpts {
     out: str = "sheet.png",
     @cli.Command(value_name: "WORDS")
     only: Option<str>,
-    @cli.Command(value_name: "LIST")
+    @cli.Command(value_name: "LIST", help: "Any of outline,filled,duo,glass")
     looks: str = "outline,filled",
+    @cli.Command(value_name: "RRGGBB", help: "The color of the glass, six hex digits")
+    color: Option<str>,
+    @cli.Command(help: "Glass without its dark tile")
+    bare: bool = false,
     @cli.Command(value_name: "NAME")
     weight: Option<str>,
     @cli.Command(value_name: "PX")
@@ -331,14 +341,23 @@ priv fn one_word(s: str) -> bool {
     !b.is_empty()
 }
 
-priv fn looks_of(list: str) -> Vec<hemoglyph.Look> fails { hemoglyph.store.Refused } {
-    let out: Vec<hemoglyph.Look> = []
+/// The looks in a list, and whether glass is one of them.
+priv struct Looks { flat: Vec<hemoglyph.Look>, glass: bool }
+priv fn looks_of(list: str) -> Looks fails { hemoglyph.store.Refused } {
+    let out = Looks { flat: [], glass: false }
     for w in items(list) {
-        let .Some(k) = hemoglyph.Look.parse(w) else { fail refuse("`$w` is not a look; use outline, filled or duo") }
-        out.push(k)
+        if w == "glass" { out.glass = true; continue }
+        let .Some(k) = hemoglyph.Look.parse(w) else { fail refuse("`$w` is not a look; use outline, filled, duo or glass") }
+        out.flat.push(k)
     }
-    if out.is_empty() { fail refuse("no look was named; use outline, filled or duo") }
+    if out.flat.is_empty() && !out.glass { fail refuse("no look was named; use outline, filled, duo or glass") }
     out
+}
+
+priv fn coat_of(color: Option<str>, bare: bool) -> hemoglyph.glass.Coat fails { hemoglyph.store.Refused } {
+    let c = hemoglyph.glass.Coat { tile: !bare }
+    if color is .Some(x) { c.color = hex(x)? }
+    c
 }
 
 priv fn width_of(l: hemoglyph.Library, name: Option<str>) -> f64 fails { hemoglyph.store.Refused } {
@@ -712,16 +731,18 @@ priv fn cue_of(s: str) -> hemoglyph.Cue fails { hemoglyph.store.Refused } {
     c
 }
 
-priv fn render(o: RenderOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { hemoglyph.store.Refused, Faulty } {
+priv fn render(o: RenderOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.Tasks } fails { hemoglyph.store.Refused, Faulty } {
     let p = hemoglyph.store.open(o.library)?
     let l = p.library
     let icon = l.icons[need(p, o.icon)?]
     if !(o.format is "svg" | "motion" | "png" | "apng" | "lottie" | "path") { fail refuse("`${o.format}` is not a format; use svg, motion, png, apng, lottie or path") }
     let looks = looks_of(o.look)?
-    if looks.len() != 1 { fail refuse("`render` draws one look; use outline, filled or duo") }
-    let look = looks[0]
+    if looks.flat.len() + (if looks.glass { 1 } else { 0 }) != 1 { fail refuse("`render` draws one look; use outline, filled, duo or glass") }
+    let look: hemoglyph.Look = if looks.glass { .Filled } else { looks.flat[0] }
+    if looks.glass && !(o.format is "png" | "apng") { fail refuse("glass is made of light, so it needs a picture; use --format png or apng") }
+    let coat = coat_of(o.color, o.bare)?
     let width = width_of(l, o.weight)?
-    let ink = hex(o.color)?
+    let ink = hex(o.color ?? "000000")?
     let size = o.size ?? 96
     if size == 0 || size > 4096 { fail refuse("size must be from 1 to 4096 pixels") }
     if o.fps == 0 || o.fps > 120 { fail refuse("fps must be from 1 to 120") }
@@ -736,6 +757,8 @@ priv fn render(o: RenderOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { 
         "svg" => std.bytes.of_str(d.svg(icon, look, hemoglyph.SvgOptions { expand: o.expand, size: o.size, digits }))
         "motion" => std.bytes.of_str(d.svg(icon, look, hemoglyph.SvgOptions { motion: true, play: cue_of(o.play)?, size: o.size, digits }))
         "path" => std.bytes.of_str("${hemoglyph.fold_all(d.ink_plies(.None)).path.svg(digits)}\n")
+        "png" if looks.glass => hemoglyph.glass.picture(l, icon, width, .None, size, coat).png()
+        "apng" if looks.glass => hemoglyph.glass.apng(l, icon, width, size, o.fps, coat)
         "png" => d.cover(size, .None).canvas(ink).png()
         "apng" => d.apng(icon, size, o.fps, ink)
         _ => std.bytes.of_str(d.lottie(icon, o.size ?? 240))
@@ -747,7 +770,7 @@ priv fn render(o: RenderOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio } fails { 
     let bytes = body.len()
     let text = if o.out is .None { std.text.from_utf8_lossy(body) } else { "" }
     if o.out is .Some(_) { deliver(o.out, move body)? }
-    say_json(RenderOut { ok: true, icon: icon.name.clone(), format: o.format.clone(), look: look.name(), out: (o.out ?? "").clone(), bytes, body: text })
+    say_json(RenderOut { ok: true, icon: icon.name.clone(), format: o.format.clone(), look: if looks.glass { "glass" } else { look.name() }, out: (o.out ?? "").clone(), bytes, body: text })
     0
 }
 
@@ -771,7 +794,9 @@ priv fn build(o: BuildOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
     if o.fps == 0 || o.fps > 120 { fail refuse("fps must be from 1 to 120") }
     let weights = items(o.weights ?? "")
     if weights.len() == 1 && weights[0] == "all" { weights = [x.name.clone() for x in l.family.weights] }
-    let plan = hemoglyph.store.Plan { out: o.out.clone(), looks: looks_of(o.looks)?, weights, formats, sizes: numbers_of(o.sizes)?, expand: o.expand, fps: o.fps, play: cue_of(o.play)? }
+    let looks = looks_of(o.looks)?
+    let coat: Option<hemoglyph.glass.Coat> = if looks.glass { .Some(coat_of(o.color, o.bare)?) } else { .None }
+    let plan = hemoglyph.store.Plan { out: o.out.clone(), looks: looks.flat.clone(), glass: coat, ink: hex(o.color ?? "000000")?, weights, formats, sizes: numbers_of(o.sizes)?, expand: o.expand, fps: o.fps, play: cue_of(o.play)? }
     if l.icons.is_empty() { fail refuse("`${o.library}` holds no icons; add some with `hemoglyph apply`") }
     let only = picked(p, o.only)?
     let bad = [f.clone() for f in p.findings if f.level is .Error]
@@ -800,8 +825,9 @@ priv fn sheet(o: SheetOpts) -> u8 needs { std.sys.Fs, std.sys.Stdio, std.tasks.T
     if only.is_empty() { fail refuse("--skip and --limit leave none of the ${all.len()} icons to draw") }
     if o.size < 16 || o.size > 1024 || o.columns == 0 { fail refuse("size must be from 16 to 1024 and columns at least 1") }
     let looks = looks_of(o.looks)?
-    if only.len() * looks.len() * (o.moments + 1) * (o.size + 40) * (o.size + 40) > 300000000 { fail refuse("the sheet would be too large; use a smaller --size, or --skip and --limit for a page at a time") }
-    let c = hemoglyph.store.sheet(p.library, only, looks, width_of(p.library, o.weight)?, o.size, if o.moments == 0 { o.columns } else { 1 }, o.dark, o.moments)
+    let coat: Option<hemoglyph.glass.Coat> = if looks.glass { .Some(coat_of(o.color, o.bare)?) } else { .None }
+    if only.len() * (looks.flat.len() + (if looks.glass { 1 } else { 0 })) * (o.moments + 1) * (o.size + 40) * (o.size + 40) > 300000000 { fail refuse("the sheet would be too large; use a smaller --size, or --skip and --limit for a page at a time") }
+    let c = hemoglyph.store.sheet(p.library, only, looks.flat, coat, width_of(p.library, o.weight)?, o.size, if o.moments == 0 { o.columns } else { 1 }, o.dark, o.moments)
     deliver(.Some(o.out.clone()), c.png())?
     if o.json {
         say_json(SheetOut { ok: true, out: o.out.clone(), width: c.w, height: c.h, icons: [p.library.icons[i].name.clone() for i in only] })

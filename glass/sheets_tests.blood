@@ -1,0 +1,67 @@
+namespace hemoglyph.glass
+
+priv fn library(text: str) -> hemoglyph.Library { hemoglyph.parse("library t\n\n$text").library }
+priv fn panes(text: str, size: u64, coat: Coat = Coat { tile: false }) -> Vec<liquid.Pane> {
+    let l = library(text)
+    let s = liquid.Scene {}
+    let _ = lay(mut s, l, l.icons[0], 1.5, .None, size, coat)
+    std.mem.take(mut s.panes)
+}
+
+const COIN: str = "icon a in=b tags=c\n  circle 12 12 9.25\n  line 12 9 12 15\n"
+
+test "a plain solid is seen twice, a busy one or a small one once" {
+    assert panes(COIN, 96).len() == 3
+    assert panes(COIN, 32).len() == 2
+    assert panes("icon a in=b tags=c\n  gear 12 12 9.25 5 9\n  line 12 9 12 15\n", 96).len() == 2
+    assert panes(COIN, 96, Coat {}).len() == 4
+}
+
+test "the icon line can ask for one sheet or two" {
+    assert panes(COIN.replace("tags=c", "tags=c glass=one"), 96).len() == 2
+    assert panes("icon a in=b tags=c glass=two\n  gear 12 12 9.25 5 9\n", 96).len() == 2
+    assert panes("icon a in=b tags=c\n  gear 12 12 9.25 5 9\n", 96).len() == 1
+}
+
+test "a shape can be left out, put behind, made deep and made white" {
+    let two = "icon a in=b tags=c\n  rect 3 3 11 11 2\n  rect 10 10 11 11 2"
+    assert panes("$two\n", 96).len() == 2
+    assert panes("$two glass=off\n", 96).len() == 2 // the one that is left is plain, so it is seen twice
+    let was = panes("$two\n", 96)
+    let back = panes("$two glass=back\n", 96)
+    assert (back[0].from_y - was[1].from_y).abs() < 0.001 && back[0].from_y > back[1].from_y
+    assert panes("$two glass=deep\n", 96)[1].bevel > was[1].bevel * 1.5
+    assert panes("$two glass=thin\n", 96)[1].bevel < was[1].bevel
+    let white = panes("$two glass=white\n", 96)[1]
+    assert white.top_g > was[1].top_g * 4.0 && white.top_r >= white.top_g
+}
+
+test "an icon of lines alone is glass in its own colour" {
+    let p = panes("icon a in=b tags=c\n  line 4 12 20 12\n", 96)
+    assert p.len() == 1 && p[0].top_r > p[0].top_g * 5.0
+}
+
+test "a picture is see-through around the icon, and a tile fills it" {
+    let l = library(COIN)
+    let bare = picture(l, l.icons[0], 1.5, .None, 48, Coat { tile: false })
+    assert bare.px[3] == 0 && bare.px[(24 * 48 + 24) * 4 + 3] > 200
+    let tiled = picture(l, l.icons[0], 1.5, .None, 48, Coat {})
+    assert tiled.px[3] == 0 && tiled.px[(5 * 48 + 24) * 4 + 3] == 255
+}
+
+test "one core and all of them draw the same picture" {
+    provide { std.tasks.PoolTasks } {
+        let l = library(COIN)
+        assert picture(l, l.icons[0], 1.5, .Some(0.3), 64, Coat {}).px == wide_picture(l, l.icons[0], 1.5, .Some(0.3), 64, Coat {}).px
+    }
+}
+
+test "a drawing on a larger grid looks the same" {
+    let a = library(COIN)
+    let b = hemoglyph.parse("library t\n  grid 48\n  live 46\n  size 38\n  weights regular=3\n  gap 2.5\n\nicon a in=b tags=c\n  circle 24 24 18.5\n  line 24 18 24 30\n").library
+    let p = picture(a, a.icons[0], 1.5, .None, 64, Coat {})
+    let q = picture(b, b.icons[0], 3.0, .None, 64, Coat {})
+    let most: u8 = 0
+    for i in 0..p.px.len() { most = std.num.max(most, if p.px[i] > q.px[i] { p.px[i] - q.px[i] } else { q.px[i] - p.px[i] }) }
+    assert most < 12
+}

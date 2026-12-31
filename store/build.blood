@@ -4,6 +4,10 @@ namespace hemoglyph.store
 pub struct Plan {
     pub out: str
     pub looks: Vec<hemoglyph.Look> = [.Outline, .Filled, .Duo]
+    /// Pictures in glass as well, for `png` and `apng`.
+    pub glass: Option<hemoglyph.glass.Coat> = .None
+    /// The ink of `png` and `apng` in every other look.
+    pub ink: hemoglyph.Ink = hemoglyph.Ink {}
     /// Weight names. Empty means the drawn weight only.
     pub weights: Vec<str> = []
     /// Any of svg, png, motion, lottie, apng, sprite.
@@ -41,6 +45,13 @@ pub struct ManifestIcon { pub name: str, pub group: str, pub tags: Vec<str>, pub
 @derive(std.Json)
 pub struct Manifest { pub library: str, pub author: str, pub license: str, pub grid: f64, pub count: u64, pub variants: Vec<str>, pub icons: Vec<ManifestIcon> }
 
+/// The weights a plan asks for in glass, with their folder names.
+priv fn glazes(l: hemoglyph.Library, p: Plan) -> Vec<(f64, str)> {
+    if p.glass is .None { return [] }
+    if p.weights.is_empty() { return [(l.family.drawn(), "glass")] }
+    [(v, "glass-$w") for w in p.weights if l.family.weight(w) is .Some(v)]
+}
+
 /// The look and weight pairs a plan asks for, with their folder names.
 priv fn variants(l: hemoglyph.Library, p: Plan) -> Vec<(hemoglyph.Look, f64, str)> fails { Refused } {
     let out: Vec<(hemoglyph.Look, f64, str)> = []
@@ -61,7 +72,9 @@ priv fn variants(l: hemoglyph.Library, p: Plan) -> Vec<(hemoglyph.Look, f64, str
 pub fn build(l: hemoglyph.Library, only: Vec<u64>, p: Plan) -> Built needs { std.sys.Fs, std.tasks.Tasks } fails { Refused } {
     let start = std.perf.now_ns()
     let kinds = variants(l, p)?
-    if kinds.is_empty() { fail Refused { why: "no look was asked for; use outline, filled or duo" } }
+    let panes = glazes(l, p)
+    if kinds.is_empty() && panes.is_empty() { fail Refused { why: "no look was asked for; use outline, filled, duo or glass" } }
+    if !panes.is_empty() && !p.has("png") && !p.has("apng") { fail Refused { why: "glass is made of light, so it needs a picture; add png or apng to the formats" } }
     let dirs: Vec<str> = [p.out.clone()]
     for k in kinds {
         if p.has("svg") { dirs.push("${p.out}/svg/${k.2}") }
@@ -71,9 +84,10 @@ pub fn build(l: hemoglyph.Library, only: Vec<u64>, p: Plan) -> Built needs { std
         if p.has("png") { for s in p.sizes { dirs.push("${p.out}/png/${k.2}-$s") } }
         if p.has("sprite") { dirs.push("${p.out}/sprite") }
     }
+    for k in panes { for f in ["png", "apng"] { if p.has(f) { for s in p.sizes { dirs.push("${p.out}/$f/${k.1}-$s") } } } }
     for d in dirs { try { std.sys.Fs.make_dir_all(d)? } catch { std.sys.IoError { kind, .. } => fail cannot("make", d, kind) } }
 
-    let done = std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> Done { one(l, l.icons[i], kinds, p) })
+    let done = std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> Done { one(l, l.icons[i], kinds, panes, p) })
     let b = Built { icons: only.len() }
     for d in done {
         b.files += d.files
@@ -90,9 +104,12 @@ pub fn build(l: hemoglyph.Library, only: Vec<u64>, p: Plan) -> Built needs { std
         }
     }
     let m = Manifest { library: l.family.name.clone(), author: l.family.author.clone(), license: l.family.license.clone(), grid: l.family.grid, count: only.len(), variants: [k.2.clone() for k in kinds], icons: [] }
+    for k in panes { m.variants.push(k.1.clone()) }
+    let looks: Vec<str> = [k.name() for k in p.looks]
+    if p.glass is .Some(_) { looks.push("glass") }
     for i in only {
         let x = l.icons[i]
-        m.icons.push(ManifestIcon { name: x.name.clone(), group: x.group.clone(), tags: x.tags.clone(), motion_ms: if l.moves(x) { x.motion_ms } else { 0 }, looks: [k.name() for k in p.looks] })
+        m.icons.push(ManifestIcon { name: x.name.clone(), group: x.group.clone(), tags: x.tags.clone(), motion_ms: if l.moves(x) { x.motion_ms } else { 0 }, looks: looks.clone() })
     }
     put(mut last, "${p.out}/manifest.json", std.bytes.of_str(std.json.encode(m)))
     b.files += last.files
@@ -102,9 +119,17 @@ pub fn build(l: hemoglyph.Library, only: Vec<u64>, p: Plan) -> Built needs { std
     b
 }
 
-priv fn one(l: hemoglyph.Library, icon: hemoglyph.Icon, kinds: Vec<(hemoglyph.Look, f64, str)>, p: Plan) -> Done needs { std.sys.Fs } {
+priv fn one(l: hemoglyph.Library, icon: hemoglyph.Icon, kinds: Vec<(hemoglyph.Look, f64, str)>, panes: Vec<(f64, str)>, p: Plan) -> Done needs { std.sys.Fs, std.tasks.Tasks } {
     let d = Done {}
-    let ink = hemoglyph.Ink {}
+    let ink = p.ink
+    if p.glass is .Some(coat) {
+        for k in panes {
+            for s in p.sizes {
+                if p.has("png") { put(mut d, "${p.out}/png/${k.1}-$s/${icon.name}.png", hemoglyph.glass.picture(l, icon, k.0, .None, s, coat).png()) }
+                if p.has("apng") && l.moves(icon) { put(mut d, "${p.out}/apng/${k.1}-$s/${icon.name}.png", hemoglyph.glass.apng(l, icon, k.0, s, p.fps, coat)) }
+            }
+        }
+    }
     for k in kinds {
         let (look, width, dir) = k
         let drawing = l.draw(icon, l.family.style(look, width))
@@ -139,24 +164,35 @@ pub fn feel(l: hemoglyph.Library, only: Vec<u64>) -> Vec<hemoglyph.Felt> needs {
 }
 
 /// A labelled grid of icons, for looking at many at once. With `moments`, each look is drawn at rest and then that many times through its motion.
-pub fn sheet(l: hemoglyph.Library, only: Vec<u64>, looks: Vec<hemoglyph.Look>, width: f64, size: u64, columns: u64, dark: bool, moments: u64) -> hemoglyph.Canvas needs { std.tasks.Tasks } {
+pub fn sheet(l: hemoglyph.Library, only: Vec<u64>, looks: Vec<hemoglyph.Look>, glass: Option<hemoglyph.glass.Coat>, width: f64, size: u64, columns: u64, dark: bool, moments: u64) -> hemoglyph.Canvas needs { std.tasks.Tasks } {
     let paper = if dark { hemoglyph.Ink { r: 17, g: 14, b: 15 } } else { hemoglyph.Ink { r: 255, g: 255, b: 255 } }
     let ink = if dark { hemoglyph.Ink { r: 245, g: 240, b: 238 } } else { hemoglyph.Ink { r: 20, g: 16, b: 17 } }
     let faint = if dark { hemoglyph.Ink { r: 150, g: 138, b: 138 } } else { hemoglyph.Ink { r: 120, g: 110, b: 112 } }
-    let n = looks.len() * (moments + 1)
+    let flat = looks.len() * (moments + 1)
+    let n = flat + (if glass is .Some(_) { moments + 1 } else { 0 })
     let cell_w = size * n + 12 * (n - 1) + 28
     let cell_h = size + 34
     let cols = std.num.max(std.num.min(columns, only.len()), 1)
     let rows = (only.len() + cols - 1) / cols
     let c = hemoglyph.Canvas.filled(cell_w * cols, cell_h * rows, paper)
     let covers = std.tasks.par_map_dynamic(only.view_of(), 4, |i: u64| -> Vec<hemoglyph.Cover> { film(l, i, looks, width, size, moments) })
+    let lit = std.tasks.par_map_dynamic(only.view_of(), 2, |i: u64| -> Vec<hemoglyph.Canvas> { shine(l, i, glass, width, size, moments) })
     for i in 0..only.len() {
         let x = (i % cols) * cell_w + 14
         let y = (i / cols) * cell_h + 10
-        for k in 0..n { c.paint(covers[i][k], x + k * (size + 12), y, ink) }
+        for k in 0..flat { c.paint(covers[i][k], x + k * (size + 12), y, ink) }
+        for k in flat..n { c.lay(lit[i][k - flat], x + k * (size + 12), y) }
         c.label(l.icons[only[i]].name, x, y + size + 6, 2, cell_w - 16, faint)
     }
     c
+}
+
+/// One icon in glass, at rest and at the same moments.
+priv fn shine(l: hemoglyph.Library, i: u64, glass: Option<hemoglyph.glass.Coat>, width: f64, size: u64, moments: u64) -> Vec<hemoglyph.Canvas> {
+    let .Some(coat) = glass else { return [] }
+    let out: Vec<hemoglyph.Canvas> = [hemoglyph.glass.picture(l, l.icons[i], width, .None, size, coat)]
+    for m in 0..moments { out.push(hemoglyph.glass.picture(l, l.icons[i], width, .Some(m.to_f64() / moments.to_f64()), size, coat)) }
+    out
 }
 
 /// One icon in every look, at rest or at evenly spaced moments of its motion.

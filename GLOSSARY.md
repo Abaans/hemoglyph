@@ -12,7 +12,7 @@
 
 **Part.** A drawing that other icons place with `use`.
 
-**Look.** How a drawing is inked: outline, filled or duo.
+**Look.** How a drawing is inked: outline, filled, duo or glass. Glass is a picture made of light, so only `png` and `apng` can hold it.
 
 **Weight.** A named line width.
 

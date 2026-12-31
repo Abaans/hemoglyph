@@ -8,7 +8,7 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-Hemoglyph draws icons from short text recipes. You draw an icon once, as lines on a 24 unit canvas. The engine works out the outline, filled and duo looks, every weight, the motion and the exports.
+Hemoglyph draws icons from short text recipes. You draw an icon once, as lines on a 24 unit canvas. The engine works out the outline, filled, duo and glass looks, every weight, the motion and the exports.
 
 There is a native Mac app for humans and a command for agents. Both use the same engine and the same files, so you can fix by hand what an agent drew, and the other way round.
 
@@ -70,7 +70,7 @@ Then ask Claude Code, Codex, Cursor or Gemini CLI for an icon, in any project. T
 
 Ask a model for one SVG and it may look fine. Ask for ten and the styles drift. The top row is one model, one prompt an icon, with the first answers unedited. Nothing tells the model that they do not belong together.
 
-With Hemoglyph the agent writes a recipe, and the engine measures it. `apply --strict` does not save an icon that breaks a rule of the family, on line weight, size, gaps, balance or motion. It names the line and the fix, and the agent tries again. The same recipe always gives the same file. Every icon comes in three looks and any weight, and it can move.
+With Hemoglyph the agent writes a recipe, and the engine measures it. `apply --strict` does not save an icon that breaks a rule of the family, on line weight, size, gaps, balance or motion. It names the line and the fix, and the agent tries again. The same recipe always gives the same file. Every icon comes in four looks and any weight, and it can move.
 
 What a check cannot judge is whether a drawing looks like its name, so the skill makes the agent look at a sheet of its work.
 
@@ -91,6 +91,18 @@ codex mcp add hemoglyph -- hemoglyph mcp
 ```
 
 Any other client takes the command `hemoglyph` with the argument `mcp`.
+
+## Glass
+
+![Icons drawn as sheets of red glass on dark tiles](docs/images/glass.png)
+
+`--look glass` draws any of the 10,431 icons as sheets of coloured glass that bend what is under them and catch light on their edges. One rule makes them all, so nobody drew them twice. Any colour, with a tile or on nothing, still or moving:
+
+```sh
+hemoglyph render bundled coin-dollar --look glass --format apng --size 512 -o coin.png
+```
+
+The glass is drawn by [Liquid Blood](https://github.com/Abaans/liquid-blood), a renderer of our own that is also written in Blood.
 
 ## Icons that move
 
@@ -154,7 +166,7 @@ The 10,431 icons are different drawings. Looks and weights are never counted as 
 
 ## Limits
 
-- This is version 0.6. The recipe language may still change.
+- This is version 0.7. The recipe language may still change.
 - SVG import skips style sheets, masks and gradients, and says so.
 - The library leaves out logos and brand marks.
 - Some drawings are weaker than others. [Tell us which](https://github.com/Abaans/hemoglyph/issues/new?template=icon.yml).

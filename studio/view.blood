@@ -291,7 +291,8 @@ priv fn middle(d: Desk, mut v: ui.View<Msg>, side: f32) {
                 v.button_box("bad", if bad == 1 { "1 finding" } else { "$bad findings" }, .Hug, px(22.0), st, .TabTo { tab: .Check })
             }
             v.space()
-            for l in [hemoglyph.Look.Outline, hemoglyph.Look.Filled, hemoglyph.Look.Duo] { chip(mut v, d, l.name(), title(l.name()), a.look == l, .Hug, .LookTo { look: l }) }
+            for l in [hemoglyph.Look.Outline, hemoglyph.Look.Filled, hemoglyph.Look.Duo] { chip(mut v, d, l.name(), title(l.name()), !a.glass && a.look == l, .Hug, .LookTo { look: l }) }
+            chip(mut v, d, "glass", "Glass", a.glass, .Hug, .Glaze)
             v.rect("bar", ui.Box { w: px(1.0), h: px(16.0), style: v.style(ui.Style { bg: solid(k.edge) }) })
             for i in 0..a.project.library.family.weights.len() {
                 let w = a.project.library.family.weights[i]
@@ -502,7 +503,7 @@ priv fn design(d: Desk, mut v: ui.View<Msg>) {
         for r in 0..3u64 {
             v.row_ix(r, ui.Box { w: .Fill, h: px(52.0), gap: 4.0 }) { mut v =>
                 for c in 0..fam.weights.len() {
-                    let on = a.look == looks[r] && a.weight == c
+                    let on = !a.glass && a.look == looks[r] && a.weight == c
                     let st = v.style(ui.Style { radius: 9.0, bg: solid(if on { k.raised } else { k.ground }), hover_bg: solid(k.raised), border_w: if on { 1.5 } else { 0.0 }, border: solid(k.blood) })
                     v.row_ix(c, ui.Box { style: st, w: .Fill, h: .Fill, align: .Center, justify: .Center }) { mut v =>
                         v.describe_label("${looks[r].name()} ${fam.weights[c].name}")
@@ -684,7 +685,7 @@ priv fn export_panel(d: Desk, mut v: ui.View<Msg>) {
             }
             hush(mut v, "h3", "Versions", k)
             v.row("versions", ui.Box { w: .Fill, h: .Hug, gap: 4.0 }) { mut v =>
-                pick(mut v, d, "looks", if a.export_looks { "Every look" } else { "Only ${a.look.name()}" }, a.export_looks, .LooksFlip)
+                pick(mut v, d, "looks", if a.export_looks { "Every look" } else { "Only ${if a.glass { "glass" } else { a.look.name() }}" }, a.export_looks, .LooksFlip)
                 pick(mut v, d, "weights", if a.export_weights { "Every weight" } else { "Only this weight" }, a.export_weights, .WeightsFlip)
             }
             v.spacer("gap", .Fill, px(4.0))

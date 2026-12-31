@@ -68,6 +68,51 @@ pub struct Track {
     pub play: str = ""
 }
 
+/// How a layer lies in the glass look, where the rule for the whole set does not suit it.
+@derive(Copy, Eq)
+pub struct Glass {
+    /// Below 0 it lies behind the other sheets, above 0 in front of them.
+    pub order: i8 = 0
+    /// Below 0 the sheet is thin, above 0 it is deep.
+    pub depth: i8 = 0
+    /// -1 dark, 0 as the rule has it, 1 light, 2 white.
+    pub tint: i8 = 0
+    /// Left out of the glass look.
+    pub off: bool = false
+}
+
+/// `front`, or several words with commas between them.
+pub fn Glass.parse(text: str) -> Option<Glass> {
+    let g = Glass {}
+    for w in text.split(",") {
+        match w {
+            "back" => g.order = -1
+            "front" => g.order = 1
+            "thin" => g.depth = -1
+            "deep" => g.depth = 1
+            "dark" => g.tint = -1
+            "light" => g.tint = 1
+            "white" => g.tint = 2
+            "off" => g.off = true
+            _ => return .None
+        }
+    }
+    .Some(g)
+}
+
+pub fn Glass.text(g: Glass) -> str {
+    let out: Vec<str> = []
+    if g.off { out.push("off") }
+    if g.order != 0 { out.push(if g.order < 0 { "back" } else { "front" }) }
+    if g.depth != 0 { out.push(if g.depth < 0 { "thin" } else { "deep" }) }
+    if g.tint != 0 { out.push(if g.tint < 0 { "dark" } else if g.tint == 1 { "light" } else { "white" }) }
+    std.text.join(out, ",")
+}
+
+/// Whether a second sheet of the same shape lies behind an icon in the glass look.
+@derive(Copy, Eq, Show)
+pub enum Echo { Auto, One, Two }
+
 pub struct Layer {
     pub shape: Shape
     pub role: Role = .Auto
@@ -77,6 +122,7 @@ pub struct Layer {
     pub over: bool = false
     /// The looks it is shown in.
     pub only: Shown = Shown {}
+    pub glass: Glass = Glass {}
     /// Rounds the corners of `line`, `poly`, `star`, `ngon` and `gear`.
     pub round: f64 = 0.0
     pub at: Pt = Pt {}
@@ -111,6 +157,7 @@ pub struct Icon {
     pub group: str = ""
     pub tags: Vec<str> = []
     pub fit: Fit = .None
+    pub echo: Echo = .Auto
     pub layers: Vec<Layer> = []
     /// Motion of the whole icon.
     pub tracks: Vec<Track> = []

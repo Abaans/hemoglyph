@@ -159,7 +159,7 @@ priv fn Reader.say(mut r: Reader, level: Level, code: str, col: u64, move messag
 
 const SHAPES: str = "line poly rect circle ellipse arc dot star ngon gear path use"
 const STATEMENTS: str = "line poly rect circle ellipse arc dot star ngon gear path use motion key play"
-const WORDS: str = "auto body hole cut line invert full over held apart at= scale= turn= about= repeat= step= stagger= inside= mirror= w= r= only="
+const WORDS: str = "auto body hole cut line invert full over held apart at= scale= turn= about= repeat= step= stagger= inside= mirror= w= r= only= glass="
 
 /// The word in `list` closest to `s`, when one is close enough to suggest.
 pub fn nearest(s: str, list: Vec<str>) -> Option<str> {
@@ -313,6 +313,11 @@ priv fn header(words: Vec<str>, toks: Vec<Tok>, base: u64, home: Home, mut r: Re
                 icon.fit = match v { "drawn" => .Drawn, "auto" => .Auto, "circle" => .Circle, "square" => .Square, "wide" => .Wide, "tall" => .Tall, _ => .None }
                 if icon.fit is .None && v != "none" { bad.push((toks[i].from - base, words[i].clone())) }
             }
+            "glass" => match v {
+                "one" => icon.echo = .One
+                "two" => icon.echo = .Two
+                _ => bad.push((toks[i].from - base, words[i].clone()))
+            }
             _ => bad.push((toks[i].from - base, words[i].clone()))
         }
     }
@@ -320,7 +325,7 @@ priv fn header(words: Vec<str>, toks: Vec<Tok>, base: u64, home: Home, mut r: Re
     if home is .Icon { r.out.icons.push(move icon) } else { r.out.parts.push(move icon) }
     if !good_name(name) { r.say(.Error, "name.format", toks[0].from - base, "`$name` is not a name", "use lowercase letters, digits and dashes, as in `arrow-up`") }
     if twin { r.say(.Error, "name.duplicate", toks[0].from - base, "`$name` is defined twice", "rename or remove one") }
-    for w in bad { r.say(.Error, "syntax.attribute", w.0, "cannot read `${w.1}`", "use in=, tags=a,b or fit=auto|circle|square|wide|tall") }
+    for w in bad { r.say(.Error, "syntax.attribute", w.0, "cannot read `${w.1}`", "use in=, tags=a,b, fit=auto|circle|square|wide|tall or glass=one|two") }
 }
 
 priv fn family_rule(words: Vec<str>, col: u64, mut r: Reader) {
@@ -716,6 +721,10 @@ priv fn modifier(mut l: Layer, w: str) -> bool {
         "only" => {
             let .Some(looks) = Shown.parse(v) else { return false }
             l.only = looks
+        }
+        "glass" => {
+            let .Some(g) = Glass.parse(v) else { return false }
+            l.glass = g
         }
         _ => return false
     }

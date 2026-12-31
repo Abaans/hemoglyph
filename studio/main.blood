@@ -35,7 +35,7 @@ pub fn main() -> u8 {
 }
 
 /// Everything a run was asked for. The options after the path make one picture and quit.
-priv struct Ask { path: Option<str> = .None, shot: Option<str> = .None, icon: Option<str> = .None, tab: str = "", light: bool = false, panel: bool = false, layer: Option<u64> = .None, at: f64 = 0.0, find: str = "", w: f32 = WIDE, h: f32 = HIGH }
+priv struct Ask { path: Option<str> = .None, shot: Option<str> = .None, icon: Option<str> = .None, tab: str = "", light: bool = false, glass: bool = false, panel: bool = false, layer: Option<u64> = .None, at: f64 = 0.0, find: str = "", w: f32 = WIDE, h: f32 = HIGH }
 
 priv fn asked() -> Ask needs { std.sys.Env } {
     let a = Ask {}
@@ -43,7 +43,7 @@ priv fn asked() -> Ask needs { std.sys.Env } {
     while std.sys.Env.arg(i) is .Some(word) {
         let next: str = std.sys.Env.arg(i + 1) ?? ""
         i += 1
-        if word == "--light" { a.light = true } else if word == "--panel" { a.panel = true } else if word.starts_with("--") {
+        if word == "--light" { a.light = true } else if word == "--glass" { a.glass = true } else if word == "--panel" { a.panel = true } else if word.starts_with("--") {
             i += 1
             match word {
                 "--shot" => a.shot = .Some(next.clone())
@@ -147,6 +147,7 @@ priv fn pose(mut a: App, ask: Ask) {
         a.search()
     }
     a.layer = ask.layer
+    a.glass = ask.glass
     a.recheck()
     a.t = ask.at
     a.exporting = ask.panel
@@ -159,7 +160,7 @@ priv fn pose(mut a: App, ask: Ask) {
 }
 
 /// Brings every picture and the title up to date with the app.
-priv fn keep_fresh(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: Loop) needs { ui.WindowHost } {
+priv fn keep_fresh(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: Loop) needs { ui.WindowHost, std.tasks.Tasks } {
     let now = std.perf.now_ns()
     let gap = (now - k.ticked_ns).to_f64() / 1000000.0
     k.ticked_ns = now
@@ -239,7 +240,7 @@ priv fn small(mut sh: ui.Window, mut d: Desk, scale: f64, all: bool) needs { ui.
     let lib = d.app.project.library
     let t: Option<f64> = if d.app.playing || d.app.t > 0.0 { .Some(d.app.t) } else { .None }
     for i in 0..SIZES.len {
-        let c = plain(lib, d.app.icon, d.app.look, d.app.width(), (SIZES[i].to_f64() * scale).to_u64(), t, s.ink)
+        let c = d.app.small(d.app.icon, (SIZES[i].to_f64() * scale).to_u64(), t)
         if i >= d.shelf.sizes.len() { d.shelf.sizes.push(ui.ImageId.none()) }
         d.shelf.sizes[i] = sh.replace_image(d.shelf.sizes[i], c.px.view_of(), c.w, c.h)
     }
@@ -322,12 +323,11 @@ priv fn fill_shelf(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: 
 }
 
 priv fn thumb(a: App, i: u64, scale: f64) -> hemoglyph.Canvas {
-    let lib = a.project.library
-    plain(lib, lib.icons[i], a.look, a.width(), (28.0 * scale).to_u64(), .None, skin(a.dark).ink)
+    a.small(a.project.library.icons[i], (28.0 * scale).to_u64(), .None)
 }
 
 /// Draws one frame off screen and writes it as a PNG. Used for pictures of the app and for tests.
-priv fn shoot(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: Loop, text: ui.OutlineText, out: str) -> bool needs { ui.WindowHost, std.sys.Fs } {
+priv fn shoot(mut sh: ui.Window, mut w: ui.Scene<Msg>, mut d: Desk, mut k: Loop, text: ui.OutlineText, out: str) -> bool needs { ui.WindowHost, std.sys.Fs, std.tasks.Tasks } {
     for i in 0u64..4 {
         w.input_with(mut d, .Tick { now_ns: 500000000 * (i + 1) }, draw, hear)
         keep_fresh(mut sh, mut w, mut d, mut k)

@@ -1,11 +1,12 @@
 /// The `hemoglyph` command: files, threads and exit codes around the engine.
 Package {
     name: "hemoglyph.cli"
-    version: "0.6.0"
+    version: "0.7.0"
     entry: "hemoglyph.cli.main"
     caps: [.Env, .Fs, .Stdio, .Scheduler]
     deps: [
         Dep { name: "hemoglyph", caps: [] }
+        Dep { name: "hemoglyph.glass", caps: [.Scheduler] }
         Dep { name: "hemoglyph.store", caps: [.Fs, .Scheduler] }
     ]
 }

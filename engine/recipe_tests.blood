@@ -734,3 +734,23 @@ test "a crumb left by a shape in front is found, and a clear line or a dot is no
     // The end hides behind the circle, just peeps out of its clearing, then stands well clear.
     assert !crumbles("9") && crumbles("6.5") && !crumbles("2")
 }
+
+test "glass words are read, written back in one spelling, and refused when unknown" {
+    let l = parse("icon a in=b tags=c glass=two\n  circle 12 12 9 glass=light,deep,back\n  dot 12 12 glass=off\n").library
+    assert l.icons[0].echo == .Two
+    assert l.icons[0].layers[0].glass == Glass { order: -1, depth: 1, tint: 1 }
+    let text = l.icons[0].text()
+    assert text.contains("glass=two\n") && text.contains("glass=back,deep,light\n") && text.contains("glass=off\n")
+    assert parse(text).library.icons[0].text() == text
+    assert parse("icon a in=b tags=c glass=three\n  dot 12 12\n").findings.len() > 0
+    assert parse("icon a in=b tags=c\n  dot 12 12 glass=shiny\n").findings.any(|f| f.level is .Error)
+}
+
+test "glass changes no other look" {
+    let plain = "icon a in=b tags=c\n  circle 12 12 9\n  line 12 8 12 16"
+    let a = parse("$plain\n").library
+    let b = parse("$plain glass=white,deep,front\n").library
+    for look in [Look.Outline, .Filled, .Duo] {
+        assert a.draw(a.icons[0], a.family.style(look, 1.5)).svg(a.icons[0], look, SvgOptions {}) == b.draw(b.icons[0], b.family.style(look, 1.5)).svg(b.icons[0], look, SvgOptions {})
+    }
+}

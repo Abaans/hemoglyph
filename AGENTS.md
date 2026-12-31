@@ -13,6 +13,7 @@ After changing icons, run `hemoglyph check library --strict` and look at a `hemo
 | Folder | Holds | May touch |
 | --- | --- | --- |
 | `engine/` | Recipes, geometry, looks, motion, exports, checks | Nothing outside memory |
+| `glass/` | The glass look: turns a drawing into sheets, which [Liquid Blood](https://github.com/Abaans/liquid-blood) draws | Threads |
 | `store/` | Libraries on disk, builds | Files, threads |
 | `cli/` | The `hemoglyph` command | Files, threads, stdio |
 | `studio/` | The window: `state` decides, `view` draws, `desk` talks to the system, `main` runs the loop | All of the above and the window |
@@ -24,7 +25,7 @@ After changing icons, run `hemoglyph check library --strict` and look at a `hemo
 
 ```sh
 blood check .
-blood test engine && blood test store && blood test cli && blood test studio
+blood test engine && blood test glass && blood test store && blood test cli && blood test studio
 blood build hemoglyph.cli.main --opt 1 --lto thin -o build/hemoglyph
 build/hemoglyph check library --strict
 build/hemoglyph fmt library --check
