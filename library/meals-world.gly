@@ -561,8 +561,8 @@ icon macaroni in=food tags=elbow-pasta,mac-and-cheese,noodle,tube,italian fit=au
   path M3 5.5C3 14.5 9.5 21 18.5 21c3 0 3-8 0-8C14 13 11 10 11 5.5c0-3-8-3-8 0z
   path M3 5.5c0 3 8 3 8 0M18.5 21c-3 0-3-8 0-8 only=outline
   path M3 5.5c0 3 8 3 8 0M18.5 21c-3 0-3-8 0-8 only=duo
-  ellipse 7 5.4 2.9 1.25 hole only=filled w=.6 glass=dark
-  ellipse 18.6 17 1.25 2.9 hole only=filled w=.6 glass=dark
+  ellipse 7 5.4 2.9 1.25 hole only=filled glass=dark w=.6
+  ellipse 18.6 17 1.25 2.9 hole only=filled glass=dark w=.6
 
 icon ravioli in=food tags=pasta,filled,square,italian,tortelli fit=auto
   motion 2400
