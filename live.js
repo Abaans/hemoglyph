@@ -1,6 +1,6 @@
 (async () => {
 const root = document.documentElement, pick = s => document.querySelector(s)
-const base = "/hemoglyph/", mark = new URL(document.currentScript.src).search, text = new TextEncoder, back = new TextDecoder
+const base = "/", mark = new URL(document.currentScript.src).search, text = new TextEncoder, back = new TextDecoder
 const [wasm, start] = await Promise.all([WebAssembly.instantiateStreaming(fetch(base + "blood.wasm" + mark), {}), fetch(base + "start.txt" + mark).then(r => r.arrayBuffer())])
 const e = wasm.instance.exports, page = (e.__wasm_call_ctors && e.__wasm_call_ctors(), e.live_new())
 const put = b => { const p = e.blood_alloc(b.length || 1, 16) >>> 0; new Uint8Array(e.memory.buffer, p, b.length).set(b); return p }
