@@ -29,6 +29,7 @@ header a{text-decoration:none;font-weight:500}
 #lamp:hover{color:var(--blood);rotate:30deg}
 #lamp svg{width:24px;height:24px;grid-area:1/1}
 .light #lamp svg:first-child,html:not(.light) #lamp svg:last-child{display:none}
+.turning *,.turning ::before{transition:none!important}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 .hub{display:flex;align-items:center;gap:8px;white-space:nowrap;position:relative;isolation:isolate;padding:8px 18px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--blood);font-weight:600!important;transition:color .3s .12s}
 .hub::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='70' viewBox='0 0 48 70'%3E%3Cpath d='M0 4Q12 0 24 4T48 4V70H0z' fill='%23b20a14'/%3E%3C/svg%3E") repeat-x 0 32px;transition:background-position-y .45s cubic-bezier(.3,.7,.3,1);animation:lap 5s linear infinite}
