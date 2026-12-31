@@ -4,10 +4,43 @@
 /// white one that lies on it. An icon with a single plain solid gets the same shape once more behind it.
 namespace hemoglyph.glass
 
+/// Which colours the glass has.
+@derive(Copy, Eq)
+pub enum Tone {
+    /// `Coat.color`, for every icon.
+    One
+    /// Each icon in the colour of its group, so a page of them reads at a glance.
+    Own
+    /// None. The tile turns into frosted glass, and what lies behind shows through.
+    Clear
+}
+
+/// The colour of a group in `Tone.Own`. A group the table does not know gets one of the same colours, always the same.
+pub fn color_of(group: str) -> hemoglyph.Ink {
+    let i: u64 = match group {
+        "health" | "celebration" | "media" => 0
+        "food" | "construction" | "tools" | "clothing" => 1
+        "commerce" | "office" | "education" | "files" => 2
+        "nature" | "garden" | "finance" | "sport" => 3
+        "travel" | "places" | "science" | "home" => 4
+        "weather" | "communication" | "interface" | "devices" => 5
+        "music" | "space" | "games" | "beauty" => 6
+        "industry" | "layout" | "arrows" => 7
+        _ => {
+            let n: u64 = 7
+            for i in 0..group.len() { n = (n * 31 + group.byte(i).to_u64()) % 1009 }
+            n % 8
+        }
+    }
+    let all: [(u8, u8, u8); 8] = [(242, 31, 43), (250, 115, 26), (250, 191, 31), (31, 204, 89), (13, 184, 191), (38, 115, 255), (128, 77, 255), (191, 194, 204)]
+    hemoglyph.Ink { r: all[i].0, g: all[i].1, b: all[i].2 }
+}
+
 /// How the glass is drawn.
 @derive(Copy)
 pub struct Coat {
     pub color: hemoglyph.Ink = hemoglyph.Ink { r: 242, g: 31, b: 43 }
+    pub tone: Tone = .One
     /// Lies on a dark tile, which is glass too. Without it the icon stands on nothing.
     pub tile: bool = true
     /// Room around the canvas for a shadow, as a share of it, when there is no tile.
@@ -224,7 +257,9 @@ priv fn paleness(rule: f32, g: hemoglyph.Glass) -> f32 {
 priv fn lowness(rule: f32, g: hemoglyph.Glass) -> f32 { if g.tint < 0 { rule * 0.6 } else { rule } }
 
 /// Lays one icon into the scene and gives the number of sheets it took. `size` is the pixels it will be drawn at.
-pub fn lay(mut s: liquid.Scene, l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, t: Option<f64>, size: u64, coat: Coat) -> u32 {
+pub fn lay(mut s: liquid.Scene, l: hemoglyph.Library, icon: hemoglyph.Icon, width: f64, t: Option<f64>, size: u64, asked: Coat) -> u32 {
+    let coat = asked
+    if coat.tone == .Own { coat.color = color_of(icon.group) }
     let from = s.panes.len()
     let grid = l.family.grid
     // The numbers below are for a canvas of 24 units.
@@ -305,6 +340,7 @@ pub fn lay(mut s: liquid.Scene, l: hemoglyph.Library, icon: hemoglyph.Icon, widt
             s.panes.push(sized(x.pane, unit).lay(f, liquid.Place {}))
         }
     }
+    if coat.tone == .Clear { s.tone(.Clear, from) }
     (s.panes.len() - from).to_u32()
 }
 

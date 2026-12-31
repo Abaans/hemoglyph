@@ -27,10 +27,9 @@ Lock {
     LockedDep {
       name: "liquid"
       url: "https://github.com/Abaans/liquid-blood.git"
-      version: "0.1.1"
-      ref: "refs/tags/v0.1.1"
-      commit: "1865e145d28b0a5d99c8bdddfbd1d8c829b1e1a4"
-      hash: "blake3:4497d33cf88bebef7c7c8190bbb22480ef1c841b51492a4a5e9dafa38bccce19"
+      version: "0.1.3"
+      commit: "1d65cab3d4bbbd4b775be201419f9bae6dd2f079"
+      hash: "blake3:d98c564d7fce884a4d82e60c68c708cf7f1af5a9ff4e9ca10de5aaadba0c317f"
       path: "glass"
       caps: [.Scheduler]
     }

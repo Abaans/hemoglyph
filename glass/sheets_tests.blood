@@ -145,3 +145,20 @@ test "a drawing on a larger grid looks the same" {
     for i in 0..p.px.len() { most = std.num.max(most, if p.px[i] > q.px[i] { p.px[i] - q.px[i] } else { q.px[i] - p.px[i] }) }
     assert most < 12
 }
+
+test "own colours follow the group, and clear glass has none" {
+    assert color_of("weather").b > color_of("weather").g && color_of("nobody-knows").r == color_of("nobody-knows").r
+    let own = panes("icon a in=nature tags=c\n  circle 12 12 9\n", 32, Coat { tile: false, tone: .Own })
+    assert own[0].top_g > own[0].top_r && own[0].top_g > own[0].top_b
+    let l = library(COIN)
+    let clear = picture(l, l.icons[0], 1.5, .None, 64, Coat { tone: .Clear })
+    let seen: u64 = 0
+    for i in 0..4096u64 {
+        let (r, b) = (clear.px[i * 4].to_i64(), clear.px[i * 4 + 2].to_i64())
+        // See-through pixels keep little colour, so only firm ones are compared.
+        if clear.px[i * 4 + 3] > 60 { seen += 1
+            assert (r - b).abs() <= 6 }
+    }
+    // The tile no longer hides what is behind it.
+    assert seen > 500 && clear.px[(10 * 64 + 32) * 4 + 3] < 200
+}

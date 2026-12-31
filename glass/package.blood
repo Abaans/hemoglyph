@@ -5,6 +5,6 @@ Package {
     caps: [.Scheduler]
     deps: [
         Dep { name: "hemoglyph", caps: [] }
-        Dep { name: "liquid", source: .Git { url: "https://github.com/Abaans/liquid-blood.git", tag: "v0.1.1", path: "glass" }, caps: [.Scheduler] }
+        Dep { name: "liquid", source: .Git { url: "https://github.com/Abaans/liquid-blood.git", rev: "1d65cab3d4bbbd4b775be201419f9bae6dd2f079", path: "glass" }, caps: [.Scheduler] }
     ]
 }
