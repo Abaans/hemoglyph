@@ -160,6 +160,8 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
     std.sys.Fs.make_dir_all("$out/.well-known")?
     std.sys.write_text("$out/.well-known/security.txt", "Contact: $REPO/security/advisories/new\nExpires: 2027-12-01T00:00:00Z\nPreferred-Languages: en\nCanonical: ${HOME}.well-known/security.txt\nPolicy: $REPO/security/policy\n")?
     std.sys.write_text("$out/robots.txt", "User-agent: *\nAllow: /\nSitemap: ${HOME}sitemap.xml\n")?
+    // Google reads this to see that the site is ours. It is public by design and has to stay.
+    std.sys.write_text("$out/google15badfb7bd35719c.html", "google-site-verification: google15badfb7bd35719c.html")?
     std.sys.write_text("$out/CNAME", "hemoglyph.abaans.dev\n")?
 
     s.recipes()?
