@@ -14,6 +14,8 @@
   <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
+<p align="center"><a href="https://bloodbuilds.com/tools/hemoglyph?ref=badge"><img src="https://bloodbuilds.com/badge/hemoglyph/rank.svg" alt="Hemoglyph on BloodBuilds" height="28"></a></p>
+
 **Hemoglyph is a free, open source icon maker for humans and AI agents.** It draws matching, animated icons from short text recipes and exports them as SVG, animated SVG, PNG, animated PNG and Lottie. You draw an icon once, as lines on a 24 unit canvas. The engine works out the outline, filled, duo and glass looks, every weight, the motion and the exports.
 
 There is a native Mac app for humans and a command for agents. Both use the same engine and the same files, so you can fix by hand what an agent drew, and the other way round.
