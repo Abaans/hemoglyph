@@ -198,11 +198,11 @@ Install Hemoglyph with the [one line above](#for-your-agent). Then ask Claude Co
 /hemoglyph Give my app 1,000 animated icons
 ```
 
-Claude Code takes icons from the library when they are there and draws the ones that are missing. The same skill works for Codex, Cursor and Gemini CLI.
+Claude Code takes icons from the library when they are there and draws the ones that are missing. The same skill works for Codex, Cursor and Gemini CLI. [More on animated SVG icons](https://hemoglyph.abaans.dev/animated-svg-icons/).
 
 ### Why do AI-generated icons not match, and how do I fix it?
 
-A model draws each SVG on its own, so line weight, size and corners drift from one icon to the next. Hemoglyph has the agent write a recipe instead. The engine draws it, measures it against the rules of the family, and refuses to save it until it fits.
+A model draws each SVG on its own, so line weight, size and corners drift from one icon to the next. Hemoglyph has the agent write a recipe instead. The engine draws it, measures it against the rules of the family, and refuses to save it until it fits. [More on making icons with AI](https://hemoglyph.abaans.dev/ai-icon-generator/).
 
 ### Can I use the icons in a commercial project?
 
@@ -219,11 +219,11 @@ hemoglyph list bundled bell
 hemoglyph render bundled bell --format motion --play hover -o bell.svg
 ```
 
-The file moves with CSS and holds no script. Use `--format lottie` for Lottie JSON or `--format apng` for an animated PNG.
+The file moves with CSS and holds no script. Use `--format lottie` for Lottie JSON or `--format apng` for an animated PNG. [More on Lottie icons](https://hemoglyph.abaans.dev/lottie-icons/).
 
 ### Is there an MCP server for icons?
 
-Yes, `hemoglyph mcp`. An agent can use it to search, draw, check, look at and export icons. See [Headless, or over MCP](#headless-or-over-mcp).
+Yes, `hemoglyph mcp`. An agent can use it to search, draw, check, look at and export icons. See [Headless, or over MCP](#headless-or-over-mcp), or [the icon MCP server](https://hemoglyph.abaans.dev/icon-mcp-server/) on the website.
 
 ### Which systems does it run on?
 

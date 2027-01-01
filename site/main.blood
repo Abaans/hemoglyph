@@ -159,6 +159,7 @@ priv fn write_all(repo: str, module: str, media: str, out: str) -> u64 needs { s
     std.sys.write_text("$out/.nojekyll", "")?
     std.sys.Fs.make_dir_all("$out/.well-known")?
     std.sys.write_text("$out/.well-known/security.txt", "Contact: $REPO/security/advisories/new\nExpires: 2027-12-01T00:00:00Z\nPreferred-Languages: en\nCanonical: ${HOME}.well-known/security.txt\nPolicy: $REPO/security/policy\n")?
+    std.sys.write_text("$out/robots.txt", "User-agent: *\nAllow: /\nSitemap: ${HOME}sitemap.xml\n")?
     std.sys.write_text("$out/CNAME", "hemoglyph.abaans.dev\n")?
 
     s.recipes()?
