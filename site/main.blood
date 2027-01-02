@@ -57,8 +57,11 @@ priv fn line(text: str, class: str) -> str {
     "<button class=\"$class\" data-copy=\"$t\"><code>$t</code><b aria-live=\"polite\">Copy</b></button>"
 }
 
-/// What a page may load: only our own files, and the one inline script that sets the light.
-const RULES: str = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-Ghefti2NpGuFJkGku2pvfO3nLzFCFsBxYVZY/vlAviY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'"
+/// Counts visits with Cloudflare Web Analytics: no cookies. The token is public by design, and only counts for our own address.
+const COUNT: str = r##"<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4ce4e034caec459da9402f09db6e3b7c"}'></script>"##
+
+/// What a page may load: our own files, the one inline script that sets the light, and the visit counter.
+const RULES: str = "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com 'wasm-unsafe-eval' 'sha256-Ghefti2NpGuFJkGku2pvfO3nLzFCFsBxYVZY/vlAviY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'none'; form-action 'none'"
 
 /// A whole page around `body`.
 priv fn Site.wrap(s: Site, path: str, title: str, about: str, data: str, body: str, live: bool) -> str {
@@ -75,7 +78,7 @@ $data</head><body>
 """
     let canvas = if live { "<canvas id=\"blood\" aria-hidden=\"true\"></canvas>\n" } else { "" }
     let tail = if live { "<div id=\"toast\" role=\"status\"></div><script src=\"/live.js?${s.mark}\" async></script>\n" } else { "" }
-    "$head$canvas<header><a class=\"logo\" href=\"/\" aria-label=\"Hemoglyph\">${s.logo}</a><a href=\"/#icons\">Icons</a><a href=\"/agents/\">Agents</a><button id=\"lamp\" type=\"button\" aria-label=\"Switch between dark and light\" title=\"Dark or light\">${s.pic("sun", .Outline)}${s.pic("moon", .Outline)}</button><a class=\"hub\" href=\"$REPO\">${s.pic("star", .Filled)}<span>Star on GitHub</span></a></header>\n$body<script src=\"/page.js?${s.mark}\"></script>\n$tail</body></html>\n"
+    "$head$canvas<header><a class=\"logo\" href=\"/\" aria-label=\"Hemoglyph\">${s.logo}</a><a href=\"/#icons\">Icons</a><a href=\"/agents/\">Agents</a><button id=\"lamp\" type=\"button\" aria-label=\"Switch between dark and light\" title=\"Dark or light\">${s.pic("sun", .Outline)}${s.pic("moon", .Outline)}</button><a class=\"hub\" href=\"$REPO\">${s.pic("star", .Filled)}<span>Star on GitHub</span></a></header>\n$body<script src=\"/page.js?${s.mark}\"></script>\n$tail$COUNT</body></html>\n"
 }
 
 const END: str = r##"<div class="me"><p>Made by Mohamed Abaan<small>Say hi anywhere</small></p><a rel="me" href="https://x.com/mohamed_abaan"><small>X</small>@mohamed_abaan</a><a rel="me" href="https://www.instagram.com/mohamed_abaan/"><small>Instagram</small>@mohamed_abaan</a><a rel="me" href="https://www.linkedin.com/in/abaans/"><small>LinkedIn</small>abaans</a><a rel="me" href="https://www.behance.net/mohamedabaan"><small>Behance</small>mohamedabaan</a><a rel="me" href="https://github.com/Abaans"><small>GitHub</small>Abaans</a><a rel="me" href="https://abaans.dev"><small>Portfolio</small>abaans.dev</a></div><div class="end"><span>MIT licensed. Free for anything.</span><nav><a href="/safe/">Is it safe?</a><a href="/icons/">All icon groups</a><a href="/animated-svg-icons/">Animated SVG icons</a><a href="/lottie-icons/">Lottie icons</a><a href="/icon-mcp-server/">Icon MCP server</a><a href="/ai-icon-generator/">AI icon generator</a><a href="/agents/">For agents</a><a href="https://github.com/Abaans/hemoglyph/blob/main/docs/guide.md">Recipe guide</a><a href="https://liquidblood.abaans.dev/">Liquid Blood</a><a href="https://blood-lang.org">Blood</a></nav></div>"##

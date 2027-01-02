@@ -101,7 +101,7 @@ pub const FRONT: str = r##"<main>
 <div><dt>5,200</dt><dd>drops, each pulled to where the icon still needs ink</dd></div>
 <div><dt>{{kb}} KB</dt><dd>for the engine, the liquid and the page, zipped</dd></div>
 <div><dt>1.28 s</dt><dd>to check all 10,431 icons against each other on an M5 Pro</dd></div>
-<div><dt>0</dt><dd>cookies and trackers</dd></div>
+<div><dt>0</dt><dd>cookies, and nothing you type leaves your browser</dd></div>
 </dl>
 </section>
 
