@@ -94,7 +94,7 @@ pub const FRONT: str = r##"<main>
 <section id="page">
 <div class="pair">
 <div><h2>Yes, this page is written in Blood too</h2>
-<p class="lead">There is no video of a liquid here, no 3D library and no WebGL. The physics, the light, the search and every line of this page come from Blood. JavaScript only starts it, passes on your clicks and tucks the menu away, because browsers insist.</p></div>
+<p class="lead">There is no video of a liquid here, no 3D library and no WebGL. The physics, the light, the search and every line of this page come from Blood. JavaScript only starts it, passes on your clicks and tucks the menu away, because browsers insist. The one other script is Cloudflare's visit counter.</p></div>
 <div class="stage" data-stage="page"><i>{{drop}}</i></div>
 </div>
 <dl>
